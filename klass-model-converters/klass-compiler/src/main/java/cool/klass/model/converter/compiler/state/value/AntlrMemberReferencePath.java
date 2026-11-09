@@ -29,6 +29,7 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.domain.value.AbstractMemberReferencePath.AbstractMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -83,6 +84,28 @@ public abstract class AntlrMemberReferencePath
 	@Nonnull
 	@Override
 	public abstract AbstractMemberReferencePathBuilder<?> build();
+
+	/**
+	 * Reports a criteria or orderBy that names {@code objectStorage} content, which has no column to compare or sort by.
+	 * The digest path in {@code objectStorage(this.digest, "algorithm")} reports ERR_OBS_OBS instead.
+	 */
+	protected void reportObjectStorageMember(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull ParserRuleContext memberReference
+	)
+	{
+		if (!this.dataTypeProperty.isObjectStorage() || this.getSurroundingElement().get() instanceof AntlrModifier)
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected '%s.%s' to be stored in the database, but its content is in object storage.",
+			this.dataTypeProperty.getOwningClassifier().getName(),
+			this.dataTypeProperty.getName()
+		);
+		compilerAnnotationHolder.add("ERR_MEM_OBS", message, this, memberReference);
+	}
 
 	@Nullable
 	protected AntlrClass reportErrorsAssociationEnds(

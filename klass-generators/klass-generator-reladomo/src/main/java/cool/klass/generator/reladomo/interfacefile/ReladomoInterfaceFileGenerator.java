@@ -104,6 +104,7 @@ public class ReladomoInterfaceFileGenerator
 		ImmutableList<AttributeInterfaceType> attributeTypes = anInterface
 			.getDataTypeProperties()
 			.reject(DataTypeProperty::isTemporal)
+			.reject(DataTypeProperty::isObjectStorage)
 			.collect(this::convertToAttributeType);
 
 		// TODO: Test that private properties are not included in Projections

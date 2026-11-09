@@ -123,6 +123,8 @@ public class AntlrTypeMemberReferencePath
 			String message = String.format("Cannot find member '%s.%s'.", currentClass.getName(), identifier.getText());
 			compilerAnnotationHolder.add("ERR_TYP_MEM", message, this, identifier);
 		}
+
+		this.reportObjectStorageMember(compilerAnnotationHolder, this.getElementContext().memberReference());
 	}
 
 	@Nonnull

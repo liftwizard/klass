@@ -204,6 +204,7 @@ public class AntlrProjectionDataTypeProperty
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
 		this.reportPrivateProperty(compilerAnnotationHolder);
+		this.reportObjectStorageProperty(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 	}
 
@@ -228,6 +229,19 @@ public class AntlrProjectionDataTypeProperty
 				this.getName()
 			);
 			compilerAnnotationHolder.add("ERR_PRJ_PRV", message, this);
+		}
+	}
+
+	private void reportObjectStorageProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.dataTypeProperty.isObjectStorage())
+		{
+			String message = String.format(
+				"Projection includes 'objectStorage' property '%s.%s', whose content isn't stored in the database.",
+				this.dataTypeProperty.getOwningClassifier().getName(),
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_PRJ_OBS", message, this);
 		}
 	}
 

@@ -1,17 +1,17 @@
 ════════════════════════════════════════ [35mERR_OBS_INT[m ════════════════════════════════════════
 [31mError: Expected 'objectStorage' property 'content' to be declared in a class, not an interface.[m
 
-At (ObjectStorageErrorTest.klass:242:21)
+At (ObjectStorageErrorTest.klass:284:21)
 
 [39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
-[39m239║ [35minterface [39mInterfaceObjectStorage
-[39m240║ [36m{
-[39m242║     [39mcontent[36m: [35mString [32mobjectStorage[36m([32mthis[36m.[39mdigest[36m, [34m"sha256"[36m)[36m;
-[39m   ║ [31m                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[39m243║ [36m}
+[39m282║ [35minterface [39mInterfaceBareObjectStorage
+[39m283║ [36m{
+[39m284║     [39mcontent[36m: [35mString [32mobjectStorage[36m;
+[39m   ║ [31m                    ^^^^^^^^^^^^^
+[39m285║ [36m}
 [m
-[36mLocation:  [mObjectStorageErrorTest.klass:242:21[m
+[36mLocation:  [mObjectStorageErrorTest.klass:284:21[m
 [36mFile:      [mObjectStorageErrorTest.klass[m
-[36mLine:      [m242[m
+[36mLine:      [m284[m
 [36mCharacter: [m21
 ═════════════════════════════════════════════════════════════════════════════════════════════

@@ -82,7 +82,9 @@ public class ReladomoReadableInterfaceGenerator
 		String className = klass.getName();
 		ImmutableList<PrimitiveProperty> primitiveProperties = klass
 			.getProperties()
-			.selectInstancesOf(PrimitiveProperty.class);
+			.selectInstancesOf(PrimitiveProperty.class)
+			// objectStorage content has no Reladomo attribute to read
+			.reject(PrimitiveProperty::isObjectStorage);
 
 		String propertiesSourceCode = this.getPropertiesSourceCode(primitiveProperties);
 

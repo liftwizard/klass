@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.generator.perpackage.AbstractPerPackageGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.factory.SortedSets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.set.sorted.MutableSortedSet;
@@ -89,7 +90,59 @@ public class DrizzleSchemaGenerator
 			sqliteCoreImports.makeString(", ") +
 			"} from \"drizzle-orm/sqlite-core\";\n" +
 			"\n" +
-			tables.makeString("\n")
+			tables.makeString("\n") +
+			DrizzleSchemaGenerator.getObjectStoragePropertiesSourceCode(classes)
+		);
+	}
+
+	/**
+	 * Names every property whose content lives in object storage under a digest, with the digest column and algorithm, so application code reads object storage through one helper instead of string literals.
+	 */
+	private static String getObjectStoragePropertiesSourceCode(ImmutableList<Klass> classes)
+	{
+		ImmutableList<String> entries = classes.flatCollect((klass) ->
+			klass.getDataTypeProperties().flatCollect((property) ->
+				property
+					.getObjectStorageDigestProperty()
+					.map((digest) -> DrizzleSchemaGenerator.getObjectStoragePropertySourceCode(klass, property, digest))
+					.stream()
+					.toList()
+			)
+		);
+		if (entries.isEmpty())
+		{
+			return "";
+		}
+		return (
+			"\n" +
+			"// Properties whose content lives in object storage under its digest instead of in a column\n" +
+			"export const objectStorageProperties = [\n" +
+			entries.makeString("") +
+			"] as const;\n"
+		);
+	}
+
+	private static String getObjectStoragePropertySourceCode(
+		Klass klass,
+		DataTypeProperty property,
+		DataTypeProperty digest
+	)
+	{
+		return (
+			"\t{\n" +
+			"\t\ttable: \"" +
+			DrizzleTableGenerator.TABLE_NAME_CONVERTER.convert(klass.getName()) +
+			"\",\n" +
+			"\t\tproperty: \"" +
+			property.getName() +
+			"\",\n" +
+			"\t\tdigestColumn: \"" +
+			DrizzleTableGenerator.COLUMN_NAME_CONVERTER.convert(digest.getName()) +
+			"\",\n" +
+			"\t\talgorithm: \"" +
+			property.getObjectStorageAlgorithm().get() +
+			"\",\n" +
+			"\t},\n"
 		);
 	}
 }

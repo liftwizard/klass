@@ -212,6 +212,50 @@ export const contentBlobPart = sqliteTable(
 	],
 );
 
+export const blueprintString = sqliteTable(
+	"blueprint_string",
+	{
+		sha: text("sha").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.sha],
+			},
+		),
+	],
+);
+
+export const attachment = sqliteTable(
+	"attachment",
+	{
+		name: text("name").notNull(),
+		screenshotDigest: text("screenshot_digest").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.name],
+			},
+		),
+	],
+);
+
+export const thumbnail = sqliteTable(
+	"thumbnail",
+	{
+		imageDigest: text("image_digest").notNull(),
+		caption: text("caption").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.imageDigest],
+			},
+		),
+	],
+);
+
 // Relationship question: question_version (id) -> question (id)
 // Relationship createdBy: question_version (created_by_id) -> account (user_id)
 // Relationship lastUpdatedBy: question_version (last_updated_by_id) -> account (user_id)
@@ -256,3 +300,25 @@ export const questionVersion = sqliteTable(
 		index("question_version_idx_system_to_from").on(table.systemTo, table.systemFrom),
 	],
 );
+
+// Properties whose content lives in object storage under its digest instead of in a column
+export const objectStorageProperties = [
+	{
+		table: "blueprint_string",
+		property: "blueprintString",
+		digestColumn: "sha",
+		algorithm: "sha256",
+	},
+	{
+		table: "attachment",
+		property: "screenshot",
+		digestColumn: "screenshot_digest",
+		algorithm: "sha256",
+	},
+	{
+		table: "thumbnail",
+		property: "image",
+		digestColumn: "image_digest",
+		algorithm: "sha256",
+	},
+] as const;

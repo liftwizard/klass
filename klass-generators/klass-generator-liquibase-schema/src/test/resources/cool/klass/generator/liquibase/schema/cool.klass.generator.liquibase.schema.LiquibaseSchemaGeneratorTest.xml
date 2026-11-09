@@ -13,4 +13,36 @@
         </createTable>
     </changeSet>
 
+    <changeSet author="Klass" id="initial-table-2-BLUEPRINT_STRING">
+        <createTable tableName="BLUEPRINT_STRING">
+            <column name="SHA" type="varchar(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="BLUEPRINT_STRING_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-3-ATTACHMENT">
+        <createTable tableName="ATTACHMENT">
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ATTACHMENT_PK" />
+            </column>
+
+            <column name="SCREENSHOT_DIGEST" type="varchar(64)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-4-THUMBNAIL">
+        <createTable tableName="THUMBNAIL">
+            <column name="IMAGE_DIGEST" type="varchar(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="THUMBNAIL_PK" />
+            </column>
+
+            <column name="CAPTION" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
 </databaseChangeLog>

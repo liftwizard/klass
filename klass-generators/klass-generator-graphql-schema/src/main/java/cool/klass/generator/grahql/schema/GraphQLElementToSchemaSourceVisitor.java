@@ -27,6 +27,7 @@ import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.TopLevelElementVisitor;
 import cool.klass.model.meta.domain.api.Type;
 import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
@@ -90,6 +91,7 @@ public class GraphQLElementToSchemaSourceVisitor
 	{
 		String fieldsSourceCode = anInterface
 			.getProperties()
+			.reject(GraphQLElementToSchemaSourceVisitor::isObjectStorage)
 			.collect(GraphQLElementToSchemaSourceVisitor::getPropertySourceCode)
 			.collect((name) -> String.format("    %s%n", name))
 			.makeString("");
@@ -111,11 +113,18 @@ public class GraphQLElementToSchemaSourceVisitor
 			.getProperties()
 			.reject(Property::isDerived)
 			.reject(Property::isPrivate)
+			.reject(GraphQLElementToSchemaSourceVisitor::isObjectStorage)
 			.collect(GraphQLElementToSchemaSourceVisitor::getPropertySourceCode)
 			.collect((name) -> String.format("    %s%n", name))
 			.makeString("");
 
 		return "" + keyword + " " + klass.getName() + implementsSourceCode + " {\n" + fieldsSourceCode + "}\n" + '\n';
+	}
+
+	// objectStorage content isn't readable until it's fetched from object storage
+	private static boolean isObjectStorage(@Nonnull Property property)
+	{
+		return property instanceof DataTypeProperty dataTypeProperty && dataTypeProperty.isObjectStorage();
 	}
 
 	private static String getPropertySourceCode(@Nonnull Property property)

@@ -116,6 +116,7 @@ public final class DrizzleTableGenerator
 			.getDataTypeProperties()
 			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()))
 			.reject(DataTypeProperty::isDerived)
+			.reject(DataTypeProperty::isObjectStorage)
 			.reject(DataTypeProperty::isTemporalRange);
 	}
 

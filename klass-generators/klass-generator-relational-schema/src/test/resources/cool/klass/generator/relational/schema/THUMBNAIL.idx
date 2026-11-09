@@ -1,0 +1,1 @@
+alter table THUMBNAIL add constraint THUMBNAIL_PK primary key (image_digest);

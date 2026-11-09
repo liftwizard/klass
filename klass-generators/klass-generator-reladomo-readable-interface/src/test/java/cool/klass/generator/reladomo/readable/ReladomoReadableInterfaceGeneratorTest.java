@@ -82,6 +82,12 @@ class ReladomoReadableInterfaceGeneratorTest
 
 			String resourceClassPathLocation = this.getClass().getSimpleName() + ".smokeTest.java";
 			this.fileMatchExtension.assertFileContents(resourceClassPathLocation, javaSourceCode);
+
+			Klass objectStorageKlass = domainModel.getClassByName("ClassWithObjectStorageProperty");
+			this.fileMatchExtension.assertFileContents(
+				this.getClass().getSimpleName() + ".objectStorage.java",
+				generator.getSourceCode(objectStorageKlass)
+			);
 		}
 	}
 }

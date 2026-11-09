@@ -71,6 +71,7 @@ public final class DdlGenerator
 		return klass
 			.getDataTypeProperties()
 			.reject(DataTypeProperty::isDerived)
+			.reject(DataTypeProperty::isObjectStorage)
 			.reject(DataTypeProperty::isTemporalRange)
 			.collect(DdlGenerator::getPropertySourceCode)
 			.makeString(",\n");

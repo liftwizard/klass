@@ -1,0 +1,1 @@
+alter table BLUEPRINT_STRING add constraint BLUEPRINT_STRING_PK primary key (sha);

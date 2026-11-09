@@ -194,6 +194,43 @@ association OneToManyHopDigestHasTarget
     oneToManyHopTarget : OneToManyHopTarget[1..1];
 }
 
+// objectStorage content has no column, so a projection, criteria or orderBy can't name it
+class ProjectedContentParent
+{
+    id: Long key id;
+}
+
+class ProjectedContent
+{
+    id                      : Long key id;
+    projectedContentParentId: Long private;
+    digest                  : String minLength(64) maxLength(64);
+    content                 : String objectStorage(this.digest, "sha256");
+}
+
+association ProjectedContentParentHasContents
+{
+    projectedContentParent: ProjectedContentParent[1..1];
+    projectedContents     : ProjectedContent[0..*] orderBy: this.content ascending;
+}
+
+projection ProjectedContentProjection on ProjectedContent
+{
+    id     : "id",
+    content: "content",
+}
+
+service ProjectedContentResource on ProjectedContent
+{
+    /projectedContent/{content: String[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.content == content;
+            projection  : ProjectedContentProjection;
+        }
+}
+
 // A second objectStorage(...) on one property is a duplicate modifier
 class DuplicateObjectStorage
 {

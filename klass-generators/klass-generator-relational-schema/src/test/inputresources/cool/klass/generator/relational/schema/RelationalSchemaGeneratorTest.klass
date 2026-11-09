@@ -22,3 +22,24 @@ class ClassWithDerivedProperty
     derivedOptionalInstant     : Instant   ? derived;
     derivedOptionalLocalDate   : LocalDate ? derived;
 }
+
+// blueprintString lives in object storage under its sha256 digest, the key sha
+class BlueprintString
+{
+    sha            : String key final minLength(64) maxLength(64);
+    blueprintString: String objectStorage(this.sha, "sha256") final;
+}
+
+// Bare objectStorage declares screenshotDigest in front of screenshot
+class Attachment
+{
+    name      : String key;
+    screenshot: String objectStorage;
+}
+
+// Without a key, bare objectStorage declares the key imageDigest
+class Thumbnail
+{
+    caption: String;
+    image  : String objectStorage;
+}

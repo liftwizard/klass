@@ -184,8 +184,10 @@ public class ReladomoObjectFileGenerator
 			.orElseGet(Lists.immutable::empty)
 			.collect(NamedElement::getName);
 
+		// objectStorage content has no column, so no attribute; its digest does
 		return klass
 			.getDataTypeProperties()
+			.reject(DataTypeProperty::isObjectStorage)
 			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()));
 	}
 

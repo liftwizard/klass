@@ -1,0 +1,1 @@
+alter table ATTACHMENT add constraint ATTACHMENT_PK primary key (name);

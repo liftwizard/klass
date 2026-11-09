@@ -122,6 +122,8 @@ public final class GraphQLFragmentSourceCodeGenerator
 		return dataTypeProperties
 			.reject(DataTypeProperty::isPrivate)
 			.reject((property) -> property.isForeignKey() && !property.isForeignKeyToSelf())
+			// objectStorage content isn't readable until it's fetched from object storage
+			.reject(DataTypeProperty::isObjectStorage)
 			.collectWith(GraphQLFragmentSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
 

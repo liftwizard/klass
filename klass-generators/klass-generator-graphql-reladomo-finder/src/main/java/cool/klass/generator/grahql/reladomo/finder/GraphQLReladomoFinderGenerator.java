@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import cool.klass.generator.perpackage.AbstractPerPackageGenerator;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 
 public class GraphQLReladomoFinderGenerator
@@ -84,7 +85,15 @@ public class GraphQLReladomoFinderGenerator
 			"    recursiveNotExists: _" +
 			classifierName +
 			"Finder\n" +
-			classifier.getProperties().collect(this::getSourceCode).makeString("") +
+			classifier
+				.getProperties()
+				// objectStorage content has no Reladomo attribute to find by
+				.reject(
+					(property) ->
+						property instanceof DataTypeProperty dataTypeProperty && dataTypeProperty.isObjectStorage()
+				)
+				.collect(this::getSourceCode)
+				.makeString("") +
 			"}\n" +
 			"\n"
 		);

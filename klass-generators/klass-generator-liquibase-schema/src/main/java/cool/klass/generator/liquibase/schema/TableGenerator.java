@@ -71,6 +71,7 @@ public final class TableGenerator
 	{
 		return getDataTypeProperties(klass)
 			.reject(DataTypeProperty::isDerived)
+			.reject(DataTypeProperty::isObjectStorage)
 			.reject(DataTypeProperty::isTemporalRange)
 			.collect((dataTypeProperty) -> getPropertySourceCode(dataTypeProperty, tableName))
 			.makeString("\n");
