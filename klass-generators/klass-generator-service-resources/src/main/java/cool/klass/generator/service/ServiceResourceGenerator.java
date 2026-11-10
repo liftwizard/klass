@@ -48,6 +48,7 @@ import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.api.service.url.Url;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.projection.write.WriteProjectionKlassAdapter;
+import cool.klass.model.reladomo.projection.ProjectionElementReladomoNode;
 import cool.klass.model.reladomo.projection.ReladomoProjectionConverter;
 import cool.klass.model.reladomo.projection.RootReladomoNode;
 import org.eclipse.collections.api.factory.Lists;
@@ -398,7 +399,9 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode =
+			service.getOrderBy().map(this::getOrderBysSourceCode).orElse("") +
+			this.getBypassCacheSourceCode(service, projectionReladomoNode);
 
 		// @formatter:off
 		// language=JAVA
@@ -965,7 +968,9 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode =
+			service.getOrderBy().map(this::getOrderBysSourceCode).orElse("") +
+			this.getBypassCacheSourceCode(service, rootReladomoNode);
 
 		// A delete with a projection responds with the deleted objects, and a delete without one responds with no content
 		// A system temporal class keeps the phased-out rows, so the resource reads them back after the delete
@@ -1211,7 +1216,9 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode =
+			service.getOrderBy().map(this::getOrderBysSourceCode).orElse("") +
+			this.getBypassCacheSourceCode(service, rootReladomoNode);
 
 		// A write with a projection responds with the written object, and a write without one responds with no content
 		Optional<Projection> responseProjection = service
@@ -1477,6 +1484,32 @@ public class ServiceResourceGenerator
 		return MessageFormat.format("        {0}List result = {0}Finder.findMany(queryOperation);\n", klassName);
 	}
 
+	// Reladomo's query cache cannot know when the view's rows change, so queries that sort, filter or deep fetch by aggregate properties bypass it
+	@Nonnull
+	private String getBypassCacheSourceCode(
+		@Nonnull Service service,
+		@Nonnull ProjectionElementReladomoNode projectionReladomoNode
+	)
+	{
+		boolean ordersByAggregateProperty = service
+			.getOrderBy()
+			.map(OrderBy::getOrderByMemberReferencePaths)
+			.orElseGet(Lists.immutable::empty)
+			.anySatisfy((each) -> each.getThisMemberReferencePath().getProperty().isAggregate());
+		var criteriaVisitor = new AggregatePropertyCriteriaVisitor();
+		service.getQueryCriteria().ifPresent((criteria) -> criteria.visit(criteriaVisitor));
+
+		if (
+			!ordersByAggregateProperty &&
+			!criteriaVisitor.readsAggregateProperty() &&
+			!projectionReladomoNode.readsAggregateProperty()
+		)
+		{
+			return "";
+		}
+		return "        result.setBypassCache(true);\n";
+	}
+
 	@Nonnull
 	private String getOrderBysSourceCode(@Nonnull OrderBy orderBy)
 	{
@@ -1531,7 +1564,13 @@ public class ServiceResourceGenerator
 		String superClassPathSourceCode = superClassPath
 			.collect((each) -> "." + UPPER_TO_LOWER_CAMEL.convert(each.getName()) + "SuperClass()")
 			.makeString("");
-		String result = String.format("%sFinder%s.%s()", klass.getName(), superClassPathSourceCode, property.getName());
+		String result = String.format(
+			"%sFinder%s%s.%s()",
+			klass.getName(),
+			superClassPathSourceCode,
+			OperationExpressionValueVisitor.getAggregatesString(property),
+			property.getName()
+		);
 		return result;
 	}
 

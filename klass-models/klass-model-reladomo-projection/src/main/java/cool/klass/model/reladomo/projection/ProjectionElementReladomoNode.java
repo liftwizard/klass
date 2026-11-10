@@ -17,6 +17,7 @@
 package cool.klass.model.reladomo.projection;
 
 import cool.klass.model.meta.domain.api.Classifier;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Type;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
@@ -60,14 +61,13 @@ public interface ProjectionElementReladomoNode
 
 	default ImmutableList<String> getDeepFetchStrings()
 	{
-		if (this.isLeaf())
-		{
-			return Lists.immutable.empty();
-		}
 		MutableList<String> result = Lists.mutable.empty();
-		MutableStack<String> stack = Stacks.mutable.empty();
-		this.getDeepFetchStrings(result, stack);
-		return result.toImmutable();
+		if (!this.isLeaf())
+		{
+			this.getDeepFetchStrings(result, Stacks.mutable.empty());
+		}
+		this.getAggregatesDeepFetchStrings(result, Stacks.mutable.empty());
+		return result.distinct().toImmutable();
 	}
 
 	private void getDeepFetchStrings(MutableList<String> result, MutableStack<String> stack)
@@ -94,6 +94,48 @@ public interface ProjectionElementReladomoNode
 			{
 				child.getDeepFetchStrings(result, stack);
 			}
+		}
+		stack.pop();
+	}
+
+	/**
+	 * {@return whether this node or a node below it, within the same root, reads an aggregate property}
+	 */
+	default boolean readsAggregateProperty()
+	{
+		if (this instanceof ProjectionDataTypePropertyReladomoNode dataTypePropertyNode)
+		{
+			return dataTypePropertyNode.getProperty().isAggregate();
+		}
+		return (
+			this.getRootReladomoNode() == null &&
+			this.getChildren().anySatisfy(ProjectionElementReladomoNode::readsAggregateProperty)
+		);
+	}
+
+	// Deep fetching the 'aggregates' relationship reads aggregate properties for a whole list in one query
+	private void getAggregatesDeepFetchStrings(MutableList<String> result, MutableStack<String> stack)
+	{
+		if (this instanceof ProjectionDataTypePropertyReladomoNode dataTypePropertyNode)
+		{
+			if (dataTypePropertyNode.getProperty().isAggregate())
+			{
+				result.add(
+					stack.toList().asReversed().makeString("") + "." + Klass.AGGREGATES_RELATIONSHIP_NAME + "()"
+				);
+			}
+			return;
+		}
+
+		if (this.getRootReladomoNode() != null)
+		{
+			return;
+		}
+
+		stack.push(this.getShortString());
+		for (ProjectionElementReladomoNode child : this.getChildren())
+		{
+			child.getAggregatesDeepFetchStrings(result, stack);
 		}
 		stack.pop();
 	}
