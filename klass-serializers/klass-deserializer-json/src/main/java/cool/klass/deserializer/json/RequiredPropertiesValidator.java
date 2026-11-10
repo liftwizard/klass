@@ -206,6 +206,10 @@ public class RequiredPropertiesValidator
 		{
 			this.handleIfPresent(dataTypeProperty, "derived", Severity.WARNING);
 		}
+		else if (dataTypeProperty.isAggregate())
+		{
+			this.handleIfPresent(dataTypeProperty, "aggregate", Severity.WARNING);
+		}
 		else if (dataTypeProperty.getType() == PrimitiveType.TEMPORAL_RANGE)
 		{
 			this.handleIfPresent(dataTypeProperty, "temporal range", Severity.ERROR);
@@ -224,6 +228,10 @@ public class RequiredPropertiesValidator
 		else if (dataTypeProperty.isDerived())
 		{
 			this.handleIfPresent(dataTypeProperty, "derived", Severity.WARNING);
+		}
+		else if (dataTypeProperty.isAggregate())
+		{
+			this.handleIfPresent(dataTypeProperty, "aggregate", Severity.WARNING);
 		}
 		else if (dataTypeProperty.isVersion())
 		{

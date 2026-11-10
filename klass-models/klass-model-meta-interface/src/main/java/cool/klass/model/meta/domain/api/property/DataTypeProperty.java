@@ -181,6 +181,26 @@ public interface DataTypeProperty
 		return this.getModifiers().anySatisfy(Modifier::isDerived);
 	}
 
+	/**
+	 * {@return whether the database computes this property, like {@code numberOfVotes: Long { count(this.votes) }}}
+	 */
+	default boolean isAggregate()
+	{
+		return this.getAggregation().isPresent();
+	}
+
+	@Override
+	default boolean isComputed()
+	{
+		return this.isDerived() || this.isAggregate();
+	}
+
+	@Nonnull
+	default Optional<Aggregation> getAggregation()
+	{
+		return Optional.empty();
+	}
+
 	default boolean isUserId()
 	{
 		return this.getModifiers().anySatisfy(Modifier::isUserId);

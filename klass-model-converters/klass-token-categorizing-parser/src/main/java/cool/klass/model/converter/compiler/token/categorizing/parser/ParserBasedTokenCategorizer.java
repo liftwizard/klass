@@ -322,7 +322,7 @@ public class ParserBasedTokenCategorizer
 	@Override
 	public void enterInterfaceHeader(InterfaceHeaderContext ctx)
 	{
-		this.put(ctx.KEYWORD_INTERFACE().getSymbol(), TokenCategory.KEYWORD_INTERFACE);
+		this.put(ctx.interfaceKeyword().getStart(), TokenCategory.KEYWORD_INTERFACE);
 		this.put(ctx.identifier().getStart(), TokenCategory.INTERFACE_NAME);
 	}
 

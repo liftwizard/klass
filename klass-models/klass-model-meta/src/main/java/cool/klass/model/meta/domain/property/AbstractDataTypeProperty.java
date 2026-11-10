@@ -28,6 +28,8 @@ import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.DataType.DataTypeGetter;
 import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
+import cool.klass.model.meta.domain.api.property.AggregateFunction;
+import cool.klass.model.meta.domain.api.property.Aggregation;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.validation.MaxLengthPropertyValidation;
@@ -77,6 +79,9 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 	private Optional<MaxPropertyValidation> maxPropertyValidation = Optional.empty();
 
 	private ImmutableList<PropertyValidation> propertyValidations;
+
+	@Nonnull
+	private Optional<Aggregation> aggregation = Optional.empty();
 
 	protected AbstractDataTypeProperty(
 		@Nonnull ParserRuleContext elementContext,
@@ -167,6 +172,22 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 			throw new IllegalStateException();
 		}
 		this.maxPropertyValidation = Objects.requireNonNull(maxPropertyValidations);
+	}
+
+	@Nonnull
+	@Override
+	public Optional<Aggregation> getAggregation()
+	{
+		return this.aggregation;
+	}
+
+	private void setAggregation(@Nonnull Optional<Aggregation> aggregation)
+	{
+		if (this.aggregation.isPresent())
+		{
+			throw new IllegalStateException();
+		}
+		this.aggregation = Objects.requireNonNull(aggregation);
 	}
 
 	private void setPropertyValidations(ImmutableList<PropertyValidation> propertyValidations)
@@ -269,6 +290,9 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 		private Optional<MaxPropertyValidationBuilder> maxPropertyValidationBuilder;
 		private ImmutableList<PropertyValidationBuilder<?>> propertyValidationBuilders;
 
+		@Nonnull
+		private Optional<AggregationBuilder> aggregationBuilder = Optional.empty();
+
 		protected DataTypePropertyBuilder(
 			@Nonnull ParserRuleContext elementContext,
 			@Nonnull Optional<ElementBuilder<?>> macroElement,
@@ -337,6 +361,11 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 			this.propertyValidationBuilders = Objects.requireNonNull(propertyValidationBuilders);
 		}
 
+		public void setAggregationBuilder(@Nonnull Optional<AggregationBuilder> aggregationBuilder)
+		{
+			this.aggregationBuilder = Objects.requireNonNull(aggregationBuilder);
+		}
+
 		public void setModifierBuilders(ImmutableList<ModifierBuilder> modifierBuilders)
 		{
 			this.modifierBuilders = modifierBuilders;
@@ -387,6 +416,26 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 			AbstractDataTypeProperty<T> property = this.getElement();
 			property.setKeysMatchingThisForeignKey(keysMatchingThisForeignKey.asUnmodifiable());
 			property.setForeignKeysMatchingThisKey(foreignKeysMatchingThisKey.asUnmodifiable());
+			property.setAggregation(
+				this.aggregationBuilder.map((builder) ->
+					new AggregationImpl(
+						property,
+						builder.function(),
+						builder.associationEndBuilder().getElement(),
+						builder
+							.aggregatedPropertyBuilder()
+							.<DataTypeProperty>map((propertyBuilder) -> propertyBuilder.getElement())
+					)
+				)
+			);
+		}
+
+		public record AggregationBuilder(
+			@Nonnull AggregateFunction function,
+			@Nonnull AssociationEndBuilder associationEndBuilder,
+			@Nonnull Optional<DataTypePropertyBuilder<?, ?, ?>> aggregatedPropertyBuilder
+		)
+		{
 		}
 	}
 }

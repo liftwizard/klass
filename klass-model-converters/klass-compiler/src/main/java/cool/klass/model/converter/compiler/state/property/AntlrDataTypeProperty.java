@@ -21,15 +21,18 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
+import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
+import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -40,15 +43,19 @@ import cool.klass.model.converter.compiler.state.property.validation.AntlrMinLen
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinPropertyValidation;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.PrimitiveType;
+import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder;
+import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder.AggregationBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.property.validation.AbstractPropertyValidation.PropertyValidationBuilder;
 import cool.klass.model.meta.domain.property.validation.MaxLengthPropertyValidationImpl.MaxLengthPropertyValidationBuilder;
 import cool.klass.model.meta.domain.property.validation.MaxPropertyValidationImpl.MaxPropertyValidationBuilder;
 import cool.klass.model.meta.domain.property.validation.MinLengthPropertyValidationImpl.MinLengthPropertyValidationBuilder;
 import cool.klass.model.meta.domain.property.validation.MinPropertyValidationImpl.MinPropertyValidationBuilder;
+import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import cool.klass.model.meta.grammar.KlassParser.MemberReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -222,6 +229,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		MutableList<AntlrDataTypeProperty<?>>
 	> foreignKeysMatchingThisKey = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
+	@Nullable
+	private AntlrAggregation aggregation;
+
 	protected AntlrDataTypeProperty(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
@@ -335,6 +345,20 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			.add(foreignKeyProperty);
 	}
 
+	public void enterAggregation(@Nonnull AntlrAggregation aggregation)
+	{
+		if (this.aggregation != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.aggregation = Objects.requireNonNull(aggregation);
+	}
+
+	public boolean hasAggregation()
+	{
+		return this.aggregation != null;
+	}
+
 	public void addMinLengthValidation(AntlrMinLengthPropertyValidation minLengthValidation)
 	{
 		this.validations.add(minLengthValidation);
@@ -446,6 +470,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			);
 
 		this.getElementBuilder().setForeignKeyBuildersMatchingThisKey(foreignKeysMatchingThisKey.asUnmodifiable());
+
+		Optional<AggregationBuilder> aggregationBuilder = Optional.ofNullable(this.aggregation).map(
+			AntlrAggregation::build
+		);
+		this.getElementBuilder().setAggregationBuilder(aggregationBuilder);
 	}
 
 	// </editor-fold>
@@ -471,6 +500,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
 		this.reportInferredModifiers(compilerAnnotationHolder);
+		this.reportInvalidAggregation(compilerAnnotationHolder);
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -526,6 +556,501 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				AnnotationSeverity.WARNING
 			);
 		}
+	}
+
+	private void reportInvalidAggregation(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.aggregation == null)
+		{
+			return;
+		}
+
+		boolean derived = this.isDerived();
+		for (AntlrModifier modifier : this.getModifiers())
+		{
+			// Reported through the declared modifier that implies it
+			if (modifier.hasMacro())
+			{
+				continue;
+			}
+
+			if (modifier.isDerived())
+			{
+				String message = String.format(
+					"Aggregate property '%s' may not have modifier 'derived'. The database computes its value, and 'derived' marks a property computed in application code.",
+					this.getName()
+				);
+				compilerAnnotationHolder.add(
+					"ERR_AGG_MOD",
+					message,
+					this,
+					Lists.immutable.with(modifier.getElementContext(), this.aggregation.getElementContext())
+				);
+				continue;
+			}
+
+			// Covered by reportDerivedPrivateProperty()
+			if (modifier.isPrivate() && derived)
+			{
+				continue;
+			}
+
+			String message = String.format(
+				"Aggregate property '%s' may not have modifier '%s'.",
+				this.getName(),
+				modifier.getKeyword()
+			);
+			String annotationCode = modifier.isPrivate() ? "ERR_AGG_PRI" : "ERR_AGG_MOD";
+			compilerAnnotationHolder.add(
+				annotationCode,
+				message,
+				this,
+				Lists.immutable.with(modifier.getElementContext(), this.aggregation.getElementContext())
+			);
+		}
+
+		for (AbstractAntlrPropertyValidation validation : this.validations)
+		{
+			String message = String.format(
+				"Aggregate property '%s' may not have validation '%s'. The database computes its value, so there is no input to validate.",
+				this.getName(),
+				validation.getKeywordToken().getText()
+			);
+			compilerAnnotationHolder.add(
+				"ERR_AGG_VLD",
+				message,
+				this,
+				Lists.immutable.with(validation.getElementContext(), this.aggregation.getElementContext())
+			);
+		}
+
+		AggregateFunction function = this.getAggregateFunction();
+		String functionName = function.getPrettyName();
+
+		// TODO: Support aggregate properties on interfaces
+		if (this.owningClassifier instanceof AntlrInterface owningInterface)
+		{
+			String message = String.format(
+				"Aggregate property '%s.%s' may not be declared on an interface. Declare it on each implementing class instead.",
+				owningInterface.getName(),
+				this.getName()
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_INT",
+				message,
+				this.aggregation.getElementContext(),
+				owningInterface,
+				owningInterface.getElementContext().interfaceHeader().interfaceKeyword()
+			);
+			return;
+		}
+
+		if (this.owningClassifier instanceof AntlrClass owningClass && owningClass.isTransient())
+		{
+			String message = String.format(
+				"Aggregate property '%s.%s' may not be declared on a transient class, which has no table for the database to compute it from.",
+				owningClass.getName(),
+				this.getName()
+			);
+			AntlrModifier transientModifier = owningClass.getModifierByName("transient");
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_TNS",
+				message,
+				this.aggregation.getElementContext(),
+				transientModifier,
+				transientModifier.getElementContext()
+			);
+		}
+
+		// TODO: Support aggregate properties on abstract classes
+		if (this.owningClassifier instanceof AntlrClass owningClass && owningClass.isAbstract())
+		{
+			String message = String.format(
+				"Aggregate property '%s.%s' may not be declared on an abstract class. Declare it on each concrete subclass instead.",
+				owningClass.getName(),
+				this.getName()
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_ABS",
+				message,
+				this.aggregation.getElementContext(),
+				owningClass,
+				owningClass.getElementContext().classHeader().abstractDeclaration()
+			);
+		}
+
+		this.reportInvalidAggregateOptionality(compilerAnnotationHolder, function);
+
+		AssociationEndReferenceContext associationEndReference = this.aggregation
+			.getElementContext()
+			.associationEndReference();
+		String associationEndName = associationEndReference.getText();
+		AntlrAssociationEnd associationEnd = this.aggregation.getAssociationEnd();
+		if (associationEnd == AntlrAssociationEnd.AMBIGUOUS)
+		{
+			// Covered by ERR_DUP_PRP
+			return;
+		}
+		if (associationEnd == AntlrAssociationEnd.NOT_FOUND)
+		{
+			this.owningClassifier.reportMemberNotFound(
+				compilerAnnotationHolder,
+				"ERR_AGG_END",
+				this,
+				associationEndReference
+			);
+			return;
+		}
+
+		if (!associationEnd.isToMany())
+		{
+			String message = String.format(
+				"Aggregation '%s' requires a to-many association end, but '%s.%s' has multiplicity %s.",
+				functionName,
+				this.owningClassifier.getName(),
+				associationEndName,
+				associationEnd.getMultiplicity().getMultiplicity().getPrettyName()
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_MUL",
+				message,
+				associationEndReference,
+				associationEnd,
+				associationEnd.getMultiplicity().getElementContext()
+			);
+			return;
+		}
+
+		// TODO: Support aggregations over relationships that filter rows
+		AntlrAssociation association = associationEnd.getOwningAssociation();
+		if (association.hasFilteredRelationship())
+		{
+			String message = String.format(
+				"Aggregations on reference properties require simple joins, but association end '%s.%s' has additional criteria other than foreign key equality.",
+				this.owningClassifier.getName(),
+				associationEndName
+			);
+			// TODO: Underline only the clauses that are not foreign key equality once the criteria can report them
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_FKY",
+				message,
+				associationEndReference,
+				association.getRelationship(),
+				association.getRelationship().getElementContext().criteriaExpression()
+			);
+		}
+		else if (!associationEnd.getOpposite().hasForeignKeys())
+		{
+			String message = String.format(
+				"Aggregations on reference properties require simple joins, but association end '%s.%s' is not joined by foreign key equality.",
+				this.owningClassifier.getName(),
+				associationEndName
+			);
+			compilerAnnotationHolder.add("ERR_AGG_FKY", message, this, associationEndReference);
+		}
+
+		MemberReferenceContext memberReference = this.aggregation.getElementContext().memberReference();
+		if (!function.aggregatesProperty())
+		{
+			if (memberReference != null)
+			{
+				String message = String.format(
+					"Aggregation '%s' takes a reference property, like '%s.%s', not a data type property of it. Remove '.%s', as in '%s(this.%s)'.",
+					functionName,
+					this.owningClassifier.getName(),
+					associationEndName,
+					memberReference.getText(),
+					functionName,
+					associationEndName
+				);
+				compilerAnnotationHolder.add("ERR_AGG_PTH", message, this, memberReference);
+			}
+			this.reportInvalidAggregateType(compilerAnnotationHolder, function, Optional.empty());
+			return;
+		}
+
+		if (memberReference == null)
+		{
+			String message = String.format(
+				"Aggregation '%s' takes a primitive property of a reference property, like '%s.%s'. Name it, as in '%s(this.%s.<property>)'.",
+				functionName,
+				this.owningClassifier.getName(),
+				associationEndName,
+				functionName,
+				associationEndName
+			);
+			compilerAnnotationHolder.add("ERR_AGG_PTH", message, this, associationEndReference);
+			return;
+		}
+
+		String aggregatedPropertyName = memberReference.getText();
+		AntlrClass aggregatedClass = associationEnd.getType();
+		AntlrDataTypeProperty<?> aggregatedProperty = aggregatedClass.getDataTypePropertyByName(aggregatedPropertyName);
+		if (aggregatedProperty == AntlrDataTypeProperty.AMBIGUOUS)
+		{
+			// Covered by ERR_DUP_PRP
+			return;
+		}
+		if (aggregatedProperty == AntlrEnumerationProperty.NOT_FOUND)
+		{
+			aggregatedClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_AGG_PRP", this, memberReference);
+			return;
+		}
+
+		if (aggregatedProperty.isDerived())
+		{
+			String message = String.format(
+				"Aggregation '%s' reads property '%s.%s' in the database, but that property is derived, so application code computes it and the database never stores it.",
+				functionName,
+				aggregatedClass.getName(),
+				aggregatedPropertyName
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_DRV",
+				message,
+				memberReference,
+				aggregatedProperty,
+				aggregatedProperty.getModifiers().detect(AntlrModifier::isDerived).getElementContext()
+			);
+			return;
+		}
+
+		// TODO: Support aggregations of aggregate properties
+		if (aggregatedProperty.hasAggregation())
+		{
+			String message = String.format(
+				"Aggregation '%s' reads property '%s.%s', but that property is an aggregate. Aggregations of aggregate properties are not supported yet.",
+				functionName,
+				aggregatedClass.getName(),
+				aggregatedPropertyName
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_NST",
+				message,
+				memberReference,
+				aggregatedProperty,
+				aggregatedProperty.aggregation.getElementContext()
+			);
+			return;
+		}
+
+		this.reportInvalidAggregateType(compilerAnnotationHolder, function, Optional.of(aggregatedProperty));
+	}
+
+	private void addAggregationError(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String message,
+		@Nonnull ParserRuleContext reference,
+		@Nonnull IAntlrElement referencedElement,
+		@Nonnull ParserRuleContext referencedContext
+	)
+	{
+		// TODO: Show the referenced element when it is declared in another file
+		if (!referencedElement.getCompilationUnit().equals(this.getCompilationUnit()))
+		{
+			compilerAnnotationHolder.add(annotationCode, message, this, reference);
+			return;
+		}
+
+		compilerAnnotationHolder.add(
+			annotationCode,
+			message,
+			this,
+			this.getSurroundingElements()
+				.newWith(referencedElement)
+				.newWithAll(referencedElement.getSurroundingElements())
+				.distinct(),
+			Lists.immutable.with(reference, referencedContext)
+		);
+	}
+
+	private void reportInvalidAggregateOptionality(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AggregateFunction function
+	)
+	{
+		if (function.isNullWhenEmpty() && !this.isOptional)
+		{
+			String message = String.format(
+				"Aggregation '%s' produces null when there are no rows, so property '%s' must be optional, as in '%s?'.",
+				function.getPrettyName(),
+				this.getName(),
+				this.getTypeName()
+			);
+			compilerAnnotationHolder.add(
+				"ERR_AGG_OPT",
+				message,
+				this,
+				Lists.immutable.with(
+					this.getTypeParserRuleContext(),
+					this.aggregation.getElementContext().aggregateFunction()
+				)
+			);
+		}
+		else if (!function.isNullWhenEmpty() && this.isOptional)
+		{
+			String message = String.format(
+				"Aggregation '%s' always produces a value, so property '%s' must be required, as in '%s'.",
+				function.getPrettyName(),
+				this.getName(),
+				this.getTypeName()
+			);
+			ParserRuleContext optionalMarker = this.getElementContext().getRuleContext(OptionalMarkerContext.class, 0);
+			compilerAnnotationHolder.add(
+				"ERR_AGG_OPT",
+				message,
+				this,
+				Lists.immutable.with(
+					this.getTypeParserRuleContext(),
+					optionalMarker,
+					this.aggregation.getElementContext().aggregateFunction()
+				)
+			);
+		}
+	}
+
+	private void reportInvalidAggregateType(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AggregateFunction function,
+		@Nonnull Optional<AntlrDataTypeProperty<?>> aggregatedProperty
+	)
+	{
+		Optional<PrimitiveType> aggregatedType = aggregatedProperty.flatMap(AntlrDataTypeProperty::getPrimitiveType);
+		if (aggregatedProperty.isPresent() && !AntlrDataTypeProperty.canAggregate(function, aggregatedType))
+		{
+			String message = String.format(
+				"Aggregation '%s' needs %s, but property '%s.%s' has type %s.",
+				function.getPrettyName(),
+				function == AggregateFunction.SUM || function == AggregateFunction.AVERAGE ?
+					"a number: Integer, Long, Float or Double" :
+					"an ordered type: a number, String, Instant or LocalDate",
+				aggregatedProperty.get().getOwningClassifier().getName(),
+				aggregatedProperty.get().getName(),
+				aggregatedProperty.get().getTypeName()
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_ARG",
+				message,
+				this.aggregation.getElementContext().memberReference(),
+				aggregatedProperty.get(),
+				aggregatedProperty.get().getTypeParserRuleContext()
+			);
+			return;
+		}
+
+		ImmutableList<PrimitiveType> expectedTypes = AntlrDataTypeProperty.getAggregateTypes(function, aggregatedType);
+		Optional<PrimitiveType> actualType = this.getPrimitiveType();
+		if (actualType.isPresent() && expectedTypes.contains(actualType.get()))
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Aggregation '%s' produces %s, so property '%s' must have type %s, but its type is %s.",
+			function.getPrettyName(),
+			expectedTypes.size() == 1 ? "a " + expectedTypes.getOnly().getPrettyName() : "a number",
+			this.getName(),
+			expectedTypes.collect(PrimitiveType::getPrettyName).makeString(" or "),
+			this.getTypeName()
+		);
+		aggregatedProperty
+			.filter((ignored) -> function != AggregateFunction.AVERAGE)
+			.ifPresentOrElse(
+				(property) ->
+					this.addAggregationError(
+						compilerAnnotationHolder,
+						"ERR_AGG_TYP",
+						String.format(
+							function == AggregateFunction.SUM ?
+								"Aggregation 'sum' of '%1$s.%2$s', which has type %3$s, produces a %4$s, so property '%5$s' must have type %4$s, but its type is %6$s." :
+								"Aggregation '%7$s' produces the type of the property it reads, and '%1$s.%2$s' has type %3$s, so property '%5$s' must have type %4$s, but its type is %6$s.",
+							property.getOwningClassifier().getName(),
+							property.getName(),
+							property.getTypeName(),
+							expectedTypes.getOnly().getPrettyName(),
+							this.getName(),
+							this.getTypeName(),
+							function.getPrettyName()
+						),
+						this.getTypeParserRuleContext(),
+						property,
+						property.getTypeParserRuleContext()
+					),
+				() ->
+					compilerAnnotationHolder.add(
+						"ERR_AGG_TYP",
+						message,
+						this,
+						Lists.immutable.with(
+							this.getTypeParserRuleContext(),
+							this.aggregation.getElementContext().aggregateFunction()
+						)
+					)
+			);
+	}
+
+	private static boolean canAggregate(
+		@Nonnull AggregateFunction function,
+		@Nonnull Optional<PrimitiveType> aggregatedType
+	)
+	{
+		return aggregatedType
+			.filter(
+				(type) ->
+					switch (function)
+					{
+						case SUM, AVERAGE -> type.isNumeric();
+						case MIN, MAX -> type.isNumeric() ||
+							type == PrimitiveType.STRING ||
+							type == PrimitiveType.INSTANT ||
+							type == PrimitiveType.LOCAL_DATE;
+						case COUNT, EXISTS, NOT_EXISTS -> throw new AssertionError(function);
+					}
+			)
+			.isPresent();
+	}
+
+	@Nonnull
+	private static ImmutableList<PrimitiveType> getAggregateTypes(
+		@Nonnull AggregateFunction function,
+		@Nonnull Optional<PrimitiveType> aggregatedType
+	)
+	{
+		return switch (function)
+		{
+			case COUNT -> Lists.immutable.with(PrimitiveType.INTEGER, PrimitiveType.LONG);
+			case EXISTS, NOT_EXISTS -> Lists.immutable.with(PrimitiveType.BOOLEAN);
+			case AVERAGE -> Lists.immutable.with(PrimitiveType.DOUBLE);
+			// A sum overflows the type of the values it adds long before one value does
+			case SUM -> Lists.immutable.with(
+				aggregatedType
+					.filter((type) -> type == PrimitiveType.FLOAT || type == PrimitiveType.DOUBLE)
+					.map((type) -> PrimitiveType.DOUBLE)
+					.orElse(PrimitiveType.LONG)
+			);
+			case MIN, MAX -> Lists.immutable.with(aggregatedType.orElseThrow());
+		};
+	}
+
+	@Nonnull
+	public AggregateFunction getAggregateFunction()
+	{
+		return this.aggregation.getFunction();
+	}
+
+	@Nonnull
+	protected Optional<PrimitiveType> getPrimitiveType()
+	{
+		return Optional.empty();
 	}
 
 	private void reportDuplicateValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
