@@ -434,7 +434,7 @@ public class ReladomoDataStore
 		}
 
 		// TODO: Code generate accessors to avoid reflection
-		if (dataTypeProperty.isDerived())
+		if (dataTypeProperty.isComputed())
 		{
 			return this.getPropertyReflectively(persistentInstance, dataTypeProperty);
 		}
@@ -583,6 +583,11 @@ public class ReladomoDataStore
 		if (dataTypeProperty.isDerived())
 		{
 			String detailMessage = "May not set derived property: " + dataTypeProperty;
+			throw new AssertionError(detailMessage);
+		}
+		if (dataTypeProperty.isAggregate())
+		{
+			String detailMessage = "May not set aggregate property: " + dataTypeProperty;
 			throw new AssertionError(detailMessage);
 		}
 
