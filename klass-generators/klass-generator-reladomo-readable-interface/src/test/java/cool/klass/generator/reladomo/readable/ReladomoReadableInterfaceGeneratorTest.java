@@ -82,6 +82,12 @@ class ReladomoReadableInterfaceGeneratorTest
 
 			String resourceClassPathLocation = this.getClass().getSimpleName() + ".smokeTest.java";
 			this.fileMatchExtension.assertFileContents(resourceClassPathLocation, javaSourceCode);
+
+			Klass aggregateKlass = domainModel.getClassByName("ClassWithAggregateProperty");
+			this.fileMatchExtension.assertFileContents(
+				this.getClass().getSimpleName() + ".smokeTest.ClassWithAggregateProperty.java",
+				generator.getSourceCode(aggregateKlass)
+			);
 		}
 	}
 }
