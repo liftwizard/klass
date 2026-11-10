@@ -22,12 +22,14 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.Enumeration;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.Type;
 import cool.klass.model.meta.domain.api.parameter.Parameter;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.value.ExpressionValueVisitor;
 import cool.klass.model.meta.domain.api.value.ParameterReference;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
@@ -46,6 +48,8 @@ import org.eclipse.collections.api.list.ImmutableList;
 public class OperationExpressionValueVisitor
 	implements ExpressionValueVisitor
 {
+	static final String AGGREGATES_SOURCE_CODE = "." + Klass.AGGREGATES_RELATIONSHIP_NAME + "()";
+
 	private final String finderName;
 	private final StringBuilder stringBuilder;
 
@@ -69,9 +73,10 @@ public class OperationExpressionValueVisitor
 				.makeString(".");
 
 		String attribute = String.format(
-			"%sFinder%s.%s()",
+			"%sFinder%s%s.%s()",
 			typeMemberExpressionValue.getKlass().getName(),
 			associationEndsString,
+			OperationExpressionValueVisitor.getAggregatesString(typeMemberExpressionValue.getProperty()),
 			typeMemberExpressionValue.getProperty().getName()
 		);
 		this.stringBuilder.append(attribute);
@@ -91,12 +96,19 @@ public class OperationExpressionValueVisitor
 				.makeString(".");
 
 		String attribute = String.format(
-			"%s%s.%s()",
+			"%s%s%s.%s()",
 			this.finderName,
 			associationEndsString,
+			OperationExpressionValueVisitor.getAggregatesString(thisMemberExpressionValue.getProperty()),
 			thisMemberExpressionValue.getProperty().getName()
 		);
 		this.stringBuilder.append(attribute);
+	}
+
+	// Aggregate properties are attributes of the read-only object that maps to the view of aggregate properties
+	static String getAggregatesString(@Nonnull DataTypeProperty property)
+	{
+		return property.getAggregation().isPresent() ? AGGREGATES_SOURCE_CODE : "";
 	}
 
 	@Override

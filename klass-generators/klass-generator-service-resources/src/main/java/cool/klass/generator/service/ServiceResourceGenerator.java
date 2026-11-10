@@ -396,7 +396,9 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode =
+			service.getOrderBy().map(this::getOrderBysSourceCode).orElse("") +
+			this.getBypassCacheSourceCode(service, queryOperationSourceCode, deepFetchStrings);
 
 		// @formatter:off
 		// language=JAVA
@@ -922,7 +924,9 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode =
+			service.getOrderBy().map(this::getOrderBysSourceCode).orElse("") +
+			this.getBypassCacheSourceCode(service, queryOperationSourceCode, deepFetchStrings);
 
 		// @formatter:off
 		// language=JAVA
@@ -1074,7 +1078,9 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode =
+			service.getOrderBy().map(this::getOrderBysSourceCode).orElse("") +
+			this.getBypassCacheSourceCode(service, queryOperationSourceCode, deepFetchStrings);
 
 		// @formatter:off
 		// language=JAVA
@@ -1309,6 +1315,36 @@ public class ServiceResourceGenerator
 		return MessageFormat.format("        {0}List result = {0}Finder.findMany(queryOperation);\n", klassName);
 	}
 
+	// Aggregate properties are computed by a view over other tables.
+	// Reladomo's query cache does not know when those tables change, so queries that sort, filter, or deep fetch by them always go to the database.
+	// Deep fetches use the bypass cache setting of the list.
+	@Nonnull
+	private String getBypassCacheSourceCode(
+		@Nonnull Service service,
+		@Nonnull String queryOperationSourceCode,
+		@Nonnull ImmutableList<String> deepFetchStrings
+	)
+	{
+		boolean ordersByAggregateProperty = service
+			.getOrderBy()
+			.map(OrderBy::getOrderByMemberReferencePaths)
+			.orElseGet(Lists.immutable::empty)
+			.anySatisfy((each) -> each.getThisMemberReferencePath().getProperty().getAggregation().isPresent());
+		boolean filtersByAggregateProperty = queryOperationSourceCode.contains(
+			OperationExpressionValueVisitor.AGGREGATES_SOURCE_CODE + "."
+		);
+		boolean fetchesAggregateProperty = deepFetchStrings.anySatisfyWith(
+			String::endsWith,
+			OperationExpressionValueVisitor.AGGREGATES_SOURCE_CODE
+		);
+
+		if (!ordersByAggregateProperty && !filtersByAggregateProperty && !fetchesAggregateProperty)
+		{
+			return "";
+		}
+		return "        result.setBypassCache(true);\n";
+	}
+
 	@Nonnull
 	private String getOrderBysSourceCode(@Nonnull OrderBy orderBy)
 	{
@@ -1363,7 +1399,13 @@ public class ServiceResourceGenerator
 		String superClassPathSourceCode = superClassPath
 			.collect((each) -> "." + UPPER_TO_LOWER_CAMEL.convert(each.getName()) + "SuperClass()")
 			.makeString("");
-		String result = String.format("%sFinder%s.%s()", klass.getName(), superClassPathSourceCode, property.getName());
+		String result = String.format(
+			"%sFinder%s%s.%s()",
+			klass.getName(),
+			superClassPathSourceCode,
+			OperationExpressionValueVisitor.getAggregatesString(property),
+			property.getName()
+		);
 		return result;
 	}
 
