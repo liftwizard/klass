@@ -46,7 +46,22 @@ class ServiceResourceGeneratorTest
 	@Test
 	void stackOverflow()
 	{
-		String sourceCodeText = FileSlurper.slurp("/com/stackoverflow/stackoverflow.klass", this.getClass());
+		this.assertServiceGroups("/com/stackoverflow/stackoverflow.klass", "StackOverflow", "com.stackoverflow");
+	}
+
+	@Test
+	void aggregates()
+	{
+		this.assertServiceGroups(
+			this.getClass().getSimpleName() + ".aggregates.klass",
+			"Aggregates",
+			"cool.klass.generator.service.test"
+		);
+	}
+
+	private void assertServiceGroups(String klassResourceName, String applicationName, String rootPackageName)
+	{
+		String sourceCodeText = FileSlurper.slurp(klassResourceName, this.getClass());
 
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
 			0,
@@ -75,11 +90,7 @@ class ServiceResourceGeneratorTest
 			DomainModelWithSourceCode domainModel = compilationResult.domainModelWithSourceCode().get();
 			assertThat(domainModel).isNotNull();
 
-			var serviceResourceGenerator = new ServiceResourceGenerator(
-				domainModel,
-				"StackOverflow",
-				"com.stackoverflow"
-			);
+			var serviceResourceGenerator = new ServiceResourceGenerator(domainModel, applicationName, rootPackageName);
 
 			ImmutableList<ServiceGroup> serviceGroups = domainModel.getServiceGroups();
 			for (ServiceGroup serviceGroup : serviceGroups)
