@@ -22,3 +22,46 @@ class ClassWithDerivedProperty
     derivedOptionalInstant     : Instant   ? derived;
     derivedOptionalLocalDate   : LocalDate ? derived;
 }
+
+class Question
+    systemTemporal
+{
+    id: Long key;
+    numberOfVotes: Long { count(this.votes) }
+    numberOfTags: Integer { count(this.tags) }
+    hasVotes: Boolean { exists(this.votes) }
+    hasNoTags: Boolean { notExists(this.tags) }
+    totalScore: Long { sum(this.votes.score) }
+    totalWeight: Double { sum(this.tags.weight) }
+    averageScore: Double? { average(this.votes.score) }
+    lowestScore: Long? { min(this.votes.score) }
+    highestScore: Long? { max(this.votes.score) }
+    firstTagName: String? { min(this.tags.name) }
+}
+
+class QuestionVote
+    systemTemporal
+{
+    questionId: Long key;
+    userId: String key;
+    score: Long;
+}
+
+class QuestionTag
+{
+    questionId: Long key;
+    name: String key;
+    weight: Double;
+}
+
+association QuestionHasVotes
+{
+    question: Question[1..1];
+    votes: QuestionVote[0..*];
+}
+
+association QuestionHasTags
+{
+    question: Question[1..1];
+    tags: QuestionTag[0..*];
+}

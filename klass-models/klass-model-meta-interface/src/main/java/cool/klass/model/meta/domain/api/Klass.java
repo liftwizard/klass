@@ -67,6 +67,15 @@ public interface Klass
 
 	ImmutableList<AssociationEnd> getAssociationEnds();
 
+	/**
+	 * The aggregate properties declared on this class, which the database computes, like {@code numberOfVotes: Long { count(this.votes) }}.
+	 */
+	@Nonnull
+	default ImmutableList<DataTypeProperty> getAggregateProperties()
+	{
+		return this.getDeclaredDataTypeProperties().select((each) -> each.getAggregation().isPresent());
+	}
+
 	@Nonnull
 	Optional<AssociationEnd> findAssociationEndByName(String name);
 

@@ -1,0 +1,17 @@
+drop view if exists QUESTION_AGGREGATES;
+
+create view QUESTION_AGGREGATES as
+select
+    t.id,
+    (select count(*) from QUESTION_VOTE c where c.question_id = t.id and c.system_to = timestamp '9999-12-01 23:59:00') as number_of_votes,
+    cast((select count(*) from QUESTION_TAG c where c.question_id = t.id) as integer) as number_of_tags,
+    (select count(*) > 0 from QUESTION_VOTE c where c.question_id = t.id and c.system_to = timestamp '9999-12-01 23:59:00') as has_votes,
+    (select count(*) = 0 from QUESTION_TAG c where c.question_id = t.id) as has_no_tags,
+    cast(coalesce((select sum(c.score) from QUESTION_VOTE c where c.question_id = t.id and c.system_to = timestamp '9999-12-01 23:59:00'), 0) as bigint) as total_score,
+    cast(coalesce((select sum(c.weight) from QUESTION_TAG c where c.question_id = t.id), 0) as double precision) as total_weight,
+    (select avg(cast(c.score as double precision)) from QUESTION_VOTE c where c.question_id = t.id and c.system_to = timestamp '9999-12-01 23:59:00') as average_score,
+    (select min(c.score) from QUESTION_VOTE c where c.question_id = t.id and c.system_to = timestamp '9999-12-01 23:59:00') as lowest_score,
+    (select max(c.score) from QUESTION_VOTE c where c.question_id = t.id and c.system_to = timestamp '9999-12-01 23:59:00') as highest_score,
+    (select min(c.name) from QUESTION_TAG c where c.question_id = t.id) as first_tag_name
+from QUESTION t
+where t.system_to = timestamp '9999-12-01 23:59:00';
