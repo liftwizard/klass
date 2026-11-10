@@ -1,0 +1,274 @@
+package cool.klass.model.converter.compiler.annotation.property
+
+class Question
+{
+    id: Long key;
+    markedDerived: Long derived { count(this.votes) }
+    wrongType: String { count(this.votes) }
+    optional: Long? { count(this.votes) }
+    missingEnd: Long { count(this.missing) }
+}
+
+class Vote
+{
+    questionId: Long key;
+    toOne: Long { count(this.question) }
+}
+
+association QuestionHasVotes
+{
+    question: Question[1..1];
+    votes: Vote[0..*];
+}
+
+class TransientQuestion
+    transient
+{
+    id: Long key;
+    numberOfVotes: Long { count(this.votes) }
+}
+
+class TransientQuestionVote
+    transient
+{
+    transientQuestionId: Long key;
+}
+
+association TransientQuestionHasVotes
+{
+    question: TransientQuestion[1..1];
+    votes: TransientQuestionVote[0..*];
+}
+
+class AbstractQuestion abstract
+{
+    id: Long key;
+    numberOfVotes: Long { count(this.votes) }
+}
+
+class AbstractQuestionVote
+{
+    abstractQuestionId: Long key;
+}
+
+association AbstractQuestionHasVotes
+{
+    question: AbstractQuestion[1..1];
+    votes: AbstractQuestionVote[0..*];
+}
+
+class Poll
+{
+    id: Long key;
+    numberOfUpVotes: Long { count(this.upVotes) }
+}
+
+class PollVote
+{
+    pollId: Long key;
+    direction: String;
+}
+
+association PollHasUpVotes
+{
+    poll: Poll[1..1];
+    upVotes: PollVote[0..*];
+
+    relationship this.id == PollVote.pollId && PollVote.direction == "up"
+}
+
+class PrivateQuestion
+{
+    id: Long key;
+    numberOfVotes: Long private { count(this.votes) }
+}
+
+class PrivateQuestionVote
+{
+    privateQuestionId: Long key;
+}
+
+association PrivateQuestionHasVotes
+{
+    question: PrivateQuestion[1..1];
+    votes: PrivateQuestionVote[0..*];
+}
+
+enumeration Grade
+{
+    GOLD,
+    SILVER,
+}
+
+class Scoreboard
+{
+    id: Long key;
+    countWithProperty: Long { count(this.scores.points) }
+    sumWithoutProperty: Long { sum(this.scores) }
+    missingProperty: Long { sum(this.scores.missing) }
+    derivedProperty: Long { sum(this.scores.doubledPoints) }
+    sumOfString: String { sum(this.scores.label) }
+    maxOfBoolean: Boolean? { max(this.scores.counted) }
+    existsAsLong: Long { exists(this.scores) }
+    averageAsLong: Long? { average(this.scores.points) }
+    sumWrongType: Integer { sum(this.scores.points) }
+    requiredMin: Long { min(this.scores.points) }
+    optionalSum: Long? { sum(this.scores.points) }
+    countAsEnumeration: Grade { count(this.scores) }
+    maxOfEnumeration: Grade? { max(this.scores.grade) }
+}
+
+class Score
+{
+    scoreboardId: Long key;
+    name: String key;
+    points: Long;
+    label: String;
+    counted: Boolean;
+    doubledPoints: Long derived;
+    grade: Grade;
+}
+
+association ScoreboardHasScores
+{
+    scoreboard: Scoreboard[1..1];
+    scores: Score[0..*];
+}
+
+class League
+{
+    id: Long key;
+    numberOfPlayers: Long { sum(this.teams.numberOfPlayers) }
+}
+
+class Team
+{
+    leagueId: Long key;
+    name: String key;
+    numberOfPlayers: Long { count(this.players) }
+}
+
+association LeagueHasTeams
+{
+    league: League[1..1];
+    teams: Team[0..*];
+}
+
+class Player
+{
+    leagueId: Long key;
+    teamName: String key;
+    userId: String key;
+}
+
+association TeamHasPlayers
+{
+    team: Team[1..1];
+    players: Player[0..*];
+
+    relationship this.leagueId == Player.leagueId && this.name == Player.teamName
+}
+
+interface Countable
+{
+    numberOfVotes: Long { count(this.votes) }
+}
+
+class DuplicateEndQuestion
+{
+    id: Long key;
+    numberOfVotes: Long { count(this.votes) }
+}
+
+class DuplicateEndVote
+{
+    duplicateEndQuestionId: Long key;
+    userId: String key;
+}
+
+association DuplicateEndQuestionHasVotes
+{
+    question: DuplicateEndQuestion[1..1];
+    votes: DuplicateEndVote[0..*];
+}
+
+association DuplicateEndQuestionHasMoreVotes
+{
+    otherQuestion: DuplicateEndQuestion[1..1];
+    votes: DuplicateEndVote[0..*];
+}
+
+class DuplicatePropertyScoreboard
+{
+    id: Long key;
+    totalPoints: Long { sum(this.scores.points) }
+}
+
+class DuplicatePropertyScore
+{
+    duplicatePropertyScoreboardId: Long key;
+    name: String key;
+    points: Long;
+    points: Long;
+}
+
+association DuplicatePropertyScoreboardHasScores
+{
+    scoreboard: DuplicatePropertyScoreboard[1..1];
+    scores: DuplicatePropertyScore[0..*];
+}
+
+class ModifiedScoreboard
+{
+    id: Long key;
+    keyCount: Long key { count(this.scores) }
+    systemCount: Long system { count(this.scores) }
+    validCount: Long valid { count(this.scores) }
+    createdById: String? createdBy { max(this.scores.name) }
+    firstScoredOn: Instant? createdOn { max(this.scores.scoredOn) }
+    lastUpdatedById: String? lastUpdatedBy { max(this.scores.name) }
+    userIdName: String? userId { max(this.scores.name) }
+    fromCount: Long from { count(this.scores) }
+    toCount: Long to { count(this.scores) }
+    versionCount: Long version { count(this.scores) }
+    finalCount: Long final { count(this.scores) }
+    minLengthName: String? minLength(1) { max(this.scores.name) }
+    maxLengthName: String? maxLength(10) { max(this.scores.name) }
+    minCount: Long min(1) { count(this.scores) }
+    maxCount: Long max(10) { count(this.scores) }
+}
+
+class ModifiedScore
+{
+    modifiedScoreboardId: Long key;
+    name: String key;
+    scoredOn: Instant;
+}
+
+association ModifiedScoreboardHasScores
+{
+    scoreboard: ModifiedScoreboard[1..1];
+    scores: ModifiedScore[0..*];
+
+    relationship this.id == ModifiedScore.modifiedScoreboardId
+}
+
+class IdScoreboard
+{
+    id: Long key id;
+    idCount: Long key id { count(this.scores) }
+}
+
+class IdScore
+{
+    idScoreboardId: Long key;
+    name: String key;
+}
+
+association IdScoreboardHasScores
+{
+    scoreboard: IdScoreboard[1..1];
+    scores: IdScore[0..*];
+
+    relationship this.id == IdScore.idScoreboardId
+}

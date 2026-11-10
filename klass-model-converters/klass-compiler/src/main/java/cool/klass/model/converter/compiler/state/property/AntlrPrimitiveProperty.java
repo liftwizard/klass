@@ -105,6 +105,7 @@ public class AntlrPrimitiveProperty
 		this.elementBuilder.setModifierBuilders(modifiers);
 
 		this.buildValidations();
+		this.buildAggregation();
 
 		return this.elementBuilder;
 	}
@@ -233,6 +234,13 @@ public class AntlrPrimitiveProperty
 				compilerAnnotationHolder.add("ERR_OVR_IDP", message, this);
 			}
 		}
+	}
+
+	@Nonnull
+	@Override
+	protected Optional<PrimitiveType> getPrimitiveType()
+	{
+		return Optional.of(this.antlrPrimitiveType.getPrimitiveType());
 	}
 
 	private void reportInvalidTemporalMultiplicity(CompilerAnnotationHolder compilerAnnotationHolder)

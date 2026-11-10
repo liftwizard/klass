@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_TMP_SYS[m ════════════════════════════════════════
+[31mError: Property 'ModifiedScoreboard.fromCount: Long from' with temporal modifier(s) [from] must be marked as 'system' or 'valid'.[m
+
+At (InvalidAggregationErrorTest.klass:231:21)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m221║ [35mclass [39mModifiedScoreboard
+[39m222║ [36m{
+[39m231║     [39mfromCount[36m: [35mLong [32mfrom [36m{ [35mcount[36m([32mthis[36m.[39mscores[36m) [36m}
+[39m   ║ [31m                    ^^^^
+[39m239║ [36m}
+[m
+[36mLocation:  [mInvalidAggregationErrorTest.klass:231:21[m
+[36mFile:      [mInvalidAggregationErrorTest.klass[m
+[36mLine:      [m231[m
+[36mCharacter: [m21
+═════════════════════════════════════════════════════════════════════════════════════════════
