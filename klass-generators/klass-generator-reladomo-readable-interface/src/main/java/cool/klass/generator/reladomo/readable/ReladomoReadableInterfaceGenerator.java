@@ -126,11 +126,24 @@ public class ReladomoReadableInterfaceGenerator
 		String propertyName = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, property.getName());
 		PrimitiveType primitiveType = property.getType();
 		String javaReturnType = property.isComputed() ?
-			primitiveType.getPrimitiveJavaClass().getSimpleName() :
+			ReladomoReadableInterfaceGenerator.getComputedJavaType(property) :
 			PrimitiveToReladomoTypeVisitor.getJavaType(primitiveType);
 		String prefix = primitiveType == PrimitiveType.BOOLEAN ? "is" : "get";
 
 		return String.format("%s%s    %s %s%s();%n", comment, nonNull, javaReturnType, prefix, propertyName);
+	}
+
+	/**
+	 * {@return the getter's type for a computed property: an optional aggregate property, like {@code min}, is boxed because it is null when there are no rows}
+	 */
+	private static String getComputedJavaType(PrimitiveProperty property)
+	{
+		PrimitiveType primitiveType = property.getType();
+		Class<?> javaClass =
+			property.isAggregate() && !property.isRequired() ?
+				primitiveType.getJavaClass() :
+				primitiveType.getPrimitiveJavaClass();
+		return javaClass.getSimpleName();
 	}
 
 	private void printStringToFile(@Nonnull Path path, String contents)

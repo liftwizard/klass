@@ -22,3 +22,29 @@ class ClassWithDerivedProperty
     derivedOptionalInstant     : Instant   ? derived;
     derivedOptionalLocalDate   : LocalDate ? derived;
 }
+
+class ClassWithAggregateProperty
+{
+    key                        : String key;
+
+    aggregateCount             : Long      { count(this.items) }
+    aggregateExists            : Boolean   { exists(this.items) }
+    aggregateSum               : Long      { sum(this.items.quantity) }
+    aggregateAverage           : Double    ? { average(this.items.quantity) }
+    aggregateMinimumName       : String    ? { min(this.items.name) }
+    aggregateMaximumAddedOn    : Instant   ? { max(this.items.addedOn) }
+}
+
+class Item
+{
+    classWithAggregatePropertyKey: String key;
+    name                       : String key;
+    quantity                   : Long;
+    addedOn                    : Instant;
+}
+
+association ClassWithAggregatePropertyHasItems
+{
+    classWithAggregateProperty: ClassWithAggregateProperty[1..1];
+    items: Item[0..*];
+}
