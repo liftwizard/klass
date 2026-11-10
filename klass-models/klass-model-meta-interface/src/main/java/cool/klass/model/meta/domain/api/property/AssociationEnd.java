@@ -16,10 +16,14 @@
 
 package cool.klass.model.meta.domain.api.property;
 
+import java.util.LinkedHashMap;
+
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
+import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public interface AssociationEnd
 	extends ReferenceProperty
@@ -81,4 +85,15 @@ public interface AssociationEnd
 	 * Returns whether the class that owns this end holds the foreign key for the association.
 	 */
 	boolean holdsForeignKey();
+
+	/**
+	 * {@return the foreign keys that the class owning this end holds for the association, mapped to the keys of this end's type}
+	 */
+	@Nonnull
+	default OrderedMap<DataTypeProperty, DataTypeProperty> getForeignKeys()
+	{
+		return this.getOwningClassifier()
+			.getForeignKeys()
+			.getIfAbsent(this, () -> OrderedMapAdapter.adapt(new LinkedHashMap<>()));
+	}
 }
