@@ -65,6 +65,13 @@ public class RelationalSchemaGenerator
 				Optional<String> sourceCode = FkGenerator.getFk(klass);
 				sourceCode.ifPresent((s) -> this.writeFile(fkOutputPath, s));
 			}
+
+			Path viewOutputPath = parentPath.resolve(ViewGenerator.getViewName(klass) + ".view");
+			if (!viewOutputPath.toFile().exists())
+			{
+				Optional<String> sourceCode = ViewGenerator.getView(klass);
+				sourceCode.ifPresent((s) -> this.writeFile(viewOutputPath, s));
+			}
 		}
 	}
 }

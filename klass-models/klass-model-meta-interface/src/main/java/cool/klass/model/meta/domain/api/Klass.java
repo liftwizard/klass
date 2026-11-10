@@ -68,6 +68,12 @@ public interface Klass
 	ImmutableList<AssociationEnd> getAssociationEnds();
 
 	@Nonnull
+	default ImmutableList<DataTypeProperty> getAggregateProperties()
+	{
+		return this.getDeclaredDataTypeProperties().select(DataTypeProperty::isAggregate);
+	}
+
+	@Nonnull
 	Optional<AssociationEnd> findAssociationEndByName(String name);
 
 	@Nonnull
