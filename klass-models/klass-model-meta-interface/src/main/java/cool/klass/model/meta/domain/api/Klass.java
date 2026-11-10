@@ -33,6 +33,8 @@ import org.eclipse.collections.api.list.ImmutableList;
 public interface Klass
 	extends Classifier
 {
+	String AGGREGATES_RELATIONSHIP_NAME = "aggregates";
+
 	@Override
 	default void visit(TopLevelElementVisitor visitor)
 	{
@@ -71,6 +73,15 @@ public interface Klass
 	default ImmutableList<DataTypeProperty> getAggregateProperties()
 	{
 		return this.getDeclaredDataTypeProperties().select(DataTypeProperty::isAggregate);
+	}
+
+	/**
+	 * {@return the name of the read-only object that maps to the view of this class's aggregate properties}
+	 */
+	@Nonnull
+	default String getAggregatesObjectName()
+	{
+		return this.getName() + "Aggregates";
 	}
 
 	@Nonnull
