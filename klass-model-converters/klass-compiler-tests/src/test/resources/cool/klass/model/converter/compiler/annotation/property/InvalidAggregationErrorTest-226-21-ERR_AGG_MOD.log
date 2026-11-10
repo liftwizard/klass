@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_AGG_MOD[m ════════════════════════════════════════
+[31mError: Aggregate property 'validCount' may not be 'valid'. Remove the 'valid' modifier.[m
+
+At (InvalidAggregationErrorTest.klass:226:22)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m221║ [35mclass [39mModifiedScoreboard
+[39m222║ [36m{
+[39m226║     [39mvalidCount[36m: [35mLong [32mvalid [36m{ [35mcount[36m([32mthis[36m.[39mscores[36m) [36m}
+[39m   ║ [31m                     ^^^^^
+[39m239║ [36m}
+[m
+[36mLocation:  [mInvalidAggregationErrorTest.klass:226:22[m
+[36mFile:      [mInvalidAggregationErrorTest.klass[m
+[36mLine:      [m226[m
+[36mCharacter: [m22
+═════════════════════════════════════════════════════════════════════════════════════════════
