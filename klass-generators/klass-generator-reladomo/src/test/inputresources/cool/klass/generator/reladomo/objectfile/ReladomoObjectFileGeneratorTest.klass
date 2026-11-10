@@ -1,0 +1,38 @@
+package cool.klass.generator.reladomo.objectfile
+
+class Question
+    systemTemporal
+{
+    id: Long key;
+    title: String;
+    numberOfVotes: Long { count(this.votes) }
+    hasVotes: Boolean { exists(this.votes) }
+    totalScore: Long { sum(this.votes.score) }
+    averageScore: Double? { average(this.votes.score) }
+    firstVoterId: String? { min(this.votes.userId) }
+    lastVotedOn: Instant? { max(this.votes.votedOn) }
+    numberOfVotesInteger: Integer { count(this.votes) }
+    hasNoVotes: Boolean { notExists(this.votes) }
+    totalConfidence: Double { sum(this.votes.confidence) }
+    lowestRank: Integer? { min(this.votes.rank) }
+    highestConfidence: Float? { max(this.votes.confidence) }
+    lastEffectiveOn: LocalDate? { max(this.votes.effectiveOn) }
+}
+
+class QuestionVote
+    systemTemporal
+{
+    questionId: Long key;
+    userId: String key;
+    score: Long;
+    votedOn: Instant;
+    rank: Integer;
+    confidence: Float;
+    effectiveOn: LocalDate;
+}
+
+association QuestionHasVotes
+{
+    question: Question[1..1];
+    votes: QuestionVote[0..*];
+}
