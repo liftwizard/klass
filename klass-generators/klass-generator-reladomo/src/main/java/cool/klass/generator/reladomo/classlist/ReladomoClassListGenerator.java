@@ -64,6 +64,12 @@ public class ReladomoClassListGenerator
 			.collect(NamedElement::getName)
 			.collect(this::getObjectResource);
 
+		ImmutableList<MithraObjectResourceType> aggregatesObjectResources = this.domainModel
+			.getClasses()
+			.select((klass) -> klass.getAggregateProperties().notEmpty())
+			.collect(Klass::getAggregatesObjectName)
+			.collect(this::getObjectResource);
+
 		ImmutableList<MithraPureObjectResourceType> pureObjectResources = this.domainModel
 			.getClasses()
 			.select(Klass::isTransient)
@@ -76,7 +82,7 @@ public class ReladomoClassListGenerator
 			.collect(this::getInterfaceResource);
 
 		var mithra = new Mithra();
-		mithra.setMithraObjectResources(objectResources.castToList());
+		mithra.setMithraObjectResources(objectResources.newWithAll(aggregatesObjectResources).castToList());
 		mithra.setMithraPureObjectResources(pureObjectResources.castToList());
 		mithra.setMithraInterfaceResources(interfaceResources.castToList());
 		return mithra;

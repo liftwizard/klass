@@ -71,6 +71,8 @@ public class ReladomoObjectFileGenerator
 		CaseFormat.UPPER_UNDERSCORE
 	);
 
+	public static final String AGGREGATES_TABLE_SUFFIX = "_AGGREGATES";
+
 	public ReladomoObjectFileGenerator(@Nonnull DomainModel domainModel)
 	{
 		super(domainModel);
@@ -81,18 +83,116 @@ public class ReladomoObjectFileGenerator
 	{
 		for (Klass klass : this.domainModel.getClasses())
 		{
-			this.writeObjectFile(outputPath, klass);
+			ImmutableList<DataTypeProperty> aggregateProperties = klass.getAggregateProperties();
+			this.writeObjectFile(outputPath, klass, aggregateProperties);
+			if (aggregateProperties.notEmpty())
+			{
+				this.writeAggregatesObjectFile(outputPath, klass, aggregateProperties);
+			}
 		}
 	}
 
-	private void writeObjectFile(@Nonnull Path outputPath, @Nonnull Klass klass)
+	private void writeAggregatesObjectFile(
+		@Nonnull Path outputPath,
+		@Nonnull Klass klass,
+		@Nonnull ImmutableList<DataTypeProperty> aggregateProperties
+	)
 		throws IOException
 	{
 		var mithraGeneratorMarshaller = new MithraGeneratorMarshaller();
 		mithraGeneratorMarshaller.setIndent(true);
 		var stringBuilder = new StringBuilder();
 
-		this.convertAndMarshall(klass, mithraGeneratorMarshaller, stringBuilder);
+		mithraGeneratorMarshaller.marshall(
+			stringBuilder,
+			this.convertToAggregatesMithraObject(klass, aggregateProperties)
+		);
+
+		String xmlString = this.sanitizeXmlString(stringBuilder);
+		Path fullPath = outputPath.resolve(klass.getAggregatesObjectName() + ".xml");
+		this.printStringToFile(fullPath, xmlString);
+	}
+
+	// Aggregate properties are columns of a view, not of the class's table.
+	// A read-only object maps to the view, and the class reaches it through a one-to-one relationship.
+	@Nonnull
+	private MithraObject convertToAggregatesMithraObject(
+		@Nonnull Klass klass,
+		@Nonnull ImmutableList<DataTypeProperty> aggregateProperties
+	)
+	{
+		var mithraObject = new MithraObject();
+
+		var objectType = new ObjectType();
+		objectType.with("read-only", mithraObject);
+		mithraObject.setObjectType(objectType);
+
+		mithraObject.setPackageName(klass.getPackageName());
+		mithraObject.setClassName(klass.getAggregatesObjectName());
+		mithraObject.setDefaultTable(quote(TABLE_NAME_CONVERTER.convert(klass.getName()) + AGGREGATES_TABLE_SUFFIX));
+
+		ImmutableList<AttributeType> attributeTypes = klass
+			.getKeyProperties()
+			.newWithAll(aggregateProperties)
+			.collect(this::convertToAggregatesObjectAttributeType);
+		mithraObject.setAttributes(attributeTypes.castToList());
+
+		return mithraObject;
+	}
+
+	@Nonnull
+	private AttributeType convertToAggregatesObjectAttributeType(@Nonnull DataTypeProperty dataTypeProperty)
+	{
+		var attributeType = new AttributeType();
+		String propertyName = dataTypeProperty.getName();
+		attributeType.setName(propertyName);
+		attributeType.setColumnName(quote(COLUMN_NAME_CONVERTER.convert(propertyName)));
+		attributeType.setPrimaryKey(dataTypeProperty.isKey());
+		// average, min and max produce null when the association end has no rows, which the compiler requires to be optional
+		attributeType.setNullable(!dataTypeProperty.isRequired());
+		attributeType.setJavaType(this.getAggregatesObjectJavaType(dataTypeProperty));
+		if (attributeType.getJavaType().equals("String"))
+		{
+			attributeType.setTrim(false);
+		}
+		return attributeType;
+	}
+
+	// The view's rows are never inserted, so its key has no sequence, unlike the key of the class's own table.
+	private String getAggregatesObjectJavaType(@Nonnull DataTypeProperty dataTypeProperty)
+	{
+		if (dataTypeProperty instanceof EnumerationProperty)
+		{
+			return "String";
+		}
+
+		PrimitiveType primitiveType = ((PrimitiveProperty) dataTypeProperty).getType();
+		return switch (primitiveType)
+		{
+			case STRING -> "String";
+			case INTEGER -> "int";
+			case LONG -> "long";
+			case DOUBLE -> "double";
+			case FLOAT -> "float";
+			case BOOLEAN -> "boolean";
+			case INSTANT -> "Timestamp";
+			case LOCAL_DATE -> "Date";
+			default -> throw new AssertionError(dataTypeProperty);
+		};
+	}
+
+	private void writeObjectFile(
+		@Nonnull Path outputPath,
+		@Nonnull Klass klass,
+		@Nonnull ImmutableList<DataTypeProperty> aggregateProperties
+	)
+		throws IOException
+	{
+		var mithraGeneratorMarshaller = new MithraGeneratorMarshaller();
+		mithraGeneratorMarshaller.setIndent(true);
+		var stringBuilder = new StringBuilder();
+
+		this.convertAndMarshall(klass, aggregateProperties, mithraGeneratorMarshaller, stringBuilder);
 
 		String xmlString = this.sanitizeXmlString(stringBuilder);
 
@@ -103,6 +203,7 @@ public class ReladomoObjectFileGenerator
 
 	private void convertAndMarshall(
 		@Nonnull Klass klass,
+		@Nonnull ImmutableList<DataTypeProperty> aggregateProperties,
 		@Nonnull MithraGeneratorMarshaller mithraGeneratorMarshaller,
 		StringBuilder stringBuilder
 	)
@@ -110,18 +211,21 @@ public class ReladomoObjectFileGenerator
 	{
 		if (klass.isTransient())
 		{
-			MithraPureObject mithraPureObject = this.convertToMithraPureObject(klass);
+			MithraPureObject mithraPureObject = this.convertToMithraPureObject(klass, aggregateProperties);
 			mithraGeneratorMarshaller.marshall(stringBuilder, mithraPureObject);
 		}
 		else
 		{
-			MithraObject mithraObject = this.convertToMithraObject(klass);
+			MithraObject mithraObject = this.convertToMithraObject(klass, aggregateProperties);
 			mithraGeneratorMarshaller.marshall(stringBuilder, mithraObject);
 		}
 	}
 
 	@Nonnull
-	private MithraPureObject convertToMithraPureObject(@Nonnull Klass klass)
+	private MithraPureObject convertToMithraPureObject(
+		@Nonnull Klass klass,
+		@Nonnull ImmutableList<DataTypeProperty> aggregateProperties
+	)
 	{
 		var mithraPureObject = new MithraPureObject();
 
@@ -142,13 +246,16 @@ public class ReladomoObjectFileGenerator
 		mithraPureObject.setAsOfAttributes(asOfAttributeTypes.castToList());
 		mithraPureObject.setAttributes(attributeTypes.castToList());
 
-		mithraPureObject.setRelationships(this.convertRelationships(klass));
+		mithraPureObject.setRelationships(this.convertRelationships(klass, aggregateProperties));
 
 		return mithraPureObject;
 	}
 
 	@Nonnull
-	private MithraObject convertToMithraObject(@Nonnull Klass klass)
+	private MithraObject convertToMithraObject(
+		@Nonnull Klass klass,
+		@Nonnull ImmutableList<DataTypeProperty> aggregateProperties
+	)
 	{
 		var mithraObject = new MithraObject();
 		this.convertCommonObject(klass, mithraObject);
@@ -171,7 +278,7 @@ public class ReladomoObjectFileGenerator
 		mithraObject.setAsOfAttributes(asOfAttributeTypes.castToList());
 		mithraObject.setAttributes(attributeTypes.castToList());
 
-		mithraObject.setRelationships(this.convertRelationships(klass));
+		mithraObject.setRelationships(this.convertRelationships(klass, aggregateProperties));
 
 		return mithraObject;
 	}
@@ -200,7 +307,10 @@ public class ReladomoObjectFileGenerator
 		mithraCommonObject.setInitializePrimitivesToNull(true);
 	}
 
-	private List<RelationshipType> convertRelationships(@Nonnull Klass klass)
+	private List<RelationshipType> convertRelationships(
+		@Nonnull Klass klass,
+		@Nonnull ImmutableList<DataTypeProperty> aggregateProperties
+	)
 	{
 		ImmutableList<AssociationEnd> associationEnds = klass.getDeclaredAssociationEnds();
 
@@ -241,10 +351,36 @@ public class ReladomoObjectFileGenerator
 			.getSubClasses()
 			.collect(this::convertSubClassRelationship);
 
+		ImmutableList<RelationshipType> aggregatesRelationships = aggregateProperties.isEmpty() ?
+			Lists.immutable.empty() :
+			Lists.immutable.with(this.convertAggregatesRelationship(klass));
+
 		return relationshipTypes
 			.newWithAll(reverseAbstractRelationshipTypes)
 			.newWithAll(subClassRelationships)
+			.newWithAll(aggregatesRelationships)
 			.castToList();
+	}
+
+	@Nonnull
+	private RelationshipType convertAggregatesRelationship(@Nonnull Klass klass)
+	{
+		String aggregatesObjectName = klass.getAggregatesObjectName();
+
+		var relationshipType = new RelationshipType();
+		relationshipType.setName(Klass.AGGREGATES_RELATIONSHIP_NAME);
+		relationshipType.setCardinality(this.getCardinalityType("one-to-one"));
+		relationshipType.setRelatedIsDependent(false);
+		relationshipType.setRelatedObject(aggregatesObjectName);
+
+		String relationshipString = klass
+			.getKeyProperties()
+			.collect((keyProperty) ->
+				"this.%s = %s.%s".formatted(keyProperty.getName(), aggregatesObjectName, keyProperty.getName())
+			)
+			.makeString(" and ");
+		relationshipType._setValue(relationshipString);
+		return relationshipType;
 	}
 
 	private boolean isForwardRelationship(AssociationEnd associationEnd)

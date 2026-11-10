@@ -178,7 +178,10 @@ public class ReladomoRuntimeConfigurationGenerator
 		MithraObjectConfigurationType objectSequenceObjectConfigurationType =
 			ReladomoRuntimeConfigurationGenerator.createObjectSequenceObjectConfigurationType();
 
-		return Lists.immutable.with(objectSequenceObjectConfigurationType).newWithAll(objectConfigurationTypes);
+		return Lists.immutable
+			.with(objectSequenceObjectConfigurationType)
+			.newWithAll(objectConfigurationTypes)
+			.newWithAll(this.getAggregatesObjectConfigurationTypes());
 	}
 
 	private ImmutableList<MithraObjectConfigurationType> getObjectConfigurationTypes()
@@ -189,6 +192,17 @@ public class ReladomoRuntimeConfigurationGenerator
 			.reject(Klass::isTransient)
 			.collect(PackageableElement::getFullyQualifiedName)
 			.collectWith(ReladomoRuntimeConfigurationGenerator::createMithraObjectConfigurationType, this.cacheType);
+	}
+
+	// The view of aggregate properties changes whenever the rows it reads change.
+	// Reladomo does not know that, so the objects that map to the view are never cached.
+	private ImmutableList<MithraObjectConfigurationType> getAggregatesObjectConfigurationTypes()
+	{
+		return this.domainModel
+			.getClasses()
+			.select((klass) -> klass.getAggregateProperties().notEmpty())
+			.collect((klass) -> klass.getPackageName() + "." + klass.getAggregatesObjectName())
+			.collectWith(ReladomoRuntimeConfigurationGenerator::createMithraObjectConfigurationType, CacheType.NONE);
 	}
 
 	@Nonnull
