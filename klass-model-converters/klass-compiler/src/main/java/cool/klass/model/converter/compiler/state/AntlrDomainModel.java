@@ -748,6 +748,8 @@ public class AntlrDomainModel
 					dataTypeProperty.getOverriddenProperties();
 				if (
 					dataTypeProperty.isPrivate() &&
+					// A private aggregate property is reported as ERR_AGG_PRI
+					dataTypeProperty.getAggregation().isEmpty() &&
 					dataTypeProperty.getType() != AntlrPrimitiveType.TEMPORAL_RANGE &&
 					overriddenProperties.noneSatisfy(dataTypePropertiesReferenced::contains)
 				)

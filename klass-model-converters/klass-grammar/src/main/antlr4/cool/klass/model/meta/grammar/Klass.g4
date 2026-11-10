@@ -24,7 +24,8 @@ topLevelDeclaration
 // TODO: Consider splitting separate interfaceModifiers from classifierModifiers
 // interface
 interfaceDeclaration: interfaceHeader interfaceBlock;
-interfaceHeader : 'interface' identifier implementsDeclaration? classifierModifier* ;
+interfaceHeader : interfaceKeyword identifier implementsDeclaration? classifierModifier* ;
+interfaceKeyword: 'interface';
 interfaceBlock: '{' interfaceBody '}';
 interfaceBody: interfaceMember*;
 

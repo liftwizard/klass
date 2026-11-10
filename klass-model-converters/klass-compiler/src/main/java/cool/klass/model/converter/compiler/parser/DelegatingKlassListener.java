@@ -79,6 +79,7 @@ import cool.klass.model.meta.grammar.KlassParser.InterfaceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBodyContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceHeaderContext;
+import cool.klass.model.meta.grammar.KlassParser.InterfaceKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.InvalidParameterDeclarationContext;
@@ -260,6 +261,20 @@ public class DelegatingKlassListener
 	public void exitInterfaceHeader(InterfaceHeaderContext ctx)
 	{
 		this.getDelegate().exitInterfaceHeader(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterInterfaceKeyword(InterfaceKeywordContext ctx)
+	{
+		this.getDelegate().enterInterfaceKeyword(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitInterfaceKeyword(InterfaceKeywordContext ctx)
+	{
+		this.getDelegate().exitInterfaceKeyword(ctx);
 	}
 
 	@Override
