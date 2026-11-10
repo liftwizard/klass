@@ -57,5 +57,22 @@ public class ReladomoConcreteClassGeneratorTest
 		String javaSourceCode = generator.getSourceCode(klass);
 		String resourceClassPathLocation = this.getClass().getSimpleName() + ".smokeTest.java";
 		this.fileMatchExtension.assertFileContents(resourceClassPathLocation, javaSourceCode);
+
+		Klass aggregateKlass = domainModel.getClassByName("ClassWithAggregateProperty");
+		this.fileMatchExtension.assertFileContents(
+			this.getClass().getSimpleName() + ".smokeTest.ClassWithAggregateProperty.java",
+			generator.getSourceCode(aggregateKlass)
+		);
+		generator
+			.getAggregatesSourceCodes(aggregateKlass)
+			.forEachKeyValue((suffix, aggregatesSourceCode) ->
+				this.fileMatchExtension.assertFileContents(
+					this.getClass().getSimpleName() +
+						".smokeTest.ClassWithAggregatePropertyAggregates" +
+						suffix +
+						".java",
+					aggregatesSourceCode
+				)
+			);
 	}
 }
