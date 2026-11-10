@@ -32,6 +32,14 @@ public interface Property
 
 	boolean isDerived();
 
+	/**
+	 * {@return whether the property is computed and not stored: derived, or an aggregate}
+	 */
+	default boolean isComputed()
+	{
+		return this.isDerived();
+	}
+
 	boolean isPrivate();
 
 	void visit(PropertyVisitor visitor);

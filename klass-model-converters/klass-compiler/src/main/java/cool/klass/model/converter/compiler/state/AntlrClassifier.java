@@ -655,6 +655,17 @@ public abstract class AntlrClassifier
 		}
 	}
 
+	public void reportMemberNotFound(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull IAntlrElement element,
+		@Nonnull ParserRuleContext memberReference
+	)
+	{
+		String message = String.format("Cannot find member '%s.%s'.", this.getName(), memberReference.getText());
+		compilerAnnotationHolder.add(annotationCode, message, element, memberReference);
+	}
+
 	private void reportRedundantInterface(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		MutableSet<AntlrInterface> visitedInterfaces = Sets.mutable.empty();

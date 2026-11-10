@@ -25,6 +25,7 @@ import javax.annotation.Nonnull;
 import com.google.common.base.Stopwatch;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.parser.RuleOnlyParseTreeWalker;
+import cool.klass.model.converter.compiler.phase.AggregationPhase;
 import cool.klass.model.converter.compiler.phase.AssociationEndModifierInferencePhase;
 import cool.klass.model.converter.compiler.phase.AssociationPhase;
 import cool.klass.model.converter.compiler.phase.AuditAssociationInferencePhase;
@@ -91,6 +92,7 @@ public class KlassCompiler
 			AuditAssociationInferencePhase::new,
 			RelationshipPhase::new,
 			RelationshipInferencePhase::new,
+			AggregationPhase::new,
 			ProjectionDeclarationPhase::new,
 			ProjectionPhase::new,
 			ServicePhase::new,
