@@ -24,7 +24,8 @@ topLevelDeclaration
 // TODO: Consider splitting separate interfaceModifiers from classifierModifiers
 // interface
 interfaceDeclaration: interfaceHeader interfaceBlock;
-interfaceHeader : 'interface' identifier implementsDeclaration? classifierModifier* ;
+interfaceHeader : interfaceKeyword identifier implementsDeclaration? classifierModifier* ;
+interfaceKeyword: 'interface';
 interfaceBlock: '{' interfaceBody '}';
 interfaceBody: interfaceMember*;
 
@@ -114,7 +115,7 @@ parameterizedPropertySignature: identifier '(' (parameterDeclaration (',' parame
 optionalMarker: '?';
 
 // aggregate property computed by the database from the rows of a to-many association end
-aggregation: '{' aggregateFunction '(' 'this' '.' associationEndReference ('.' memberReference)? ')' '}';
+aggregation: '{' aggregateFunction '(' 'this' '.' associationEndReference ('.' dataTypePropertyReference)? ')' '}';
 aggregateFunction: 'count' | 'exists' | 'notExists' | 'sum' | 'average' | 'min' | 'max';
 
 dataTypePropertyValidation
@@ -214,6 +215,8 @@ classifierReference: identifier;
 enumerationReference: identifier;
 projectionReference: identifier;
 memberReference: identifier;
+// TODO: Read the last segment of an aggregation as a memberReference once its path can have several association ends
+dataTypePropertyReference: identifier;
 associationEndReference: identifier;
 parameterReference: identifier;
 

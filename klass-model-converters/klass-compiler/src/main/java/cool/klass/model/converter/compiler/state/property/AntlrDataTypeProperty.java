@@ -21,15 +21,18 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
+import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
+import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -41,6 +44,7 @@ import cool.klass.model.converter.compiler.state.property.validation.AntlrMinPro
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder;
+import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder.AggregationBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.property.validation.AbstractPropertyValidation.PropertyValidationBuilder;
 import cool.klass.model.meta.domain.property.validation.MaxLengthPropertyValidationImpl.MaxLengthPropertyValidationBuilder;
@@ -223,6 +227,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		MutableList<AntlrDataTypeProperty<?>>
 	> foreignKeysMatchingThisKey = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
+	@Nullable
+	private AntlrAggregation aggregation;
+
 	protected AntlrDataTypeProperty(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
@@ -336,6 +343,25 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			.add(foreignKeyProperty);
 	}
 
+	public void enterAggregation(@Nonnull AntlrAggregation aggregation)
+	{
+		if (this.aggregation != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.aggregation = Objects.requireNonNull(aggregation);
+	}
+
+	public boolean hasAggregation()
+	{
+		return this.aggregation != null;
+	}
+
+	public AntlrAggregation getAggregation()
+	{
+		return Objects.requireNonNull(this.aggregation);
+	}
+
 	public void addMinLengthValidation(AntlrMinLengthPropertyValidation minLengthValidation)
 	{
 		this.validations.add(minLengthValidation);
@@ -447,6 +473,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			);
 
 		this.getElementBuilder().setForeignKeyBuildersMatchingThisKey(foreignKeysMatchingThisKey.asUnmodifiable());
+
+		Optional<AggregationBuilder> aggregationBuilder = Optional.ofNullable(this.aggregation).map(
+			AntlrAggregation::build
+		);
+		this.getElementBuilder().setAggregationBuilder(aggregationBuilder);
 	}
 
 	// </editor-fold>
@@ -472,6 +503,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
 		this.reportInferredModifiers(compilerAnnotationHolder);
+		this.reportInvalidAggregation(compilerAnnotationHolder);
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -527,6 +559,164 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				AnnotationSeverity.WARNING
 			);
 		}
+	}
+
+	private void reportInvalidAggregation(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.aggregation == null)
+		{
+			return;
+		}
+
+		boolean derived = this.isDerived();
+		for (AntlrModifier modifier : this.getModifiers())
+		{
+			// Reported through the declared modifier that implies it
+			if (modifier.hasMacro())
+			{
+				continue;
+			}
+
+			if (modifier.isDerived())
+			{
+				String message = String.format(
+					"Aggregate property '%s' may not have modifier 'derived'. The database computes its value, and 'derived' marks a property computed in application code.",
+					this.getName()
+				);
+				compilerAnnotationHolder.add(
+					"ERR_AGG_MOD",
+					message,
+					this,
+					Lists.immutable.with(modifier.getElementContext(), this.aggregation.getElementContext())
+				);
+				continue;
+			}
+
+			// Covered by reportDerivedPrivateProperty()
+			if (modifier.isPrivate() && derived)
+			{
+				continue;
+			}
+
+			String message = String.format(
+				"Aggregate property '%s' may not have modifier '%s'.",
+				this.getName(),
+				modifier.getKeyword()
+			);
+			String annotationCode = modifier.isPrivate() ? "ERR_AGG_PRI" : "ERR_AGG_MOD";
+			compilerAnnotationHolder.add(
+				annotationCode,
+				message,
+				this,
+				Lists.immutable.with(modifier.getElementContext(), this.aggregation.getElementContext())
+			);
+		}
+
+		for (AbstractAntlrPropertyValidation validation : this.validations)
+		{
+			String message = String.format(
+				"Aggregate property '%s' may not have validation '%s'. The database computes its value, so there is no input to validate.",
+				this.getName(),
+				validation.getKeywordToken().getText()
+			);
+			compilerAnnotationHolder.add(
+				"ERR_AGG_VLD",
+				message,
+				this,
+				Lists.immutable.with(validation.getElementContext(), this.aggregation.getElementContext())
+			);
+		}
+
+		// TODO: Support aggregate properties on interfaces
+		if (this.owningClassifier instanceof AntlrInterface owningInterface)
+		{
+			String message = String.format(
+				"Aggregate property '%s.%s' may not be declared on an interface. Declare it on each implementing class instead.",
+				owningInterface.getName(),
+				this.getName()
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_INT",
+				message,
+				this.aggregation.getElementContext(),
+				owningInterface,
+				owningInterface.getElementContext().interfaceHeader().interfaceKeyword()
+			);
+			return;
+		}
+
+		if (this.owningClassifier instanceof AntlrClass owningClass && owningClass.isTransient())
+		{
+			String message = String.format(
+				"Aggregate property '%s.%s' may not be declared on a transient class, which has no table for the database to compute it from.",
+				owningClass.getName(),
+				this.getName()
+			);
+			AntlrModifier transientModifier = owningClass.getModifierByName("transient");
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_TNS",
+				message,
+				this.aggregation.getElementContext(),
+				transientModifier,
+				transientModifier.getElementContext()
+			);
+		}
+
+		// TODO: Support aggregate properties on abstract classes
+		if (this.owningClassifier instanceof AntlrClass owningClass && owningClass.isAbstract())
+		{
+			String message = String.format(
+				"Aggregate property '%s.%s' may not be declared on an abstract class. Declare it on each concrete subclass instead.",
+				owningClass.getName(),
+				this.getName()
+			);
+			this.addAggregationError(
+				compilerAnnotationHolder,
+				"ERR_AGG_ABS",
+				message,
+				this.aggregation.getElementContext(),
+				owningClass,
+				owningClass.getElementContext().classHeader().abstractDeclaration()
+			);
+		}
+
+		this.aggregation.reportErrors(compilerAnnotationHolder);
+	}
+
+	void addAggregationError(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String message,
+		@Nonnull ParserRuleContext reference,
+		@Nonnull IAntlrElement referencedElement,
+		@Nonnull ParserRuleContext referencedContext
+	)
+	{
+		// TODO: Show the referenced element when it is declared in another file
+		if (!referencedElement.getCompilationUnit().equals(this.getCompilationUnit()))
+		{
+			compilerAnnotationHolder.add(annotationCode, message, this, reference);
+			return;
+		}
+
+		compilerAnnotationHolder.add(
+			annotationCode,
+			message,
+			this,
+			this.getSurroundingElements()
+				.newWith(referencedElement)
+				.newWithAll(referencedElement.getSurroundingElements())
+				.distinct(),
+			Lists.immutable.with(reference, referencedContext)
+		);
+	}
+
+	@Nonnull
+	protected Optional<PrimitiveType> getPrimitiveType()
+	{
+		return Optional.empty();
 	}
 
 	private void reportDuplicateValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

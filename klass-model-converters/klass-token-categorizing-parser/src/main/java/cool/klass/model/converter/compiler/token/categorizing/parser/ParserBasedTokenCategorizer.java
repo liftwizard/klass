@@ -38,6 +38,7 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
@@ -234,6 +235,12 @@ public class ParserBasedTokenCategorizer
 	}
 
 	@Override
+	public void enterDataTypePropertyReference(DataTypePropertyReferenceContext ctx)
+	{
+		this.put(ctx.identifier().getStart(), TokenCategory.PROPERTY_REFERENCE);
+	}
+
+	@Override
 	public void enterParameterReference(ParameterReferenceContext ctx)
 	{
 		this.put(ctx.identifier().getStart(), TokenCategory.PARAMETER_REFERENCE);
@@ -322,7 +329,7 @@ public class ParserBasedTokenCategorizer
 	@Override
 	public void enterInterfaceHeader(InterfaceHeaderContext ctx)
 	{
-		this.put(ctx.KEYWORD_INTERFACE().getSymbol(), TokenCategory.KEYWORD_INTERFACE);
+		this.put(ctx.interfaceKeyword().getStart(), TokenCategory.KEYWORD_INTERFACE);
 		this.put(ctx.identifier().getStart(), TokenCategory.INTERFACE_NAME);
 	}
 

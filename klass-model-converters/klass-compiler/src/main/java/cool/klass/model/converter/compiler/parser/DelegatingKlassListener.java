@@ -53,6 +53,7 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBodyContext;
@@ -78,6 +79,7 @@ import cool.klass.model.meta.grammar.KlassParser.InterfaceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBodyContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceHeaderContext;
+import cool.klass.model.meta.grammar.KlassParser.InterfaceKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.InvalidParameterDeclarationContext;
@@ -260,6 +262,20 @@ public class DelegatingKlassListener
 	public void exitInterfaceHeader(InterfaceHeaderContext ctx)
 	{
 		this.getDelegate().exitInterfaceHeader(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterInterfaceKeyword(InterfaceKeywordContext ctx)
+	{
+		this.getDelegate().enterInterfaceKeyword(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitInterfaceKeyword(InterfaceKeywordContext ctx)
+	{
+		this.getDelegate().exitInterfaceKeyword(ctx);
 	}
 
 	@Override
@@ -1814,6 +1830,20 @@ public class DelegatingKlassListener
 	public void exitMemberReference(MemberReferenceContext ctx)
 	{
 		this.getDelegate().exitMemberReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterDataTypePropertyReference(DataTypePropertyReferenceContext ctx)
+	{
+		this.getDelegate().enterDataTypePropertyReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitDataTypePropertyReference(DataTypePropertyReferenceContext ctx)
+	{
+		this.getDelegate().exitDataTypePropertyReference(ctx);
 	}
 
 	@Override
