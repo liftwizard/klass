@@ -1,0 +1,24 @@
+[
+	{
+		"id": 3,
+		"title": "no votes",
+		"numberOfVotes": 4,
+		"hasVotes": true,
+		"firstVotedOn": "2001-01-01T00:00:00Z",
+		"lastVotedOn": "2001-01-01T00:00:00Z",
+		"hasNoAnswers": true,
+		"totalAnswerScore": 0,
+		"averageAnswerScore": null
+	},
+	{
+		"id": 2,
+		"title": "three current votes",
+		"numberOfVotes": 3,
+		"hasVotes": true,
+		"firstVotedOn": "1999-12-31T23:59:59.999Z",
+		"lastVotedOn": "2000-01-01T00:00:00Z",
+		"hasNoAnswers": false,
+		"totalAnswerScore": 10,
+		"averageAnswerScore": 10.0
+	}
+]

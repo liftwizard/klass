@@ -1,0 +1,13 @@
+[
+	{
+		"id": 3,
+		"title": "no votes",
+		"numberOfVotes": 0,
+		"hasVotes": false,
+		"firstVotedOn": null,
+		"lastVotedOn": null,
+		"hasNoAnswers": true,
+		"totalAnswerScore": 0,
+		"averageAnswerScore": null
+	}
+]

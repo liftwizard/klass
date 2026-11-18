@@ -17,6 +17,7 @@
 package com.stackoverflow;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
@@ -33,5 +34,77 @@ public class Question
 	public Question()
 	{
 		this(UtcInfinityTimestamp.getDefaultInfinity());
+	}
+
+	public long getNumberOfVotes()
+	{
+		// The database computes this property in a view, reached through the 'aggregates' relationship.
+		// Services deep fetch the relationship for a whole list at once, bypassing Reladomo's cache, so the value is fresh.
+		// Objects that are not in the database yet have no row in the view.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? 0 : aggregates.getNumberOfVotes();
+	}
+
+	public boolean isHasVotes()
+	{
+		// The database computes this property in a view, reached through the 'aggregates' relationship.
+		// Services deep fetch the relationship for a whole list at once, bypassing Reladomo's cache, so the value is fresh.
+		// Objects that are not in the database yet have no row in the view.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? false : aggregates.isHasVotes();
+	}
+
+	public Instant getFirstVotedOn()
+	{
+		// The database computes this property in a view, reached through the 'aggregates' relationship.
+		// min produces null when there are no rows, and objects that are not in the database yet have no row in the view.
+		QuestionAggregates aggregates = this.getAggregates();
+		if (aggregates == null || aggregates.isFirstVotedOnNull())
+		{
+			return null;
+		}
+		return aggregates.getFirstVotedOn().toInstant();
+	}
+
+	public Instant getLastVotedOn()
+	{
+		// The database computes this property in a view, reached through the 'aggregates' relationship.
+		// max produces null when there are no rows, and objects that are not in the database yet have no row in the view.
+		QuestionAggregates aggregates = this.getAggregates();
+		if (aggregates == null || aggregates.isLastVotedOnNull())
+		{
+			return null;
+		}
+		return aggregates.getLastVotedOn().toInstant();
+	}
+
+	public boolean isHasNoAnswers()
+	{
+		// The database computes this property in a view, reached through the 'aggregates' relationship.
+		// Services deep fetch the relationship for a whole list at once, bypassing Reladomo's cache, so the value is fresh.
+		// Objects that are not in the database yet have no row in the view.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? true : aggregates.isHasNoAnswers();
+	}
+
+	public int getTotalAnswerScore()
+	{
+		// The database computes this property in a view, reached through the 'aggregates' relationship.
+		// Services deep fetch the relationship for a whole list at once, bypassing Reladomo's cache, so the value is fresh.
+		// Objects that are not in the database yet have no row in the view.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? 0 : aggregates.getTotalAnswerScore();
+	}
+
+	public Double getAverageAnswerScore()
+	{
+		// The database computes this property in a view, reached through the 'aggregates' relationship.
+		// average produces null when there are no rows, and objects that are not in the database yet have no row in the view.
+		QuestionAggregates aggregates = this.getAggregates();
+		if (aggregates == null || aggregates.isAverageAnswerScoreNull())
+		{
+			return null;
+		}
+		return aggregates.getAverageAnswerScore();
 	}
 }
