@@ -1,0 +1,13 @@
+[
+	{
+		"id": 1,
+		"title": "edited title 1",
+		"numberOfVotes": 1,
+		"hasVotes": true,
+		"firstVotedOn": "2001-02-04T23:59:59Z",
+		"lastVotedOn": "2001-02-04T23:59:59Z",
+		"hasNoAnswers": false,
+		"totalAnswerScore": 0,
+		"averageAnswerScore": null
+	}
+]

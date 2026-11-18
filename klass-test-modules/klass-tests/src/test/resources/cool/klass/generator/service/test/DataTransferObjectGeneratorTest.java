@@ -23,6 +23,17 @@ public class QuestionDTO
     private StatusDTO status;
     @NotNull
     private Boolean deleted;
+    @NotNull
+    private Long numberOfVotes;
+    @NotNull
+    private Boolean hasVotes;
+    private Instant firstVotedOn;
+    private Instant lastVotedOn;
+    @NotNull
+    private Boolean hasNoAnswers;
+    @NotNull
+    private Integer totalAnswerScore;
+    private Double averageAnswerScore;
 
     private List<AnswerDTO> answers;
     private List<QuestionVoteDTO> votes;
@@ -109,6 +120,76 @@ public class QuestionDTO
     public void setDeleted(Boolean deleted)
     {
         this.deleted = deleted;
+    }
+
+    public Long getNumberOfVotes()
+    {
+        return this.numberOfVotes;
+    }
+
+    public void setNumberOfVotes(Long numberOfVotes)
+    {
+        this.numberOfVotes = numberOfVotes;
+    }
+
+    public Boolean getHasVotes()
+    {
+        return this.hasVotes;
+    }
+
+    public void setHasVotes(Boolean hasVotes)
+    {
+        this.hasVotes = hasVotes;
+    }
+
+    public Instant getFirstVotedOn()
+    {
+        return this.firstVotedOn;
+    }
+
+    public void setFirstVotedOn(Instant firstVotedOn)
+    {
+        this.firstVotedOn = firstVotedOn;
+    }
+
+    public Instant getLastVotedOn()
+    {
+        return this.lastVotedOn;
+    }
+
+    public void setLastVotedOn(Instant lastVotedOn)
+    {
+        this.lastVotedOn = lastVotedOn;
+    }
+
+    public Boolean getHasNoAnswers()
+    {
+        return this.hasNoAnswers;
+    }
+
+    public void setHasNoAnswers(Boolean hasNoAnswers)
+    {
+        this.hasNoAnswers = hasNoAnswers;
+    }
+
+    public Integer getTotalAnswerScore()
+    {
+        return this.totalAnswerScore;
+    }
+
+    public void setTotalAnswerScore(Integer totalAnswerScore)
+    {
+        this.totalAnswerScore = totalAnswerScore;
+    }
+
+    public Double getAverageAnswerScore()
+    {
+        return this.averageAnswerScore;
+    }
+
+    public void setAverageAnswerScore(Double averageAnswerScore)
+    {
+        this.averageAnswerScore = averageAnswerScore;
     }
 
     public List<AnswerDTO> getAnswers()

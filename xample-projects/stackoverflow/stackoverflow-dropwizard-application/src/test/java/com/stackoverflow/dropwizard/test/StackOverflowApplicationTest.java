@@ -49,6 +49,36 @@ class StackOverflowApplicationTest
 		this.put_new_answer_outside_projection();
 		this.post_duplicate_tags();
 		this.post_generated_duplicate_tags();
+		this.get_aggregates();
+	}
+
+	private void get_aggregates()
+	{
+		Client client = this.getClient("get_aggregates");
+
+		this.assertAggregates(client, "questionsByVotes?minimumVotes=1", "get_aggregates_by_votes");
+		this.assertAggregates(client, "questionsByLastVote", "get_aggregates_by_last_vote");
+		this.assertAggregates(
+			client,
+			"questionsByTotalAnswerScore?minimumTotalAnswerScore=0",
+			"get_aggregates_by_total_answer_score"
+		);
+		this.assertAggregates(
+			client,
+			"questionsByAverageAnswerScore?minimumAverageAnswerScore=1.0",
+			"get_aggregates_by_average_answer_score"
+		);
+		this.assertAggregates(client, "questionsWithoutAnswers", "get_aggregates_without_answers");
+	}
+
+	private void assertAggregates(Client client, String pathAndQuery, String testName)
+	{
+		Response response = client
+			.target("http://localhost:" + this.appExtension.getLocalPort() + "/api/" + pathAndQuery)
+			.request()
+			.get();
+
+		this.assertResponse(testName, Status.OK, response);
 	}
 
 	private void post_vote()
