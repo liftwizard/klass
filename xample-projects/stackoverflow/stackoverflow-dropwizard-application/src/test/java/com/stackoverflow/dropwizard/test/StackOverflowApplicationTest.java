@@ -49,6 +49,69 @@ class StackOverflowApplicationTest
 		this.put_new_answer_outside_projection();
 		this.post_duplicate_tags();
 		this.post_generated_duplicate_tags();
+		this.get_aggregates();
+	}
+
+	private void get_aggregates()
+	{
+		Client client = this.getClient("get_aggregates");
+
+		// Question 2 gets the most votes and the highest scores, and question 3 gets none, so no aggregate order is an id order
+		this.postAggregateData(client, "manual/question/", "create_data", "test user 1", "get_aggregates_question");
+		this.postAggregateData(client, "vote", "get_aggregates_vote", "test user 1", "get_aggregates_vote_1");
+		this.postAggregateData(client, "vote", "get_aggregates_vote", "test user 2", "get_aggregates_vote_2");
+		this.postAggregateAnswer(client, "get_aggregates_answer_1");
+		this.postAggregateAnswer(client, "get_aggregates_answer_2");
+		this.postAggregateAnswer(client, "get_aggregates_answer_3");
+
+		this.assertAggregates(client, "questionsByVotes?minimumVotes=1", "get_aggregates_by_votes");
+		this.assertAggregates(client, "questionsByLastVote", "get_aggregates_by_last_vote");
+		this.assertAggregates(
+			client,
+			"questionsByTotalAnswerScore?minimumTotalAnswerScore=0",
+			"get_aggregates_by_total_answer_score"
+		);
+		this.assertAggregates(
+			client,
+			"questionsByAverageAnswerScore?minimumAverageAnswerScore=1.0",
+			"get_aggregates_by_average_answer_score"
+		);
+		this.assertAggregates(client, "questionsWithoutAnswers", "get_aggregates_without_answers");
+	}
+
+	private void postAggregateData(Client client, String path, String inputName, String user, String testName)
+	{
+		Response response = this.postAs(client, path, inputName, user);
+
+		this.assertResponse(testName, Status.CREATED, response);
+	}
+
+	private void postAggregateAnswer(Client client, String inputName)
+	{
+		Response response = this.postAs(client, "answer", inputName, "test user 1");
+
+		this.assertEmptyResponse(Status.NO_CONTENT, response);
+	}
+
+	private Response postAs(Client client, String path, String inputName, String user)
+	{
+		String json = FileSlurper.slurp(this.getClass().getSimpleName() + "." + inputName + ".json5", this.getClass());
+
+		return client
+			.target("http://localhost:" + this.appExtension.getLocalPort() + "/api/" + path)
+			.request()
+			.header("Authorization", "Impersonation " + user)
+			.post(Entity.json(json));
+	}
+
+	private void assertAggregates(Client client, String pathAndQuery, String testName)
+	{
+		Response response = client
+			.target("http://localhost:" + this.appExtension.getLocalPort() + "/api/" + pathAndQuery)
+			.request()
+			.get();
+
+		this.assertResponse(testName, Status.OK, response);
 	}
 
 	private void post_vote()

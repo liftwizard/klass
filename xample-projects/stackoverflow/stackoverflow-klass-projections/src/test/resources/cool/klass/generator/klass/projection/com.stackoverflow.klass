@@ -30,6 +30,13 @@ projection QuestionProjection on Question
     title: "Question title",
     status: "Question status",
     deleted: "Question deleted",
+    numberOfVotes: "Question numberOfVotes",
+    hasVotes: "Question hasVotes",
+    firstVotedOn: "Question firstVotedOn",
+    lastVotedOn: "Question lastVotedOn",
+    hasNoAnswers: "Question hasNoAnswers",
+    totalAnswerScore: "Question totalAnswerScore",
+    averageAnswerScore: "Question averageAnswerScore",
     answers: {
         id: "Answer id",
     },
@@ -51,6 +58,7 @@ projection AnswerProjection on Answer
     createdOn: "Answer createdOn",
     body: "Document body",
     deleted: "Answer deleted",
+    score: "Answer score",
     version: AnswerVersionProjection,
     createdBy: {
         userId: "User userId",

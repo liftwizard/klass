@@ -314,10 +314,120 @@ public class QuestionResource
     @Timed
     @ExceptionMetered
     @GET
+    @Path("/questionsByVotes") // ?{minimumVotes}
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVotesProjection_JsonView.class)
+    public List<Question> method5(@QueryParam("minimumVotes") Long minimumVotes)
+    {
+        // Question
+
+        Operation queryOperation     = QuestionFinder.aggregates().numberOfVotes().greaterThanEquals(minimumVotes);
+
+        QuestionList result = QuestionFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVotesProjection
+        result.deepFetch(QuestionFinder.aggregates());
+
+        result.setOrderBy(QuestionFinder.aggregates().numberOfVotes().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
+        result.setBypassCache(true);
+
+        return result;
+    }
+
+    @Timed
+    @ExceptionMetered
+    @GET
+    @Path("/questionsByLastVote")
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVotesProjection_JsonView.class)
+    public List<Question> method6()
+    {
+        // Question
+
+        Operation queryOperation     = QuestionFinder.aggregates().hasVotes().eq(true);
+
+        QuestionList result = QuestionFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVotesProjection
+        result.deepFetch(QuestionFinder.aggregates());
+
+        result.setOrderBy(QuestionFinder.aggregates().lastVotedOn().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
+        result.setBypassCache(true);
+
+        return result;
+    }
+
+    @Timed
+    @ExceptionMetered
+    @GET
+    @Path("/questionsByTotalAnswerScore") // ?{minimumTotalAnswerScore}
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVotesProjection_JsonView.class)
+    public List<Question> method7(@QueryParam("minimumTotalAnswerScore") Long minimumTotalAnswerScore)
+    {
+        // Question
+
+        Operation queryOperation     = QuestionFinder.aggregates().totalAnswerScore().greaterThanEquals(minimumTotalAnswerScore);
+
+        QuestionList result = QuestionFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVotesProjection
+        result.deepFetch(QuestionFinder.aggregates());
+
+        result.setOrderBy(QuestionFinder.aggregates().totalAnswerScore().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
+        result.setBypassCache(true);
+
+        return result;
+    }
+
+    @Timed
+    @ExceptionMetered
+    @GET
+    @Path("/questionsByAverageAnswerScore") // ?{minimumAverageAnswerScore}
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVotesProjection_JsonView.class)
+    public List<Question> method8(@QueryParam("minimumAverageAnswerScore") Double minimumAverageAnswerScore)
+    {
+        // Question
+
+        Operation queryOperation     = QuestionFinder.aggregates().averageAnswerScore().greaterThanEquals(minimumAverageAnswerScore);
+
+        QuestionList result = QuestionFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVotesProjection
+        result.deepFetch(QuestionFinder.aggregates());
+
+        result.setOrderBy(QuestionFinder.aggregates().averageAnswerScore().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
+        result.setBypassCache(true);
+
+        return result;
+    }
+
+    @Timed
+    @ExceptionMetered
+    @GET
+    @Path("/questionsWithoutAnswers")
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVotesProjection_JsonView.class)
+    public List<Question> method9()
+    {
+        // Question
+
+        Operation queryOperation     = QuestionFinder.aggregates().hasNoAnswers().eq(true);
+
+        QuestionList result = QuestionFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVotesProjection
+        result.deepFetch(QuestionFinder.aggregates());
+
+        result.setOrderBy(QuestionFinder.id().ascendingOrderBy());
+        result.setBypassCache(true);
+
+        return result;
+    }
+
+    @Timed
+    @ExceptionMetered
+    @GET
     @Path("/user/{userId}/questions")
     @Produces(MediaType.APPLICATION_JSON)
     @JsonView(QuestionReadProjection_JsonView.class)
-    public List<Question> method5(@PathParam("userId") String userId)
+    public List<Question> method10(@PathParam("userId") String userId)
     {
         // Question
 

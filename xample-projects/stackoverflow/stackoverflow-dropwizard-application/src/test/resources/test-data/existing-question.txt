@@ -1,6 +1,7 @@
 class com.stackoverflow.User
 systemFrom               , systemTo               , userId       , email
 "1999-12-31 23:59:59.999", "9999-12-01 23:59:00.0", "test user 1", "test user 1 email"
+"1999-12-31 23:59:59.999", "9999-12-01 23:59:00.0", "test user 2", "test user 2 email"
 
 class com.stackoverflow.Question
 id, title         , body         , status, deleted, createdById  , createdOn                , lastUpdatedById, systemFrom               , systemTo
