@@ -1,0 +1,35 @@
+[
+	{
+		"id": 2,
+		"title": "original title",
+		"numberOfVotes": 2,
+		"hasVotes": true,
+		"firstVotedOn": "2001-02-27T23:59:59Z",
+		"lastVotedOn": "2001-03-02T23:59:59Z",
+		"hasNoAnswers": false,
+		"totalAnswerScore": 9,
+		"averageAnswerScore": 4.5
+	},
+	{
+		"id": 1,
+		"title": "edited title 1",
+		"numberOfVotes": 1,
+		"hasVotes": true,
+		"firstVotedOn": "2001-02-04T23:59:59Z",
+		"lastVotedOn": "2001-02-04T23:59:59Z",
+		"hasNoAnswers": false,
+		"totalAnswerScore": 3,
+		"averageAnswerScore": 3.0
+	},
+	{
+		"id": 3,
+		"title": "original title",
+		"numberOfVotes": 0,
+		"hasVotes": false,
+		"firstVotedOn": null,
+		"lastVotedOn": null,
+		"hasNoAnswers": true,
+		"totalAnswerScore": 0,
+		"averageAnswerScore": null
+	}
+]

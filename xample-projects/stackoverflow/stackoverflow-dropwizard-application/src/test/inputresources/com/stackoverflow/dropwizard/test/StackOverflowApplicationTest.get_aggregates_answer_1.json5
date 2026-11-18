@@ -1,0 +1,9 @@
+{
+	body: "Scored answer 1",
+	deleted: false,
+	score: 3,
+	question:
+	{
+		id: 1,
+	},
+}
