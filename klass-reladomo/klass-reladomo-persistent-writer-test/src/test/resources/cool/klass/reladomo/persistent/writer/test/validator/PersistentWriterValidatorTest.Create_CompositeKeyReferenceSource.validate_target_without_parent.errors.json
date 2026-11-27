@@ -1,0 +1,4 @@
+[
+	"Error at CompositeKeyReferenceSource.target. Expected value for required property 'CompositeKeyReferenceTarget.parent: CompositeKeyReferenceTargetParent[1..1]' but value was missing.",
+	"Error at CompositeKeyReferenceSource.target. Expected value for key property 'CompositeKeyReferenceTarget.parentKey: String' but value was null."
+]

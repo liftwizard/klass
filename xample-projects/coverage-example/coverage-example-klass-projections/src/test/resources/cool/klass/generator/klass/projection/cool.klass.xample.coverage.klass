@@ -237,6 +237,30 @@ projection VersionedOwnedOneToManyGrandchildProjection on VersionedOwnedOneToMan
     value: "VersionedOwnedOneToManyGrandchild value",
 }
 
+projection CompositeKeyReferenceTargetParentProjection on CompositeKeyReferenceTargetParent
+{
+    key: "CompositeKeyReferenceTargetParent key",
+    value: "CompositeKeyReferenceTargetParent value",
+}
+
+projection CompositeKeyReferenceTargetProjection on CompositeKeyReferenceTarget
+{
+    name: "CompositeKeyReferenceTarget name",
+    value: "CompositeKeyReferenceTarget value",
+    parent: {
+        key: "CompositeKeyReferenceTargetParent key",
+    },
+}
+
+projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
+{
+    key: "CompositeKeyReferenceSource key",
+    value: "CompositeKeyReferenceSource value",
+    target: {
+        name: "CompositeKeyReferenceTarget name",
+    },
+}
+
 projection SharedNaturalManyToOneTargetProjection on SharedNaturalManyToOneTarget
 {
     key: "SharedNaturalManyToOneTarget key",

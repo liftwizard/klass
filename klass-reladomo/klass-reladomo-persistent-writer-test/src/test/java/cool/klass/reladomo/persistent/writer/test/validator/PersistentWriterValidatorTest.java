@@ -103,7 +103,9 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneTarget.csv",
 		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneSource.csv",
-		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget.csv"
+		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget.csv",
+		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTargetParent.csv",
+		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTarget.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -170,6 +172,17 @@ class PersistentWriterValidatorTest
 			null
 		);
 		this.validate(createVersionedOwnedSource, "validate_optional_owned_to_one_missing");
+
+		var createCompositeKeyReferenceSource = new ValidationCase(
+			"Create_CompositeKeyReferenceSource",
+			this.domainModel.getClassByName("CompositeKeyReferenceSource"),
+			OperationMode.CREATE,
+			Maps.immutable.empty(),
+			null
+		);
+		this.validate(createCompositeKeyReferenceSource, "validate_existing_target");
+		this.validate(createCompositeKeyReferenceSource, "validate_missing_target");
+		this.validate(createCompositeKeyReferenceSource, "validate_target_without_parent");
 
 		ValidationCase updatePropertiesOptional = this.updateCase(
 			"Update_PropertiesOptional",

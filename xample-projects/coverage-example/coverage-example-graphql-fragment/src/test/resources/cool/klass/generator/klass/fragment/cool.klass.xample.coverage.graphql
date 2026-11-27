@@ -292,6 +292,32 @@ fragment VersionedOwnedOneToManyGrandchildFragment on VersionedOwnedOneToManyGra
 	value
 }
 
+fragment CompositeKeyReferenceTargetParentFragment on CompositeKeyReferenceTargetParent
+{
+	key
+	value
+}
+
+fragment CompositeKeyReferenceTargetFragment on CompositeKeyReferenceTarget
+{
+	name
+	value
+	parent
+	{
+		key
+	}
+}
+
+fragment CompositeKeyReferenceSourceFragment on CompositeKeyReferenceSource
+{
+	key
+	value
+	target
+	{
+		name
+	}
+}
+
 fragment SharedNaturalManyToOneTargetFragment on SharedNaturalManyToOneTarget
 {
 	key

@@ -1,0 +1,12 @@
+{
+	key: "CompositeKeyReferenceSource key 1",
+	value: "CompositeKeyReferenceSource value 1",
+	target:
+	{
+		name: "CompositeKeyReferenceTarget name 1 ☝",
+		parent:
+		{
+			key: "CompositeKeyReferenceTargetParent key 1 ☝",
+		},
+	},
+}

@@ -1,0 +1,11 @@
+{
+	value: "value 1",
+	target:
+	{
+		name: "target 1",
+		parent:
+		{
+			key: "parent 1",
+		},
+	},
+}

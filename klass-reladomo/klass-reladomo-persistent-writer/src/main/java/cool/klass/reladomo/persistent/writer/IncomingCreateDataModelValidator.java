@@ -492,6 +492,16 @@ public class IncomingCreateDataModelValidator
 		@Nonnull ObjectNode parentJsonNode
 	)
 	{
+		this.handleReferenceOutsideProjection(associationEnd, childJsonNode, parentJsonNode, associationEnd.getName());
+	}
+
+	private void handleReferenceOutsideProjection(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode childJsonNode,
+		@Nonnull ObjectNode parentJsonNode,
+		@Nonnull String contextString
+	)
+	{
 		if (associationEnd.isOwned())
 		{
 			throw new AssertionError(
@@ -509,8 +519,7 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
-		String associationEndName = associationEnd.getName();
-		this.contextStack.push(associationEndName);
+		this.contextStack.push(contextString);
 
 		try
 		{
@@ -585,14 +594,35 @@ public class IncomingCreateDataModelValidator
 	private void handleToManyOutsideProjection(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode childrenJsonNodes,
-		@Nonnull JsonNode parentJsonNode
+		@Nonnull ObjectNode parentJsonNode
 	)
 	{
-		for (JsonNode childJsonNode : childrenJsonNodes)
+		if (childrenJsonNodes.isMissingNode() || childrenJsonNodes.isNull())
 		{
-			this.getKeysFromJsonNode(childJsonNode, associationEnd, parentJsonNode);
+			return;
+		}
 
-			throw new AssertionError(associationEnd);
+		if (!childrenJsonNodes.isArray())
+		{
+			this.contextStack.push(associationEnd.getName());
+			String error = String.format(
+				"Error at %s. Expected json array but value was %s.",
+				this.getContextString(),
+				childrenJsonNodes.getNodeType().toString().toLowerCase(Locale.ROOT)
+			);
+			this.errors.add(error);
+			this.contextStack.pop();
+			return;
+		}
+
+		for (var index = 0; index < childrenJsonNodes.size(); index++)
+		{
+			this.handleReferenceOutsideProjection(
+				associationEnd,
+				childrenJsonNodes.path(index),
+				parentJsonNode,
+				String.format("%s[%d]", associationEnd.getName(), index)
+			);
 		}
 	}
 
@@ -783,9 +813,7 @@ public class IncomingCreateDataModelValidator
 		MutableMap<DataTypeProperty, Object> result = MapAdapter.adapt(new LinkedHashMap<>());
 
 		Klass type = associationEnd.getType();
-		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
-		ImmutableList<DataTypeProperty> nonForeignKeyProperties = keyProperties.reject(DataTypeProperty::isForeignKey);
-		for (DataTypeProperty keyProperty : nonForeignKeyProperties)
+		for (DataTypeProperty keyProperty : type.getKeyProperties())
 		{
 			result.put(keyProperty, this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode));
 		}
@@ -808,9 +836,12 @@ public class IncomingCreateDataModelValidator
 
 		if (oppositeForeignKey != null)
 		{
-			String oppositeForeignKeyName = oppositeForeignKey.getName();
-			Object result = parentJsonNode.path(oppositeForeignKeyName);
-			return Objects.requireNonNull(result);
+			// The key is a foreign key back to the instance being validated, so its value comes from the url or the parent json
+			return this.mutationContext
+				.getPropertyDataFromUrl()
+				.getIfAbsent(oppositeForeignKey, () ->
+					this.getKeyValue(oppositeForeignKey, (ObjectNode) parentJsonNode)
+				);
 		}
 
 		if (keysMatchingThisForeignKey.notEmpty())
@@ -823,33 +854,45 @@ public class IncomingCreateDataModelValidator
 			Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
 
 			JsonNode childNode = jsonNode.path(pair.getOne().getName());
-			Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(
-				pair.getTwo(),
-				(ObjectNode) childNode
-			);
-			return Objects.requireNonNull(result);
+			if (childNode instanceof ObjectNode childObjectNode)
+			{
+				return this.getKeyValue(pair.getTwo(), childObjectNode);
+			}
+
+			this.reportMissingKey(keyProperty, null);
+			return null;
 		}
 
 		if (jsonNode instanceof ObjectNode objectNode)
 		{
-			Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
-
-			if (result == null)
-			{
-				String error = String.format(
-					"Error at %s. Expected value for key property '%s.%s: %s%s' but value was %s.",
-					this.getContextString(),
-					keyProperty.getOwningClassifier().getName(),
-					keyProperty.getName(),
-					keyProperty.getType(),
-					keyProperty.isOptional() ? "?" : "",
-					result
-				);
-				this.errors.add(error);
-			}
-			return result;
+			return this.getKeyValue(keyProperty, objectNode);
 		}
 
 		throw new AssertionError(jsonNode);
+	}
+
+	@Nullable
+	private Object getKeyValue(@Nonnull DataTypeProperty keyProperty, @Nonnull ObjectNode objectNode)
+	{
+		Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
+		if (result == null)
+		{
+			this.reportMissingKey(keyProperty, result);
+		}
+		return result;
+	}
+
+	private void reportMissingKey(@Nonnull DataTypeProperty keyProperty, @Nullable Object result)
+	{
+		String error = String.format(
+			"Error at %s. Expected value for key property '%s.%s: %s%s' but value was %s.",
+			this.getContextString(),
+			keyProperty.getOwningClassifier().getName(),
+			keyProperty.getName(),
+			keyProperty.getType(),
+			keyProperty.isOptional() ? "?" : "",
+			result
+		);
+		this.errors.add(error);
 	}
 }
