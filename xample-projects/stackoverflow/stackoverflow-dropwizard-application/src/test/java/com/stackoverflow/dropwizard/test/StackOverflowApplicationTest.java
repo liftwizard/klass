@@ -160,7 +160,7 @@ class StackOverflowApplicationTest
 			.header("Authorization", "Impersonation test user 1")
 			.put(Entity.json(putJson));
 
-		this.assertResponseStatus(putResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertResponse("put_new_answer_outside_projection", Status.BAD_REQUEST, putResponse);
 	}
 
 	private void get_smoke_test()
