@@ -1,0 +1,18 @@
+{
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.CompositeKeyReferenceSourceProjection",
+		"transactionTimestamp": "2001-04-12T23:59:59Z"
+	},
+	"_data":
+	{
+		"key": "CompositeKeyReferenceSource key 1",
+		"value": "CompositeKeyReferenceSource value 1",
+		"target":
+		{
+			"name": "CompositeKeyReferenceTarget name 1 ☝",
+			"value": "CompositeKeyReferenceTarget value 1 ☝"
+		}
+	}
+}

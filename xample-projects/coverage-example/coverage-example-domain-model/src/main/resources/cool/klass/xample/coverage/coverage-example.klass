@@ -725,6 +725,73 @@ service VersionedOwnedSourceResource on VersionedOwnedSource
         }
 }
 
+class CompositeKeyReferenceTargetParent
+{
+    key: String key;
+    value: String;
+}
+
+class CompositeKeyReferenceTarget
+{
+    parentKey: String key private;
+    name: String key;
+    value: String;
+}
+
+// The target's key includes a foreign key, but nothing owns the target.
+association CompositeKeyReferenceTargetHasParent
+{
+    targets: CompositeKeyReferenceTarget[0..*];
+    parent: CompositeKeyReferenceTargetParent[1..1];
+
+    relationship this.parentKey == CompositeKeyReferenceTargetParent.key
+}
+
+class CompositeKeyReferenceSource
+{
+    key: String key;
+    targetParentKey: String? private;
+    targetName: String? private;
+    value: String;
+}
+
+// An optional unowned reference to a class whose key includes a foreign key, so writes must resolve that key from the nested reference.
+association CompositeKeyReference
+{
+    sources: CompositeKeyReferenceSource[0..*];
+    target: CompositeKeyReferenceTarget[0..1];
+
+    relationship this.targetParentKey == CompositeKeyReferenceTarget.parentKey && this.targetName == CompositeKeyReferenceTarget.name
+}
+
+projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
+{
+    key  : "CompositeKeyReferenceSource key",
+    value: "CompositeKeyReferenceSource value",
+    target:
+    {
+        name : "CompositeKeyReferenceTarget name",
+        value: "CompositeKeyReferenceTarget value",
+    },
+}
+
+service CompositeKeyReferenceSourceResource on CompositeKeyReferenceSource
+{
+    /compositeKeyReferenceSource
+        POST
+        {
+            multiplicity: one;
+            projection  : CompositeKeyReferenceSourceProjection;
+        }
+    /compositeKeyReferenceSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : CompositeKeyReferenceSourceProjection;
+        }
+}
+
 class SharedNaturalManyToOneTarget
 {
     key: String key;
