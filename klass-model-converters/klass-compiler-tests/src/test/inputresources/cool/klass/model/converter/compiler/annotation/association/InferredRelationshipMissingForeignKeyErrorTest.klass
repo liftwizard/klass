@@ -15,3 +15,115 @@ association QuestionHasAnswers
     question: Question[1..1];
     answers: Answer[0..*];
 }
+
+class QuestionDetail
+{
+    id: Long key;
+}
+
+association QuestionHasDetail
+{
+    question: Question[1..1];
+    detail: QuestionDetail[1..1] owned;
+}
+
+class AnswerNote
+{
+    id: Long key;
+}
+
+association AnswerHasNote
+{
+    note: AnswerNote[0..1] owned;
+    answer: Answer[0..1];
+}
+
+class QuestionSummary
+{
+    id: Long key;
+    questionId: Long private;
+}
+
+association QuestionHasSummary
+{
+    question: Question[1..1];
+    summary: QuestionSummary[1..1] owned;
+
+    relationship this.id == QuestionSummary.questionId
+}
+
+class AnswerSummary
+{
+    id: Long key;
+}
+
+class AnswerReview
+{
+    id: Long key;
+    answerSummaryId: Long private;
+}
+
+association AnswerReviewHasSummary
+{
+    review: AnswerReview[0..1];
+    summary: AnswerSummary[1..1] owned;
+
+    relationship this.answerSummaryId == AnswerSummary.id
+}
+
+class Topic
+{
+    id: Long key;
+}
+
+class TopicRoot
+{
+    id: Long key;
+    topicId: Long? private;
+}
+
+association TopicHasRoot
+{
+    topic: Topic[0..1];
+    root: TopicRoot[1..1] owned;
+
+    relationship this.id == TopicRoot.topicId
+}
+
+class Draft
+{
+    id: Long key;
+    draftCommentId: Long? private;
+}
+
+class DraftComment
+{
+    id: Long key;
+}
+
+association DraftHasComments
+{
+    draft: Draft[0..1] owned;
+    comments: DraftComment[0..*];
+
+    relationship this.draftCommentId == DraftComment.id
+}
+
+class MirrorTarget
+{
+    id: Long key;
+}
+
+class MirrorSource
+{
+    id: Long key;
+    mirrorTargetId: Long private;
+}
+
+association MirrorSourceHasTarget
+{
+    source: MirrorSource[1..1];
+    target: MirrorTarget[1..1];
+
+    relationship this.mirrorTargetId == MirrorTarget.id
+}
