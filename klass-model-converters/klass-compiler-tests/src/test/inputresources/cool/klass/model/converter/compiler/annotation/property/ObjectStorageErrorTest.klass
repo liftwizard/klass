@@ -23,6 +23,20 @@ class OptionalDigestOptionalContent
     content: String? objectStorage(this.digest, "sha256");
 }
 
+// Bare objectStorage declares contentDigest: String minLength(64) maxLength(64) in front of content
+class BareObjectStorageShortForm
+{
+    id     : Long key id;
+    content: String objectStorage;
+}
+
+// Without a key, bare objectStorage declares contentDigest as the key, at the top, and makes content final
+class BareObjectStorageWithoutKey
+{
+    title  : String;
+    content: String objectStorage;
+}
+
 class AbstractDigested
     abstract
 {
@@ -201,8 +215,34 @@ class AuditedDigest
     content: String objectStorage(this.createdById, "sha256");
 }
 
+// Bare objectStorage can't declare contentDigest when the name is taken
+class BareObjectStorageNameTaken
+{
+    id           : Long key id;
+    contentDigest: String;
+    content      : String objectStorage;
+}
+
+// Without a key, the generated digest is the key, so the content must be required
+class BareObjectStorageOptionalWithoutKey
+{
+    content: String? objectStorage;
+}
+
+// Bare objectStorage still requires String content
+class BareObjectStorageNonStringContent
+{
+    id     : Long key id;
+    content: Long objectStorage;
+}
+
 interface InterfaceObjectStorage
 {
     digest : String minLength(64) maxLength(64);
     content: String objectStorage(this.digest, "sha256");
+}
+
+interface InterfaceBareObjectStorage
+{
+    content: String objectStorage;
 }

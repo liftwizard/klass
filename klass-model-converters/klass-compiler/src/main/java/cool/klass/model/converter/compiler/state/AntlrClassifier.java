@@ -289,6 +289,33 @@ public abstract class AntlrClassifier
 		}
 	}
 
+	public ImmutableList<AntlrDataTypeProperty<?>> getDeclaredDataTypeProperties()
+	{
+		return this.declaredDataTypeProperties.toImmutable();
+	}
+
+	/**
+	 * Moves a property that an in-place macro grafted in front of {@code successor}, so the declaration order matches the parse tree instead of the order the macro ran in.
+	 */
+	public void moveDeclaredDataTypePropertyBefore(
+		@Nonnull AntlrDataTypeProperty<?> property,
+		@Nonnull AntlrDataTypeProperty<?> successor
+	)
+	{
+		AntlrClassifier.moveBefore(this.declaredProperties, property, successor);
+		AntlrClassifier.moveBefore(this.declaredMembers, property, successor);
+		AntlrClassifier.moveBefore(this.declaredDataTypeProperties, property, successor);
+	}
+
+	private static <T> void moveBefore(@Nonnull MutableList<T> list, @Nonnull T element, @Nonnull T successor)
+	{
+		if (!list.remove(element) || !list.contains(successor))
+		{
+			throw new AssertionError("Expected " + element + " and " + successor + " in " + list);
+		}
+		list.add(list.indexOf(successor), element);
+	}
+
 	public AntlrDataTypeProperty<?> getDeclaredDataTypePropertyByContext(@Nonnull ParserRuleContext ctx)
 	{
 		Objects.requireNonNull(ctx);

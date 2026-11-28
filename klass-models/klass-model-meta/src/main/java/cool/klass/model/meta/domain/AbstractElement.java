@@ -122,5 +122,13 @@ public abstract class AbstractElement
 		{
 			return Objects.requireNonNull(this.element);
 		}
+
+		/**
+		 * {@return whether the macro element that generated this element, if any, is built, so this element can refer to it}
+		 */
+		public final boolean isMacroElementBuilt()
+		{
+			return this.macroElement.map((macroElementBuilder) -> macroElementBuilder.element != null).orElse(true);
+		}
 	}
 }

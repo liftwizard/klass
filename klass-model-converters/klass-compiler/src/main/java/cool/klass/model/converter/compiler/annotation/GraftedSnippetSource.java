@@ -16,12 +16,18 @@
 
 package cool.klass.model.converter.compiler.annotation;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.TokenSource;
+import org.antlr.v4.runtime.tree.ParseTree;
+import org.antlr.v4.runtime.tree.TerminalNode;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.partition.set.PartitionSet;
@@ -29,7 +35,8 @@ import org.eclipse.collections.api.set.SetIterable;
 
 /**
  * A snippet from a root compilation unit with the lines of an in-place macro's compilation unit spliced in.
- * An in-place macro's parse tree is appended as the last child of the context it is grafted under, so its lines go after the last root line at or before that context's stop token.
+ * An in-place macro's parse tree is usually appended as the last child of the context it is grafted under, so its lines go after the last root line at or before that context's stop token.
+ * A macro grafted in front of a sibling goes before that sibling's first line instead.
  */
 sealed interface GraftedSnippetSource
 	extends SnippetSource
@@ -108,12 +115,36 @@ sealed interface GraftedSnippetSource
 			true
 		);
 
-		int graftStopLine = this.graftedCompilationUnit().getGraftContext().orElseThrow().getStop().getLine();
-		int spliceIndex = rootTokenLines.detectLastIndex((each) -> each.getLine() <= graftStopLine) + 1;
+		int spliceIndex = this.getSuccessorToken()
+			.map((successor) -> rootTokenLines.detectLastIndex((each) -> each.getLine() < successor.getLine()) + 1)
+			.orElseGet(() ->
+			{
+				int graftStopLine = this.graftedCompilationUnit().getGraftContext().orElseThrow().getStop().getLine();
+				return rootTokenLines.detectLastIndex((each) -> each.getLine() <= graftStopLine) + 1;
+			});
 		return Lists.mutable
 			.withAll(rootTokenLines.take(spliceIndex))
 			.withAll(graftedTokenLines)
 			.withAll(rootTokenLines.drop(spliceIndex))
 			.toImmutable();
+	}
+
+	/**
+	 * {@return the first root token after the grafted parse tree, when the macro was grafted in front of a sibling instead of after the last child}
+	 */
+	@Nonnull
+	private Optional<Token> getSuccessorToken()
+	{
+		ParserRuleContext graftedContext = this.graftedCompilationUnit().getParserContext();
+		List<ParseTree> siblings = this.graftedCompilationUnit().getGraftContext().orElseThrow().children;
+		TokenSource rootTokenSource = this.rootCompilationUnit().getTokenStream().getTokenSource();
+		return siblings
+			.subList(siblings.indexOf(graftedContext) + 1, siblings.size())
+			.stream()
+			.map((sibling) ->
+				sibling instanceof ParserRuleContext context ? context.getStart() : ((TerminalNode) sibling).getSymbol()
+			)
+			.filter((token) -> token.getTokenSource() == rootTokenSource)
+			.findFirst();
 	}
 }

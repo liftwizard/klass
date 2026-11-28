@@ -56,8 +56,7 @@ public interface DataTypeProperty
 	OrderedMap<AssociationEnd, DataTypeProperty> getForeignKeysMatchingThisKey();
 
 	/**
-	 * The content is stored outside the database.
-	 * {@code objectStorage(this.digest, "algorithm")} stores it under the digest held in {@link #getObjectStorageDigestProperty()}.
+	 * The content is stored outside the database, under the digest held in {@link #getObjectStorageDigestProperty()}.
 	 */
 	default boolean isObjectStorage()
 	{
@@ -65,7 +64,7 @@ public interface DataTypeProperty
 	}
 
 	/**
-	 * The property named by {@code objectStorage(this.digest, "algorithm")}, which holds the digest of this property's content.
+	 * The property named by {@code objectStorage(this.digest, "algorithm")}, or declared by bare {@code objectStorage}, which holds the digest of this property's content.
 	 * Empty for every other property.
 	 */
 	Optional<DataTypeProperty> getObjectStorageDigestProperty();

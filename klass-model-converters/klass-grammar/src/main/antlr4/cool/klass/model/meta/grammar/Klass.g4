@@ -164,7 +164,9 @@ classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'version
 dataTypePropertyModifier: 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'version' | 'derived' | 'final' | objectStorageModifier
     | identifier {notifyErrorListeners("Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText());};
 // content stored outside the database under the digest held in another property of the same class
-objectStorageModifier: 'objectStorage' '(' thisMemberReferencePath ',' digestAlgorithm ')';
+objectStorageModifier: 'objectStorage' objectStorageArguments?;
+// Bare objectStorage is a macro that grafts in (this.<property>Digest, "sha256")
+objectStorageArguments: '(' thisMemberReferencePath ',' digestAlgorithm ')';
 digestAlgorithm: StringLiteral;
 associationEndModifier: 'owned' | 'final' | 'version' | 'private' | 'createdBy' | 'lastUpdatedBy'
     | identifier {notifyErrorListeners("Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText());};

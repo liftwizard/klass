@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
+import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
@@ -519,13 +520,43 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
-		if (this.objectStorageDigestPath == null)
+		if (this.objectStorageDigestPath == null && !(this.owningClassifier instanceof AntlrClass))
 		{
 			String message = String.format(
 				"Expected 'objectStorage' property '%s' to be declared in a class, not an interface.",
 				this.getName()
 			);
 			compilerAnnotationHolder.add("ERR_OBS_INT", message, this, modifier.getElementContext());
+			return;
+		}
+
+		if (this.objectStorageDigestPath == null)
+		{
+			// ObjectStorageInferencePhase skipped the expansion, because the digest's name was taken
+			String digestName = AntlrDataTypeProperty.getObjectStorageDigestName(this);
+			String message = String.format(
+				"Expected bare 'objectStorage' on '%s' to declare digest property '%s', but that name is taken. Name the digest with objectStorage(this.<digest>, \"sha256\").",
+				this.getName(),
+				digestName
+			);
+			// One report underlining the member that took the name too, when the snippet can show it
+			AntlrProperty taken = this.owningClassifier
+				.getAllProperties()
+				.detect((each) -> each.getName().equals(digestName));
+			if (taken.getCompilationUnit().equals(this.getCompilationUnit()))
+			{
+				compilerAnnotationHolder.add(
+					"ERR_OBS_NAM",
+					message,
+					this,
+					this.getSurroundingElements().newWith(taken),
+					Lists.immutable.with(taken.getNameContext(), modifier.getElementContext())
+				);
+			}
+			else
+			{
+				compilerAnnotationHolder.add("ERR_OBS_NAM", message, this, modifier.getElementContext());
+			}
 			return;
 		}
 
@@ -686,8 +717,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	/**
 	 * Reports one error that underlines both the content and its digest.
-	 * Like ERR_DUP_PRP, it adds the digest to the surrounding elements, so the snippet shows both properties' lines.
-	 * A digest from another compilation unit can't share the snippet, so then each side that has something to underline gets its own report.
+	 * Like ERR_DUP_PRP, it adds the other property to the surrounding elements, so the snippet shows both properties' lines, including a digest that bare objectStorage grafted in.
+	 * A digest inherited from another file can't share the snippet, so then each side that has something to underline gets its own report.
 	 */
 	private void reportContentAndDigest(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
@@ -706,6 +737,18 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				this,
 				this.getSurroundingElements().newWith(digest),
 				contentContexts.newWithAll(digestContexts)
+			);
+			return;
+		}
+		if (digest.getCompilationUnit().flatMap(CompilationUnit::getGraftContext).isPresent())
+		{
+			// A digest that bare objectStorage generated is grafted into this file, so the snippet shows it as a '+' line beside the content
+			compilerAnnotationHolder.add(
+				annotationCode,
+				message,
+				digest,
+				digest.getSurroundingElements().newWith(this),
+				digestContexts.newWithAll(contentContexts)
 			);
 			return;
 		}
@@ -800,6 +843,14 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			Lists.immutable.with(objectStorage.getElementContext()),
 			digestContexts
 		);
+	}
+
+	/**
+	 * {@return the name of the digest that bare {@code objectStorage} declares for {@code content}}
+	 */
+	public static String getObjectStorageDigestName(@Nonnull AntlrDataTypeProperty<?> content)
+	{
+		return content.getName() + "Digest";
 	}
 
 	/**

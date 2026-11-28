@@ -36,6 +36,7 @@ import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.factory.Lists;
@@ -64,6 +65,59 @@ public class CompilerState
 		ParseTreeListener... listeners
 	)
 	{
+		this.graftCompilerMacro(
+			macroElement,
+			macroExpansionCompilerPhase,
+			sourceCodeText,
+			parserRule,
+			inPlaceContext,
+			inPlaceContext.getChildCount(),
+			listeners
+		);
+	}
+
+	/**
+	 * Like {@link #runInPlaceCompilerMacro}, but grafts the macro's parse tree in front of {@code successor}, one of {@code inPlaceContext}'s children, instead of after its last child.
+	 * Generated code then precedes the code that references it.
+	 */
+	public void runInPlaceCompilerMacroBefore(
+		@Nonnull AntlrElement macroElement,
+		@Nonnull AbstractCompilerPhase macroExpansionCompilerPhase,
+		@Nonnull String sourceCodeText,
+		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule,
+		@Nonnull ParserRuleContext inPlaceContext,
+		@Nonnull ParseTree successor,
+		ParseTreeListener... listeners
+	)
+	{
+		int successorIndex = inPlaceContext.children.indexOf(successor);
+		if (successorIndex < 0)
+		{
+			throw new AssertionError(
+				"Expected " + successor.getText() + " to be a child of " + inPlaceContext.getText()
+			);
+		}
+		this.graftCompilerMacro(
+			macroElement,
+			macroExpansionCompilerPhase,
+			sourceCodeText,
+			parserRule,
+			inPlaceContext,
+			successorIndex,
+			listeners
+		);
+	}
+
+	private void graftCompilerMacro(
+		@Nonnull AntlrElement macroElement,
+		@Nonnull AbstractCompilerPhase macroExpansionCompilerPhase,
+		@Nonnull String sourceCodeText,
+		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule,
+		ParserRuleContext inPlaceContext,
+		int childIndex,
+		ParseTreeListener... listeners
+	)
+	{
 		Objects.requireNonNull(macroElement);
 
 		CompilationUnit compilationUnit = CompilationUnit.getMacroCompilationUnit(
@@ -76,7 +130,11 @@ public class CompilerState
 
 		ParserRuleContext parserContext = compilationUnit.getParserContext();
 		parserContext.setParent(inPlaceContext);
-		inPlaceContext.addChild(parserContext);
+		if (inPlaceContext.children == null)
+		{
+			inPlaceContext.children = Lists.mutable.empty();
+		}
+		inPlaceContext.children.add(childIndex, parserContext);
 
 		this.compilerWalk.withInPlaceCompilationUnit(compilationUnit, () ->
 			this.compilerInput.runInPlaceCompilerMacro(compilationUnit, Lists.immutable.with(listeners))

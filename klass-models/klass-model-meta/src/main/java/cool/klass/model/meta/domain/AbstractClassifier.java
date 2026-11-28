@@ -46,6 +46,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
+import org.eclipse.collections.api.partition.list.PartitionImmutableList;
 
 public abstract class AbstractClassifier
 	extends AbstractPackageableElement
@@ -442,8 +443,13 @@ public abstract class AbstractClassifier
 			ImmutableList<Modifier> modifiers = this.declaredModifiers.collect(ModifierBuilder::build);
 			this.element.setModifiers(modifiers);
 
+			// A digest that bare objectStorage generates is declared in front of its content, but its macro element is the content's modifier, which is built with the content. So it is built last.
+			PartitionImmutableList<DataTypePropertyBuilder<?, ?, ?>> partition =
+				this.declaredDataTypeProperties.partition(DataTypePropertyBuilder::isMacroElementBuilt);
+			partition.getSelected().each(DataTypePropertyBuilder::build);
+			partition.getRejected().each(DataTypePropertyBuilder::build);
 			ImmutableList<DataTypeProperty> dataTypeProperties = this.declaredDataTypeProperties
-				.<DataTypeProperty>collect(DataTypePropertyBuilder::build)
+				.<DataTypeProperty>collect(DataTypePropertyBuilder::getElement)
 				.toImmutable();
 			this.element.setDeclaredDataTypeProperties(dataTypeProperties);
 		}

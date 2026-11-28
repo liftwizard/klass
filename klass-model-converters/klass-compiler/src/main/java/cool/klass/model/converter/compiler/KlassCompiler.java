@@ -33,6 +33,7 @@ import cool.klass.model.converter.compiler.phase.ClassifierPhase;
 import cool.klass.model.converter.compiler.phase.CompilationUnitPhase;
 import cool.klass.model.converter.compiler.phase.EnumerationsPhase;
 import cool.klass.model.converter.compiler.phase.InheritancePhase;
+import cool.klass.model.converter.compiler.phase.ObjectStorageInferencePhase;
 import cool.klass.model.converter.compiler.phase.ObjectStoragePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionInferencePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionPhase;
@@ -81,6 +82,7 @@ public class KlassCompiler
 			VersionClassInferencePhase::new,
 			ClassTemporalPropertyInferencePhase::new,
 			AuditPropertyInferencePhase::new,
+			ObjectStorageInferencePhase::new,
 			AssociationPhase::new,
 			VersionAssociationInferencePhase::new,
 			AuditAssociationInferencePhase::new,

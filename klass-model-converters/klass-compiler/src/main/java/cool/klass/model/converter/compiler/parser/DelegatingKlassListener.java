@@ -98,6 +98,7 @@ import cool.klass.model.meta.grammar.KlassParser.MultiplicityBodyContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
+import cool.klass.model.meta.grammar.KlassParser.ObjectStorageArgumentsContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
@@ -1438,6 +1439,20 @@ public class DelegatingKlassListener
 	public void exitObjectStorageModifier(ObjectStorageModifierContext ctx)
 	{
 		this.getDelegate().exitObjectStorageModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterObjectStorageArguments(ObjectStorageArgumentsContext ctx)
+	{
+		this.getDelegate().enterObjectStorageArguments(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitObjectStorageArguments(ObjectStorageArgumentsContext ctx)
+	{
+		this.getDelegate().exitObjectStorageArguments(ctx);
 	}
 
 	@Override

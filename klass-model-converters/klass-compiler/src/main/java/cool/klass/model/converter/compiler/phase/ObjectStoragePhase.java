@@ -19,6 +19,7 @@ package cool.klass.model.converter.compiler.phase;
 import javax.annotation.Nonnull;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
+import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.phase.criteria.ExpressionValueVisitor;
 import cool.klass.model.converter.compiler.state.AntlrClass;
@@ -26,7 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
-import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ObjectStorageArgumentsContext;
 
 /**
  * Resolves the digest path in {@code objectStorage(this.digest, "algorithm")}.
@@ -42,9 +43,9 @@ public class ObjectStoragePhase
 
 	@Override
 	@OverridingMethodsMustInvokeSuper
-	public void enterObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
+	public void enterObjectStorageArguments(@Nonnull ObjectStorageArgumentsContext ctx)
 	{
-		super.enterObjectStorageModifier(ctx);
+		super.enterObjectStorageArguments(ctx);
 
 		AntlrClassifier classifier = this.compilerState.getCompilerWalk().getClassifier();
 		if (!(classifier instanceof AntlrClass))
@@ -53,6 +54,25 @@ public class ObjectStoragePhase
 			return;
 		}
 
+		// Arguments that ObjectStorageInferencePhase grafted in belong to the macro's compilation unit, not the file's
+		CompilationUnit graftedCompilationUnit = this.compilerState
+			.getCompilerInput()
+			.getInPlaceCompilationUnits()
+			.detect((each) -> each.getParserContext() == ctx);
+		if (graftedCompilationUnit == null)
+		{
+			this.resolveObjectStorage(classifier, ctx);
+		}
+		else
+		{
+			this.compilerState
+				.getCompilerWalk()
+				.withInPlaceCompilationUnit(graftedCompilationUnit, () -> this.resolveObjectStorage(classifier, ctx));
+		}
+	}
+
+	private void resolveObjectStorage(@Nonnull AntlrClassifier classifier, @Nonnull ObjectStorageArgumentsContext ctx)
+	{
 		AntlrDataTypeProperty<?> property = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		AntlrModifier modifier = this.compilerState.getCompilerWalk().getDataTypePropertyModifier();
 

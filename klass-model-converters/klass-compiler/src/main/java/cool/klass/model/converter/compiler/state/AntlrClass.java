@@ -55,6 +55,7 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.partition.list.PartitionMutableList;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
@@ -382,12 +383,28 @@ public class AntlrClass
 			.toImmutable();
 		this.klassBuilder.setDeclaredModifiers(declaredModifiers);
 
+		// A digest that bare objectStorage generates is declared in front of its content, but its macro element is the content's modifier, which is built with the content. So generated properties are built last.
+		PartitionMutableList<AntlrDataTypeProperty<?>> partition = this.declaredDataTypeProperties.partition(
+			AntlrClass::isGeneratedByPropertyModifier
+		);
+		partition.getRejected().each(AntlrDataTypeProperty::build);
+		partition.getSelected().each(AntlrDataTypeProperty::build);
 		ImmutableList<DataTypePropertyBuilder<?, ?, ?>> declaredDataTypeProperties = this.declaredDataTypeProperties
-			.<DataTypePropertyBuilder<?, ?, ?>>collect(AntlrDataTypeProperty::build)
+			.<DataTypePropertyBuilder<?, ?, ?>>collect(AntlrDataTypeProperty::getElementBuilder)
 			.toImmutable();
 
 		this.klassBuilder.setDeclaredDataTypeProperties(declaredDataTypeProperties);
 		return this.klassBuilder;
+	}
+
+	private static boolean isGeneratedByPropertyModifier(@Nonnull AntlrDataTypeProperty<?> property)
+	{
+		return property
+			.getMacroElement()
+			.filter(AntlrModifier.class::isInstance)
+			.flatMap((macroElement) -> ((AntlrModifier) macroElement).getSurroundingElement())
+			.filter(AntlrDataTypeProperty.class::isInstance)
+			.isPresent();
 	}
 
 	public void build2()
