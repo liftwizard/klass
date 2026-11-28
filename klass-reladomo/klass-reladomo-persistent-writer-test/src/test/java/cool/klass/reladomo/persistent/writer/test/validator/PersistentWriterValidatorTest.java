@@ -99,7 +99,11 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.VersionedOwnedOneToOneTarget.csv",
 		"test-data/cool.klass.xample.coverage.VersionedOwnedOneToManyTarget.csv",
 		"test-data/cool.klass.xample.coverage.UnownedNaturalManyToOneTarget.csv",
-		"test-data/cool.klass.xample.coverage.UnownedNaturalManyToOneSource.csv"
+		"test-data/cool.klass.xample.coverage.UnownedNaturalManyToOneSource.csv",
+		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneSource.csv",
+		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneTarget.csv",
+		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneSource.csv",
+		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -229,6 +233,45 @@ class PersistentWriterValidatorTest
 			updateUnownedNaturalManyToOneSource,
 			"synchronize_optional_unowned_to_one_missing",
 			"UnownedNaturalManyToOneSourceProjection",
+			true
+		);
+
+		ValidationCase updateSharedSyntheticOneToOneSource = this.updateCase(
+			"Update_SharedSyntheticOneToOneSource",
+			"SharedSyntheticOneToOneSource",
+			"id",
+			2L
+		);
+		this.synchronize(
+			updateSharedSyntheticOneToOneSource,
+			"synchronize_unowned_to_one_target_foreign_key",
+			"SharedSyntheticOneToOneSourceWriterProjection",
+			true
+		);
+
+		ValidationCase updateUnownedSyntheticOneToOneSource = this.updateCase(
+			"Update_UnownedSyntheticOneToOneSource",
+			"UnownedSyntheticOneToOneSource",
+			"id",
+			2L
+		);
+		this.synchronize(
+			updateUnownedSyntheticOneToOneSource,
+			"synchronize_reassign_optional_target_foreign_key",
+			"UnownedSyntheticOneToOneSourceWriterProjection",
+			true
+		);
+
+		ValidationCase updateUnownedSyntheticOneToOneSourceToClear = this.updateCase(
+			"Update_UnownedSyntheticOneToOneSource",
+			"UnownedSyntheticOneToOneSource",
+			"id",
+			3L
+		);
+		this.synchronize(
+			updateUnownedSyntheticOneToOneSourceToClear,
+			"synchronize_clear_optional_target_foreign_key",
+			"UnownedSyntheticOneToOneSourceWriterProjection",
 			true
 		);
 	}
@@ -401,7 +444,9 @@ class PersistentWriterValidatorTest
 	private static DomainModel getDomainModel(ObjectMapper objectMapper)
 	{
 		var domainModelCompilerFactory = new DomainModelCompilerFactory();
-		domainModelCompilerFactory.setSourcePackages(List.of("cool.klass.xample.coverage"));
+		domainModelCompilerFactory.setSourcePackages(
+			List.of("cool.klass.xample.coverage", "cool.klass.reladomo.persistent.writer.test.projection")
+		);
 		domainModelCompilerFactory.setColorScheme("dark");
 		return domainModelCompilerFactory.createDomainModel(objectMapper);
 	}
