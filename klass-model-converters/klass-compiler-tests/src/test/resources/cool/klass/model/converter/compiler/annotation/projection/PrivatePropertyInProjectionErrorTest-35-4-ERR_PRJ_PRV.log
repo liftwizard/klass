@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_PRJ_PRV[m ════════════════════════════════════════
+[31mError: Projection includes private property 'ClassWithPrivateProperty.privateEnd'.[m
+
+At (PrivatePropertyInProjectionErrorTest.klass:35:5)
+
+[39m 1║ [35mpackage [39mdummy
+[39m32║ [35mprojection [39mProjectionOnPrivateAssociationEnd [35mon [39mClassWithPrivateProperty
+[39m33║ [36m{
+[39m35║     [39mprivateEnd[36m:
+[39m  ║ [31m    ^^^^^^^^^^
+[39m36║     [36m{
+[39m38║     [36m}[36m,
+[39m39║ [36m}
+[m
+[36mLocation:  [mPrivatePropertyInProjectionErrorTest.klass:35:5[m
+[36mFile:      [mPrivatePropertyInProjectionErrorTest.klass[m
+[36mLine:      [m35[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

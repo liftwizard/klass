@@ -11,3 +11,35 @@ projection ProjectionOnPrivateProperty on ClassWithPrivateProperty
     id           : "id",
     privateString: "privateString",
 }
+
+class RelatedClass
+{
+    id: Long id key;
+    classWithPrivatePropertyId: Long private;
+}
+
+association ClassWithPrivatePropertyHasPrivateEnd
+{
+    source: ClassWithPrivateProperty[1..1];
+    privateEnd: RelatedClass[0..*] private;
+}
+
+projection RelatedClassProjection on RelatedClass
+{
+    id: "id",
+}
+
+projection ProjectionOnPrivateAssociationEnd on ClassWithPrivateProperty
+{
+    id        : "id",
+    privateEnd:
+    {
+        id: "id",
+    },
+}
+
+projection ProjectionReferenceOnPrivateAssociationEnd on ClassWithPrivateProperty
+{
+    id        : "id",
+    privateEnd: RelatedClassProjection,
+}
