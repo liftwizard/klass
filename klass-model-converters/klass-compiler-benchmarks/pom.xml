@@ -32,6 +32,7 @@
         <skipNexusStagingDeployMojo>true</skipNexusStagingDeployMojo>
         <skipPublishing>true</skipPublishing>
         <jmh.version>1.37</jmh.version>
+        <zero-allocation-hashing.version>0.16</zero-allocation-hashing.version>
     </properties>
 
     <dependencies>
@@ -59,6 +60,12 @@
             <artifactId>klass-token-categorizing-lexer</artifactId>
             <version>${project.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>cool.klass</groupId>
+            <artifactId>klass-reladomo-persistent-writer</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <!--endregion-->
 
         <!--region Liftwizard compile dependencies -->
@@ -83,6 +90,12 @@
             <groupId>org.openjdk.jmh</groupId>
             <artifactId>jmh-core</artifactId>
             <version>${jmh.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>net.openhft</groupId>
+            <artifactId>zero-allocation-hashing</artifactId>
+            <version>${zero-allocation-hashing.version}</version>
         </dependency>
         <!--endregion-->
 
