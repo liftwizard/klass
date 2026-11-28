@@ -237,6 +237,7 @@ public class AntlrProjectionReferenceProperty
 		}
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
+		this.reportPrivateProperty(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 
 		for (AntlrProjectionChild child : this.children)
@@ -254,6 +255,19 @@ public class AntlrProjectionReferenceProperty
 			this.getElementContext().classifierReference(),
 			parentResolvedProperty == this.referenceProperty
 		);
+	}
+
+	private void reportPrivateProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.referenceProperty.isPrivate())
+		{
+			String message = String.format(
+				"Projection includes private property '%s.%s'.",
+				this.referenceProperty.getOwningClassifier().getName(),
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_PRJ_PRV", message, this);
+		}
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
