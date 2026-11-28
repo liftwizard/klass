@@ -73,3 +73,24 @@ projection ObjectStorageRedeclaredDigestWriterProjection on ObjectStorageRedecla
     id    : "ObjectStorageRedeclaredDigest id",
     digest: "ObjectStorageRedeclaredDigest digest",
 }
+
+projection ObjectStorageOneToOneHopDigestWriterProjection on ObjectStorageOneToOneHopDigest
+{
+    id    : "ObjectStorageOneToOneHopDigest id",
+    target:
+    {
+        digest: "ObjectStorageOneToOneHopTarget digest",
+    },
+}
+
+projection ObjectStorageTwoHopOneToOneDigestWriterProjection on ObjectStorageTwoHopOneToOneDigest
+{
+    id    : "ObjectStorageTwoHopOneToOneDigest id",
+    middle:
+    {
+        target:
+        {
+            digest: "ObjectStorageTwoHopOneToOneTarget digest",
+        },
+    },
+}

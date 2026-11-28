@@ -45,6 +45,7 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.partition.list.PartitionImmutableList;
 
@@ -58,6 +59,8 @@ public abstract class AbstractClassifier
 	private ImmutableList<DataTypeProperty> declaredDataTypeProperties;
 	private ImmutableList<DataTypeProperty> dataTypeProperties;
 	private ImmutableMap<String, DataTypeProperty> dataTypePropertiesByName;
+	// Contents of other classes whose digests are stored here, across owned one-to-one association ends
+	private ImmutableList<DataTypeProperty> objectStorageContentsAcrossHops;
 	// Computed on first use, because properties learn their digests after their classifier learns its properties
 	private ImmutableMap<String, DataTypeProperty> objectStorageContentsByDigestName;
 	private ImmutableList<DataTypeProperty> keyProperties;
@@ -182,9 +185,20 @@ public abstract class AbstractClassifier
 		{
 			this.objectStorageContentsByDigestName = this.dataTypeProperties
 				.select((each) -> each.getObjectStorageDigestProperty().isPresent())
+				.select((each) -> each.getObjectStorageDigestAssociationEnds().isEmpty())
+				.newWithAll(this.objectStorageContentsAcrossHops)
 				.groupByUniqueKey((each) -> each.getObjectStorageDigestProperty().get().getName());
 		}
 		return Optional.ofNullable(this.objectStorageContentsByDigestName.get(digest.getName()));
+	}
+
+	protected void setObjectStorageContentsAcrossHops(ImmutableList<DataTypeProperty> objectStorageContentsAcrossHops)
+	{
+		if (this.objectStorageContentsAcrossHops != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.objectStorageContentsAcrossHops = Objects.requireNonNull(objectStorageContentsAcrossHops);
 	}
 
 	@Override
@@ -388,6 +402,8 @@ public abstract class AbstractClassifier
 		protected ImmutableList<ReferencePropertyBuilder<?, ?, ?>> declaredReferenceProperties;
 		protected ImmutableList<ModifierBuilder> declaredModifiers;
 		protected ImmutableList<InterfaceBuilder> declaredInterfaces;
+		private final MutableList<DataTypePropertyBuilder<?, ?, ?>> objectStorageContentsAcrossHops =
+			Lists.mutable.empty();
 
 		protected ClassifierBuilder(
 			@Nonnull ParserRuleContext elementContext,
@@ -410,6 +426,11 @@ public abstract class AbstractClassifier
 				throw new IllegalStateException();
 			}
 			this.declaredDataTypeProperties = Objects.requireNonNull(declaredDataTypeProperties);
+		}
+
+		public void addObjectStorageContentAcrossHops(@Nonnull DataTypePropertyBuilder<?, ?, ?> content)
+		{
+			this.objectStorageContentsAcrossHops.add(Objects.requireNonNull(content));
 		}
 
 		public void setDeclaredModifiers(@Nonnull ImmutableList<ModifierBuilder> declaredModifiers)
@@ -482,6 +503,11 @@ public abstract class AbstractClassifier
 			}
 
 			this.declaredDataTypeProperties.each(DataTypePropertyBuilder::build2);
+			this.element.setObjectStorageContentsAcrossHops(
+				this.objectStorageContentsAcrossHops
+					.<DataTypeProperty>collect(DataTypePropertyBuilder::getElement)
+					.toImmutable()
+			);
 			ImmutableList<Interface> superInterfaces = this.declaredInterfaces.collect(InterfaceBuilder::getType);
 			this.element.setInterfaces(superInterfaces);
 

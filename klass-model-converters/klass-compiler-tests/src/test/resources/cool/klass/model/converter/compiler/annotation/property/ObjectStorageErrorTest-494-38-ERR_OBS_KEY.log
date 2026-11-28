@@ -1,0 +1,22 @@
+════════════════════════════════════════ [35mERR_OBS_KEY[m ════════════════════════════════════════
+[31mError: Expected digest 'digest' of 'content' not to be a key, because it is stored across association end 'twoHopKeyOneToOneTarget'. Only a digest in the content's own class may be a key.[m
+
+At (ObjectStorageErrorTest.klass:494:39)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m479║ [35mclass [39mTwoHopKeyOneToOneTarget
+[39m480║ [36m{
+[39m481║     [39mdigest[36m: [35mString [32mkey [32mfinal [32mminLength[36m([34m64[36m) [32mmaxLength[36m([34m64[36m)[36m;
+[39m   ║ [31m                   ^^^
+[39m482║ [36m}
+[39m490║ [35mclass [39mTwoHopKeyOneToOneDigest
+[39m491║ [36m{
+[39m494║     [39mcontent                  [36m: [35mString [32mobjectStorage[36m([32mthis[36m.[39mtwoHopKeyOneToOneMiddle[36m.[39mtwoHopKeyOneToOneTarget[36m.[39mdigest[36m, [34m"sha256"[36m)[36m;
+[39m   ║ [31m                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m495║ [36m}
+[m
+[36mLocation:  [mObjectStorageErrorTest.klass:494:39[m
+[36mFile:      [mObjectStorageErrorTest.klass[m
+[36mLine:      [m494[m
+[36mCharacter: [m39
+═════════════════════════════════════════════════════════════════════════════════════════════

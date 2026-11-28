@@ -64,6 +64,8 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 	private OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey;
 	private OrderedMap<AssociationEnd, DataTypeProperty> foreignKeysMatchingThisKey;
 	private Optional<DataTypeProperty> objectStorageDigestProperty;
+	private ImmutableList<AssociationEnd> objectStorageDigestAssociationEnds;
+	private Optional<DataTypeProperty> objectStorageContentProperty;
 	private Optional<String> objectStorageAlgorithm;
 
 	@Nonnull
@@ -249,6 +251,21 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 	}
 
 	@Override
+	public ImmutableList<AssociationEnd> getObjectStorageDigestAssociationEnds()
+	{
+		return Objects.requireNonNull(this.objectStorageDigestAssociationEnds);
+	}
+
+	private void setObjectStorageDigestAssociationEnds(ImmutableList<AssociationEnd> objectStorageDigestAssociationEnds)
+	{
+		if (this.objectStorageDigestAssociationEnds != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.objectStorageDigestAssociationEnds = Objects.requireNonNull(objectStorageDigestAssociationEnds);
+	}
+
+	@Override
 	public Optional<String> getObjectStorageAlgorithm()
 	{
 		return Objects.requireNonNull(this.objectStorageAlgorithm);
@@ -294,6 +311,7 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 		protected ImmutableList<ModifierBuilder> modifierBuilders;
 
 		private Optional<DataTypePropertyBuilder<?, ?, ?>> objectStorageDigestPropertyBuilder;
+		private ImmutableList<AssociationEndBuilder> objectStorageDigestAssociationEndBuilders;
 		private Optional<String> objectStorageAlgorithm;
 
 		private Optional<MinLengthPropertyValidationBuilder> minLengthPropertyValidationBuilder;
@@ -348,6 +366,19 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 				throw new IllegalStateException();
 			}
 			this.objectStorageDigestPropertyBuilder = Objects.requireNonNull(objectStorageDigestPropertyBuilder);
+		}
+
+		public void setObjectStorageDigestAssociationEndBuilders(
+			ImmutableList<AssociationEndBuilder> objectStorageDigestAssociationEndBuilders
+		)
+		{
+			if (this.objectStorageDigestAssociationEndBuilders != null)
+			{
+				throw new IllegalStateException();
+			}
+			this.objectStorageDigestAssociationEndBuilders = Objects.requireNonNull(
+				objectStorageDigestAssociationEndBuilders
+			);
 		}
 
 		public void setObjectStorageAlgorithm(Optional<String> objectStorageAlgorithm)
@@ -442,6 +473,11 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 			property.setForeignKeysMatchingThisKey(foreignKeysMatchingThisKey.asUnmodifiable());
 			property.setObjectStorageDigestProperty(
 				this.objectStorageDigestPropertyBuilder.<DataTypeProperty>map(DataTypePropertyBuilder::getElement)
+			);
+			property.setObjectStorageDigestAssociationEnds(
+				this.objectStorageDigestAssociationEndBuilders.<AssociationEnd>collect(
+					AssociationEndBuilder::getElement
+				)
 			);
 			property.setObjectStorageAlgorithm(this.objectStorageAlgorithm);
 		}

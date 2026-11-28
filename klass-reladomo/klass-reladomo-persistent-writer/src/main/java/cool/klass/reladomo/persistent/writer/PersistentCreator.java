@@ -128,6 +128,12 @@ public class PersistentCreator
 	}
 
 	@Override
+	protected boolean hasExistingRows()
+	{
+		return false;
+	}
+
+	@Override
 	protected void synchronizeUpdatedDataTypeProperties(
 		@Nonnull Klass klass,
 		Object persistentInstance,

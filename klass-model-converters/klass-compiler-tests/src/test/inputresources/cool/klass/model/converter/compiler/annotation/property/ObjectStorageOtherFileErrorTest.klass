@@ -20,3 +20,17 @@ class ReusedDigestInOtherFile
 {
     duplicateContent: String objectStorage(this.digest, "sha256");
 }
+
+// The message says where the other content is, across an association end too
+class ReusedHopDigestInOtherFile
+{
+    id                    : Long key id;
+    hopTargetDeclarationId: Long private;
+    content               : String objectStorage(this.hopTargetDeclaration.digest, "sha256");
+}
+
+association ReusedHopDigestInOtherFileHasTarget
+{
+    reusedHopDigestInOtherFile: ReusedHopDigestInOtherFile[0..1];
+    hopTargetDeclaration      : HopTargetDeclaration[1..1] owned;
+}

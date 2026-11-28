@@ -705,3 +705,39 @@ service ObjectStorageRedeclaredDigestResource on ObjectStorageRedeclaredDigest
             projection  : ObjectStorageRedeclaredDigestProjection;
         }
 }
+
+service ObjectStorageOneToOneHopDigestResource on ObjectStorageOneToOneHopDigest
+{
+    /objectStorageOneToOneHopDigest/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : ObjectStorageOneToOneHopDigestProjection;
+        }
+    /objectStorageOneToOneHopDigest
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ObjectStorageOneToOneHopDigestProjection;
+        }
+}
+
+service ObjectStorageTwoHopOneToOneDigestResource on ObjectStorageTwoHopOneToOneDigest
+{
+    /objectStorageTwoHopOneToOneDigest/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : ObjectStorageTwoHopOneToOneDigestProjection;
+        }
+    /objectStorageTwoHopOneToOneDigest
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ObjectStorageTwoHopOneToOneDigestProjection;
+        }
+}

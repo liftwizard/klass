@@ -489,6 +489,16 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				.map(AntlrThisMemberReferencePath::getDataTypeProperty)
 				.<DataTypePropertyBuilder<?, ?, ?>>map(AntlrDataTypeProperty::getElementBuilder)
 		);
+		this.getElementBuilder().setObjectStorageDigestAssociationEndBuilders(
+			this.getObjectStorageDigestPath()
+				.map((path) -> path.getAssociationEnds().collect(AntlrAssociationEnd::getElementBuilder))
+				.orElse(Lists.immutable.empty())
+		);
+		this.getObjectStorageDigestPath()
+			.flatMap((path) -> path.getAssociationEnds().getLastOptional())
+			.ifPresent((lastHop) ->
+				lastHop.getType().getElementBuilder().addObjectStorageContentAcrossHops(this.getElementBuilder())
+			);
 		this.getElementBuilder().setObjectStorageAlgorithm(this.getObjectStorageAlgorithm());
 	}
 
@@ -564,21 +574,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		AntlrThisMemberReferencePath path = this.objectStorageDigestPath;
-		if (path.getAssociationEnds().notEmpty())
-		{
-			String message = String.format(
-				"Expected the digest of '%s' to be a property of its own class, without association ends.",
-				this.getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_OBS_HOP",
-				message,
-				path,
-				Lists.immutable.<ParserRuleContext>withAll(path.getElementContext().associationEndReference())
-			);
-			return;
-		}
-
 		path.reportErrors(compilerAnnotationHolder);
 
 		String algorithm = this.getObjectStorageAlgorithm().get();
@@ -622,6 +617,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
+		this.reportInvalidHops(compilerAnnotationHolder, path);
 		this.reportInvalidDigest(compilerAnnotationHolder, digest);
 	}
 
@@ -716,7 +712,26 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			);
 		}
 
-		if (digest.isKey() && (!this.isFinal() || !digest.isFinal()))
+		var hops = this.objectStorageDigestPath.getAssociationEnds();
+		if (digest.isKey() && hops.notEmpty())
+		{
+			String message = String.format(
+				"Expected digest '%s' of '%s' not to be a key, because it is stored across association end '%s'. Only a digest in the content's own class may be a key.",
+				digest.getName(),
+				this.getName(),
+				hops.getLast().getName()
+			);
+			var key = digest.getModifiers().detect(AntlrModifier::isKey);
+			this.reportContentAndDigest(
+				compilerAnnotationHolder,
+				"ERR_OBS_KEY",
+				message,
+				digest,
+				Lists.immutable.with(modifier.getElementContext()),
+				Lists.immutable.with(key.getElementContext())
+			);
+		}
+		else if (digest.isKey() && (!this.isFinal() || !digest.isFinal()))
 		{
 			String message = String.format(
 				"Expected 'objectStorage' property '%s' and its key digest '%s' to be final. A key never changes, so the content it digests can't either.",
@@ -788,26 +803,123 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	}
 
 	/**
-	 * Reports one error that underlines both the content and its digest, or both an inherited content and its redeclaration.
-	 * Like ERR_DUP_PRP, it adds the other property to the surrounding elements, so the snippet shows both properties' lines, including a digest that bare objectStorage grafted in.
-	 * A digest inherited from another file can't share the snippet, so then each side that has something to underline gets its own report.
+	 * A digest across association ends is written with the content in one unit of work, so each hop must lead to exactly one row that the row before it owns.
+	 */
+	private void reportInvalidHops(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrThisMemberReferencePath path
+	)
+	{
+		var associationEndReferences = path.getElementContext().associationEndReference();
+		path.getAssociationEnds().forEachWithIndex((hop, index) ->
+		{
+			if (hop == AntlrAssociationEnd.NOT_FOUND || hop == AntlrAssociationEnd.AMBIGUOUS)
+			{
+				// Covered by the path's own errors
+				return;
+			}
+
+			ParserRuleContext hopReference = associationEndReferences.get(index);
+			if (hop.isVersion())
+			{
+				// Versioning writes the version row, so the content's unit of work can't own its digest
+				String message = String.format(
+					"Expected the digest of '%s' not to be stored across version association end '%s.%s'.",
+					this.getName(),
+					hop.getOwningClassifier().getName(),
+					hop.getName()
+				);
+				var version = hop.getModifiers().detect(AntlrModifier::isVersion);
+				this.reportContentAndDigest(
+					compilerAnnotationHolder,
+					"ERR_OBS_VER",
+					message,
+					hop,
+					Lists.immutable.with(hopReference),
+					Lists.immutable.with(version.getElementContext())
+				);
+				return;
+			}
+
+			var toManyEnds = Lists.immutable.with(hop, hop.getOpposite()).reject(AntlrReferenceProperty::isToOne);
+			for (AntlrAssociationEnd toManyEnd : toManyEnds)
+			{
+				String message = String.format(
+					"Expected the digest of '%s' to be stored across one-to-one associations, but '%s.%s' is to-many.",
+					this.getName(),
+					toManyEnd.getOwningClassifier().getName(),
+					toManyEnd.getName()
+				);
+				this.reportContentAndDigest(
+					compilerAnnotationHolder,
+					"ERR_OBS_ONE",
+					message,
+					toManyEnd,
+					Lists.immutable.with(hopReference),
+					Lists.immutable.with(toManyEnd.getMultiplicity().getElementContext())
+				);
+			}
+
+			if (toManyEnds.isEmpty() && !hop.isOwned())
+			{
+				String message = String.format(
+					"Expected association end '%s.%s' to be owned, because the digest of '%s' is stored across it.",
+					hop.getOwningClassifier().getName(),
+					hop.getName(),
+					this.getName()
+				);
+				this.reportContentAndDigest(
+					compilerAnnotationHolder,
+					"ERR_OBS_OWN",
+					message,
+					hop,
+					Lists.immutable.with(hopReference),
+					Lists.immutable.with(hop.getNameContext())
+				);
+			}
+
+			if (hop.isToOneOptional())
+			{
+				String message = String.format(
+					"Expected association end '%s.%s' to be required, because the digest of '%s' is stored across it.",
+					hop.getOwningClassifier().getName(),
+					hop.getName(),
+					this.getName()
+				);
+				this.reportContentAndDigest(
+					compilerAnnotationHolder,
+					"ERR_OBS_REQ",
+					message,
+					hop,
+					Lists.immutable.with(hopReference),
+					Lists.immutable.with(hop.getMultiplicity().getElementContext())
+				);
+			}
+		});
+	}
+
+	/**
+	 * Reports one error that underlines both the content and the other side: its digest, an inherited content and its redeclaration, or an association end the digest is stored across.
+	 * Like ERR_DUP_PRP, it adds the other element to the surrounding elements, so the snippet shows both lines, including a digest that bare objectStorage grafted in.
+	 * An element from another file can't share the snippet, so then each side that has something to underline gets its own report.
 	 */
 	private void reportContentAndDigest(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull String annotationCode,
 		@Nonnull String message,
-		@Nonnull AntlrDataTypeProperty<?> other,
+		@Nonnull IAntlrElement other,
 		@Nonnull ImmutableList<ParserRuleContext> ownContexts,
 		@Nonnull ImmutableList<ParserRuleContext> otherContexts
 	)
 	{
 		if (
-			other.getOwningClassifier() != this.owningClassifier &&
-			other.getOwningClassifier().getDataTypePropertyByName(this.getName()) == this
+			other instanceof AntlrDataTypeProperty<?> otherProperty &&
+			otherProperty.getOwningClassifier() != this.owningClassifier &&
+			otherProperty.getOwningClassifier().getDataTypePropertyByName(this.getName()) == this
 		)
 		{
 			// The other property redeclares a digest in a class that inherits this content, so lead with the class's side
-			other.reportContentAndDigest(
+			otherProperty.reportContentAndDigest(
 				compilerAnnotationHolder,
 				annotationCode,
 				message,

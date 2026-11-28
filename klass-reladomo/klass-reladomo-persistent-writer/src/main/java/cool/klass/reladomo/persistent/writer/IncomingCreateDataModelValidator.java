@@ -216,14 +216,22 @@ public class IncomingCreateDataModelValidator
 		}
 
 		JsonNode content = this.objectNode.path(contentProperty.getName());
-		JsonNode suppliedDigest = this.objectNode.path(digestProperty.get().getName());
+		ImmutableList<AssociationEnd> hops = contentProperty.getObjectStorageDigestAssociationEnds();
+		// A digest across association ends is supplied on the innermost nested owned object
+		JsonNode digestOwner = this.objectNode;
+		for (AssociationEnd hop : hops)
+		{
+			digestOwner = digestOwner.path(hop.getName());
+		}
+		JsonNode suppliedDigest = digestOwner.path(digestProperty.get().getName());
+		String digestName = hops.collect((hop) -> hop.getName() + '.').makeString("") + digestProperty.get().getName();
 		if ((content.isMissingNode() || content.isNull()) && suppliedDigest.isTextual())
 		{
 			String error =
 				"Error at %s. Expected '%s' with its digest '%s', because the digest is computed from it.".formatted(
 					this.getContextString(),
 					contentProperty.getName(),
-					digestProperty.get().getName()
+					digestName
 				);
 			this.errors.add(error);
 			return;
@@ -243,7 +251,7 @@ public class IncomingCreateDataModelValidator
 
 		String error = "Error at %s. Expected '%s' to be the %s digest of '%s', '%s', but got '%s'.".formatted(
 			this.getContextString(),
-			digestProperty.get().getName(),
+			digestName,
 			algorithm,
 			contentProperty.getName(),
 			expectedDigest,

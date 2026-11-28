@@ -1,0 +1,21 @@
+════════════════════════════════════════ [35mERR_MEM_OBS[m ════════════════════════════════════════
+[31mError: Expected 'ProjectedContent.content' to be stored in the database, but its content is in object storage.[m
+
+At (ObjectStorageErrorTest.klass:310:32)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m304║ [35mservice [39mProjectedContentResource [35mon [39mProjectedContent
+[39m305║ [36m{
+[39m306║     [36m/[39mprojectedContent[36m/[36m{[39mcontent[36m: [35mString[36m[[34m1[36m..[34m1[36m][36m}
+[39m307║         [32mGET
+[39m308║         [36m{
+[39m310║             [35mcriteria    [36m: [32mthis[36m.[39mcontent [35m== [39mcontent[36m;
+[39m   ║ [31m                               ^^^^^^^
+[39m312║         [36m}
+[39m313║ [36m}
+[m
+[36mLocation:  [mObjectStorageErrorTest.klass:310:32[m
+[36mFile:      [mObjectStorageErrorTest.klass[m
+[36mLine:      [m310[m
+[36mCharacter: [m32
+═════════════════════════════════════════════════════════════════════════════════════════════

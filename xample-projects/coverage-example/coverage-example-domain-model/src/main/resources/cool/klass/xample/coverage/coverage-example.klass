@@ -1204,3 +1204,58 @@ class ObjectStorageRedeclaredDigest
     id    : Long key id;
     digest: String minLength(64) maxLength(64);
 }
+
+// The content's digest lives on its owned one-to-one target row
+class ObjectStorageOneToOneHopDigest
+{
+    id     : Long key id;
+    content: String objectStorage(this.target.digest, "sha256");
+}
+
+class ObjectStorageOneToOneHopTarget
+{
+    sourceId: Long key private;
+    digest  : String minLength(64) maxLength(64);
+}
+
+association ObjectStorageOneToOneHopDigestHasTarget
+{
+    source: ObjectStorageOneToOneHopDigest[1..1];
+    target: ObjectStorageOneToOneHopTarget[1..1] owned;
+
+    relationship this.id == ObjectStorageOneToOneHopTarget.sourceId
+}
+
+// The content's digest lives two owned one-to-one hops away
+class ObjectStorageTwoHopOneToOneDigest
+{
+    id     : Long key id;
+    content: String objectStorage(this.middle.target.digest, "sha256");
+}
+
+class ObjectStorageTwoHopOneToOneMiddle
+{
+    sourceId: Long key private;
+}
+
+class ObjectStorageTwoHopOneToOneTarget
+{
+    sourceId: Long key private;
+    digest  : String minLength(64) maxLength(64);
+}
+
+association ObjectStorageTwoHopOneToOneDigestHasMiddle
+{
+    source: ObjectStorageTwoHopOneToOneDigest[1..1];
+    middle: ObjectStorageTwoHopOneToOneMiddle[1..1] owned;
+
+    relationship this.id == ObjectStorageTwoHopOneToOneMiddle.sourceId
+}
+
+association ObjectStorageTwoHopOneToOneMiddleHasTarget
+{
+    middle: ObjectStorageTwoHopOneToOneMiddle[1..1];
+    target: ObjectStorageTwoHopOneToOneTarget[1..1] owned;
+
+    relationship this.sourceId == ObjectStorageTwoHopOneToOneTarget.sourceId
+}

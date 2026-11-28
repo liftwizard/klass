@@ -454,6 +454,33 @@ projection ObjectStorageRedeclaredDigestProjection on ObjectStorageRedeclaredDig
     digest: "ObjectStorageRedeclaredDigest digest",
 }
 
+projection ObjectStorageOneToOneHopDigestProjection on ObjectStorageOneToOneHopDigest
+{
+    id: "ObjectStorageOneToOneHopDigest id",
+    target: ObjectStorageOneToOneHopTargetProjection,
+}
+
+projection ObjectStorageOneToOneHopTargetProjection on ObjectStorageOneToOneHopTarget
+{
+    digest: "ObjectStorageOneToOneHopTarget digest",
+}
+
+projection ObjectStorageTwoHopOneToOneDigestProjection on ObjectStorageTwoHopOneToOneDigest
+{
+    id: "ObjectStorageTwoHopOneToOneDigest id",
+    middle: ObjectStorageTwoHopOneToOneMiddleProjection,
+}
+
+projection ObjectStorageTwoHopOneToOneMiddleProjection on ObjectStorageTwoHopOneToOneMiddle
+{
+    target: ObjectStorageTwoHopOneToOneTargetProjection,
+}
+
+projection ObjectStorageTwoHopOneToOneTargetProjection on ObjectStorageTwoHopOneToOneTarget
+{
+    digest: "ObjectStorageTwoHopOneToOneTarget digest",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

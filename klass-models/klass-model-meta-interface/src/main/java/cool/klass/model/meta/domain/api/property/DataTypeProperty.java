@@ -70,6 +70,12 @@ public interface DataTypeProperty
 	Optional<DataTypeProperty> getObjectStorageDigestProperty();
 
 	/**
+	 * The owned one-to-one association ends named by {@code objectStorage(this.a.b.digest, "algorithm")}, in order, when the digest is stored on the row at the end of that chain.
+	 * Empty when the digest is in this property's own class, and for every other property.
+	 */
+	ImmutableList<AssociationEnd> getObjectStorageDigestAssociationEnds();
+
+	/**
 	 * The algorithm named by {@code objectStorage(this.digest, "algorithm")}, such as {@code "sha256"}.
 	 * Empty for every other property.
 	 */

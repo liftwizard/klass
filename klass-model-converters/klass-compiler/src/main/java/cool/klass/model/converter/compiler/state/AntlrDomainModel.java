@@ -34,12 +34,14 @@ import cool.klass.model.converter.compiler.state.order.AntlrOrderByVisitor;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceCriteria;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
+import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.converter.compiler.token.categories.TokenCategories;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
@@ -69,6 +71,7 @@ import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.factory.Sets;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrDomainModel
 {
@@ -462,6 +465,8 @@ public class AntlrDomainModel
 			topLevelElement.reportErrors(compilerAnnotationHolder);
 		}
 
+		this.reportDuplicateObjectStorageDigests(compilerAnnotationHolder);
+
 		for (AntlrClassifier classifier : this.classifiers)
 		{
 			if (this.userClasses.isEmpty())
@@ -482,6 +487,53 @@ public class AntlrDomainModel
 		this.reportCascadeOrphanWarnings(compilerAnnotationHolder);
 
 		this.reportUnreferencedPrivateProperties(compilerAnnotationHolder);
+	}
+
+	/**
+	 * Reports a digest that several contents name when at least one reaches it across association ends.
+	 * Checks across the whole model, because such a path can start in any class that reaches the digest's class through owned one-to-one association ends.
+	 */
+	private void reportDuplicateObjectStorageDigests(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// Sibling classes that inherit one digest property store it in their own rows
+		this.klasses
+			.flatCollect(AntlrClassifier::getDeclaredDataTypeProperties)
+			.select((each) ->
+				each
+					.getObjectStorageDigestPath()
+					.filter((path) -> path.getDataTypeProperty() != AntlrEnumerationProperty.NOT_FOUND)
+					.isPresent()
+			)
+			.groupBy((each) ->
+			{
+				AntlrThisMemberReferencePath path = each.getObjectStorageDigestPath().get();
+				AntlrClassifier digestClassifier = path
+					.getAssociationEnds()
+					.getLastOptional()
+					.<AntlrClassifier>map(AntlrAssociationEnd::getType)
+					.orElse(each.getOwningClassifier());
+				return Tuples.pair(digestClassifier, path.getDataTypeProperty());
+			})
+			.forEachKeyMultiValues((classifierAndDigest, reusing) ->
+			{
+				ImmutableList<AntlrDataTypeProperty<?>> contents = Lists.immutable.withAll(reusing);
+				boolean acrossHops = contents.anySatisfy((each) ->
+					each.getObjectStorageDigestPath().get().getAssociationEnds().notEmpty()
+				);
+				// Each classifier reports contents that reuse a digest of their own class
+				if (contents.size() > 1 && acrossHops)
+				{
+					contents
+						.getLast()
+						.getOwningClassifier()
+						.reportDuplicateObjectStorageDigest(
+							compilerAnnotationHolder,
+							classifierAndDigest.getTwo().getName(),
+							contents,
+							false
+						);
+				}
+			});
 	}
 
 	private void reportCascadeOrphanWarnings(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

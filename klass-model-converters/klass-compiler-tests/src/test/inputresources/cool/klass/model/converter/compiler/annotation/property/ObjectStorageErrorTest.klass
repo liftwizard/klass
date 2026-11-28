@@ -80,6 +80,56 @@ interface InterfaceInheritedDigest
     content: String objectStorage(this.digest, "sha256");
 }
 
+class OneToOneHopTarget
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class OneToOneHopDigest
+{
+    id                 : Long key id;
+    oneToOneHopTargetId: Long private;
+    content            : String objectStorage(this.oneToOneHopTarget.digest, "sha256");
+}
+
+association OneToOneHopDigestHasTarget
+{
+    oneToOneHopDigest: OneToOneHopDigest[0..1];
+    oneToOneHopTarget: OneToOneHopTarget[1..1] owned;
+}
+
+class TwoHopOneToOneTarget
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class TwoHopOneToOneMiddle
+{
+    id                    : Long key id;
+    twoHopOneToOneTargetId: Long private;
+}
+
+class TwoHopOneToOneDigest
+{
+    id                    : Long key id;
+    twoHopOneToOneMiddleId: Long private;
+    content               : String objectStorage(this.twoHopOneToOneMiddle.twoHopOneToOneTarget.digest, "sha256");
+}
+
+association TwoHopOneToOneDigestHasMiddle
+{
+    twoHopOneToOneDigest: TwoHopOneToOneDigest[0..1];
+    twoHopOneToOneMiddle: TwoHopOneToOneMiddle[1..1] owned;
+}
+
+association TwoHopOneToOneMiddleHasTarget
+{
+    twoHopOneToOneMiddle: TwoHopOneToOneMiddle[0..1];
+    twoHopOneToOneTarget: TwoHopOneToOneTarget[1..1] owned;
+}
+
 // Invalid
 
 // An unresolved digest reports the general missing-member error
@@ -281,6 +331,218 @@ class AuditedDigest
 {
     id     : Long key id;
     content: String objectStorage(this.createdById, "sha256");
+}
+
+// A version end is owned one-to-one, but versioning writes the version row, not the content's unit of work
+class VersionOneToOneHopDigest
+    systemTemporal
+{
+    id     : Long key id;
+    content: String objectStorage(this.versionOneToOneHopTarget.digest, "sha256");
+}
+
+class VersionOneToOneHopTarget
+    systemTemporal
+{
+    id    : Long key;
+    number: Integer version;
+    digest: String minLength(64) maxLength(64);
+}
+
+association VersionOneToOneHopDigestHasTarget
+{
+    versionOneToOneHopDigest: VersionOneToOneHopDigest[1..1];
+    versionOneToOneHopTarget: VersionOneToOneHopTarget[1..1] owned version;
+
+    relationship this.id == VersionOneToOneHopTarget.id
+}
+
+class UnownedOneToOneHopTarget
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class UnownedOneToOneHopDigest
+{
+    id                        : Long key id;
+    unownedOneToOneHopTargetId: Long private;
+    content                   : String objectStorage(this.unownedOneToOneHopTarget.digest, "sha256");
+}
+
+association UnownedOneToOneHopDigestHasTarget
+{
+    unownedOneToOneHopDigest: UnownedOneToOneHopDigest[0..1];
+    unownedOneToOneHopTarget: UnownedOneToOneHopTarget[1..1];
+}
+
+class KeyOneToOneHopTarget
+{
+    digest: String key final minLength(64) maxLength(64);
+}
+
+class KeyOneToOneHopDigest
+{
+    id                        : Long key id;
+    keyOneToOneHopTargetDigest: String private minLength(64) maxLength(64);
+    content                   : String objectStorage(this.keyOneToOneHopTarget.digest, "sha256");
+}
+
+association KeyOneToOneHopDigestHasTarget
+{
+    keyOneToOneHopDigest: KeyOneToOneHopDigest[0..1];
+    keyOneToOneHopTarget: KeyOneToOneHopTarget[1..1] owned;
+}
+
+class ReusedOneToOneHopTarget
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class ReusedOneToOneHopDigest
+{
+    id                       : Long key id;
+    reusedOneToOneHopTargetId: Long private;
+    content                  : String objectStorage(this.reusedOneToOneHopTarget.digest, "sha256");
+    duplicateContent         : String objectStorage(this.reusedOneToOneHopTarget.digest, "sha256");
+}
+
+association ReusedOneToOneHopDigestHasTarget
+{
+    reusedOneToOneHopDigest: ReusedOneToOneHopDigest[0..1];
+    reusedOneToOneHopTarget: ReusedOneToOneHopTarget[1..1] owned;
+}
+
+class TwoHopOneToManyTarget
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class TwoHopOneToManyMiddle
+{
+    id                     : Long key id;
+    twoHopOneToManyTargetId: Long private;
+}
+
+class TwoHopOneToManyDigest
+{
+    id                     : Long key id;
+    twoHopOneToManyMiddleId: Long private;
+    content                : String objectStorage(this.twoHopOneToManyMiddle.twoHopOneToManyTarget.digest, "sha256");
+}
+
+association TwoHopOneToManyDigestHasMiddle
+{
+    twoHopOneToManyDigest: TwoHopOneToManyDigest[0..1];
+    twoHopOneToManyMiddle: TwoHopOneToManyMiddle[1..1] owned;
+}
+
+association TwoHopOneToManyMiddleHasTarget
+{
+    twoHopOneToManyMiddles: TwoHopOneToManyMiddle[0..*];
+    twoHopOneToManyTarget : TwoHopOneToManyTarget[1..1];
+}
+
+class TwoHopUnownedOneToOneTarget
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class TwoHopUnownedOneToOneMiddle
+{
+    id                           : Long key id;
+    twoHopUnownedOneToOneTargetId: Long private;
+}
+
+class TwoHopUnownedOneToOneDigest
+{
+    id                           : Long key id;
+    twoHopUnownedOneToOneMiddleId: Long private;
+    content                      : String objectStorage(this.twoHopUnownedOneToOneMiddle.twoHopUnownedOneToOneTarget.digest, "sha256");
+}
+
+association TwoHopUnownedOneToOneDigestHasMiddle
+{
+    twoHopUnownedOneToOneDigest: TwoHopUnownedOneToOneDigest[0..1];
+    twoHopUnownedOneToOneMiddle: TwoHopUnownedOneToOneMiddle[1..1] owned;
+}
+
+association TwoHopUnownedOneToOneMiddleHasTarget
+{
+    twoHopUnownedOneToOneMiddle: TwoHopUnownedOneToOneMiddle[0..1];
+    twoHopUnownedOneToOneTarget: TwoHopUnownedOneToOneTarget[1..1];
+}
+
+class TwoHopKeyOneToOneTarget
+{
+    digest: String key final minLength(64) maxLength(64);
+}
+
+class TwoHopKeyOneToOneMiddle
+{
+    id                           : Long key id;
+    twoHopKeyOneToOneTargetDigest: String private minLength(64) maxLength(64);
+}
+
+class TwoHopKeyOneToOneDigest
+{
+    id                       : Long key id;
+    twoHopKeyOneToOneMiddleId: Long private;
+    content                  : String objectStorage(this.twoHopKeyOneToOneMiddle.twoHopKeyOneToOneTarget.digest, "sha256");
+}
+
+association TwoHopKeyOneToOneDigestHasMiddle
+{
+    twoHopKeyOneToOneDigest: TwoHopKeyOneToOneDigest[0..1];
+    twoHopKeyOneToOneMiddle: TwoHopKeyOneToOneMiddle[1..1] owned;
+}
+
+association TwoHopKeyOneToOneMiddleHasTarget
+{
+    twoHopKeyOneToOneMiddle: TwoHopKeyOneToOneMiddle[0..1];
+    twoHopKeyOneToOneTarget: TwoHopKeyOneToOneTarget[1..1] owned;
+}
+
+class OptionalHopDigest
+{
+    id     : Long key id;
+    content: String objectStorage(this.optionalHopTarget.digest, "sha256");
+}
+
+class OptionalHopTarget
+{
+    optionalHopDigestId: Long key private;
+    digest             : String minLength(64) maxLength(64);
+}
+
+association OptionalHopDigestHasTarget
+{
+    optionalHopDigest: OptionalHopDigest[1..1];
+    optionalHopTarget: OptionalHopTarget[0..1] owned;
+}
+
+// The target's own content names the same digest
+class CrossClassReusedTarget
+{
+    id           : Long key id;
+    digest       : String minLength(64) maxLength(64);
+    targetContent: String objectStorage(this.digest, "sha256");
+}
+
+class CrossClassReusedDigest
+{
+    id                      : Long key id;
+    crossClassReusedTargetId: Long private;
+    content                 : String objectStorage(this.crossClassReusedTarget.digest, "sha256");
+}
+
+association CrossClassReusedDigestHasTarget
+{
+    crossClassReusedDigest: CrossClassReusedDigest[0..1];
+    crossClassReusedTarget: CrossClassReusedTarget[1..1] owned;
 }
 
 // Bare objectStorage can't declare contentDigest when the name is taken

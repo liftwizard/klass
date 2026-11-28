@@ -85,7 +85,8 @@ public interface Classifier
 	Optional<DataTypeProperty> findDataTypePropertyByName(String name);
 
 	/**
-	 * {@return the {@code objectStorage} property of this classifier whose content {@code digest} digests, or empty if {@code digest} isn't the digest of any}
+	 * {@return the {@code objectStorage} property whose content {@code digest} digests, or empty if {@code digest} isn't the digest of any}
+	 * The content belongs to this classifier, or to a class that owns this one through the association ends in {@link DataTypeProperty#getObjectStorageDigestAssociationEnds()}.
 	 * Asked of the classifier, because sibling classes can each digest their own content into one inherited property.
 	 */
 	@Nonnull

@@ -121,12 +121,22 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.ObjectStorageNonKeyDigest.csv",
 		"test-data/cool.klass.xample.coverage.ObjectStorageKeyDigest.csv",
 		"test-data/cool.klass.xample.coverage.ObjectStorageInheritedDigest.csv",
-		"test-data/cool.klass.xample.coverage.ObjectStorageRedeclaredDigest.csv"
+		"test-data/cool.klass.xample.coverage.ObjectStorageRedeclaredDigest.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageOneToOneHopDigest.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageOneToOneHopTarget.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageTwoHopOneToOneDigest.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageTwoHopOneToOneMiddle.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageTwoHopOneToOneTarget.csv"
 	);
 
 	private static final ImmutableList<String> INTERFACE_DIGEST_CLASS_NAMES = Lists.immutable.with(
 		"ObjectStorageInheritedDigest",
 		"ObjectStorageRedeclaredDigest"
+	);
+
+	private static final ImmutableList<String> HOP_CLASS_NAMES = Lists.immutable.with(
+		"ObjectStorageOneToOneHopDigest",
+		"ObjectStorageTwoHopOneToOneDigest"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -286,6 +296,19 @@ class PersistentWriterValidatorTest
 			ValidationCase createInterfaceDigest = this.createCase("Create_" + className, className, "id");
 			this.validate(createInterfaceDigest, "validate_good");
 			this.validate(createInterfaceDigest, "validate_mismatched_digest");
+		}
+
+		// And for a digest on the row at the end of a chain of owned one-to-one association ends, supplied in the nested json
+		for (String className : HOP_CLASS_NAMES)
+		{
+			ValidationCase createHopDigest = this.createCase("Create_" + className, className, "id");
+			this.validate(createHopDigest, "validate_good");
+			this.validate(createHopDigest, "validate_mismatched_digest");
+			ValidationCase updateHopDigest = this.updateCase("Update_" + className, className, "id");
+			this.validate(updateHopDigest, "validate_good");
+			this.validate(updateHopDigest, "validate_mismatched_digest");
+			ValidationCase patchHopDigest = this.patchCase("Patch_" + className, className, "id");
+			this.validate(patchHopDigest, "validate_digest_without_content");
 		}
 
 		Klass sharedNaturalOneToManySource = this.domainModel.getClassByName("SharedNaturalOneToManySource");
@@ -452,7 +475,8 @@ class PersistentWriterValidatorTest
 			true
 		);
 
-		for (String className : INTERFACE_DIGEST_CLASS_NAMES)
+		// And for a digest across owned one-to-one association ends, whether or not the request includes the chain
+		for (String className : INTERFACE_DIGEST_CLASS_NAMES.newWithAll(HOP_CLASS_NAMES))
 		{
 			String projectionName = className + "WriterProjection";
 			ValidationCase updateInterfaceDigest = this.updateCase("Update_" + className, className, "id");
@@ -514,6 +538,16 @@ class PersistentWriterValidatorTest
 				className + "WriterProjection"
 			);
 		}
+		// Inserted first, because inserting an owned row before the row it refers to violates a foreign key
+		for (String className : HOP_CLASS_NAMES)
+		{
+			this.create(
+				this.ownedCreateCase("Create_" + className, className),
+				"create_digest",
+				className + "WriterProjection",
+				true
+			);
+		}
 	}
 
 	private void assertCreateViolatesForeignKey(ValidationCase validationCase, String testName, String projectionName)
@@ -533,6 +567,12 @@ class PersistentWriterValidatorTest
 	private void create(ValidationCase validationCase, String testName, String projectionName)
 		throws IOException
 	{
+		this.create(validationCase, testName, projectionName, false);
+	}
+
+	private void create(ValidationCase validationCase, String testName, String projectionName, boolean insertFirst)
+		throws IOException
+	{
 		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
 		String incomingJson = FileSlurper.slurp(prefix + ".json5", this.getClass());
 		var incomingInstance = (ObjectNode) this.objectMapper.readTree(incomingJson);
@@ -548,8 +588,15 @@ class PersistentWriterValidatorTest
 		Object persistentInstance = this.reladomoDataStore.runInTransaction((transaction) ->
 		{
 			Object instance = this.reladomoDataStore.instantiate(klass, keys);
+			if (insertFirst)
+			{
+				this.reladomoDataStore.insert(instance);
+			}
 			persistentCreator.synchronize(klass, instance, incomingInstance);
-			this.reladomoDataStore.insert(instance);
+			if (!insertFirst)
+			{
+				this.reladomoDataStore.insert(instance);
+			}
 			return instance;
 		});
 

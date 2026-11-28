@@ -1,0 +1,1 @@
+alter table PHOTO_METADATA add constraint PHOTO_METADATA_PK primary key (photo_id, system_to);

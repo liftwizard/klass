@@ -204,7 +204,7 @@ public class ExpressionValueVisitor
 		{
 			// TODO: Or parameterizedPropertyName?
 			String associationEndName = associationEndReferenceContext.identifier().getText();
-			// An interface declares association end signatures, not association ends, so an interface's objectStorage path with a hop reports ERR_OBS_HOP
+			// An interface declares association end signatures, not association ends, so an interface's objectStorage path with a hop resolves to no association end
 			AntlrAssociationEnd associationEnd =
 				currentClass instanceof AntlrClass klass ?
 					klass.getAssociationEndByName(associationEndName) :

@@ -1,0 +1,3 @@
+[
+	"Error at ObjectStorageOneToOneHopDigest. Expected 'content' with its digest 'target.digest', because the digest is computed from it."
+]

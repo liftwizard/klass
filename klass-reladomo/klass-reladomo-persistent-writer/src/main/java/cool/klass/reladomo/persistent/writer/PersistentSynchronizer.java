@@ -37,6 +37,7 @@ import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
@@ -60,6 +61,9 @@ public abstract class PersistentSynchronizer
 	// TODO: Consider getting rid of this, it's just for assertions
 	protected boolean inTransaction;
 
+	// Digests of content in this request, for rows across owned one-to-one association ends that it creates further down
+	private MutableMap<DataTypeProperty, String> pendingObjectStorageDigests = Maps.mutable.empty();
+
 	protected PersistentSynchronizer(
 		@Nonnull MutationContext mutationContext,
 		@Nonnull DataStore dataStore,
@@ -74,6 +78,14 @@ public abstract class PersistentSynchronizer
 	protected abstract boolean shouldWriteKey();
 
 	protected abstract boolean shouldWriteId();
+
+	/**
+	 * {@return whether the instance being synchronized can already own rows, which a create can't}
+	 */
+	protected boolean hasExistingRows()
+	{
+		return true;
+	}
 
 	public boolean synchronize(@Nonnull Klass klass, Object persistentInstance, @Nonnull ObjectNode incomingJson)
 	{
@@ -150,6 +162,23 @@ public abstract class PersistentSynchronizer
 		@Nonnull ObjectNode incomingJson
 	)
 	{
+		Runnable noop = () ->
+		{
+		};
+		return this.synchronizeInTransaction(klass, pathHere, persistentInstance, incomingJson, noop);
+	}
+
+	/**
+	 * Runs {@code beforeAssociationEnds} once this instance's own properties are written, before the rows it owns are synchronized.
+	 */
+	private boolean synchronizeInTransaction(
+		@Nonnull Klass klass,
+		@Nonnull Optional<AssociationEnd> pathHere,
+		Object persistentInstance,
+		@Nonnull ObjectNode incomingJson,
+		@Nonnull Runnable beforeAssociationEnds
+	)
+	{
 		if (!this.inTransaction)
 		{
 			throw new AssertionError();
@@ -160,13 +189,20 @@ public abstract class PersistentSynchronizer
 		{
 			propertyMutationOccurred |= this.synchronizeDataTypeProperties(klass, persistentInstance, incomingJson);
 		}
+		// Before the association ends, so its reads don't flush the inserts of rows that this request creates
+		boolean digestMutationOccurred = this.synchronizeObjectStorageDigestsAcrossHops(
+			klass,
+			persistentInstance,
+			incomingJson
+		);
+		beforeAssociationEnds.run();
 		boolean associatedMutationOccurred = this.synchronizeAssociationEnds(
 			klass,
 			pathHere,
 			persistentInstance,
 			incomingJson
 		);
-		boolean mutationOccurred = propertyMutationOccurred || associatedMutationOccurred;
+		boolean mutationOccurred = propertyMutationOccurred || associatedMutationOccurred || digestMutationOccurred;
 
 		this.synchronizeUpdatedDataTypeProperties(klass, persistentInstance, propertyMutationOccurred);
 
@@ -179,6 +215,78 @@ public abstract class PersistentSynchronizer
 		}
 
 		return mutationOccurred;
+	}
+
+	/**
+	 * Writes the digest of each content onto the row at the end of its chain of owned one-to-one association ends, when that row already exists.
+	 * A row this request creates gets its digest before its insert.
+	 * A patch without the content leaves the digest alone, and null content has a null digest.
+	 */
+	private boolean synchronizeObjectStorageDigestsAcrossHops(
+		@Nonnull Klass klass,
+		Object persistentInstance,
+		@Nonnull ObjectNode incomingJson
+	)
+	{
+		var mutationOccurred = false;
+		for (DataTypeProperty contentProperty : klass.getDataTypeProperties())
+		{
+			ImmutableList<AssociationEnd> hops = contentProperty.getObjectStorageDigestAssociationEnds();
+			if (hops.isEmpty())
+			{
+				continue;
+			}
+
+			DataTypeProperty digestProperty = contentProperty.getObjectStorageDigestProperty().get();
+			// An outer instance of the same class may have left its own
+			this.pendingObjectStorageDigests.removeKey(digestProperty);
+			JsonNode content = incomingJson.path(contentProperty.getName());
+			if (content.isMissingNode())
+			{
+				continue;
+			}
+			String digest = PersistentSynchronizer.getDigest(contentProperty, content);
+			this.pendingObjectStorageDigests.put(digestProperty, digest);
+
+			Object digestOwner = this.hasExistingRows() ? persistentInstance : null;
+			JsonNode incomingDigestOwner = incomingJson;
+			for (AssociationEnd hop : hops)
+			{
+				digestOwner = digestOwner == null ? null : this.dataStore.getToOne(digestOwner, hop);
+				incomingDigestOwner = incomingDigestOwner.path(hop.getName());
+			}
+			if (digestOwner != null)
+			{
+				mutationOccurred |= this.dataStore.setDataTypeProperty(digestOwner, digestProperty, digest);
+			}
+			else if (!incomingDigestOwner.isObject())
+			{
+				throw new AssertionError("Expected a row to hold the digest of " + contentProperty);
+			}
+		}
+		return mutationOccurred;
+	}
+
+	private void setPendingObjectStorageDigests(@Nonnull Klass klass, Object newInstance)
+	{
+		this.pendingObjectStorageDigests.forEachKeyValue((digestProperty, digest) ->
+		{
+			if (PersistentSynchronizer.isObjectStorageDigestAcrossHops(klass, digestProperty))
+			{
+				this.dataStore.setDataTypeProperty(newInstance, digestProperty, digest);
+			}
+		});
+	}
+
+	private static boolean isObjectStorageDigestAcrossHops(
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty digestProperty
+	)
+	{
+		return klass
+			.findObjectStorageContent(digestProperty)
+			.filter((content) -> content.getObjectStorageDigestAssociationEnds().notEmpty())
+			.isPresent();
 	}
 
 	protected abstract void synchronizeUpdatedDataTypeProperties(
@@ -211,9 +319,10 @@ public abstract class PersistentSynchronizer
 	)
 	{
 		ImmutableList<DataTypeProperty> dataTypeProperties = klass.getDataTypeProperties();
-		ImmutableList<DataTypeProperty> simpleDataTypeProperties = dataTypeProperties.reject(
-			this::shouldSkipDataTypeProperty
-		);
+		ImmutableList<DataTypeProperty> simpleDataTypeProperties = dataTypeProperties
+			.reject(this::shouldSkipDataTypeProperty)
+			// The instance that owns this one, across the chain, writes the digest of its content
+			.reject((each) -> PersistentSynchronizer.isObjectStorageDigestAcrossHops(klass, each));
 
 		this.validateSetIdDataTypeProperties(klass, persistentInstance);
 
@@ -271,16 +380,22 @@ public abstract class PersistentSynchronizer
 		{
 			return false;
 		}
+		String digest = PersistentSynchronizer.getDigest(contentProperty, content);
+		return this.dataStore.setDataTypeProperty(persistentInstance, digestProperty, digest);
+	}
+
+	@Nullable
+	private static String getDigest(@Nonnull DataTypeProperty contentProperty, @Nonnull JsonNode content)
+	{
 		if (content.isNull())
 		{
-			return this.dataStore.setDataTypeProperty(persistentInstance, digestProperty, null);
+			return null;
 		}
 		if (!content.isTextual())
 		{
 			throw new AssertionError("Expected the validators to reject content that isn't text: " + content);
 		}
-		String digest = DigestUtil.digestHex(contentProperty.getObjectStorageAlgorithm().get(), content.textValue());
-		return this.dataStore.setDataTypeProperty(persistentInstance, digestProperty, digest);
+		return DigestUtil.digestHex(contentProperty.getObjectStorageAlgorithm().get(), content.textValue());
 	}
 
 	private boolean shouldSkipDataTypeProperty(@Nonnull DataTypeProperty dataTypeProperty)
@@ -405,6 +520,7 @@ public abstract class PersistentSynchronizer
 		}
 
 		PersistentSynchronizer synchronizer = this.determineNextMode(OperationMode.REPLACE);
+		synchronizer.pendingObjectStorageDigests = Maps.mutable.withMap(this.pendingObjectStorageDigests);
 		return synchronizer.synchronizeInTransaction(
 			associationEnd.getType(),
 			Optional.of(associationEnd),
@@ -455,7 +571,10 @@ public abstract class PersistentSynchronizer
 	{
 		Klass resultType = associationEnd.getType();
 		Object newInstance = this.dataStore.instantiate(resultType, keys);
+		// Before the insert, so a required digest across association ends is never written as null
+		this.setPendingObjectStorageDigests(resultType, newInstance);
 		PersistentSynchronizer synchronizer = this.determineNextMode(OperationMode.CREATE);
+		synchronizer.pendingObjectStorageDigests = Maps.mutable.withMap(this.pendingObjectStorageDigests);
 		// TODO: Assert that a mutation occurred, using the boolean returned by synchronizeInTransaction.
 		// The assertion is disabled as a workaround for a bug and should be revisited to see if it still applies in the happy path. The bug started with an association between Owner[1..1] and Details[1..1] owned. The database wound up corrupted with no row or Details. The incoming Details object is {}, because the key matches and no other properties are being patched.
 		// throw new AssertionError();
@@ -463,11 +582,15 @@ public abstract class PersistentSynchronizer
 			resultType,
 			Optional.of(associationEnd),
 			newInstance,
-			(ObjectNode) incomingChildInstance
+			(ObjectNode) incomingChildInstance,
+			// Inserted before the rows it owns, which refer to it
+			() ->
+			{
+				// TODO: This is the backwards order from how I used to do it
+				this.dataStore.setToOne(persistentParentInstance, associationEnd, newInstance);
+				this.dataStore.insert(newInstance);
+			}
 		);
-		// TODO: This is the backwards order from how I used to do it
-		this.dataStore.setToOne(persistentParentInstance, associationEnd, newInstance);
-		this.dataStore.insert(newInstance);
 	}
 
 	private void deleteOrTerminate(Klass klass, @Nonnull Object persistentInstance)

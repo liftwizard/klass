@@ -1,0 +1,7 @@
+{
+	content: "hello",
+	middle:
+	{
+		target: {},
+	},
+}

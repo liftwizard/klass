@@ -272,6 +272,37 @@ export const note = sqliteTable(
 	],
 );
 
+export const photo = sqliteTable(
+	"photo",
+	{
+		id: integer("id").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.id],
+			},
+		),
+	],
+);
+
+// Relationship photo: photo_metadata (photo_id) -> photo (id)
+export const photoMetadata = sqliteTable(
+	"photo_metadata",
+	{
+		photoId: integer("photo_id").notNull(),
+		digest: text("digest").notNull(),
+		width: integer("width").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.photoId],
+			},
+		),
+	],
+);
+
 // Relationship question: question_version (id) -> question (id)
 // Relationship createdBy: question_version (created_by_id) -> account (user_id)
 // Relationship lastUpdatedBy: question_version (last_updated_by_id) -> account (user_id)
@@ -322,25 +353,36 @@ export const objectStorageProperties = [
 	{
 		table: "blueprint_string",
 		property: "blueprintString",
+		digestTable: "blueprint_string",
 		digestColumn: "sha",
 		algorithm: "sha256",
 	},
 	{
 		table: "attachment",
 		property: "screenshot",
+		digestTable: "attachment",
 		digestColumn: "screenshot_digest",
 		algorithm: "sha256",
 	},
 	{
 		table: "thumbnail",
 		property: "image",
+		digestTable: "thumbnail",
 		digestColumn: "image_digest",
 		algorithm: "sha256",
 	},
 	{
 		table: "note",
 		property: "body",
+		digestTable: "note",
 		digestColumn: "body_digest",
+		algorithm: "sha256",
+	},
+	{
+		table: "photo",
+		property: "photo",
+		digestTable: "photo_metadata",
+		digestColumn: "digest",
 		algorithm: "sha256",
 	},
 ] as const;

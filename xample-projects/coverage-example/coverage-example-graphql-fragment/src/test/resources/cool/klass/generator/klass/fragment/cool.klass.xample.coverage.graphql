@@ -536,6 +536,42 @@ fragment ObjectStorageRedeclaredDigestFragment on ObjectStorageRedeclaredDigest
 	digest
 }
 
+fragment ObjectStorageOneToOneHopDigestFragment on ObjectStorageOneToOneHopDigest
+{
+	id
+	target
+	{
+		...ObjectStorageOneToOneHopTargetFragment
+	}
+}
+
+fragment ObjectStorageOneToOneHopTargetFragment on ObjectStorageOneToOneHopTarget
+{
+	digest
+}
+
+fragment ObjectStorageTwoHopOneToOneDigestFragment on ObjectStorageTwoHopOneToOneDigest
+{
+	id
+	middle
+	{
+		...ObjectStorageTwoHopOneToOneMiddleFragment
+	}
+}
+
+fragment ObjectStorageTwoHopOneToOneMiddleFragment on ObjectStorageTwoHopOneToOneMiddle
+{
+	target
+	{
+		...ObjectStorageTwoHopOneToOneTargetFragment
+	}
+}
+
+fragment ObjectStorageTwoHopOneToOneTargetFragment on ObjectStorageTwoHopOneToOneTarget
+{
+	digest
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

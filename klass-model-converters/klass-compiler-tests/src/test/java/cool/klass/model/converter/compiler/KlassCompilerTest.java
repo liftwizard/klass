@@ -78,7 +78,14 @@ class KlassCompilerTest
 
 		// Each sibling finds its own content for the digest they inherit, and a class without content finds none
 		ImmutableMap<String, Optional<String>> contentNames = Lists.immutable
-			.with("DigestParent", "FirstContentSibling", "SecondContentSibling", "SiblingWithoutContent")
+			.with(
+				"DigestParent",
+				"FirstContentSibling",
+				"SecondContentSibling",
+				"SiblingWithoutContent",
+				"FirstHopTarget",
+				"SecondHopTarget"
+			)
 			.toImmutableMap(
 				(className) -> className,
 				(className) ->
@@ -90,16 +97,19 @@ class KlassCompilerTest
 				}
 			);
 		assertThat(contentNames).isEqualTo(
-			Maps.immutable.with(
-				"DigestParent",
-				Optional.empty(),
-				"FirstContentSibling",
-				Optional.of("firstContent"),
-				"SecondContentSibling",
-				Optional.of("secondContent"),
-				"SiblingWithoutContent",
-				Optional.empty()
-			)
+			Maps.immutable
+				.with(
+					"DigestParent",
+					Optional.empty(),
+					"FirstContentSibling",
+					Optional.of("firstContent"),
+					"SecondContentSibling",
+					Optional.of("secondContent"),
+					"SiblingWithoutContent",
+					Optional.empty()
+				)
+				.newWithKeyValue("FirstHopTarget", Optional.of("firstHopContent"))
+				.newWithKeyValue("SecondHopTarget", Optional.of("secondHopContent"))
 		);
 	}
 

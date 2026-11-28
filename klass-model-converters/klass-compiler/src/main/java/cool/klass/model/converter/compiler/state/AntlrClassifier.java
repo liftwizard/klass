@@ -648,55 +648,70 @@ public abstract class AntlrClassifier
 				continue;
 			}
 
-			// A reference in another file can't share this snippet, so the message names where it is, and nothing is underlined there. Another class combining the same contents can't duplicate this report.
-			PartitionImmutableList<AntlrDataTypeProperty<?>> partition = contents.partition(
-				(each) ->
-					each.getOwningClassifier() == this || each.getCompilationUnit().equals(this.getCompilationUnit())
-			);
-			String message = combined ?
-				String.format(
-					"Expected property '%s' to be the digest of one 'objectStorage' property, but inherited %s name it.",
-					digestName,
-					contents.collect(this::describeObjectStorageContent).makeString(", ")
-				) :
-				String.format(
-					"Expected property '%s' to be the digest of one 'objectStorage' property, but several name it%s.",
-					digestName,
-					partition.getRejected().isEmpty() ?
-						"" :
-						", including " +
-							partition.getRejected().collect(this::describeObjectStorageContent).makeString(", ")
-				);
+			this.reportDuplicateObjectStorageDigest(compilerAnnotationHolder, digestName, contents, combined);
+		}
+	}
 
-			ImmutableList<AntlrThisMemberReferencePath> paths = partition
-				.getSelected()
-				.collect((each) -> each.getObjectStorageDigestPath().get());
-			ImmutableList<IAntlrElement> surroundingElements = paths
-				.flatCollect(AntlrThisMemberReferencePath::getSurroundingElements)
-				.distinct();
-			ImmutableList<ParserRuleContext> pathContexts = paths.collect(
-				(each) -> (ParserRuleContext) each.getElementContext().memberReference()
+	/**
+	 * Reports that {@code contents} share a digest, at the one this classifier declares, or at this classifier when it only combines them.
+	 */
+	protected void reportDuplicateObjectStorageDigest(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String digestName,
+		@Nonnull ImmutableList<AntlrDataTypeProperty<?>> contents,
+		boolean combined
+	)
+	{
+		// A reference in another file can't share this snippet, so the message names where it is, and nothing is underlined there. Another class combining the same contents can't duplicate this report.
+		PartitionImmutableList<AntlrDataTypeProperty<?>> partition = contents.partition(
+			(each) -> each.getOwningClassifier() == this || each.getCompilationUnit().equals(this.getCompilationUnit())
+		);
+		String message = combined ?
+			String.format(
+				"Expected property '%s' to be the digest of one 'objectStorage' property, but inherited %s name it.",
+				digestName,
+				contents.collect(this::describeObjectStorageContent).makeString(", ")
+			) :
+			String.format(
+				"Expected property '%s' to be the digest of one 'objectStorage' property, but several name it%s.",
+				digestName,
+				partition.getRejected().isEmpty() ?
+					"" :
+					", including " +
+						partition.getRejected().collect(this::describeObjectStorageContent).makeString(", ")
 			);
-			if (combined)
-			{
-				compilerAnnotationHolder.add(
-					"ERR_OBS_DUP",
-					message,
-					this,
-					this.getSurroundingElements().newWithAll(surroundingElements),
-					Lists.immutable.<ParserRuleContext>with(this.getNameContext()).newWithAll(pathContexts)
-				);
-			}
-			else
-			{
-				compilerAnnotationHolder.add(
-					"ERR_OBS_DUP",
-					message,
-					declaredContents.getFirst().getObjectStorageDigestPath().get(),
-					surroundingElements,
-					pathContexts
-				);
-			}
+
+		ImmutableList<AntlrThisMemberReferencePath> paths = partition
+			.getSelected()
+			.collect((each) -> each.getObjectStorageDigestPath().get());
+		ImmutableList<IAntlrElement> surroundingElements = paths
+			.flatCollect(AntlrThisMemberReferencePath::getSurroundingElements)
+			.distinct();
+		ImmutableList<ParserRuleContext> pathContexts = paths.collect(
+			(each) -> (ParserRuleContext) each.getElementContext().memberReference()
+		);
+		if (combined)
+		{
+			compilerAnnotationHolder.add(
+				"ERR_OBS_DUP",
+				message,
+				this,
+				this.getSurroundingElements().newWithAll(surroundingElements),
+				Lists.immutable.<ParserRuleContext>with(this.getNameContext()).newWithAll(pathContexts)
+			);
+		}
+		else
+		{
+			compilerAnnotationHolder.add(
+				"ERR_OBS_DUP",
+				message,
+				contents
+					.detect((each) -> each.getOwningClassifier() == this)
+					.getObjectStorageDigestPath()
+					.get(),
+				surroundingElements,
+				pathContexts
+			);
 		}
 	}
 

@@ -21,3 +21,10 @@ class ContentDeclaration
     digest : String minLength(64) maxLength(64);
     content: String objectStorage(this.digest, "sha256");
 }
+
+class HopTargetDeclaration
+{
+    id           : Long key id;
+    digest       : String minLength(64) maxLength(64);
+    targetContent: String objectStorage(this.digest, "sha256");
+}

@@ -34,7 +34,12 @@
         <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageKeyDigest" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageKeyDigestReference" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageNonKeyDigest" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageOneToOneHopDigest" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageOneToOneHopTarget" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageRedeclaredDigest" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageTwoHopOneToOneDigest" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageTwoHopOneToOneMiddle" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.ObjectStorageTwoHopOneToOneTarget" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.OwnedNaturalOneToManySelf" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.OwnedNaturalOneToManySource" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.OwnedNaturalOneToManyTarget" cacheType="partial" offHeapReplicationExport="false" />

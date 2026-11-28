@@ -57,3 +57,25 @@ class Note
     name : String key;
     title: String;
 }
+
+// photo lives in object storage, and its sha256 digest lives on the owned one-to-one PhotoMetadata row
+class Photo
+{
+    id   : Long key id;
+    photo: String objectStorage(this.metadata.digest, "sha256");
+}
+
+class PhotoMetadata
+{
+    photoId: Long key private;
+    digest : String minLength(64) maxLength(64);
+    width  : Long;
+}
+
+association PhotoHasMetadata
+{
+    photo   : Photo[1..1];
+    metadata: PhotoMetadata[1..1] owned;
+
+    relationship this.id == PhotoMetadata.photoId
+}

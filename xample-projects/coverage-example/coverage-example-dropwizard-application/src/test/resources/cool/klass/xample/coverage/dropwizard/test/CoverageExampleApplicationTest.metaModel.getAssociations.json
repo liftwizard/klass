@@ -32,7 +32,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 439
+							"id": 445
 						}
 					}
 				]
@@ -113,7 +113,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 440
+							"id": 446
 						}
 					}
 				]
@@ -263,7 +263,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 441
+							"id": 447
 						}
 					}
 				]
@@ -482,7 +482,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 442
+							"id": 448
 						}
 					}
 				]
@@ -1035,7 +1035,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 443
+							"id": 449
 						}
 					}
 				]
@@ -1230,7 +1230,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 444
+							"id": 450
 						}
 					}
 				]
@@ -1449,7 +1449,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 445
+							"id": 451
 						}
 					}
 				]
@@ -2001,7 +2001,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 446
+							"id": 452
 						}
 					}
 				]
@@ -2456,7 +2456,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 447
+							"id": 453
 						}
 					}
 				]
@@ -2537,7 +2537,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 448
+							"id": 454
 						}
 					}
 				]
@@ -2801,7 +2801,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 449
+							"id": 455
 						}
 					}
 				]
@@ -2927,7 +2927,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 450
+							"id": 456
 						}
 					}
 				]
@@ -3126,7 +3126,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 451
+							"id": 457
 						}
 					}
 				]
@@ -3642,7 +3642,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 452
+							"id": 458
 						}
 					}
 				]
@@ -3841,7 +3841,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 453
+							"id": 459
 						}
 					}
 				]
@@ -3922,7 +3922,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 454
+							"id": 460
 						}
 					}
 				]
@@ -4409,7 +4409,7 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 455
+							"id": 461
 						}
 					}
 				]
@@ -6807,48 +6807,6 @@
 						"orderByDirection": "ascending",
 						"thisMemberReferencePath":
 						{
-							"id": 456
-						}
-					},
-					{
-						"orderByDirection": "ascending",
-						"thisMemberReferencePath":
-						{
-							"id": 457
-						}
-					},
-					{
-						"orderByDirection": "ascending",
-						"thisMemberReferencePath":
-						{
-							"id": 458
-						}
-					},
-					{
-						"orderByDirection": "ascending",
-						"thisMemberReferencePath":
-						{
-							"id": 459
-						}
-					},
-					{
-						"orderByDirection": "ascending",
-						"thisMemberReferencePath":
-						{
-							"id": 460
-						}
-					},
-					{
-						"orderByDirection": "ascending",
-						"thisMemberReferencePath":
-						{
-							"id": 461
-						}
-					},
-					{
-						"orderByDirection": "ascending",
-						"thisMemberReferencePath":
-						{
 							"id": 462
 						}
 					},
@@ -6913,6 +6871,48 @@
 						"thisMemberReferencePath":
 						{
 							"id": 471
+						}
+					},
+					{
+						"orderByDirection": "ascending",
+						"thisMemberReferencePath":
+						{
+							"id": 472
+						}
+					},
+					{
+						"orderByDirection": "ascending",
+						"thisMemberReferencePath":
+						{
+							"id": 473
+						}
+					},
+					{
+						"orderByDirection": "ascending",
+						"thisMemberReferencePath":
+						{
+							"id": 474
+						}
+					},
+					{
+						"orderByDirection": "ascending",
+						"thisMemberReferencePath":
+						{
+							"id": 475
+						}
+					},
+					{
+						"orderByDirection": "ascending",
+						"thisMemberReferencePath":
+						{
+							"id": 476
+						}
+					},
+					{
+						"orderByDirection": "ascending",
+						"thisMemberReferencePath":
+						{
+							"id": 477
 						}
 					}
 				]
@@ -7030,6 +7030,225 @@
 		}
 	},
 	{
+		"name": "ObjectStorageOneToOneHopDigestHasTarget",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "ObjectStorageOneToOneHopDigest"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "ObjectStorageOneToOneHopTarget"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"id": 211,
+				"klass":
+				{
+					"name": "ObjectStorageOneToOneHopDigest"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ObjectStorageOneToOneHopDigest"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"id": 212,
+				"klass":
+				{
+					"name": "ObjectStorageOneToOneHopTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ObjectStorageOneToOneHopTarget"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
+		"name": "ObjectStorageTwoHopOneToOneDigestHasMiddle",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "ObjectStorageTwoHopOneToOneDigest"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "middle",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "ObjectStorageTwoHopOneToOneMiddle"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"id": 213,
+				"klass":
+				{
+					"name": "ObjectStorageTwoHopOneToOneDigest"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ObjectStorageTwoHopOneToOneDigest"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"id": 214,
+				"klass":
+				{
+					"name": "ObjectStorageTwoHopOneToOneMiddle"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ObjectStorageTwoHopOneToOneMiddle"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
+		"name": "ObjectStorageTwoHopOneToOneMiddleHasTarget",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "middle",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "ObjectStorageTwoHopOneToOneMiddle"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "ObjectStorageTwoHopOneToOneTarget"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"id": 215,
+				"klass":
+				{
+					"name": "ObjectStorageTwoHopOneToOneMiddle"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ObjectStorageTwoHopOneToOneMiddle"
+					},
+					"name": "sourceId"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"id": 216,
+				"klass":
+				{
+					"name": "ObjectStorageTwoHopOneToOneTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ObjectStorageTwoHopOneToOneTarget"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
 		"name": "UserHasVersion",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
@@ -7070,7 +7289,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 211,
+				"id": 217,
 				"klass":
 				{
 					"name": "User"
@@ -7088,7 +7307,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 212,
+				"id": 218,
 				"klass":
 				{
 					"name": "UserVersion"
@@ -7146,7 +7365,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 213,
+				"id": 219,
 				"klass":
 				{
 					"name": "PropertiesRequired"
@@ -7164,7 +7383,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 214,
+				"id": 220,
 				"klass":
 				{
 					"name": "PropertiesRequiredVersion"
@@ -7222,7 +7441,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 215,
+				"id": 221,
 				"klass":
 				{
 					"name": "PropertiesOptional"
@@ -7240,7 +7459,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 216,
+				"id": 222,
 				"klass":
 				{
 					"name": "PropertiesOptionalVersion"
@@ -7319,7 +7538,7 @@
 										"sourceExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-											"id": 217,
+											"id": 223,
 											"klass":
 											{
 												"name": "EveryTypeKeyProperty"
@@ -7337,7 +7556,7 @@
 										"targetExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-											"id": 218,
+											"id": 224,
 											"klass":
 											{
 												"name": "EveryTypeKeyPropertyVersion"
@@ -7360,7 +7579,7 @@
 										"sourceExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-											"id": 219,
+											"id": 225,
 											"klass":
 											{
 												"name": "EveryTypeKeyProperty"
@@ -7378,7 +7597,7 @@
 										"targetExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-											"id": 220,
+											"id": 226,
 											"klass":
 											{
 												"name": "EveryTypeKeyPropertyVersion"
@@ -7402,7 +7621,7 @@
 									"sourceExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-										"id": 221,
+										"id": 227,
 										"klass":
 										{
 											"name": "EveryTypeKeyProperty"
@@ -7420,7 +7639,7 @@
 									"targetExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-										"id": 222,
+										"id": 228,
 										"klass":
 										{
 											"name": "EveryTypeKeyPropertyVersion"
@@ -7444,7 +7663,7 @@
 								"sourceExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-									"id": 223,
+									"id": 229,
 									"klass":
 									{
 										"name": "EveryTypeKeyProperty"
@@ -7462,7 +7681,7 @@
 								"targetExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-									"id": 224,
+									"id": 230,
 									"klass":
 									{
 										"name": "EveryTypeKeyPropertyVersion"
@@ -7486,7 +7705,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 225,
+								"id": 231,
 								"klass":
 								{
 									"name": "EveryTypeKeyProperty"
@@ -7504,7 +7723,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-								"id": 226,
+								"id": 232,
 								"klass":
 								{
 									"name": "EveryTypeKeyPropertyVersion"
@@ -7528,7 +7747,7 @@
 						"sourceExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"id": 227,
+							"id": 233,
 							"klass":
 							{
 								"name": "EveryTypeKeyProperty"
@@ -7546,7 +7765,7 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-							"id": 228,
+							"id": 234,
 							"klass":
 							{
 								"name": "EveryTypeKeyPropertyVersion"
@@ -7570,7 +7789,7 @@
 					"sourceExpressionValue":
 					{
 						"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-						"id": 229,
+						"id": 235,
 						"klass":
 						{
 							"name": "EveryTypeKeyProperty"
@@ -7588,7 +7807,7 @@
 					"targetExpressionValue":
 					{
 						"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-						"id": 230,
+						"id": 236,
 						"klass":
 						{
 							"name": "EveryTypeKeyPropertyVersion"
@@ -7612,7 +7831,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 231,
+					"id": 237,
 					"klass":
 					{
 						"name": "EveryTypeKeyProperty"
@@ -7630,7 +7849,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 232,
+					"id": 238,
 					"klass":
 					{
 						"name": "EveryTypeKeyPropertyVersion"
@@ -7689,7 +7908,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 233,
+				"id": 239,
 				"klass":
 				{
 					"name": "VersionedOwnedSource"
@@ -7707,7 +7926,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 234,
+				"id": 240,
 				"klass":
 				{
 					"name": "VersionedOwnedSourceVersion"
@@ -7765,7 +7984,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 235,
+				"id": 241,
 				"klass":
 				{
 					"name": "PropertiesRequired"
@@ -7783,7 +8002,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 236,
+				"id": 242,
 				"klass":
 				{
 					"name": "User"
@@ -7838,7 +8057,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 237,
+				"id": 243,
 				"klass":
 				{
 					"name": "PropertiesRequired"
@@ -7856,7 +8075,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 238,
+				"id": 244,
 				"klass":
 				{
 					"name": "User"
@@ -7914,7 +8133,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 239,
+				"id": 245,
 				"klass":
 				{
 					"name": "PropertiesOptional"
@@ -7932,7 +8151,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 240,
+				"id": 246,
 				"klass":
 				{
 					"name": "User"
@@ -7987,7 +8206,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 241,
+				"id": 247,
 				"klass":
 				{
 					"name": "PropertiesOptional"
@@ -8005,7 +8224,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 242,
+				"id": 248,
 				"klass":
 				{
 					"name": "User"
@@ -8063,7 +8282,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 243,
+				"id": 249,
 				"klass":
 				{
 					"name": "EveryTypeKeyProperty"
@@ -8081,7 +8300,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 244,
+				"id": 250,
 				"klass":
 				{
 					"name": "User"
@@ -8136,7 +8355,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 245,
+				"id": 251,
 				"klass":
 				{
 					"name": "EveryTypeKeyProperty"
@@ -8154,7 +8373,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 246,
+				"id": 252,
 				"klass":
 				{
 					"name": "User"
@@ -8212,7 +8431,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 247,
+				"id": 253,
 				"klass":
 				{
 					"name": "VersionedOwnedSource"
@@ -8230,7 +8449,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 248,
+				"id": 254,
 				"klass":
 				{
 					"name": "User"
@@ -8285,7 +8504,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 249,
+				"id": 255,
 				"klass":
 				{
 					"name": "VersionedOwnedSource"
@@ -8303,7 +8522,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 250,
+				"id": 256,
 				"klass":
 				{
 					"name": "User"
@@ -8361,7 +8580,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 251,
+				"id": 257,
 				"klass":
 				{
 					"name": "PropertiesRequiredVersion"
@@ -8379,7 +8598,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 252,
+				"id": 258,
 				"klass":
 				{
 					"name": "User"
@@ -8434,7 +8653,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 253,
+				"id": 259,
 				"klass":
 				{
 					"name": "PropertiesRequiredVersion"
@@ -8452,7 +8671,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 254,
+				"id": 260,
 				"klass":
 				{
 					"name": "User"
@@ -8510,7 +8729,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 255,
+				"id": 261,
 				"klass":
 				{
 					"name": "PropertiesOptionalVersion"
@@ -8528,7 +8747,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 256,
+				"id": 262,
 				"klass":
 				{
 					"name": "User"
@@ -8583,7 +8802,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 257,
+				"id": 263,
 				"klass":
 				{
 					"name": "PropertiesOptionalVersion"
@@ -8601,7 +8820,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 258,
+				"id": 264,
 				"klass":
 				{
 					"name": "User"
@@ -8659,7 +8878,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 259,
+				"id": 265,
 				"klass":
 				{
 					"name": "EveryTypeKeyPropertyVersion"
@@ -8677,7 +8896,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 260,
+				"id": 266,
 				"klass":
 				{
 					"name": "User"
@@ -8732,7 +8951,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 261,
+				"id": 267,
 				"klass":
 				{
 					"name": "EveryTypeKeyPropertyVersion"
@@ -8750,7 +8969,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 262,
+				"id": 268,
 				"klass":
 				{
 					"name": "User"
@@ -8808,7 +9027,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 263,
+				"id": 269,
 				"klass":
 				{
 					"name": "VersionedOwnedSourceVersion"
@@ -8826,7 +9045,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 264,
+				"id": 270,
 				"klass":
 				{
 					"name": "User"
@@ -8881,7 +9100,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 265,
+				"id": 271,
 				"klass":
 				{
 					"name": "VersionedOwnedSourceVersion"
@@ -8899,7 +9118,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 266,
+				"id": 272,
 				"klass":
 				{
 					"name": "User"

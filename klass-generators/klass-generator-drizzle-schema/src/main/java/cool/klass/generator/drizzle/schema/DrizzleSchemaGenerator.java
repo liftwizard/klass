@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.generator.perpackage.AbstractPerPackageGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.factory.SortedSets;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -96,7 +97,7 @@ public class DrizzleSchemaGenerator
 	}
 
 	/**
-	 * Names every property whose content lives in object storage under a digest, with the digest column and algorithm, so application code reads object storage through one helper instead of string literals.
+	 * Names every property whose content lives in object storage under a digest, with the digest's table and column and the algorithm, so application code reads object storage through one helper instead of string literals.
 	 */
 	private static String getObjectStoragePropertiesSourceCode(ImmutableList<Klass> classes)
 	{
@@ -128,6 +129,12 @@ public class DrizzleSchemaGenerator
 		DataTypeProperty digest
 	)
 	{
+		// An inherited digest is a column of this table, but a digest across association ends is a column of the last end's table
+		Klass digestKlass = property
+			.getObjectStorageDigestAssociationEnds()
+			.getLastOptional()
+			.map(AssociationEnd::getType)
+			.orElse(klass);
 		return (
 			"\t{\n" +
 			"\t\ttable: \"" +
@@ -135,6 +142,9 @@ public class DrizzleSchemaGenerator
 			"\",\n" +
 			"\t\tproperty: \"" +
 			property.getName() +
+			"\",\n" +
+			"\t\tdigestTable: \"" +
+			DrizzleTableGenerator.TABLE_NAME_CONVERTER.convert(digestKlass.getName()) +
 			"\",\n" +
 			"\t\tdigestColumn: \"" +
 			DrizzleTableGenerator.COLUMN_NAME_CONVERTER.convert(digest.getName()) +

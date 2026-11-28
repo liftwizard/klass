@@ -24,3 +24,41 @@ class SiblingWithoutContent
 {
     title: String;
 }
+
+class FirstHopTarget
+    extends DigestParent
+{
+    title: String;
+}
+
+class FirstHopContent
+{
+    id         : Long key id;
+    firstHopTargetId: Long private;
+    firstHopContent: String objectStorage(this.firstHopTarget.digest, "sha256");
+}
+
+association FirstHopContentHasTarget
+{
+    firstHopContent: FirstHopContent[0..1];
+    firstHopTarget: FirstHopTarget[1..1] owned;
+}
+
+class SecondHopTarget
+    extends DigestParent
+{
+    title: String;
+}
+
+class SecondHopContent
+{
+    id         : Long key id;
+    secondHopTargetId: Long private;
+    secondHopContent: String objectStorage(this.secondHopTarget.digest, "sha256");
+}
+
+association SecondHopContentHasTarget
+{
+    secondHopContent: SecondHopContent[0..1];
+    secondHopTarget: SecondHopTarget[1..1] owned;
+}
