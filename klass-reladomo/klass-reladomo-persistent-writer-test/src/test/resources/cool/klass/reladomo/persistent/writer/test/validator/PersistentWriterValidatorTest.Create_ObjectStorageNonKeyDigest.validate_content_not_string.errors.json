@@ -1,0 +1,3 @@
+[
+	"Error at ObjectStorageNonKeyDigest.content. Expected property with type 'ObjectStorageNonKeyDigest.content: String' but got '1' with type 'number'."
+]

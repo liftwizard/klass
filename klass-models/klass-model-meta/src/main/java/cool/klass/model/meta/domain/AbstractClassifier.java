@@ -58,6 +58,8 @@ public abstract class AbstractClassifier
 	private ImmutableList<DataTypeProperty> declaredDataTypeProperties;
 	private ImmutableList<DataTypeProperty> dataTypeProperties;
 	private ImmutableMap<String, DataTypeProperty> dataTypePropertiesByName;
+	// Computed on first use, because properties learn their digests after their classifier learns its properties
+	private ImmutableMap<String, DataTypeProperty> objectStorageContentsByDigestName;
 	private ImmutableList<DataTypeProperty> keyProperties;
 	private ImmutableList<AssociationEndSignature> declaredAssociationEndSignatures;
 	private ImmutableList<ReferenceProperty> declaredReferenceProperties;
@@ -170,6 +172,19 @@ public abstract class AbstractClassifier
 	public Optional<DataTypeProperty> findDataTypePropertyByName(String name)
 	{
 		return Optional.ofNullable(this.dataTypePropertiesByName.get(name));
+	}
+
+	@Nonnull
+	@Override
+	public Optional<DataTypeProperty> findObjectStorageContent(DataTypeProperty digest)
+	{
+		if (this.objectStorageContentsByDigestName == null)
+		{
+			this.objectStorageContentsByDigestName = this.dataTypeProperties
+				.select((each) -> each.getObjectStorageDigestProperty().isPresent())
+				.groupByUniqueKey((each) -> each.getObjectStorageDigestProperty().get().getName());
+		}
+		return Optional.ofNullable(this.objectStorageContentsByDigestName.get(digest.getName()));
 	}
 
 	@Override

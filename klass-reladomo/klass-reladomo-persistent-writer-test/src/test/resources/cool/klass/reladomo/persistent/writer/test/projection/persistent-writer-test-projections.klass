@@ -43,3 +43,21 @@ projection OwnedSyntheticOneToManySourceWriterProjection on OwnedSyntheticOneToM
         value: "OwnedSyntheticOneToManyTarget value",
     },
 }
+
+projection ObjectStorageNonKeyDigestWriterProjection on ObjectStorageNonKeyDigest
+{
+    id    : "ObjectStorageNonKeyDigest id",
+    digest: "ObjectStorageNonKeyDigest digest",
+}
+
+projection ObjectStorageKeyDigestWriterProjection on ObjectStorageKeyDigest
+{
+    contentDigest: "ObjectStorageKeyDigest contentDigest",
+    title        : "ObjectStorageKeyDigest title",
+}
+
+projection ObjectStorageKeyDigestReferenceWriterProjection on ObjectStorageKeyDigestReference
+{
+    objectStorageKeyDigestContentDigest: "ObjectStorageKeyDigestReference objectStorageKeyDigestContentDigest",
+    title                              : "ObjectStorageKeyDigestReference title",
+}

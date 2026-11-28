@@ -419,6 +419,24 @@ projection ClassWithDerivedPropertyProjection on ClassWithDerivedProperty
     derivedOptionalLocalDate: "ClassWithDerivedProperty derivedOptionalLocalDate",
 }
 
+projection ObjectStorageNonKeyDigestProjection on ObjectStorageNonKeyDigest
+{
+    id: "ObjectStorageNonKeyDigest id",
+    digest: "ObjectStorageNonKeyDigest digest",
+}
+
+projection ObjectStorageKeyDigestProjection on ObjectStorageKeyDigest
+{
+    contentDigest: "ObjectStorageKeyDigest contentDigest",
+    title: "ObjectStorageKeyDigest title",
+    reference: ObjectStorageKeyDigestReferenceProjection,
+}
+
+projection ObjectStorageKeyDigestReferenceProjection on ObjectStorageKeyDigestReference
+{
+    title: "ObjectStorageKeyDigestReference title",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

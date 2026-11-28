@@ -178,6 +178,8 @@ public class IncomingUpdateDataModelValidator
 
 	private void handleDataTypePropertyInsideProjection(@Nonnull DataTypeProperty dataTypeProperty)
 	{
+		this.handleObjectStorageDigest(dataTypeProperty);
+
 		if (dataTypeProperty.isKey())
 		{
 			this.handleKeyProperty(dataTypeProperty);
@@ -202,10 +204,63 @@ public class IncomingUpdateDataModelValidator
 		{
 			this.checkPropertyMatchesIfPresent(dataTypeProperty, "version");
 		}
+		else if (dataTypeProperty.isObjectStorage())
+		{
+			// Not stored in a column, so there's nothing to compare; a changed key digest shows up as a different key
+		}
 		else if (dataTypeProperty.isFinal())
 		{
 			this.checkPropertyMatchesIfPresent(dataTypeProperty, "final");
 		}
+	}
+
+	/**
+	 * Rejects a supplied digest that doesn't match the content, or that comes without it.
+	 * The writer computes the digest, so a mismatch means the client hashed something else.
+	 */
+	private void handleObjectStorageDigest(@Nonnull DataTypeProperty contentProperty)
+	{
+		Optional<DataTypeProperty> digestProperty = contentProperty.getObjectStorageDigestProperty();
+		if (digestProperty.isEmpty())
+		{
+			return;
+		}
+
+		JsonNode content = this.objectNode.path(contentProperty.getName());
+		JsonNode suppliedDigest = this.objectNode.path(digestProperty.get().getName());
+		if ((content.isMissingNode() || content.isNull()) && suppliedDigest.isTextual())
+		{
+			String error =
+				"Error at %s. Expected '%s' with its digest '%s', because the digest is computed from it.".formatted(
+					this.getContextString(),
+					contentProperty.getName(),
+					digestProperty.get().getName()
+				);
+			this.errors.add(error);
+			return;
+		}
+		if (!content.isTextual() || !suppliedDigest.isTextual())
+		{
+			// No digest to check, or reported by ObjectNodeTypeCheckingValidator
+			return;
+		}
+
+		String algorithm = contentProperty.getObjectStorageAlgorithm().get();
+		String expectedDigest = DigestUtil.digestHex(algorithm, content.textValue());
+		if (expectedDigest.equals(suppliedDigest.textValue()))
+		{
+			return;
+		}
+
+		String error = "Error at %s. Expected '%s' to be the %s digest of '%s', '%s', but got '%s'.".formatted(
+			this.getContextString(),
+			digestProperty.get().getName(),
+			algorithm,
+			contentProperty.getName(),
+			expectedDigest,
+			suppliedDigest.textValue()
+		);
+		this.errors.add(error);
 	}
 
 	private void handleKeyProperty(@Nonnull DataTypeProperty dataTypeProperty)

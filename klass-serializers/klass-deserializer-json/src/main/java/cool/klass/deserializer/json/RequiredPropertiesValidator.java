@@ -127,6 +127,11 @@ public class RequiredPropertiesValidator
 
 	protected void handleDataTypeProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
+		if (this.klass.findObjectStorageContent(dataTypeProperty).isPresent())
+		{
+			// The writer computes it from the content, and rejects a supplied value that doesn't match
+			return;
+		}
 		if (dataTypeProperty.isID())
 		{
 			this.handleIdProperty(dataTypeProperty);

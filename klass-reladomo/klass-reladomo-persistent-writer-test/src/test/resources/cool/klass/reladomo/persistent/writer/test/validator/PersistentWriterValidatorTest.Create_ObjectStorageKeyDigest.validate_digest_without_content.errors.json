@@ -1,0 +1,4 @@
+[
+	"Error at ObjectStorageKeyDigest.content. Expected value for required property 'ObjectStorageKeyDigest.content: String' but value was missing.",
+	"Error at ObjectStorageKeyDigest. Expected 'content' with its digest 'contentDigest', because the digest is computed from it."
+]

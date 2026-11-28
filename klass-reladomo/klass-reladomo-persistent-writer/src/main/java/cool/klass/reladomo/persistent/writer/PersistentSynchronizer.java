@@ -219,7 +219,15 @@ public abstract class PersistentSynchronizer
 		var mutationOccurred = false;
 		for (DataTypeProperty dataTypeProperty : simpleDataTypeProperties)
 		{
-			mutationOccurred |= this.synchronizeDataTypeProperty(dataTypeProperty, persistentInstance, incomingJson);
+			Optional<DataTypeProperty> objectStorageContent = klass.findObjectStorageContent(dataTypeProperty);
+			mutationOccurred |= objectStorageContent.isPresent() ?
+				this.synchronizeObjectStorageDigest(
+					objectStorageContent.get(),
+					dataTypeProperty,
+					persistentInstance,
+					incomingJson
+				) :
+				this.synchronizeDataTypeProperty(dataTypeProperty, persistentInstance, incomingJson);
 		}
 
 		this.synchronizeCreatedDataTypeProperties(klass, persistentInstance);
@@ -245,6 +253,35 @@ public abstract class PersistentSynchronizer
 		return this.dataStore.setDataTypeProperty(persistentInstance, dataTypeProperty, newValue);
 	}
 
+	/**
+	 * A digest is never read from incoming json.
+	 * It is computed from the content, so it always matches.
+	 * A patch without the content leaves the digest alone, and null content has a null digest.
+	 */
+	private boolean synchronizeObjectStorageDigest(
+		@Nonnull DataTypeProperty contentProperty,
+		@Nonnull DataTypeProperty digestProperty,
+		Object persistentInstance,
+		@Nonnull ObjectNode incomingJson
+	)
+	{
+		JsonNode content = incomingJson.path(contentProperty.getName());
+		if (content.isMissingNode())
+		{
+			return false;
+		}
+		if (content.isNull())
+		{
+			return this.dataStore.setDataTypeProperty(persistentInstance, digestProperty, null);
+		}
+		if (!content.isTextual())
+		{
+			throw new AssertionError("Expected the validators to reject content that isn't text: " + content);
+		}
+		String digest = DigestUtil.digestHex(contentProperty.getObjectStorageAlgorithm().get(), content.textValue());
+		return this.dataStore.setDataTypeProperty(persistentInstance, digestProperty, digest);
+	}
+
 	private boolean shouldSkipDataTypeProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
 		return (
@@ -252,6 +289,8 @@ public abstract class PersistentSynchronizer
 			dataTypeProperty.isAudit() ||
 			dataTypeProperty.isTemporal() ||
 			dataTypeProperty.isDerived() ||
+			// TODO: Write objectStorage content to object storage; until then only its digest is stored
+			dataTypeProperty.isObjectStorage() ||
 			(dataTypeProperty.isKey() && !this.shouldWriteKey()) ||
 			(dataTypeProperty.isID() && !this.shouldWriteId())
 		);
@@ -699,11 +738,19 @@ public abstract class PersistentSynchronizer
 			return Objects.requireNonNull(result);
 		}
 
-		return extractKeyFromJson(keyProperty, jsonNode);
+		return PersistentSynchronizer.extractKeyFromJson(associationEnd.getType(), keyProperty, jsonNode);
 	}
 
+	/**
+	 * A key digest is computed from the content in the json.
+	 * A reference to a stored row carries the digest and not the content, so the digest is read.
+	 */
 	@Nonnull
-	protected static Object extractKeyFromJson(@Nonnull DataTypeProperty keyProperty, @Nonnull JsonNode jsonNode)
+	protected static Object extractKeyFromJson(
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull JsonNode jsonNode
+	)
 	{
 		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
 			keyProperty.getKeysMatchingThisForeignKey();
@@ -724,6 +771,21 @@ public abstract class PersistentSynchronizer
 			}
 
 			throw new AssertionError("Could not resolve FK key property: " + keyProperty);
+		}
+
+		Optional<DataTypeProperty> objectStorageContent = klass.findObjectStorageContent(keyProperty);
+		if (objectStorageContent.isPresent())
+		{
+			DataTypeProperty contentProperty = objectStorageContent.get();
+			JsonNode content = jsonNode.path(contentProperty.getName());
+			if (content.isTextual())
+			{
+				return DigestUtil.digestHex(contentProperty.getObjectStorageAlgorithm().get(), content.textValue());
+			}
+			if (!content.isMissingNode())
+			{
+				throw new AssertionError("Expected the validators to reject content that isn't text: " + content);
+			}
 		}
 
 		return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, (ObjectNode) jsonNode);

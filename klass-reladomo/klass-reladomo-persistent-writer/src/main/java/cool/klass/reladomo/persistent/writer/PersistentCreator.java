@@ -68,7 +68,7 @@ public class PersistentCreator
 				continue;
 			}
 
-			Object keyValue = extractKeyFromJson(keyProperty, jsonNode);
+			Object keyValue = PersistentSynchronizer.extractKeyFromJson(klass, keyProperty, jsonNode);
 			Objects.requireNonNull(keyValue, () -> "Expected non-null key for property: " + keyProperty);
 			keys.put(keyProperty, keyValue);
 		}

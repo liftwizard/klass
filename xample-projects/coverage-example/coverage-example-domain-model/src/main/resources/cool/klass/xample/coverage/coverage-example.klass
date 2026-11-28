@@ -1155,3 +1155,31 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
             projection  : OwnedSyntheticOneToOneSourceProjection;
         }
 }
+
+// Content lives in object storage under its sha256 digest, which the class's own id doesn't depend on
+class ObjectStorageNonKeyDigest
+{
+    id     : Long key id;
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+// Bare objectStorage on a class without a key declares the key contentDigest and makes content final
+class ObjectStorageKeyDigest
+{
+    title  : String;
+    content: String objectStorage;
+}
+
+// Keyed by a foreign key to a key digest, so a reference carries the digest and not the content
+class ObjectStorageKeyDigestReference
+{
+    objectStorageKeyDigestContentDigest: String key;
+    title                              : String;
+}
+
+association ObjectStorageKeyDigestHasReference
+{
+    objectStorageKeyDigest: ObjectStorageKeyDigest[1..1];
+    reference             : ObjectStorageKeyDigestReference[0..1];
+}

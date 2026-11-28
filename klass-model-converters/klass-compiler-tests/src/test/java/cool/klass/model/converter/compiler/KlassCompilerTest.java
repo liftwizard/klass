@@ -24,10 +24,15 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
+import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.map.ImmutableMap;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -66,7 +71,39 @@ class KlassCompilerTest
 		this.assertNoCompilerErrors("/cool/klass/xample/coverage/coverage-example.klass");
 	}
 
-	private void assertNoCompilerErrors(@Nonnull String sourceCodeName)
+	@Test
+	void objectStorageSiblings()
+	{
+		DomainModel domainModel = this.assertNoCompilerErrors("objectStorageSiblings.klass");
+
+		// Each sibling finds its own content for the digest they inherit, and a class without content finds none
+		ImmutableMap<String, Optional<String>> contentNames = Lists.immutable
+			.with("DigestParent", "FirstContentSibling", "SecondContentSibling", "SiblingWithoutContent")
+			.toImmutableMap(
+				(className) -> className,
+				(className) ->
+				{
+					Klass klass = domainModel.getClassByName(className);
+					return klass
+						.findObjectStorageContent(klass.getDataTypePropertyByName("digest"))
+						.map(DataTypeProperty::getName);
+				}
+			);
+		assertThat(contentNames).isEqualTo(
+			Maps.immutable.with(
+				"DigestParent",
+				Optional.empty(),
+				"FirstContentSibling",
+				Optional.of("firstContent"),
+				"SecondContentSibling",
+				Optional.of("secondContent"),
+				"SiblingWithoutContent",
+				Optional.empty()
+			)
+		);
+	}
+
+	private DomainModel assertNoCompilerErrors(@Nonnull String sourceCodeName)
 	{
 		String sourceCodeText = FileSlurper.slurp(sourceCodeName, this.getClass());
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
@@ -91,5 +128,6 @@ class KlassCompilerTest
 		assertThat(compilerAnnotations).as(message).isEqualTo(Lists.immutable.empty());
 
 		assertThat(compilationResult.domainModelWithSourceCode()).isPresent();
+		return compilationResult.domainModelWithSourceCode().get();
 	}
 }

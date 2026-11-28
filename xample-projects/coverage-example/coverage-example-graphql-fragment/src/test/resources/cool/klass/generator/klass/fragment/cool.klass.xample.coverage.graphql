@@ -497,6 +497,27 @@ fragment ClassWithDerivedPropertyFragment on ClassWithDerivedProperty
 	derivedOptionalLocalDate
 }
 
+fragment ObjectStorageNonKeyDigestFragment on ObjectStorageNonKeyDigest
+{
+	id
+	digest
+}
+
+fragment ObjectStorageKeyDigestFragment on ObjectStorageKeyDigest
+{
+	contentDigest
+	title
+	reference
+	{
+		...ObjectStorageKeyDigestReferenceFragment
+	}
+}
+
+fragment ObjectStorageKeyDigestReferenceFragment on ObjectStorageKeyDigestReference
+{
+	title
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

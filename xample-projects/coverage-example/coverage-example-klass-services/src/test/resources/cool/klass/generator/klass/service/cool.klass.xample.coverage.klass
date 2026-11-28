@@ -615,3 +615,57 @@ service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDeriv
             projection  : ClassOwningClassWithDerivedPropertyProjection;
         }
 }
+
+service ObjectStorageNonKeyDigestResource on ObjectStorageNonKeyDigest
+{
+    /objectStorageNonKeyDigest/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : ObjectStorageNonKeyDigestProjection;
+        }
+    /objectStorageNonKeyDigest
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ObjectStorageNonKeyDigestProjection;
+        }
+}
+
+service ObjectStorageKeyDigestResource on ObjectStorageKeyDigest
+{
+    /objectStorageKeyDigest/{contentDigest: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.contentDigest == contentDigest;
+            projection  : ObjectStorageKeyDigestProjection;
+        }
+    /objectStorageKeyDigest
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ObjectStorageKeyDigestProjection;
+        }
+}
+
+service ObjectStorageKeyDigestReferenceResource on ObjectStorageKeyDigestReference
+{
+    /objectStorageKeyDigestReference/{objectStorageKeyDigestContentDigest: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.objectStorageKeyDigestContentDigest == objectStorageKeyDigestContentDigest;
+            projection  : ObjectStorageKeyDigestReferenceProjection;
+        }
+    /objectStorageKeyDigestReference
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ObjectStorageKeyDigestReferenceProjection;
+        }
+}

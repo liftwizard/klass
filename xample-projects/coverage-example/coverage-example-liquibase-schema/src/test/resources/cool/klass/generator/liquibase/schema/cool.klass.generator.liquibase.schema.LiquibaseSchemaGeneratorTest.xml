@@ -843,7 +843,43 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-46-USER_VERSION">
+    <changeSet author="Klass" id="initial-table-46-OBJECT_STORAGE_NON_KEY_DIGEST">
+        <createTable tableName="OBJECT_STORAGE_NON_KEY_DIGEST">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="OBJECT_STORAGE_NON_KEY_DIGEST_PK" />
+            </column>
+
+            <column name="DIGEST" type="varchar(64)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-47-OBJECT_STORAGE_KEY_DIGEST">
+        <createTable tableName="OBJECT_STORAGE_KEY_DIGEST">
+            <column name="CONTENT_DIGEST" type="varchar(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="OBJECT_STORAGE_KEY_DIGEST_PK" />
+            </column>
+
+            <column name="TITLE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-48-OBJECT_STORAGE_KEY_DIGEST_REFERENCE">
+        <createTable tableName="OBJECT_STORAGE_KEY_DIGEST_REFERENCE">
+            <column name="OBJECT_STORAGE_KEY_DIGEST_CONTENT_DIGEST" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="OBJECT_STORAGE_KEY_DIGEST_REFERENCE_PK" />
+            </column>
+
+            <column name="TITLE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-49-USER_VERSION">
         <createTable tableName="USER_VERSION">
             <column name="USER_ID" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="USER_VERSION_PK" />
@@ -863,7 +899,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-47-PROPERTIES_REQUIRED_VERSION">
+    <changeSet author="Klass" id="initial-table-50-PROPERTIES_REQUIRED_VERSION">
         <createTable tableName="PROPERTIES_REQUIRED_VERSION">
             <column name="PROPERTIES_REQUIRED_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_REQUIRED_VERSION_PK" />
@@ -895,7 +931,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-48-PROPERTIES_OPTIONAL_VERSION">
+    <changeSet author="Klass" id="initial-table-51-PROPERTIES_OPTIONAL_VERSION">
         <createTable tableName="PROPERTIES_OPTIONAL_VERSION">
             <column name="PROPERTIES_OPTIONAL_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_OPTIONAL_VERSION_PK" />
@@ -927,7 +963,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-49-EVERY_TYPE_KEY_PROPERTY_VERSION">
+    <changeSet author="Klass" id="initial-table-52-EVERY_TYPE_KEY_PROPERTY_VERSION">
         <createTable tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
             <column name="KEY_STRING" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="EVERY_TYPE_KEY_PROPERTY_VERSION_PK" />
@@ -987,7 +1023,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-50-VERSIONED_OWNED_SOURCE_VERSION">
+    <changeSet author="Klass" id="initial-table-53-VERSIONED_OWNED_SOURCE_VERSION">
         <createTable tableName="VERSIONED_OWNED_SOURCE_VERSION">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_SOURCE_VERSION_PK" />
@@ -1176,6 +1212,16 @@
                 baseColumnNames="CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY_KEY"
                 referencedTableName="CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY"
                 referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-48-OBJECT_STORAGE_KEY_DIGEST_REFERENCE_FK_OBJECT_STORAGE_KEY_DIGEST">
+        <addForeignKeyConstraint
+                constraintName="OBJECT_STORAGE_KEY_DIGEST_REFERENCE_FK_OBJECT_STORAGE_KEY_DIGEST"
+                baseTableName="OBJECT_STORAGE_KEY_DIGEST_REFERENCE"
+                baseColumnNames="OBJECT_STORAGE_KEY_DIGEST_CONTENT_DIGEST"
+                referencedTableName="OBJECT_STORAGE_KEY_DIGEST"
+                referencedColumnNames="CONTENT_DIGEST"
         />
     </changeSet>
 
@@ -1431,7 +1477,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-47-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-50-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1440,7 +1486,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-47-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-50-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1449,7 +1495,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-48-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-51-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1458,7 +1504,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-48-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-51-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1467,7 +1513,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-49-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-52-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1476,7 +1522,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-49-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-52-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1485,7 +1531,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-50-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-53-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">
@@ -1494,7 +1540,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-50-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-53-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">

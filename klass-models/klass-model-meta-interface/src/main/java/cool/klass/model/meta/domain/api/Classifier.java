@@ -84,6 +84,13 @@ public interface Classifier
 	@Nonnull
 	Optional<DataTypeProperty> findDataTypePropertyByName(String name);
 
+	/**
+	 * {@return the {@code objectStorage} property of this classifier whose content {@code digest} digests, or empty if {@code digest} isn't the digest of any}
+	 * Asked of the classifier, because sibling classes can each digest their own content into one inherited property.
+	 */
+	@Nonnull
+	Optional<DataTypeProperty> findObjectStorageContent(DataTypeProperty digest);
+
 	@Nonnull
 	default DataTypeProperty getDataTypePropertyByName(String name)
 	{

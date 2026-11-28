@@ -394,6 +394,8 @@ public class ReladomoDataStore
 			throw new AssertionError(detailMessage);
 		}
 
+		ReladomoDataStore.assertNotObjectStorage(dataTypeProperty);
+
 		// TODO: Code generate accessors to avoid reflection
 		if (dataTypeProperty.isDerived())
 		{
@@ -500,6 +502,22 @@ public class ReladomoDataStore
 		return result;
 	}
 
+	/**
+	 * objectStorage content has no Reladomo attribute; it lives outside the database, under its digest.
+	 * TODO: Read and write it through an object store.
+	 * Until one is wired, the content can't be read, and the writer never sets it.
+	 */
+	private static void assertNotObjectStorage(@Nonnull DataTypeProperty dataTypeProperty)
+	{
+		if (dataTypeProperty.isObjectStorage())
+		{
+			throw new UnsupportedOperationException(
+				"objectStorage content isn't stored in the database, and no object store is wired to read it: " +
+					dataTypeProperty
+			);
+		}
+	}
+
 	@Nullable
 	private Object getDataTypePropertyLenient(
 		@Nonnull Object persistentInstance,
@@ -583,6 +601,7 @@ public class ReladomoDataStore
 			String detailMessage = "May not set derived property: " + dataTypeProperty;
 			throw new AssertionError(detailMessage);
 		}
+		ReladomoDataStore.assertNotObjectStorage(dataTypeProperty);
 
 		Object oldValue = this.getDataTypePropertyLenient(persistentInstance, dataTypeProperty);
 		if (Objects.equals(oldValue, newValue))

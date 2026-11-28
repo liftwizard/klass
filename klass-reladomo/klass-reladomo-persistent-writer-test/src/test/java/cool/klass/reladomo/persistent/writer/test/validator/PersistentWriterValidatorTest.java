@@ -44,7 +44,9 @@ import cool.klass.reladomo.persistent.writer.IncomingCreateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.MutationContext;
 import cool.klass.reladomo.persistent.writer.PersistentCreator;
+import cool.klass.reladomo.persistent.writer.PersistentPatcher;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
+import cool.klass.reladomo.persistent.writer.PersistentSynchronizer;
 import cool.klass.serialization.jackson.response.KlassResponseMetadata;
 import cool.klass.serialization.jackson.response.reladomo.ReladomoContextJsonSerializer;
 import io.dropwizard.jackson.Jackson;
@@ -115,7 +117,9 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
-		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv"
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageNonKeyDigest.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageKeyDigest.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -228,6 +232,46 @@ class PersistentWriterValidatorTest
 
 		ValidationCase updateFinalProperties = this.updateCase("Update_FinalProperties", "FinalProperties", "id");
 		this.validate(updateFinalProperties, "validate_mutate_final");
+
+		// The writer computes the digest from the content, so it isn't required, and a supplied one must match
+		ValidationCase createObjectStorageNonKeyDigest = this.createCase(
+			"Create_ObjectStorageNonKeyDigest",
+			"ObjectStorageNonKeyDigest",
+			"id"
+		);
+		this.validate(createObjectStorageNonKeyDigest, "validate_good");
+		this.validate(createObjectStorageNonKeyDigest, "validate_mismatched_digest");
+		this.validate(createObjectStorageNonKeyDigest, "validate_digest_without_content");
+		this.validate(createObjectStorageNonKeyDigest, "validate_content_not_string");
+
+		Klass objectStorageKeyDigest = this.domainModel.getClassByName("ObjectStorageKeyDigest");
+		var createObjectStorageKeyDigest = new ValidationCase(
+			"Create_ObjectStorageKeyDigest",
+			objectStorageKeyDigest,
+			OperationMode.CREATE,
+			Maps.immutable.empty(),
+			null
+		);
+		this.validate(createObjectStorageKeyDigest, "validate_good");
+		this.validate(createObjectStorageKeyDigest, "validate_mismatched_digest");
+		this.validate(createObjectStorageKeyDigest, "validate_digest_without_content");
+		this.validate(createObjectStorageKeyDigest, "validate_content_not_string");
+
+		ValidationCase updateObjectStorageNonKeyDigest = this.updateCase(
+			"Update_ObjectStorageNonKeyDigest",
+			"ObjectStorageNonKeyDigest",
+			"id"
+		);
+		this.validate(updateObjectStorageNonKeyDigest, "validate_good");
+		this.validate(updateObjectStorageNonKeyDigest, "validate_mismatched_digest");
+
+		ValidationCase patchObjectStorageNonKeyDigest = this.patchCase(
+			"Patch_ObjectStorageNonKeyDigest",
+			"ObjectStorageNonKeyDigest",
+			"id"
+		);
+		this.validate(patchObjectStorageNonKeyDigest, "validate_digest_without_content");
+		this.validate(patchObjectStorageNonKeyDigest, "validate_digest_with_null_content");
 
 		Klass sharedNaturalOneToManySource = this.domainModel.getClassByName("SharedNaturalOneToManySource");
 		ImmutableMap<DataTypeProperty, Object> sharedNaturalOneToManySourceKeys = Maps.immutable.with(
@@ -361,6 +405,37 @@ class PersistentWriterValidatorTest
 			"FinalReferenceKeySourceProjection",
 			true
 		);
+
+		// Replace and patch recompute the digest from new content, and a patch without content keeps it
+		ValidationCase updateObjectStorageNonKeyDigest = this.updateCase(
+			"Update_ObjectStorageNonKeyDigest",
+			"ObjectStorageNonKeyDigest",
+			"id"
+		);
+		this.synchronize(
+			updateObjectStorageNonKeyDigest,
+			"synchronize_replace",
+			"ObjectStorageNonKeyDigestWriterProjection",
+			true
+		);
+
+		ValidationCase patchObjectStorageNonKeyDigest = this.patchCase(
+			"Patch_ObjectStorageNonKeyDigest",
+			"ObjectStorageNonKeyDigest",
+			"id"
+		);
+		this.synchronize(
+			patchObjectStorageNonKeyDigest,
+			"synchronize_without_content",
+			"ObjectStorageNonKeyDigestWriterProjection",
+			false
+		);
+		this.synchronize(
+			patchObjectStorageNonKeyDigest,
+			"synchronize_with_content",
+			"ObjectStorageNonKeyDigestWriterProjection",
+			true
+		);
 	}
 
 	@Test
@@ -393,6 +468,18 @@ class PersistentWriterValidatorTest
 			this.ownedCreateCase("Create_VersionedOwnedSource", "VersionedOwnedSource"),
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
+		);
+
+		this.create(
+			this.ownedCreateCase("Create_ObjectStorageKeyDigest", "ObjectStorageKeyDigest"),
+			"create_key_digest",
+			"ObjectStorageKeyDigestWriterProjection"
+		);
+		// A reference to a stored row carries its digest and not its content
+		this.create(
+			this.ownedCreateCase("Create_ObjectStorageKeyDigestReference", "ObjectStorageKeyDigestReference"),
+			"create_stored_key_digest",
+			"ObjectStorageKeyDigestReferenceWriterProjection"
 		);
 	}
 
@@ -461,6 +548,19 @@ class PersistentWriterValidatorTest
 		return new ValidationCase(caseName, klass, OperationMode.REPLACE, keys, persistentInstance);
 	}
 
+	@Nonnull
+	private ValidationCase patchCase(String caseName, String className, String keyPropertyName)
+	{
+		ValidationCase updateCase = this.updateCase(caseName, className, keyPropertyName);
+		return new ValidationCase(
+			caseName,
+			updateCase.klass(),
+			OperationMode.PATCH,
+			updateCase.propertyDataFromUrl(),
+			updateCase.persistentInstance()
+		);
+	}
+
 	private void validate(ValidationCase validationCase, String testName)
 		throws JsonProcessingException
 	{
@@ -498,11 +598,16 @@ class PersistentWriterValidatorTest
 			Instant.parse("1999-12-31T23:59:59.999Z"),
 			validationCase.propertyDataFromUrl()
 		);
-		var persistentReplacer = new PersistentReplacer(mutationContext, this.reladomoDataStore);
+		PersistentSynchronizer synchronizer = switch (validationCase.mode())
+		{
+			case REPLACE -> new PersistentReplacer(mutationContext, this.reladomoDataStore);
+			case PATCH -> new PersistentPatcher(mutationContext, this.reladomoDataStore);
+			default -> throw new AssertionError(validationCase.mode());
+		};
 		Klass klass = validationCase.klass();
 		Object persistentInstance = validationCase.persistentInstance();
 		boolean mutationOccurred = this.reladomoDataStore.runInTransaction((transaction) ->
-			persistentReplacer.synchronize(klass, persistentInstance, incomingInstance)
+			synchronizer.synchronize(klass, persistentInstance, incomingInstance)
 		);
 		assertThat(mutationOccurred).as(prefix).isEqualTo(expectedMutationOccurred);
 

@@ -1,0 +1,26 @@
+package cool.klass.model.converter.compiler
+
+class DigestParent
+    abstract
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class FirstContentSibling
+    extends DigestParent
+{
+    firstContent: String objectStorage(this.digest, "sha256");
+}
+
+class SecondContentSibling
+    extends DigestParent
+{
+    secondContent: String objectStorage(this.digest, "sha256");
+}
+
+class SiblingWithoutContent
+    extends DigestParent
+{
+    title: String;
+}

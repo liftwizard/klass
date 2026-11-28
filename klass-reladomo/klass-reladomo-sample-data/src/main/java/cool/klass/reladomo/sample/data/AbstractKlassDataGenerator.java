@@ -49,6 +49,8 @@ public abstract class AbstractKlassDataGenerator
 			.reject(DataTypeProperty::isKey)
 			.reject(DataTypeProperty::isSystem)
 			.reject(DataTypeProperty::isDerived)
+			// No column to fill; its digest gets sample data like any other String
+			.reject(DataTypeProperty::isObjectStorage)
 			.each((dataTypeProperty) -> this.generateIfRequired(persistentInstance, dataTypeProperty));
 
 		this.dataStore.insert(persistentInstance);
