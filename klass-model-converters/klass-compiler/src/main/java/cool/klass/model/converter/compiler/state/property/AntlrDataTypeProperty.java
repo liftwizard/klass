@@ -57,6 +57,7 @@ import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -522,9 +523,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 		if (this.objectStorageDigestPath == null && !(this.owningClassifier instanceof AntlrClass))
 		{
+			// ObjectStorageInferencePhase expands only in classes. The generated digest is a key when the class has none, which an interface can't know for its implementations.
 			String message = String.format(
-				"Expected 'objectStorage' property '%s' to be declared in a class, not an interface.",
-				this.getName()
+				"Expected 'objectStorage' on interface property '%s' to name its digest, like objectStorage(this.%s, \"sha256\"). Bare 'objectStorage' makes the digest a key when the class has none, and that depends on each implementing class.",
+				this.getName(),
+				AntlrDataTypeProperty.getObjectStorageDigestName(this)
 			);
 			compilerAnnotationHolder.add("ERR_OBS_INT", message, this, modifier.getElementContext());
 			return;
@@ -618,6 +621,22 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add("ERR_OBS_SLF", message, path, path.getElementContext().memberReference());
 			return;
 		}
+
+		this.reportInvalidDigest(compilerAnnotationHolder, digest);
+	}
+
+	/**
+	 * Reports the rules between this content and {@code digest}.
+	 * A class that inherits this content and redeclares its digest runs them again against the redeclaration.
+	 */
+	public void reportInvalidDigest(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> digest
+	)
+	{
+		AntlrModifier modifier = this.getModifiers().detect(AntlrModifier::isObjectStorage);
+		String algorithm = this.getObjectStorageAlgorithm().get();
+		boolean knownAlgorithm = OBJECT_STORAGE_ALGORITHMS.contains(algorithm);
 
 		AntlrModifier digestObjectStorage = digest.getModifiers().detect(AntlrModifier::isObjectStorage);
 		if (digestObjectStorage != null)
@@ -716,7 +735,60 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	}
 
 	/**
-	 * Reports one error that underlines both the content and its digest.
+	 * Reports a class that redeclares this inherited {@code objectStorage} content without the same {@code objectStorage(this.digest, "algorithm")}.
+	 * A redeclaration that keeps it is checked like any content declared in a class.
+	 */
+	public void reportInvalidRedeclaredContent(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> redeclared
+	)
+	{
+		AntlrThisMemberReferencePath path = this.getObjectStorageDigestPath().get();
+		String message = String.format(
+			"Expected property '%s' to redeclare 'objectStorage(%s, \"%s\")' from '%s'.",
+			this.getName(),
+			path.getElementContext().getText(),
+			this.getObjectStorageAlgorithm().get(),
+			this.owningClassifier.getName()
+		);
+		AntlrModifier objectStorage = this.getModifiers().detect(AntlrModifier::isObjectStorage);
+
+		if (!redeclared.isObjectStorage())
+		{
+			redeclared.reportContentAndDigest(
+				compilerAnnotationHolder,
+				"ERR_OBS_RED",
+				message,
+				this,
+				Lists.immutable.with(redeclared.getNameContext()),
+				Lists.immutable.with(objectStorage.getElementContext())
+			);
+			return;
+		}
+
+		if (redeclared.objectStorageDigestPath == null)
+		{
+			// Covered by ERR_OBS_NAM
+			return;
+		}
+
+		ThisMemberReferencePathContext redeclaredPath = redeclared.objectStorageDigestPath.getElementContext();
+		if (!redeclaredPath.getText().equals(path.getElementContext().getText()))
+		{
+			redeclared.reportContentAndDigest(
+				compilerAnnotationHolder,
+				"ERR_OBS_RED",
+				message,
+				this,
+				Lists.immutable.with(redeclaredPath.memberReference()),
+				Lists.immutable.with(path.getElementContext().memberReference())
+			);
+		}
+		// sha256 is the only algorithm, and ERR_OBS_ALG reports any other, so a redeclaration can't change it
+	}
+
+	/**
+	 * Reports one error that underlines both the content and its digest, or both an inherited content and its redeclaration.
 	 * Like ERR_DUP_PRP, it adds the other property to the surrounding elements, so the snippet shows both properties' lines, including a digest that bare objectStorage grafted in.
 	 * A digest inherited from another file can't share the snippet, so then each side that has something to underline gets its own report.
 	 */
@@ -724,41 +796,59 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull String annotationCode,
 		@Nonnull String message,
-		@Nonnull AntlrDataTypeProperty<?> digest,
-		@Nonnull ImmutableList<ParserRuleContext> contentContexts,
-		@Nonnull ImmutableList<ParserRuleContext> digestContexts
+		@Nonnull AntlrDataTypeProperty<?> other,
+		@Nonnull ImmutableList<ParserRuleContext> ownContexts,
+		@Nonnull ImmutableList<ParserRuleContext> otherContexts
 	)
 	{
-		if (digest.getCompilationUnit().equals(this.getCompilationUnit()))
+		if (
+			other.getOwningClassifier() != this.owningClassifier &&
+			other.getOwningClassifier().getDataTypePropertyByName(this.getName()) == this
+		)
+		{
+			// The other property redeclares a digest in a class that inherits this content, so lead with the class's side
+			other.reportContentAndDigest(
+				compilerAnnotationHolder,
+				annotationCode,
+				message,
+				this,
+				otherContexts,
+				ownContexts
+			);
+			return;
+		}
+
+		if (other.getCompilationUnit().equals(this.getCompilationUnit()))
 		{
 			compilerAnnotationHolder.add(
 				annotationCode,
 				message,
 				this,
-				this.getSurroundingElements().newWith(digest),
-				contentContexts.newWithAll(digestContexts)
+				// The other's classifier too, when it's an inherited or redeclaring one
+				this.getSurroundingElements().newWithAll(other.getSurroundingElements()).newWith(other).distinct(),
+				ownContexts.newWithAll(otherContexts)
 			);
 			return;
 		}
-		if (digest.getCompilationUnit().flatMap(CompilationUnit::getGraftContext).isPresent())
+		if (other.getCompilationUnit().flatMap(CompilationUnit::getGraftContext).isPresent())
 		{
 			// A digest that bare objectStorage generated is grafted into this file, so the snippet shows it as a '+' line beside the content
 			compilerAnnotationHolder.add(
 				annotationCode,
 				message,
-				digest,
-				digest.getSurroundingElements().newWith(this),
-				digestContexts.newWithAll(contentContexts)
+				other,
+				other.getSurroundingElements().newWith(this),
+				otherContexts.newWithAll(ownContexts)
 			);
 			return;
 		}
-		if (contentContexts.notEmpty())
+		if (ownContexts.notEmpty())
 		{
-			compilerAnnotationHolder.add(annotationCode, message, this, contentContexts);
+			compilerAnnotationHolder.add(annotationCode, message, this, ownContexts);
 		}
-		if (digestContexts.notEmpty())
+		if (otherContexts.notEmpty())
 		{
-			compilerAnnotationHolder.add(annotationCode, message, digest, digestContexts);
+			compilerAnnotationHolder.add(annotationCode, message, other, otherContexts);
 		}
 	}
 

@@ -74,6 +74,15 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		return this.getTestName() + ".klass";
 	}
 
+	/**
+	 * {@return files that declare what the test's own file refers to, compiled before it}
+	 */
+	@Nonnull
+	protected ImmutableList<String> getOtherSourceNames()
+	{
+		return Lists.immutable.empty();
+	}
+
 	private ImmutableList<String> assertCompilerAnnotationsExist(CompilationResult compilationResult, String testName)
 	{
 		ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult.compilerAnnotations();
@@ -158,13 +167,17 @@ public abstract class AbstractKlassCompilerErrorTestCase
 	{
 		String sourceCodeText = FileSlurper.slurp(this.getSourceName(), this.getClass());
 		String sourceName = this.getSourceName();
+		ImmutableList<String> otherSourceNames = this.getOtherSourceNames();
+		ImmutableList<CompilationUnit> otherCompilationUnits = otherSourceNames.collectWithIndex((name, index) ->
+			CompilationUnit.createFromText(index, Optional.empty(), name, FileSlurper.slurp(name, this.getClass()))
+		);
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
-			0,
+			otherSourceNames.size(),
 			Optional.empty(),
 			sourceName,
 			sourceCodeText
 		);
-		var compiler = new KlassCompiler(compilationUnit);
+		var compiler = new KlassCompiler(otherCompilationUnits.newWith(compilationUnit));
 		CompilationResult compilationResult = compiler.compile();
 
 		ImmutableList<String> expectedLogFileNames = this.assertCompilerAnnotationsExist(

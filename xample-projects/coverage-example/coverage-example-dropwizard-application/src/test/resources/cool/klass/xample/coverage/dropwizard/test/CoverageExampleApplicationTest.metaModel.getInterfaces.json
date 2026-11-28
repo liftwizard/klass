@@ -115,5 +115,45 @@
 				"maxValidation": null
 			}
 		]
+	},
+	{
+		"name": "ObjectStorageInterface",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "digest",
+				"optional": false,
+				"minLengthValidation":
+				{
+					"number": 64
+				},
+				"maxLengthValidation":
+				{
+					"number": 64
+				},
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "content",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "objectStorage"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		]
 	}
 ]

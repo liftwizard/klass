@@ -1183,3 +1183,24 @@ association ObjectStorageKeyDigestHasReference
     objectStorageKeyDigest: ObjectStorageKeyDigest[1..1];
     reference             : ObjectStorageKeyDigestReference[0..1];
 }
+
+// Each implementing class inherits the pair, so its table stores the digest and not the content
+interface ObjectStorageInterface
+{
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class ObjectStorageInheritedDigest
+    implements ObjectStorageInterface
+{
+    id: Long key id;
+}
+
+// Redeclaring the inherited digest keeps the pair
+class ObjectStorageRedeclaredDigest
+    implements ObjectStorageInterface
+{
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}

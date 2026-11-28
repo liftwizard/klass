@@ -47,7 +47,6 @@ import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.bag.ImmutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
@@ -491,37 +490,42 @@ public class AntlrClass
 		this.reportVersionErrors(compilerAnnotationHolder);
 		this.reportTransientInheritance(compilerAnnotationHolder);
 		this.reportTransientIdProperties(compilerAnnotationHolder);
-		this.reportDuplicateObjectStorageDigests(compilerAnnotationHolder);
+		this.reportInheritedObjectStorage(compilerAnnotationHolder);
 		// TODO: parameterized properties
 	}
 
-	private void reportDuplicateObjectStorageDigests(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportInheritedObjectStorage(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableList<AntlrThisMemberReferencePath> digestPaths = this.getAllDataTypeProperties()
-			.flatCollect((each) -> each.getObjectStorageDigestPath().stream().toList())
-			.reject((each) -> each.getAssociationEnds().notEmpty())
-			.reject((each) -> each.getDataTypeProperty() == AntlrEnumerationProperty.NOT_FOUND);
-		// One report per reused digest, underlining every reference to it, like ERR_DUP_PRP shows every duplicate
-		digestPaths.groupBy(AntlrThisMemberReferencePath::getDataTypeProperty).forEachKeyMultiValues((digest, paths) ->
+		ImmutableList<AntlrDataTypeProperty<?>> inheritedContents = this.getInheritedDataTypeProperties(
+			Lists.mutable.with(this)
+		).select(AntlrProperty::isObjectStorage);
+		for (AntlrDataTypeProperty<?> inheritedContent : inheritedContents)
 		{
-			ImmutableList<AntlrThisMemberReferencePath> reusing = paths.toList().toImmutable();
-			if (reusing.size() <= 1)
+			AntlrDataTypeProperty<?> content = this.getDataTypePropertyByName(inheritedContent.getName());
+			if (content.getOwningClassifier() == this)
 			{
-				return;
+				inheritedContent.reportInvalidRedeclaredContent(compilerAnnotationHolder, content);
+				continue;
 			}
-			String message = String.format(
-				"Expected property '%s' to be the digest of one 'objectStorage' property, but several name it.",
-				digest.getName()
-			);
-			AntlrThisMemberReferencePath first = reusing.getFirst();
-			compilerAnnotationHolder.add(
-				"ERR_OBS_DUP",
-				message,
-				first,
-				reusing.flatCollect(AntlrThisMemberReferencePath::getSurroundingElements).distinct(),
-				reusing.collect((each) -> (ParserRuleContext) each.getElementContext().memberReference())
-			);
-		});
+
+			// Bare objectStorage on an interface, a hop, and a missing digest are reported where the content is declared
+			Optional<AntlrDataTypeProperty<?>> inheritedDigest = inheritedContent
+				.getObjectStorageDigestPath()
+				.filter((path) -> path.getAssociationEnds().isEmpty())
+				.<AntlrDataTypeProperty<?>>map(AntlrThisMemberReferencePath::getDataTypeProperty)
+				.filter((digest) -> digest != AntlrEnumerationProperty.NOT_FOUND);
+			if (content != inheritedContent || inheritedDigest.isEmpty())
+			{
+				continue;
+			}
+
+			// A redeclared digest must still suit the inherited content
+			AntlrDataTypeProperty<?> digest = this.getDataTypePropertyByName(inheritedDigest.get().getName());
+			if (digest.getOwningClassifier() == this)
+			{
+				inheritedContent.reportInvalidDigest(compilerAnnotationHolder, digest);
+			}
+		}
 	}
 
 	private void reportMultipleOppositesWithModifier(

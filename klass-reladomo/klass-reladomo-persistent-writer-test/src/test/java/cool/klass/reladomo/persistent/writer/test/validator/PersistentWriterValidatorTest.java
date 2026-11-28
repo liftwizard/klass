@@ -119,7 +119,14 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.ObjectStorageNonKeyDigest.csv",
-		"test-data/cool.klass.xample.coverage.ObjectStorageKeyDigest.csv"
+		"test-data/cool.klass.xample.coverage.ObjectStorageKeyDigest.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageInheritedDigest.csv",
+		"test-data/cool.klass.xample.coverage.ObjectStorageRedeclaredDigest.csv"
+	);
+
+	private static final ImmutableList<String> INTERFACE_DIGEST_CLASS_NAMES = Lists.immutable.with(
+		"ObjectStorageInheritedDigest",
+		"ObjectStorageRedeclaredDigest"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -272,6 +279,14 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(patchObjectStorageNonKeyDigest, "validate_digest_without_content");
 		this.validate(patchObjectStorageNonKeyDigest, "validate_digest_with_null_content");
+
+		// The same rules hold for a pair inherited from an interface, and for an inherited pair whose digest the class redeclares
+		for (String className : INTERFACE_DIGEST_CLASS_NAMES)
+		{
+			ValidationCase createInterfaceDigest = this.createCase("Create_" + className, className, "id");
+			this.validate(createInterfaceDigest, "validate_good");
+			this.validate(createInterfaceDigest, "validate_mismatched_digest");
+		}
 
 		Klass sharedNaturalOneToManySource = this.domainModel.getClassByName("SharedNaturalOneToManySource");
 		ImmutableMap<DataTypeProperty, Object> sharedNaturalOneToManySourceKeys = Maps.immutable.with(
@@ -436,6 +451,16 @@ class PersistentWriterValidatorTest
 			"ObjectStorageNonKeyDigestWriterProjection",
 			true
 		);
+
+		for (String className : INTERFACE_DIGEST_CLASS_NAMES)
+		{
+			String projectionName = className + "WriterProjection";
+			ValidationCase updateInterfaceDigest = this.updateCase("Update_" + className, className, "id");
+			this.synchronize(updateInterfaceDigest, "synchronize_replace", projectionName, true);
+			ValidationCase patchInterfaceDigest = this.patchCase("Patch_" + className, className, "id");
+			this.synchronize(patchInterfaceDigest, "synchronize_without_content", projectionName, false);
+			this.synchronize(patchInterfaceDigest, "synchronize_with_content", projectionName, true);
+		}
 	}
 
 	@Test
@@ -481,6 +506,14 @@ class PersistentWriterValidatorTest
 			"create_stored_key_digest",
 			"ObjectStorageKeyDigestReferenceWriterProjection"
 		);
+		for (String className : INTERFACE_DIGEST_CLASS_NAMES)
+		{
+			this.create(
+				this.ownedCreateCase("Create_" + className, className),
+				"create_digest",
+				className + "WriterProjection"
+			);
+		}
 	}
 
 	private void assertCreateViolatesForeignKey(ValidationCase validationCase, String testName, String projectionName)

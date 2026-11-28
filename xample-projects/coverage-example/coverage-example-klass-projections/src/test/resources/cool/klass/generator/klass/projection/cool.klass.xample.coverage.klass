@@ -437,6 +437,23 @@ projection ObjectStorageKeyDigestReferenceProjection on ObjectStorageKeyDigestRe
     title: "ObjectStorageKeyDigestReference title",
 }
 
+projection ObjectStorageInterfaceProjection on ObjectStorageInterface
+{
+    digest: "ObjectStorageInterface digest",
+}
+
+projection ObjectStorageInheritedDigestProjection on ObjectStorageInheritedDigest
+{
+    id: "ObjectStorageInheritedDigest id",
+    digest: "ObjectStorageInterface digest",
+}
+
+projection ObjectStorageRedeclaredDigestProjection on ObjectStorageRedeclaredDigest
+{
+    id: "ObjectStorageRedeclaredDigest id",
+    digest: "ObjectStorageRedeclaredDigest digest",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

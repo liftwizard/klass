@@ -1,0 +1,1 @@
+alter table NOTE add constraint NOTE_PK primary key (name);

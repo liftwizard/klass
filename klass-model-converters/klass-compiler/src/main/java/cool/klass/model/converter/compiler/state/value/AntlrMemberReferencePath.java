@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -40,9 +40,6 @@ public abstract class AntlrMemberReferencePath
 	extends AntlrExpressionValue
 {
 	@Nonnull
-	protected final AntlrClass klass;
-
-	@Nonnull
 	protected final ImmutableList<AntlrAssociationEnd> associationEnd;
 
 	@Nonnull
@@ -51,22 +48,14 @@ public abstract class AntlrMemberReferencePath
 	protected AntlrMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull AntlrClass klass,
 		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnd,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
 		super(elementContext, compilationUnit, expressionValueOwner);
-		this.klass = Objects.requireNonNull(klass);
 		this.associationEnd = Objects.requireNonNull(associationEnd);
 		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
-	}
-
-	@Nonnull
-	public AntlrClass getKlass()
-	{
-		return this.klass;
 	}
 
 	@Nonnull
@@ -108,12 +97,13 @@ public abstract class AntlrMemberReferencePath
 	}
 
 	@Nullable
-	protected AntlrClass reportErrorsAssociationEnds(
+	protected AntlrClassifier reportErrorsAssociationEnds(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrClassifier startClassifier,
 		@Nonnull List<AssociationEndReferenceContext> associationEndReferenceContexts
 	)
 	{
-		AntlrClass currentClass = this.klass;
+		AntlrClassifier currentClass = startClassifier;
 		for (var i = 0; i < this.associationEnd.size(); i++)
 		{
 			AntlrAssociationEnd associationEnd = this.associationEnd.get(i);

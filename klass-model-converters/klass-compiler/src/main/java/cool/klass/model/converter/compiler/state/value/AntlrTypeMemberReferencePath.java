@@ -25,6 +25,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -43,6 +44,9 @@ import org.eclipse.collections.api.list.ImmutableList;
 public class AntlrTypeMemberReferencePath
 	extends AntlrMemberReferencePath
 {
+	@Nonnull
+	private final AntlrClass klass;
+
 	private TypeMemberReferencePathBuilder elementBuilder;
 
 	public AntlrTypeMemberReferencePath(
@@ -54,7 +58,8 @@ public class AntlrTypeMemberReferencePath
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit, klass, associationEnds, dataTypeProperty, expressionValueOwner);
+		super(elementContext, compilationUnit, associationEnds, dataTypeProperty, expressionValueOwner);
+		this.klass = Objects.requireNonNull(klass);
 	}
 
 	@Nonnull
@@ -108,8 +113,9 @@ public class AntlrTypeMemberReferencePath
 
 		List<AssociationEndReferenceContext> associationEndReferenceContexts =
 			this.getElementContext().associationEndReference();
-		AntlrClass currentClass = this.reportErrorsAssociationEnds(
+		AntlrClassifier currentClass = this.reportErrorsAssociationEnds(
 			compilerAnnotationHolder,
+			this.klass,
 			associationEndReferenceContexts
 		);
 		if (currentClass == null)

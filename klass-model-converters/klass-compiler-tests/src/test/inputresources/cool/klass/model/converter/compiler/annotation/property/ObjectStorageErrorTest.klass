@@ -49,6 +49,37 @@ class InheritedDigest
     content: String objectStorage(this.digest, "sha256") final;
 }
 
+interface InterfaceObjectStorage
+{
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class ImplementedObjectStorage
+    implements InterfaceObjectStorage
+{
+    id: Long key id;
+}
+
+class RedeclaredObjectStorage
+    implements InterfaceObjectStorage
+{
+    id     : Long key id;
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+interface DigestedInterface
+{
+    digest: String minLength(64) maxLength(64);
+}
+
+interface InterfaceInheritedDigest
+    implements DigestedInterface
+{
+    content: String objectStorage(this.digest, "sha256");
+}
+
 // Invalid
 
 // An unresolved digest reports the general missing-member error
@@ -273,13 +304,90 @@ class BareObjectStorageNonStringContent
     content: Long objectStorage;
 }
 
-interface InterfaceObjectStorage
+// Bare objectStorage can't tell whether the digest should be a key, because that depends on each implementing class
+interface BareObjectStorageInterface
 {
-    digest : String minLength(64) maxLength(64);
+    content: String objectStorage;
+}
+
+// The digest must be on the interface, not only on its implementations
+interface InterfaceMissingDigest
+{
     content: String objectStorage(this.digest, "sha256");
 }
 
-interface InterfaceBareObjectStorage
+class ImplementedMissingDigest
+    implements InterfaceMissingDigest
 {
-    content: String objectStorage;
+    id    : Long key id;
+    digest: String minLength(64) maxLength(64);
+}
+
+interface InterfaceShortDigest
+{
+    digest : String minLength(40) maxLength(40);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class RedeclaredContentWithoutObjectStorage
+    implements InterfaceObjectStorage
+{
+    id     : Long key id;
+    content: String;
+}
+
+class RedeclaredContentOtherDigest
+    implements InterfaceObjectStorage
+{
+    id         : Long key id;
+    otherDigest: String minLength(64) maxLength(64);
+    content    : String objectStorage(this.otherDigest, "sha256");
+}
+
+class RedeclaredShortDigest
+    implements InterfaceObjectStorage
+{
+    id    : Long key id;
+    digest: String minLength(40) maxLength(40);
+}
+
+class RedeclaredOptionalDigest
+    implements InterfaceObjectStorage
+{
+    id    : Long key id;
+    digest: String? minLength(64) maxLength(64);
+}
+
+// The inherited content isn't final, so the key digest underlines both its name and its key
+class RedeclaredKeyDigest
+    implements InterfaceObjectStorage
+{
+    digest: String key minLength(64) maxLength(64);
+}
+
+class ReusedInterfaceDigest
+    implements InterfaceObjectStorage
+{
+    id              : Long key id;
+    duplicateContent: String objectStorage(this.digest, "sha256");
+}
+
+interface OtherInterfaceObjectStorage
+{
+    digest      : String minLength(64) maxLength(64);
+    otherContent: String objectStorage(this.digest, "sha256");
+}
+
+// Each interface is valid alone, so the class that combines them is underlined
+class CombinedInterfaceDigests
+    implements InterfaceObjectStorage, OtherInterfaceObjectStorage
+{
+    id: Long key id;
+}
+
+// An interface declares association end signatures, which a digest path can't cross
+interface InterfaceHopDigest
+{
+    target : NonKeyDigest[1..1];
+    content: String objectStorage(this.target.digest, "sha256");
 }

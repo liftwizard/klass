@@ -15650,6 +15650,140 @@
 		}
 	},
 	{
+		"__typename": "klass.model.meta.domain.Interface",
+		"name": "ObjectStorageInterface",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "digest",
+				"optional": false,
+				"minLengthValidation":
+				{
+					"number": 64
+				},
+				"maxLengthValidation":
+				{
+					"number": 64
+				},
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "content",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "objectStorage"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		]
+	},
+	{
+		"__typename": "klass.model.meta.domain.Klass",
+		"name": "ObjectStorageInheritedDigest",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [
+			{
+				"superInterface":
+				{
+					"name": "ObjectStorageInterface"
+				}
+			}
+		],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "id",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "id"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [],
+		"parameterizedProperties": []
+	},
+	{
+		"__typename": "klass.model.meta.domain.Klass",
+		"name": "ObjectStorageRedeclaredDigest",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [
+			{
+				"superInterface":
+				{
+					"name": "ObjectStorageInterface"
+				}
+			}
+		],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "id",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "id"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "digest",
+				"optional": false,
+				"minLengthValidation":
+				{
+					"number": 64
+				},
+				"maxLengthValidation":
+				{
+					"number": 64
+				},
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [],
+		"parameterizedProperties": []
+	},
+	{
 		"__typename": "klass.model.meta.domain.Klass",
 		"name": "UserVersion",
 		"packageName": "cool.klass.xample.coverage",

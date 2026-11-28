@@ -125,3 +125,17 @@ class Thumbnail
     caption: String;
     image  : String objectStorage;
 }
+
+// Note inherits body from Document, so its table stores bodyDigest but not body
+interface Document
+{
+    bodyDigest: String minLength(64) maxLength(64);
+    body      : String objectStorage(this.bodyDigest, "sha256");
+}
+
+class Note
+    implements Document
+{
+    name : String key;
+    title: String;
+}

@@ -1,0 +1,3 @@
+[
+	"Error at ObjectStorageRedeclaredDigest. Expected 'digest' to be the sha256 digest of 'content', '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824', but got '82e35a63ceba37e9646434c5dd412ea577147f1e4a41ccde1614253187e3dbf9'."
+]

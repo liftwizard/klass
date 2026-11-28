@@ -1,0 +1,22 @@
+package cool.klass.model.converter.compiler.annotation.property
+
+// The property that took the name is in another file, so only the content is underlined
+class NameTakenInOtherFile
+    extends TakenNameDeclaration
+{
+    content: String objectStorage;
+}
+
+// Each file gets its own report
+class ShortDigestInOtherFile
+    extends ShortDigestDeclaration
+{
+    content: String objectStorage(this.digest, "sha256");
+}
+
+// The message says where the other content is
+class ReusedDigestInOtherFile
+    extends ContentDeclaration
+{
+    duplicateContent: String objectStorage(this.digest, "sha256");
+}

@@ -518,6 +518,24 @@ fragment ObjectStorageKeyDigestReferenceFragment on ObjectStorageKeyDigestRefere
 	title
 }
 
+fragment ObjectStorageInterfaceFragment on ObjectStorageInterface
+{
+	__typename
+	digest
+}
+
+fragment ObjectStorageInheritedDigestFragment on ObjectStorageInheritedDigest
+{
+	id
+	digest
+}
+
+fragment ObjectStorageRedeclaredDigestFragment on ObjectStorageRedeclaredDigest
+{
+	id
+	digest
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

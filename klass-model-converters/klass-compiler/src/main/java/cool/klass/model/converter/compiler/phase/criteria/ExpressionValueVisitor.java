@@ -150,7 +150,7 @@ public class ExpressionValueVisitor
 	{
 		MutableList<AntlrAssociationEnd> associationEnds = Lists.mutable.empty();
 		AntlrDataTypeProperty<?> dataTypeProperty = ExpressionValueVisitor.resolveMemberReference(
-			(AntlrClass) this.thisReference,
+			this.thisReference,
 			ctx.associationEndReference(),
 			ctx.memberReference(),
 			associationEnds
@@ -159,7 +159,7 @@ public class ExpressionValueVisitor
 		return new AntlrThisMemberReferencePath(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			(AntlrClass) this.thisReference,
+			this.thisReference,
 			associationEnds.toImmutable(),
 			dataTypeProperty,
 			this.expressionValueOwner
@@ -193,18 +193,22 @@ public class ExpressionValueVisitor
 
 	@Nonnull
 	private static AntlrDataTypeProperty<?> resolveMemberReference(
-		@Nonnull AntlrClass startClass,
+		@Nonnull AntlrClassifier startClassifier,
 		@Nonnull List<AssociationEndReferenceContext> associationEndReferenceContexts,
 		@Nonnull MemberReferenceContext memberReferenceContext,
 		@Nonnull MutableList<AntlrAssociationEnd> associationEnds
 	)
 	{
-		AntlrClass currentClass = startClass;
+		AntlrClassifier currentClass = startClassifier;
 		for (AssociationEndReferenceContext associationEndReferenceContext : associationEndReferenceContexts)
 		{
 			// TODO: Or parameterizedPropertyName?
 			String associationEndName = associationEndReferenceContext.identifier().getText();
-			AntlrAssociationEnd associationEnd = currentClass.getAssociationEndByName(associationEndName);
+			// An interface declares association end signatures, not association ends, so an interface's objectStorage path with a hop reports ERR_OBS_HOP
+			AntlrAssociationEnd associationEnd =
+				currentClass instanceof AntlrClass klass ?
+					klass.getAssociationEndByName(associationEndName) :
+					AntlrAssociationEnd.NOT_FOUND;
 			associationEnds.add(associationEnd);
 			currentClass = associationEnd.getType();
 		}

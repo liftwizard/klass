@@ -25,6 +25,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -42,18 +43,23 @@ import org.eclipse.collections.api.list.ImmutableList;
 public class AntlrThisMemberReferencePath
 	extends AntlrMemberReferencePath
 {
+	// A class, or an interface for objectStorage(this.digest, "algorithm") on an interface property
+	@Nonnull
+	private final AntlrClassifier classifier;
+
 	private ThisMemberReferencePathBuilder elementBuilder;
 
 	public AntlrThisMemberReferencePath(
 		@Nonnull ThisMemberReferencePathContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull AntlrClass klass,
+		@Nonnull AntlrClassifier classifier,
 		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnds,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit, klass, associationEnds, dataTypeProperty, expressionValueOwner);
+		super(elementContext, compilationUnit, associationEnds, dataTypeProperty, expressionValueOwner);
+		this.classifier = Objects.requireNonNull(classifier);
 	}
 
 	@Nonnull
@@ -72,11 +78,22 @@ public class AntlrThisMemberReferencePath
 			(ThisMemberReferencePathContext) this.elementContext,
 			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
-			this.klass.getElementBuilder(),
+			this.getKlass().getElementBuilder(),
 			associationEndBuilders,
 			this.dataTypeProperty.getElementBuilder()
 		);
 		return this.elementBuilder;
+	}
+
+	@Nonnull
+	private AntlrClass getKlass()
+	{
+		if (this.classifier instanceof AntlrClass klass)
+		{
+			return klass;
+		}
+		// Only criteria build paths, and criteria are declared in classes. An interface's objectStorage path is never built.
+		throw new IllegalStateException("Expected a class but found " + this.classifier);
 	}
 
 	@Nonnull
@@ -91,8 +108,9 @@ public class AntlrThisMemberReferencePath
 	{
 		List<AssociationEndReferenceContext> associationEndReferenceContexts =
 			this.getElementContext().associationEndReference();
-		AntlrClass currentClass = this.reportErrorsAssociationEnds(
+		AntlrClassifier currentClass = this.reportErrorsAssociationEnds(
 			compilerAnnotationHolder,
+			this.classifier,
 			associationEndReferenceContexts
 		);
 		if (currentClass == null || currentClass == AntlrClass.AMBIGUOUS)

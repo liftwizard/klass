@@ -61,3 +61,15 @@ projection ObjectStorageKeyDigestReferenceWriterProjection on ObjectStorageKeyDi
     objectStorageKeyDigestContentDigest: "ObjectStorageKeyDigestReference objectStorageKeyDigestContentDigest",
     title                              : "ObjectStorageKeyDigestReference title",
 }
+
+projection ObjectStorageInheritedDigestWriterProjection on ObjectStorageInheritedDigest
+{
+    id    : "ObjectStorageInheritedDigest id",
+    digest: "ObjectStorageInheritedDigest digest",
+}
+
+projection ObjectStorageRedeclaredDigestWriterProjection on ObjectStorageRedeclaredDigest
+{
+    id    : "ObjectStorageRedeclaredDigest id",
+    digest: "ObjectStorageRedeclaredDigest digest",
+}

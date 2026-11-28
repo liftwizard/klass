@@ -45,4 +45,20 @@
         </createTable>
     </changeSet>
 
+    <changeSet author="Klass" id="initial-table-5-NOTE">
+        <createTable tableName="NOTE">
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NOTE_PK" />
+            </column>
+
+            <column name="BODY_DIGEST" type="varchar(64)">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="TITLE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
 </databaseChangeLog>

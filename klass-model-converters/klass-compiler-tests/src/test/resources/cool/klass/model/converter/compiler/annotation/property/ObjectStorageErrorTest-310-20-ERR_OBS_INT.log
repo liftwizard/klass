@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_OBS_INT[m ════════════════════════════════════════
+[31mError: Expected 'objectStorage' on interface property 'content' to name its digest, like objectStorage(this.contentDigest, "sha256"). Bare 'objectStorage' makes the digest a key when the class has none, and that depends on each implementing class.[m
+
+At (ObjectStorageErrorTest.klass:310:21)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m308║ [35minterface [39mBareObjectStorageInterface
+[39m309║ [36m{
+[39m310║     [39mcontent[36m: [35mString [32mobjectStorage[36m;
+[39m   ║ [31m                    ^^^^^^^^^^^^^
+[39m311║ [36m}
+[m
+[36mLocation:  [mObjectStorageErrorTest.klass:310:21[m
+[36mFile:      [mObjectStorageErrorTest.klass[m
+[36mLine:      [m310[m
+[36mCharacter: [m21
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_OBS_DUP[m ════════════════════════════════════════
+[31mError: Expected property 'digest' to be the digest of one 'objectStorage' property, but several name it, including 'content' from 'ContentDeclaration' (ObjectStorageOtherFileErrorTest.declarations.klass:22:40).[m
+
+At (ObjectStorageOtherFileErrorTest.klass:21:49)
+
+[39m 1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m18║ [35mclass [39mReusedDigestInOtherFile
+[39m19║     [35mextends [39mContentDeclaration
+[39m20║ [36m{
+[39m21║     [39mduplicateContent[36m: [35mString [32mobjectStorage[36m([32mthis[36m.[39mdigest[36m, [34m"sha256"[36m)[36m;
+[39m  ║ [31m                                                ^^^^^^
+[39m22║ [36m}
+[m
+[36mLocation:  [mObjectStorageOtherFileErrorTest.klass:21:49[m
+[36mFile:      [mObjectStorageOtherFileErrorTest.klass[m
+[36mLine:      [m21[m
+[36mCharacter: [m49
+═════════════════════════════════════════════════════════════════════════════════════════════

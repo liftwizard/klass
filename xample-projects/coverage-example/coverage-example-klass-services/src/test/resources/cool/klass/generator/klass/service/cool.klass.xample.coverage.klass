@@ -669,3 +669,39 @@ service ObjectStorageKeyDigestReferenceResource on ObjectStorageKeyDigestReferen
             projection  : ObjectStorageKeyDigestReferenceProjection;
         }
 }
+
+service ObjectStorageInheritedDigestResource on ObjectStorageInheritedDigest
+{
+    /objectStorageInheritedDigest/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : ObjectStorageInheritedDigestProjection;
+        }
+    /objectStorageInheritedDigest
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ObjectStorageInheritedDigestProjection;
+        }
+}
+
+service ObjectStorageRedeclaredDigestResource on ObjectStorageRedeclaredDigest
+{
+    /objectStorageRedeclaredDigest/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : ObjectStorageRedeclaredDigestProjection;
+        }
+    /objectStorageRedeclaredDigest
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ObjectStorageRedeclaredDigestProjection;
+        }
+}

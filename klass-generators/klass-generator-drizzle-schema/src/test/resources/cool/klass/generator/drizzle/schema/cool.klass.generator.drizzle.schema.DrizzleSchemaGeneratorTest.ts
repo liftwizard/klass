@@ -256,6 +256,22 @@ export const thumbnail = sqliteTable(
 	],
 );
 
+export const note = sqliteTable(
+	"note",
+	{
+		name: text("name").notNull(),
+		bodyDigest: text("body_digest").notNull(),
+		title: text("title").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.name],
+			},
+		),
+	],
+);
+
 // Relationship question: question_version (id) -> question (id)
 // Relationship createdBy: question_version (created_by_id) -> account (user_id)
 // Relationship lastUpdatedBy: question_version (last_updated_by_id) -> account (user_id)
@@ -319,6 +335,12 @@ export const objectStorageProperties = [
 		table: "thumbnail",
 		property: "image",
 		digestColumn: "image_digest",
+		algorithm: "sha256",
+	},
+	{
+		table: "note",
+		property: "body",
+		digestColumn: "body_digest",
 		algorithm: "sha256",
 	},
 ] as const;

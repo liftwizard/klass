@@ -1,0 +1,23 @@
+package cool.klass.model.converter.compiler.annotation.property
+
+class TakenNameDeclaration
+    abstract
+{
+    id           : Long key id;
+    contentDigest: String;
+}
+
+class ShortDigestDeclaration
+    abstract
+{
+    id    : Long key id;
+    digest: String minLength(40) maxLength(40);
+}
+
+class ContentDeclaration
+    abstract
+{
+    id     : Long key id;
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}

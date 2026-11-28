@@ -31,18 +31,22 @@ import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProper
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.bag.ImmutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.multimap.list.ImmutableListMultimap;
+import org.eclipse.collections.api.partition.list.PartitionImmutableList;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -449,6 +453,7 @@ public abstract class AntlrClassifier
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
 		this.reportDuplicateAssociationEndSignatureNames(compilerAnnotationHolder);
 		this.reportRedundantTemporalModifiers(compilerAnnotationHolder);
+		this.reportDuplicateObjectStorageDigests(compilerAnnotationHolder);
 	}
 
 	private void reportDuplicatePropertyNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -605,6 +610,113 @@ public abstract class AntlrClassifier
 			message,
 			this,
 			temporalModifiers.collect(AntlrModifier::getElementContext).toImmutable()
+		);
+	}
+
+	/**
+	 * Reports {@code objectStorage} contents that share a digest, once per digest, underlining every reference to it like ERR_DUP_PRP shows every duplicate.
+	 * A clash among contents declared elsewhere is reported here only when this classifier combines them, since each ancestor is valid alone, and then underlines this classifier too.
+	 */
+	private void reportDuplicateObjectStorageDigests(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// A hop or a missing digest is reported on its own
+		ImmutableListMultimap<String, AntlrDataTypeProperty<?>> contentsByDigestName = this.getAllDataTypeProperties()
+			.select((each) ->
+				each
+					.getObjectStorageDigestPath()
+					.filter((path) -> path.getAssociationEnds().isEmpty())
+					.filter((path) -> path.getDataTypeProperty() != AntlrEnumerationProperty.NOT_FOUND)
+					.isPresent()
+			)
+			.groupBy((each) -> each.getObjectStorageDigestPath().get().getDataTypeProperty().getName());
+		for (String digestName : contentsByDigestName.keysView())
+		{
+			ImmutableList<AntlrDataTypeProperty<?>> contents = contentsByDigestName.get(digestName);
+			if (contents.size() <= 1)
+			{
+				continue;
+			}
+
+			ImmutableList<AntlrDataTypeProperty<?>> declaredContents = contents.select(
+				(each) -> each.getOwningClassifier() == this
+			);
+			boolean combined =
+				declaredContents.isEmpty() &&
+				contents.collect(AntlrProperty::getOwningClassifier).distinct().size() > 1;
+			if (declaredContents.isEmpty() && !combined)
+			{
+				continue;
+			}
+
+			// A reference in another file can't share this snippet, so the message names where it is, and nothing is underlined there. Another class combining the same contents can't duplicate this report.
+			PartitionImmutableList<AntlrDataTypeProperty<?>> partition = contents.partition(
+				(each) ->
+					each.getOwningClassifier() == this || each.getCompilationUnit().equals(this.getCompilationUnit())
+			);
+			String message = combined ?
+				String.format(
+					"Expected property '%s' to be the digest of one 'objectStorage' property, but inherited %s name it.",
+					digestName,
+					contents.collect(this::describeObjectStorageContent).makeString(", ")
+				) :
+				String.format(
+					"Expected property '%s' to be the digest of one 'objectStorage' property, but several name it%s.",
+					digestName,
+					partition.getRejected().isEmpty() ?
+						"" :
+						", including " +
+							partition.getRejected().collect(this::describeObjectStorageContent).makeString(", ")
+				);
+
+			ImmutableList<AntlrThisMemberReferencePath> paths = partition
+				.getSelected()
+				.collect((each) -> each.getObjectStorageDigestPath().get());
+			ImmutableList<IAntlrElement> surroundingElements = paths
+				.flatCollect(AntlrThisMemberReferencePath::getSurroundingElements)
+				.distinct();
+			ImmutableList<ParserRuleContext> pathContexts = paths.collect(
+				(each) -> (ParserRuleContext) each.getElementContext().memberReference()
+			);
+			if (combined)
+			{
+				compilerAnnotationHolder.add(
+					"ERR_OBS_DUP",
+					message,
+					this,
+					this.getSurroundingElements().newWithAll(surroundingElements),
+					Lists.immutable.<ParserRuleContext>with(this.getNameContext()).newWithAll(pathContexts)
+				);
+			}
+			else
+			{
+				compilerAnnotationHolder.add(
+					"ERR_OBS_DUP",
+					message,
+					declaredContents.getFirst().getObjectStorageDigestPath().get(),
+					surroundingElements,
+					pathContexts
+				);
+			}
+		}
+	}
+
+	/**
+	 * {@return {@code 'content' from 'Owner'}, followed by the location of its digest reference, in the renderer's {@code File.klass:line:column} form, when it is in another file}
+	 */
+	@Nonnull
+	private String describeObjectStorageContent(@Nonnull AntlrDataTypeProperty<?> content)
+	{
+		String description = "'%s' from '%s'".formatted(content.getName(), content.getOwningClassifier().getName());
+		if (content.getCompilationUnit().equals(this.getCompilationUnit()))
+		{
+			return description;
+		}
+		Token token = content.getObjectStorageDigestPath().get().getElementContext().memberReference().getStart();
+		return "%s (%s:%d:%d)".formatted(
+			description,
+			content.getCompilationUnit().get().getFilenameWithoutDirectory(),
+			token.getLine(),
+			token.getCharPositionInLine() + 1
 		);
 	}
 

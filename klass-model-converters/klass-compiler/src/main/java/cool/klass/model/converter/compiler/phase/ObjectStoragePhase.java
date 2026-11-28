@@ -22,7 +22,6 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.phase.criteria.ExpressionValueVisitor;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
@@ -48,11 +47,6 @@ public class ObjectStoragePhase
 		super.enterObjectStorageArguments(ctx);
 
 		AntlrClassifier classifier = this.compilerState.getCompilerWalk().getClassifier();
-		if (!(classifier instanceof AntlrClass))
-		{
-			// Only classes store instances, so an interface property reports ERR_OBS_INT
-			return;
-		}
 
 		// Arguments that ObjectStorageInferencePhase grafted in belong to the macro's compilation unit, not the file's
 		CompilationUnit graftedCompilationUnit = this.compilerState
