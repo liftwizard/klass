@@ -162,10 +162,6 @@ final class LegendPureStoreGenerator
 	@Nonnull
 	private static String getConstraint(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		if (dataTypeProperty.isKey() || dataTypeProperty.isTo())
-		{
-			return " PRIMARY KEY";
-		}
-		return dataTypeProperty.isTemporalInstant() || dataTypeProperty.isRequired() ? " NOT NULL" : "";
+		return dataTypeProperty.isKey() || dataTypeProperty.isTo() ? " PRIMARY KEY" : "";
 	}
 }
