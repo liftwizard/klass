@@ -1,0 +1,101 @@
+package cool.klass.generator.legend.pure
+
+enumeration Status
+{
+    OPEN("Open"),
+    ON_HOLD("On hold"),
+}
+
+interface Document
+{
+    id: Long key;
+    body: String;
+}
+
+user User
+    systemTemporal
+{
+    userId: String key userId;
+    email: String?;
+}
+
+class Question
+    implements Document
+    systemTemporal
+{
+    id: Long key;
+    key: String;
+    status: Status;
+    score: Integer?;
+    rating: Double?;
+    weight: Float?;
+    deleted: Boolean;
+    askedOn: LocalDate?;
+    editedAt: Instant?;
+    upperKey: String derived;
+}
+
+class Answer
+    implements Document
+    systemTemporal
+{
+    id: Long key;
+    questionId: Long private;
+    rating: Integer?;
+}
+
+association QuestionHasAnswers
+{
+    question: Question[1..1];
+    answers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+}
+
+association QuestionHasUnratedAnswers
+{
+    ratedQuestion: Question[0..1];
+    unratedAnswers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && Answer.rating == null
+}
+
+class Category
+{
+    name: String key;
+    parentName: String? private;
+}
+
+association CategoryHasChildren
+{
+    parent: Category[0..1];
+    children: Category[0..*];
+
+    relationship this.name == Category.parentName
+}
+
+class Animal
+    abstract
+{
+    id: Long key;
+    name: String;
+}
+
+class Dog
+    extends Animal
+{
+    breed: String;
+}
+
+class Booking
+    validTemporal
+{
+    id: Long key;
+}
+
+class Price
+    bitemporal
+{
+    id: Long key;
+}

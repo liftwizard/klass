@@ -42,6 +42,7 @@
         <module>klass-generator-klass-html-plugin</module>
         <module>klass-generator-klass-projection-plugin</module>
         <module>klass-generator-klass-service-plugin</module>
+        <module>klass-generator-legend-pure-plugin</module>
         <module>klass-generator-liquibase-schema-plugin</module>
         <module>klass-generator-meta-constants-plugin</module>
         <module>klass-generator-react-prop-type-plugin</module>
