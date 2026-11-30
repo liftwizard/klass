@@ -45,6 +45,7 @@
         <module>stackoverflow-klass-macros</module>
         <module>stackoverflow-klass-projections</module>
         <module>stackoverflow-klass-services</module>
+        <module>stackoverflow-legend-pure</module>
         <module>stackoverflow-liquibase-schema</module>
         <!--<module>stackoverflow-meta-model-json</module>-->
         <module>stackoverflow-reladomo-definitions</module>

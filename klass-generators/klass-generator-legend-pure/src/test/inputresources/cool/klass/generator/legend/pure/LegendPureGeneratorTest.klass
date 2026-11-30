@@ -1,0 +1,191 @@
+package cool.klass.generator.legend.pure
+
+enumeration Status
+{
+    OPEN("Open"),
+    ON_HOLD("On hold"),
+}
+
+interface Document
+{
+    id: Long key;
+    body: String;
+}
+
+user User
+    systemTemporal
+{
+    userId: String key userId;
+    email: String?;
+}
+
+class Question
+    implements Document
+    systemTemporal
+{
+    id: Long key;
+    key: String;
+    status: Status;
+    score: Integer?;
+    rating: Double?;
+    weight: Float?;
+    deleted: Boolean;
+    askedOn: LocalDate?;
+    editedAt: Instant?;
+    upperKey: String derived;
+}
+
+class Answer
+    implements Document
+    systemTemporal
+{
+    id: Long key;
+    questionId: Long private;
+    rating: Integer?;
+}
+
+association QuestionHasAnswers
+{
+    question: Question[1..1];
+    answers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+}
+
+association QuestionHasUnratedAnswers
+{
+    ratedQuestion: Question[0..1];
+    unratedAnswers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && Answer.rating == null
+}
+
+class Category
+{
+    name: String key;
+    parentName: String? private;
+}
+
+association CategoryHasChildren
+{
+    parent: Category[0..1];
+    children: Category[0..*];
+
+    relationship this.name == Category.parentName
+}
+
+class Animal
+    abstract
+{
+    id: Long key;
+    name: String;
+}
+
+class Dog
+    extends Animal
+{
+    breed: String;
+}
+
+class Booking
+    validTemporal
+{
+    id: Long key;
+}
+
+class Price
+    bitemporal
+{
+    id: Long key;
+}
+
+association QuestionHasHighlyRatedOrUnratedAnswers
+{
+    highlightedQuestions: Question[0..*];
+    highlyRatedOrUnratedAnswers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && (Answer.rating > 3 || Answer.rating == null)
+}
+
+association QuestionHasEveryCategory
+{
+    everyQuestion: Question[0..*];
+    everyCategory: Category[0..*];
+
+    relationship all
+}
+
+association QuestionHasEveryAnswerVersion
+{
+    versionedQuestions: Question[0..*];
+    answerVersions: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && Answer.system equalsEdgePoint
+}
+
+class Kennel
+{
+    name: String key;
+    dogName: String? private;
+}
+
+association KennelHasDogs
+{
+    kennel: Kennel[0..1];
+    dogs: Dog[0..*];
+
+    relationship this.dogName == Dog.name
+}
+
+class Draft
+    transient
+{
+    id: Long key;
+    questionId: Long private;
+}
+
+association QuestionHasDrafts
+{
+    draftedQuestion: Question[0..1];
+    drafts: Draft[0..*];
+
+    relationship this.id == Draft.questionId
+}
+
+enumeration CredentialKind
+{
+    PASSWORD("Password"),
+    TOKEN("Token"),
+}
+
+class Vault
+{
+    code: String key private;
+}
+
+class Credential
+    abstract
+{
+    secret: String key private;
+    vaultCode: String private;
+    kind: CredentialKind private;
+    label: String?;
+}
+
+class ApiKey
+    extends Credential
+{
+    scope: String? private;
+    note: String?;
+}
+
+association VaultHasCredentials
+{
+    vault: Vault[1..1];
+    credentials: Credential[0..*] private;
+
+    relationship this.code == Credential.vaultCode
+}

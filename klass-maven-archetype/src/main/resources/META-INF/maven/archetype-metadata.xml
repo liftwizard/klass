@@ -309,6 +309,19 @@
         </module>
         <!--endregion-->
 
+        <!--region ${rootArtifactId}-legend-pure-->
+        <module
+                id="${rootArtifactId}-legend-pure"
+                dir="__rootArtifactId__-legend-pure"
+                name="${rootArtifactId}-legend-pure">
+            <fileSets>
+                <fileSet filtered="true">
+                    <directory></directory>
+                </fileSet>
+            </fileSets>
+        </module>
+        <!--endregion-->
+
         <!--region ${rootArtifactId}-liquibase-schema-->
         <module
                 id="${rootArtifactId}-liquibase-schema"
