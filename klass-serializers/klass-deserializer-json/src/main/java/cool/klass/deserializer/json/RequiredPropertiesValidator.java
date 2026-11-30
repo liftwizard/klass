@@ -34,8 +34,6 @@ import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
 
 // TODO 2024-10-20: Rename "*OutsideProjection()" methods to "*OutsideComposite"
 // TODO 2024-10-20: Rename isInProjection to isInComposite
@@ -918,62 +916,6 @@ public class RequiredPropertiesValidator
 		throw new UnsupportedOperationException(
 			this.getClass().getSimpleName() + ".getNextMode() not implemented yet: " + operationMode
 		);
-	}
-
-	protected ImmutableList<Object> getKeysFromJsonNode(
-		@Nonnull JsonNode jsonNode,
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull JsonNode parentJsonNode
-	)
-	{
-		Klass type = associationEnd.getType();
-		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
-		ImmutableList<DataTypeProperty> nonForeignKeyProperties = keyProperties.reject(DataTypeProperty::isForeignKey);
-		return nonForeignKeyProperties.collect((keyProperty) ->
-			this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode)
-		);
-	}
-
-	protected Object getKeyFromJsonNode(
-		@Nonnull DataTypeProperty keyProperty,
-		@Nonnull JsonNode jsonNode,
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull JsonNode parentJsonNode
-	)
-	{
-		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
-			keyProperty.getKeysMatchingThisForeignKey();
-
-		AssociationEnd opposite = associationEnd.getOpposite();
-
-		DataTypeProperty oppositeForeignKey = keysMatchingThisForeignKey.get(opposite);
-
-		if (oppositeForeignKey != null)
-		{
-			String oppositeForeignKeyName = oppositeForeignKey.getName();
-			Object result = parentJsonNode.path(oppositeForeignKeyName);
-			return Objects.requireNonNull(result);
-		}
-
-		if (keysMatchingThisForeignKey.notEmpty())
-		{
-			if (keysMatchingThisForeignKey.size() != 1)
-			{
-				throw new AssertionError();
-			}
-
-			Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
-
-			JsonNode childNode = jsonNode.path(pair.getOne().getName());
-			Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(
-				pair.getTwo(),
-				(ObjectNode) childNode
-			);
-			return Objects.requireNonNull(result);
-		}
-
-		Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, (ObjectNode) jsonNode);
-		return Objects.requireNonNull(result);
 	}
 
 	protected boolean isBackward(@Nonnull AssociationEnd associationEnd)
