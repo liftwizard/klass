@@ -64,7 +64,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -248,10 +247,7 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category");
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category_key");
-		// TODO: This should report a validation error instead of throwing
-		assertThatThrownBy(() ->
-			this.validate(updateFinalReferenceKeySource, "validate_target_without_category")
-		).isInstanceOf(NullPointerException.class);
+		this.validate(updateFinalReferenceKeySource, "validate_target_without_category");
 	}
 
 	@Test
