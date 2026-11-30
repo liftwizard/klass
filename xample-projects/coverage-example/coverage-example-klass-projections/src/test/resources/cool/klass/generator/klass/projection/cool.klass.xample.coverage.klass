@@ -261,6 +261,27 @@ projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
     },
 }
 
+projection FinalReferenceKeyCategoryProjection on FinalReferenceKeyCategory
+{
+    key: "FinalReferenceKeyCategory key",
+    value: "FinalReferenceKeyCategory value",
+}
+
+projection FinalReferenceKeySourceProjection on FinalReferenceKeySource
+{
+    key: "FinalReferenceKeySource key",
+    value: "FinalReferenceKeySource value",
+    targets: FinalReferenceKeyTargetProjection,
+}
+
+projection FinalReferenceKeyTargetProjection on FinalReferenceKeyTarget
+{
+    value: "FinalReferenceKeyTarget value",
+    category: {
+        key: "FinalReferenceKeyCategory key",
+    },
+}
+
 projection SharedNaturalManyToOneTargetProjection on SharedNaturalManyToOneTarget
 {
     key: "SharedNaturalManyToOneTarget key",

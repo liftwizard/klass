@@ -318,6 +318,31 @@ fragment CompositeKeyReferenceSourceFragment on CompositeKeyReferenceSource
 	}
 }
 
+fragment FinalReferenceKeyCategoryFragment on FinalReferenceKeyCategory
+{
+	key
+	value
+}
+
+fragment FinalReferenceKeySourceFragment on FinalReferenceKeySource
+{
+	key
+	value
+	targets
+	{
+		...FinalReferenceKeyTargetFragment
+	}
+}
+
+fragment FinalReferenceKeyTargetFragment on FinalReferenceKeyTarget
+{
+	value
+	category
+	{
+		key
+	}
+}
+
 fragment SharedNaturalManyToOneTargetFragment on SharedNaturalManyToOneTarget
 {
 	key
