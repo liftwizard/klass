@@ -723,12 +723,6 @@ public abstract class PersistentSynchronizer
 				return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(pair.getTwo(), objectNode);
 			}
 
-			// Leniently allow a foreign key to be used in incoming json, instead of a nested object with a primary key
-			if (jsonNode.has(keyProperty.getName()) && !keyProperty.isPrivate())
-			{
-				return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, (ObjectNode) jsonNode);
-			}
-
 			throw new AssertionError("Could not resolve FK key property: " + keyProperty);
 		}
 

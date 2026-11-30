@@ -593,6 +593,12 @@ public class IncomingUpdateDataModelValidator
 					associationEnd,
 					this.objectNode
 				);
+				if (keysFromJsonNode.contains(null))
+				{
+					this.reportMissingKeys(associationEnd, keysFromJsonNode);
+					continue;
+				}
+
 				Object childPersistentInstance = persistentChildInstancesByKey.get(keysFromJsonNode);
 				if (childPersistentInstance == null)
 				{
@@ -691,6 +697,12 @@ public class IncomingUpdateDataModelValidator
 					associationEnd,
 					this.objectNode
 				);
+				if (keysFromJsonNode.contains(null))
+				{
+					this.reportMissingKeys(associationEnd, keysFromJsonNode);
+					continue;
+				}
+
 				Object childPersistentInstance = persistentChildInstancesByKey.get(keysFromJsonNode);
 				if (childPersistentInstance == null)
 				{
@@ -792,6 +804,12 @@ public class IncomingUpdateDataModelValidator
 		for (JsonNode incomingInstance : incomingInstances)
 		{
 			ImmutableList<Object> keys = this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode);
+			if (keys.contains(null))
+			{
+				// Reported with its context by the caller's loop over the incoming children
+				continue;
+			}
+
 			JsonNode duplicateJsonNode = result.put(keys, incomingInstance);
 			if (duplicateJsonNode != null)
 			{
@@ -838,6 +856,31 @@ public class IncomingUpdateDataModelValidator
 		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, (ObjectNode) jsonNode);
 	}
 
+	private void reportMissingKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
+	{
+		associationEnd
+			.getType()
+			.getKeyProperties()
+			.forEachWithIndex((keyProperty, index) ->
+			{
+				if (keys.get(index) != null)
+				{
+					return;
+				}
+
+				String error = String.format(
+					"Error at %s. Expected value for key property '%s.%s: %s%s' but value was %s.",
+					this.getContextString(),
+					keyProperty.getOwningClassifier().getName(),
+					keyProperty.getName(),
+					keyProperty.getType(),
+					keyProperty.isOptional() ? "?" : "",
+					null
+				);
+				this.errors.add(error);
+			});
+	}
+
 	private ImmutableList<Object> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
@@ -851,6 +894,7 @@ public class IncomingUpdateDataModelValidator
 		);
 	}
 
+	@Nullable
 	private Object getKeyFromJsonNode(
 		@Nonnull DataTypeProperty keyProperty,
 		@Nonnull JsonNode jsonNode,
@@ -888,13 +932,10 @@ public class IncomingUpdateDataModelValidator
 				Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(pair.getTwo(), objectNode);
 				return Objects.requireNonNull(result);
 			}
-			if (childNode.isMissingNode())
+			if (childNode.isMissingNode() || childNode.isNull())
 			{
-				Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(
-					keyProperty,
-					(ObjectNode) jsonNode
-				);
-				return Objects.requireNonNull(result);
+				// The key is a foreign key, so its value has to come from the nested reference
+				return null;
 			}
 			throw new AssertionError(childNode.getClass().getCanonicalName());
 		}
