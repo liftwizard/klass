@@ -792,6 +792,56 @@ service CompositeKeyReferenceSourceResource on CompositeKeyReferenceSource
         }
 }
 
+class FinalReferenceKeyCategory
+{
+    key: String key;
+    value: String;
+}
+
+class FinalReferenceKeySource
+{
+    key: String key;
+    value: String;
+}
+
+class FinalReferenceKeyTarget
+{
+    sourceKey: String key private;
+    categoryKey: String key final;
+    value: String;
+}
+
+association FinalReferenceKeySourceHasTargets
+{
+    source: FinalReferenceKeySource[1..1];
+    targets: FinalReferenceKeyTarget[0..*] owned;
+
+    relationship this.key == FinalReferenceKeyTarget.sourceKey
+}
+
+// An owned child whose key includes a foreign key through a final reference, so a PUT may omit the nested reference without failing required-property validation.
+association FinalReferenceKeyTargetHasCategory
+{
+    targets: FinalReferenceKeyTarget[0..*];
+    category: FinalReferenceKeyCategory[1..1] final;
+
+    relationship this.categoryKey == FinalReferenceKeyCategory.key
+}
+
+projection FinalReferenceKeySourceProjection on FinalReferenceKeySource
+{
+    key    : "FinalReferenceKeySource key",
+    value  : "FinalReferenceKeySource value",
+    targets:
+    {
+        value   : "FinalReferenceKeyTarget value",
+        category:
+        {
+            key: "FinalReferenceKeyCategory key",
+        },
+    },
+}
+
 class SharedNaturalManyToOneTarget
 {
     key: String key;

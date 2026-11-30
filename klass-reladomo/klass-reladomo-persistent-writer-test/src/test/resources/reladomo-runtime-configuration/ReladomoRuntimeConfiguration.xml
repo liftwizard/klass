@@ -24,6 +24,9 @@
         <MithraObjectConfiguration className="cool.klass.xample.coverage.CompositeKeyReferenceTarget" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.CompositeKeyReferenceTargetParent" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.EveryTypeForeignKeyProperty" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.FinalReferenceKeyCategory" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.FinalReferenceKeySource" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.FinalReferenceKeyTarget" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.EveryTypeKeyProperty" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.EveryTypeKeyPropertyVersion" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.FinalProperties" cacheType="partial" offHeapReplicationExport="false" />

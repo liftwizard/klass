@@ -310,6 +310,42 @@ service CompositeKeyReferenceSourceResource on CompositeKeyReferenceSource
         }
 }
 
+service FinalReferenceKeyCategoryResource on FinalReferenceKeyCategory
+{
+    /finalReferenceKeyCategory/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : FinalReferenceKeyCategoryProjection;
+        }
+    /finalReferenceKeyCategory
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : FinalReferenceKeyCategoryProjection;
+        }
+}
+
+service FinalReferenceKeySourceResource on FinalReferenceKeySource
+{
+    /finalReferenceKeySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : FinalReferenceKeySourceProjection;
+        }
+    /finalReferenceKeySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : FinalReferenceKeySourceProjection;
+        }
+}
+
 service SharedNaturalManyToOneTargetResource on SharedNaturalManyToOneTarget
 {
     /sharedNaturalManyToOneTarget/{key: String[1..1]}

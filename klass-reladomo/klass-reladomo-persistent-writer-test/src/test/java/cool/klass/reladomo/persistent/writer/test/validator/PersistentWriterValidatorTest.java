@@ -64,6 +64,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -107,7 +108,10 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTargetParent.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTarget.csv",
 		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManySource.csv",
-		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManyTarget.csv"
+		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
+		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
+		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -235,6 +239,19 @@ class PersistentWriterValidatorTest
 		this.validate(updateSharedNaturalOneToMany, "validate_existing_target");
 		this.validate(updateSharedNaturalOneToMany, "validate_new_target_with_key");
 		this.validate(updateSharedNaturalOneToMany, "validate_new_target_without_key");
+
+		ValidationCase updateFinalReferenceKeySource = this.updateCase(
+			"Update_FinalReferenceKeySource",
+			"FinalReferenceKeySource",
+			"key",
+			"source 1"
+		);
+		this.validate(updateFinalReferenceKeySource, "validate_target_with_category");
+		this.validate(updateFinalReferenceKeySource, "validate_target_with_category_key");
+		// TODO: This should report a validation error instead of throwing
+		assertThatThrownBy(() ->
+			this.validate(updateFinalReferenceKeySource, "validate_target_without_category")
+		).isInstanceOf(NullPointerException.class);
 	}
 
 	@Test
@@ -303,6 +320,19 @@ class PersistentWriterValidatorTest
 			updateUnownedSyntheticOneToOneSourceToClear,
 			"synchronize_clear_optional_target_foreign_key",
 			"UnownedSyntheticOneToOneSourceWriterProjection",
+			true
+		);
+
+		ValidationCase updateFinalReferenceKeySource = this.updateCase(
+			"Update_FinalReferenceKeySource",
+			"FinalReferenceKeySource",
+			"key",
+			"source 1"
+		);
+		this.synchronize(
+			updateFinalReferenceKeySource,
+			"synchronize_target_with_category",
+			"FinalReferenceKeySourceProjection",
 			true
 		);
 	}
