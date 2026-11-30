@@ -16,15 +16,19 @@
 
 package cool.klass.reladomo.persistent.writer.test.validator;
 
+import java.io.IOException;
+import java.io.StringWriter;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
@@ -32,11 +36,15 @@ import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.dropwizard.configuration.domain.model.loader.compiler.DomainModelCompilerFactory;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.Multiplicity;
+import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.reladomo.persistent.writer.IncomingCreateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.MutationContext;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
+import cool.klass.serialization.jackson.response.KlassResponseMetadata;
+import cool.klass.serialization.jackson.response.reladomo.ReladomoContextJsonSerializer;
 import io.dropwizard.jackson.Jackson;
 import io.liftwizard.dropwizard.configuration.uuid.seed.SeedUUIDSupplier;
 import io.liftwizard.junit.extension.liquibase.migrations.LiquibaseTestExtension;
@@ -196,7 +204,7 @@ class PersistentWriterValidatorTest
 
 	@Test
 	void synchronizeAllCases()
-		throws JsonProcessingException
+		throws IOException
 	{
 		ValidationCase updateVersionedOwnedSource = this.updateCase(
 			"Update_VersionedOwnedSource",
@@ -204,7 +212,12 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		this.synchronize(updateVersionedOwnedSource, "synchronize_unstored_optional_owned_to_one_null");
+		this.synchronize(
+			updateVersionedOwnedSource,
+			"synchronize_unstored_optional_owned_to_one_null",
+			"VersionedOwnedSourceProjection",
+			false
+		);
 
 		ValidationCase updateUnownedNaturalManyToOneSource = this.updateCase(
 			"Update_UnownedNaturalManyToOneSource",
@@ -212,7 +225,12 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		this.synchronize(updateUnownedNaturalManyToOneSource, "synchronize_optional_unowned_to_one_missing");
+		this.synchronize(
+			updateUnownedNaturalManyToOneSource,
+			"synchronize_optional_unowned_to_one_missing",
+			"UnownedNaturalManyToOneSourceProjection",
+			true
+		);
 	}
 
 	@Nonnull
@@ -259,8 +277,13 @@ class PersistentWriterValidatorTest
 		);
 	}
 
-	private void synchronize(ValidationCase validationCase, String testName)
-		throws JsonProcessingException
+	private void synchronize(
+		ValidationCase validationCase,
+		String testName,
+		String projectionName,
+		boolean expectedMutationOccurred
+	)
+		throws IOException
 	{
 		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
 		String incomingJson = FileSlurper.slurp(prefix + ".json5", this.getClass());
@@ -277,11 +300,36 @@ class PersistentWriterValidatorTest
 		boolean mutationOccurred = this.reladomoDataStore.runInTransaction((transaction) ->
 			persistentReplacer.synchronize(klass, persistentInstance, incomingInstance)
 		);
+		assertThat(mutationOccurred).as(prefix).isEqualTo(expectedMutationOccurred);
 
-		ObjectNode result = this.objectMapper.createObjectNode();
-		result.put("mutationOccurred", mutationOccurred);
+		Projection projection = this.domainModel.getProjectionByName(projectionName);
+		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.serialize(persistentInstance, projection));
+	}
 
-		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.objectMapper.writeValueAsString(result));
+	private String serialize(Object persistentInstance, Projection projection)
+		throws IOException
+	{
+		var metadata = new KlassResponseMetadata(
+			Optional.empty(),
+			Optional.empty(),
+			Multiplicity.ONE_TO_ONE,
+			projection,
+			Instant.parse("1999-12-31T23:59:59.999Z"),
+			Optional.empty(),
+			Optional.empty()
+		);
+		var serializer = new ReladomoContextJsonSerializer(this.domainModel, this.reladomoDataStore, metadata);
+
+		var writer = new StringWriter();
+		try (JsonGenerator jsonGenerator = this.objectMapper.createGenerator(writer))
+		{
+			serializer.serialize(
+				(MithraObject) persistentInstance,
+				jsonGenerator,
+				this.objectMapper.getSerializerProviderInstance()
+			);
+		}
+		return writer.toString();
 	}
 
 	@Nonnull
