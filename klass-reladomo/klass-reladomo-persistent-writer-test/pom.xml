@@ -179,6 +179,20 @@
 
         <dependency>
             <groupId>cool.klass</groupId>
+            <artifactId>klass-serialization-jackson-response-dto</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cool.klass</groupId>
+            <artifactId>klass-serialization-jackson-response-dto-reladomo</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cool.klass</groupId>
             <artifactId>klass-model-meta-interface</artifactId>
             <version>${project.version}</version>
             <scope>test</scope>
@@ -213,6 +227,12 @@
         </dependency>
 
         <!--</editor-fold>-->
+
+        <dependency>
+            <groupId>com.goldmansachs.reladomo</groupId>
+            <artifactId>reladomo</artifactId>
+            <scope>test</scope>
+        </dependency>
 
         <dependency>
             <groupId>org.eclipse.collections</groupId>
