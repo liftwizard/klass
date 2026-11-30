@@ -300,7 +300,7 @@ class CoverageExampleApplicationTest
 			.get();
 		this.assertResponse("versionedOwnedSource.putNullGrandchild1", Status.OK, getBeforeResponse);
 
-		// The stored item has no grandchild, so an explicit null grandchild changes nothing and leaves the version alone
+		// The stored item has a grandchild, so an explicit null grandchild deletes it and increments the version
 		Response putResponse = client
 			.target(VERSIONED_OWNED_SOURCE_URL)
 			.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -315,6 +315,22 @@ class CoverageExampleApplicationTest
 			.request()
 			.get();
 		this.assertResponse("versionedOwnedSource.putNullGrandchild3", Status.OK, getAfterResponse);
+
+		// The stored item now has no grandchild, so an explicit null grandchild changes nothing and leaves the version alone
+		Response putAgainResponse = client
+			.target(VERSIONED_OWNED_SOURCE_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation User userId 1")
+			.put(Entity.json(this.slurp("versionedOwnedSource.putNullGrandchildAgain.json5")));
+		this.assertEmptyResponse(Status.NO_CONTENT, putAgainResponse);
+
+		Response getAfterAgainResponse = client
+			.target(VERSIONED_OWNED_SOURCE_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.get();
+		this.assertResponse("versionedOwnedSource.putNullGrandchild5", Status.OK, getAfterAgainResponse);
 	}
 
 	private void everyTypeKeyPropertyPostWithProjection(String name, String path)

@@ -106,6 +106,14 @@ public abstract class AbstractDataTypePropertyVisitor
 				return;
 			}
 
+			// The referenced key may itself be a foreign key, so follow the chain to the key whose value is generated from its own name
+			while (this.isForeignKeyToAnotherClass(keyProperty))
+			{
+				pair = keyProperty.getKeysMatchingThisForeignKey().keyValuesView().getOnly();
+				associationEnd = pair.getOne();
+				keyProperty = pair.getTwo();
+			}
+
 			// HTTP headers are ASCII-only per RFC 7230, so skip emoji for userId properties
 			// that will be used in Authorization headers
 			String emoji = keyProperty.isUserId() ? "" : " " + this.getEmoji();
@@ -313,6 +321,16 @@ public abstract class AbstractDataTypePropertyVisitor
 			.getOnly();
 		AssociationEnd associationEnd = pair.getOne();
 		return associationEnd.getType().equals(primitiveProperty.getOwningClassifier());
+	}
+
+	private boolean isForeignKeyToAnotherClass(@Nonnull DataTypeProperty dataTypeProperty)
+	{
+		if (dataTypeProperty.getKeysMatchingThisForeignKey().size() != 1)
+		{
+			return false;
+		}
+		AssociationEnd associationEnd = dataTypeProperty.getKeysMatchingThisForeignKey().keysView().getOnly();
+		return !associationEnd.getType().equals(dataTypeProperty.getOwningClassifier());
 	}
 
 	private LocalDateTime getUniqueLocalDateTime(@Nonnull PrimitiveProperty primitiveProperty)

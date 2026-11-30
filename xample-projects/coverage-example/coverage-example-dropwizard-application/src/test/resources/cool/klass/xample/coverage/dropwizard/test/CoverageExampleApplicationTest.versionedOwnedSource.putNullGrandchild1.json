@@ -13,7 +13,10 @@
 		{
 			"name": "VersionedOwnedOneToManyTarget name 1 ☝",
 			"value": "VersionedOwnedOneToManyTarget value 1 ☝",
-			"grandchild": null
+			"grandchild":
+			{
+				"value": "VersionedOwnedOneToOneGrandchild value 1 ☝"
+			}
 		}
 	]
 }
