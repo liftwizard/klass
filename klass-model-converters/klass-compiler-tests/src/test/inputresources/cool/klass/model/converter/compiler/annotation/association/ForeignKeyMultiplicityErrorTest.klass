@@ -38,3 +38,21 @@ association ForeignKeyMultiplicityOK
 
     relationship this.id == DummyChild.parentId
 }
+
+class DummySharedKeySource
+{
+    id: Long key;
+}
+
+class DummySharedKeyTarget
+{
+    id: Long key;
+}
+
+association ForeignKeyIsKeyOK
+{
+    source: DummySharedKeySource[0..1];
+    target: DummySharedKeyTarget[0..1] owned;
+
+    relationship this.id == DummySharedKeyTarget.id
+}

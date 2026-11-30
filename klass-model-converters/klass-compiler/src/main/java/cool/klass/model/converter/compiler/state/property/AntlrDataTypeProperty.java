@@ -553,7 +553,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add("ERR_FOR_MUL", message, associationEnd.getMultiplicity());
 		}
 
-		if (!this.isOptional && associationEnd.isToOneOptional())
+		if (!this.isOptional && !this.isKey() && associationEnd.isToOneOptional())
 		{
 			String message = String.format(
 				"Association end '%s.%s' has multiplicity [%s] so foreign key '%s.%s' ought to be optional.",
