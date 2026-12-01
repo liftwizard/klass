@@ -64,7 +64,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -257,10 +256,7 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: This should report a validation error instead of throwing
-		assertThatThrownBy(() -> this.validate(updateOwnedNaturalOneToManySource, "validate_duplicate_keys"))
-			.isInstanceOf(AssertionError.class)
-			.hasMessage("TODO: Test an array of owned children with duplicates with the same key.");
+		this.validate(updateOwnedNaturalOneToManySource, "validate_duplicate_keys");
 	}
 
 	@Test

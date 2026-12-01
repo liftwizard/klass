@@ -36,6 +36,7 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
+import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Stacks;
@@ -561,18 +562,20 @@ public class IncomingUpdateDataModelValidator
                 associationEnd);
         */
 
-		ImmutableList<JsonNode> incomingInstancesForUpdate = this.filterIncomingInstancesForUpdate(
+		ImmutableList<ImmutableList<Object>> incomingKeys = this.getIncomingKeys(
 			incomingChildInstances,
 			associationEnd
 		);
 
 		MapIterable<ImmutableList<Object>, JsonNode> incomingChildInstancesByKey = this.indexIncomingJsonInstances(
-			incomingInstancesForUpdate,
-			associationEnd
+			incomingChildInstances,
+			incomingKeys
 		);
 
 		MapIterable<ImmutableList<Object>, Object> persistentChildInstancesByKey =
 			this.getPersistentChildInstancesByKey(incomingChildInstancesByKey, associationEnd);
+
+		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys.toBag();
 
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
@@ -583,19 +586,22 @@ public class IncomingUpdateDataModelValidator
 			try
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
-				if (this.jsonNodeNeedsIdInferredOnInsert(childJsonNode, associationEnd))
+				ImmutableList<Object> keysFromJsonNode = incomingKeys.get(index);
+				if (keysFromJsonNode == null)
 				{
+					// The child's id is inferred on insert
 					continue;
 				}
 
-				ImmutableList<Object> keysFromJsonNode = this.getKeysFromJsonNode(
-					childJsonNode,
-					associationEnd,
-					this.objectNode
-				);
 				if (keysFromJsonNode.contains(null))
 				{
 					this.reportMissingKeys(associationEnd, keysFromJsonNode);
+					continue;
+				}
+
+				if (incomingKeyCounts.occurrencesOf(keysFromJsonNode) > 1)
+				{
+					this.reportDuplicateKeys(associationEnd, keysFromJsonNode);
 					continue;
 				}
 
@@ -659,18 +665,20 @@ public class IncomingUpdateDataModelValidator
 			return;
 		}
 
-		ImmutableList<JsonNode> incomingInstancesForUpdate = this.filterIncomingInstancesForUpdate(
+		ImmutableList<ImmutableList<Object>> incomingKeys = this.getIncomingKeys(
 			incomingChildInstances,
 			associationEnd
 		);
 
 		MapIterable<ImmutableList<Object>, JsonNode> incomingChildInstancesByKey = this.indexIncomingJsonInstances(
-			incomingInstancesForUpdate,
-			associationEnd
+			incomingChildInstances,
+			incomingKeys
 		);
 
 		MapIterable<ImmutableList<Object>, Object> persistentChildInstancesByKey =
 			this.getPersistentChildInstancesByKey(incomingChildInstancesByKey, associationEnd);
+
+		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys.toBag();
 
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
@@ -680,7 +688,8 @@ public class IncomingUpdateDataModelValidator
 			try
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
-				if (this.jsonNodeNeedsIdInferredOnInsert(childJsonNode, associationEnd))
+				ImmutableList<Object> keysFromJsonNode = incomingKeys.get(index);
+				if (keysFromJsonNode == null)
 				{
 					// PersistentSynchronizer only updates the existing children of an unowned association end
 					String error = String.format(
@@ -692,14 +701,15 @@ public class IncomingUpdateDataModelValidator
 					continue;
 				}
 
-				ImmutableList<Object> keysFromJsonNode = this.getKeysFromJsonNode(
-					childJsonNode,
-					associationEnd,
-					this.objectNode
-				);
 				if (keysFromJsonNode.contains(null))
 				{
 					this.reportMissingKeys(associationEnd, keysFromJsonNode);
+					continue;
+				}
+
+				if (incomingKeyCounts.occurrencesOf(keysFromJsonNode) > 1)
+				{
+					this.reportDuplicateKeys(associationEnd, keysFromJsonNode);
 					continue;
 				}
 
@@ -741,14 +751,22 @@ public class IncomingUpdateDataModelValidator
 		return this.indexPersistentInstances(nonTerminatedPersistentChildInstances, associationEnd.getType());
 	}
 
-	private ImmutableList<JsonNode> filterIncomingInstancesForUpdate(
+	/**
+	 * Returns the key of each incoming child, by index.
+	 * A child whose id is inferred on insert has no key, so its entry is null.
+	 */
+	private ImmutableList<ImmutableList<Object>> getIncomingKeys(
 		JsonNode incomingChildInstances,
 		AssociationEnd associationEnd
 	)
 	{
 		return Lists.immutable
 			.withAll(incomingChildInstances)
-			.rejectWith(this::jsonNodeNeedsIdInferredOnInsert, associationEnd);
+			.collect((incomingInstance) ->
+				this.jsonNodeNeedsIdInferredOnInsert(incomingInstance, associationEnd) ?
+					null :
+					this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode)
+			);
 	}
 
 	private boolean needsTermination(
@@ -796,26 +814,22 @@ public class IncomingUpdateDataModelValidator
 
 	@Nonnull
 	private MapIterable<ImmutableList<Object>, JsonNode> indexIncomingJsonInstances(
-		@Nonnull Iterable<JsonNode> incomingInstances,
-		@Nonnull AssociationEnd associationEnd
+		@Nonnull JsonNode incomingInstances,
+		@Nonnull ImmutableList<ImmutableList<Object>> incomingKeys
 	)
 	{
 		MutableOrderedMap<ImmutableList<Object>, JsonNode> result = OrderedMapAdapter.adapt(new LinkedHashMap<>());
-		for (JsonNode incomingInstance : incomingInstances)
+		incomingKeys.forEachWithIndex((keys, index) ->
 		{
-			ImmutableList<Object> keys = this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode);
-			if (keys.contains(null))
+			if (keys == null || keys.contains(null))
 			{
 				// Reported with its context by the caller's loop over the incoming children
-				continue;
+				return;
 			}
 
-			JsonNode duplicateJsonNode = result.put(keys, incomingInstance);
-			if (duplicateJsonNode != null)
-			{
-				throw new AssertionError("TODO: Test an array of owned children with duplicates with the same key.");
-			}
-		}
+			// A duplicate key is reported with its context by the caller's loop over the incoming children
+			result.getIfAbsentPut(keys, incomingInstances.path(index));
+		});
 		return result.asUnmodifiable();
 	}
 
@@ -879,6 +893,17 @@ public class IncomingUpdateDataModelValidator
 				);
 				this.errors.add(error);
 			});
+	}
+
+	private void reportDuplicateKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
+	{
+		String error = String.format(
+			"Error at %s. Expected unique keys for the children of association end '%s' but got duplicate key %s.",
+			this.getContextString(),
+			associationEnd,
+			keys
+		);
+		this.errors.add(error);
 	}
 
 	private ImmutableList<Object> getKeysFromJsonNode(

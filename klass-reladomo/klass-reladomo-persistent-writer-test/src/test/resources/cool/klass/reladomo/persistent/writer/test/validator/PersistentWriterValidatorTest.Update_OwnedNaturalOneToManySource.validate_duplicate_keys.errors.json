@@ -1,0 +1,5 @@
+[
+	"Error at OwnedNaturalOneToManySource.targets[0]. Expected unique keys for the children of association end 'OwnedNaturalOneToManySource.targets: OwnedNaturalOneToManyTarget[1..*]' but got duplicate key [duplicate target].",
+	"Error at OwnedNaturalOneToManySource.targets[1]. Expected unique keys for the children of association end 'OwnedNaturalOneToManySource.targets: OwnedNaturalOneToManyTarget[1..*]' but got duplicate key [duplicate target].",
+	"Error at OwnedNaturalOneToManySource.targets[2]. Expected unique keys for the children of association end 'OwnedNaturalOneToManySource.targets: OwnedNaturalOneToManyTarget[1..*]' but got duplicate key [duplicate target]."
+]
