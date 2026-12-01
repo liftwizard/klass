@@ -286,13 +286,7 @@ public class AnswerResource
         MutationContext mutationContext = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
         PersistentCreator creator = new PersistentCreator(mutationContext, this.dataStore);
         MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, incomingInstance);
-        ObjectNode finalIncomingInstance = incomingInstance;
-        Object persistentInstance = this.dataStore.runInTransaction(transaction -> {
-            Object instance = this.dataStore.instantiate(klass, resolvedKeys);
-            creator.synchronize(klass, instance, finalIncomingInstance);
-            this.dataStore.insert(instance);
-            return instance;
-        });
+        Object persistentInstance = creator.create(klass, resolvedKeys, incomingInstance);
 
         return Response.noContent().build();
     }

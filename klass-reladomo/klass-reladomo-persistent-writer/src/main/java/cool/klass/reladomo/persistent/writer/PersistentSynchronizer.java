@@ -21,6 +21,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -89,6 +90,16 @@ public abstract class PersistentSynchronizer
 		Runnable finalizer
 	)
 	{
+		return this.runInTransaction(() ->
+		{
+			boolean result = this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson);
+			finalizer.run();
+			return result;
+		});
+	}
+
+	protected <Result> Result runInTransaction(Supplier<Result> command)
+	{
 		if (this.inTransaction)
 		{
 			throw new AssertionError();
@@ -103,14 +114,7 @@ public abstract class PersistentSynchronizer
 			this.inTransaction = true;
 			try
 			{
-				boolean result = this.synchronizeInTransaction(
-					klass,
-					Optional.empty(),
-					persistentInstance,
-					incomingJson
-				);
-				finalizer.run();
-				return result;
+				return command.get();
 			}
 			finally
 			{
@@ -149,6 +153,25 @@ public abstract class PersistentSynchronizer
 		@Nonnull ObjectNode incomingJson
 	)
 	{
+		Runnable noop = () ->
+		{
+		};
+		return this.synchronizeInTransaction(klass, pathHere, persistentInstance, incomingJson, noop);
+	}
+
+	/**
+	 * Synchronizes one row and the rows it owns, in foreign key order.
+	 * A new row is inserted by {@code insertNewInstance} once its own properties and the foreign keys it holds are written, after the rows it references and before the rows that reference it.
+	 * For an existing row, {@code insertNewInstance} does nothing.
+	 */
+	protected boolean synchronizeInTransaction(
+		@Nonnull Klass klass,
+		@Nonnull Optional<AssociationEnd> pathHere,
+		Object persistentInstance,
+		@Nonnull ObjectNode incomingJson,
+		@Nonnull Runnable insertNewInstance
+	)
+	{
 		if (!this.inTransaction)
 		{
 			throw new AssertionError();
@@ -159,15 +182,30 @@ public abstract class PersistentSynchronizer
 		{
 			propertyMutationOccurred |= this.synchronizeDataTypeProperties(klass, persistentInstance, incomingJson);
 		}
+
+		PartitionImmutableList<AssociationEnd> associationEndsByForeignKeySide = klass
+			.getAssociationEnds()
+			.reject((associationEnd) -> pathHere.equals(Optional.of(associationEnd.getOpposite())))
+			.reject(AssociationEnd::isVersion)
+			.reject(AssociationEnd::isAudit)
+			.partition(PersistentSynchronizer::holdsForeignKey);
+
 		boolean associatedMutationOccurred = this.synchronizeAssociationEnds(
-			klass,
-			pathHere,
+			associationEndsByForeignKeySide.getSelected(),
+			persistentInstance,
+			incomingJson
+		);
+
+		this.synchronizeUpdatedDataTypeProperties(klass, persistentInstance, propertyMutationOccurred);
+
+		insertNewInstance.run();
+
+		associatedMutationOccurred |= this.synchronizeAssociationEnds(
+			associationEndsByForeignKeySide.getRejected(),
 			persistentInstance,
 			incomingJson
 		);
 		boolean mutationOccurred = propertyMutationOccurred || associatedMutationOccurred;
-
-		this.synchronizeUpdatedDataTypeProperties(klass, persistentInstance, propertyMutationOccurred);
 
 		if (mutationOccurred)
 		{
@@ -260,19 +298,25 @@ public abstract class PersistentSynchronizer
 	// endregion
 
 	// region AssociationEnds
+	private static boolean holdsForeignKey(@Nonnull AssociationEnd associationEnd)
+	{
+		return associationEnd
+			.getOwningClassifier()
+			.getDataTypeProperties()
+			.anySatisfy((dataTypeProperty) ->
+				dataTypeProperty.getKeysMatchingThisForeignKey().containsKey(associationEnd)
+			);
+	}
+
 	private boolean synchronizeAssociationEnds(
-		@Nonnull Klass klass,
-		@Nonnull Optional<AssociationEnd> pathHere,
+		@Nonnull ImmutableList<AssociationEnd> associationEnds,
 		Object persistentInstance,
 		@Nonnull ObjectNode incomingObjectNode
 	)
 	{
-		PartitionImmutableList<AssociationEnd> forwardOwnedAssociationEnds = klass
-			.getAssociationEnds()
-			.reject((associationEnd) -> pathHere.equals(Optional.of(associationEnd.getOpposite())))
-			.reject(AssociationEnd::isVersion)
-			.reject(AssociationEnd::isAudit)
-			.partition(AssociationEnd::isOwned);
+		PartitionImmutableList<AssociationEnd> forwardOwnedAssociationEnds = associationEnds.partition(
+			AssociationEnd::isOwned
+		);
 
 		var mutationOccurred = false;
 		for (AssociationEnd associationEnd : forwardOwnedAssociationEnds.getSelected())
@@ -415,6 +459,8 @@ public abstract class PersistentSynchronizer
 	{
 		Klass resultType = associationEnd.getType();
 		Object newInstance = this.dataStore.instantiate(resultType, keys);
+		// Navigates from the child, whose end is always to-one, and sets the foreign key on whichever side holds it.
+		this.dataStore.setToOne(newInstance, associationEnd.getOpposite(), persistentParentInstance);
 		PersistentSynchronizer synchronizer = this.determineNextMode(OperationMode.CREATE);
 		// TODO: Assert that a mutation occurred, using the boolean returned by synchronizeInTransaction.
 		// The assertion is disabled as a workaround for a bug and should be revisited to see if it still applies in the happy path. The bug started with an association between Owner[1..1] and Details[1..1] owned. The database wound up corrupted with no row or Details. The incoming Details object is {}, because the key matches and no other properties are being patched.
@@ -423,11 +469,9 @@ public abstract class PersistentSynchronizer
 			resultType,
 			Optional.of(associationEnd),
 			newInstance,
-			(ObjectNode) incomingChildInstance
+			(ObjectNode) incomingChildInstance,
+			() -> this.dataStore.insert(newInstance)
 		);
-		// TODO: This is the backwards order from how I used to do it
-		this.dataStore.setToOne(persistentParentInstance, associationEnd, newInstance);
-		this.dataStore.insert(newInstance);
 	}
 
 	private void deleteOrTerminate(Klass klass, @Nonnull Object persistentInstance)
@@ -491,25 +535,12 @@ public abstract class PersistentSynchronizer
 					throw new AssertionError();
 				}
 
-				Klass resultType = associationEnd.getType();
 				MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 					incomingChildInstance,
 					associationEnd,
 					persistentParentInstance
 				);
-				Object newInstance = this.dataStore.instantiate(resultType, keys);
-
-				this.dataStore.setToOne(newInstance, associationEnd.getOpposite(), persistentParentInstance);
-
-				PersistentSynchronizer synchronizer = this.determineNextMode(OperationMode.CREATE);
-				synchronizer.synchronizeInTransaction(
-					associationEnd.getType(),
-					Optional.of(associationEnd),
-					newInstance,
-					(ObjectNode) incomingChildInstance
-				);
-
-				this.dataStore.insert(newInstance);
+				this.insert(associationEnd, persistentParentInstance, incomingChildInstance, keys);
 				mutationOccurred = true;
 			}
 			else

@@ -28,7 +28,6 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.gs.fw.common.mithra.MithraDatabaseException;
 import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.deserializer.json.OperationMode;
@@ -67,7 +66,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -367,40 +365,31 @@ class PersistentWriterValidatorTest
 	void createAllCases()
 		throws IOException
 	{
-		// TODO: These should create the rows instead of failing on a foreign key
-		this.assertCreateViolatesForeignKey(
+		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToOne", "OwnedNaturalOneToOneSource"),
 			"create_with_owned_child",
 			"OwnedNaturalOneToOneSourceWriterProjection"
 		);
-		this.assertCreateViolatesForeignKey(
+		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToOne", "OwnedSyntheticOneToOneSource"),
 			"create_with_owned_child",
 			"OwnedSyntheticOneToOneSourceProjection"
 		);
-		this.assertCreateViolatesForeignKey(
+		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToMany", "OwnedNaturalOneToManySource"),
 			"create_with_owned_children",
 			"OwnedNaturalOneToManySourceProjection"
 		);
-		this.assertCreateViolatesForeignKey(
+		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToMany", "OwnedSyntheticOneToManySource"),
 			"create_with_owned_children",
 			"OwnedSyntheticOneToManySourceWriterProjection"
 		);
-
 		this.create(
 			this.ownedCreateCase("Create_VersionedOwnedSource", "VersionedOwnedSource"),
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
 		);
-	}
-
-	private void assertCreateViolatesForeignKey(ValidationCase validationCase, String testName, String projectionName)
-	{
-		assertThatThrownBy(() -> this.create(validationCase, testName, projectionName))
-			.isInstanceOf(MithraDatabaseException.class)
-			.hasMessageContaining("Referential integrity constraint violation");
 	}
 
 	@Nonnull
@@ -425,13 +414,7 @@ class PersistentWriterValidatorTest
 		var persistentCreator = new PersistentCreator(mutationContext, this.reladomoDataStore);
 		Klass klass = validationCase.klass();
 		MapIterable<DataTypeProperty, Object> keys = persistentCreator.resolveKeysForCreate(klass, incomingInstance);
-		Object persistentInstance = this.reladomoDataStore.runInTransaction((transaction) ->
-		{
-			Object instance = this.reladomoDataStore.instantiate(klass, keys);
-			persistentCreator.synchronize(klass, instance, incomingInstance);
-			this.reladomoDataStore.insert(instance);
-			return instance;
-		});
+		Object persistentInstance = persistentCreator.create(klass, keys, incomingInstance);
 
 		Projection projection = this.domainModel.getProjectionByName(projectionName);
 		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.serialize(persistentInstance, projection));
