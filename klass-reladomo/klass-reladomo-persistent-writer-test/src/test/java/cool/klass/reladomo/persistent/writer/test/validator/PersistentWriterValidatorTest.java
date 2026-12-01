@@ -28,7 +28,6 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.gs.fw.common.mithra.MithraBusinessException;
 import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.deserializer.json.OperationMode;
@@ -65,7 +64,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -207,7 +205,6 @@ class PersistentWriterValidatorTest
 		this.validate(updatePropertiesOptional, "validate_expected_primitive_actual_null");
 		this.validate(updatePropertiesOptional, "validate_expected_primitive_actual_string");
 		this.validate(updatePropertiesOptional, "validate_version_expected_primitive_actual_object");
-		// TODO: This should report that the values are out of range
 		this.validate(updatePropertiesOptional, "validate_infinite_floating_point");
 
 		ValidationCase updatePropertiesRequired = this.updateCase(
@@ -283,23 +280,6 @@ class PersistentWriterValidatorTest
 	void synchronizeAllCases()
 		throws IOException
 	{
-		ValidationCase updatePropertiesOptional = this.updateCase(
-			"Update_PropertiesOptional",
-			"PropertiesOptional",
-			"propertiesOptionalId"
-		);
-		// TODO: Validation should reject this before Reladomo throws
-		assertThatThrownBy(() ->
-			this.synchronize(
-				updatePropertiesOptional,
-				"validate_infinite_floating_point",
-				"PropertiesOptionalProjection",
-				true
-			)
-		)
-			.isInstanceOf(MithraBusinessException.class)
-			.hasMessage("Infinity is not a valid value for a floating point attribute");
-
 		ValidationCase updateVersionedOwnedSource = this.updateCase(
 			"Update_VersionedOwnedSource",
 			"VersionedOwnedSource",

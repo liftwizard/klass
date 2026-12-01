@@ -101,10 +101,11 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 	public void visitDouble()
 	{
 		if (
-			!this.jsonDataTypeValue.isDouble() &&
-			!this.jsonDataTypeValue.isFloat() &&
-			!this.jsonDataTypeValue.isInt() &&
-			!this.jsonDataTypeValue.isLong()
+			(!this.jsonDataTypeValue.isDouble() &&
+				!this.jsonDataTypeValue.isFloat() &&
+				!this.jsonDataTypeValue.isInt() &&
+				!this.jsonDataTypeValue.isLong()) ||
+			!Double.isFinite(this.jsonDataTypeValue.doubleValue())
 		)
 		{
 			this.emitTypeError();
@@ -132,7 +133,7 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 		float floatValue = this.jsonDataTypeValue.floatValue();
 		String doubleString = Double.toString(doubleValue);
 		String floatString = Float.toString(floatValue);
-		return doubleString.equals(floatString);
+		return Float.isFinite(floatValue) && doubleString.equals(floatString);
 	}
 
 	@Override
