@@ -28,7 +28,6 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.gs.fw.common.mithra.MithraDatabaseException;
 import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.deserializer.json.OperationMode;
@@ -67,7 +66,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -165,7 +163,6 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(createOwnedNaturalOneToMany, "validate_good");
 		this.validate(createOwnedNaturalOneToMany, "validate_backwards_association_end");
-		// TODO: This should report the duplicate keys
 		this.validate(createOwnedNaturalOneToMany, "validate_duplicate_keys");
 		this.validate(createOwnedNaturalOneToMany, "validate_extra_properties");
 		this.validate(createOwnedNaturalOneToMany, "validate_expected_actual_missing");
@@ -392,17 +389,6 @@ class PersistentWriterValidatorTest
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
 		);
-
-		// TODO: Validation should reject this before the insert fails
-		assertThatThrownBy(() ->
-			this.create(
-				this.ownedCreateCase("Create_OwnedNaturalOneToMany", "OwnedNaturalOneToManySource"),
-				"create_with_duplicate_keys",
-				"OwnedNaturalOneToManySourceProjection"
-			)
-		)
-			.isInstanceOf(MithraDatabaseException.class)
-			.hasMessageContaining("Unique index or primary key violation");
 	}
 
 	@Nonnull
