@@ -700,6 +700,8 @@ public class IncomingUpdateDataModelValidator
 		MapIterable<ImmutableList<Object>, Object> persistentChildInstancesByKey =
 			this.getPersistentChildInstancesByKey(incomingChildInstancesByKey, associationEnd);
 
+		this.reportOmittedChildren(associationEnd, incomingChildInstancesByKey);
+
 		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys.toBag();
 
 		for (var index = 0; index < incomingChildInstances.size(); index++)
@@ -915,6 +917,35 @@ public class IncomingUpdateDataModelValidator
 				);
 				this.errors.add(error);
 			});
+	}
+
+	private void reportOmittedChildren(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull MapIterable<ImmutableList<Object>, JsonNode> incomingChildInstancesByKey
+	)
+	{
+		// PersistentSynchronizer only updates the existing children of an unowned association end
+		List<Object> persistentChildInstances = this.dataStore.getToMany(this.persistentInstance, associationEnd);
+		for (Object persistentChildInstance : persistentChildInstances)
+		{
+			ImmutableList<Object> keys = this.getKeysFromPersistentInstance(
+				persistentChildInstance,
+				associationEnd.getType()
+			);
+			if (incomingChildInstancesByKey.containsKey(keys))
+			{
+				continue;
+			}
+
+			String error = String.format(
+				"Error at %s.%s. Expected every existing child of unowned association end '%s' but the child with key %s was missing.",
+				this.getContextString(),
+				associationEnd.getName(),
+				associationEnd,
+				keys
+			);
+			this.errors.add(error);
+		}
 	}
 
 	private void reportDuplicateKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
