@@ -91,9 +91,8 @@ class CoverageExampleApplicationTest
 		this.versionedOwnedSourcePutNullGrandchild();
 		this.unownedNaturalManyToOnePutWithoutTarget();
 		this.compositeKeyReferenceSourcePost();
-		// TODO: These should create the rows instead of failing on a foreign key
-		this.ownedPost("ownedNaturalOneToManySource");
-		this.ownedPost("ownedSyntheticOneToOneSource");
+		this.ownedPost("ownedNaturalOneToManySource", "ownedNaturalOneToManySource/source key 1");
+		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
 	}
 
 	private void swaggerSpecIsServed()
@@ -356,7 +355,7 @@ class CoverageExampleApplicationTest
 		this.assertResponse(testName, Status.CREATED, response);
 	}
 
-	private void ownedPost(String path)
+	private void ownedPost(String path, String createdPath)
 	{
 		String testName = path + ".post";
 		Response response = this.getClient(testName)
@@ -365,7 +364,9 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation test-user")
 			.post(Entity.json(this.slurp(testName + ".json5")));
-		this.assertResponseStatus(response, Status.INTERNAL_SERVER_ERROR);
+		this.assertResponse(testName, Status.CREATED, response);
+
+		this.assertUrlReturns(path + ".getAfterPost", createdPath);
 	}
 
 	private String slurp(String suffix)
