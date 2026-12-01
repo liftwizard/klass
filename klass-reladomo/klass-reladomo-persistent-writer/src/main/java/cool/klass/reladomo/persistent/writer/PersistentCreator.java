@@ -67,9 +67,7 @@ public class PersistentCreator
 		return this.runInTransaction(() ->
 		{
 			Object persistentInstance = this.dataStore.instantiate(klass, keys);
-			this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson, () ->
-				this.dataStore.insert(persistentInstance)
-			);
+			this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson);
 			return persistentInstance;
 		});
 	}
@@ -155,6 +153,12 @@ public class PersistentCreator
 	)
 	{
 		this.synchronizeLastUpdatedByProperty(klass, persistentInstance);
+	}
+
+	@Override
+	protected void insertIfNew(Object persistentInstance)
+	{
+		this.dataStore.insert(persistentInstance);
 	}
 
 	@Override

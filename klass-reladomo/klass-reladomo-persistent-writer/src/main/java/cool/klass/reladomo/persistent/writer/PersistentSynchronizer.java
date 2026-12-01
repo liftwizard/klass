@@ -146,30 +146,15 @@ public abstract class PersistentSynchronizer
 		}
 	}
 
-	protected boolean synchronizeInTransaction(
-		@Nonnull Klass klass,
-		@Nonnull Optional<AssociationEnd> pathHere,
-		Object persistentInstance,
-		@Nonnull ObjectNode incomingJson
-	)
-	{
-		Runnable noop = () ->
-		{
-		};
-		return this.synchronizeInTransaction(klass, pathHere, persistentInstance, incomingJson, noop);
-	}
-
 	/**
 	 * Synchronizes one row and the rows it owns, in foreign key order.
-	 * A new row is inserted by {@code insertNewInstance} once its own properties and the foreign keys it holds are written, after the rows it references and before the rows that reference it.
-	 * For an existing row, {@code insertNewInstance} does nothing.
+	 * A new row is inserted by {@link #insertIfNew(Object)} once its own properties and the foreign keys it holds are written, after the rows it references and before the rows that reference it.
 	 */
 	protected boolean synchronizeInTransaction(
 		@Nonnull Klass klass,
 		@Nonnull Optional<AssociationEnd> pathHere,
 		Object persistentInstance,
-		@Nonnull ObjectNode incomingJson,
-		@Nonnull Runnable insertNewInstance
+		@Nonnull ObjectNode incomingJson
 	)
 	{
 		if (!this.inTransaction)
@@ -198,7 +183,7 @@ public abstract class PersistentSynchronizer
 
 		this.synchronizeLastUpdatedByProperty(klass, persistentInstance, propertyMutationOccurred);
 
-		insertNewInstance.run();
+		this.insertIfNew(persistentInstance);
 
 		associatedMutationOccurred |= this.synchronizeAssociationEnds(
 			associationEndsByForeignKeySide.getRejected(),
@@ -234,6 +219,11 @@ public abstract class PersistentSynchronizer
 			this.dataStore.setDataTypeProperty(persistentInstance, primitiveProperty, userId);
 		});
 	}
+
+	/**
+	 * Inserts the row when this synchronizer creates rows, and does nothing when it updates existing rows.
+	 */
+	protected abstract void insertIfNew(Object persistentInstance);
 
 	// region DataTypeProperties
 	private boolean isRestrictedFromWriting(@Nonnull Klass klass)
@@ -469,8 +459,7 @@ public abstract class PersistentSynchronizer
 			resultType,
 			Optional.of(associationEnd),
 			newInstance,
-			(ObjectNode) incomingChildInstance,
-			() -> this.dataStore.insert(newInstance)
+			(ObjectNode) incomingChildInstance
 		);
 	}
 
