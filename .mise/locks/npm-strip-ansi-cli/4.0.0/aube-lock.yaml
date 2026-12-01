@@ -1,0 +1,54 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      strip-ansi-cli:
+        specifier: 4.0.0
+        version: 4.0.0
+
+packages:
+
+  ansi-regex@6.6.0:
+    resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
+    engines: {node: '>=12'}
+
+  get-stdin@9.0.0:
+    resolution: {integrity: sha512-dVKBjfWisLAicarI2Sf+JuBE/DghV4UzNAVe9yhEJuzeREd3JhOTE9cUaJTeSa77fsbQUK3pcOpJfM59+VKZaA==}
+    engines: {node: '>=12'}
+
+  meow@13.2.0:
+    resolution: {integrity: sha512-pxQJQzB6djGPXh08dacEloMFopsOqGVRKFPYvPOt9XDZ1HasbgDZA74CJGreSU4G3Ak7EFJGoiH2auq+yXISgA==}
+    engines: {node: '>=18'}
+
+  strip-ansi-cli@4.0.0:
+    resolution: {integrity: sha512-IF+oqdFBNulZDLGYiVLPyNbuhzlOqvRjdKqfsPVvqOFOFvPFS9hYWxqpIis6AFL/WYT/exkN8IHr1hYMjMKZWw==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+  strip-ansi@7.2.0:
+    resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
+    engines: {node: '>=12'}
+
+snapshots:
+
+  ansi-regex@6.6.0: {}
+
+  get-stdin@9.0.0: {}
+
+  meow@13.2.0: {}
+
+  strip-ansi-cli@4.0.0:
+    dependencies:
+      get-stdin: 9.0.0
+      meow: 13.2.0
+      strip-ansi: 7.2.0
+
+  strip-ansi@7.2.0:
+    dependencies:
+      ansi-regex: 6.6.0
