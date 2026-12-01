@@ -57,7 +57,7 @@ public class PersistentPatcher
 	}
 
 	@Override
-	protected void synchronizeUpdatedDataTypeProperties(
+	protected void synchronizeLastUpdatedByProperty(
 		@Nonnull Klass klass,
 		Object persistentInstance,
 		boolean propertyMutationOccurred
@@ -65,7 +65,7 @@ public class PersistentPatcher
 	{
 		if (propertyMutationOccurred)
 		{
-			this.synchronizeUpdatedDataTypeProperties(klass, persistentInstance);
+			this.synchronizeLastUpdatedByProperty(klass, persistentInstance);
 		}
 	}
 

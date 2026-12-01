@@ -146,13 +146,13 @@ public class PersistentCreator
 	}
 
 	@Override
-	protected void synchronizeUpdatedDataTypeProperties(
+	protected void synchronizeLastUpdatedByProperty(
 		@Nonnull Klass klass,
 		Object persistentInstance,
 		boolean propertyMutationOccurred
 	)
 	{
-		this.synchronizeUpdatedDataTypeProperties(klass, persistentInstance);
+		this.synchronizeLastUpdatedByProperty(klass, persistentInstance);
 	}
 
 	@Override
@@ -328,7 +328,7 @@ public class PersistentCreator
 		this.dataStore.setDataTypeProperty(versionInstance, versionProperty, 1);
 
 		this.synchronizeCreatedDataTypeProperties(versionType, versionInstance);
-		this.synchronizeUpdatedDataTypeProperties(versionType, versionInstance);
+		this.synchronizeLastUpdatedByProperty(versionType, versionInstance);
 
 		// TODO: This is the backwards order from how I used to do it
 		this.dataStore.setToOne(persistentInstance, associationEnd, versionInstance);
