@@ -1,0 +1,9 @@
+{
+	propertiesOptionalId: 1,
+	optionalDouble: 1e999,
+	optionalFloat: 1e999,
+	version:
+	{
+		number: 1,
+	},
+}
