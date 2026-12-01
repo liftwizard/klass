@@ -173,7 +173,7 @@ public abstract class PersistentSynchronizer
 			.reject((associationEnd) -> pathHere.equals(Optional.of(associationEnd.getOpposite())))
 			.reject(AssociationEnd::isVersion)
 			.reject(AssociationEnd::isAudit)
-			.partition(PersistentSynchronizer::holdsForeignKey);
+			.partition(AssociationEnd::holdsForeignKey);
 
 		boolean associatedMutationOccurred = this.synchronizeAssociationEnds(
 			associationEndsByForeignKeySide.getSelected(),
@@ -288,16 +288,6 @@ public abstract class PersistentSynchronizer
 	// endregion
 
 	// region AssociationEnds
-	private static boolean holdsForeignKey(@Nonnull AssociationEnd associationEnd)
-	{
-		return associationEnd
-			.getOwningClassifier()
-			.getDataTypeProperties()
-			.anySatisfy((dataTypeProperty) ->
-				dataTypeProperty.getKeysMatchingThisForeignKey().containsKey(associationEnd)
-			);
-	}
-
 	private boolean synchronizeAssociationEnds(
 		@Nonnull ImmutableList<AssociationEnd> associationEnds,
 		Object persistentInstance,
