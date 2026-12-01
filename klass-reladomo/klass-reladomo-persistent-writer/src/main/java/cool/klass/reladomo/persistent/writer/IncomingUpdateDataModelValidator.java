@@ -640,12 +640,34 @@ public class IncomingUpdateDataModelValidator
 		this.contextStack.push(associationEnd.getName());
 		try
 		{
-			if (jsonNode instanceof ObjectNode objectNode)
+			if (jsonNode instanceof ObjectNode objectNode && associationEnd.hasRealKeys())
 			{
-				Object childPersistentInstance = this.dataStore.getToOne(this.persistentInstance, associationEnd);
+				ImmutableList<Object> keys = this.getKeysFromJsonNode(objectNode, associationEnd, this.objectNode);
+				if (keys.contains(null))
+				{
+					this.reportMissingKeys(associationEnd, keys);
+					return;
+				}
+
+				// PersistentSynchronizer points the reference at the instance with the incoming key
+				MutableOrderedMap<DataTypeProperty, Object> keysByProperty = OrderedMapAdapter.adapt(
+					new LinkedHashMap<>()
+				);
+				associationEnd
+					.getType()
+					.getKeyProperties()
+					.forEachWithIndex((keyProperty, index) -> keysByProperty.put(keyProperty, keys.get(index)));
+
+				Object childPersistentInstance = this.dataStore.findByKey(associationEnd.getType(), keysByProperty);
 				if (childPersistentInstance == null)
 				{
-					// TODO: This is a workaround for a bug and should be revisited to see if it still applies in the happy path. The bug started with an association between Owner[1..1] and Details[1..1] owned. The database wound up corrupted with no row or Details. Here we're trying to validate the incoming Details json against the childPersistentInstance which is null. It's possible that this situation comes up with a nullable Details object as well.
+					String error = String.format(
+						"Error at %s. Could not find existing persistent instance for association end '%s' with key %s.",
+						this.getContextString(),
+						associationEnd,
+						keys
+					);
+					this.errors.add(error);
 					return;
 				}
 				this.handleAssociationEnd(associationEnd, objectNode, childPersistentInstance);
