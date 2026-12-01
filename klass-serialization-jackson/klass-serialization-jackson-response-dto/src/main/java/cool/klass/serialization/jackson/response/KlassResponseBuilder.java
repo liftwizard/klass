@@ -17,9 +17,17 @@
 package cool.klass.serialization.jackson.response;
 
 import java.security.Principal;
+import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.temporal.ChronoField;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -29,6 +37,18 @@ import cool.klass.model.meta.domain.api.projection.Projection;
 
 public class KlassResponseBuilder
 {
+	// Matches a timestamp literal as Reladomo's Operation.toString() prints it: java.sql.Timestamp.toString() in double quotes.
+	private static final Pattern TIMESTAMP_LITERAL = Pattern.compile(
+		"\"(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{1,9})\""
+	);
+
+	// Prints an Instant in UTC in the same format as java.sql.Timestamp.toString(), which trims trailing zeros from the fraction but keeps at least one digit.
+	private static final DateTimeFormatter UTC_TIMESTAMP_FORMATTER = new DateTimeFormatterBuilder()
+		.appendPattern("uuuu-MM-dd HH:mm:ss")
+		.appendFraction(ChronoField.NANO_OF_SECOND, 1, 9, true)
+		.toFormatter(Locale.ROOT)
+		.withZone(ZoneOffset.UTC);
+
 	@Nullable
 	private final Object data;
 
@@ -95,8 +115,20 @@ public class KlassResponseBuilder
 
 	public KlassResponseBuilder setCriteria(@Nonnull String criteria)
 	{
-		this.criteria = Optional.of(criteria);
+		this.criteria = Optional.of(KlassResponseBuilder.convertTimestampLiteralsToUtc(criteria));
 		return this;
+	}
+
+	// Reladomo prints timestamp literals in the JVM's default time zone, so parse each one in that zone and print it in UTC.
+	private static String convertTimestampLiteralsToUtc(@Nonnull String criteria)
+	{
+		Matcher matcher = KlassResponseBuilder.TIMESTAMP_LITERAL.matcher(criteria);
+		return matcher.replaceAll((matchResult) ->
+		{
+			Instant instant = Timestamp.valueOf(matchResult.group(1)).toInstant();
+			String utcTimestamp = KlassResponseBuilder.UTC_TIMESTAMP_FORMATTER.format(instant);
+			return Matcher.quoteReplacement("\"" + utcTimestamp + "\"");
+		});
 	}
 
 	public KlassResponseBuilder setOrderBy(@Nonnull String orderBy)

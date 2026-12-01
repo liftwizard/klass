@@ -67,7 +67,7 @@ class KlassResponseBuilderTest
 
 		assertThat(response).hasToString(
 			"{\"_metadata\":{" +
-				"\"criteria\":Question.system = \"9999-12-02 05:29:00.0\" & Question.createdOn >= \"2000-01-01 05:30:00.12\" & Question.id = 1," +
+				"\"criteria\":Question.system = \"9999-12-01 23:59:00.0\" & Question.createdOn >= \"2000-01-01 00:00:00.12\" & Question.id = 1," +
 				"\"orderBy\":null,\"multiplicity\":1..1,\"projection\":QuestionReadProjection," +
 				"\"transactionTimestamp\":9999-12-01T23:59:00Z,\"pagination\":null,\"principal\":null}," +
 				"\"_data\":null}"
