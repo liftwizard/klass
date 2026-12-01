@@ -1,2 +1,4 @@
 key,sourceKey,value
 target 1,source 1,value 1
+kept target,source 2,value 2
+omitted target,source 2,value 3
