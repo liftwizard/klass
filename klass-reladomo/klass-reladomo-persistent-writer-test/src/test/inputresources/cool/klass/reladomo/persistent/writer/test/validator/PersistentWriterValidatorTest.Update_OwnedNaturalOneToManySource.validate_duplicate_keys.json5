@@ -1,0 +1,17 @@
+{
+	value: "value 1",
+	targets: [
+		{
+			key: "duplicate target",
+			value: "value 1",
+		},
+		{
+			key: "duplicate target",
+			value: "value 2",
+		},
+		{
+			key: "duplicate target",
+			value: "value 3",
+		},
+	],
+}

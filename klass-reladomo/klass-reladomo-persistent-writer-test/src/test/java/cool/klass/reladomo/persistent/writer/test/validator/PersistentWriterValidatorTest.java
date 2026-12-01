@@ -64,6 +64,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -110,7 +111,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManyTarget.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
-		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv"
+		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -248,6 +250,17 @@ class PersistentWriterValidatorTest
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category");
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category_key");
 		this.validate(updateFinalReferenceKeySource, "validate_target_without_category");
+
+		ValidationCase updateOwnedNaturalOneToManySource = this.updateCase(
+			"Update_OwnedNaturalOneToManySource",
+			"OwnedNaturalOneToManySource",
+			"key",
+			"source 1"
+		);
+		// TODO: This should report a validation error instead of throwing
+		assertThatThrownBy(() -> this.validate(updateOwnedNaturalOneToManySource, "validate_duplicate_keys"))
+			.isInstanceOf(AssertionError.class)
+			.hasMessage("TODO: Test an array of owned children with duplicates with the same key.");
 	}
 
 	@Test
