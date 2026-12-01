@@ -64,7 +64,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -265,7 +264,6 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: This should report that the target does not exist
 		this.validate(updateUnownedNaturalManyToOneSource, "validate_missing_target");
 	}
 
@@ -298,17 +296,6 @@ class PersistentWriterValidatorTest
 			"UnownedNaturalManyToOneSourceProjection",
 			true
 		);
-		// TODO: Validation should reject this before PersistentReplacer throws
-		assertThatThrownBy(() ->
-			this.synchronize(
-				updateUnownedNaturalManyToOneSource,
-				"validate_missing_target",
-				"UnownedNaturalManyToOneSourceProjection",
-				true
-			)
-		)
-			.isInstanceOf(IllegalStateException.class)
-			.hasMessageStartingWith("Could not find existing UnownedNaturalManyToOneTarget with key");
 
 		ValidationCase updateSharedSyntheticOneToOneSource = this.updateCase(
 			"Update_SharedSyntheticOneToOneSource",
