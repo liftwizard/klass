@@ -1,0 +1,9 @@
+{
+	value: "source value 1",
+	targets: [
+		{
+			id: 1,
+		},
+		{},
+	],
+}

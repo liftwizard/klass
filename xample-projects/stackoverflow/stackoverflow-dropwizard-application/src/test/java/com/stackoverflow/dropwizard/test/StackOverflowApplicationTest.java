@@ -47,6 +47,7 @@ class StackOverflowApplicationTest
 		this.post_answer();
 		this.put_answers_outside_projection();
 		this.put_new_answer_outside_projection();
+		this.post_duplicate_tags();
 	}
 
 	private void post_vote()
@@ -346,4 +347,24 @@ class StackOverflowApplicationTest
 	}
 
 	// TODO: Should PUT return the version number as an indicator that something changed? Or some other HTTP code?
+
+	// Each tag mapping's key is the name inside its nested tag, so the second mapping is a duplicate even though its tag also carries a description
+	private void post_duplicate_tags()
+	{
+		Client client = this.getClient("post_duplicate_tags");
+
+		String json = FileSlurper.slurp(
+			this.getClass().getSimpleName() + ".post_duplicate_tags.json5",
+			this.getClass()
+		);
+
+		Response response = client
+			.target("http://localhost:{port}/api/manual/question/")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test user 1")
+			.post(Entity.json(json));
+
+		this.assertResponse("post_duplicate_tags", Status.BAD_REQUEST, response);
+	}
 }

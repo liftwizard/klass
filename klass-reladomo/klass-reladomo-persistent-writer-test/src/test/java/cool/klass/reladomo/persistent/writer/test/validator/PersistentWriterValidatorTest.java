@@ -28,7 +28,6 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.gs.fw.common.mithra.MithraDatabaseException;
 import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.deserializer.json.OperationMode;
@@ -67,7 +66,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -106,6 +104,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.UnownedNaturalManyToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneTarget.csv",
+		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToManyTarget.csv",
 		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTargetParent.csv",
@@ -165,7 +165,6 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(createOwnedNaturalOneToMany, "validate_good");
 		this.validate(createOwnedNaturalOneToMany, "validate_backwards_association_end");
-		// TODO: This should report the duplicate keys
 		this.validate(createOwnedNaturalOneToMany, "validate_duplicate_keys");
 		this.validate(createOwnedNaturalOneToMany, "validate_extra_properties");
 		this.validate(createOwnedNaturalOneToMany, "validate_expected_actual_missing");
@@ -252,6 +251,28 @@ class PersistentWriterValidatorTest
 			"source 2"
 		);
 		this.validate(updateSharedNaturalOneToManyWithTwoTargets, "validate_omitted_target");
+
+		// The json validation requires a generated id only on a one-to-one reference, so these reach the validators that query the database
+		ValidationCase updateSharedSyntheticOneToMany = this.updateCase(
+			"Update_SharedSyntheticOneToManySource",
+			"SharedSyntheticOneToManySource",
+			"id"
+		);
+		this.validate(updateSharedSyntheticOneToMany, "validate_new_target_without_id");
+
+		ValidationCase createSharedSyntheticOneToOne = this.createCase(
+			"Create_SharedSyntheticOneToOneSource",
+			"SharedSyntheticOneToOneSource",
+			"id"
+		);
+		this.validate(createSharedSyntheticOneToOne, "validate_target_without_id");
+
+		ValidationCase createSharedSyntheticOneToMany = this.createCase(
+			"Create_SharedSyntheticOneToManySource",
+			"SharedSyntheticOneToManySource",
+			"id"
+		);
+		this.validate(createSharedSyntheticOneToMany, "validate_target_without_id");
 
 		ValidationCase updateFinalReferenceKeySource = this.updateCase(
 			"Update_FinalReferenceKeySource",
@@ -392,17 +413,6 @@ class PersistentWriterValidatorTest
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
 		);
-
-		// TODO: Validation should reject this before the insert fails
-		assertThatThrownBy(() ->
-			this.create(
-				this.ownedCreateCase("Create_OwnedNaturalOneToMany", "OwnedNaturalOneToManySource"),
-				"create_with_duplicate_keys",
-				"OwnedNaturalOneToManySourceProjection"
-			)
-		)
-			.isInstanceOf(MithraDatabaseException.class)
-			.hasMessageContaining("Unique index or primary key violation");
 	}
 
 	@Nonnull
@@ -545,6 +555,12 @@ class PersistentWriterValidatorTest
 		ObjectNodeTypeCheckingValidator.validate(errors, incomingInstance, klass);
 
 		RequiredPropertiesValidator.validate(errors, warnings, klass, incomingInstance, validationCase.mode());
+
+		if (errors.notEmpty())
+		{
+			// Resources reject the request here, so the validators that query the database only see correctly typed json
+			return new ValidationResult(errors.toImmutable(), warnings.toImmutable());
+		}
 
 		var mutationContext = new MutationContext(
 			Optional.of("test user 1"),

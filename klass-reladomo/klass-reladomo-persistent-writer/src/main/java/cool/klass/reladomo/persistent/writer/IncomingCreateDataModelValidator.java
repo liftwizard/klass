@@ -34,6 +34,8 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
+import org.eclipse.collections.api.bag.Bag;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -675,6 +677,11 @@ public class IncomingCreateDataModelValidator
 	{
 		JsonNode incomingChildInstances = this.objectNode.path(associationEnd.getName());
 
+		ImmutableList<ImmutableList<Object>> incomingKeys = Lists.immutable
+			.withAll(incomingChildInstances)
+			.collect((incomingInstance) -> this.getIncomingKeys(incomingInstance, associationEnd));
+		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys.toBag();
+
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
 			String contextString = String.format("%s[%d]", associationEnd.getName(), index);
@@ -684,6 +691,13 @@ public class IncomingCreateDataModelValidator
 			try
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
+
+				ImmutableList<Object> keys = incomingKeys.get(index);
+				if (keys != null && incomingKeyCounts.occurrencesOf(keys) > 1)
+				{
+					this.reportDuplicateKeys(associationEnd, keys);
+					continue;
+				}
 
 				var childObjectNode = (ObjectNode) childJsonNode;
 				var validator = new IncomingCreateDataModelValidator(
@@ -722,6 +736,82 @@ public class IncomingCreateDataModelValidator
 	}
 
 	// endregion
+
+	/**
+	 * Returns the parts of an incoming child's key that tell it apart from its siblings.
+	 * Returns null when the child has no such key in the json, because its id is generated on insert or a key is missing.
+	 */
+	@Nullable
+	private ImmutableList<Object> getIncomingKeys(
+		@Nonnull JsonNode incomingInstance,
+		@Nonnull AssociationEnd associationEnd
+	)
+	{
+		MutableList<Object> result = Lists.mutable.empty();
+		for (DataTypeProperty keyProperty : associationEnd.getType().getKeyProperties())
+		{
+			OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
+				keyProperty.getKeysMatchingThisForeignKey();
+			if (keysMatchingThisForeignKey.containsKey(associationEnd.getOpposite()))
+			{
+				// The foreign key back to the parent is the same for every child
+				continue;
+			}
+
+			if (keyProperty.isID())
+			{
+				return null;
+			}
+
+			Object keyValue = this.getIncomingKeyValue(keyProperty, keysMatchingThisForeignKey, incomingInstance);
+			if (keyValue == null)
+			{
+				// Reported as a missing key when the child is validated
+				return null;
+			}
+
+			result.add(keyValue);
+		}
+		return result.toImmutable();
+	}
+
+	/**
+	 * Returns the value of a key property, or null when the json has none.
+	 * The value of a foreign key is the matching key inside the nested reference, so the reference's other properties are not part of the key.
+	 * The casts and the typed read rely on the json type checking that runs before this validator.
+	 */
+	@Nullable
+	private Object getIncomingKeyValue(
+		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey,
+		@Nonnull JsonNode incomingInstance
+	)
+	{
+		if (keysMatchingThisForeignKey.size() != 1)
+		{
+			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, (ObjectNode) incomingInstance);
+		}
+
+		Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
+		JsonNode reference = incomingInstance.path(pair.getOne().getName());
+		if (reference.isMissingNode() || reference.isNull())
+		{
+			return null;
+		}
+
+		return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(pair.getTwo(), (ObjectNode) reference);
+	}
+
+	private void reportDuplicateKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
+	{
+		String error = String.format(
+			"Error at %s. Expected unique keys for the children of association end '%s' but got duplicate key %s.",
+			this.getContextString(),
+			associationEnd,
+			keys
+		);
+		this.errors.add(error);
+	}
 
 	private MapIterable<DataTypeProperty, Object> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
