@@ -32,16 +32,7 @@ public class PersistentReplacer
 {
 	public PersistentReplacer(@Nonnull MutationContext mutationContext, @Nonnull DataStore dataStore)
 	{
-		this(mutationContext, dataStore, false);
-	}
-
-	public PersistentReplacer(
-		@Nonnull MutationContext mutationContext,
-		@Nonnull DataStore dataStore,
-		boolean inTransaction
-	)
-	{
-		super(mutationContext, dataStore, inTransaction);
+		super(mutationContext, dataStore);
 	}
 
 	@Override
@@ -146,12 +137,12 @@ public class PersistentReplacer
 	{
 		if (nextMode == OperationMode.CREATE)
 		{
-			return new PersistentCreator(this.mutationContext, this.dataStore, this.inTransaction);
+			return new PersistentCreator(this.mutationContext, this.dataStore);
 		}
 
 		if (nextMode == OperationMode.REPLACE)
 		{
-			return new PersistentReplacer(this.mutationContext, this.dataStore, this.inTransaction);
+			return new PersistentReplacer(this.mutationContext, this.dataStore);
 		}
 
 		throw new AssertionError(nextMode);

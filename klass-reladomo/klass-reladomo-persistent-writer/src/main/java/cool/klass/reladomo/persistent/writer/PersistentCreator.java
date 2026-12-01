@@ -42,16 +42,7 @@ public class PersistentCreator
 {
 	public PersistentCreator(@Nonnull MutationContext mutationContext, @Nonnull DataStore dataStore)
 	{
-		this(mutationContext, dataStore, false);
-	}
-
-	public PersistentCreator(
-		@Nonnull MutationContext mutationContext,
-		@Nonnull DataStore dataStore,
-		boolean inTransaction
-	)
-	{
-		super(mutationContext, dataStore, inTransaction);
+		super(mutationContext, dataStore);
 	}
 
 	/**
@@ -341,7 +332,7 @@ public class PersistentCreator
 	{
 		if (nextMode == OperationMode.CREATE)
 		{
-			return new PersistentCreator(this.mutationContext, this.dataStore, this.inTransaction);
+			return new PersistentCreator(this.mutationContext, this.dataStore);
 		}
 
 		throw new AssertionError(nextMode);

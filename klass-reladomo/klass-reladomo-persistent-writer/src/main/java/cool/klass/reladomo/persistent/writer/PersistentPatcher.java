@@ -32,16 +32,7 @@ public class PersistentPatcher
 {
 	public PersistentPatcher(@Nonnull MutationContext mutationContext, @Nonnull DataStore dataStore)
 	{
-		this(mutationContext, dataStore, false);
-	}
-
-	public PersistentPatcher(
-		@Nonnull MutationContext mutationContext,
-		@Nonnull DataStore dataStore,
-		boolean inTransaction
-	)
-	{
-		super(mutationContext, dataStore, inTransaction);
+		super(mutationContext, dataStore);
 	}
 
 	@Override
@@ -190,12 +181,12 @@ public class PersistentPatcher
 	{
 		if (nextMode == OperationMode.REPLACE)
 		{
-			return new PersistentPatcher(this.mutationContext, this.dataStore, this.inTransaction);
+			return new PersistentPatcher(this.mutationContext, this.dataStore);
 		}
 
 		if (nextMode == OperationMode.CREATE)
 		{
-			return new PersistentCreator(this.mutationContext, this.dataStore, this.inTransaction);
+			return new PersistentCreator(this.mutationContext, this.dataStore);
 		}
 
 		throw new AssertionError(nextMode);
