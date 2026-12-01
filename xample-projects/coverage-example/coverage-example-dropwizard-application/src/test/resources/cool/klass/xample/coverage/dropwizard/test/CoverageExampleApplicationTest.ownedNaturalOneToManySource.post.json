@@ -1,0 +1,23 @@
+{
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.OwnedNaturalOneToManySourceProjection",
+		"transactionTimestamp": "2001-04-15T23:59:59Z"
+	},
+	"_data":
+	{
+		"key": "source key 1",
+		"value": "source value 1",
+		"targets": [
+			{
+				"key": "target key 1",
+				"value": "target value 1"
+			},
+			{
+				"key": "target key 2",
+				"value": "target value 2"
+			}
+		]
+	}
+}

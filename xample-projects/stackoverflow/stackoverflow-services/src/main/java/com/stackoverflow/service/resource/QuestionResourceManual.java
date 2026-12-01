@@ -49,7 +49,6 @@ import javax.ws.rs.core.UriInfo;
 import com.codahale.metrics.annotation.ExceptionMetered;
 import com.codahale.metrics.annotation.Timed;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.gs.fw.common.mithra.MithraManagerProvider;
 import com.gs.fw.common.mithra.finder.Operation;
 import com.stackoverflow.Question;
 import com.stackoverflow.QuestionFinder;
@@ -77,6 +76,7 @@ import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.factory.primitive.LongSets;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
+import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.impl.set.mutable.SetAdapter;
 import org.eclipse.collections.impl.utility.Iterate;
 import org.slf4j.Logger;
@@ -497,18 +497,9 @@ public class QuestionResourceManual
 			warnings.clear();
 		}
 
-		Question persistentInstance = MithraManagerProvider.getMithraManager().executeTransactionalCommand((tx) ->
-		{
-			tx.setProcessingStartTime(transactionInstant.toEpochMilli());
-
-			var question = new Question();
-			question.generateAndSetId();
-
-			var creator = new PersistentCreator(mutationContext, this.dataStore);
-			creator.synchronize(klass, question, incomingInstance);
-			question.insert();
-			return question;
-		});
+		var creator = new PersistentCreator(mutationContext, this.dataStore);
+		MapIterable<DataTypeProperty, Object> keys = creator.resolveKeysForCreate(klass, incomingInstance);
+		var persistentInstance = (Question) creator.create(klass, keys, incomingInstance);
 
 		UriBuilder uriBuilder = uriInfo.getAbsolutePathBuilder();
 		uriBuilder.path(Long.toString(persistentInstance.getId()));

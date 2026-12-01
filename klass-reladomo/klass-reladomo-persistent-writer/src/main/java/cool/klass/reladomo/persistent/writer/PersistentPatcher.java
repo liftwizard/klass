@@ -70,6 +70,12 @@ public class PersistentPatcher
 	}
 
 	@Override
+	protected void insertIfNew(Object persistentInstance)
+	{
+		// Deliberately empty for update operation
+	}
+
+	@Override
 	protected void validateSetIdDataTypeProperties(Klass klass, Object persistentInstance)
 	{
 		// Deliberately empty for update operation

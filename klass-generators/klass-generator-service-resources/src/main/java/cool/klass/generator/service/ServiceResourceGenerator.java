@@ -731,15 +731,9 @@ public class ServiceResourceGenerator
 				"        MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, " +
 				incomingInstanceParameterName +
 				");\n" +
-				"        ObjectNode finalIncomingInstance = " +
+				"        Object persistentInstance = creator.create(klass, resolvedKeys, " +
 				incomingInstanceParameterName +
-				";\n" +
-				"        Object persistentInstance = this.dataStore.runInTransaction(transaction -> {\n" +
-				"            Object instance = this.dataStore.instantiate(klass, resolvedKeys);\n" +
-				"            creator.synchronize(klass, instance, finalIncomingInstance);\n" +
-				"            this.dataStore.insert(instance);\n" +
-				"            return instance;\n" +
-				"        });\n"
+				");\n"
 			);
 		}
 
@@ -791,12 +785,9 @@ public class ServiceResourceGenerator
 			"                MapIterable<DataTypeProperty, Object> keys = creator.resolveKeysForCreate(klass, " +
 			singularName +
 			");\n" +
-			"                Object instance = this.dataStore.instantiate(klass, keys);\n" +
-			"                creator.synchronize(klass, instance, " +
+			"                instances.add(creator.create(klass, keys, " +
 			singularName +
-			");\n" +
-			"                this.dataStore.insert(instance);\n" +
-			"                instances.add(instance);\n" +
+			"));\n" +
 			"            }\n" +
 			"            return instances;\n" +
 			"        });\n"

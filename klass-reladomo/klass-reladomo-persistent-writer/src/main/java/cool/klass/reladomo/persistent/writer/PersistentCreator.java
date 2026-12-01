@@ -54,6 +54,24 @@ public class PersistentCreator
 		super(mutationContext, dataStore, inTransaction);
 	}
 
+	/**
+	 * Instantiates, synchronizes, and inserts a new top-level row.
+	 * The row is inserted before the rows it owns, so that their foreign keys reference an existing row.
+	 */
+	public Object create(
+		@Nonnull Klass klass,
+		@Nonnull MapIterable<DataTypeProperty, Object> keys,
+		@Nonnull ObjectNode incomingJson
+	)
+	{
+		return this.runInTransaction(() ->
+		{
+			Object persistentInstance = this.dataStore.instantiate(klass, keys);
+			this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson);
+			return persistentInstance;
+		});
+	}
+
 	public MapIterable<DataTypeProperty, Object> resolveKeysForCreate(
 		@Nonnull Klass klass,
 		@Nonnull ObjectNode jsonNode
@@ -135,6 +153,12 @@ public class PersistentCreator
 	)
 	{
 		this.synchronizeUpdatedDataTypeProperties(klass, persistentInstance);
+	}
+
+	@Override
+	protected void insertIfNew(Object persistentInstance)
+	{
+		this.dataStore.insert(persistentInstance);
 	}
 
 	@Override

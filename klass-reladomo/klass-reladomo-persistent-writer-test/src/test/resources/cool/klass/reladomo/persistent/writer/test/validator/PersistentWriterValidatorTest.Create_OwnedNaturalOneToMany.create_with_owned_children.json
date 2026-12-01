@@ -1,0 +1,14 @@
+{
+	"key": "source",
+	"value": "source value",
+	"targets": [
+		{
+			"key": "first target",
+			"value": "first target value"
+		},
+		{
+			"key": "second target",
+			"value": "second target value"
+		}
+	]
+}

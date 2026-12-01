@@ -1,0 +1,9 @@
+{
+	"id": 1,
+	"value": "source value",
+	"target":
+	{
+		"id": 1,
+		"value": "target value"
+	}
+}
