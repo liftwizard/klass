@@ -64,6 +64,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -240,6 +241,15 @@ class PersistentWriterValidatorTest
 		this.validate(updateSharedNaturalOneToMany, "validate_new_target_with_key");
 		this.validate(updateSharedNaturalOneToMany, "validate_new_target_without_key");
 
+		ValidationCase updateSharedNaturalOneToManyWithTwoTargets = this.updateCase(
+			"Update_SharedNaturalOneToManySource",
+			"SharedNaturalOneToManySource",
+			"key",
+			"source 2"
+		);
+		// TODO: This should report that an existing child is missing
+		this.validate(updateSharedNaturalOneToManyWithTwoTargets, "validate_omitted_target");
+
 		ValidationCase updateFinalReferenceKeySource = this.updateCase(
 			"Update_FinalReferenceKeySource",
 			"FinalReferenceKeySource",
@@ -348,6 +358,17 @@ class PersistentWriterValidatorTest
 			"FinalReferenceKeySourceProjection",
 			true
 		);
+
+		ValidationCase updateSharedNaturalOneToManyWithTwoTargets = this.updateCase(
+			"Update_SharedNaturalOneToManySource",
+			"SharedNaturalOneToManySource",
+			"key",
+			"source 2"
+		);
+		// TODO: Validation should reject this before PersistentReplacer throws
+		assertThatThrownBy(() ->
+			this.replace(updateSharedNaturalOneToManyWithTwoTargets, "validate_omitted_target")
+		).hasRootCauseInstanceOf(AssertionError.class);
 	}
 
 	@Nonnull
@@ -403,6 +424,20 @@ class PersistentWriterValidatorTest
 		throws IOException
 	{
 		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
+		boolean mutationOccurred = this.replace(validationCase, testName);
+		assertThat(mutationOccurred).as(prefix).isEqualTo(expectedMutationOccurred);
+
+		Projection projection = this.domainModel.getProjectionByName(projectionName);
+		this.jsonMatchExtension.assertFileContents(
+			prefix + ".json",
+			this.serialize(validationCase.persistentInstance(), projection)
+		);
+	}
+
+	private boolean replace(ValidationCase validationCase, String testName)
+		throws IOException
+	{
+		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
 		String incomingJson = FileSlurper.slurp(prefix + ".json5", this.getClass());
 		var incomingInstance = (ObjectNode) this.objectMapper.readTree(incomingJson);
 
@@ -414,13 +449,9 @@ class PersistentWriterValidatorTest
 		var persistentReplacer = new PersistentReplacer(mutationContext, this.reladomoDataStore);
 		Klass klass = validationCase.klass();
 		Object persistentInstance = validationCase.persistentInstance();
-		boolean mutationOccurred = this.reladomoDataStore.runInTransaction((transaction) ->
+		return this.reladomoDataStore.runInTransaction((transaction) ->
 			persistentReplacer.synchronize(klass, persistentInstance, incomingInstance)
 		);
-		assertThat(mutationOccurred).as(prefix).isEqualTo(expectedMutationOccurred);
-
-		Projection projection = this.domainModel.getProjectionByName(projectionName);
-		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.serialize(persistentInstance, projection));
 	}
 
 	private String serialize(Object persistentInstance, Projection projection)
