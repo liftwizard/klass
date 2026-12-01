@@ -57,18 +57,10 @@ public abstract class PersistentSynchronizer
 	@Nonnull
 	protected final DataStore dataStore;
 
-	// TODO: Consider getting rid of this, it's just for assertions
-	protected boolean inTransaction;
-
-	protected PersistentSynchronizer(
-		@Nonnull MutationContext mutationContext,
-		@Nonnull DataStore dataStore,
-		boolean inTransaction
-	)
+	protected PersistentSynchronizer(@Nonnull MutationContext mutationContext, @Nonnull DataStore dataStore)
 	{
 		this.mutationContext = Objects.requireNonNull(mutationContext);
 		this.dataStore = Objects.requireNonNull(dataStore);
-		this.inTransaction = inTransaction;
 	}
 
 	protected abstract boolean shouldWriteKey();
@@ -100,50 +92,14 @@ public abstract class PersistentSynchronizer
 
 	protected <Result> Result runInTransaction(Supplier<Result> command)
 	{
-		if (this.inTransaction)
-		{
-			throw new AssertionError();
-		}
-
 		return this.dataStore.runInTransaction((transaction) ->
 		{
 			Instant transactionTime = this.mutationContext.getTransactionTime();
 			long transactionTimeMillis = transactionTime.toEpochMilli();
 			transaction.setSystemTime(transactionTimeMillis);
 
-			this.inTransaction = true;
-			try
-			{
-				return command.get();
-			}
-			finally
-			{
-				this.inTransaction = false;
-			}
+			return command.get();
 		});
-	}
-
-	// TODO: Get rid of this
-	public void synchronizeWithoutStartingTransaction(
-		@Nonnull Klass klass,
-		Object persistentInstance,
-		@Nonnull ObjectNode incomingJson
-	)
-	{
-		if (this.inTransaction)
-		{
-			throw new AssertionError();
-		}
-
-		this.inTransaction = true;
-		try
-		{
-			this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson);
-		}
-		finally
-		{
-			this.inTransaction = false;
-		}
 	}
 
 	/**
@@ -157,11 +113,6 @@ public abstract class PersistentSynchronizer
 		@Nonnull ObjectNode incomingJson
 	)
 	{
-		if (!this.inTransaction)
-		{
-			throw new AssertionError();
-		}
-
 		var propertyMutationOccurred = false;
 		if (!this.isRestrictedFromWriting(klass))
 		{
