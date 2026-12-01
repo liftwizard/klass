@@ -196,7 +196,7 @@ public abstract class PersistentSynchronizer
 			incomingJson
 		);
 
-		this.synchronizeUpdatedDataTypeProperties(klass, persistentInstance, propertyMutationOccurred);
+		this.synchronizeLastUpdatedByProperty(klass, persistentInstance, propertyMutationOccurred);
 
 		insertNewInstance.run();
 
@@ -218,13 +218,13 @@ public abstract class PersistentSynchronizer
 		return mutationOccurred;
 	}
 
-	protected abstract void synchronizeUpdatedDataTypeProperties(
+	protected abstract void synchronizeLastUpdatedByProperty(
 		@Nonnull Klass klass,
 		Object persistentInstance,
 		boolean propertyMutationOccurred
 	);
 
-	protected void synchronizeUpdatedDataTypeProperties(Klass klass, Object persistentInstance)
+	protected void synchronizeLastUpdatedByProperty(Klass klass, Object persistentInstance)
 	{
 		Optional<PrimitiveProperty> lastUpdatedByProperty = klass.getLastUpdatedByProperty();
 		lastUpdatedByProperty.ifPresent((primitiveProperty) ->
