@@ -21,3 +21,25 @@ projection UnownedSyntheticOneToOneSourceWriterProjection on UnownedSyntheticOne
         value: "UnownedSyntheticOneToOneTarget value",
     },
 }
+
+projection OwnedNaturalOneToOneSourceWriterProjection on OwnedNaturalOneToOneSource
+{
+    key   : "OwnedNaturalOneToOneSource key",
+    value : "OwnedNaturalOneToOneSource value",
+    target:
+    {
+        key  : "OwnedNaturalOneToOneTarget key",
+        value: "OwnedNaturalOneToOneTarget value",
+    },
+}
+
+projection OwnedSyntheticOneToManySourceWriterProjection on OwnedSyntheticOneToManySource
+{
+    id     : "OwnedSyntheticOneToManySource id",
+    value  : "OwnedSyntheticOneToManySource value",
+    targets:
+    {
+        id   : "OwnedSyntheticOneToManyTarget id",
+        value: "OwnedSyntheticOneToManyTarget value",
+    },
+}

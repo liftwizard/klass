@@ -28,6 +28,7 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.gs.fw.common.mithra.MithraDatabaseException;
 import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.deserializer.json.OperationMode;
@@ -42,6 +43,7 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.reladomo.persistent.writer.IncomingCreateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.MutationContext;
+import cool.klass.reladomo.persistent.writer.PersistentCreator;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
 import cool.klass.serialization.jackson.response.KlassResponseMetadata;
 import cool.klass.serialization.jackson.response.reladomo.ReladomoContextJsonSerializer;
@@ -60,10 +62,12 @@ import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
+import org.eclipse.collections.api.map.MapIterable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -357,6 +361,80 @@ class PersistentWriterValidatorTest
 			"FinalReferenceKeySourceProjection",
 			true
 		);
+	}
+
+	@Test
+	void createAllCases()
+		throws IOException
+	{
+		// TODO: These should create the rows instead of failing on a foreign key
+		this.assertCreateViolatesForeignKey(
+			this.ownedCreateCase("Create_OwnedNaturalOneToOne", "OwnedNaturalOneToOneSource"),
+			"create_with_owned_child",
+			"OwnedNaturalOneToOneSourceWriterProjection"
+		);
+		this.assertCreateViolatesForeignKey(
+			this.ownedCreateCase("Create_OwnedSyntheticOneToOne", "OwnedSyntheticOneToOneSource"),
+			"create_with_owned_child",
+			"OwnedSyntheticOneToOneSourceProjection"
+		);
+		this.assertCreateViolatesForeignKey(
+			this.ownedCreateCase("Create_OwnedNaturalOneToMany", "OwnedNaturalOneToManySource"),
+			"create_with_owned_children",
+			"OwnedNaturalOneToManySourceProjection"
+		);
+		this.assertCreateViolatesForeignKey(
+			this.ownedCreateCase("Create_OwnedSyntheticOneToMany", "OwnedSyntheticOneToManySource"),
+			"create_with_owned_children",
+			"OwnedSyntheticOneToManySourceWriterProjection"
+		);
+
+		this.create(
+			this.ownedCreateCase("Create_VersionedOwnedSource", "VersionedOwnedSource"),
+			"create_with_owned_descendants",
+			"VersionedOwnedSourceProjection"
+		);
+	}
+
+	private void assertCreateViolatesForeignKey(ValidationCase validationCase, String testName, String projectionName)
+	{
+		assertThatThrownBy(() -> this.create(validationCase, testName, projectionName))
+			.isInstanceOf(MithraDatabaseException.class)
+			.hasMessageContaining("Referential integrity constraint violation");
+	}
+
+	@Nonnull
+	private ValidationCase ownedCreateCase(String caseName, String className)
+	{
+		Klass klass = this.domainModel.getClassByName(className);
+		return new ValidationCase(caseName, klass, OperationMode.CREATE, Maps.immutable.empty(), null);
+	}
+
+	private void create(ValidationCase validationCase, String testName, String projectionName)
+		throws IOException
+	{
+		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
+		String incomingJson = FileSlurper.slurp(prefix + ".json5", this.getClass());
+		var incomingInstance = (ObjectNode) this.objectMapper.readTree(incomingJson);
+
+		var mutationContext = new MutationContext(
+			Optional.of("test user 1"),
+			Instant.parse("1999-12-31T23:59:59.999Z"),
+			validationCase.propertyDataFromUrl()
+		);
+		var persistentCreator = new PersistentCreator(mutationContext, this.reladomoDataStore);
+		Klass klass = validationCase.klass();
+		MapIterable<DataTypeProperty, Object> keys = persistentCreator.resolveKeysForCreate(klass, incomingInstance);
+		Object persistentInstance = this.reladomoDataStore.runInTransaction((transaction) ->
+		{
+			Object instance = this.reladomoDataStore.instantiate(klass, keys);
+			persistentCreator.synchronize(klass, instance, incomingInstance);
+			this.reladomoDataStore.insert(instance);
+			return instance;
+		});
+
+		Projection projection = this.domainModel.getProjectionByName(projectionName);
+		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.serialize(persistentInstance, projection));
 	}
 
 	@Nonnull

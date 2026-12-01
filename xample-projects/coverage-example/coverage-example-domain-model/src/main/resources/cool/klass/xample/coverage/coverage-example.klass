@@ -1099,3 +1099,59 @@ association ClassHasClassesWithDerivedProperty
         this.derivedOptionalInstant ascending,
         this.derivedOptionalLocalDate ascending;
 }
+
+projection OwnedNaturalOneToManySourceProjection on OwnedNaturalOneToManySource
+{
+    key    : "OwnedNaturalOneToManySource key",
+    value  : "OwnedNaturalOneToManySource value",
+    targets:
+    {
+        key  : "OwnedNaturalOneToManyTarget key",
+        value: "OwnedNaturalOneToManyTarget value",
+    },
+}
+
+service OwnedNaturalOneToManySourceResource on OwnedNaturalOneToManySource
+{
+    /ownedNaturalOneToManySource
+        POST
+        {
+            multiplicity: one;
+            projection  : OwnedNaturalOneToManySourceProjection;
+        }
+    /ownedNaturalOneToManySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OwnedNaturalOneToManySourceProjection;
+        }
+}
+
+projection OwnedSyntheticOneToOneSourceProjection on OwnedSyntheticOneToOneSource
+{
+    id    : "OwnedSyntheticOneToOneSource id",
+    value : "OwnedSyntheticOneToOneSource value",
+    target:
+    {
+        id   : "OwnedSyntheticOneToOneTarget id",
+        value: "OwnedSyntheticOneToOneTarget value",
+    },
+}
+
+service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
+{
+    /ownedSyntheticOneToOneSource
+        POST
+        {
+            multiplicity: one;
+            projection  : OwnedSyntheticOneToOneSourceProjection;
+        }
+    /ownedSyntheticOneToOneSource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : OwnedSyntheticOneToOneSourceProjection;
+        }
+}

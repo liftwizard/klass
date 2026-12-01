@@ -1,0 +1,24 @@
+{
+	key: "source",
+	value: "source value",
+	detail:
+	{
+		value: "detail value",
+	},
+	items: [
+		{
+			name: "item",
+			value: "item value",
+			grandchild:
+			{
+				value: "grandchild value",
+			},
+			grandchildren: [
+				{
+					name: "one of the grandchildren",
+					value: "grandchildren value",
+				},
+			],
+		},
+	],
+}
