@@ -1,0 +1,7 @@
+{
+	value: "source value",
+	target:
+	{
+		value: "target value",
+	},
+}

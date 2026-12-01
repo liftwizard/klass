@@ -1,0 +1,11 @@
+{
+	value: "source value",
+	targets: [
+		{
+			value: "first target value",
+		},
+		{
+			value: "second target value",
+		},
+	],
+}

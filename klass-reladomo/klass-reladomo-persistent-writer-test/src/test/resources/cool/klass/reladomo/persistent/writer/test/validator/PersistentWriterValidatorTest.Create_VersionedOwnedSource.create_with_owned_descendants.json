@@ -1,0 +1,22 @@
+{
+	"key": "source",
+	"value": "source value",
+	"version":
+	{
+		"number": 1
+	},
+	"detail":
+	{
+		"value": "detail value"
+	},
+	"items": [
+		{
+			"name": "item",
+			"value": "item value",
+			"grandchild":
+			{
+				"value": "grandchild value"
+			}
+		}
+	]
+}

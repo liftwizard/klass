@@ -2040,7 +2040,7 @@
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
-							"id": 30,
+							"id": 32,
 							"name": "name",
 							"multiplicity": "1..1",
 							"primitiveType": "String"
@@ -2083,7 +2083,7 @@
 								"id": 332,
 								"parameter":
 								{
-									"id": 30,
+									"id": 32,
 									"name": "name"
 								}
 							}
@@ -4609,6 +4609,190 @@
 								"parameter":
 								{
 									"id": 29,
+									"name": "id"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "OwnedNaturalOneToManySourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "OwnedNaturalOneToManySource"
+		},
+		"urls": [
+			{
+				"url": "/ownedNaturalOneToManySource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "POST",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "OwnedNaturalOneToManySourceProjection"
+						},
+						"queryCriteria": null,
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/ownedNaturalOneToManySource/{key}",
+				"parameters": [
+					{
+						"type": "path",
+						"parameter":
+						{
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"id": 30,
+							"name": "key",
+							"multiplicity": "1..1",
+							"primitiveType": "String"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "OwnedNaturalOneToManySourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 433,
+								"klass":
+								{
+									"name": "OwnedNaturalOneToManySource"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "OwnedNaturalOneToManySource"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 434,
+								"parameter":
+								{
+									"id": 30,
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "OwnedSyntheticOneToOneSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "OwnedSyntheticOneToOneSource"
+		},
+		"urls": [
+			{
+				"url": "/ownedSyntheticOneToOneSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "POST",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "OwnedSyntheticOneToOneSourceProjection"
+						},
+						"queryCriteria": null,
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/ownedSyntheticOneToOneSource/{id}",
+				"parameters": [
+					{
+						"type": "path",
+						"parameter":
+						{
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"id": 31,
+							"name": "id",
+							"multiplicity": "1..1",
+							"primitiveType": "Long"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "OwnedSyntheticOneToOneSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 435,
+								"klass":
+								{
+									"name": "OwnedSyntheticOneToOneSource"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "OwnedSyntheticOneToOneSource"
+									},
+									"name": "id"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 436,
+								"parameter":
+								{
+									"id": 31,
 									"name": "id"
 								}
 							}
