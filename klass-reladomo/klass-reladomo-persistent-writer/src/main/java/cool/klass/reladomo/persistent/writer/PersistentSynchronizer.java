@@ -69,25 +69,9 @@ public abstract class PersistentSynchronizer
 
 	public boolean synchronize(@Nonnull Klass klass, Object persistentInstance, @Nonnull ObjectNode incomingJson)
 	{
-		Runnable noop = () ->
-		{
-		};
-		return this.synchronize(klass, persistentInstance, incomingJson, noop);
-	}
-
-	public boolean synchronize(
-		@Nonnull Klass klass,
-		Object persistentInstance,
-		@Nonnull ObjectNode incomingJson,
-		Runnable finalizer
-	)
-	{
 		return this.runInTransaction(() ->
-		{
-			boolean result = this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson);
-			finalizer.run();
-			return result;
-		});
+			this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson)
+		);
 	}
 
 	protected <Result> Result runInTransaction(Supplier<Result> command)
