@@ -328,7 +328,7 @@ public abstract class PersistentSynchronizer
 			associationEnd.getType(),
 			Optional.of(associationEnd),
 			persistentChildInstance,
-			TypeCheckedJson.objectNode(incomingChildInstance)
+			(ObjectNode) incomingChildInstance
 		);
 	}
 
@@ -384,7 +384,7 @@ public abstract class PersistentSynchronizer
 			resultType,
 			Optional.of(associationEnd),
 			newInstance,
-			TypeCheckedJson.objectNode(incomingChildInstance)
+			(ObjectNode) incomingChildInstance
 		);
 	}
 
@@ -464,7 +464,7 @@ public abstract class PersistentSynchronizer
 					associationEnd.getType(),
 					Optional.of(associationEnd),
 					persistentChildInstance,
-					TypeCheckedJson.objectNode(incomingChildInstance)
+					(ObjectNode) incomingChildInstance
 				);
 			}
 		}
@@ -556,7 +556,7 @@ public abstract class PersistentSynchronizer
 					// this.dataStore.setToOne(newInstance, associationEnd.getOpposite(), persistentParentInstance);
 					// // TODO: Determine next mode
 					// OperationMode nextMode = this.determineNextMode(mode, OperationMode.CREATE);
-					// this.synchronize(newInstance, TypeCheckedJson.objectNode(incomingChildInstance), associationEnd, nextMode);
+					// this.synchronize(newInstance, (ObjectNode) incomingChildInstance, associationEnd, nextMode);
 					// this.dataStore.insert(newInstance);
 				}
 				else
@@ -571,7 +571,7 @@ public abstract class PersistentSynchronizer
 					associationEnd.getType(),
 					Optional.of(associationEnd),
 					persistentChildInstance,
-					TypeCheckedJson.objectNode(incomingChildInstance)
+					(ObjectNode) incomingChildInstance
 				);
 			}
 		}
@@ -679,10 +679,7 @@ public abstract class PersistentSynchronizer
 			throw new AssertionError("Could not resolve FK key property: " + keyProperty);
 		}
 
-		return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(
-			keyProperty,
-			TypeCheckedJson.objectNode(jsonNode)
-		);
+		return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, (ObjectNode) jsonNode);
 	}
 
 	@Nonnull
@@ -738,7 +735,7 @@ public abstract class PersistentSynchronizer
 			return false;
 		}
 
-		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, TypeCheckedJson.objectNode(jsonNode));
+		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, (ObjectNode) jsonNode);
 	}
 
 	protected MapIterable<DataTypeProperty, Object> getKeysFromJsonNode(
