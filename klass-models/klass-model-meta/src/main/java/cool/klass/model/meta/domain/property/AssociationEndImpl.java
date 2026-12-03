@@ -43,6 +43,8 @@ public final class AssociationEndImpl
 	@Nonnull
 	private final AssociationImpl owningAssociation;
 
+	private final boolean holdsForeignKey;
+
 	private AssociationEndImpl(
 		@Nonnull AssociationEndContext elementContext,
 		@Nonnull Optional<Element> macroElement,
@@ -52,11 +54,13 @@ public final class AssociationEndImpl
 		@Nonnull KlassImpl type,
 		@Nonnull KlassImpl owningClass,
 		@Nonnull AssociationImpl owningAssociation,
-		@Nonnull Multiplicity multiplicity
+		@Nonnull Multiplicity multiplicity,
+		boolean holdsForeignKey
 	)
 	{
 		super(elementContext, macroElement, sourceCode, ordinal, nameContext, type, owningClass, multiplicity);
 		this.owningAssociation = Objects.requireNonNull(owningAssociation);
+		this.holdsForeignKey = holdsForeignKey;
 	}
 
 	@Nonnull
@@ -81,6 +85,12 @@ public final class AssociationEndImpl
 	}
 
 	@Override
+	public boolean holdsForeignKey()
+	{
+		return this.holdsForeignKey;
+	}
+
+	@Override
 	public String toString()
 	{
 		return String.format(
@@ -98,6 +108,8 @@ public final class AssociationEndImpl
 		@Nonnull
 		private final AssociationBuilder owningAssociation;
 
+		private final boolean holdsForeignKey;
+
 		public AssociationEndBuilder(
 			@Nonnull AssociationEndContext elementContext,
 			@Nonnull Optional<ElementBuilder<?>> macroElement,
@@ -107,7 +119,8 @@ public final class AssociationEndImpl
 			@Nonnull KlassBuilder type,
 			@Nonnull KlassBuilder owningClassBuilder,
 			@Nonnull AssociationBuilder owningAssociation,
-			@Nonnull Multiplicity multiplicity
+			@Nonnull Multiplicity multiplicity,
+			boolean holdsForeignKey
 		)
 		{
 			super(
@@ -121,6 +134,7 @@ public final class AssociationEndImpl
 				multiplicity
 			);
 			this.owningAssociation = Objects.requireNonNull(owningAssociation);
+			this.holdsForeignKey = holdsForeignKey;
 		}
 
 		@Override
@@ -136,7 +150,8 @@ public final class AssociationEndImpl
 				this.typeBuilder.getElement(),
 				(KlassImpl) this.owningClassifierBuilder.getElement(),
 				this.owningAssociation.getElement(),
-				this.multiplicity
+				this.multiplicity,
+				this.holdsForeignKey
 			);
 		}
 	}

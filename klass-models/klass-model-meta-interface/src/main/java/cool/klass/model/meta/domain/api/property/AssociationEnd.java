@@ -77,10 +77,5 @@ public interface AssociationEnd
 	/**
 	 * Returns whether the class that owns this end holds the foreign key for the association.
 	 */
-	default boolean holdsForeignKey()
-	{
-		return this.getOwningClassifier()
-			.getDataTypeProperties()
-			.anySatisfy((dataTypeProperty) -> dataTypeProperty.getKeysMatchingThisForeignKey().containsKey(this));
-	}
+	boolean holdsForeignKey();
 }
