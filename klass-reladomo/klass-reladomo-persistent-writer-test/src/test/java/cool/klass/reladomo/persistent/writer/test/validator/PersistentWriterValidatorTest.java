@@ -66,7 +66,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -281,10 +280,7 @@ class PersistentWriterValidatorTest
 			"SharedSyntheticOneToOneSource",
 			"id"
 		);
-		// TODO: Report the target's missing id as a validation error
-		assertThatThrownBy(() -> this.validate(updateSharedSyntheticOneToOne, "validate_target_without_id"))
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage(null);
+		this.validate(updateSharedSyntheticOneToOne, "validate_target_without_id");
 
 		ValidationCase updateFinalReferenceKeySource = this.updateCase(
 			"Update_FinalReferenceKeySource",

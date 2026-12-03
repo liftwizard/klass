@@ -1017,8 +1017,8 @@ public class IncomingUpdateDataModelValidator
 
 		if (jsonNode instanceof ObjectNode objectNode)
 		{
-			Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
-			return Objects.requireNonNull(result);
+			// The json validation does not require a generated id on every reference, so the caller reports a missing key
+			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
 		}
 
 		throw new AssertionError();
