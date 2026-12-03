@@ -259,6 +259,13 @@ projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
     target: {
         name: "CompositeKeyReferenceTarget name",
     },
+    mappings: CompositeKeyReferenceMappingProjection,
+}
+
+projection CompositeKeyReferenceMappingProjection on CompositeKeyReferenceMapping
+{
+    systemFrom: "CompositeKeyReferenceMapping systemFrom",
+    systemTo: "CompositeKeyReferenceMapping systemTo",
 }
 
 projection FinalReferenceKeyCategoryProjection on FinalReferenceKeyCategory

@@ -173,13 +173,41 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 		String typeNameString = referenceProperty.getType().isAbstract() ? indentation + "\t\t__typename\n" : "";
 
-		String keyPropertiesSourceCode = referenceProperty
-			.getType()
-			.getKeyProperties()
+		return typeNameString + getKeysSourceCode(referenceProperty.getType(), indentation + "\t\t");
+	}
+
+	/**
+	 * Returns the selection of a type's key.
+	 * A key property that is a foreign key is selected through the reference it points along, to any depth, because the foreign key itself is not in the schema.
+	 */
+	private static String getKeysSourceCode(Classifier type, String indentation)
+	{
+		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
+
+		String keyPropertiesSourceCode = keyProperties
 			.reject((dataTypeProperty) -> dataTypeProperty.isForeignKey() && !dataTypeProperty.isForeignKeyToSelf())
-			.collect((dataTypeProperty) -> String.format("\t\t%s%s%n", indentation, dataTypeProperty.getName()))
+			.collect((dataTypeProperty) -> String.format("%s%s%n", indentation, dataTypeProperty.getName()))
 			.makeString("");
-		return typeNameString + keyPropertiesSourceCode;
+		if (!keyPropertiesSourceCode.isEmpty())
+		{
+			return keyPropertiesSourceCode;
+		}
+
+		return keyProperties
+			.flatCollect((dataTypeProperty) -> dataTypeProperty.getKeysMatchingThisForeignKey().keysView())
+			.distinct()
+			.collect(
+				(associationEnd) ->
+					indentation +
+					associationEnd.getName() +
+					"\n" +
+					indentation +
+					"{\n" +
+					getKeysSourceCode(associationEnd.getType(), indentation + "\t") +
+					indentation +
+					"}\n"
+			)
+			.makeString("");
 	}
 
 	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)

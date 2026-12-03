@@ -764,6 +764,31 @@ association CompositeKeyReference
     relationship this.targetParentKey == CompositeKeyReferenceTarget.parentKey && this.targetName == CompositeKeyReferenceTarget.name
 }
 
+class CompositeKeyReferenceMapping
+    systemTemporal
+{
+    sourceKey: String key private;
+    targetParentKey: String key private;
+    targetName: String key private;
+}
+
+// The mapping's key reaches the target's parent through two references, and the target's name through one.
+association CompositeKeyReferenceSourceHasMappings
+{
+    source: CompositeKeyReferenceSource[1..1];
+    mappings: CompositeKeyReferenceMapping[0..*] owned;
+
+    relationship this.key == CompositeKeyReferenceMapping.sourceKey
+}
+
+association CompositeKeyReferenceTargetHasMappings
+{
+    target: CompositeKeyReferenceTarget[1..1];
+    mappings: CompositeKeyReferenceMapping[0..*];
+
+    relationship this.parentKey == CompositeKeyReferenceMapping.targetParentKey && this.name == CompositeKeyReferenceMapping.targetName
+}
+
 projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
 {
     key  : "CompositeKeyReferenceSource key",
