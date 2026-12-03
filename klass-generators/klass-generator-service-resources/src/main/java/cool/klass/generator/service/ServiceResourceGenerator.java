@@ -633,6 +633,17 @@ public class ServiceResourceGenerator
 	{
 		return (
 			"" +
+			getErrorCheck() +
+			"\n" +
+			"        // Note: warnings are logged but do not cause request failure\n" +
+			"        // TODO: Consider returning warnings in response headers\n"
+		);
+	}
+
+	private static String getErrorCheck()
+	{
+		return (
+			"" +
 			"        if (errors.notEmpty())\n" +
 			"        {\n" +
 			"            Response response = Response\n" +
@@ -640,10 +651,7 @@ public class ServiceResourceGenerator
 			"                    .entity(errors)\n" +
 			"                    .build();\n" +
 			"            throw new BadRequestException(\"Incoming data failed validation.\", response);\n" +
-			"        }\n" +
-			"\n" +
-			"        // Note: warnings are logged but do not cause request failure\n" +
-			"        // TODO: Consider returning warnings in response headers\n"
+			"        }\n"
 		);
 	}
 
@@ -656,6 +664,31 @@ public class ServiceResourceGenerator
 				"        MutationContext mutationContext = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());\n" :
 				"        MutationContext mutationContext = new MutationContext(Optional.empty(), transactionInstant, Maps.immutable.empty());\n") +
 			"        PersistentCreator creator = new PersistentCreator(mutationContext, this.dataStore);\n"
+		);
+	}
+
+	private static String getCreateValidation(String indentation, String incomingInstanceExpression)
+	{
+		return (
+			"" +
+			indentation +
+			"IncomingCreateDataModelValidator.validate(\n" +
+			indentation +
+			"        this.dataStore,\n" +
+			indentation +
+			"        userKlass,\n" +
+			indentation +
+			"        klass,\n" +
+			indentation +
+			"        mutationContext,\n" +
+			indentation +
+			"        " +
+			incomingInstanceExpression +
+			",\n" +
+			indentation +
+			"        errors,\n" +
+			indentation +
+			"        warnings);\n"
 		);
 	}
 
@@ -728,6 +761,11 @@ public class ServiceResourceGenerator
 				"\n" +
 				"        // Create the instance inside a transaction\n" +
 				getMutationContextSetup(needsSecurityContext) +
+				"        Klass userKlass = this.domainModel.getUserClass().orElse(null);\n" +
+				getCreateValidation("        ", incomingInstanceParameterName) +
+				"\n" +
+				getErrorCheck() +
+				"\n" +
 				"        MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, " +
 				incomingInstanceParameterName +
 				");\n" +
@@ -771,6 +809,16 @@ public class ServiceResourceGenerator
 			"\n" +
 			"        // Create all instances inside a transaction\n" +
 			getMutationContextSetup(needsSecurityContext) +
+			"        Klass userKlass = this.domainModel.getUserClass().orElse(null);\n" +
+			"        for (int i = 0; i < " +
+			incomingInstanceParameterName +
+			".size(); i++)\n" +
+			"        {\n" +
+			getCreateValidation("            ", "(ObjectNode) " + incomingInstanceParameterName + ".get(i)") +
+			"        }\n" +
+			"\n" +
+			getErrorCheck() +
+			"\n" +
 			"        ArrayNode finalIncomingInstances = " +
 			incomingInstanceParameterName +
 			";\n" +
