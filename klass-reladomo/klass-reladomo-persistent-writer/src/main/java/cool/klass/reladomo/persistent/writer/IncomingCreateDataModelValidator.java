@@ -17,7 +17,6 @@
 package cool.klass.reladomo.persistent.writer;
 
 import java.util.LinkedHashMap;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -25,6 +24,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
@@ -377,7 +377,7 @@ public class IncomingCreateDataModelValidator
 
 		try
 		{
-			var childObjectNode = (ObjectNode) childJsonNode;
+			ObjectNode childObjectNode = TypeCheckedJson.objectNode(childJsonNode);
 			var validator = new IncomingCreateDataModelValidator(
 				this.dataStore,
 				this.userKlass,
@@ -438,7 +438,7 @@ public class IncomingCreateDataModelValidator
 				this.userKlass,
 				associationEnd.getType(),
 				this.mutationContext,
-				(ObjectNode) jsonNode,
+				TypeCheckedJson.objectNode(jsonNode),
 				this.errors,
 				this.warnings,
 				this.contextStack,
@@ -554,7 +554,7 @@ public class IncomingCreateDataModelValidator
 			else
 			{
 				// validate that present properties match, if they are temporal, version, created on, created by
-				var childObjectNode = (ObjectNode) childJsonNode;
+				ObjectNode childObjectNode = TypeCheckedJson.objectNode(childJsonNode);
 				// TODO: Add isInProject == false
 				var validator = new IncomingCreateDataModelValidator(
 					this.dataStore,
@@ -603,24 +603,12 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
-		if (!childrenJsonNodes.isArray())
-		{
-			this.contextStack.push(associationEnd.getName());
-			String error = String.format(
-				"Error at %s. Expected json array but value was %s.",
-				this.getContextString(),
-				childrenJsonNodes.getNodeType().toString().toLowerCase(Locale.ROOT)
-			);
-			this.errors.add(error);
-			this.contextStack.pop();
-			return;
-		}
-
-		for (var index = 0; index < childrenJsonNodes.size(); index++)
+		ArrayNode childrenArrayNode = TypeCheckedJson.arrayNode(childrenJsonNodes);
+		for (var index = 0; index < childrenArrayNode.size(); index++)
 		{
 			this.handleReferenceOutsideProjection(
 				associationEnd,
-				childrenJsonNodes.path(index),
+				childrenArrayNode.path(index),
 				parentJsonNode,
 				String.format("%s[%d]", associationEnd.getName(), index)
 			);
@@ -642,17 +630,7 @@ public class IncomingCreateDataModelValidator
 
 		try
 		{
-			if (!(childJsonNode instanceof ObjectNode childObjectNode))
-			{
-				String error = String.format(
-					"Error at '%s'. Expected JSON object for owned association end '%s' but got %s.",
-					this.getContextString(),
-					associationEnd,
-					childJsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.errors.add(error);
-				return;
-			}
+			ObjectNode childObjectNode = TypeCheckedJson.objectNode(childJsonNode);
 			var validator = new IncomingCreateDataModelValidator(
 				this.dataStore,
 				this.userKlass,
@@ -702,7 +680,7 @@ public class IncomingCreateDataModelValidator
 					continue;
 				}
 
-				var childObjectNode = (ObjectNode) childJsonNode;
+				ObjectNode childObjectNode = TypeCheckedJson.objectNode(childJsonNode);
 				var validator = new IncomingCreateDataModelValidator(
 					this.dataStore,
 					this.userKlass,
@@ -793,7 +771,10 @@ public class IncomingCreateDataModelValidator
 	{
 		if (keysMatchingThisForeignKey.size() != 1)
 		{
-			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, (ObjectNode) incomingInstance);
+			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(
+				keyProperty,
+				TypeCheckedJson.objectNode(incomingInstance)
+			);
 		}
 
 		Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
@@ -807,7 +788,10 @@ public class IncomingCreateDataModelValidator
 		if (referencedKey == keyProperty)
 		{
 			// A foreign key to its own class
-			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(referencedKey, (ObjectNode) reference);
+			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(
+				referencedKey,
+				TypeCheckedJson.objectNode(reference)
+			);
 		}
 
 		// The referenced key can itself be a foreign key, so recurse into the nested reference
@@ -861,7 +845,7 @@ public class IncomingCreateDataModelValidator
 			return this.mutationContext
 				.getPropertyDataFromUrl()
 				.getIfAbsent(oppositeForeignKey, () ->
-					this.getKeyValue(oppositeForeignKey, (ObjectNode) parentJsonNode)
+					this.getKeyValue(oppositeForeignKey, TypeCheckedJson.objectNode(parentJsonNode))
 				);
 		}
 

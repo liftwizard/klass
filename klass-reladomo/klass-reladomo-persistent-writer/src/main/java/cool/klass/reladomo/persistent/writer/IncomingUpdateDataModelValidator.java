@@ -26,7 +26,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
@@ -391,7 +390,7 @@ public class IncomingUpdateDataModelValidator
 				this.userKlass,
 				associationEnd.getType(),
 				this.mutationContext,
-				(ObjectNode) jsonNode,
+				TypeCheckedJson.objectNode(jsonNode),
 				this.errors,
 				this.warnings,
 				this.contextStack,
@@ -436,7 +435,7 @@ public class IncomingUpdateDataModelValidator
 		}
 		else
 		{
-			this.handleToManyOutsideProjection(associationEnd, childJsonNode);
+			this.handleToManyOutsideProjection(associationEnd, TypeCheckedJson.arrayNode(childJsonNode));
 		}
 	}
 
@@ -618,7 +617,7 @@ public class IncomingUpdateDataModelValidator
 						this.userKlass,
 						associationEnd.getType(),
 						this.mutationContext,
-						(ObjectNode) childJsonNode,
+						TypeCheckedJson.objectNode(childJsonNode),
 						this.errors,
 						this.warnings,
 						this.contextStack,
@@ -629,7 +628,11 @@ public class IncomingUpdateDataModelValidator
 				}
 				else
 				{
-					this.handleAssociationEnd(associationEnd, (ObjectNode) childJsonNode, childPersistentInstance);
+					this.handleAssociationEnd(
+						associationEnd,
+						TypeCheckedJson.objectNode(childJsonNode),
+						childPersistentInstance
+					);
 				}
 			}
 			finally
@@ -685,12 +688,6 @@ public class IncomingUpdateDataModelValidator
 
 	public void handleToManyOutsideProjection(@Nonnull AssociationEnd associationEnd, JsonNode incomingChildInstances)
 	{
-		if (!(incomingChildInstances instanceof ArrayNode))
-		{
-			this.emitNonArrayError(associationEnd, incomingChildInstances);
-			return;
-		}
-
 		ImmutableList<Optional<ImmutableList<Object>>> incomingKeys = this.getIncomingKeys(
 			incomingChildInstances,
 			associationEnd
@@ -759,7 +756,11 @@ public class IncomingUpdateDataModelValidator
 				}
 				else
 				{
-					this.handleAssociationEnd(associationEnd, (ObjectNode) childJsonNode, childPersistentInstance);
+					this.handleAssociationEnd(
+						associationEnd,
+						TypeCheckedJson.objectNode(childJsonNode),
+						childPersistentInstance
+					);
 				}
 			}
 			finally
@@ -816,18 +817,6 @@ public class IncomingUpdateDataModelValidator
 		return klass
 			.getKeyProperties()
 			.collect((keyProperty) -> this.dataStore.getDataTypeProperty(persistentInstance, keyProperty));
-	}
-
-	private void emitNonArrayError(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode incomingChildInstances)
-	{
-		this.contextStack.push(associationEnd.getName());
-		String error = String.format(
-			"Error at %s. Expected json array but value was %s.",
-			this.getContextString(),
-			incomingChildInstances.getNodeType().toString().toLowerCase(Locale.ROOT)
-		);
-		this.errors.add(error);
-		this.contextStack.pop();
 	}
 
 	@Nonnull
@@ -899,7 +888,7 @@ public class IncomingUpdateDataModelValidator
 			return false;
 		}
 
-		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, (ObjectNode) jsonNode);
+		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, TypeCheckedJson.objectNode(jsonNode));
 	}
 
 	private void reportMissingKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
