@@ -1,3 +1,3 @@
 [
-	"Error at SharedSyntheticOneToManySource.targets[1]. Expected an existing child for unowned association end 'SharedSyntheticOneToManySource.targets: SharedSyntheticOneToManyTarget[1..*]' but got one without a key."
+	"Error at SharedSyntheticOneToManySource.targets[1].id. Expected value for required id property 'SharedSyntheticOneToManyTarget.id: Long' but value was missing."
 ]
