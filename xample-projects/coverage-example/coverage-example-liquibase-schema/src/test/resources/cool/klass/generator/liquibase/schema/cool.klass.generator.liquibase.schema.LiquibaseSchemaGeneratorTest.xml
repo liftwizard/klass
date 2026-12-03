@@ -602,14 +602,6 @@
             <column name="TARGET_NAME" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="COMPOSITE_KEY_REFERENCE_MAPPING_PK" />
             </column>
-
-            <column name="SYSTEM_FROM" type="timestamp">
-                <constraints nullable="false" />
-            </column>
-
-            <column name="SYSTEM_TO" type="timestamp">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="COMPOSITE_KEY_REFERENCE_MAPPING_PK" />
-            </column>
         </createTable>
     </changeSet>
 
@@ -1113,6 +1105,26 @@
         />
     </changeSet>
 
+    <changeSet author="Klass" id="initial-foreign-key-27-COMPOSITE_KEY_REFERENCE_MAPPING_FK_SOURCE">
+        <addForeignKeyConstraint
+                constraintName="COMPOSITE_KEY_REFERENCE_MAPPING_FK_SOURCE"
+                baseTableName="COMPOSITE_KEY_REFERENCE_MAPPING"
+                baseColumnNames="SOURCE_KEY"
+                referencedTableName="COMPOSITE_KEY_REFERENCE_SOURCE"
+                referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-27-COMPOSITE_KEY_REFERENCE_MAPPING_FK_TARGET">
+        <addForeignKeyConstraint
+                constraintName="COMPOSITE_KEY_REFERENCE_MAPPING_FK_TARGET"
+                baseTableName="COMPOSITE_KEY_REFERENCE_MAPPING"
+                baseColumnNames="TARGET_PARENT_KEY, TARGET_NAME"
+                referencedTableName="COMPOSITE_KEY_REFERENCE_TARGET"
+                referencedColumnNames="PARENT_KEY, NAME"
+        />
+    </changeSet>
+
     <changeSet author="Klass" id="initial-foreign-key-30-FINAL_REFERENCE_KEY_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
                 constraintName="FINAL_REFERENCE_KEY_TARGET_FK_SOURCE"
@@ -1375,22 +1387,12 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-27-COMPOSITE_KEY_REFERENCE_MAPPING_IDX_SOURCE">
-        <createIndex
-                indexName="COMPOSITE_KEY_REFERENCE_MAPPING_IDX_SOURCE"
-                tableName="COMPOSITE_KEY_REFERENCE_MAPPING">
-            <column name="SOURCE_KEY" />
-            <column name="SYSTEM_TO" />
-        </createIndex>
-    </changeSet>
-
     <changeSet author="Klass" id="initial-indices-27-COMPOSITE_KEY_REFERENCE_MAPPING_IDX_TARGET">
         <createIndex
                 indexName="COMPOSITE_KEY_REFERENCE_MAPPING_IDX_TARGET"
                 tableName="COMPOSITE_KEY_REFERENCE_MAPPING">
             <column name="TARGET_PARENT_KEY" />
             <column name="TARGET_NAME" />
-            <column name="SYSTEM_TO" />
         </createIndex>
     </changeSet>
 

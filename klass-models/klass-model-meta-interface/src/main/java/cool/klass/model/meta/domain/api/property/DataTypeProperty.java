@@ -202,9 +202,25 @@ public interface DataTypeProperty
 		return dataTypeProperty.getForeignKeysMatchingThisKey().containsValue(Lists.immutable.with(this));
 	}
 
+	/**
+	 * Returns whether this property is a foreign key whose value comes from a different property.
+	 * A key that is its own foreign key, as when two classes share a key, is not one.
+	 */
+	default boolean isForeignKeyToAnotherProperty()
+	{
+		return this.isForeignKey() && !this.isForeignKeyToSelf();
+	}
+
+	/**
+	 * Returns whether this property is a foreign key to the type that the association end points at.
+	 */
+	default boolean isForeignKeyThrough(@Nonnull AssociationEnd associationEnd)
+	{
+		return this.getKeysMatchingThisForeignKey().containsKey(associationEnd);
+	}
+
 	default boolean isForeignKeyMatchingKeyOnPath(AssociationEnd pathHere)
 	{
-		var opposite = pathHere.getOpposite();
-		return this.getKeysMatchingThisForeignKey().containsKey(opposite);
+		return this.isForeignKeyThrough(pathHere.getOpposite());
 	}
 }

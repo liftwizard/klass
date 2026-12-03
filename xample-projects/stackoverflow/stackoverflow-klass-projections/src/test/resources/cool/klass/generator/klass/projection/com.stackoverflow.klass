@@ -33,8 +33,13 @@ projection QuestionProjection on Question
     answers: {
         id: "Answer id",
     },
-    tags: QuestionTagMappingProjection,
-    version: QuestionVersionProjection,
+    votes: {
+        createdBy: {
+            userId: "User userId",
+        },
+    },
+    tags: QuestionTagMappingWithoutQuestionProjection,
+    version: QuestionVersionWithoutQuestionProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -51,7 +56,7 @@ projection AnswerProjection on Answer
     createdOn: "Answer createdOn",
     body: "Document body",
     deleted: "Answer deleted",
-    version: AnswerVersionProjection,
+    version: AnswerVersionWithoutAnswerProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -71,6 +76,9 @@ projection QuestionVoteProjection on QuestionVote
     systemTo: "QuestionVote systemTo",
     createdOn: "QuestionVote createdOn",
     direction: "Vote direction",
+    question: {
+        id: "Question id",
+    },
     createdBy: {
         userId: "User userId",
     },
@@ -86,7 +94,7 @@ projection TagProjection on Tag
     systemTo: "Tag systemTo",
     createdOn: "Tag createdOn",
     description: "Tag description",
-    version: TagVersionProjection,
+    version: TagVersionWithoutTagProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -99,12 +107,41 @@ projection QuestionTagMappingProjection on QuestionTagMapping
 {
     systemFrom: "QuestionTagMapping systemFrom",
     systemTo: "QuestionTagMapping systemTo",
+    question: {
+        id: "Question id",
+    },
+    tag: {
+        name: "Tag name",
+    },
+}
+
+projection QuestionTagMappingWithoutQuestionProjection on QuestionTagMapping
+{
+    systemFrom: "QuestionTagMapping systemFrom",
+    systemTo: "QuestionTagMapping systemTo",
     tag: {
         name: "Tag name",
     },
 }
 
 projection QuestionVersionProjection on QuestionVersion
+{
+    systemFrom: "QuestionVersion systemFrom",
+    systemTo: "QuestionVersion systemTo",
+    createdOn: "QuestionVersion createdOn",
+    number: "QuestionVersion number",
+    question: {
+        id: "Question id",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection QuestionVersionWithoutQuestionProjection on QuestionVersion
 {
     systemFrom: "QuestionVersion systemFrom",
     systemTo: "QuestionVersion systemTo",
@@ -124,6 +161,23 @@ projection AnswerVersionProjection on AnswerVersion
     systemTo: "AnswerVersion systemTo",
     createdOn: "AnswerVersion createdOn",
     number: "AnswerVersion number",
+    answer: {
+        id: "Answer id",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection AnswerVersionWithoutAnswerProjection on AnswerVersion
+{
+    systemFrom: "AnswerVersion systemFrom",
+    systemTo: "AnswerVersion systemTo",
+    createdOn: "AnswerVersion createdOn",
+    number: "AnswerVersion number",
     createdBy: {
         userId: "User userId",
     },
@@ -133,6 +187,23 @@ projection AnswerVersionProjection on AnswerVersion
 }
 
 projection TagVersionProjection on TagVersion
+{
+    systemFrom: "TagVersion systemFrom",
+    systemTo: "TagVersion systemTo",
+    createdOn: "TagVersion createdOn",
+    number: "TagVersion number",
+    tag: {
+        name: "Tag name",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection TagVersionWithoutTagProjection on TagVersion
 {
     systemFrom: "TagVersion systemFrom",
     systemTo: "TagVersion systemTo",
