@@ -13,6 +13,11 @@
 
     <name>Klass Maven Archetype</name>
 
+    <properties>
+        <!-- The generated project resolves the Klass modules from the local repository, so the integration test only runs after `mvn install`. Run it with `just test-archetype`. -->
+        <archetype.test.skip>true</archetype.test.skip>
+    </properties>
+
     <dependencies />
 
     <build>
