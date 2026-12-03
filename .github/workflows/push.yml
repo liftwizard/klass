@@ -47,6 +47,11 @@ jobs:
         if: steps.maven-cache.outputs.cache-hit != 'true'
         run: just mvn --target "clean verify artifact:check-buildplan" --profiles "--activate-profiles errorprone,spotbugs-maven-plugin,jacoco-maven-plugin" -- -DskipTests
 
+      # Loads the plugins of the deploy-github-pages job in docs.yml.
+      - name: Warm up the plugins of the docs job
+        if: steps.maven-cache.outputs.cache-hit != 'true'
+        run: mvn package --projects docs --also-make --activate-profiles 'znai-maven-plugin' -DskipTests
+
       # Remove any jars we may have created before actions/cache caches .m2
       - name: "Clean Maven cache"
         run: rm -rf ~/.m2/repository/${{ env.GROUP_ID }}
