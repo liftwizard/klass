@@ -1,0 +1,1 @@
+alter table FOREIGN_KEY_FIRST_TARGET add constraint FOREIGN_KEY_FIRST_TARGET_PK primary key (key);
