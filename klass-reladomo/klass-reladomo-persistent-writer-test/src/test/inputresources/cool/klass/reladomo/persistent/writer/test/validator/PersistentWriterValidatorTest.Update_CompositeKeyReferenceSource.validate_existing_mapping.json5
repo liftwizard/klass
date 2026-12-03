@@ -1,0 +1,15 @@
+{
+	value: "source value 1",
+	mappings: [
+		{
+			target:
+			{
+				name: "target 1",
+				parent:
+				{
+					key: "parent 1",
+				},
+			},
+		},
+	],
+}

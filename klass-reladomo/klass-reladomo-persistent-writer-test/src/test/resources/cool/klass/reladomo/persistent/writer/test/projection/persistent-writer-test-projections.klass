@@ -43,3 +43,19 @@ projection OwnedSyntheticOneToManySourceWriterProjection on OwnedSyntheticOneToM
         value: "OwnedSyntheticOneToManyTarget value",
     },
 }
+
+projection CompositeKeyReferenceSourceWriterProjection on CompositeKeyReferenceSource
+{
+    key     : "CompositeKeyReferenceSource key",
+    mappings:
+    {
+        target:
+        {
+            name  : "CompositeKeyReferenceTarget name",
+            parent:
+            {
+                key: "CompositeKeyReferenceTargetParent key",
+            },
+        },
+    },
+}

@@ -66,6 +66,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -110,6 +111,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTargetParent.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTarget.csv",
+		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceSource.csv",
+		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceMapping.csv",
 		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManyTarget.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
@@ -193,6 +196,17 @@ class PersistentWriterValidatorTest
 		this.validate(createCompositeKeyReferenceSource, "validate_missing_target");
 		this.validate(createCompositeKeyReferenceSource, "validate_target_without_parent");
 		this.validate(createCompositeKeyReferenceSource, "validate_duplicate_mappings");
+
+		ValidationCase updateCompositeKeyReferenceSource = this.updateCase(
+			"Update_CompositeKeyReferenceSource",
+			"CompositeKeyReferenceSource",
+			"key",
+			"source 1"
+		);
+		// TODO: Follow the mapping's nested references to its key
+		assertThatThrownBy(() -> this.validate(updateCompositeKeyReferenceSource, "validate_existing_mapping"))
+			.isInstanceOf(NullPointerException.class)
+			.hasMessage(null);
 
 		ValidationCase updatePropertiesOptional = this.updateCase(
 			"Update_PropertiesOptional",
@@ -313,6 +327,24 @@ class PersistentWriterValidatorTest
 	void synchronizeAllCases()
 		throws IOException
 	{
+		ValidationCase updateCompositeKeyReferenceSource = this.updateCase(
+			"Update_CompositeKeyReferenceSource",
+			"CompositeKeyReferenceSource",
+			"key",
+			"source 1"
+		);
+		// TODO: Follow the mapping's nested references to its key
+		assertThatThrownBy(() ->
+			this.synchronize(
+				updateCompositeKeyReferenceSource,
+				"synchronize_existing_mapping",
+				"CompositeKeyReferenceSourceWriterProjection",
+				false
+			)
+		)
+			.isInstanceOf(NullPointerException.class)
+			.hasMessage(null);
+
 		ValidationCase updateVersionedOwnedSource = this.updateCase(
 			"Update_VersionedOwnedSource",
 			"VersionedOwnedSource",
@@ -396,6 +428,17 @@ class PersistentWriterValidatorTest
 	void createAllCases()
 		throws IOException
 	{
+		// TODO: Follow the mapping's nested references to its key
+		assertThatThrownBy(() ->
+			this.create(
+				this.ownedCreateCase("Create_CompositeKeyReferenceSource", "CompositeKeyReferenceSource"),
+				"create_with_mapping",
+				"CompositeKeyReferenceSourceWriterProjection"
+			)
+		)
+			.isInstanceOf(NullPointerException.class)
+			.hasMessage(null);
+
 		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToOne", "OwnedNaturalOneToOneSource"),
 			"create_with_owned_child",
