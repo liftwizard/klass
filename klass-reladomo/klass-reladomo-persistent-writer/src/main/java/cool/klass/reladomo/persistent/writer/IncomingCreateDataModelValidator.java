@@ -677,10 +677,13 @@ public class IncomingCreateDataModelValidator
 	{
 		JsonNode incomingChildInstances = this.objectNode.path(associationEnd.getName());
 
-		ImmutableList<ImmutableList<Object>> incomingKeys = Lists.immutable
+		ImmutableList<Optional<ImmutableList<Object>>> incomingKeys = Lists.immutable
 			.withAll(incomingChildInstances)
 			.collect((incomingInstance) -> this.getIncomingKeys(incomingInstance, associationEnd));
-		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys.toBag();
+		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys
+			.select(Optional::isPresent)
+			.collect(Optional::get)
+			.toBag();
 
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
@@ -692,10 +695,10 @@ public class IncomingCreateDataModelValidator
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
 
-				ImmutableList<Object> keys = incomingKeys.get(index);
-				if (keys != null && incomingKeyCounts.occurrencesOf(keys) > 1)
+				Optional<ImmutableList<Object>> keys = incomingKeys.get(index);
+				if (keys.isPresent() && incomingKeyCounts.occurrencesOf(keys.get()) > 1)
 				{
-					this.reportDuplicateKeys(associationEnd, keys);
+					this.reportDuplicateKeys(associationEnd, keys.get());
 					continue;
 				}
 
@@ -739,10 +742,10 @@ public class IncomingCreateDataModelValidator
 
 	/**
 	 * Returns the parts of an incoming child's key that tell it apart from its siblings.
-	 * Returns null when the child has no such key in the json, because its id is generated on insert or a key is missing.
+	 * Returns empty when the child has no such key in the json, because its id is generated on insert or a key is missing.
 	 */
-	@Nullable
-	private ImmutableList<Object> getIncomingKeys(
+	@Nonnull
+	private Optional<ImmutableList<Object>> getIncomingKeys(
 		@Nonnull JsonNode incomingInstance,
 		@Nonnull AssociationEnd associationEnd
 	)
@@ -760,19 +763,19 @@ public class IncomingCreateDataModelValidator
 
 			if (keyProperty.isID())
 			{
-				return null;
+				return Optional.empty();
 			}
 
 			Object keyValue = this.getIncomingKeyValue(keyProperty, keysMatchingThisForeignKey, incomingInstance);
 			if (keyValue == null)
 			{
 				// Reported as a missing key when the child is validated
-				return null;
+				return Optional.empty();
 			}
 
 			result.add(keyValue);
 		}
-		return result.toImmutable();
+		return Optional.of(result.toImmutable());
 	}
 
 	/**
