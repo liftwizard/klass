@@ -306,6 +306,17 @@ fragment CompositeKeyReferenceTargetFragment on CompositeKeyReferenceTarget
 	{
 		key
 	}
+	mappings
+	{
+		source
+		{
+			key
+		}
+		target
+		{
+			name
+		}
+	}
 }
 
 fragment CompositeKeyReferenceSourceFragment on CompositeKeyReferenceSource
@@ -316,6 +327,16 @@ fragment CompositeKeyReferenceSourceFragment on CompositeKeyReferenceSource
 	{
 		name
 	}
+	mappings
+	{
+		...CompositeKeyReferenceMappingFragment
+	}
+}
+
+fragment CompositeKeyReferenceMappingFragment on CompositeKeyReferenceMapping
+{
+	systemFrom
+	systemTo
 }
 
 fragment FinalReferenceKeyCategoryFragment on FinalReferenceKeyCategory
