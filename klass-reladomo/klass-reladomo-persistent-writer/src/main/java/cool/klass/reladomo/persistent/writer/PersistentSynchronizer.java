@@ -662,10 +662,18 @@ public abstract class PersistentSynchronizer
 
 			Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
 
+			DataTypeProperty referencedKey = pair.getTwo();
 			JsonNode childNode = jsonNode.path(pair.getOne().getName());
 			if (childNode instanceof ObjectNode objectNode)
 			{
-				return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(pair.getTwo(), objectNode);
+				if (referencedKey == keyProperty)
+				{
+					// A foreign key to its own class
+					return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(referencedKey, objectNode);
+				}
+
+				// The referenced key can itself be a foreign key, so follow nested references to any depth
+				return extractKeyFromJson(referencedKey, objectNode);
 			}
 
 			throw new AssertionError("Could not resolve FK key property: " + keyProperty);

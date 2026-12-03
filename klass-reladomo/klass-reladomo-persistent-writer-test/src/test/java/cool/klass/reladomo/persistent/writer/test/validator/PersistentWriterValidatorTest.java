@@ -66,7 +66,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -203,10 +202,7 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: Follow the mapping's nested references to its key
-		assertThatThrownBy(() -> this.validate(updateCompositeKeyReferenceSource, "validate_existing_mapping"))
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage(null);
+		this.validate(updateCompositeKeyReferenceSource, "validate_existing_mapping");
 
 		ValidationCase updatePropertiesOptional = this.updateCase(
 			"Update_PropertiesOptional",
@@ -333,17 +329,12 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: Follow the mapping's nested references to its key
-		assertThatThrownBy(() ->
-			this.synchronize(
-				updateCompositeKeyReferenceSource,
-				"synchronize_existing_mapping",
-				"CompositeKeyReferenceSourceWriterProjection",
-				false
-			)
-		)
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage(null);
+		this.synchronize(
+			updateCompositeKeyReferenceSource,
+			"synchronize_existing_mapping",
+			"CompositeKeyReferenceSourceWriterProjection",
+			false
+		);
 
 		ValidationCase updateVersionedOwnedSource = this.updateCase(
 			"Update_VersionedOwnedSource",
@@ -428,16 +419,11 @@ class PersistentWriterValidatorTest
 	void createAllCases()
 		throws IOException
 	{
-		// TODO: Follow the mapping's nested references to its key
-		assertThatThrownBy(() ->
-			this.create(
-				this.ownedCreateCase("Create_CompositeKeyReferenceSource", "CompositeKeyReferenceSource"),
-				"create_with_mapping",
-				"CompositeKeyReferenceSourceWriterProjection"
-			)
-		)
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage(null);
+		this.create(
+			this.ownedCreateCase("Create_CompositeKeyReferenceSource", "CompositeKeyReferenceSource"),
+			"create_with_mapping",
+			"CompositeKeyReferenceSourceWriterProjection"
+		);
 
 		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToOne", "OwnedNaturalOneToOneSource"),
