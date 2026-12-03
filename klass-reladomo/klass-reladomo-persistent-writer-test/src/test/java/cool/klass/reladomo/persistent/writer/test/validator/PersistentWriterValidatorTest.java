@@ -192,6 +192,9 @@ class PersistentWriterValidatorTest
 		this.validate(createCompositeKeyReferenceSource, "validate_existing_target");
 		this.validate(createCompositeKeyReferenceSource, "validate_missing_target");
 		this.validate(createCompositeKeyReferenceSource, "validate_target_without_parent");
+		// Part of each mapping's key is the target's parent key, two references deep. The validator does not follow the second reference, so it accepts the duplicates.
+		// TODO: This should report the duplicate keys
+		this.validate(createCompositeKeyReferenceSource, "validate_duplicate_mappings");
 
 		ValidationCase updatePropertiesOptional = this.updateCase(
 			"Update_PropertiesOptional",
