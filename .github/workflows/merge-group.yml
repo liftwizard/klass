@@ -35,6 +35,27 @@ jobs:
 
       - run: just test --mvn mvn -- -Dklass.logGitHubAnnotations=true
 
+  maven-archetype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Restore-only: the maven job in push.yml saves this cache on main.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          path: ~/.m2/repository
+          restore-keys: |
+            maven-main-
+
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - run: just test-archetype
+
   maven-spotbugs:
     runs-on: ubuntu-latest
     steps:
@@ -519,6 +540,7 @@ jobs:
     needs:
       [
         maven-test,
+        maven-archetype,
         maven-spotbugs,
         maven-errorprone-strict,
         maven-errorprone,
