@@ -172,6 +172,12 @@
                 <fileSet encoding="UTF-8" filtered="true">
                     <directory>src/main/resources</directory>
                 </fileSet>
+                <fileSet filtered="true" packaged="true" encoding="UTF-8">
+                    <directory>src/test/java</directory>
+                </fileSet>
+                <fileSet packaged="true" encoding="UTF-8">
+                    <directory>src/test/inputresources</directory>
+                </fileSet>
                 <fileSet encoding="UTF-8" filtered="true">
                     <directory>src/test/resources</directory>
                 </fileSet>
