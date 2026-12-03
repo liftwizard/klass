@@ -1,0 +1,62 @@
+package dummy
+
+class Source
+    systemTemporal
+{
+    key: String key;
+}
+
+class OrTarget
+{
+    key: String key;
+    sourceKey: String;
+    otherSourceKey: String;
+}
+
+class AllTarget
+{
+    key: String key;
+}
+
+class EdgePointTarget
+    systemTemporal
+{
+    key: String key;
+}
+
+class NativeTarget
+{
+    key: String key;
+}
+
+association SourceHasOrTargets
+{
+    source: Source[1..1];
+    orTargets: OrTarget[0..*];
+
+    relationship this.key == OrTarget.sourceKey || this.key == OrTarget.otherSourceKey
+}
+
+association SourceHasAllTargets
+{
+    source: Source[1..1];
+    allTargets: AllTarget[0..*];
+
+    relationship all
+}
+
+association SourceHasEdgePointTargets
+{
+    source: Source[1..1];
+    edgePointTargets: EdgePointTarget[0..*];
+
+    relationship EdgePointTarget.system equalsEdgePoint
+}
+
+association SourceHasNativeTargets
+{
+    source: Source[1..1];
+    nativeTargets: NativeTarget[0..*];
+
+    relationship native(sourceKeyMatches)
+}

@@ -32,6 +32,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @ExtendWith(LogMarkerTestExtension.class)
 class KlassCompilerTest
@@ -64,6 +65,22 @@ class KlassCompilerTest
 	void coverageExample()
 	{
 		this.assertNoCompilerErrors("/cool/klass/xample/coverage/coverage-example.klass");
+	}
+
+	// TODO: Report each unsupported relationship as a compiler error
+	// The compiler stops at the first association, so this only records the crash for ||
+	@Test
+	void unsupportedRelationshipCriteria()
+	{
+		var sourceCodeName =
+			"/cool/klass/model/converter/compiler/annotation/association/UnsupportedRelationshipCriteriaErrorTest.klass";
+		assertThatThrownBy(() -> this.assertNoCompilerErrors(sourceCodeName))
+			.isInstanceOf(RuntimeException.class)
+			.hasMessage(
+				"Exception in compiler during phase: RelationshipPhase for compilation unit: UnsupportedRelationshipCriteriaErrorTest.klass"
+			)
+			.hasRootCauseInstanceOf(UnsupportedOperationException.class)
+			.hasRootCauseMessage("PossibleJoinCriteriaListener.enterCriteriaExpressionOr() not implemented yet");
 	}
 
 	private void assertNoCompilerErrors(@Nonnull String sourceCodeName)
