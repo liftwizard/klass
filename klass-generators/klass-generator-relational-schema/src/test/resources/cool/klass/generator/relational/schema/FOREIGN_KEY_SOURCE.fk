@@ -1,0 +1,13 @@
+alter table FOREIGN_KEY_SOURCE add constraint FOREIGN_KEY_SOURCE_FK_FIRST_TARGET foreign key (
+    first_target_key
+)
+references FOREIGN_KEY_FIRST_TARGET(
+    key
+);
+
+alter table FOREIGN_KEY_SOURCE add constraint FOREIGN_KEY_SOURCE_FK_SECOND_TARGET foreign key (
+    second_target_key
+)
+references FOREIGN_KEY_SECOND_TARGET(
+    key
+);
