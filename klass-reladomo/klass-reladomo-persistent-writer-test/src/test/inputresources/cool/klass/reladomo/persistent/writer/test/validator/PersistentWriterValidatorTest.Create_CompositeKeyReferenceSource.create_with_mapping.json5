@@ -1,0 +1,16 @@
+{
+	key: "created source",
+	value: "created source value",
+	mappings: [
+		{
+			target:
+			{
+				name: "target 1",
+				parent:
+				{
+					key: "parent 1",
+				},
+			},
+		},
+	],
+}
