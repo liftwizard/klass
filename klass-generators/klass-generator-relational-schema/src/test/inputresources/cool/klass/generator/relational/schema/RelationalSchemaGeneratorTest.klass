@@ -22,3 +22,36 @@ class ClassWithDerivedProperty
     derivedOptionalInstant     : Instant   ? derived;
     derivedOptionalLocalDate   : LocalDate ? derived;
 }
+
+class ForeignKeyFirstTarget
+{
+    key: String key;
+}
+
+class ForeignKeySecondTarget
+{
+    key: String key;
+}
+
+class ForeignKeySource
+{
+    key            : String key;
+    firstTargetKey : String;
+    secondTargetKey: String;
+}
+
+association ForeignKeySourceHasFirstTarget
+{
+    sources: ForeignKeySource[0..*];
+    firstTarget: ForeignKeyFirstTarget[1..1];
+
+    relationship this.firstTargetKey == ForeignKeyFirstTarget.key
+}
+
+association ForeignKeySourceHasSecondTarget
+{
+    sources: ForeignKeySource[0..*];
+    secondTarget: ForeignKeySecondTarget[1..1];
+
+    relationship this.secondTargetKey == ForeignKeySecondTarget.key
+}
