@@ -781,6 +781,7 @@ public class IncomingCreateDataModelValidator
 	/**
 	 * Returns the value of a key property, or null when the json has none.
 	 * The value of a foreign key is the matching key inside the nested reference, so the reference's other properties are not part of the key.
+	 * That key can itself be a foreign key, so the lookup follows nested references to any depth.
 	 * The casts and the typed read rely on the json type checking that runs before this validator.
 	 */
 	@Nullable
@@ -796,13 +797,21 @@ public class IncomingCreateDataModelValidator
 		}
 
 		Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
+		DataTypeProperty referencedKey = pair.getTwo();
 		JsonNode reference = incomingInstance.path(pair.getOne().getName());
 		if (reference.isMissingNode() || reference.isNull())
 		{
 			return null;
 		}
 
-		return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(pair.getTwo(), (ObjectNode) reference);
+		if (referencedKey == keyProperty)
+		{
+			// A foreign key to its own class
+			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(referencedKey, (ObjectNode) reference);
+		}
+
+		// The referenced key can itself be a foreign key, so recurse into the nested reference
+		return this.getIncomingKeyValue(referencedKey, referencedKey.getKeysMatchingThisForeignKey(), reference);
 	}
 
 	private void reportDuplicateKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
