@@ -16,6 +16,7 @@
 
 package cool.klass.model.converter.compiler.phase;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -28,12 +29,16 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
+import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionOrContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.ExpressionValueContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
+import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class PossibleJoinCriteriaListener
 	extends KlassBaseListener
@@ -44,6 +49,11 @@ public class PossibleJoinCriteriaListener
 	@Nonnull
 	private final AntlrClass targetType;
 
+	private final MutableOrderedMap<CriteriaExpressionContext, String> unsupportedCriteria = OrderedMapAdapter.adapt(
+		new LinkedHashMap<>()
+	);
+
+	private boolean criteriaNativeUsed;
 	private boolean allEqualityOperators = true;
 	private boolean allOperatorsCrossTypes = true;
 	private boolean allMemberReferencesAreDirect = true;
@@ -56,9 +66,20 @@ public class PossibleJoinCriteriaListener
 		this.targetType = Objects.requireNonNull(targetType);
 	}
 
+	/**
+	 * Returns each criteria that a relationship cannot use, with its text, for AntlrRelationship to report as a compiler error.
+	 */
+	@Nonnull
+	public OrderedMap<CriteriaExpressionContext, String> getUnsupportedCriteria()
+	{
+		return this.unsupportedCriteria.asUnmodifiable();
+	}
+
 	public boolean hasForeignKeys()
 	{
 		return (
+			this.unsupportedCriteria.isEmpty() &&
+			!this.criteriaNativeUsed &&
 			this.allEqualityOperators &&
 			this.allOperatorsCrossTypes &&
 			this.allMemberReferencesAreDirect &&
@@ -70,25 +91,20 @@ public class PossibleJoinCriteriaListener
 	@Override
 	public void enterCriteriaEdgePoint(@Nonnull CriteriaEdgePointContext ctx)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".enterCriteriaEdgePoint() not implemented yet"
-		);
+		this.unsupportedCriteria.put(ctx, "equalsEdgePoint");
 	}
 
 	@Override
 	public void enterCriteriaNative(@Nonnull CriteriaNativeContext ctx)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".enterCriteriaNative() not implemented yet"
-		);
+		// NativeAntlrCriteria reports this as a compiler error
+		this.criteriaNativeUsed = true;
 	}
 
 	@Override
 	public void enterCriteriaAll(@Nonnull CriteriaAllContext ctx)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".enterCriteriaAll() not implemented yet"
-		);
+		this.unsupportedCriteria.put(ctx, "all");
 	}
 
 	@Override
@@ -114,9 +130,7 @@ public class PossibleJoinCriteriaListener
 	@Override
 	public void enterCriteriaExpressionOr(@Nonnull CriteriaExpressionOrContext ctx)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".enterCriteriaExpressionOr() not implemented yet"
-		);
+		this.unsupportedCriteria.put(ctx, "||");
 	}
 
 	@Override

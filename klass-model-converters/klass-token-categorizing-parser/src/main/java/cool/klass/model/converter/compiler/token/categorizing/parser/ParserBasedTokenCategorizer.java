@@ -470,6 +470,7 @@ public class ParserBasedTokenCategorizer
 	public void enterCriteriaNative(CriteriaNativeContext ctx)
 	{
 		this.put(ctx.KEYWORD_NATIVE().getSymbol(), TokenCategory.KEYWORD);
+		this.put(ctx.identifier().getStart(), TokenCategory.IDENTIFIER);
 	}
 
 	@Override

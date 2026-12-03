@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.phase.criteria.CriteriaVisitor;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -72,25 +71,16 @@ public class RelationshipPhase
 			return;
 		}
 
-		boolean possibleJoinCriteria = this.hasPossibleJoinCriteria(
-			criteriaExpressionContext,
+		var listener = new PossibleJoinCriteriaListener(
+			this.compilerState.getDomainModel(),
 			association.getTargetEnd().getType()
 		);
+		new ParseTreeWalker().walk(listener, criteriaExpressionContext);
+		relationship.setUnsupportedCriteria(listener.getUnsupportedCriteria());
 
-		if (possibleJoinCriteria)
+		if (listener.hasForeignKeys())
 		{
 			criteria.addForeignKeys();
 		}
-	}
-
-	private boolean hasPossibleJoinCriteria(
-		@Nonnull CriteriaExpressionContext criteriaExpressionContext,
-		@Nonnull AntlrClass targetType
-	)
-	{
-		var listener = new PossibleJoinCriteriaListener(this.compilerState.getDomainModel(), targetType);
-		var parseTreeWalker = new ParseTreeWalker();
-		parseTreeWalker.walk(listener, criteriaExpressionContext);
-		return listener.hasForeignKeys();
 	}
 }

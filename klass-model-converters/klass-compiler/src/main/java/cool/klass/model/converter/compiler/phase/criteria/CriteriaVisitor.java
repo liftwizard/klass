@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.state.criteria.AntlrAndCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrOrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.EdgePointAntlrCriteria;
+import cool.klass.model.converter.compiler.state.criteria.NativeAntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
 import cool.klass.model.converter.compiler.state.operator.AntlrOperator;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
@@ -113,8 +114,10 @@ public class CriteriaVisitor
 	@Override
 	public AntlrCriteria visitCriteriaNative(CriteriaNativeContext ctx)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitCriteriaNative() not implemented yet"
+		return new NativeAntlrCriteria(
+			ctx,
+			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
+			this.criteriaOwner
 		);
 	}
 
