@@ -37,6 +37,12 @@ test-workflows:
 @archetype MVN=default_mvn:
     just _run "{{ MVN }} {{ ANSI_GREEN }}install{{ ANSI_DEFAULT }} --also-make --projects klass-maven-archetype"
 
+# Generate a project from the archetype and build it
+[arg("MVN", long="mvn", help="Maven binary to use")]
+[group('test')]
+test-archetype MVN=default_mvn: (install MVN)
+    klass-maven-archetype/test-archetype.sh
+
 # Override this with a command called `woof` which notifies you in whatever ways you prefer.
 # My `woof` command uses `echo`, `say`, and sends a Pushover notification.
 echo_command := env('ECHO_COMMAND', "echo")
