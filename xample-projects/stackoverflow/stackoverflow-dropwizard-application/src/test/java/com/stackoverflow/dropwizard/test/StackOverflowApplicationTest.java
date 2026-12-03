@@ -48,6 +48,7 @@ class StackOverflowApplicationTest
 		this.put_answers_outside_projection();
 		this.put_new_answer_outside_projection();
 		this.post_duplicate_tags();
+		this.post_generated_duplicate_tags();
 	}
 
 	private void post_vote()
@@ -366,5 +367,25 @@ class StackOverflowApplicationTest
 			.post(Entity.json(json));
 
 		this.assertResponse("post_duplicate_tags", Status.BAD_REQUEST, response);
+	}
+
+	// TODO: Return 400 with the duplicate key errors, as the manual resource does
+	private void post_generated_duplicate_tags()
+	{
+		Client client = this.getClient("post_generated_duplicate_tags");
+
+		String json = FileSlurper.slurp(
+			this.getClass().getSimpleName() + ".post_duplicate_tags.json5",
+			this.getClass()
+		);
+
+		Response response = client
+			.target("http://localhost:{port}/api/question")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test user 1")
+			.post(Entity.json(json));
+
+		this.assertResponseStatus(response, Status.INTERNAL_SERVER_ERROR);
 	}
 }
