@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_CRT_NAT[m ════════════════════════════════════════
+[31mError: Native criteria are not supported.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:61:18)
+
+[39m 1║ [35mpackage [39mdummy
+[39m56║ [35massociation [39mSourceHasNativeTargets
+[39m57║ [36m{
+[39m61║     [35mrelationship [35mnative[36m([39msourceKeyMatches[36m)
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m62║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:61:18[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m61[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════

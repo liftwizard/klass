@@ -16,6 +16,7 @@
 
 package cool.klass.model.converter.compiler.state;
 
+import java.util.LinkedHashMap;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -25,7 +26,10 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
+import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
+import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrRelationship
 	extends AntlrElement
@@ -33,6 +37,10 @@ public class AntlrRelationship
 	private final AntlrAssociation association;
 
 	private AntlrCriteria criteria;
+
+	private OrderedMap<CriteriaExpressionContext, String> unsupportedCriteria = OrderedMapAdapter.adapt(
+		new LinkedHashMap<>()
+	);
 
 	public AntlrRelationship(
 		@Nonnull RelationshipContext elementContext,
@@ -58,6 +66,14 @@ public class AntlrRelationship
 			throw new IllegalStateException();
 		}
 		this.criteria = Objects.requireNonNull(criteria);
+	}
+
+	/**
+	 * Sets each criteria that this relationship cannot use, with its text, as found by the phase that walks the criteria.
+	 */
+	public void setUnsupportedCriteria(@Nonnull OrderedMap<CriteriaExpressionContext, String> unsupportedCriteria)
+	{
+		this.unsupportedCriteria = Objects.requireNonNull(unsupportedCriteria);
 	}
 
 	public AntlrCriteria getCriteria()
@@ -88,7 +104,32 @@ public class AntlrRelationship
 	public void reportErrors(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportInferredRelationship(compilerAnnotationHolder);
+		this.reportUnsupportedCriteria(compilerAnnotationHolder);
 		this.criteria.reportErrors(compilerAnnotationHolder);
+	}
+
+	private void reportUnsupportedCriteria(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.unsupportedCriteria.forEachKeyValue((offendingContext, unsupportedCriteria) ->
+			this.reportUnsupportedCriteria(compilerAnnotationHolder, offendingContext, unsupportedCriteria)
+		);
+	}
+
+	private void reportUnsupportedCriteria(
+		CompilerAnnotationHolder compilerAnnotationHolder,
+		CriteriaExpressionContext offendingContext,
+		String unsupportedCriteria
+	)
+	{
+		compilerAnnotationHolder.add(
+			"ERR_REL_CRT",
+			"Relationship in association '%s' cannot use '%s'.".formatted(
+				this.association.getName(),
+				unsupportedCriteria
+			),
+			this.criteria,
+			offendingContext
+		);
 	}
 
 	private void reportInferredRelationship(CompilerAnnotationHolder compilerAnnotationHolder)

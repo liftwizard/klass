@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasEdgePointTargets' cannot use 'equalsEdgePoint'.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:53:18)
+
+[39m 1║ [35mpackage [39mdummy
+[39m48║ [35massociation [39mSourceHasEdgePointTargets
+[39m49║ [36m{
+[39m53║     [35mrelationship [39mEdgePointTarget[36m.[39msystem [35mequalsEdgePoint
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m54║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:53:18[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m53[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════
