@@ -369,7 +369,6 @@ class StackOverflowApplicationTest
 		this.assertResponse("post_duplicate_tags", Status.BAD_REQUEST, response);
 	}
 
-	// TODO: Return 400 with the duplicate key errors, as the manual resource does
 	private void post_generated_duplicate_tags()
 	{
 		Client client = this.getClient("post_generated_duplicate_tags");
@@ -386,6 +385,6 @@ class StackOverflowApplicationTest
 			.header("Authorization", "Impersonation test user 1")
 			.post(Entity.json(json));
 
-		this.assertResponseStatus(response, Status.INTERNAL_SERVER_ERROR);
+		this.assertResponse("post_generated_duplicate_tags", Status.BAD_REQUEST, response);
 	}
 }

@@ -229,6 +229,25 @@ public class QuestionVoteResource
         Instant transactionInstant = Instant.now(this.clock);
         MutationContext mutationContext = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
         PersistentCreator creator = new PersistentCreator(mutationContext, this.dataStore);
+        Klass userKlass = this.domainModel.getUserClass().orElse(null);
+        IncomingCreateDataModelValidator.validate(
+                this.dataStore,
+                userKlass,
+                klass,
+                mutationContext,
+                incomingInstance,
+                errors,
+                warnings);
+
+        if (errors.notEmpty())
+        {
+            Response response = Response
+                    .status(Status.BAD_REQUEST)
+                    .entity(errors)
+                    .build();
+            throw new BadRequestException("Incoming data failed validation.", response);
+        }
+
         MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, incomingInstance);
         Object persistentInstance = creator.create(klass, resolvedKeys, incomingInstance);
 
