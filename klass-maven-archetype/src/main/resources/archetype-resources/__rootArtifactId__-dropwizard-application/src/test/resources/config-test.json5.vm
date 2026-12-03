@@ -2,7 +2,8 @@
 #set( $symbol_dollar = '$' )
 #set( $symbol_escape = '\' )
 {
-	server: {
+	server:
+	{
 		detailedJsonProcessingExceptionMapper: true,
 		applicationConnectors: [
 			{
@@ -19,10 +20,12 @@
 			},
 		],
 		rootPath: "/api/*",
-		requestLog: {
+		requestLog:
+		{
 			appenders: [
 				{
-					type: "console",
+					type: "buffered",
+					timeZone: "system",
 					filterFactories: [
 						{
 							type: "url",
@@ -42,15 +45,23 @@
 			],
 		},
 	},
-	logging: {
-		level: "DEBUG",
-		loggers: {
+	logging:
+	{
+		level: "INFO",
+		loggers:
+		{
 			"${package}": "DEBUG",
-			"com.gs.fw.common.mithra.batch.sqllogs": "DEBUG",
+			"com.gs.fw.common.mithra.batch.sqllogs": "INFO",
 			"com.gs.fw.common.mithra.connectionmanager": "INFO",
 			"com.gs.fw.common.mithra.sqllogs": "DEBUG",
+			"io.liftwizard": "DEBUG",
+			"klass.model.meta.domain": "DEBUG",
+			"liquibase.resource": "INFO",
+			"liquibase.servicelocator": "INFO",
+			"liquibase.util.MD5Util": "INFO",
 			"org.apache.http": "INFO",
 			"org.eclipse.jetty": "INFO",
+			"org.hibernate.validator.internal": "INFO",
 			"org.reflections.Reflections": "INFO",
 		},
 		appenders: [
@@ -62,25 +73,32 @@
 			},
 		],
 	},
-	clock: {
-		type: "fixed",
+	clock:
+	{
+		type: "incrementing",
 		instant: "2000-12-31T23:59:59Z",
+		incrementAmount: "1 day",
 	},
-	klass: {
-		domainModel: {
+	klass:
+	{
+		domainModel:
+		{
 			type: "compiler",
 			sourcePackages: ["klass.model.meta.domain", "${package}"],
 			colorScheme: "dark",
 		},
-		dataStore: {
+		dataStore:
+		{
 			type: "reladomo",
-			uuid: {
+			uuid:
+			{
 				type: "seed",
 				seed: "test seed",
 			},
 		},
 	},
-	configLogging: {
+	configLogging:
+	{
 		enabled: true,
 	},
 	authFilters: [
@@ -90,12 +108,14 @@
 			prefix: "Impersonation",
 		},
 	],
-	h2: {
-		enabled: true,
-		webPort: 8080,
-		tcpPort: 9090,
+	h2:
+	{
+		enabled: false,
+		webPort: 8066,
+		tcpPort: 9066,
 	},
-	cors: {
+	cors:
+	{
 		enabled: false,
 	},
 	dataSources: [
@@ -106,7 +126,8 @@
 			user: "sa",
 			password: "",
 			url: "jdbc:p6spy:h2:mem:;NON_KEYWORDS=USER",
-			properties: {
+			properties:
+			{
 				charSet: "UTF-8",
 			},
 			logValidationErrors: true,
@@ -118,8 +139,9 @@
 			readOnlyByDefault: false,
 			user: "sa",
 			password: "",
-			url: "jdbc:p6spy:h2:tcp://localhost:9090/${rootArtifactId}-h2;NON_KEYWORDS=USER",
-			properties: {
+			url: "jdbc:p6spy:h2:mem:${rootArtifactId}-h2;DB_CLOSE_DELAY=-1;NON_KEYWORDS=USER",
+			properties:
+			{
 				charSet: "UTF-8",
 			},
 			logValidationErrors: true,
@@ -132,19 +154,21 @@
 			user: "sa",
 			password: "",
 			url: "jdbc:p6spy:h2:file:./target/h2db/${rootArtifactId}-h2;NON_KEYWORDS=USER",
-			properties: {
+			properties:
+			{
 				charSet: "UTF-8",
 			},
 			logValidationErrors: true,
 			maxWaitForConnection: "1 second",
 		},
 	],
-	ddlExecutors: [
-		{
-			dataSourceName: "h2-tcp",
-		},
-	],
-	reladomo: {
+	ddlExecutors: [],
+	sampleData:
+	{
+		enabled: false,
+	},
+	reladomo:
+	{
 		runtimeConfigurationPaths: ["reladomo-runtime-configuration/ReladomoRuntimeConfiguration.xml"],
 	},
 	connectionManagers: [
@@ -167,14 +191,32 @@
 			schemaName: "${rootArtifactId}-h2",
 		},
 	],
-	jerseyHttpLogging: {
+	timeZone: "system",
+	jerseyHttpLogging:
+	{
 		enabled: true,
 		maxEntitySize: "1 kilobyte",
 	},
-	bootstrap: {
+	liquibase:
+	{
 		enabled: true,
+		dropEntireSchemaOnStartupAndShutdown: true,
+		dataSourceMigrations: [
+			{
+				dataSourceName: "h2-tcp",
+				migrationFileName: "migrations.xml",
+				migrationFileLocation: "classpath",
+				contexts: [],
+			},
+		],
+		dryRun: false,
 	},
-	graphQL: {
+	bootstrap:
+	{
+		enabled: false,
+	},
+	graphQL:
+	{
 		enableTracing: false,
 		queryCache: "maximumSize=10000",
 		schemaFiles: [
