@@ -532,6 +532,40 @@ association OwnedNaturalOneToOne
     relationship this.key == OwnedNaturalOneToOneTarget.sourceKey
 }
 
+class PrivateKeyOnlySource
+{
+    key: String key;
+}
+
+// The target's only property is the private foreign key to its owner, so generators have nothing to select for it inside its owner.
+class PrivateKeyOnlyTarget
+{
+    sourceKey: String key private;
+}
+
+association PrivateKeyOnlyOneToOne
+{
+    source: PrivateKeyOnlySource[1..1];
+    target: PrivateKeyOnlyTarget[0..1] owned;
+
+    relationship this.key == PrivateKeyOnlyTarget.sourceKey
+}
+
+// The target's properties are all private and its key does not reach its owner, so generators have nothing to select for it anywhere.
+class PrivateIdOnlyTarget
+{
+    id: Long id key private;
+    sourceKey: String private;
+}
+
+association PrivateKeyOnlySourceHasPrivateIdOnlyTargets
+{
+    source: PrivateKeyOnlySource[1..1];
+    privateIdOnlyTargets: PrivateIdOnlyTarget[0..*] owned;
+
+    relationship this.key == PrivateIdOnlyTarget.sourceKey
+}
+
 class OwnedNaturalOneToManySelf
 {
     key: String key;
