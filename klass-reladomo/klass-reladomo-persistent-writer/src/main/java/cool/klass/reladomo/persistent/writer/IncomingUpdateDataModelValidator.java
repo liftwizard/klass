@@ -1004,7 +1004,7 @@ public class IncomingUpdateDataModelValidator
 			JsonNode childNode = jsonNode.path(foreignKeyAssociationName);
 			if (childNode instanceof ObjectNode objectNode)
 			{
-				Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(pair.getTwo(), objectNode);
+				Object result = PersistentSynchronizer.extractKeyFromJson(pair.getTwo(), objectNode);
 				return Objects.requireNonNull(result);
 			}
 			if (childNode.isMissingNode() || childNode.isNull())

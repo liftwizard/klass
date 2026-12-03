@@ -861,7 +861,12 @@ public class IncomingCreateDataModelValidator
 			JsonNode childNode = jsonNode.path(pair.getOne().getName());
 			if (childNode instanceof ObjectNode childObjectNode)
 			{
-				return this.getKeyValue(pair.getTwo(), childObjectNode);
+				Object result = PersistentSynchronizer.extractKeyFromJson(pair.getTwo(), childObjectNode);
+				if (result == null)
+				{
+					this.reportMissingKey(pair.getTwo(), null);
+				}
+				return result;
 			}
 
 			this.reportMissingKey(keyProperty, null);
