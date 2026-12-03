@@ -1,1 +1,4 @@
-[]
+[
+	"Error at CompositeKeyReferenceSource.mappings[0]. Expected unique keys for the children of association end 'CompositeKeyReferenceSource.mappings: CompositeKeyReferenceMapping[0..*]' but got duplicate key [parent 1, target 1].",
+	"Error at CompositeKeyReferenceSource.mappings[1]. Expected unique keys for the children of association end 'CompositeKeyReferenceSource.mappings: CompositeKeyReferenceMapping[0..*]' but got duplicate key [parent 1, target 1]."
+]
