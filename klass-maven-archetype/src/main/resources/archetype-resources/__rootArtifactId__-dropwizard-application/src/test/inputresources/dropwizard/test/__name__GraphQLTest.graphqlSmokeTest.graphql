@@ -1,0 +1,13 @@
+query
+{
+	deleteMeExampleTypes
+	{
+		id
+		name
+		deleteMeExampleOwnedTypes
+		{
+			id
+			name
+		}
+	}
+}
