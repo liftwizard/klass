@@ -562,7 +562,7 @@ public class IncomingUpdateDataModelValidator
                 associationEnd);
         */
 
-		ImmutableList<ImmutableList<Object>> incomingKeys = this.getIncomingKeys(
+		ImmutableList<Optional<ImmutableList<Object>>> incomingKeys = this.getIncomingKeys(
 			incomingChildInstances,
 			associationEnd
 		);
@@ -575,7 +575,10 @@ public class IncomingUpdateDataModelValidator
 		MapIterable<ImmutableList<Object>, Object> persistentChildInstancesByKey =
 			this.getPersistentChildInstancesByKey(incomingChildInstancesByKey, associationEnd);
 
-		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys.toBag();
+		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys
+			.select(Optional::isPresent)
+			.collect(Optional::get)
+			.toBag();
 
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
@@ -586,13 +589,14 @@ public class IncomingUpdateDataModelValidator
 			try
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
-				ImmutableList<Object> keysFromJsonNode = incomingKeys.get(index);
-				if (keysFromJsonNode == null)
+				Optional<ImmutableList<Object>> optionalKeysFromJsonNode = incomingKeys.get(index);
+				if (optionalKeysFromJsonNode.isEmpty())
 				{
 					// The child's id is inferred on insert
 					continue;
 				}
 
+				ImmutableList<Object> keysFromJsonNode = optionalKeysFromJsonNode.get();
 				if (keysFromJsonNode.contains(null))
 				{
 					this.reportMissingKeys(associationEnd, keysFromJsonNode);
@@ -687,7 +691,7 @@ public class IncomingUpdateDataModelValidator
 			return;
 		}
 
-		ImmutableList<ImmutableList<Object>> incomingKeys = this.getIncomingKeys(
+		ImmutableList<Optional<ImmutableList<Object>>> incomingKeys = this.getIncomingKeys(
 			incomingChildInstances,
 			associationEnd
 		);
@@ -702,7 +706,10 @@ public class IncomingUpdateDataModelValidator
 
 		this.reportOmittedChildren(associationEnd, incomingChildInstancesByKey);
 
-		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys.toBag();
+		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys
+			.select(Optional::isPresent)
+			.collect(Optional::get)
+			.toBag();
 
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
@@ -712,8 +719,8 @@ public class IncomingUpdateDataModelValidator
 			try
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
-				ImmutableList<Object> keysFromJsonNode = incomingKeys.get(index);
-				if (keysFromJsonNode == null)
+				Optional<ImmutableList<Object>> optionalKeysFromJsonNode = incomingKeys.get(index);
+				if (optionalKeysFromJsonNode.isEmpty())
 				{
 					// PersistentSynchronizer only updates the existing children of an unowned association end
 					String error = String.format(
@@ -725,6 +732,7 @@ public class IncomingUpdateDataModelValidator
 					continue;
 				}
 
+				ImmutableList<Object> keysFromJsonNode = optionalKeysFromJsonNode.get();
 				if (keysFromJsonNode.contains(null))
 				{
 					this.reportMissingKeys(associationEnd, keysFromJsonNode);
@@ -777,9 +785,9 @@ public class IncomingUpdateDataModelValidator
 
 	/**
 	 * Returns the key of each incoming child, by index.
-	 * A child whose id is inferred on insert has no key, so its entry is null.
+	 * A child whose id is inferred on insert has no key, so its entry is empty.
 	 */
-	private ImmutableList<ImmutableList<Object>> getIncomingKeys(
+	private ImmutableList<Optional<ImmutableList<Object>>> getIncomingKeys(
 		JsonNode incomingChildInstances,
 		AssociationEnd associationEnd
 	)
@@ -788,8 +796,8 @@ public class IncomingUpdateDataModelValidator
 			.withAll(incomingChildInstances)
 			.collect((incomingInstance) ->
 				this.jsonNodeNeedsIdInferredOnInsert(incomingInstance, associationEnd) ?
-					null :
-					this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode)
+					Optional.<ImmutableList<Object>>empty() :
+					Optional.of(this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode))
 			);
 	}
 
@@ -839,20 +847,20 @@ public class IncomingUpdateDataModelValidator
 	@Nonnull
 	private MapIterable<ImmutableList<Object>, JsonNode> indexIncomingJsonInstances(
 		@Nonnull JsonNode incomingInstances,
-		@Nonnull ImmutableList<ImmutableList<Object>> incomingKeys
+		@Nonnull ImmutableList<Optional<ImmutableList<Object>>> incomingKeys
 	)
 	{
 		MutableOrderedMap<ImmutableList<Object>, JsonNode> result = OrderedMapAdapter.adapt(new LinkedHashMap<>());
-		incomingKeys.forEachWithIndex((keys, index) ->
+		incomingKeys.forEachWithIndex((optionalKeys, index) ->
 		{
-			if (keys == null || keys.contains(null))
+			if (optionalKeys.isEmpty() || optionalKeys.get().contains(null))
 			{
 				// Reported with its context by the caller's loop over the incoming children
 				return;
 			}
 
 			// A duplicate key is reported with its context by the caller's loop over the incoming children
-			result.getIfAbsentPut(keys, incomingInstances.path(index));
+			result.getIfAbsentPut(optionalKeys.get(), incomingInstances.path(index));
 		});
 		return result.asUnmodifiable();
 	}
