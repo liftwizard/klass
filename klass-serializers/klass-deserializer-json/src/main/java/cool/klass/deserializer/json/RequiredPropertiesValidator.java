@@ -32,6 +32,8 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import org.eclipse.collections.api.bag.Bag;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 
@@ -198,7 +200,11 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		if (this.pathHere.isPresent() && this.pathHere.get().getMultiplicity() == Multiplicity.ONE_TO_ONE)
+		// A reference outside the projection always points at an existing instance, so it needs its id
+		if (
+			this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION ||
+			(this.pathHere.isPresent() && this.pathHere.get().getMultiplicity() == Multiplicity.ONE_TO_ONE)
+		)
 		{
 			JsonNode jsonNode = this.objectNode.path(dataTypeProperty.getName());
 			if (jsonNode.isMissingNode() || jsonNode.isNull())
@@ -254,7 +260,9 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		if (this.operationMode == OperationMode.PATCH)
+		// A patch leaves out what it does not change, but a child of a to-many association end is only found by its key
+		boolean isChildOfToMany = this.pathHere.isPresent() && this.pathHere.get().getMultiplicity().isToMany();
+		if (this.operationMode == OperationMode.PATCH && !isChildOfToMany)
 		{
 			return;
 		}
@@ -483,12 +491,21 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
+		ImmutableList<Optional<ImmutableList<Object>>> siblingKeys = this.getSiblingKeys(
+			associationEnd,
+			jsonNode,
+			this.operationMode == OperationMode.CREATE
+		);
+		Bag<ImmutableList<Object>> siblingKeyCounts = this.getSiblingKeyCounts(siblingKeys);
+
 		for (var index = 0; index < jsonNode.size(); index++)
 		{
 			var contextNode = new ContextNode(associationEnd, index);
 			int finalIndex = index;
 			this.contextStack.runWithContext(contextNode, () ->
 			{
+				this.handleDuplicateSiblingKey(associationEnd, siblingKeys.get(finalIndex), siblingKeyCounts);
+
 				JsonNode childJsonNode = jsonNode.path(finalIndex);
 				if (childJsonNode instanceof ObjectNode objectNode)
 				{
@@ -496,6 +513,47 @@ public class RequiredPropertiesValidator
 				}
 			});
 		}
+	}
+
+	@Nonnull
+	private ImmutableList<Optional<ImmutableList<Object>>> getSiblingKeys(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode childrenJsonNode,
+		boolean idsAreGenerated
+	)
+	{
+		return Lists.immutable
+			.withAll(childrenJsonNode)
+			.collect((childJsonNode) ->
+				SiblingKeyReader.readSiblingKey(associationEnd, childJsonNode, idsAreGenerated)
+			);
+	}
+
+	@Nonnull
+	private Bag<ImmutableList<Object>> getSiblingKeyCounts(
+		@Nonnull ImmutableList<Optional<ImmutableList<Object>>> siblingKeys
+	)
+	{
+		return siblingKeys.select(Optional::isPresent).collect(Optional::get).toBag();
+	}
+
+	private void handleDuplicateSiblingKey(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Optional<ImmutableList<Object>> siblingKey,
+		@Nonnull Bag<ImmutableList<Object>> siblingKeyCounts
+	)
+	{
+		if (siblingKey.isEmpty() || siblingKeyCounts.occurrencesOf(siblingKey.get()) == 1)
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected unique keys for the children of association end '%s' but got duplicate key %s.",
+			associationEnd,
+			siblingKey.get()
+		);
+		this.contextStack.addError(error);
 	}
 
 	protected void handleAssociationEndOutsideProjection(AssociationEnd associationEnd)
@@ -511,7 +569,10 @@ public class RequiredPropertiesValidator
 				return;
 			}
 
-			if (this.operationMode == OperationMode.REPLACE && associationEnd.isFinal())
+			// A child of a to-many association end is only found by its key, so the reference that carries a key is always needed
+			boolean isKeyReference = this.isKeyReferenceOfToManyChild(associationEnd);
+
+			if (this.operationMode == OperationMode.REPLACE && associationEnd.isFinal() && !isKeyReference)
 			{
 				String warning = String.format(
 					"Expected value for required final property '%s.%s: %s[%s]' but value was %s.",
@@ -525,7 +586,7 @@ public class RequiredPropertiesValidator
 				return;
 			}
 
-			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate())
+			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate() && !isKeyReference)
 			{
 				String warning = String.format(
 					"Expected value for required private property '%s.%s: %s[%s]' but value was %s.",
@@ -542,7 +603,7 @@ public class RequiredPropertiesValidator
 			if (
 				this.operationMode == OperationMode.CREATE ||
 				this.operationMode == OperationMode.REPLACE ||
-				(this.operationMode == OperationMode.PATCH && jsonNode.isNull())
+				(this.operationMode == OperationMode.PATCH && (jsonNode.isNull() || isKeyReference))
 			)
 			{
 				String error = String.format(
@@ -566,6 +627,15 @@ public class RequiredPropertiesValidator
 		{
 			this.handleToManyOutsideProjection(associationEnd, jsonNode);
 		}
+	}
+
+	private boolean isKeyReferenceOfToManyChild(@Nonnull AssociationEnd associationEnd)
+	{
+		return (
+			this.pathHere.isPresent() &&
+			this.pathHere.get().getMultiplicity().isToMany() &&
+			this.klass.getKeyProperties().anySatisfyWith(DataTypeProperty::isForeignKeyThrough, associationEnd)
+		);
 	}
 
 	protected void handleToOneOutsideProjection(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
@@ -671,12 +741,21 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
+		ImmutableList<Optional<ImmutableList<Object>>> siblingKeys = this.getSiblingKeys(
+			associationEnd,
+			jsonNode,
+			false
+		);
+		Bag<ImmutableList<Object>> siblingKeyCounts = this.getSiblingKeyCounts(siblingKeys);
+
 		for (var index = 0; index < jsonNode.size(); index++)
 		{
 			int finalIndex = index;
 			var contextNode = new ContextNode(associationEnd, finalIndex);
 			this.contextStack.runWithContext(contextNode, () ->
 			{
+				this.handleDuplicateSiblingKey(associationEnd, siblingKeys.get(finalIndex), siblingKeyCounts);
+
 				JsonNode childJsonNode = jsonNode.path(finalIndex);
 				if (!(childJsonNode instanceof ObjectNode))
 				{
