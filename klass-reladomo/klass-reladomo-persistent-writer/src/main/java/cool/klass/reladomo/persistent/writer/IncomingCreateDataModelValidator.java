@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.Klass;
@@ -46,7 +47,6 @@ import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.stack.MutableStack;
-import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 
 public class IncomingCreateDataModelValidator
@@ -771,40 +771,7 @@ public class IncomingCreateDataModelValidator
 				.getIfAbsent(oppositeForeignKey, () -> this.getKeyValue(oppositeForeignKey, parentJsonNode));
 		}
 
-		if (keysMatchingThisForeignKey.notEmpty())
-		{
-			if (keysMatchingThisForeignKey.size() != 1)
-			{
-				throw new AssertionError();
-			}
-
-			Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
-
-			JsonNode childNode = jsonNode.path(pair.getOne().getName());
-			if (childNode instanceof ObjectNode childObjectNode)
-			{
-				Object result = PersistentSynchronizer.extractKeyFromJson(pair.getTwo(), childObjectNode);
-				if (result == null)
-				{
-					throw this.getMissingKeyAssertion(pair.getTwo());
-				}
-				return result;
-			}
-
-			throw this.getMissingKeyAssertion(keyProperty);
-		}
-
-		if (jsonNode instanceof ObjectNode objectNode)
-		{
-			Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
-			if (result == null)
-			{
-				throw this.getMissingKeyAssertion(keyProperty);
-			}
-			return result;
-		}
-
-		throw new AssertionError(jsonNode);
+		return JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() -> this.getMissingKeyAssertion(keyProperty));
 	}
 
 	@Nullable
