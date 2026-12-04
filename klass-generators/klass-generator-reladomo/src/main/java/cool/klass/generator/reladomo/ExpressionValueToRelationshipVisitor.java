@@ -89,33 +89,26 @@ class ExpressionValueToRelationshipVisitor
 	@Override
 	public void visitBooleanLiteral(@Nonnull BooleanLiteralValue booleanLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitBooleanLiteral() not implemented yet"
-		);
+		this.stringBuilder.append(booleanLiteralValue.getValue());
 	}
 
 	@Override
 	public void visitIntegerLiteral(@Nonnull IntegerLiteralValue integerLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitIntegerLiteral() not implemented yet"
-		);
+		this.stringBuilder.append(integerLiteralValue.getValue());
 	}
 
 	@Override
 	public void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitFloatingPointLiteral() not implemented yet"
-		);
+		this.stringBuilder.append(floatingPointLiteralValue.getValue());
 	}
 
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitStringLiteral() not implemented yet"
-		);
+		String escaped = stringLiteralValue.getValue().replace("\\", "\\\\").replace("\"", "\\\"");
+		this.stringBuilder.append('"').append(escaped).append('"');
 	}
 
 	@Override
