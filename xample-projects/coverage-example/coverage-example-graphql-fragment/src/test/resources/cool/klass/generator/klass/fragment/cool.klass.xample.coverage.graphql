@@ -149,6 +149,19 @@ fragment OwnedNaturalOneToOneTargetFragment on OwnedNaturalOneToOneTarget
 	value
 }
 
+fragment PrivateKeyOnlySourceFragment on PrivateKeyOnlySource
+{
+	key
+}
+
+fragment PrivateKeyOnlyTargetFragment on PrivateKeyOnlyTarget
+{
+	source
+	{
+		key
+	}
+}
+
 fragment OwnedNaturalSelfOneToManyNodeFragment on OwnedNaturalSelfOneToManyNode
 {
 	key
