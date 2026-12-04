@@ -75,7 +75,7 @@ public class RelationshipPhase
 			this.compilerState.getDomainModel(),
 			association.getTargetEnd().getType()
 		);
-		new ParseTreeWalker().walk(listener, criteriaExpressionContext);
+		new ParseTreeWalker().walk(listener, ctx);
 		relationship.setUnsupportedCriteria(listener.getUnsupportedCriteria());
 
 		if (listener.hasForeignKeys())

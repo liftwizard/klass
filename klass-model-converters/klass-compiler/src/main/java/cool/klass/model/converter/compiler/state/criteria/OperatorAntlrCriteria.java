@@ -177,6 +177,12 @@ public class OperatorAntlrCriteria
 		AntlrAssociationEnd sourceEnd = association.getSourceEnd();
 		AntlrAssociationEnd targetEnd = association.getTargetEnd();
 
+		if (!this.isJoin())
+		{
+			// This criteria compares a property with a literal or null, so it only filters rows and has no foreign keys to add
+			return;
+		}
+
 		AntlrThisMemberReferencePath thisMemberReferencePath = this.getThisMemberReferencePath();
 		AntlrTypeMemberReferencePath typeMemberReferencePath = this.getTypeMemberReferencePath();
 
@@ -293,6 +299,17 @@ public class OperatorAntlrCriteria
 		}
 
 		return null;
+	}
+
+	private boolean isJoin()
+	{
+		boolean hasThisReference =
+			this.sourceValue instanceof AntlrThisMemberReferencePath ||
+			this.targetValue instanceof AntlrThisMemberReferencePath;
+		boolean hasTypeReference =
+			this.sourceValue instanceof AntlrTypeMemberReferencePath ||
+			this.targetValue instanceof AntlrTypeMemberReferencePath;
+		return hasThisReference && hasTypeReference;
 	}
 
 	@Nonnull

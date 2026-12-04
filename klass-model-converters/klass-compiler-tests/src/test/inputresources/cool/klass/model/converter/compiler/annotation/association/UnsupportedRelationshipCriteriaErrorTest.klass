@@ -60,35 +60,3 @@ association SourceHasNativeTargets
 
     relationship native(sourceKeyMatches)
 }
-
-class OrFilterTarget
-{
-    key: String key;
-    sourceKey: String;
-    status: String?;
-}
-
-class EdgePointFilterTarget
-    systemTemporal
-{
-    key: String key;
-    sourceKey: String;
-}
-
-// TODO: Support || as a filter beside an equality join
-association SourceHasOrFilterTargets
-{
-    source: Source[1..1];
-    orFilterTargets: OrFilterTarget[0..*];
-
-    relationship this.key == OrFilterTarget.sourceKey && (OrFilterTarget.status == "active" || OrFilterTarget.status == null)
-}
-
-// TODO: Support equalsEdgePoint beside an equality join
-association SourceHasEdgePointFilterTargets
-{
-    source: Source[1..1];
-    edgePointFilterTargets: EdgePointFilterTarget[0..*];
-
-    relationship this.key == EdgePointFilterTarget.sourceKey && EdgePointFilterTarget.system equalsEdgePoint
-}

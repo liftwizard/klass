@@ -83,6 +83,12 @@ public class AntlrOrCriteria
 	}
 
 	@Override
+	public void addForeignKeys()
+	{
+		// Both sides of an || only filter rows, because a join inside || is a compiler error, so there are no foreign keys to add
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitOr(this);

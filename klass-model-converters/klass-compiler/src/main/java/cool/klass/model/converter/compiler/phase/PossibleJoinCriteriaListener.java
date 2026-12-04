@@ -28,13 +28,13 @@ import cool.klass.model.meta.grammar.KlassBaseListener;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
-import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionOrContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.ExpressionValueContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
+import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
@@ -55,7 +55,8 @@ public class PossibleJoinCriteriaListener
 
 	private boolean criteriaNativeUsed;
 	private boolean allEqualityOperators = true;
-	private boolean allOperatorsCrossTypes = true;
+	private boolean hasJoin;
+	private int orDepth;
 	private boolean allMemberReferencesAreDirect = true;
 	private boolean allTypeMembersMatch = true;
 	private boolean allReferencesResolve = true;
@@ -67,7 +68,7 @@ public class PossibleJoinCriteriaListener
 	}
 
 	/**
-	 * Returns each criteria that a relationship cannot use, with its text, for AntlrRelationship to report as a compiler error.
+	 * Returns each criteria that a relationship cannot use, with the problem, for AntlrRelationship to report as a compiler error.
 	 */
 	@Nonnull
 	public OrderedMap<CriteriaExpressionContext, String> getUnsupportedCriteria()
@@ -81,17 +82,11 @@ public class PossibleJoinCriteriaListener
 			this.unsupportedCriteria.isEmpty() &&
 			!this.criteriaNativeUsed &&
 			this.allEqualityOperators &&
-			this.allOperatorsCrossTypes &&
+			this.hasJoin &&
 			this.allMemberReferencesAreDirect &&
 			this.allTypeMembersMatch &&
 			this.allReferencesResolve
 		);
-	}
-
-	@Override
-	public void enterCriteriaEdgePoint(@Nonnull CriteriaEdgePointContext ctx)
-	{
-		this.unsupportedCriteria.put(ctx, "equalsEdgePoint");
 	}
 
 	@Override
@@ -104,7 +99,7 @@ public class PossibleJoinCriteriaListener
 	@Override
 	public void enterCriteriaAll(@Nonnull CriteriaAllContext ctx)
 	{
-		this.unsupportedCriteria.put(ctx, "all");
+		this.unsupportedCriteria.put(ctx, "cannot use 'all'");
 	}
 
 	@Override
@@ -112,25 +107,61 @@ public class PossibleJoinCriteriaListener
 	{
 		super.enterCriteriaOperator(ctx);
 
-		if (ctx.operator().equalityOperator() == null)
-		{
-			this.allEqualityOperators = false;
-		}
 		ExpressionValueContext source = ctx.source;
 		ExpressionValueContext target = ctx.target;
+
 		boolean noThisReference = source.thisMemberReferencePath() == null && target.thisMemberReferencePath() == null;
 		boolean noTypeReference = source.typeMemberReferencePath() == null && target.typeMemberReferencePath() == null;
 		if (noThisReference || noTypeReference)
 		{
-			this.allOperatorsCrossTypes = false;
+			// This criteria compares a property with a literal or null, so it only filters rows and no foreign key is inferred from it
+			return;
 		}
+
+		this.hasJoin = true;
+
+		if (this.orDepth > 0)
+		{
+			this.unsupportedCriteria.put(
+				ctx,
+				"compares '%s' with '%s' inside '||', which can only combine filters that compare a property with a literal or null".formatted(
+					source.getText(),
+					target.getText()
+				)
+			);
+			return;
+		}
+
+		if (ctx.operator().equalityOperator() == null)
+		{
+			this.allEqualityOperators = false;
+		}
+
 		// TODO: check time ranges against time instants
 	}
 
 	@Override
 	public void enterCriteriaExpressionOr(@Nonnull CriteriaExpressionOrContext ctx)
 	{
-		this.unsupportedCriteria.put(ctx, "||");
+		this.orDepth++;
+	}
+
+	@Override
+	public void exitCriteriaExpressionOr(@Nonnull CriteriaExpressionOrContext ctx)
+	{
+		this.orDepth--;
+	}
+
+	@Override
+	public void exitRelationship(@Nonnull RelationshipContext ctx)
+	{
+		if (!this.hasJoin && this.unsupportedCriteria.isEmpty() && !this.criteriaNativeUsed)
+		{
+			this.unsupportedCriteria.put(
+				ctx.criteriaExpression(),
+				"needs a join between a property of 'this' and a property of '%s'".formatted(this.targetType.getName())
+			);
+		}
 	}
 
 	@Override
