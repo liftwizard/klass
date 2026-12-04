@@ -37,11 +37,21 @@ import org.eclipse.collections.api.tuple.Pair;
  * The value of a foreign key is the matching key inside the nested reference, so the reference's other properties are not part of the key.
  * That key can itself be a foreign key, so the lookup follows nested references to any depth.
  */
-final class JsonKeyReader
+public final class JsonKeyReader
 {
 	private JsonKeyReader()
 	{
 		throw new AssertionError("Suppress default constructor for noninstantiability");
+	}
+
+	/**
+	 * Returns the value of a key property, or empty when the json has none.
+	 * It relies on the json type checking having run, and having stopped a request with errors.
+	 */
+	@Nonnull
+	public static Optional<Object> readKey(@Nonnull DataTypeProperty keyProperty, @Nonnull JsonNode jsonNode)
+	{
+		return JsonKeyReader.readKey(keyProperty, jsonNode, JsonKeyReader::readValue);
 	}
 
 	@Nonnull
