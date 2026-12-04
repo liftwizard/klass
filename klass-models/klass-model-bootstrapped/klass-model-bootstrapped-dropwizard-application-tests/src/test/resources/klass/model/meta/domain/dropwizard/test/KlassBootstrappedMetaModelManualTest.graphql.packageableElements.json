@@ -1095,6 +1095,113 @@
 			},
 			{
 				"__typename": "Klass",
+				"name": "BooleanLiteral",
+				"packageName": "klass.model.meta.domain",
+				"superInterfaces": [],
+				"classifierModifiers": [],
+				"dataTypeProperties": [
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "value",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [],
+						"primitiveType": "BOOLEAN",
+						"minValidation": null,
+						"maxValidation": null
+					}
+				],
+				"abstractClass": false,
+				"superClass":
+				{
+					"name": "ExpressionValue"
+				},
+				"parameterizedProperties": []
+			},
+			{
+				"__typename": "Klass",
+				"name": "IntegerLiteral",
+				"packageName": "klass.model.meta.domain",
+				"superInterfaces": [],
+				"classifierModifiers": [],
+				"dataTypeProperties": [
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "value",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [],
+						"primitiveType": "LONG",
+						"minValidation": null,
+						"maxValidation": null
+					}
+				],
+				"abstractClass": false,
+				"superClass":
+				{
+					"name": "ExpressionValue"
+				},
+				"parameterizedProperties": []
+			},
+			{
+				"__typename": "Klass",
+				"name": "FloatingPointLiteral",
+				"packageName": "klass.model.meta.domain",
+				"superInterfaces": [],
+				"classifierModifiers": [],
+				"dataTypeProperties": [
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "value",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [],
+						"primitiveType": "DOUBLE",
+						"minValidation": null,
+						"maxValidation": null
+					}
+				],
+				"abstractClass": false,
+				"superClass":
+				{
+					"name": "ExpressionValue"
+				},
+				"parameterizedProperties": []
+			},
+			{
+				"__typename": "Klass",
+				"name": "StringLiteral",
+				"packageName": "klass.model.meta.domain",
+				"superInterfaces": [],
+				"classifierModifiers": [],
+				"dataTypeProperties": [
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "value",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation":
+						{
+							"number": 8192
+						},
+						"propertyModifiers": [],
+						"primitiveType": "STRING",
+						"minValidation": null,
+						"maxValidation": null
+					}
+				],
+				"abstractClass": false,
+				"superClass":
+				{
+					"name": "ExpressionValue"
+				},
+				"parameterizedProperties": []
+			},
+			{
+				"__typename": "Klass",
 				"name": "ParameterReference",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
