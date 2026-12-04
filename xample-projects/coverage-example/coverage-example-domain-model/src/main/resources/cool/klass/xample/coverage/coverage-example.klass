@@ -206,6 +206,17 @@ projection PropertiesOptionalProjection on PropertiesOptional
 
 service PropertiesOptionalResource on PropertiesOptional
 {
+    /propertiesOptional/literals
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.optionalString == "PropertiesOptional optionalString 1 ☝"
+                    || this.optionalInteger == 2
+                    || this.optionalDouble == 1.5
+                    || this.optionalBoolean == true
+                    || this.optionalLong == null;
+            projection  : PropertiesOptionalProjection;
+        }
     /propertiesOptional
         POST
         {
