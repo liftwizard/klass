@@ -169,6 +169,9 @@ public interface DataTypeProperty
 
 	boolean isForeignKey();
 
+	/**
+	 * Returns whether this property is a foreign key only to its own class, like the parent id of a tree node.
+	 */
 	boolean isForeignKeyToSelf();
 
 	boolean isVersion();
@@ -202,9 +205,24 @@ public interface DataTypeProperty
 		return dataTypeProperty.getForeignKeysMatchingThisKey().containsValue(Lists.immutable.with(this));
 	}
 
+	/**
+	 * Returns whether this property is a foreign key to a class other than its own.
+	 */
+	default boolean isForeignKeyToAnotherClass()
+	{
+		return this.isForeignKey() && !this.isForeignKeyToSelf();
+	}
+
+	/**
+	 * Returns whether this property is a foreign key to the type that the association end points at.
+	 */
+	default boolean isForeignKeyThrough(@Nonnull AssociationEnd associationEnd)
+	{
+		return this.getKeysMatchingThisForeignKey().containsKey(associationEnd);
+	}
+
 	default boolean isForeignKeyMatchingKeyOnPath(AssociationEnd pathHere)
 	{
-		var opposite = pathHere.getOpposite();
-		return this.getKeysMatchingThisForeignKey().containsKey(opposite);
+		return this.isForeignKeyThrough(pathHere.getOpposite());
 	}
 }
