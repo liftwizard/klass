@@ -5901,11 +5901,7 @@
 		"name": "CompositeKeyReferenceMapping",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
-		"classifierModifiers": [
-			{
-				"keyword": "systemTemporal"
-			}
-		],
+		"classifierModifiers": [],
 		"dataTypeProperties": [
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
@@ -5958,60 +5954,6 @@
 					}
 				],
 				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "system",
-				"optional": true,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "system"
-					},
-					{
-						"keyword": "private"
-					}
-				],
-				"primitiveType": "TemporalRange",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "systemFrom",
-				"optional": true,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "system"
-					},
-					{
-						"keyword": "from"
-					}
-				],
-				"primitiveType": "TemporalInstant",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "systemTo",
-				"optional": true,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "system"
-					},
-					{
-						"keyword": "to"
-					}
-				],
-				"primitiveType": "TemporalInstant",
 				"minValidation": null,
 				"maxValidation": null
 			}
