@@ -81,33 +81,25 @@ public class BootstrapExpressionValueVisitor3
 	@Override
 	public void visitBooleanLiteral(@Nonnull BooleanLiteralValue booleanLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitBooleanLiteral() not implemented yet"
-		);
+		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
 	}
 
 	@Override
 	public void visitIntegerLiteral(@Nonnull IntegerLiteralValue integerLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitIntegerLiteral() not implemented yet"
-		);
+		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
 	}
 
 	@Override
 	public void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitFloatingPointLiteral() not implemented yet"
-		);
+		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
 	}
 
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitStringLiteral() not implemented yet"
-		);
+		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
 	}
 
 	@Override
@@ -131,8 +123,6 @@ public class BootstrapExpressionValueVisitor3
 	@Override
 	public void visitNullLiteral(@Nonnull NullLiteral nullLiteral)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitNullLiteral() not implemented yet"
-		);
+		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
 	}
 }
