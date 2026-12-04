@@ -26,6 +26,7 @@ import javax.annotation.Nonnull;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
+import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.OperationMode;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -77,8 +78,9 @@ public class PersistentCreator
 				continue;
 			}
 
-			Object keyValue = extractKeyFromJson(keyProperty, jsonNode);
-			Objects.requireNonNull(keyValue, () -> "Expected non-null key for property: " + keyProperty);
+			Object keyValue = JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() ->
+				new NullPointerException("Expected non-null key for property: " + keyProperty)
+			);
 			keys.put(keyProperty, keyValue);
 		}
 
