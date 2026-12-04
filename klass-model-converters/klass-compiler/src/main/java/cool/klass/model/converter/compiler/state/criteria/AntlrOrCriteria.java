@@ -83,6 +83,12 @@ public class AntlrOrCriteria
 	}
 
 	@Override
+	public void addForeignKeys()
+	{
+		// A filter beside the join, which has no foreign keys of its own
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitOr(this);

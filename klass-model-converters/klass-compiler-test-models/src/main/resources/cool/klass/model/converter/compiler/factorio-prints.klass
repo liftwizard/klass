@@ -366,10 +366,8 @@ class DisqusComment
     id                  : Long id key;
     replyToId           : Long? private;
     authorName          : String? private;
-    createdOn           : Instant? createdOn final;
-
-    // TODO 2023-12-03: Why isn't blueprintKey considered a foreign key? Is it because of the unusual relationship relationship this.key == DisqusComment.blueprintKey && DisqusComment.replyToId == null
     blueprintKey        : String private maxLength(256);
+    createdOn           : Instant? createdOn final;
     text                : String maxLength(32_768);
     deleted             : Boolean;
 }
