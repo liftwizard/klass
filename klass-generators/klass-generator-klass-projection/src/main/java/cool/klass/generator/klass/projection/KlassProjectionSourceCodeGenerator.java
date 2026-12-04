@@ -285,8 +285,7 @@ public final class KlassProjectionSourceCodeGenerator
 				.getKeyProperties()
 				.anySatisfy(
 					(keyProperty) ->
-						keyProperty.isForeignKeyToAnotherProperty() &&
-						keyProperty.isForeignKeyThrough(associationEnd)
+						keyProperty.isForeignKeyToAnotherProperty() && keyProperty.isForeignKeyThrough(associationEnd)
 				)
 		);
 	}
