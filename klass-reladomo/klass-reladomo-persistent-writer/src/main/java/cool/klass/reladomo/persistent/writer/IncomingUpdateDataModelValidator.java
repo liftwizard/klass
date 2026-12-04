@@ -31,6 +31,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
@@ -49,7 +50,6 @@ import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.list.mutable.ListAdapter;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.utility.ListIterate;
@@ -1016,38 +1016,8 @@ public class IncomingUpdateDataModelValidator
 			return Objects.requireNonNull(result);
 		}
 
-		if (keysMatchingThisForeignKey.notEmpty())
-		{
-			if (keysMatchingThisForeignKey.size() != 1)
-			{
-				throw new AssertionError();
-			}
-
-			Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
-
-			AssociationEnd foreignKeyAssociation = pair.getOne();
-			String foreignKeyAssociationName = foreignKeyAssociation.getName();
-			JsonNode childNode = jsonNode.path(foreignKeyAssociationName);
-			if (childNode instanceof ObjectNode objectNode)
-			{
-				Object result = PersistentSynchronizer.extractKeyFromJson(pair.getTwo(), objectNode);
-				return Objects.requireNonNull(result);
-			}
-			if (childNode.isMissingNode() || childNode.isNull())
-			{
-				// The key is a foreign key, so its value has to come from the nested reference, and the caller asserts that it did
-				return null;
-			}
-			throw new AssertionError(childNode.getClass().getCanonicalName());
-		}
-
-		if (jsonNode instanceof ObjectNode objectNode)
-		{
-			// The caller asserts that the json validation rejected a missing key
-			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
-		}
-
-		throw new AssertionError();
+		// The caller asserts that the json validation rejected a missing key
+		return JsonKeyReader.readKey(keyProperty, jsonNode).orElse(null);
 	}
 
 	private String getJsonTypeError(@Nonnull String expectedType, @Nonnull JsonNode jsonNode)
