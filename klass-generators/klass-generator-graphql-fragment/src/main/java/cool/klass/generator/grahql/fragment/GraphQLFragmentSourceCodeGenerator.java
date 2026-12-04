@@ -284,8 +284,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 				.getKeyProperties()
 				.anySatisfy(
 					(keyProperty) ->
-						keyProperty.isForeignKeyToAnotherProperty() &&
-						keyProperty.isForeignKeyThrough(associationEnd)
+						keyProperty.isForeignKeyToAnotherProperty() && keyProperty.isForeignKeyThrough(associationEnd)
 				)
 		);
 	}
