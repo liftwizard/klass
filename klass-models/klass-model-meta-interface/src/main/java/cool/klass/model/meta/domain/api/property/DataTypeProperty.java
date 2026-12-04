@@ -174,17 +174,20 @@ public interface DataTypeProperty
 	 */
 	boolean isForeignKeyToSelf();
 
-	boolean isVersion();
-
-	@Override
-	default boolean isDerived()
+	/**
+	 * Returns whether this property is a foreign key to a class other than its own.
+	 */
+	default boolean isForeignKeyToAnotherClass()
 	{
-		return this.getModifiers().anySatisfy(Modifier::isDerived);
+		return this.isForeignKey() && !this.isForeignKeyToSelf();
 	}
 
-	default boolean isUserId()
+	/**
+	 * Returns whether this property is a foreign key to the type that the association end points at.
+	 */
+	default boolean isForeignKeyThrough(@Nonnull AssociationEnd associationEnd)
 	{
-		return this.getModifiers().anySatisfy(Modifier::isUserId);
+		return this.getKeysMatchingThisForeignKey().containsKey(associationEnd);
 	}
 
 	default boolean isForeignKeyWithOpposite()
@@ -205,24 +208,16 @@ public interface DataTypeProperty
 		return dataTypeProperty.getForeignKeysMatchingThisKey().containsValue(Lists.immutable.with(this));
 	}
 
-	/**
-	 * Returns whether this property is a foreign key to a class other than its own.
-	 */
-	default boolean isForeignKeyToAnotherClass()
+	boolean isVersion();
+
+	@Override
+	default boolean isDerived()
 	{
-		return this.isForeignKey() && !this.isForeignKeyToSelf();
+		return this.getModifiers().anySatisfy(Modifier::isDerived);
 	}
 
-	/**
-	 * Returns whether this property is a foreign key to the type that the association end points at.
-	 */
-	default boolean isForeignKeyThrough(@Nonnull AssociationEnd associationEnd)
+	default boolean isUserId()
 	{
-		return this.getKeysMatchingThisForeignKey().containsKey(associationEnd);
-	}
-
-	default boolean isForeignKeyMatchingKeyOnPath(AssociationEnd pathHere)
-	{
-		return this.isForeignKeyThrough(pathHere.getOpposite());
+		return this.getModifiers().anySatisfy(Modifier::isUserId);
 	}
 }
