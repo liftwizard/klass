@@ -634,7 +634,7 @@ public class RequiredPropertiesValidator
 		return (
 			this.pathHere.isPresent() &&
 			this.pathHere.get().getMultiplicity().isToMany() &&
-			this.klass.getKeyProperties().anySatisfy((keyProperty) -> keyProperty.isForeignKeyThrough(associationEnd))
+			this.klass.getKeyProperties().anySatisfyWith(DataTypeProperty::isForeignKeyThrough, associationEnd)
 		);
 	}
 

@@ -34,7 +34,11 @@ import cool.klass.model.meta.domain.api.value.literal.LiteralListValue;
 import cool.klass.model.meta.domain.api.value.literal.NullLiteral;
 import cool.klass.model.meta.domain.api.value.literal.StringLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.UserLiteral;
+import klass.model.meta.domain.BooleanLiteral;
+import klass.model.meta.domain.FloatingPointLiteral;
+import klass.model.meta.domain.IntegerLiteral;
 import klass.model.meta.domain.MemberReferencePath;
+import klass.model.meta.domain.StringLiteral;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
@@ -54,13 +58,13 @@ public class BootstrapExpressionValueVisitor2
 		Lists.mutable.empty();
 
 	private final MutableList<klass.model.meta.domain.NullLiteral> bootstrappedNullLiterals = Lists.mutable.empty();
-	private final MutableList<klass.model.meta.domain.BooleanLiteral> bootstrappedBooleanLiterals =
+	private final MutableList<BooleanLiteral> bootstrappedBooleanLiterals =
 		Lists.mutable.empty();
-	private final MutableList<klass.model.meta.domain.IntegerLiteral> bootstrappedIntegerLiterals =
+	private final MutableList<IntegerLiteral> bootstrappedIntegerLiterals =
 		Lists.mutable.empty();
-	private final MutableList<klass.model.meta.domain.FloatingPointLiteral> bootstrappedFloatingPointLiterals =
+	private final MutableList<FloatingPointLiteral> bootstrappedFloatingPointLiterals =
 		Lists.mutable.empty();
-	private final MutableList<klass.model.meta.domain.StringLiteral> bootstrappedStringLiterals = Lists.mutable.empty();
+	private final MutableList<StringLiteral> bootstrappedStringLiterals = Lists.mutable.empty();
 
 	public BootstrapExpressionValueVisitor2(
 		ImmutableMap<ExpressionValue, klass.model.meta.domain.ExpressionValue> expressionValuesByExpressionValue
@@ -89,22 +93,22 @@ public class BootstrapExpressionValueVisitor2
 		return this.bootstrappedNullLiterals;
 	}
 
-	public MutableList<klass.model.meta.domain.BooleanLiteral> getBootstrappedBooleanLiterals()
+	public MutableList<BooleanLiteral> getBootstrappedBooleanLiterals()
 	{
 		return this.bootstrappedBooleanLiterals;
 	}
 
-	public MutableList<klass.model.meta.domain.IntegerLiteral> getBootstrappedIntegerLiterals()
+	public MutableList<IntegerLiteral> getBootstrappedIntegerLiterals()
 	{
 		return this.bootstrappedIntegerLiterals;
 	}
 
-	public MutableList<klass.model.meta.domain.FloatingPointLiteral> getBootstrappedFloatingPointLiterals()
+	public MutableList<FloatingPointLiteral> getBootstrappedFloatingPointLiterals()
 	{
 		return this.bootstrappedFloatingPointLiterals;
 	}
 
-	public MutableList<klass.model.meta.domain.StringLiteral> getBootstrappedStringLiterals()
+	public MutableList<StringLiteral> getBootstrappedStringLiterals()
 	{
 		return this.bootstrappedStringLiterals;
 	}
@@ -167,7 +171,7 @@ public class BootstrapExpressionValueVisitor2
 	public void visitBooleanLiteral(@Nonnull BooleanLiteralValue booleanLiteralValue)
 	{
 		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(booleanLiteralValue);
-		var bootstrappedBooleanLiteral = new klass.model.meta.domain.BooleanLiteral();
+		var bootstrappedBooleanLiteral = new BooleanLiteral();
 		this.bootstrappedBooleanLiterals.add(bootstrappedBooleanLiteral);
 		bootstrappedBooleanLiteral.setId(bootstrappedExpressionValue.getId());
 		bootstrappedBooleanLiteral.setValue(booleanLiteralValue.getValue());
@@ -177,7 +181,7 @@ public class BootstrapExpressionValueVisitor2
 	public void visitIntegerLiteral(@Nonnull IntegerLiteralValue integerLiteralValue)
 	{
 		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(integerLiteralValue);
-		var bootstrappedIntegerLiteral = new klass.model.meta.domain.IntegerLiteral();
+		var bootstrappedIntegerLiteral = new IntegerLiteral();
 		this.bootstrappedIntegerLiterals.add(bootstrappedIntegerLiteral);
 		bootstrappedIntegerLiteral.setId(bootstrappedExpressionValue.getId());
 		bootstrappedIntegerLiteral.setValue(integerLiteralValue.getValue());
@@ -187,7 +191,7 @@ public class BootstrapExpressionValueVisitor2
 	public void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue)
 	{
 		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(floatingPointLiteralValue);
-		var bootstrappedFloatingPointLiteral = new klass.model.meta.domain.FloatingPointLiteral();
+		var bootstrappedFloatingPointLiteral = new FloatingPointLiteral();
 		this.bootstrappedFloatingPointLiterals.add(bootstrappedFloatingPointLiteral);
 		bootstrappedFloatingPointLiteral.setId(bootstrappedExpressionValue.getId());
 		bootstrappedFloatingPointLiteral.setValue(floatingPointLiteralValue.getValue());
@@ -197,7 +201,7 @@ public class BootstrapExpressionValueVisitor2
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
 		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(stringLiteralValue);
-		var bootstrappedStringLiteral = new klass.model.meta.domain.StringLiteral();
+		var bootstrappedStringLiteral = new StringLiteral();
 		this.bootstrappedStringLiterals.add(bootstrappedStringLiteral);
 		bootstrappedStringLiteral.setId(bootstrappedExpressionValue.getId());
 		bootstrappedStringLiteral.setValue(stringLiteralValue.getValue());
