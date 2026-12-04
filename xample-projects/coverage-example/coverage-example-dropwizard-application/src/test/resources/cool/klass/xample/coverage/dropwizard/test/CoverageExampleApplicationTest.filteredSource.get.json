@@ -1,0 +1,33 @@
+[
+	{
+		"key": "FilteredSource key 1 ☝",
+		"value": "FilteredSource value 1 ☝",
+		"orFilteredTargets": [],
+		"edgePointFilteredTargets": [
+			{
+				"key": "EdgePointFilteredTarget key 1 ☝",
+				"value": "EdgePointFilteredTarget value 1 ☝",
+				"systemFrom": "1999-12-31T23:59:00Z",
+				"systemTo": null
+			}
+		]
+	},
+	{
+		"key": "FilteredSource key 2 ✌",
+		"value": "FilteredSource value 2 ✌",
+		"orFilteredTargets": [
+			{
+				"key": "OrFilteredTarget key 2 ✌",
+				"status": null
+			}
+		],
+		"edgePointFilteredTargets": [
+			{
+				"key": "EdgePointFilteredTarget key 2 ✌",
+				"value": "EdgePointFilteredTarget value 2 ✌",
+				"systemFrom": "1999-12-31T23:59:00Z",
+				"systemTo": null
+			}
+		]
+	}
+]

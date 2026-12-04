@@ -125,6 +125,12 @@ public class EdgePointAntlrCriteria
 	}
 
 	@Override
+	public void addForeignKeys()
+	{
+		// An equalsEdgePoint criteria only filters rows, so it has no foreign keys to add
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitEdgePoint(this);
