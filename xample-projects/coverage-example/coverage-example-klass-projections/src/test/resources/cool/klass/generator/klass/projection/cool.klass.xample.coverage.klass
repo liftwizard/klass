@@ -511,6 +511,36 @@ projection SharedSyntheticOneToManySelfProjection on SharedSyntheticOneToManySel
     },
 }
 
+projection FilteredSourceProjection on FilteredSource
+{
+    key: "FilteredSource key",
+    systemFrom: "FilteredSource systemFrom",
+    systemTo: "FilteredSource systemTo",
+    value: "FilteredSource value",
+    orFilteredTargets: {
+        key: "OrFilteredTarget key",
+    },
+    edgePointFilteredTargets: {
+        key: "EdgePointFilteredTarget key",
+    },
+}
+
+projection OrFilteredTargetProjection on OrFilteredTarget
+{
+    key: "OrFilteredTarget key",
+    systemFrom: "OrFilteredTarget systemFrom",
+    systemTo: "OrFilteredTarget systemTo",
+    status: "OrFilteredTarget status",
+}
+
+projection EdgePointFilteredTargetProjection on EdgePointFilteredTarget
+{
+    key: "EdgePointFilteredTarget key",
+    systemFrom: "EdgePointFilteredTarget systemFrom",
+    systemTo: "EdgePointFilteredTarget systemTo",
+    value: "EdgePointFilteredTarget value",
+}
+
 projection ClassOwningClassWithDerivedPropertyProjection on ClassOwningClassWithDerivedProperty
 {
     key: "ClassOwningClassWithDerivedProperty key",

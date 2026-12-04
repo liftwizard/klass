@@ -618,6 +618,38 @@ fragment SharedSyntheticOneToManySelfFragment on SharedSyntheticOneToManySelf
 	}
 }
 
+fragment FilteredSourceFragment on FilteredSource
+{
+	key
+	systemFrom
+	systemTo
+	value
+	orFilteredTargets
+	{
+		key
+	}
+	edgePointFilteredTargets
+	{
+		key
+	}
+}
+
+fragment OrFilteredTargetFragment on OrFilteredTarget
+{
+	key
+	systemFrom
+	systemTo
+	status
+}
+
+fragment EdgePointFilteredTargetFragment on EdgePointFilteredTarget
+{
+	key
+	systemFrom
+	systemTo
+	value
+}
+
 fragment ClassOwningClassWithDerivedPropertyFragment on ClassOwningClassWithDerivedProperty
 {
 	key

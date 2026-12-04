@@ -1120,6 +1120,78 @@ service SharedSyntheticOneToManySelfResource on SharedSyntheticOneToManySelf
         }
 }
 
+class FilteredSource
+    systemTemporal
+{
+    key: String key;
+    value: String;
+}
+
+class OrFilteredTarget
+    systemTemporal
+{
+    key: String key;
+    sourceKey: String private;
+    status: String?;
+}
+
+class EdgePointFilteredTarget
+    systemTemporal
+{
+    key: String key;
+    sourceKey: String private;
+    value: String;
+}
+
+// The relationship joins on the foreign key and filters with ||, so the source only has the targets that match the filter.
+association FilteredSourceHasOrFilteredTargets
+{
+    source: FilteredSource[1..1];
+    orFilteredTargets: OrFilteredTarget[0..*];
+
+    relationship this.key == OrFilteredTarget.sourceKey
+            && (OrFilteredTarget.status == "active" || OrFilteredTarget.status == null)
+}
+
+// The relationship joins on the foreign key and filters with equalsEdgePoint, so the source has every version of its targets.
+association FilteredSourceHasEdgePointFilteredTargets
+{
+    source: FilteredSource[1..1];
+    edgePointFilteredTargets: EdgePointFilteredTarget[0..*];
+
+    relationship this.key == EdgePointFilteredTarget.sourceKey
+            && EdgePointFilteredTarget.system equalsEdgePoint
+}
+
+projection FilteredSourceProjection on FilteredSource
+{
+    key  : "FilteredSource key",
+    value: "FilteredSource value",
+    orFilteredTargets:
+    {
+        key   : "OrFilteredTarget key",
+        status: "OrFilteredTarget status",
+    },
+    edgePointFilteredTargets:
+    {
+        key       : "EdgePointFilteredTarget key",
+        value     : "EdgePointFilteredTarget value",
+        systemFrom: "EdgePointFilteredTarget systemFrom",
+        systemTo  : "EdgePointFilteredTarget systemTo",
+    },
+}
+
+service FilteredSourceResource on FilteredSource
+{
+    /filteredSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : FilteredSourceProjection;
+        }
+}
+
 class ClassOwningClassWithDerivedProperty
 {
     key: String key;

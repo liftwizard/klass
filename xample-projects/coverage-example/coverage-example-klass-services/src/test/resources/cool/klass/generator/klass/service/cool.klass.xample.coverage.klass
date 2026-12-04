@@ -616,6 +616,60 @@ service SharedSyntheticOneToManySelfResource on SharedSyntheticOneToManySelf
         }
 }
 
+service FilteredSourceResource on FilteredSource
+{
+    /filteredSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : FilteredSourceProjection;
+        }
+    /filteredSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : FilteredSourceProjection;
+        }
+}
+
+service OrFilteredTargetResource on OrFilteredTarget
+{
+    /orFilteredTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OrFilteredTargetProjection;
+        }
+    /orFilteredTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OrFilteredTargetProjection;
+        }
+}
+
+service EdgePointFilteredTargetResource on EdgePointFilteredTarget
+{
+    /edgePointFilteredTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : EdgePointFilteredTargetProjection;
+        }
+    /edgePointFilteredTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : EdgePointFilteredTargetProjection;
+        }
+}
+
 service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDerivedProperty
 {
     /classOwningClassWithDerivedProperty/{key: String[1..1]}
