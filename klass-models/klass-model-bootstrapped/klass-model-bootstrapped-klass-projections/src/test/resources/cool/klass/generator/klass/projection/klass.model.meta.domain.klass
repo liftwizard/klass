@@ -14,10 +14,10 @@ projection PackageableElementProjection on PackageableElement
 {
     name: "NamedElement name",
     packageName: "PackageableElement packageName",
-    Enumeration.enumerationLiterals: EnumerationLiteralProjection,
-    Classifier.superInterfaces: ClassifierInterfaceMappingProjection,
-    Classifier.classifierModifiers: ClassifierModifierProjection,
-    Classifier.dataTypeProperties: DataTypePropertyProjection,
+    Enumeration.enumerationLiterals: EnumerationLiteralWithoutEnumerationProjection,
+    Classifier.superInterfaces: ClassifierInterfaceMappingWithoutSubClassifierProjection,
+    Classifier.classifierModifiers: ClassifierModifierWithoutOwningClassifierProjection,
+    Classifier.dataTypeProperties: DataTypePropertyWithoutOwningClassifierProjection,
     Klass.abstractClass: "Klass abstractClass",
     Klass.superClass: {
         NamedElement.name: "NamedElement name",
@@ -25,24 +25,33 @@ projection PackageableElementProjection on PackageableElement
     Klass.associationEnds: {
         NamedElement.name: "NamedElement name",
     },
-    Klass.parameterizedProperties: ParameterizedPropertyProjection,
+    Klass.parameterizedProperties: ParameterizedPropertyWithoutOwningClassProjection,
     Association.associationEnds: AssociationEndProjection,
     Association.criteria: CriteriaProjection,
     NamedProjection.rootProjection: RootProjectionProjection,
     ServiceGroup.owningClass: {
         NamedElement.name: "NamedElement name",
     },
-    ServiceGroup.urls: UrlProjection,
+    ServiceGroup.urls: UrlWithoutServiceGroupProjection,
 }
 
 projection EnumerationProjection on Enumeration
 {
     name: "NamedElement name",
     packageName: "PackageableElement packageName",
-    enumerationLiterals: EnumerationLiteralProjection,
+    enumerationLiterals: EnumerationLiteralWithoutEnumerationProjection,
 }
 
 projection EnumerationLiteralProjection on EnumerationLiteral
+{
+    name: "NamedElement name",
+    prettyName: "EnumerationLiteral prettyName",
+    enumeration: {
+        name: "NamedElement name",
+    },
+}
+
+projection EnumerationLiteralWithoutEnumerationProjection on EnumerationLiteral
 {
     name: "NamedElement name",
     prettyName: "EnumerationLiteral prettyName",
@@ -52,9 +61,9 @@ projection ClassifierProjection on Classifier
 {
     name: "NamedElement name",
     packageName: "PackageableElement packageName",
-    superInterfaces: ClassifierInterfaceMappingProjection,
-    classifierModifiers: ClassifierModifierProjection,
-    dataTypeProperties: DataTypePropertyProjection,
+    superInterfaces: ClassifierInterfaceMappingWithoutSubClassifierProjection,
+    classifierModifiers: ClassifierModifierWithoutOwningClassifierProjection,
+    dataTypeProperties: DataTypePropertyWithoutOwningClassifierProjection,
     Klass.abstractClass: "Klass abstractClass",
     Klass.superClass: {
         NamedElement.name: "NamedElement name",
@@ -62,19 +71,30 @@ projection ClassifierProjection on Classifier
     Klass.associationEnds: {
         NamedElement.name: "NamedElement name",
     },
-    Klass.parameterizedProperties: ParameterizedPropertyProjection,
+    Klass.parameterizedProperties: ParameterizedPropertyWithoutOwningClassProjection,
 }
 
 projection InterfaceProjection on Interface
 {
     name: "NamedElement name",
     packageName: "PackageableElement packageName",
-    superInterfaces: ClassifierInterfaceMappingProjection,
-    classifierModifiers: ClassifierModifierProjection,
-    dataTypeProperties: DataTypePropertyProjection,
+    superInterfaces: ClassifierInterfaceMappingWithoutSubClassifierProjection,
+    classifierModifiers: ClassifierModifierWithoutOwningClassifierProjection,
+    dataTypeProperties: DataTypePropertyWithoutOwningClassifierProjection,
 }
 
 projection ClassifierInterfaceMappingProjection on ClassifierInterfaceMapping
+{
+    ordinal: "ClassifierInterfaceMapping ordinal",
+    subClassifier: {
+        name: "NamedElement name",
+    },
+    superInterface: {
+        name: "NamedElement name",
+    },
+}
+
+projection ClassifierInterfaceMappingWithoutSubClassifierProjection on ClassifierInterfaceMapping
 {
     ordinal: "ClassifierInterfaceMapping ordinal",
     superInterface: {
@@ -85,6 +105,14 @@ projection ClassifierInterfaceMappingProjection on ClassifierInterfaceMapping
 projection ClassifierModifierProjection on ClassifierModifier
 {
     keyword: "ClassifierModifier keyword",
+    owningClassifier: {
+        name: "NamedElement name",
+    },
+}
+
+projection ClassifierModifierWithoutOwningClassifierProjection on ClassifierModifier
+{
+    keyword: "ClassifierModifier keyword",
 }
 
 projection KlassProjection on Klass
@@ -92,28 +120,46 @@ projection KlassProjection on Klass
     name: "NamedElement name",
     packageName: "PackageableElement packageName",
     abstractClass: "Klass abstractClass",
-    superInterfaces: ClassifierInterfaceMappingProjection,
-    classifierModifiers: ClassifierModifierProjection,
-    dataTypeProperties: DataTypePropertyProjection,
+    superInterfaces: ClassifierInterfaceMappingWithoutSubClassifierProjection,
+    classifierModifiers: ClassifierModifierWithoutOwningClassifierProjection,
+    dataTypeProperties: DataTypePropertyWithoutOwningClassifierProjection,
     superClass: {
         name: "NamedElement name",
     },
     associationEnds: {
         name: "NamedElement name",
     },
-    parameterizedProperties: ParameterizedPropertyProjection,
+    parameterizedProperties: ParameterizedPropertyWithoutOwningClassProjection,
 }
 
 projection DataTypePropertyProjection on DataTypeProperty
 {
     name: "NamedElement name",
     optional: "DataTypeProperty optional",
-    minLengthValidation: MinLengthPropertyValidationProjection,
-    maxLengthValidation: MaxLengthPropertyValidationProjection,
-    propertyModifiers: PropertyModifierProjection,
+    owningClassifier: {
+        name: "NamedElement name",
+    },
+    minLengthValidation: MinLengthPropertyValidationWithoutDataTypePropertyProjection,
+    maxLengthValidation: MaxLengthPropertyValidationWithoutDataTypePropertyProjection,
+    propertyModifiers: PropertyModifierWithoutDataTypePropertyProjection,
     PrimitiveProperty.primitiveType: "PrimitiveProperty primitiveType",
-    PrimitiveProperty.minValidation: MinPropertyValidationProjection,
-    PrimitiveProperty.maxValidation: MaxPropertyValidationProjection,
+    PrimitiveProperty.minValidation: MinPropertyValidationWithoutPrimitivePropertyProjection,
+    PrimitiveProperty.maxValidation: MaxPropertyValidationWithoutPrimitivePropertyProjection,
+    EnumerationProperty.enumeration: {
+        NamedElement.name: "NamedElement name",
+    },
+}
+
+projection DataTypePropertyWithoutOwningClassifierProjection on DataTypeProperty
+{
+    name: "NamedElement name",
+    optional: "DataTypeProperty optional",
+    minLengthValidation: MinLengthPropertyValidationWithoutDataTypePropertyProjection,
+    maxLengthValidation: MaxLengthPropertyValidationWithoutDataTypePropertyProjection,
+    propertyModifiers: PropertyModifierWithoutDataTypePropertyProjection,
+    PrimitiveProperty.primitiveType: "PrimitiveProperty primitiveType",
+    PrimitiveProperty.minValidation: MinPropertyValidationWithoutPrimitivePropertyProjection,
+    PrimitiveProperty.maxValidation: MaxPropertyValidationWithoutPrimitivePropertyProjection,
     EnumerationProperty.enumeration: {
         NamedElement.name: "NamedElement name",
     },
@@ -124,20 +170,26 @@ projection PrimitivePropertyProjection on PrimitiveProperty
     name: "NamedElement name",
     optional: "DataTypeProperty optional",
     primitiveType: "PrimitiveProperty primitiveType",
-    minLengthValidation: MinLengthPropertyValidationProjection,
-    maxLengthValidation: MaxLengthPropertyValidationProjection,
-    propertyModifiers: PropertyModifierProjection,
-    minValidation: MinPropertyValidationProjection,
-    maxValidation: MaxPropertyValidationProjection,
+    owningClassifier: {
+        name: "NamedElement name",
+    },
+    minLengthValidation: MinLengthPropertyValidationWithoutDataTypePropertyProjection,
+    maxLengthValidation: MaxLengthPropertyValidationWithoutDataTypePropertyProjection,
+    propertyModifiers: PropertyModifierWithoutDataTypePropertyProjection,
+    minValidation: MinPropertyValidationWithoutPrimitivePropertyProjection,
+    maxValidation: MaxPropertyValidationWithoutPrimitivePropertyProjection,
 }
 
 projection EnumerationPropertyProjection on EnumerationProperty
 {
     name: "NamedElement name",
     optional: "DataTypeProperty optional",
-    minLengthValidation: MinLengthPropertyValidationProjection,
-    maxLengthValidation: MaxLengthPropertyValidationProjection,
-    propertyModifiers: PropertyModifierProjection,
+    owningClassifier: {
+        name: "NamedElement name",
+    },
+    minLengthValidation: MinLengthPropertyValidationWithoutDataTypePropertyProjection,
+    maxLengthValidation: MaxLengthPropertyValidationWithoutDataTypePropertyProjection,
+    propertyModifiers: PropertyModifierWithoutDataTypePropertyProjection,
     enumeration: {
         name: "NamedElement name",
     },
@@ -151,9 +203,31 @@ projection NumericPropertyValidationProjection on NumericPropertyValidation
 projection MinLengthPropertyValidationProjection on MinLengthPropertyValidation
 {
     number: "NumericPropertyValidation number",
+    dataTypeProperty: {
+        name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection MinLengthPropertyValidationWithoutDataTypePropertyProjection on MinLengthPropertyValidation
+{
+    number: "NumericPropertyValidation number",
 }
 
 projection MaxLengthPropertyValidationProjection on MaxLengthPropertyValidation
+{
+    number: "NumericPropertyValidation number",
+    dataTypeProperty: {
+        name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection MaxLengthPropertyValidationWithoutDataTypePropertyProjection on MaxLengthPropertyValidation
 {
     number: "NumericPropertyValidation number",
 }
@@ -161,14 +235,47 @@ projection MaxLengthPropertyValidationProjection on MaxLengthPropertyValidation
 projection MinPropertyValidationProjection on MinPropertyValidation
 {
     number: "NumericPropertyValidation number",
+    primitiveProperty: {
+        name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection MinPropertyValidationWithoutPrimitivePropertyProjection on MinPropertyValidation
+{
+    number: "NumericPropertyValidation number",
 }
 
 projection MaxPropertyValidationProjection on MaxPropertyValidation
 {
     number: "NumericPropertyValidation number",
+    primitiveProperty: {
+        name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection MaxPropertyValidationWithoutPrimitivePropertyProjection on MaxPropertyValidation
+{
+    number: "NumericPropertyValidation number",
 }
 
 projection PropertyModifierProjection on PropertyModifier
+{
+    keyword: "PropertyModifier keyword",
+    dataTypeProperty: {
+        name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection PropertyModifierWithoutDataTypePropertyProjection on PropertyModifier
 {
     keyword: "PropertyModifier keyword",
 }
@@ -209,7 +316,7 @@ projection ExpressionValueProjection on ExpressionValue
     IntegerLiteral.value: "IntegerLiteral value",
     FloatingPointLiteral.value: "FloatingPointLiteral value",
     StringLiteral.value: "StringLiteral value",
-    LiteralList.elements: LiteralListElementProjection,
+    LiteralList.elements: LiteralListElementWithoutLiteralListProjection,
     ParameterReference.parameter: {
         Parameter.id: "Parameter id",
     },
@@ -219,6 +326,9 @@ projection ExpressionValueProjection on ExpressionValue
     MemberReferencePath.associationEnds: MemberReferencePathAssociationEndMappingProjection,
     MemberReferencePath.dataTypeProperty: {
         NamedElement.name: "NamedElement name",
+        DataTypeProperty.owningClassifier: {
+            NamedElement.name: "NamedElement name",
+        },
     },
 }
 
@@ -268,10 +378,18 @@ projection StringLiteralProjection on StringLiteral
 projection LiteralListProjection on LiteralList
 {
     id: "ExpressionValue id",
-    elements: LiteralListElementProjection,
+    elements: LiteralListElementWithoutLiteralListProjection,
 }
 
 projection LiteralListElementProjection on LiteralListElement
+{
+    literalList: {
+        id: "ExpressionValue id",
+    },
+    literal: LiteralValueProjection,
+}
+
+projection LiteralListElementWithoutLiteralListProjection on LiteralListElement
 {
     literal: LiteralValueProjection,
 }
@@ -293,6 +411,9 @@ projection MemberReferencePathProjection on MemberReferencePath
     associationEnds: MemberReferencePathAssociationEndMappingProjection,
     dataTypeProperty: {
         name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
     },
 }
 
@@ -367,14 +488,28 @@ projection AssociationEndProjection on AssociationEnd
     name: "NamedElement name",
     direction: "AssociationEnd direction",
     multiplicity: "AssociationEnd multiplicity",
+    owningClass: {
+        name: "NamedElement name",
+    },
     resultType: {
         name: "NamedElement name",
     },
-    associationEndModifiers: AssociationEndModifierProjection,
-    orderBys: AssociationEndOrderByProjection,
+    associationEndModifiers: AssociationEndModifierWithoutAssociationEndProjection,
+    orderBys: AssociationEndOrderByWithoutAssociationEndProjection,
 }
 
 projection AssociationEndModifierProjection on AssociationEndModifier
+{
+    keyword: "AssociationEndModifier keyword",
+    associationEnd: {
+        name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection AssociationEndModifierWithoutAssociationEndProjection on AssociationEndModifier
 {
     keyword: "AssociationEndModifier keyword",
 }
@@ -384,6 +519,9 @@ projection MemberReferencePathAssociationEndMappingProjection on MemberReference
     id: "MemberReferencePathAssociationEndMapping id",
     associationEnd: {
         name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
     },
 }
 
@@ -396,6 +534,9 @@ projection ThisMemberReferencePathProjection on ThisMemberReferencePath
     associationEnds: MemberReferencePathAssociationEndMappingProjection,
     dataTypeProperty: {
         name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
     },
 }
 
@@ -408,6 +549,9 @@ projection TypeMemberReferencePathProjection on TypeMemberReferencePath
     associationEnds: MemberReferencePathAssociationEndMappingProjection,
     dataTypeProperty: {
         name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
     },
 }
 
@@ -415,14 +559,43 @@ projection ParameterizedPropertyProjection on ParameterizedProperty
 {
     name: "NamedElement name",
     multiplicity: "ParameterizedProperty multiplicity",
+    owningClass: {
+        name: "NamedElement name",
+    },
     resultType: {
         name: "NamedElement name",
     },
-    parameterizedPropertyOrderings: ParameterizedPropertyOrderingProjection,
-    parameters: ParameterizedPropertyParameterProjection,
+    parameterizedPropertyOrderings: ParameterizedPropertyOrderingWithoutParameterizedPropertyProjection,
+    parameters: ParameterizedPropertyParameterWithoutParameterizedPropertyProjection,
+}
+
+projection ParameterizedPropertyWithoutOwningClassProjection on ParameterizedProperty
+{
+    name: "NamedElement name",
+    multiplicity: "ParameterizedProperty multiplicity",
+    resultType: {
+        name: "NamedElement name",
+    },
+    parameterizedPropertyOrderings: ParameterizedPropertyOrderingWithoutParameterizedPropertyProjection,
+    parameters: ParameterizedPropertyParameterWithoutParameterizedPropertyProjection,
 }
 
 projection AssociationEndOrderByProjection on AssociationEndOrderBy
+{
+    orderByDirection: "AssociationEndOrderBy orderByDirection",
+    ordinal: "AssociationEndOrderBy ordinal",
+    associationEnd: {
+        name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
+    },
+    thisMemberReferencePath: {
+        id: "ExpressionValue id",
+    },
+}
+
+projection AssociationEndOrderByWithoutAssociationEndProjection on AssociationEndOrderBy
 {
     orderByDirection: "AssociationEndOrderBy orderByDirection",
     ordinal: "AssociationEndOrderBy ordinal",
@@ -434,9 +607,31 @@ projection AssociationEndOrderByProjection on AssociationEndOrderBy
 projection ParameterizedPropertyOrderingProjection on ParameterizedPropertyOrdering
 {
     ordinal: "ParameterizedPropertyOrdering ordinal",
+    parameterizedProperty: {
+        name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection ParameterizedPropertyOrderingWithoutParameterizedPropertyProjection on ParameterizedPropertyOrdering
+{
+    ordinal: "ParameterizedPropertyOrdering ordinal",
 }
 
 projection ParameterizedPropertyParameterProjection on ParameterizedPropertyParameter
+{
+    name: "NamedElement name",
+    parameterizedProperty: {
+        name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
+    },
+}
+
+projection ParameterizedPropertyParameterWithoutParameterizedPropertyProjection on ParameterizedPropertyParameter
 {
     name: "NamedElement name",
 }
@@ -445,7 +640,7 @@ projection ProjectionElementProjection on ProjectionElement
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
-    children: ProjectionElementProjection,
+    children: ProjectionElementWithoutParentProjection,
     parent: {
         id: "ProjectionElement id",
     },
@@ -457,6 +652,9 @@ projection ProjectionElementProjection on ProjectionElement
     },
     ProjectionWithAssociationEnd.associationEnd: {
         NamedElement.name: "NamedElement name",
+        AssociationEnd.owningClass: {
+            NamedElement.name: "NamedElement name",
+        },
     },
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
@@ -464,6 +662,38 @@ projection ProjectionElementProjection on ProjectionElement
     ProjectionDataTypeProperty.headerText: "ProjectionDataTypeProperty headerText",
     ProjectionDataTypeProperty.dataTypeProperty: {
         NamedElement.name: "NamedElement name",
+        DataTypeProperty.owningClassifier: {
+            NamedElement.name: "NamedElement name",
+        },
+    },
+}
+
+projection ProjectionElementWithoutParentProjection on ProjectionElement
+{
+    id: "ProjectionElement id",
+    name: "ProjectionElement name",
+    children: ProjectionElementWithoutParentProjection,
+    RootProjection.classifier: {
+        NamedElement.name: "NamedElement name",
+    },
+    ProjectionChild.qualifyingClassifier: {
+        NamedElement.name: "NamedElement name",
+    },
+    ProjectionWithAssociationEnd.associationEnd: {
+        NamedElement.name: "NamedElement name",
+        AssociationEnd.owningClass: {
+            NamedElement.name: "NamedElement name",
+        },
+    },
+    ProjectionProjectionReference.projection: {
+        NamedElement.name: "NamedElement name",
+    },
+    ProjectionDataTypeProperty.headerText: "ProjectionDataTypeProperty headerText",
+    ProjectionDataTypeProperty.dataTypeProperty: {
+        NamedElement.name: "NamedElement name",
+        DataTypeProperty.owningClassifier: {
+            NamedElement.name: "NamedElement name",
+        },
     },
 }
 
@@ -471,7 +701,7 @@ projection RootProjectionProjection on RootProjection
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
-    children: ProjectionElementProjection,
+    children: ProjectionElementWithoutParentProjection,
     parent: {
         id: "ProjectionElement id",
     },
@@ -491,7 +721,7 @@ projection ProjectionChildProjection on ProjectionChild
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
-    children: ProjectionElementProjection,
+    children: ProjectionElementWithoutParentProjection,
     parent: {
         id: "ProjectionElement id",
     },
@@ -500,6 +730,9 @@ projection ProjectionChildProjection on ProjectionChild
     },
     ProjectionWithAssociationEnd.associationEnd: {
         NamedElement.name: "NamedElement name",
+        AssociationEnd.owningClass: {
+            NamedElement.name: "NamedElement name",
+        },
     },
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
@@ -507,6 +740,9 @@ projection ProjectionChildProjection on ProjectionChild
     ProjectionDataTypeProperty.headerText: "ProjectionDataTypeProperty headerText",
     ProjectionDataTypeProperty.dataTypeProperty: {
         NamedElement.name: "NamedElement name",
+        DataTypeProperty.owningClassifier: {
+            NamedElement.name: "NamedElement name",
+        },
     },
 }
 
@@ -514,7 +750,7 @@ projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEn
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
-    children: ProjectionElementProjection,
+    children: ProjectionElementWithoutParentProjection,
     parent: {
         id: "ProjectionElement id",
     },
@@ -523,6 +759,9 @@ projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEn
     },
     associationEnd: {
         name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
     },
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
@@ -533,7 +772,7 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
-    children: ProjectionElementProjection,
+    children: ProjectionElementWithoutParentProjection,
     parent: {
         id: "ProjectionElement id",
     },
@@ -542,6 +781,9 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
     },
     associationEnd: {
         name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
     },
 }
 
@@ -549,7 +791,7 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
-    children: ProjectionElementProjection,
+    children: ProjectionElementWithoutParentProjection,
     parent: {
         id: "ProjectionElement id",
     },
@@ -558,6 +800,9 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
     },
     associationEnd: {
         name: "NamedElement name",
+        owningClass: {
+            name: "NamedElement name",
+        },
     },
     projection: {
         name: "NamedElement name",
@@ -569,7 +814,7 @@ projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
     id: "ProjectionElement id",
     name: "ProjectionElement name",
     headerText: "ProjectionDataTypeProperty headerText",
-    children: ProjectionElementProjection,
+    children: ProjectionElementWithoutParentProjection,
     parent: {
         id: "ProjectionElement id",
     },
@@ -578,6 +823,9 @@ projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
     },
     dataTypeProperty: {
         name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
     },
 }
 
@@ -588,18 +836,42 @@ projection ServiceGroupProjection on ServiceGroup
     owningClass: {
         name: "NamedElement name",
     },
-    urls: UrlProjection,
+    urls: UrlWithoutServiceGroupProjection,
 }
 
 projection UrlProjection on Url
 {
     url: "Url url",
     ordinal: "Url ordinal",
-    parameters: UrlParameterProjection,
-    services: ServiceProjection,
+    parameters: UrlParameterWithoutUrlProjection,
+    serviceGroup: {
+        name: "NamedElement name",
+    },
+    services: ServiceWithoutUrlProjection,
+}
+
+projection UrlWithoutServiceGroupProjection on Url
+{
+    url: "Url url",
+    ordinal: "Url ordinal",
+    parameters: UrlParameterWithoutUrlProjection,
+    services: ServiceWithoutUrlProjection,
 }
 
 projection UrlParameterProjection on UrlParameter
+{
+    type: "UrlParameter type",
+    ordinal: "UrlParameter ordinal",
+    url: {
+        url: "Url url",
+        serviceGroup: {
+            name: "NamedElement name",
+        },
+    },
+    parameter: ParameterProjection,
+}
+
+projection UrlParameterWithoutUrlProjection on UrlParameter
 {
     type: "UrlParameter type",
     ordinal: "UrlParameter ordinal",
@@ -611,6 +883,12 @@ projection ServiceProjection on Service
     verb: "Service verb",
     serviceMultiplicity: "Service serviceMultiplicity",
     ordinal: "Service ordinal",
+    url: {
+        url: "Url url",
+        serviceGroup: {
+            name: "NamedElement name",
+        },
+    },
     projection: {
         name: "NamedElement name",
     },
@@ -618,10 +896,42 @@ projection ServiceProjection on Service
     authorizeCriteria: CriteriaProjection,
     validateCriteria: CriteriaProjection,
     conflictCriteria: CriteriaProjection,
-    orderBys: ServiceOrderByProjection,
+    orderBys: ServiceOrderByWithoutServiceProjection,
+}
+
+projection ServiceWithoutUrlProjection on Service
+{
+    verb: "Service verb",
+    serviceMultiplicity: "Service serviceMultiplicity",
+    ordinal: "Service ordinal",
+    projection: {
+        name: "NamedElement name",
+    },
+    queryCriteria: CriteriaProjection,
+    authorizeCriteria: CriteriaProjection,
+    validateCriteria: CriteriaProjection,
+    conflictCriteria: CriteriaProjection,
+    orderBys: ServiceOrderByWithoutServiceProjection,
 }
 
 projection ServiceOrderByProjection on ServiceOrderBy
+{
+    orderByDirection: "ServiceOrderBy orderByDirection",
+    service: {
+        verb: "Service verb",
+        url: {
+            url: "Url url",
+            serviceGroup: {
+                name: "NamedElement name",
+            },
+        },
+    },
+    thisMemberReferencePath: {
+        id: "ExpressionValue id",
+    },
+}
+
+projection ServiceOrderByWithoutServiceProjection on ServiceOrderBy
 {
     orderByDirection: "ServiceOrderBy orderByDirection",
     thisMemberReferencePath: {

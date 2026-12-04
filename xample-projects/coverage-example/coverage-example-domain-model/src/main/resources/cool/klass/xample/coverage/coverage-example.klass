@@ -1364,7 +1364,6 @@ association CompositeKeyReference
 }
 
 class CompositeKeyReferenceMapping
-    systemTemporal
 {
     sourceKey: String key private;
     targetParentKey: String key private;
