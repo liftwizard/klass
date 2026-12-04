@@ -309,6 +309,10 @@ projection PrimitiveParameterProjection on PrimitiveParameter
 projection ExpressionValueProjection on ExpressionValue
 {
     id: "ExpressionValue id",
+    BooleanLiteral.value: "BooleanLiteral value",
+    IntegerLiteral.value: "IntegerLiteral value",
+    FloatingPointLiteral.value: "FloatingPointLiteral value",
+    StringLiteral.value: "StringLiteral value",
     ParameterReference.parameter: {
         Parameter.id: "Parameter id",
     },
@@ -332,6 +336,30 @@ projection UserLiteralProjection on UserLiteral
 projection NullLiteralProjection on NullLiteral
 {
     id: "ExpressionValue id",
+}
+
+projection BooleanLiteralProjection on BooleanLiteral
+{
+    id: "ExpressionValue id",
+    value: "BooleanLiteral value",
+}
+
+projection IntegerLiteralProjection on IntegerLiteral
+{
+    id: "ExpressionValue id",
+    value: "IntegerLiteral value",
+}
+
+projection FloatingPointLiteralProjection on FloatingPointLiteral
+{
+    id: "ExpressionValue id",
+    value: "FloatingPointLiteral value",
+}
+
+projection StringLiteralProjection on StringLiteral
+{
+    id: "ExpressionValue id",
+    value: "StringLiteral value",
 }
 
 projection ParameterReferenceProjection on ParameterReference

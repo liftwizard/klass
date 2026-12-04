@@ -53,6 +53,15 @@ public class BootstrapExpressionValueVisitor2
 	private final MutableList<klass.model.meta.domain.ThisMemberReferencePath> bootstrappedThisMemberReferencePaths =
 		Lists.mutable.empty();
 
+	private final MutableList<klass.model.meta.domain.NullLiteral> bootstrappedNullLiterals = Lists.mutable.empty();
+	private final MutableList<klass.model.meta.domain.BooleanLiteral> bootstrappedBooleanLiterals =
+		Lists.mutable.empty();
+	private final MutableList<klass.model.meta.domain.IntegerLiteral> bootstrappedIntegerLiterals =
+		Lists.mutable.empty();
+	private final MutableList<klass.model.meta.domain.FloatingPointLiteral> bootstrappedFloatingPointLiterals =
+		Lists.mutable.empty();
+	private final MutableList<klass.model.meta.domain.StringLiteral> bootstrappedStringLiterals = Lists.mutable.empty();
+
 	public BootstrapExpressionValueVisitor2(
 		ImmutableMap<ExpressionValue, klass.model.meta.domain.ExpressionValue> expressionValuesByExpressionValue
 	)
@@ -73,6 +82,31 @@ public class BootstrapExpressionValueVisitor2
 	public MutableList<klass.model.meta.domain.ThisMemberReferencePath> getBootstrappedThisMemberReferencePaths()
 	{
 		return this.bootstrappedThisMemberReferencePaths;
+	}
+
+	public MutableList<klass.model.meta.domain.NullLiteral> getBootstrappedNullLiterals()
+	{
+		return this.bootstrappedNullLiterals;
+	}
+
+	public MutableList<klass.model.meta.domain.BooleanLiteral> getBootstrappedBooleanLiterals()
+	{
+		return this.bootstrappedBooleanLiterals;
+	}
+
+	public MutableList<klass.model.meta.domain.IntegerLiteral> getBootstrappedIntegerLiterals()
+	{
+		return this.bootstrappedIntegerLiterals;
+	}
+
+	public MutableList<klass.model.meta.domain.FloatingPointLiteral> getBootstrappedFloatingPointLiterals()
+	{
+		return this.bootstrappedFloatingPointLiterals;
+	}
+
+	public MutableList<klass.model.meta.domain.StringLiteral> getBootstrappedStringLiterals()
+	{
+		return this.bootstrappedStringLiterals;
 	}
 
 	@Override
@@ -132,33 +166,41 @@ public class BootstrapExpressionValueVisitor2
 	@Override
 	public void visitBooleanLiteral(@Nonnull BooleanLiteralValue booleanLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitBooleanLiteral() not implemented yet"
-		);
+		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(booleanLiteralValue);
+		var bootstrappedBooleanLiteral = new klass.model.meta.domain.BooleanLiteral();
+		this.bootstrappedBooleanLiterals.add(bootstrappedBooleanLiteral);
+		bootstrappedBooleanLiteral.setId(bootstrappedExpressionValue.getId());
+		bootstrappedBooleanLiteral.setValue(booleanLiteralValue.getValue());
 	}
 
 	@Override
 	public void visitIntegerLiteral(@Nonnull IntegerLiteralValue integerLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitIntegerLiteral() not implemented yet"
-		);
+		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(integerLiteralValue);
+		var bootstrappedIntegerLiteral = new klass.model.meta.domain.IntegerLiteral();
+		this.bootstrappedIntegerLiterals.add(bootstrappedIntegerLiteral);
+		bootstrappedIntegerLiteral.setId(bootstrappedExpressionValue.getId());
+		bootstrappedIntegerLiteral.setValue(integerLiteralValue.getValue());
 	}
 
 	@Override
 	public void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitFloatingPointLiteral() not implemented yet"
-		);
+		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(floatingPointLiteralValue);
+		var bootstrappedFloatingPointLiteral = new klass.model.meta.domain.FloatingPointLiteral();
+		this.bootstrappedFloatingPointLiterals.add(bootstrappedFloatingPointLiteral);
+		bootstrappedFloatingPointLiteral.setId(bootstrappedExpressionValue.getId());
+		bootstrappedFloatingPointLiteral.setValue(floatingPointLiteralValue.getValue());
 	}
 
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitStringLiteral() not implemented yet"
-		);
+		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(stringLiteralValue);
+		var bootstrappedStringLiteral = new klass.model.meta.domain.StringLiteral();
+		this.bootstrappedStringLiterals.add(bootstrappedStringLiteral);
+		bootstrappedStringLiteral.setId(bootstrappedExpressionValue.getId());
+		bootstrappedStringLiteral.setValue(stringLiteralValue.getValue());
 	}
 
 	@Override
@@ -178,8 +220,9 @@ public class BootstrapExpressionValueVisitor2
 	@Override
 	public void visitNullLiteral(@Nonnull NullLiteral nullLiteral)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitNullLiteral() not implemented yet"
-		);
+		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(nullLiteral);
+		var bootstrappedNullLiteral = new klass.model.meta.domain.NullLiteral();
+		this.bootstrappedNullLiterals.add(bootstrappedNullLiteral);
+		bootstrappedNullLiteral.setId(bootstrappedExpressionValue.getId());
 	}
 }

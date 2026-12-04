@@ -148,6 +148,78 @@ service NullLiteralResource on NullLiteral
         }
 }
 
+service BooleanLiteralResource on BooleanLiteral
+{
+    /booleanLiteral/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : BooleanLiteralProjection;
+        }
+    /booleanLiteral
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : BooleanLiteralProjection;
+        }
+}
+
+service IntegerLiteralResource on IntegerLiteral
+{
+    /integerLiteral/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : IntegerLiteralProjection;
+        }
+    /integerLiteral
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : IntegerLiteralProjection;
+        }
+}
+
+service FloatingPointLiteralResource on FloatingPointLiteral
+{
+    /floatingPointLiteral/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : FloatingPointLiteralProjection;
+        }
+    /floatingPointLiteral
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : FloatingPointLiteralProjection;
+        }
+}
+
+service StringLiteralResource on StringLiteral
+{
+    /stringLiteral/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : StringLiteralProjection;
+        }
+    /stringLiteral
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : StringLiteralProjection;
+        }
+}
+
 service ParameterReferenceResource on ParameterReference
 {
     /parameterReference/{id: Long[1..1]}
