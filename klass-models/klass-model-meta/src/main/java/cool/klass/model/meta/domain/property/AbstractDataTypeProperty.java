@@ -198,7 +198,9 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 			return false;
 		}
 
-		return this.keysMatchingThisForeignKey.allSatisfy(this::equals);
+		return this.keysMatchingThisForeignKey
+			.keysView()
+			.allSatisfy((associationEnd) -> associationEnd.getType().equals(this.getOwningClassifier()));
 	}
 
 	@Override
