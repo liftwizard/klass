@@ -598,18 +598,14 @@ class PersistentWriterValidatorTest
 			true
 		);
 
-		ValidationCase updateUnownedSyntheticOptionalOneToOneSourceToClear = this.updateCase(
+		ValidationCase updateUnownedSyntheticOptionalOneToOneSourceWithoutTarget = this.updateCase(
 			"Update_UnownedSyntheticOptionalOneToOneSource",
 			"UnownedSyntheticOptionalOneToOneSource",
 			"id",
 			3L
 		);
-		this.synchronize(
-			updateUnownedSyntheticOptionalOneToOneSourceToClear,
-			"synchronize_clear_optional_target_foreign_key",
-			"UnownedSyntheticOptionalOneToOneSourceWriterProjection",
-			true
-		);
+		// The target is required, so a source cannot give up its target, and the writer is never asked to clear it
+		this.validate(updateUnownedSyntheticOptionalOneToOneSourceWithoutTarget, "validate_without_target");
 
 		ValidationCase updateFinalReferenceKeySource = this.updateCase(
 			"Update_FinalReferenceKeySource",
