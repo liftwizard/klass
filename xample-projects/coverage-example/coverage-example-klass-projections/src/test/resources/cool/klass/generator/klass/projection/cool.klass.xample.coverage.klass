@@ -453,6 +453,58 @@ projection InheritedPropertiesSecondSubclassProjection on InheritedPropertiesSec
     secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
 }
 
+projection InheritedForeignKeyTargetProjection on InheritedForeignKeyTarget
+{
+    key: "InheritedForeignKeyTarget key",
+    value: "InheritedForeignKeyTarget value",
+}
+
+projection AbstractInheritedForeignKeySourceProjection on AbstractInheritedForeignKeySource
+{
+    key: "AbstractInheritedForeignKeySource key",
+    value: "AbstractInheritedForeignKeySource value",
+    InheritedForeignKeySource.subclassValue: "InheritedForeignKeySource subclassValue",
+    InheritedForeignKeySource.target: {
+        InheritedForeignKeyTarget.key: "InheritedForeignKeyTarget key",
+    },
+}
+
+projection InheritedForeignKeySourceProjection on InheritedForeignKeySource
+{
+    key: "AbstractInheritedForeignKeySource key",
+    value: "AbstractInheritedForeignKeySource value",
+    subclassValue: "InheritedForeignKeySource subclassValue",
+    target: {
+        key: "InheritedForeignKeyTarget key",
+    },
+}
+
+projection AbstractInheritedForeignKeySelfProjection on AbstractInheritedForeignKeySelf
+{
+    id: "AbstractInheritedForeignKeySelf id",
+    value: "AbstractInheritedForeignKeySelf value",
+    InheritedForeignKeySelf.subclassValue: "InheritedForeignKeySelf subclassValue",
+    InheritedForeignKeySelf.targets: {
+        AbstractInheritedForeignKeySelf.id: "AbstractInheritedForeignKeySelf id",
+    },
+    InheritedForeignKeySelf.source: {
+        AbstractInheritedForeignKeySelf.id: "AbstractInheritedForeignKeySelf id",
+    },
+}
+
+projection InheritedForeignKeySelfProjection on InheritedForeignKeySelf
+{
+    id: "AbstractInheritedForeignKeySelf id",
+    value: "AbstractInheritedForeignKeySelf value",
+    subclassValue: "InheritedForeignKeySelf subclassValue",
+    targets: {
+        id: "AbstractInheritedForeignKeySelf id",
+    },
+    source: {
+        id: "AbstractInheritedForeignKeySelf id",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

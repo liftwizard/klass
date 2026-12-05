@@ -552,6 +552,72 @@ fragment InheritedPropertiesSecondSubclassFragment on InheritedPropertiesSecondS
 	secondRequiredString
 }
 
+fragment InheritedForeignKeyTargetFragment on InheritedForeignKeyTarget
+{
+	key
+	value
+}
+
+fragment AbstractInheritedForeignKeySourceFragment on AbstractInheritedForeignKeySource
+{
+	__typename
+	key
+	value
+	... on InheritedForeignKeySource
+	{
+		subclassValue
+		target
+		{
+			key
+		}
+	}
+}
+
+fragment InheritedForeignKeySourceFragment on InheritedForeignKeySource
+{
+	key
+	value
+	subclassValue
+	target
+	{
+		key
+	}
+}
+
+fragment AbstractInheritedForeignKeySelfFragment on AbstractInheritedForeignKeySelf
+{
+	__typename
+	id
+	value
+	... on InheritedForeignKeySelf
+	{
+		subclassValue
+		targets
+		{
+			id
+		}
+		source
+		{
+			id
+		}
+	}
+}
+
+fragment InheritedForeignKeySelfFragment on InheritedForeignKeySelf
+{
+	id
+	value
+	subclassValue
+	targets
+	{
+		id
+	}
+	source
+	{
+		id
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

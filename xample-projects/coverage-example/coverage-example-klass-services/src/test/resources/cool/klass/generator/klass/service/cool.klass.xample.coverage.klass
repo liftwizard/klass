@@ -669,3 +669,93 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : InheritedPropertiesSecondSubclassProjection;
         }
 }
+
+service InheritedForeignKeyTargetResource on InheritedForeignKeyTarget
+{
+    /inheritedForeignKeyTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedForeignKeyTargetProjection;
+        }
+    /inheritedForeignKeyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedForeignKeyTargetProjection;
+        }
+}
+
+service AbstractInheritedForeignKeySourceResource on AbstractInheritedForeignKeySource
+{
+    /abstractInheritedForeignKeySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractInheritedForeignKeySourceProjection;
+        }
+    /abstractInheritedForeignKeySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedForeignKeySourceProjection;
+        }
+}
+
+service InheritedForeignKeySourceResource on InheritedForeignKeySource
+{
+    /inheritedForeignKeySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedForeignKeySourceProjection;
+        }
+    /inheritedForeignKeySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedForeignKeySourceProjection;
+        }
+}
+
+service AbstractInheritedForeignKeySelfResource on AbstractInheritedForeignKeySelf
+{
+    /abstractInheritedForeignKeySelf/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : AbstractInheritedForeignKeySelfProjection;
+        }
+    /abstractInheritedForeignKeySelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedForeignKeySelfProjection;
+        }
+}
+
+service InheritedForeignKeySelfResource on InheritedForeignKeySelf
+{
+    /inheritedForeignKeySelf/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : InheritedForeignKeySelfProjection;
+        }
+    /inheritedForeignKeySelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedForeignKeySelfProjection;
+        }
+}
