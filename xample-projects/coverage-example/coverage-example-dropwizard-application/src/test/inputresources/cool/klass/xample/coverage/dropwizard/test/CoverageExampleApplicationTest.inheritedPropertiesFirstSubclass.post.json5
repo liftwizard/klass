@@ -1,0 +1,7 @@
+{
+	key: "posted key",
+	inheritedRequiredString: "posted inherited required",
+	inheritedOptionalString: "posted inherited optional",
+	firstRequiredString: "posted first required",
+	firstOptionalString: "posted first optional",
+}

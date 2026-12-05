@@ -2040,7 +2040,7 @@
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
-							"id": 32,
+							"id": 33,
 							"name": "name",
 							"multiplicity": "1..1",
 							"primitiveType": "String"
@@ -2083,7 +2083,7 @@
 								"id": 338,
 								"parameter":
 								{
-									"id": 32,
+									"id": 33,
 									"name": "name"
 								}
 							}
@@ -4807,6 +4807,38 @@
 		]
 	},
 	{
+		"name": "AbstractInheritedPropertiesResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "AbstractInheritedProperties"
+		},
+		"urls": [
+			{
+				"url": "/abstractInheritedProperties",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "AbstractInheritedPropertiesProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
 		"name": "InheritedPropertiesFirstSubclassResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
@@ -4828,6 +4860,166 @@
 						"queryCriteria":
 						{
 							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "POST",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "InheritedPropertiesFirstSubclassProjection"
+						},
+						"queryCriteria": null,
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/inheritedPropertiesFirstSubclass/{key}",
+				"parameters": [
+					{
+						"type": "path",
+						"parameter":
+						{
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"id": 32,
+							"name": "key",
+							"multiplicity": "1..1",
+							"primitiveType": "String"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "InheritedPropertiesFirstSubclassProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 443,
+								"klass":
+								{
+									"name": "InheritedPropertiesFirstSubclass"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "AbstractInheritedProperties"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 444,
+								"parameter":
+								{
+									"id": 32,
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "PUT",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 445,
+								"klass":
+								{
+									"name": "InheritedPropertiesFirstSubclass"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "AbstractInheritedProperties"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 446,
+								"parameter":
+								{
+									"id": 32,
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "DELETE",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 447,
+								"klass":
+								{
+									"name": "InheritedPropertiesFirstSubclass"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "AbstractInheritedProperties"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 448,
+								"parameter":
+								{
+									"id": 32,
+									"name": "key"
+								}
+							}
 						},
 						"authorizeCriteria": null,
 						"validateCriteria": null,
