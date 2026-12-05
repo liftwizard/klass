@@ -1,0 +1,4 @@
+[
+	"Warning at UnownedNaturalOneToOneSource.key. Didn't expect to receive value for root key property 'UnownedNaturalOneToOneSource.key: String' but value was string: \"key\".",
+	"Warning at UnownedNaturalOneToOneSource.target.value. Didn't expect to receive value for outside projection property 'UnownedNaturalOneToOneTarget.value: String' but value was string: \"value\"."
+]

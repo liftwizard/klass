@@ -1,0 +1,5 @@
+[
+	"Error at UnownedNaturalManyToOneSource.targetKey. Didn't expect to receive value for foreign key property 'UnownedNaturalManyToOneSource.targetKey: String' but value was null.",
+	"Error at UnownedNaturalManyToOneSource.value. Expected value for required property 'UnownedNaturalManyToOneSource.value: String' but value was null.",
+	"Error at UnownedNaturalManyToOneSource.target.key. Expected value for key property 'UnownedNaturalManyToOneTarget.key: String' but value was null."
+]

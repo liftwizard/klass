@@ -42,8 +42,8 @@ class CoverageExampleApplicationTest
 	private static final String VERSIONED_OWNED_SOURCE_URL =
 		"http://localhost:{port}/api/versionedOwnedSource/VersionedOwnedSource key 1 ☝";
 
-	private static final String UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_URL =
-		"http://localhost:{port}/api/unownedNaturalManyToOneSource/UnownedNaturalManyToOneSource key 1 ☝";
+	private static final String UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL =
+		"http://localhost:{port}/api/unownedNaturalOptionalManyToOneSource/UnownedNaturalOptionalManyToOneSource key 1 ☝";
 
 	@RegisterExtension
 	final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
@@ -88,7 +88,7 @@ class CoverageExampleApplicationTest
 		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection");
 		this.everyTypeKeyPropertyPostWithoutBody("postSingle", "single");
 		this.versionedOwnedSourcePutNullGrandchild();
-		this.unownedNaturalManyToOnePutWithoutTarget();
+		this.unownedNaturalOptionalManyToOnePutWithoutTarget();
 		this.compositeKeyReferenceSourcePost();
 		this.ownedPost("ownedNaturalOneToManySource", "ownedNaturalOneToManySource/source key 1");
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
@@ -154,8 +154,8 @@ class CoverageExampleApplicationTest
 			"association/ClassHasClassesWithDerivedProperty"
 		);
 		this.assertMetaUrlReturns(
-			"metaModel.associationByName.SelfOwnedNaturalOneToMany",
-			"association/SelfOwnedNaturalOneToMany"
+			"metaModel.associationByName.OwnedNaturalSelfOneToMany",
+			"association/OwnedNaturalSelfOneToMany"
 		);
 		this.assertMetaUrlReturns(
 			"metaModel.associationByName.CompositeKeyReference",
@@ -225,30 +225,30 @@ class CoverageExampleApplicationTest
 		this.assertResponse("propertiesRequired.putFirst2", Status.OK, getResponse);
 	}
 
-	private void unownedNaturalManyToOnePutWithoutTarget()
+	private void unownedNaturalOptionalManyToOnePutWithoutTarget()
 	{
-		Client client = this.getClient("unownedNaturalManyToOne.putWithoutTarget");
+		Client client = this.getClient("unownedNaturalOptionalManyToOne.putWithoutTarget");
 
-		Response getBeforeResponse = this.getUnownedNaturalManyToOneSource(client);
-		this.assertResponse("unownedNaturalManyToOne.putWithoutTarget1", Status.OK, getBeforeResponse);
+		Response getBeforeResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
+		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget1", Status.OK, getBeforeResponse);
 
 		// Omitting the optional unowned target clears the source's foreign key
 		Response putResponse = client
-			.target(UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_URL)
+			.target(UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL)
 			.resolveTemplate("port", this.appExtension.getLocalPort())
 			.request()
 			.header("Authorization", "Impersonation User userId 1")
-			.put(Entity.json(this.slurp("unownedNaturalManyToOne.putWithoutTarget.json5")));
+			.put(Entity.json(this.slurp("unownedNaturalOptionalManyToOne.putWithoutTarget.json5")));
 		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
 
-		Response getAfterResponse = this.getUnownedNaturalManyToOneSource(client);
-		this.assertResponse("unownedNaturalManyToOne.putWithoutTarget2", Status.OK, getAfterResponse);
+		Response getAfterResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
+		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget2", Status.OK, getAfterResponse);
 	}
 
-	private Response getUnownedNaturalManyToOneSource(Client client)
+	private Response getUnownedNaturalOptionalManyToOneSource(Client client)
 	{
 		return client
-			.target(UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_URL)
+			.target(UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL)
 			.resolveTemplate("port", this.appExtension.getLocalPort())
 			.request()
 			.get();

@@ -1,0 +1,8 @@
+[
+	"Error at UnownedNaturalOneToManySource.key. Expected property with type 'UnownedNaturalOneToManySource.key: String' but got '[]' with type 'array'.",
+	"Error at UnownedNaturalOneToManySource.value. Expected property with type 'UnownedNaturalOneToManySource.value: String' but got '[]' with type 'array'.",
+	"Error at UnownedNaturalOneToManySource.targets[0].key. Expected property with type 'UnownedNaturalOneToManyTarget.key: String' but got '[]' with type 'array'.",
+	"Error at UnownedNaturalOneToManySource.targets[0].sourceKey. Expected property with type 'UnownedNaturalOneToManyTarget.sourceKey: String' but got '[]' with type 'array'.",
+	"Error at UnownedNaturalOneToManySource.targets[0].value. Expected property with type 'UnownedNaturalOneToManyTarget.value: String' but got '[]' with type 'array'.",
+	"Error at UnownedNaturalOneToManySource.targets[0].sourceKey. Didn't expect to receive value for foreign key property 'UnownedNaturalOneToManyTarget.sourceKey: String' but value was array: []."
+]
