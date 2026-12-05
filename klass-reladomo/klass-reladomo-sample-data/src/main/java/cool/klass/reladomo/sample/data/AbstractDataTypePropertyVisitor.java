@@ -94,7 +94,7 @@ public abstract class AbstractDataTypePropertyVisitor
 				}
 				else
 				{
-					String emoji = keyProperty.isUserId() ? "" : " " + this.getEmoji();
+					String emoji = keyProperty.isUserId() ? "" : " " + this.getSelfReferentialParentEmoji();
 					this.result = String.format(
 						"%s %s %d%s",
 						associationEnd.getType().getName(),
@@ -145,7 +145,7 @@ public abstract class AbstractDataTypePropertyVisitor
 		if (primitiveProperty.isForeignKey())
 		{
 			// Self-referential associations: first record is root (null), subsequent records reference earlier records
-			if (this.isSelfReferentialForeignKey(primitiveProperty))
+			if (AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(primitiveProperty))
 			{
 				this.result = this.getSelfReferentialParentIndex();
 				return;
@@ -164,7 +164,7 @@ public abstract class AbstractDataTypePropertyVisitor
 		if (primitiveProperty.isForeignKey())
 		{
 			// Self-referential associations: first record is root (null), subsequent records reference earlier records
-			if (this.isSelfReferentialForeignKey(primitiveProperty))
+			if (AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(primitiveProperty))
 			{
 				Integer parentIndex = this.getSelfReferentialParentIndex();
 				this.result = parentIndex == null ? null : (long) parentIndex;
@@ -188,7 +188,7 @@ public abstract class AbstractDataTypePropertyVisitor
 		if (primitiveProperty.isForeignKey())
 		{
 			// Self-referential associations: first record is root (null), subsequent records reference earlier records
-			if (this.isSelfReferentialForeignKey(primitiveProperty))
+			if (AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(primitiveProperty))
 			{
 				Integer parentIndex = this.getSelfReferentialParentIndex();
 				this.result = parentIndex == null ? null : (double) parentIndex + 0.0123456789;
@@ -208,7 +208,7 @@ public abstract class AbstractDataTypePropertyVisitor
 		if (primitiveProperty.isForeignKey())
 		{
 			// Self-referential associations: first record is root (null), subsequent records reference earlier records
-			if (this.isSelfReferentialForeignKey(primitiveProperty))
+			if (AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(primitiveProperty))
 			{
 				Integer parentIndex = this.getSelfReferentialParentIndex();
 				this.result = parentIndex == null ? null : (float) parentIndex + 0.01234567F;
@@ -234,7 +234,7 @@ public abstract class AbstractDataTypePropertyVisitor
 		if (primitiveProperty.isForeignKey())
 		{
 			// Self-referential associations: first record is root (null), subsequent records reference earlier records
-			if (this.isSelfReferentialForeignKey(primitiveProperty))
+			if (AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(primitiveProperty))
 			{
 				LocalDateTime parentDateTime = this.getSelfReferentialParentLocalDateTime();
 				this.result = parentDateTime == null ? null : parentDateTime.toInstant(ZoneOffset.UTC);
@@ -250,7 +250,7 @@ public abstract class AbstractDataTypePropertyVisitor
 		if (primitiveProperty.isForeignKey())
 		{
 			// Self-referential associations: first record is root (null), subsequent records reference earlier records
-			if (this.isSelfReferentialForeignKey(primitiveProperty))
+			if (AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(primitiveProperty))
 			{
 				LocalDateTime parentDateTime = this.getSelfReferentialParentLocalDateTime();
 				this.result = parentDateTime == null ? null : parentDateTime.toLocalDate();
@@ -302,25 +302,25 @@ public abstract class AbstractDataTypePropertyVisitor
 	 */
 	protected abstract LocalDateTime getSelfReferentialParentLocalDateTime();
 
+	/**
+	 * Returns the emoji that ends the parent record's String key, so a self-referential String foreign key matches it.
+	 */
+	@Nonnull
+	protected abstract String getSelfReferentialParentEmoji();
+
 	@Nonnull
 	protected abstract LocalDateTime getLocalDateTime();
 
 	/**
-	 * Checks if this property is a foreign key to a self-referential association
-	 * (e.g., a parent pointer in a tree structure where Node.parentId -> Node.id).
+	 * Returns whether any association that uses this foreign key points at the property's own class, like the parent id of a tree node.
+	 * Such a key is left null in the first record and points at the first record in the second, so no record is its own parent.
 	 */
-	private boolean isSelfReferentialForeignKey(@Nonnull PrimitiveProperty primitiveProperty)
+	static boolean isSelfReferentialForeignKey(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		if (primitiveProperty.getKeysMatchingThisForeignKey().size() != 1)
-		{
-			return false;
-		}
-		Pair<AssociationEnd, DataTypeProperty> pair = primitiveProperty
+		return dataTypeProperty
 			.getKeysMatchingThisForeignKey()
-			.keyValuesView()
-			.getOnly();
-		AssociationEnd associationEnd = pair.getOne();
-		return associationEnd.getType().equals(primitiveProperty.getOwningClassifier());
+			.keysView()
+			.anySatisfy((associationEnd) -> associationEnd.getType().equals(dataTypeProperty.getOwningClassifier()));
 	}
 
 	private LocalDateTime getUniqueLocalDateTime(@Nonnull PrimitiveProperty primitiveProperty)
