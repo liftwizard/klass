@@ -1,0 +1,4 @@
+[
+	"Error at PropertiesOptional.optionalDouble. Expected property with type 'PropertiesOptional.optionalDouble: Double?' but got '\"Infinity\"' with type 'number'.",
+	"Error at PropertiesOptional.optionalFloat. Expected property with type 'PropertiesOptional.optionalFloat: Float?' but got '\"Infinity\"' with type 'number'."
+]
