@@ -26,10 +26,12 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -384,13 +386,18 @@ public class IncomingUpdateDataModelValidator
 				return;
 			}
 
+			if (!(jsonNode instanceof ObjectNode userObjectNode))
+			{
+				throw new AssertionError(this.getJsonTypeError("object", jsonNode));
+			}
+
 			// TODO: Support a IncomingLastUpdatedByDataModelValidator which allows the current user to be substituted in for lastUpdatedBy.
 			var validator = new IncomingCreateDataModelValidator(
 				this.dataStore,
 				this.userKlass,
 				associationEnd.getType(),
 				this.mutationContext,
-				TypeCheckedJson.objectNode(jsonNode),
+				userObjectNode,
 				this.errors,
 				this.warnings,
 				this.contextStack,
@@ -435,7 +442,7 @@ public class IncomingUpdateDataModelValidator
 		}
 		else
 		{
-			this.handleToManyOutsideProjection(associationEnd, TypeCheckedJson.arrayNode(childJsonNode));
+			this.handleToManyOutsideProjection(associationEnd, childJsonNode);
 		}
 	}
 
@@ -608,6 +615,11 @@ public class IncomingUpdateDataModelValidator
 					continue;
 				}
 
+				if (!(childJsonNode instanceof ObjectNode childObjectNode))
+				{
+					throw new AssertionError(this.getJsonTypeError("object", childJsonNode));
+				}
+
 				Object childPersistentInstance = persistentChildInstancesByKey.get(keysFromJsonNode);
 				if (childPersistentInstance == null)
 				{
@@ -617,7 +629,7 @@ public class IncomingUpdateDataModelValidator
 						this.userKlass,
 						associationEnd.getType(),
 						this.mutationContext,
-						TypeCheckedJson.objectNode(childJsonNode),
+						childObjectNode,
 						this.errors,
 						this.warnings,
 						this.contextStack,
@@ -628,11 +640,7 @@ public class IncomingUpdateDataModelValidator
 				}
 				else
 				{
-					this.handleAssociationEnd(
-						associationEnd,
-						TypeCheckedJson.objectNode(childJsonNode),
-						childPersistentInstance
-					);
+					this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
 				}
 			}
 			finally
@@ -688,6 +696,12 @@ public class IncomingUpdateDataModelValidator
 
 	public void handleToManyOutsideProjection(@Nonnull AssociationEnd associationEnd, JsonNode incomingChildInstances)
 	{
+		if (!(incomingChildInstances instanceof ArrayNode))
+		{
+			this.contextStack.push(associationEnd.getName());
+			throw new AssertionError(this.getJsonTypeError("array", incomingChildInstances));
+		}
+
 		ImmutableList<Optional<ImmutableList<Object>>> incomingKeys = this.getIncomingKeys(
 			incomingChildInstances,
 			associationEnd
@@ -742,6 +756,11 @@ public class IncomingUpdateDataModelValidator
 					continue;
 				}
 
+				if (!(childJsonNode instanceof ObjectNode childObjectNode))
+				{
+					throw new AssertionError(this.getJsonTypeError("object", childJsonNode));
+				}
+
 				Object childPersistentInstance = persistentChildInstancesByKey.get(keysFromJsonNode);
 				if (childPersistentInstance == null)
 				{
@@ -756,11 +775,7 @@ public class IncomingUpdateDataModelValidator
 				}
 				else
 				{
-					this.handleAssociationEnd(
-						associationEnd,
-						TypeCheckedJson.objectNode(childJsonNode),
-						childPersistentInstance
-					);
+					this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
 				}
 			}
 			finally
@@ -888,7 +903,12 @@ public class IncomingUpdateDataModelValidator
 			return false;
 		}
 
-		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, TypeCheckedJson.objectNode(jsonNode));
+		if (!(jsonNode instanceof ObjectNode jsonObjectNode))
+		{
+			throw new AssertionError(this.getJsonTypeError("object", jsonNode));
+		}
+
+		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, jsonObjectNode);
 	}
 
 	private void reportMissingKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
@@ -1022,5 +1042,15 @@ public class IncomingUpdateDataModelValidator
 		}
 
 		throw new AssertionError();
+	}
+
+	private String getJsonTypeError(@Nonnull String expectedType, @Nonnull JsonNode jsonNode)
+	{
+		return "Error at %s. Expected json %s but value was %s. %s must run first, and its errors must stop the request.".formatted(
+			this.getContextString(),
+			expectedType,
+			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT),
+			ObjectNodeTypeCheckingValidator.class.getCanonicalName()
+		);
 	}
 }
