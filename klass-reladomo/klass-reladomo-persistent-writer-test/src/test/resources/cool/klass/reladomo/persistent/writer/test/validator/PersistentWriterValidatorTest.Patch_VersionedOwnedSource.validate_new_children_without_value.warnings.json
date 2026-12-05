@@ -1,0 +1,4 @@
+[
+	"Warning at VersionedOwnedSource.items[0].grandchild.systemFrom. Didn't expect to receive value for temporal property 'VersionedOwnedOneToOneGrandchild.systemFrom: TemporalInstant?' but value was string: \"1999-12-31T23:59:59.999Z\".",
+	"Warning at VersionedOwnedSource.items[1].systemFrom. Didn't expect to receive value for temporal property 'VersionedOwnedOneToManyTarget.systemFrom: TemporalInstant?' but value was string: \"1999-12-31T23:59:59.999Z\"."
+]

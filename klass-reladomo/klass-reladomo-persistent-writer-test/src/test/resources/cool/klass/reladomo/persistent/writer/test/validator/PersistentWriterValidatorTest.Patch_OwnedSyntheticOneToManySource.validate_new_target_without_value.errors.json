@@ -1,1 +1,3 @@
-[]
+[
+	"Error at OwnedSyntheticOneToManySource.targets[0].value. Expected value for required property 'OwnedSyntheticOneToManyTarget.value: String' but value was missing."
+]

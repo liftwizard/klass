@@ -152,6 +152,7 @@ public class QuestionResource
                 this.dataStore,
                 userKlass,
                 klass,
+                OperationMode.REPLACE,
                 mutationContext,
                 persistentInstance,
                 incomingInstance,

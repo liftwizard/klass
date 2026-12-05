@@ -1,1 +1,3 @@
-[]
+[
+	"Error at OwnedNaturalOneToManySource.targets[0].key. Expected value for key property 'OwnedNaturalOneToManyTarget.key: String' but value was missing."
+]
