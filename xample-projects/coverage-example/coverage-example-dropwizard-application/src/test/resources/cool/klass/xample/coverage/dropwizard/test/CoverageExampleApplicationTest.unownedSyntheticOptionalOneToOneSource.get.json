@@ -1,0 +1,15 @@
+[
+	{
+		"id": 1,
+		"value": "UnownedSyntheticOptionalOneToOneSource value 1 ☝",
+		"target":
+		{
+			"id": 1
+		}
+	},
+	{
+		"id": 2,
+		"value": "UnownedSyntheticOptionalOneToOneSource value 2 ✌",
+		"target": null
+	}
+]
