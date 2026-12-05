@@ -32,6 +32,14 @@ import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
 import org.eclipse.collections.api.list.MutableList;
 
+/**
+ * Validates that every field in the json of an incoming instance is a property of its class, with a value of the property's type.
+ * It reads only the json and the domain model, never the data store.
+ * It recurses through the json: for each field that is present it looks up the property, and it follows every nested object and array.
+ * It does not report values that are missing, which {@link cool.klass.deserializer.json.RequiredPropertiesValidator} reports by recursing through the domain model.
+ * Neither validator needs the other to run first.
+ * A caller runs both into the same list of errors, so that one response has the complete list.
+ */
 public final class ObjectNodeTypeCheckingValidator
 {
 	@Nonnull
