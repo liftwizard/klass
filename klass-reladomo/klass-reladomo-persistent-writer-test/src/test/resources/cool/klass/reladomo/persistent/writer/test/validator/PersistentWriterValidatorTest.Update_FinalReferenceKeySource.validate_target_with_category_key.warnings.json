@@ -1,4 +1,3 @@
 [
-	"Warning at FinalReferenceKeySource.targets[0].categoryKey. Didn't expect to receive value for foreign key matching key of required nested object property 'FinalReferenceKeyTarget.categoryKey: String' but value was string: \"category 1\".",
-	"Warning at FinalReferenceKeySource.targets[0]. Expected value for required final property 'FinalReferenceKeyTarget.category: FinalReferenceKeyCategory[1..1]' but value was missing."
+	"Warning at FinalReferenceKeySource.targets[0].categoryKey. Didn't expect to receive value for foreign key matching key of required nested object property 'FinalReferenceKeyTarget.categoryKey: String' but value was string: \"category 1\"."
 ]

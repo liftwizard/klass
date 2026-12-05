@@ -1,3 +1,3 @@
 [
-	"Error at UnownedSyntheticOneToManySource.targets[0]. Expected value for key property 'UnownedSyntheticOneToManyTarget.id: Long' but value was null."
+	"Error at UnownedSyntheticOneToManySource.targets[0]. Expected a reference to an existing 'UnownedSyntheticOneToManyTarget' for unowned association end 'UnownedSyntheticOneToManySource.targets: UnownedSyntheticOneToManyTarget[1..*]' but its key property 'id' was missing."
 ]
