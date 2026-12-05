@@ -1,0 +1,14 @@
+[
+	{
+		"id": 1,
+		"value": "OwnedSyntheticSelfOneToOneNode value 1 ☝",
+		"target": null,
+		"source": null
+	},
+	{
+		"id": 2,
+		"value": "OwnedSyntheticSelfOneToOneNode value 2 ✌",
+		"target": null,
+		"source": null
+	}
+]
