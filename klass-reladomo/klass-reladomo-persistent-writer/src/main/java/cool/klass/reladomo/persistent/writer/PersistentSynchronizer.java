@@ -31,6 +31,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
 import cool.klass.deserializer.json.OperationMode;
+import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -364,6 +365,25 @@ public abstract class PersistentSynchronizer
 	{
 		this.deleteOrTerminate(klass, persistentChildInstance);
 		return true;
+	}
+
+	/**
+	 * Asserts that an unowned association end whose json has no value is optional, because RequiredPropertiesValidator reports a required one before a writer runs.
+	 */
+	protected void assertOptional(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode incomingChildInstance)
+	{
+		if (!associationEnd.isRequired())
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected value for required unowned association end '%s' but value was %s. %s must run first, and its errors must stop the request.",
+			associationEnd,
+			incomingChildInstance.isNull() ? "null" : "missing",
+			RequiredPropertiesValidator.class.getCanonicalName()
+		);
+		throw new AssertionError(error);
 	}
 
 	protected abstract boolean handleToOneOutsideComposite(
