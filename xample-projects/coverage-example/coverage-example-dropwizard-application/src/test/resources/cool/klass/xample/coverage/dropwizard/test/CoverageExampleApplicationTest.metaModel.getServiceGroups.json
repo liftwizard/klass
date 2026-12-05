@@ -3884,15 +3884,34 @@
 		]
 	},
 	{
-		"name": "UnownedNaturalManyToOneSourceResource",
+		"name": "OwnedNaturalOneToManySourceResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
 		{
-			"name": "UnownedNaturalManyToOneSource"
+			"name": "OwnedNaturalOneToManySource"
 		},
 		"urls": [
 			{
-				"url": "/unownedNaturalManyToOneSource/{key}",
+				"url": "/ownedNaturalOneToManySource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "POST",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "OwnedNaturalOneToManySourceProjection"
+						},
+						"queryCriteria": null,
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/ownedNaturalOneToManySource/{key}",
 				"parameters": [
 					{
 						"type": "path",
@@ -3911,7 +3930,7 @@
 						"serviceMultiplicity": "one",
 						"projection":
 						{
-							"name": "UnownedNaturalManyToOneSourceProjection"
+							"name": "OwnedNaturalOneToManySourceProjection"
 						},
 						"queryCriteria":
 						{
@@ -3922,14 +3941,14 @@
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
-									"name": "UnownedNaturalManyToOneSource"
+									"name": "OwnedNaturalOneToManySource"
 								},
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
 									"owningClassifier":
 									{
-										"name": "UnownedNaturalManyToOneSource"
+										"name": "OwnedNaturalOneToManySource"
 									},
 									"name": "key"
 								}
@@ -3947,11 +3966,60 @@
 						"validateCriteria": null,
 						"conflictCriteria": null,
 						"orderBys": []
-					},
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "OwnedSyntheticOneToOneSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "OwnedSyntheticOneToOneSource"
+		},
+		"urls": [
+			{
+				"url": "/ownedSyntheticOneToOneSource",
+				"parameters": [],
+				"services": [
 					{
-						"verb": "PUT",
+						"verb": "POST",
 						"serviceMultiplicity": "one",
-						"projection": null,
+						"projection":
+						{
+							"name": "OwnedSyntheticOneToOneSourceProjection"
+						},
+						"queryCriteria": null,
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/ownedSyntheticOneToOneSource/{id}",
+				"parameters": [
+					{
+						"type": "path",
+						"parameter":
+						{
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"name": "id",
+							"multiplicity": "1..1",
+							"primitiveType": "Long"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "OwnedSyntheticOneToOneSourceProjection"
+						},
 						"queryCriteria":
 						{
 							"__typename": "klass.model.meta.domain.OperatorCriteria",
@@ -3961,16 +4029,16 @@
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
-									"name": "UnownedNaturalManyToOneSource"
+									"name": "OwnedSyntheticOneToOneSource"
 								},
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
 									"owningClassifier":
 									{
-										"name": "UnownedNaturalManyToOneSource"
+										"name": "OwnedSyntheticOneToOneSource"
 									},
-									"name": "key"
+									"name": "id"
 								}
 							},
 							"targetExpressionValue":
@@ -3978,7 +4046,7 @@
 								"__typename": "klass.model.meta.domain.ParameterReference",
 								"parameter":
 								{
-									"name": "key"
+									"name": "id"
 								}
 							}
 						},
@@ -4188,15 +4256,15 @@
 		]
 	},
 	{
-		"name": "SharedNaturalManyToOneSourceResource",
+		"name": "UnownedNaturalManyToOneSourceResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
 		{
-			"name": "SharedNaturalManyToOneSource"
+			"name": "UnownedNaturalManyToOneSource"
 		},
 		"urls": [
 			{
-				"url": "/sharedNaturalManyToOneSource/{key}",
+				"url": "/unownedNaturalManyToOneSource/{key}",
 				"parameters": [
 					{
 						"type": "path",
@@ -4223,14 +4291,14 @@
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
-									"name": "SharedNaturalManyToOneSource"
+									"name": "UnownedNaturalManyToOneSource"
 								},
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
 									"owningClassifier":
 									{
-										"name": "SharedNaturalManyToOneSource"
+										"name": "UnownedNaturalManyToOneSource"
 									},
 									"name": "key"
 								}
@@ -4254,15 +4322,123 @@
 		]
 	},
 	{
-		"name": "SharedNaturalOneToManyTargetResource",
+		"name": "UnownedNaturalOptionalManyToOneSourceResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
 		{
-			"name": "SharedNaturalOneToManyTarget"
+			"name": "UnownedNaturalOptionalManyToOneSource"
 		},
 		"urls": [
 			{
-				"url": "/sharedNaturalOneToManyTarget/{key}",
+				"url": "/unownedNaturalOptionalManyToOneSource/{key}",
+				"parameters": [
+					{
+						"type": "path",
+						"parameter":
+						{
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"name": "key",
+							"multiplicity": "1..1",
+							"primitiveType": "String"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "UnownedNaturalOptionalManyToOneSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "UnownedNaturalOptionalManyToOneSource"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "UnownedNaturalOptionalManyToOneSource"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "PUT",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "UnownedNaturalOptionalManyToOneSource"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "UnownedNaturalOptionalManyToOneSource"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "UnownedNaturalOneToManyTargetResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "UnownedNaturalOneToManyTarget"
+		},
+		"urls": [
+			{
+				"url": "/unownedNaturalOneToManyTarget/{key}",
 				"parameters": [
 					{
 						"type": "path",
@@ -4289,14 +4465,14 @@
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
-									"name": "SharedNaturalOneToManyTarget"
+									"name": "UnownedNaturalOneToManyTarget"
 								},
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
 									"owningClassifier":
 									{
-										"name": "SharedNaturalOneToManyTarget"
+										"name": "UnownedNaturalOneToManyTarget"
 									},
 									"name": "key"
 								}
@@ -4320,15 +4496,15 @@
 		]
 	},
 	{
-		"name": "SharedNaturalOneToManySelfResource",
+		"name": "UnownedNaturalSelfOneToManyNodeResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
 		{
-			"name": "SharedNaturalOneToManySelf"
+			"name": "UnownedNaturalSelfOneToManyNode"
 		},
 		"urls": [
 			{
-				"url": "/sharedNaturalOneToManySelf/{key}",
+				"url": "/unownedNaturalSelfOneToManyNode/{key}",
 				"parameters": [
 					{
 						"type": "path",
@@ -4355,14 +4531,14 @@
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
-									"name": "SharedNaturalOneToManySelf"
+									"name": "UnownedNaturalSelfOneToManyNode"
 								},
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
 									"owningClassifier":
 									{
-										"name": "SharedNaturalOneToManySelf"
+										"name": "UnownedNaturalSelfOneToManyNode"
 									},
 									"name": "key"
 								}
@@ -4386,15 +4562,15 @@
 		]
 	},
 	{
-		"name": "SharedSyntheticOneToManyTargetResource",
+		"name": "UnownedSyntheticOneToManyTargetResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
 		{
-			"name": "SharedSyntheticOneToManyTarget"
+			"name": "UnownedSyntheticOneToManyTarget"
 		},
 		"urls": [
 			{
-				"url": "/sharedSyntheticOneToManyTarget/{id}",
+				"url": "/unownedSyntheticOneToManyTarget/{id}",
 				"parameters": [
 					{
 						"type": "path",
@@ -4421,14 +4597,14 @@
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
-									"name": "SharedSyntheticOneToManyTarget"
+									"name": "UnownedSyntheticOneToManyTarget"
 								},
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
 									"owningClassifier":
 									{
-										"name": "SharedSyntheticOneToManyTarget"
+										"name": "UnownedSyntheticOneToManyTarget"
 									},
 									"name": "id"
 								}
@@ -4452,15 +4628,15 @@
 		]
 	},
 	{
-		"name": "SharedSyntheticOneToManySelfResource",
+		"name": "UnownedSyntheticSelfOneToManyNodeResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
 		{
-			"name": "SharedSyntheticOneToManySelf"
+			"name": "UnownedSyntheticSelfOneToManyNode"
 		},
 		"urls": [
 			{
-				"url": "/sharedSyntheticOneToManySelf/{id}",
+				"url": "/unownedSyntheticSelfOneToManyNode/{id}",
 				"parameters": [
 					{
 						"type": "path",
@@ -4487,14 +4663,14 @@
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
-									"name": "SharedSyntheticOneToManySelf"
+									"name": "UnownedSyntheticSelfOneToManyNode"
 								},
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
 									"owningClassifier":
 									{
-										"name": "SharedSyntheticOneToManySelf"
+										"name": "UnownedSyntheticSelfOneToManyNode"
 									},
 									"name": "id"
 								}
@@ -4539,182 +4715,6 @@
 						"queryCriteria":
 						{
 							"__typename": "klass.model.meta.domain.AllCriteria"
-						},
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					}
-				]
-			}
-		]
-	},
-	{
-		"name": "OwnedNaturalOneToManySourceResource",
-		"packageName": "cool.klass.xample.coverage",
-		"owningClass":
-		{
-			"name": "OwnedNaturalOneToManySource"
-		},
-		"urls": [
-			{
-				"url": "/ownedNaturalOneToManySource",
-				"parameters": [],
-				"services": [
-					{
-						"verb": "POST",
-						"serviceMultiplicity": "one",
-						"projection":
-						{
-							"name": "OwnedNaturalOneToManySourceProjection"
-						},
-						"queryCriteria": null,
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					}
-				]
-			},
-			{
-				"url": "/ownedNaturalOneToManySource/{key}",
-				"parameters": [
-					{
-						"type": "path",
-						"parameter":
-						{
-							"__typename": "klass.model.meta.domain.PrimitiveParameter",
-							"name": "key",
-							"multiplicity": "1..1",
-							"primitiveType": "String"
-						}
-					}
-				],
-				"services": [
-					{
-						"verb": "GET",
-						"serviceMultiplicity": "one",
-						"projection":
-						{
-							"name": "OwnedNaturalOneToManySourceProjection"
-						},
-						"queryCriteria":
-						{
-							"__typename": "klass.model.meta.domain.OperatorCriteria",
-							"operator": "==",
-							"sourceExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"klass":
-								{
-									"name": "OwnedNaturalOneToManySource"
-								},
-								"associationEnds": [],
-								"dataTypeProperty":
-								{
-									"owningClassifier":
-									{
-										"name": "OwnedNaturalOneToManySource"
-									},
-									"name": "key"
-								}
-							},
-							"targetExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ParameterReference",
-								"parameter":
-								{
-									"name": "key"
-								}
-							}
-						},
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					}
-				]
-			}
-		]
-	},
-	{
-		"name": "OwnedSyntheticOneToOneSourceResource",
-		"packageName": "cool.klass.xample.coverage",
-		"owningClass":
-		{
-			"name": "OwnedSyntheticOneToOneSource"
-		},
-		"urls": [
-			{
-				"url": "/ownedSyntheticOneToOneSource",
-				"parameters": [],
-				"services": [
-					{
-						"verb": "POST",
-						"serviceMultiplicity": "one",
-						"projection":
-						{
-							"name": "OwnedSyntheticOneToOneSourceProjection"
-						},
-						"queryCriteria": null,
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					}
-				]
-			},
-			{
-				"url": "/ownedSyntheticOneToOneSource/{id}",
-				"parameters": [
-					{
-						"type": "path",
-						"parameter":
-						{
-							"__typename": "klass.model.meta.domain.PrimitiveParameter",
-							"name": "id",
-							"multiplicity": "1..1",
-							"primitiveType": "Long"
-						}
-					}
-				],
-				"services": [
-					{
-						"verb": "GET",
-						"serviceMultiplicity": "one",
-						"projection":
-						{
-							"name": "OwnedSyntheticOneToOneSourceProjection"
-						},
-						"queryCriteria":
-						{
-							"__typename": "klass.model.meta.domain.OperatorCriteria",
-							"operator": "==",
-							"sourceExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"klass":
-								{
-									"name": "OwnedSyntheticOneToOneSource"
-								},
-								"associationEnds": [],
-								"dataTypeProperty":
-								{
-									"owningClassifier":
-									{
-										"name": "OwnedSyntheticOneToOneSource"
-									},
-									"name": "id"
-								}
-							},
-							"targetExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ParameterReference",
-								"parameter":
-								{
-									"name": "id"
-								}
-							}
 						},
 						"authorizeCriteria": null,
 						"validateCriteria": null,

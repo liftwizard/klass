@@ -4216,105 +4216,6 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "UnownedNaturalManyToOneTarget",
-		"packageName": "cool.klass.xample.coverage",
-		"superInterfaces": [],
-		"classifierModifiers": [],
-		"dataTypeProperties": [
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "key",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "key"
-					}
-				],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "value",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			}
-		],
-		"abstractClass": false,
-		"superClass": null,
-		"associationEnds": [
-			{
-				"name": "sources"
-			}
-		],
-		"parameterizedProperties": []
-	},
-	{
-		"name": "UnownedNaturalManyToOneSource",
-		"packageName": "cool.klass.xample.coverage",
-		"superInterfaces": [],
-		"classifierModifiers": [],
-		"dataTypeProperties": [
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "key",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "key"
-					}
-				],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "targetKey",
-				"optional": true,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "private"
-					}
-				],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "value",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			}
-		],
-		"abstractClass": false,
-		"superClass": null,
-		"associationEnds": [
-			{
-				"name": "target"
-			}
-		],
-		"parameterizedProperties": []
-	},
-	{
 		"name": "OwnedNaturalOneToManySource",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
@@ -4513,7 +4414,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "OwnedNaturalOneToManySelf",
+		"name": "OwnedNaturalSelfOneToManyNode",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -4567,7 +4468,7 @@
 				"name": "source"
 			},
 			{
-				"name": "target"
+				"name": "targets"
 			}
 		],
 		"parameterizedProperties": []
@@ -4783,7 +4684,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "OwnedSyntheticOneToManySelf",
+		"name": "OwnedSyntheticSelfOneToManyNode",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -4840,7 +4741,7 @@
 				"name": "source"
 			},
 			{
-				"name": "target"
+				"name": "targets"
 			}
 		],
 		"parameterizedProperties": []
@@ -5975,7 +5876,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedNaturalManyToOneTarget",
+		"name": "UnownedNaturalManyToOneTarget",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6017,7 +5918,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedNaturalManyToOneSource",
+		"name": "UnownedNaturalManyToOneSource",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6074,7 +5975,106 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedNaturalOneToManySource",
+		"name": "UnownedNaturalOptionalManyToOneTarget",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "key",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "value",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [
+			{
+				"name": "sources"
+			}
+		],
+		"parameterizedProperties": []
+	},
+	{
+		"name": "UnownedNaturalOptionalManyToOneSource",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "key",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "targetKey",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "value",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [
+			{
+				"name": "target"
+			}
+		],
+		"parameterizedProperties": []
+	},
+	{
+		"name": "UnownedNaturalOneToManySource",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6116,7 +6116,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedNaturalOneToManyTarget",
+		"name": "UnownedNaturalOneToManyTarget",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6173,7 +6173,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedNaturalOneToOneSource",
+		"name": "UnownedNaturalOneToOneSource",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6215,7 +6215,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedNaturalOneToOneTarget",
+		"name": "UnownedNaturalOneToOneTarget",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6272,7 +6272,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedNaturalOneToManySelf",
+		"name": "UnownedNaturalSelfOneToManyNode",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6326,13 +6326,13 @@
 				"name": "source"
 			},
 			{
-				"name": "target"
+				"name": "targets"
 			}
 		],
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedSyntheticOneToManySource",
+		"name": "UnownedSyntheticOneToManySource",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6377,112 +6377,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedSyntheticOneToManyTarget",
-		"packageName": "cool.klass.xample.coverage",
-		"superInterfaces": [],
-		"classifierModifiers": [],
-		"dataTypeProperties": [
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "id",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "id"
-					},
-					{
-						"keyword": "key"
-					}
-				],
-				"primitiveType": "Long",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "sourceId",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "private"
-					}
-				],
-				"primitiveType": "Long",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "value",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			}
-		],
-		"abstractClass": false,
-		"superClass": null,
-		"associationEnds": [
-			{
-				"name": "source"
-			}
-		],
-		"parameterizedProperties": []
-	},
-	{
-		"name": "SharedSyntheticOneToOneSource",
-		"packageName": "cool.klass.xample.coverage",
-		"superInterfaces": [],
-		"classifierModifiers": [],
-		"dataTypeProperties": [
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "id",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "id"
-					},
-					{
-						"keyword": "key"
-					}
-				],
-				"primitiveType": "Long",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "value",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			}
-		],
-		"abstractClass": false,
-		"superClass": null,
-		"associationEnds": [
-			{
-				"name": "target"
-			}
-		],
-		"parameterizedProperties": []
-	},
-	{
-		"name": "SharedSyntheticOneToOneTarget",
+		"name": "UnownedSyntheticOneToManyTarget",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6613,6 +6508,111 @@
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"name": "sourceId",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "value",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [
+			{
+				"name": "source"
+			}
+		],
+		"parameterizedProperties": []
+	},
+	{
+		"name": "UnownedSyntheticOptionalOneToOneSource",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "id",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "id"
+					},
+					{
+						"keyword": "key"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "value",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [
+			{
+				"name": "target"
+			}
+		],
+		"parameterizedProperties": []
+	},
+	{
+		"name": "UnownedSyntheticOptionalOneToOneTarget",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "id",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "id"
+					},
+					{
+						"keyword": "key"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "sourceId",
 				"optional": true,
 				"minLengthValidation": null,
 				"maxLengthValidation": null,
@@ -6647,7 +6647,7 @@
 		"parameterizedProperties": []
 	},
 	{
-		"name": "SharedSyntheticOneToManySelf",
+		"name": "UnownedSyntheticSelfOneToManyNode",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],
 		"classifierModifiers": [],
@@ -6704,7 +6704,7 @@
 				"name": "source"
 			},
 			{
-				"name": "target"
+				"name": "targets"
 			}
 		],
 		"parameterizedProperties": []
