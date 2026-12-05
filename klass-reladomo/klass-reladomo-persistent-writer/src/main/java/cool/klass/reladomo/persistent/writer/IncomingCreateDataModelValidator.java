@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
@@ -501,6 +502,15 @@ public class IncomingCreateDataModelValidator
 		@Nonnull ObjectNode parentJsonNode
 	)
 	{
+		if (childJsonNode.isMissingNode() || childJsonNode.isNull())
+		{
+			if (associationEnd.isRequired())
+			{
+				throw this.getMissingAssociationEndAssertion(associationEnd, childJsonNode);
+			}
+			return;
+		}
+
 		this.handleReferenceOutsideProjection(associationEnd, childJsonNode, parentJsonNode, Optional.empty());
 	}
 
@@ -942,5 +952,20 @@ public class IncomingCreateDataModelValidator
 			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT),
 			ObjectNodeTypeCheckingValidator.class.getCanonicalName()
 		);
+	}
+
+	private AssertionError getMissingAssociationEndAssertion(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode childJsonNode
+	)
+	{
+		String error = String.format(
+			"Error at %s. Expected value for required unowned association end '%s' but value was %s. %s must run first, and its errors must stop the request.",
+			this.getContextString(),
+			associationEnd,
+			childJsonNode.isNull() ? "null" : "missing",
+			RequiredPropertiesValidator.class.getCanonicalName()
+		);
+		return new AssertionError(error);
 	}
 }
