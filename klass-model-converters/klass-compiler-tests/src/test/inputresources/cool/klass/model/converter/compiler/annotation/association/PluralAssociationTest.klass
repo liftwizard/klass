@@ -29,7 +29,7 @@ class Source
     targetKey: String private;
 }
 
-// TODO: Compiler error. The Reladomo list class names the getter of a to-one end by its plural, so 'target' and 'targets' both become getTargets() on SourceList, and 'source' and 'sources' both become getSources() on TargetList.
+// The Reladomo list class names the getter of a to-one end by its plural, so 'target' and 'targets' both become getTargets() on SourceList, and 'source' and 'sources' both become getSources() on TargetList.
 association SourceHasTarget
 {
     sources: Source[0..*];
@@ -40,4 +40,105 @@ association SourceHasTargets
 {
     source: Source[0..1];
     targets: Target[0..*];
+}
+
+class Box
+{
+    key: String key;
+    crateKey: String? private;
+}
+
+class Crate
+{
+    key: String key;
+    boxKey: String private;
+}
+
+// 'box' doesn't end in 's', so the Reladomo list class names its getter getBoxs(), the same as 'boxs'.
+association CrateHasBox
+{
+    crates: Crate[0..*];
+    box: Box[1..1];
+}
+
+association CrateHasBoxs
+{
+    owner: Crate[0..1];
+    boxs: Box[0..*];
+}
+
+class Bus
+{
+    key: String key;
+    depotKey: String? private;
+}
+
+class Depot
+{
+    key: String key;
+    busKey: String private;
+}
+
+// 'bus' already ends in 's', so the Reladomo list class names its getter getBus(), which doesn't collide with getBuses().
+association DepotHasBus
+{
+    depots: Depot[0..*];
+    bus: Bus[1..1];
+}
+
+association DepotHasBuses
+{
+    garage: Depot[0..1];
+    buses: Bus[0..*];
+}
+
+class Driver
+{
+    key: String key;
+    vehicleKey: String? private;
+}
+
+class Mechanic
+{
+    key: String key;
+    truckKey: String? private;
+}
+
+class Vehicle
+    abstract
+{
+    key: String key;
+    mechanicKey: String private;
+}
+
+class Truck
+    extends Vehicle
+{
+    driverKey: String private;
+}
+
+// 'driver' on Truck becomes getDrivers() on TruckList, the same as 'drivers' that Truck inherits from Vehicle.
+association VehicleHasDrivers
+{
+    vehicle: Vehicle[0..1];
+    drivers: Driver[0..*];
+}
+
+association TruckHasDriver
+{
+    trucks: Truck[0..*];
+    driver: Driver[1..1];
+}
+
+// 'mechanic' that Truck inherits from Vehicle becomes getMechanics() on TruckList, the same as 'mechanics' on Truck.
+association VehicleHasMechanic
+{
+    vehicles: Vehicle[0..*];
+    mechanic: Mechanic[1..1];
+}
+
+association TruckHasMechanics
+{
+    truck: Truck[0..1];
+    mechanics: Mechanic[0..*];
 }
