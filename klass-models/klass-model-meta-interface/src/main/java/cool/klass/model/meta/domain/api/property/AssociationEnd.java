@@ -65,7 +65,7 @@ public interface AssociationEnd
 			.getKeyProperties()
 			.anySatisfy(
 				(keyProperty) ->
-					!keyProperty.isForeignKeyWithOpposite() && !keyProperty.isForeignKeyMatchingKeyOnPath(this)
+					!keyProperty.isForeignKeyWithOpposite() && !keyProperty.isForeignKeyThrough(this.getOpposite())
 			);
 	}
 
