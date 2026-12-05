@@ -5115,6 +5115,77 @@
 		}
 	},
 	{
+		"name": "OwnedNaturalSelfOneToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "OwnedNaturalSelfOneToOneNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "OwnedNaturalSelfOneToOneNode"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "OwnedNaturalSelfOneToOneNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "OwnedNaturalSelfOneToOneNode"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "OwnedNaturalSelfOneToOneNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "OwnedNaturalSelfOneToOneNode"
+					},
+					"name": "sourceKey"
+				}
+			}
+		}
+	},
+	{
 		"name": "OwnedSyntheticOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
@@ -5321,6 +5392,77 @@
 					"owningClassifier":
 					{
 						"name": "OwnedSyntheticSelfOneToManyNode"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
+		"name": "OwnedSyntheticSelfOneToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "OwnedSyntheticSelfOneToOneNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "OwnedSyntheticSelfOneToOneNode"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "OwnedSyntheticSelfOneToOneNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "OwnedSyntheticSelfOneToOneNode"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "OwnedSyntheticSelfOneToOneNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "OwnedSyntheticSelfOneToOneNode"
 					},
 					"name": "sourceId"
 				}
@@ -5693,6 +5835,550 @@
 						},
 						"name": "itemName"
 					}
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalUnownedNaturalManyToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "TemporalUnownedNaturalManyToOneSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "TemporalUnownedNaturalManyToOneTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedNaturalManyToOneSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedNaturalManyToOneSource"
+					},
+					"name": "targetKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedNaturalManyToOneTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedNaturalManyToOneTarget"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalUnownedNaturalOptionalManyToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "TemporalUnownedNaturalOptionalManyToOneSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "TemporalUnownedNaturalOptionalManyToOneTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedNaturalOptionalManyToOneSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedNaturalOptionalManyToOneSource"
+					},
+					"name": "targetKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedNaturalOptionalManyToOneTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedNaturalOptionalManyToOneTarget"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalSourceUnownedNaturalManyToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "TemporalSourceUnownedNaturalManyToOneSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "TemporalSourceUnownedNaturalManyToOneTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalSourceUnownedNaturalManyToOneSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalSourceUnownedNaturalManyToOneSource"
+					},
+					"name": "targetKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalSourceUnownedNaturalManyToOneTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalSourceUnownedNaturalManyToOneTarget"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalTargetUnownedNaturalManyToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "TemporalTargetUnownedNaturalManyToOneSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "TemporalTargetUnownedNaturalManyToOneTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalTargetUnownedNaturalManyToOneSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalTargetUnownedNaturalManyToOneSource"
+					},
+					"name": "targetKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalTargetUnownedNaturalManyToOneTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalTargetUnownedNaturalManyToOneTarget"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalOwnedSyntheticSelfOneToMany",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "TemporalOwnedSyntheticSelfOneToManyNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "targets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "TemporalOwnedSyntheticSelfOneToManyNode"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalOwnedSyntheticSelfOneToManyNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalOwnedSyntheticSelfOneToManyNode"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalOwnedSyntheticSelfOneToManyNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalOwnedSyntheticSelfOneToManyNode"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalUnownedNaturalSelfOneToMany",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "TemporalUnownedNaturalSelfOneToManyNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "targets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "TemporalUnownedNaturalSelfOneToManyNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedNaturalSelfOneToManyNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedNaturalSelfOneToManyNode"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedNaturalSelfOneToManyNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedNaturalSelfOneToManyNode"
+					},
+					"name": "sourceKey"
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalOwnedNaturalSelfOneToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "TemporalOwnedNaturalSelfOneToOneNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "TemporalOwnedNaturalSelfOneToOneNode"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalOwnedNaturalSelfOneToOneNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalOwnedNaturalSelfOneToOneNode"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalOwnedNaturalSelfOneToOneNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalOwnedNaturalSelfOneToOneNode"
+					},
+					"name": "sourceKey"
+				}
+			}
+		}
+	},
+	{
+		"name": "TemporalUnownedSyntheticSelfOneToMany",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "TemporalUnownedSyntheticSelfOneToManyNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "targets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "TemporalUnownedSyntheticSelfOneToManyNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedSyntheticSelfOneToManyNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedSyntheticSelfOneToManyNode"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "TemporalUnownedSyntheticSelfOneToManyNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "TemporalUnownedSyntheticSelfOneToManyNode"
+					},
+					"name": "sourceId"
 				}
 			}
 		}

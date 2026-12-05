@@ -130,6 +130,28 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("unownedSyntheticOneToOneSource.get", "unownedSyntheticOneToOneSource");
 		this.assertUrlReturns("unownedSyntheticOptionalOneToOneSource.get", "unownedSyntheticOptionalOneToOneSource");
 		this.assertUrlReturns("unownedSyntheticSelfOneToManyNode.get", "unownedSyntheticSelfOneToManyNode");
+		this.assertUrlReturns("ownedNaturalSelfOneToOneNode.get", "ownedNaturalSelfOneToOneNode");
+		this.assertUrlReturns("ownedSyntheticSelfOneToOneNode.get", "ownedSyntheticSelfOneToOneNode");
+		this.assertUrlReturns("temporalOwnedSyntheticSelfOneToManyNode.get", "temporalOwnedSyntheticSelfOneToManyNode");
+		this.assertUrlReturns("temporalUnownedNaturalSelfOneToManyNode.get", "temporalUnownedNaturalSelfOneToManyNode");
+		this.assertUrlReturns("temporalOwnedNaturalSelfOneToOneNode.get", "temporalOwnedNaturalSelfOneToOneNode");
+		this.assertUrlReturns(
+			"temporalUnownedSyntheticSelfOneToManyNode.get",
+			"temporalUnownedSyntheticSelfOneToManyNode"
+		);
+		this.assertUrlReturns("temporalUnownedNaturalManyToOneSource.get", "temporalUnownedNaturalManyToOneSource");
+		this.assertUrlReturns(
+			"temporalUnownedNaturalOptionalManyToOneSource.get",
+			"temporalUnownedNaturalOptionalManyToOneSource"
+		);
+		this.assertUrlReturns(
+			"temporalSourceUnownedNaturalManyToOneSource.get",
+			"temporalSourceUnownedNaturalManyToOneSource"
+		);
+		this.assertUrlReturns(
+			"temporalTargetUnownedNaturalManyToOneSource.get",
+			"temporalTargetUnownedNaturalManyToOneSource"
+		);
 		this.inheritedPropertiesFirstSubclassWrites();
 	}
 
