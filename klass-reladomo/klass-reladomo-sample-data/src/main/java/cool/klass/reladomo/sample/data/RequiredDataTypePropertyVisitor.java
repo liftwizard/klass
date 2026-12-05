@@ -52,6 +52,14 @@ public class RequiredDataTypePropertyVisitor
 		return null;
 	}
 
+	@Nonnull
+	@Override
+	protected String getSelfReferentialParentEmoji()
+	{
+		// Root node has no parent, so this is never part of a value
+		return this.getEmoji();
+	}
+
 	@Override
 	protected boolean getBoolean()
 	{
