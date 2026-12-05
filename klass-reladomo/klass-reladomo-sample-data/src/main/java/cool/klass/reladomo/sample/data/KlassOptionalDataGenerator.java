@@ -46,7 +46,11 @@ public class KlassOptionalDataGenerator
 		@Nonnull DataTypeProperty dataTypeProperty
 	)
 	{
-		if (!dataTypeProperty.isRequired())
+		// A foreign key to the property's own class is optional, and is the only link from this record to the first one
+		if (
+			!dataTypeProperty.isRequired() &&
+			!AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(dataTypeProperty)
+		)
 		{
 			return;
 		}

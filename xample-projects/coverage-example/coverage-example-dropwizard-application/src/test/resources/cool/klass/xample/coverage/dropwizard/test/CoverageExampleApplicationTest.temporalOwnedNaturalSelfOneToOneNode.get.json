@@ -4,7 +4,14 @@
 		"systemFrom": "1999-12-31T23:59:00Z",
 		"systemTo": null,
 		"value": "TemporalOwnedNaturalSelfOneToOneNode value 1 ☝",
-		"target": null,
+		"target":
+		{
+			"key": "TemporalOwnedNaturalSelfOneToOneNode key 2 ✌",
+			"systemFrom": "1999-12-31T23:59:00Z",
+			"systemTo": null,
+			"value": "TemporalOwnedNaturalSelfOneToOneNode value 2 ✌",
+			"target": null
+		},
 		"source": null
 	},
 	{
@@ -13,6 +20,9 @@
 		"systemTo": null,
 		"value": "TemporalOwnedNaturalSelfOneToOneNode value 2 ✌",
 		"target": null,
-		"source": null
+		"source":
+		{
+			"key": "TemporalOwnedNaturalSelfOneToOneNode key 1 ☝"
+		}
 	}
 ]
