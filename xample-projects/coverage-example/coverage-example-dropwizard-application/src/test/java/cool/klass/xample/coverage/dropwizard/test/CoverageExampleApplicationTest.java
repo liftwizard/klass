@@ -45,6 +45,9 @@ class CoverageExampleApplicationTest
 	private static final String UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_URL =
 		"http://localhost:{port}/api/unownedNaturalManyToOneSource/UnownedNaturalManyToOneSource key 1 ☝";
 
+	private static final String INHERITED_PROPERTIES_FIRST_SUBCLASS_URL =
+		"http://localhost:{port}/api/inheritedPropertiesFirstSubclass/AbstractInheritedProperties key 1 ☝";
+
 	@RegisterExtension
 	final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
 
@@ -81,6 +84,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("propertiesRequired.getSecond", "propertiesRequired/2");
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass");
+		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties");
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -94,6 +98,7 @@ class CoverageExampleApplicationTest
 		this.compositeKeyReferenceSourcePost();
 		this.ownedPost("ownedNaturalOneToManySource", "ownedNaturalOneToManySource/source key 1");
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
+		this.inheritedPropertiesFirstSubclassWrites();
 	}
 
 	private void swaggerSpecIsServed()
@@ -368,6 +373,40 @@ class CoverageExampleApplicationTest
 		this.assertResponse(testName, Status.CREATED, response);
 
 		this.assertUrlReturns(path + ".getAfterPost", createdPath);
+	}
+
+	private void inheritedPropertiesFirstSubclassWrites()
+	{
+		var postTestName = "inheritedPropertiesFirstSubclass.post";
+		Client client = this.getClient(postTestName);
+		Response postResponse = client
+			.target("http://localhost:{port}/api/inheritedPropertiesFirstSubclass")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.post(Entity.json(this.slurp(postTestName + ".json5")));
+		// TODO: Creating a subclass inserts it and then fails to read it back, because the key property is declared on the superclass
+		this.assertResponseStatus(postResponse, Status.INTERNAL_SERVER_ERROR);
+
+		Response putResponse = client
+			.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.put(Entity.json(this.slurp("inheritedPropertiesFirstSubclass.put.json5")));
+		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterPut", "inheritedPropertiesFirstSubclass");
+
+		Response deleteResponse = client
+			.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.delete();
+		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
+		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass");
+		// TODO: Deleting a subclass leaves its superclass row behind
+		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties");
 	}
 
 	private String slurp(String suffix)

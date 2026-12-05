@@ -1,0 +1,6 @@
+{
+	inheritedRequiredString: "put inherited required",
+	inheritedOptionalString: null,
+	firstRequiredString: "put first required",
+	firstOptionalString: null,
+}
