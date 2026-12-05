@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
@@ -38,8 +39,6 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
-import org.eclipse.collections.api.bag.Bag;
-import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -253,25 +252,20 @@ public class IncomingCreateDataModelValidator
 				return;
 			}
 
-			Optional<String> maybeUserId = this.mutationContext.getUserId();
-			if (maybeUserId.isEmpty())
-			{
-				return;
-			}
-
-			if (maybeUserId.get().equals(jsonDataTypeValue.asText()))
-			{
-				return;
-			}
-
-			String warning =
-				"Warning at %s. Expected audit property '%s' to match current user '%s' but got '%s'.".formatted(
-					this.getContextString(),
-					dataTypeProperty.getName(),
-					maybeUserId.get(),
-					jsonDataTypeValue.asText()
-				);
-			this.warnings.add(warning);
+			this.mutationContext
+				.getUserId()
+				.filter((userId) -> !userId.equals(jsonDataTypeValue.asText()))
+				.ifPresent((userId) ->
+				{
+					String warning =
+						"Warning at %s. Expected audit property '%s' to match current user '%s' but got '%s'.".formatted(
+							this.getContextString(),
+							dataTypeProperty.getName(),
+							userId,
+							jsonDataTypeValue.asText()
+						);
+					this.warnings.add(warning);
+				});
 		}
 		finally
 		{
@@ -410,18 +404,28 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
-		Optional<String> userId = this.mutationContext.getUserId();
-		if (userId.isEmpty() || this.userKlass == null)
+		if (this.userKlass == null)
 		{
 			return;
 		}
 
+		this.mutationContext
+			.getUserId()
+			.ifPresent((userId) -> this.handleAuditByAssociationEnd(associationEnd, jsonNode, userId));
+	}
+
+	private void handleAuditByAssociationEnd(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode jsonNode,
+		@Nonnull String userId
+	)
+	{
 		this.contextStack.push(new ContextNode(associationEnd));
 
 		try
 		{
 			DataTypeProperty userIdProperty = this.userKlass.getKeyProperties().getOnly();
-			ImmutableMap<DataTypeProperty, Object> userKeys = Maps.immutable.with(userIdProperty, userId.get());
+			ImmutableMap<DataTypeProperty, Object> userKeys = Maps.immutable.with(userIdProperty, userId);
 			Object userPersistentInstance = this.dataStore.findByKey(this.userKlass, userKeys);
 
 			if (userPersistentInstance == null)
@@ -635,9 +639,12 @@ public class IncomingCreateDataModelValidator
 	{
 		JsonNode childJsonNode = this.objectNode.path(associationEnd.getName());
 
-		// RequiredPropertiesValidator reports a missing or null required association end.
 		if (childJsonNode.isMissingNode() || childJsonNode.isNull())
 		{
+			if (associationEnd.isRequired())
+			{
+				throw this.getMissingAssociationEndAssertion(associationEnd, childJsonNode);
+			}
 			return;
 		}
 
@@ -680,14 +687,6 @@ public class IncomingCreateDataModelValidator
 	{
 		JsonNode incomingChildInstances = this.objectNode.path(associationEnd.getName());
 
-		ImmutableList<Optional<ImmutableList<Object>>> incomingKeys = Lists.immutable
-			.withAll(incomingChildInstances)
-			.collect((incomingInstance) -> this.getIncomingKeys(incomingInstance, associationEnd));
-		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys
-			.select(Optional::isPresent)
-			.collect(Optional::get)
-			.toBag();
-
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
 			this.contextStack.push(new ContextNode(associationEnd, index));
@@ -695,13 +694,6 @@ public class IncomingCreateDataModelValidator
 			try
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
-
-				Optional<ImmutableList<Object>> keys = incomingKeys.get(index);
-				if (keys.isPresent() && incomingKeyCounts.occurrencesOf(keys.get()) > 1)
-				{
-					this.reportDuplicateKeys(associationEnd, keys.get());
-					continue;
-				}
 
 				if (!(childJsonNode instanceof ObjectNode childObjectNode))
 				{
@@ -743,101 +735,6 @@ public class IncomingCreateDataModelValidator
 	}
 
 	// endregion
-
-	/**
-	 * Returns the parts of an incoming child's key that tell it apart from its siblings.
-	 * Returns empty when the child has no such key in the json, because its id is generated on insert or a key is missing.
-	 */
-	@Nonnull
-	private Optional<ImmutableList<Object>> getIncomingKeys(
-		@Nonnull JsonNode incomingInstance,
-		@Nonnull AssociationEnd associationEnd
-	)
-	{
-		MutableList<Object> result = Lists.mutable.empty();
-		for (DataTypeProperty keyProperty : associationEnd.getType().getKeyProperties())
-		{
-			OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
-				keyProperty.getKeysMatchingThisForeignKey();
-			if (keysMatchingThisForeignKey.containsKey(associationEnd.getOpposite()))
-			{
-				// The foreign key back to the parent is the same for every child
-				continue;
-			}
-
-			if (keyProperty.isID())
-			{
-				return Optional.empty();
-			}
-
-			Object keyValue = this.getIncomingKeyValue(keyProperty, keysMatchingThisForeignKey, incomingInstance);
-			if (keyValue == null)
-			{
-				// Reported as a missing key when the child is validated
-				return Optional.empty();
-			}
-
-			result.add(keyValue);
-		}
-		return Optional.of(result.toImmutable());
-	}
-
-	/**
-	 * Returns the value of a key property, or null when the json has none.
-	 * The value of a foreign key is the matching key inside the nested reference, so the reference's other properties are not part of the key.
-	 * That key can itself be a foreign key, so the lookup follows nested references to any depth.
-	 * The casts and the typed read rely on the json type checking that runs before this validator.
-	 */
-	@Nullable
-	private Object getIncomingKeyValue(
-		@Nonnull DataTypeProperty keyProperty,
-		@Nonnull OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey,
-		@Nonnull JsonNode incomingInstance
-	)
-	{
-		if (keysMatchingThisForeignKey.size() != 1)
-		{
-			if (!(incomingInstance instanceof ObjectNode incomingObjectNode))
-			{
-				throw new AssertionError(this.getJsonTypeError("object", incomingInstance));
-			}
-
-			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, incomingObjectNode);
-		}
-
-		Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
-		DataTypeProperty referencedKey = pair.getTwo();
-		JsonNode reference = incomingInstance.path(pair.getOne().getName());
-		if (reference.isMissingNode() || reference.isNull())
-		{
-			return null;
-		}
-
-		if (referencedKey == keyProperty)
-		{
-			// A foreign key to its own class
-			if (!(reference instanceof ObjectNode referenceObjectNode))
-			{
-				throw new AssertionError(this.getJsonTypeError("object", reference));
-			}
-
-			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(referencedKey, referenceObjectNode);
-		}
-
-		// The referenced key can itself be a foreign key, so recurse into the nested reference
-		return this.getIncomingKeyValue(referencedKey, referencedKey.getKeysMatchingThisForeignKey(), reference);
-	}
-
-	private void reportDuplicateKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
-	{
-		String error = String.format(
-			"Error at %s. Expected unique keys for the children of association end '%s' but got duplicate key %s.",
-			this.getContextString(),
-			associationEnd,
-			keys
-		);
-		this.errors.add(error);
-	}
 
 	private MapIterable<DataTypeProperty, Object> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
@@ -892,18 +789,22 @@ public class IncomingCreateDataModelValidator
 				Object result = PersistentSynchronizer.extractKeyFromJson(pair.getTwo(), childObjectNode);
 				if (result == null)
 				{
-					this.reportMissingKey(pair.getTwo(), null);
+					throw this.getMissingKeyAssertion(pair.getTwo());
 				}
 				return result;
 			}
 
-			this.reportMissingKey(keyProperty, null);
-			return null;
+			throw this.getMissingKeyAssertion(keyProperty);
 		}
 
 		if (jsonNode instanceof ObjectNode objectNode)
 		{
-			return this.getKeyValue(keyProperty, objectNode);
+			Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
+			if (result == null)
+			{
+				throw this.getMissingKeyAssertion(keyProperty);
+			}
+			return result;
 		}
 
 		throw new AssertionError(jsonNode);
@@ -932,6 +833,35 @@ public class IncomingCreateDataModelValidator
 			result
 		);
 		this.errors.add(error);
+	}
+
+	private AssertionError getMissingKeyAssertion(@Nonnull DataTypeProperty keyProperty)
+	{
+		String error = String.format(
+			"Error at %s. Expected value for key property '%s.%s: %s%s' but value was null. %s must run first, and its errors must stop the request.",
+			this.getContextString(),
+			keyProperty.getOwningClassifier().getName(),
+			keyProperty.getName(),
+			keyProperty.getType(),
+			keyProperty.isOptional() ? "?" : "",
+			RequiredPropertiesValidator.class.getCanonicalName()
+		);
+		return new AssertionError(error);
+	}
+
+	private AssertionError getMissingAssociationEndAssertion(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode childJsonNode
+	)
+	{
+		String error = String.format(
+			"Error at %s. Expected value for required owned association end '%s' but value was %s. %s must run first, and its errors must stop the request.",
+			this.getContextString(),
+			associationEnd,
+			childJsonNode.isNull() ? "null" : "missing",
+			RequiredPropertiesValidator.class.getCanonicalName()
+		);
+		return new AssertionError(error);
 	}
 
 	private String getJsonTypeError(@Nonnull String expectedType, @Nonnull JsonNode jsonNode)
