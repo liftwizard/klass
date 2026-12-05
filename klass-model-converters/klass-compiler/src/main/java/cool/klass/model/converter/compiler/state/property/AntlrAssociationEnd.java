@@ -178,6 +178,7 @@ public class AntlrAssociationEnd
 		this.reportNonVersionEnd(compilerAnnotationHolder);
 		this.reportNonUserAuditEnd(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
+		this.reportPluralNameCollision(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 	}
@@ -307,6 +308,54 @@ public class AntlrAssociationEnd
 				compilerAnnotationHolder.add("ERR_ASS_PLU", message, this, this.nameContext);
 			}
 		}
+	}
+
+	private void reportPluralNameCollision(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String nameInList = this.getNameInList();
+		AntlrAssociationEnd collidingEnd = this.getOwningClassifier()
+			.getDeclaredAssociationEnds()
+			.detect(
+				(each) ->
+					each != this && !each.getName().equals(this.getName()) && each.getNameInList().equals(nameInList)
+			);
+		if (collidingEnd == null)
+		{
+			return;
+		}
+
+		String message =
+			"Association ends '%s.%s' and '%s.%s' collide, because a to-one association end is also known by its plural name '%s'.".formatted(
+				this.getOwningClassifier().getName(),
+				this.getName(),
+				collidingEnd.getOwningClassifier().getName(),
+				collidingEnd.getName(),
+				nameInList
+			);
+		compilerAnnotationHolder.add("ERR_ASS_COL", message, this, this.nameContext);
+	}
+
+	/**
+	 * Returns the name this association end has on a list of its owning class.
+	 * A to-many end keeps its name, and a to-one end takes the plural that Reladomo's generator gives its getter on the list class.
+	 */
+	private String getNameInList()
+	{
+		String name = this.getName();
+		if (this.multiplicity.isToMany())
+		{
+			return name;
+		}
+
+		if (name.endsWith("s") || name.endsWith("x"))
+		{
+			return name + "es";
+		}
+		if (name.endsWith("y"))
+		{
+			return name.substring(0, name.length() - 1) + "ies";
+		}
+		return name + "s";
 	}
 
 	private void reportDeclarationOrderTypes(CompilerAnnotationHolder compilerAnnotationHolder)
