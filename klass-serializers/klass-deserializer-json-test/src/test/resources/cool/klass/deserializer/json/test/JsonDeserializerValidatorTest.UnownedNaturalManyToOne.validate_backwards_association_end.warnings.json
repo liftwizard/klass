@@ -1,0 +1,4 @@
+[
+	"Warning at UnownedNaturalManyToOneSource.target.value. Didn't expect to receive value for outside projection property 'UnownedNaturalManyToOneTarget.value: String' but value was string: \"value\".",
+	"Warning at UnownedNaturalManyToOneSource.target. Didn't expect to receive value for opposite association end 'UnownedNaturalManyToOneTarget.sources: UnownedNaturalManyToOneSource[0..*]' but value was array: [{\"key\":\"key\",\"value\":\"value\"}]."
+]

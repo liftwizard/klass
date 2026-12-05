@@ -1,0 +1,4 @@
+[
+	"Warning at UnownedNaturalOneToManySource.key. Didn't expect to receive value for root key property 'UnownedNaturalOneToManySource.key: String' but value was boolean: true.",
+	"Warning at UnownedNaturalOneToManySource.targets[0].value. Didn't expect to receive value for outside projection property 'UnownedNaturalOneToManyTarget.value: String' but value was boolean: true."
+]

@@ -1,0 +1,8 @@
+[
+	"Error at UnownedNaturalManyToOneSource.key. Expected property with type 'UnownedNaturalManyToOneSource.key: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalManyToOneSource.targetKey. Expected property with type 'UnownedNaturalManyToOneSource.targetKey: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalManyToOneSource.value. Expected property with type 'UnownedNaturalManyToOneSource.value: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalManyToOneSource.target.key. Expected property with type 'UnownedNaturalManyToOneTarget.key: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalManyToOneSource.target.value. Expected property with type 'UnownedNaturalManyToOneTarget.value: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalManyToOneSource.targetKey. Didn't expect to receive value for foreign key property 'UnownedNaturalManyToOneSource.targetKey: String' but value was boolean: true."
+]

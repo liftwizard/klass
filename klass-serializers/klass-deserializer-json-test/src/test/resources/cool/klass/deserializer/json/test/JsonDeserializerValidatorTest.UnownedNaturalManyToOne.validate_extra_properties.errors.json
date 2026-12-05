@@ -1,0 +1,4 @@
+[
+	"Error at UnownedNaturalManyToOneSource.target. No such property 'UnownedNaturalManyToOneTarget.sourceKey' but got \"key\". Expected properties: key, value, sources.",
+	"Error at UnownedNaturalManyToOneSource.targetKey. Didn't expect to receive value for foreign key property 'UnownedNaturalManyToOneSource.targetKey: String' but value was string: \"key\"."
+]

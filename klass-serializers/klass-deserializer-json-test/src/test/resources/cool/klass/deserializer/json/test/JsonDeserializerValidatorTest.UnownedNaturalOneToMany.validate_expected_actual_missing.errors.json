@@ -1,0 +1,4 @@
+[
+	"Error at UnownedNaturalOneToManySource.value. Expected value for required property 'UnownedNaturalOneToManySource.value: String' but value was missing.",
+	"Error at UnownedNaturalOneToManySource.targets[0].key. Expected value for key property 'UnownedNaturalOneToManyTarget.key: String' but value was missing."
+]

@@ -100,20 +100,20 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.VersionedOwnedSourceVersion.csv",
 		"test-data/cool.klass.xample.coverage.VersionedOwnedOneToOneTarget.csv",
 		"test-data/cool.klass.xample.coverage.VersionedOwnedOneToManyTarget.csv",
-		"test-data/cool.klass.xample.coverage.UnownedNaturalManyToOneTarget.csv",
-		"test-data/cool.klass.xample.coverage.UnownedNaturalManyToOneSource.csv",
-		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneSource.csv",
-		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToOneTarget.csv",
-		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToManySource.csv",
-		"test-data/cool.klass.xample.coverage.SharedSyntheticOneToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.UnownedNaturalOptionalManyToOneTarget.csv",
+		"test-data/cool.klass.xample.coverage.UnownedNaturalOptionalManyToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget.csv",
+		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.UnownedSyntheticOneToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.UnownedSyntheticOptionalOneToOneSource.csv",
+		"test-data/cool.klass.xample.coverage.UnownedSyntheticOptionalOneToOneTarget.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTargetParent.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTarget.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceSource.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceMapping.csv",
-		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManySource.csv",
-		"test-data/cool.klass.xample.coverage.SharedNaturalOneToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.UnownedNaturalOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.UnownedNaturalOneToManyTarget.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
@@ -239,58 +239,58 @@ class PersistentWriterValidatorTest
 		ValidationCase updateFinalProperties = this.updateCase("Update_FinalProperties", "FinalProperties", "id");
 		this.validate(updateFinalProperties, "validate_mutate_final");
 
-		Klass sharedNaturalOneToManySource = this.domainModel.getClassByName("SharedNaturalOneToManySource");
-		ImmutableMap<DataTypeProperty, Object> sharedNaturalOneToManySourceKeys = Maps.immutable.with(
-			sharedNaturalOneToManySource.getDataTypePropertyByName("key"),
+		Klass unownedNaturalOneToManySource = this.domainModel.getClassByName("UnownedNaturalOneToManySource");
+		ImmutableMap<DataTypeProperty, Object> unownedNaturalOneToManySourceKeys = Maps.immutable.with(
+			unownedNaturalOneToManySource.getDataTypePropertyByName("key"),
 			"source 1"
 		);
-		var updateSharedNaturalOneToMany = new ValidationCase(
-			"Update_SharedNaturalOneToManySource",
-			sharedNaturalOneToManySource,
+		var updateUnownedNaturalOneToMany = new ValidationCase(
+			"Update_UnownedNaturalOneToManySource",
+			unownedNaturalOneToManySource,
 			OperationMode.REPLACE,
-			sharedNaturalOneToManySourceKeys,
-			this.reladomoDataStore.findByKey(sharedNaturalOneToManySource, sharedNaturalOneToManySourceKeys)
+			unownedNaturalOneToManySourceKeys,
+			this.reladomoDataStore.findByKey(unownedNaturalOneToManySource, unownedNaturalOneToManySourceKeys)
 		);
-		this.validate(updateSharedNaturalOneToMany, "validate_existing_target");
-		this.validate(updateSharedNaturalOneToMany, "validate_new_target_with_key");
-		this.validate(updateSharedNaturalOneToMany, "validate_new_target_without_key");
+		this.validate(updateUnownedNaturalOneToMany, "validate_existing_target");
+		this.validate(updateUnownedNaturalOneToMany, "validate_new_target_with_key");
+		this.validate(updateUnownedNaturalOneToMany, "validate_new_target_without_key");
 
-		ValidationCase updateSharedNaturalOneToManyWithTwoTargets = this.updateCase(
-			"Update_SharedNaturalOneToManySource",
-			"SharedNaturalOneToManySource",
+		ValidationCase updateUnownedNaturalOneToManyWithTwoTargets = this.updateCase(
+			"Update_UnownedNaturalOneToManySource",
+			"UnownedNaturalOneToManySource",
 			"key",
 			"source 2"
 		);
-		this.validate(updateSharedNaturalOneToManyWithTwoTargets, "validate_omitted_target");
+		this.validate(updateUnownedNaturalOneToManyWithTwoTargets, "validate_omitted_target");
 
 		// The json validation requires a generated id only on a one-to-one reference, so these reach the validators that query the database
-		ValidationCase updateSharedSyntheticOneToMany = this.updateCase(
-			"Update_SharedSyntheticOneToManySource",
-			"SharedSyntheticOneToManySource",
+		ValidationCase updateUnownedSyntheticOneToMany = this.updateCase(
+			"Update_UnownedSyntheticOneToManySource",
+			"UnownedSyntheticOneToManySource",
 			"id"
 		);
-		this.validate(updateSharedSyntheticOneToMany, "validate_new_target_without_id");
+		this.validate(updateUnownedSyntheticOneToMany, "validate_new_target_without_id");
 
-		ValidationCase createSharedSyntheticOneToOne = this.createCase(
-			"Create_SharedSyntheticOneToOneSource",
-			"SharedSyntheticOneToOneSource",
+		ValidationCase createUnownedSyntheticOneToOne = this.createCase(
+			"Create_UnownedSyntheticOneToOneSource",
+			"UnownedSyntheticOneToOneSource",
 			"id"
 		);
-		this.validate(createSharedSyntheticOneToOne, "validate_target_without_id");
+		this.validate(createUnownedSyntheticOneToOne, "validate_target_without_id");
 
-		ValidationCase createSharedSyntheticOneToMany = this.createCase(
-			"Create_SharedSyntheticOneToManySource",
-			"SharedSyntheticOneToManySource",
+		ValidationCase createUnownedSyntheticOneToMany = this.createCase(
+			"Create_UnownedSyntheticOneToManySource",
+			"UnownedSyntheticOneToManySource",
 			"id"
 		);
-		this.validate(createSharedSyntheticOneToMany, "validate_target_without_id");
+		this.validate(createUnownedSyntheticOneToMany, "validate_target_without_id");
 
-		ValidationCase updateSharedSyntheticOneToOne = this.updateCase(
-			"Update_SharedSyntheticOneToOneSource",
-			"SharedSyntheticOneToOneSource",
+		ValidationCase updateUnownedSyntheticOneToOne = this.updateCase(
+			"Update_UnownedSyntheticOneToOneSource",
+			"UnownedSyntheticOneToOneSource",
 			"id"
 		);
-		this.validate(updateSharedSyntheticOneToOne, "validate_target_without_id");
+		this.validate(updateUnownedSyntheticOneToOne, "validate_target_without_id");
 
 		ValidationCase updateFinalReferenceKeySource = this.updateCase(
 			"Update_FinalReferenceKeySource",
@@ -326,13 +326,13 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
 
-		ValidationCase updateUnownedNaturalManyToOneSource = this.updateCase(
-			"Update_UnownedNaturalManyToOneSource",
-			"UnownedNaturalManyToOneSource",
+		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
+			"Update_UnownedNaturalOptionalManyToOneSource",
+			"UnownedNaturalOptionalManyToOneSource",
 			"key",
 			"source 1"
 		);
-		this.validate(updateUnownedNaturalManyToOneSource, "validate_missing_target");
+		this.validate(updateUnownedNaturalOptionalManyToOneSource, "validate_missing_target");
 	}
 
 	@Test
@@ -365,29 +365,16 @@ class PersistentWriterValidatorTest
 			false
 		);
 
-		ValidationCase updateUnownedNaturalManyToOneSource = this.updateCase(
-			"Update_UnownedNaturalManyToOneSource",
-			"UnownedNaturalManyToOneSource",
+		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
+			"Update_UnownedNaturalOptionalManyToOneSource",
+			"UnownedNaturalOptionalManyToOneSource",
 			"key",
 			"source 1"
 		);
 		this.synchronize(
-			updateUnownedNaturalManyToOneSource,
+			updateUnownedNaturalOptionalManyToOneSource,
 			"synchronize_optional_unowned_to_one_missing",
-			"UnownedNaturalManyToOneSourceProjection",
-			true
-		);
-
-		ValidationCase updateSharedSyntheticOneToOneSource = this.updateCase(
-			"Update_SharedSyntheticOneToOneSource",
-			"SharedSyntheticOneToOneSource",
-			"id",
-			2L
-		);
-		this.synchronize(
-			updateSharedSyntheticOneToOneSource,
-			"synchronize_unowned_to_one_target_foreign_key",
-			"SharedSyntheticOneToOneSourceWriterProjection",
+			"UnownedNaturalOptionalManyToOneSourceProjection",
 			true
 		);
 
@@ -399,21 +386,34 @@ class PersistentWriterValidatorTest
 		);
 		this.synchronize(
 			updateUnownedSyntheticOneToOneSource,
-			"synchronize_reassign_optional_target_foreign_key",
+			"synchronize_unowned_to_one_target_foreign_key",
 			"UnownedSyntheticOneToOneSourceWriterProjection",
 			true
 		);
 
-		ValidationCase updateUnownedSyntheticOneToOneSourceToClear = this.updateCase(
-			"Update_UnownedSyntheticOneToOneSource",
-			"UnownedSyntheticOneToOneSource",
+		ValidationCase updateUnownedSyntheticOptionalOneToOneSource = this.updateCase(
+			"Update_UnownedSyntheticOptionalOneToOneSource",
+			"UnownedSyntheticOptionalOneToOneSource",
+			"id",
+			2L
+		);
+		this.synchronize(
+			updateUnownedSyntheticOptionalOneToOneSource,
+			"synchronize_reassign_optional_target_foreign_key",
+			"UnownedSyntheticOptionalOneToOneSourceWriterProjection",
+			true
+		);
+
+		ValidationCase updateUnownedSyntheticOptionalOneToOneSourceToClear = this.updateCase(
+			"Update_UnownedSyntheticOptionalOneToOneSource",
+			"UnownedSyntheticOptionalOneToOneSource",
 			"id",
 			3L
 		);
 		this.synchronize(
-			updateUnownedSyntheticOneToOneSourceToClear,
+			updateUnownedSyntheticOptionalOneToOneSourceToClear,
 			"synchronize_clear_optional_target_foreign_key",
-			"UnownedSyntheticOneToOneSourceWriterProjection",
+			"UnownedSyntheticOptionalOneToOneSourceWriterProjection",
 			true
 		);
 
