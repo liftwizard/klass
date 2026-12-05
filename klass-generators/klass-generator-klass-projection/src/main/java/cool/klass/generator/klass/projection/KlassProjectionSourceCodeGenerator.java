@@ -76,7 +76,8 @@ public final class KlassProjectionSourceCodeGenerator
 	 */
 	private static String getClassifierSourceCode(Classifier classifier, SetIterable<String> emptyFormNames)
 	{
-		return KlassProjectionSourceCodeGenerator.getForms(classifier)
+		return classifier
+			.getGeneratedProjectionForms()
 			.collect((excludedEnd) ->
 				KlassProjectionSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd, emptyFormNames)
 			)
@@ -94,7 +95,8 @@ public final class KlassProjectionSourceCodeGenerator
 		while (true)
 		{
 			ImmutableList<String> newlyEmpty = classifiers.flatCollect((classifier) ->
-				KlassProjectionSourceCodeGenerator.getForms(classifier)
+				classifier
+					.getGeneratedProjectionForms()
 					.select((excludedEnd) ->
 						KlassProjectionSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd, result).isEmpty()
 					)
@@ -109,31 +111,6 @@ public final class KlassProjectionSourceCodeGenerator
 			}
 			result.addAllIterable(newlyEmpty);
 		}
-	}
-
-	/**
-	 * Returns the forms of the classifier's projection, each identified by the reference it leaves out.
-	 * The first form leaves nothing out.
-	 */
-	private static ImmutableList<Optional<AssociationEnd>> getForms(Classifier classifier)
-	{
-		return Lists.immutable
-			.with(Optional.<AssociationEnd>empty())
-			.newWithAll(KlassProjectionSourceCodeGenerator.getEndsExcludedByParents(classifier).collect(Optional::of));
-	}
-
-	/**
-	 * Returns the references of the classifier that lead back to a parent that uses the classifier's projection.
-	 */
-	private static ImmutableList<AssociationEnd> getEndsExcludedByParents(Classifier classifier)
-	{
-		return KlassProjectionSourceCodeGenerator.getSelectedReferenceProperties(classifier, false)
-			.selectInstancesOf(AssociationEnd.class)
-			.select(
-				(associationEnd) ->
-					associationEnd.getOpposite().getType() == classifier &&
-					KlassProjectionSourceCodeGenerator.isNamedProjection(associationEnd.getOpposite())
-			);
 	}
 
 	private static String getFormSourceCode(
@@ -245,7 +222,8 @@ public final class KlassProjectionSourceCodeGenerator
 		SetIterable<String> emptyFormNames
 	)
 	{
-		return KlassProjectionSourceCodeGenerator.getSelectedReferenceProperties(classifier, subClassMode)
+		return classifier
+			.getGeneratedProjectionReferenceProperties(subClassMode)
 			.reject((referenceProperty) -> Optional.of(referenceProperty).equals(excludedEnd))
 			.collect((referenceProperty) ->
 				KlassProjectionSourceCodeGenerator.getReferencePropertySourceCode(
@@ -256,40 +234,6 @@ public final class KlassProjectionSourceCodeGenerator
 			);
 	}
 
-	private static ImmutableList<ReferenceProperty> getSelectedReferenceProperties(
-		Classifier classifier,
-		boolean subClassMode
-	)
-	{
-		ImmutableList<ReferenceProperty> properties = subClassMode ?
-			classifier.getDeclaredReferenceProperties() :
-			classifier.getReferenceProperties();
-
-		return properties
-			.select(
-				(referenceProperty) ->
-					KlassProjectionSourceCodeGenerator.includeInProjection(referenceProperty) ||
-					(!subClassMode && KlassProjectionSourceCodeGenerator.isKeyReference(classifier, referenceProperty))
-			)
-			.reject(ReferenceProperty::isPrivate);
-	}
-
-	/**
-	 * Returns whether part of the classifier's key is a foreign key through this reference.
-	 */
-	private static boolean isKeyReference(Classifier classifier, ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			classifier
-				.getKeyProperties()
-				.anySatisfy(
-					(keyProperty) ->
-						keyProperty.isForeignKeyToAnotherClass() && keyProperty.isForeignKeyThrough(associationEnd)
-				)
-		);
-	}
-
 	private static String getReferencePropertySourceCode(
 		ReferenceProperty referenceProperty,
 		boolean subClassMode,
@@ -298,7 +242,7 @@ public final class KlassProjectionSourceCodeGenerator
 	{
 		String prefix = subClassMode ? referenceProperty.getOwningClassifier().getName() + "." : "";
 
-		if (KlassProjectionSourceCodeGenerator.isNamedProjection(referenceProperty))
+		if (referenceProperty.isNamedInGeneratedProjection())
 		{
 			String projectionName = KlassProjectionSourceCodeGenerator.getUsedProjectionName(referenceProperty);
 			return emptyFormNames.contains(projectionName) ?
@@ -321,32 +265,15 @@ public final class KlassProjectionSourceCodeGenerator
 	}
 
 	/**
-	 * Returns whether the reference is projected by naming the projection of its type, rather than by projecting its key.
-	 */
-	private static boolean isNamedProjection(ReferenceProperty referenceProperty)
-	{
-		return (
-			!referenceProperty.isPrivate() &&
-			KlassProjectionSourceCodeGenerator.includeInProjection(referenceProperty) &&
-			(referenceProperty.isOwned() || isOneRequiredToOneOptional(referenceProperty))
-		);
-	}
-
-	/**
 	 * Returns the name of the projection that the reference uses.
 	 * When the projection of the reference's type projects the way back, the reference uses the form without it.
 	 */
 	private static String getUsedProjectionName(ReferenceProperty referenceProperty)
 	{
-		Classifier type = referenceProperty.getType();
-		Optional<AssociationEnd> wayBack =
-			referenceProperty instanceof AssociationEnd associationEnd ?
-				Optional.of(associationEnd.getOpposite()) :
-				Optional.empty();
-		Optional<AssociationEnd> excludedEnd = wayBack.filter((end) ->
-			KlassProjectionSourceCodeGenerator.getSelectedReferenceProperties(type, false).contains(end)
+		return KlassProjectionSourceCodeGenerator.getProjectionName(
+			referenceProperty.getType(),
+			referenceProperty.getEndExcludedFromGeneratedProjection()
 		);
-		return KlassProjectionSourceCodeGenerator.getProjectionName(type, excludedEnd);
 	}
 
 	/**
@@ -414,26 +341,6 @@ public final class KlassProjectionSourceCodeGenerator
 			associationEnd.getName(),
 			keysSourceCode,
 			indentation
-		);
-	}
-
-	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			associationEnd.getMultiplicity().isToOne() &&
-			!associationEnd.getMultiplicity().isRequired() &&
-			associationEnd.getOpposite().getMultiplicity().isToOne() &&
-			associationEnd.getOpposite().getMultiplicity().isRequired()
-		);
-	}
-
-	private static boolean includeInProjection(ReferenceProperty referenceProperty)
-	{
-		return (
-			!(referenceProperty instanceof AssociationEnd associationEnd) ||
-			associationEnd.getOwningAssociation().getTargetAssociationEnd() == associationEnd ||
-			(associationEnd.isToSelf() && associationEnd.getMultiplicity().isToOne())
 		);
 	}
 }
