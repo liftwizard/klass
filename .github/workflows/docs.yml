@@ -27,7 +27,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: twosigma/maven-cache-cleaner@fbb04c12bb496d3c4f1818eb235dbb5114b227c6 # v2.4.0
+      # Restore-only: the maven job in push.yml saves this cache on main. Without it, every run downloads each artifact from Maven Central, which answers some of them with HTTP 429.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          path: ~/.m2/repository
+          restore-keys: |
+            maven-main-
 
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         env:
