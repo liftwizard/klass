@@ -201,6 +201,7 @@ public interface Klass
 	/**
 	 * Returns the properties that are stored with this class, rather than with its superclass.
 	 * Each class in a hierarchy is stored separately and joined on its keys, so a subclass stores the keys and the properties it declares.
+	 * It also stores an inherited foreign key of an association that it declares, because the join is made from where the class is stored.
 	 */
 	@Nonnull
 	default ImmutableList<DataTypeProperty> getStoredDataTypeProperties()
@@ -211,7 +212,13 @@ public interface Klass
 			.collect(NamedElement::getName);
 
 		return this.getDataTypeProperties().select(
-			(each) -> each.isKey() || !superClassPropertyNames.contains(each.getName())
+			(each) ->
+				each.isKey() ||
+				!superClassPropertyNames.contains(each.getName()) ||
+				each
+					.getKeysMatchingThisForeignKey()
+					.keysView()
+					.anySatisfy((end) -> end.getOwningClassifier() == this)
 		);
 	}
 

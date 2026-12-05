@@ -85,6 +85,8 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass");
 		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties");
+		this.assertUrlReturns("inheritedForeignKeySource.get", "inheritedForeignKeySource");
+		this.assertUrlReturns("inheritedForeignKeySelf.get", "inheritedForeignKeySelf");
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
