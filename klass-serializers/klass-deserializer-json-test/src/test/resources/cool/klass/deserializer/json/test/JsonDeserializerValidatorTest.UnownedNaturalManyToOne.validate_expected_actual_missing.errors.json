@@ -1,4 +1,4 @@
 [
 	"Error at UnownedNaturalManyToOneSource.value. Expected value for required property 'UnownedNaturalManyToOneSource.value: String' but value was missing.",
-	"Error at UnownedNaturalManyToOneSource.target.key. Expected value for key property 'UnownedNaturalManyToOneTarget.key: String' but value was missing."
+	"Error at UnownedNaturalManyToOneSource.target. Expected a reference to an existing 'UnownedNaturalManyToOneTarget' for unowned association end 'UnownedNaturalManyToOneSource.target: UnownedNaturalManyToOneTarget[1..1]' but its key property 'key' was missing."
 ]
