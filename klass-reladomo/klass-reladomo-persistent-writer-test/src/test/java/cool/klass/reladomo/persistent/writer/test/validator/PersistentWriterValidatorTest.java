@@ -117,7 +117,9 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
-		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv"
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneSource.csv",
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneTarget.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -310,11 +312,41 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updateOwnedNaturalOneToManySource, "validate_duplicate_keys");
 
+		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
+			"Update_UnownedNaturalOptionalManyToOneSource",
+			"UnownedNaturalOptionalManyToOneSource",
+			"key",
+			"source 1"
+		);
+		this.validate(updateUnownedNaturalOptionalManyToOneSource, "validate_missing_target");
+
+		// Every replace case is repeated as a patch that reads the input file of the replace case
+		ValidationCase patchCompositeKeyReferenceSource = this.patchCase(
+			"Patch_CompositeKeyReferenceSource",
+			"CompositeKeyReferenceSource",
+			"key",
+			"source 1"
+		);
+		this.validate(
+			patchCompositeKeyReferenceSource,
+			"validate_existing_mapping",
+			"Update_CompositeKeyReferenceSource"
+		);
+
+		ValidationCase patchFinalProperties = this.patchCase("Patch_FinalProperties", "FinalProperties", "id", 1L);
+		this.validate(patchFinalProperties, "validate_mutate_final", "Update_FinalProperties");
+
 		ValidationCase patchFinalReferenceKeySource = this.patchCase(
 			"Patch_FinalReferenceKeySource",
 			"FinalReferenceKeySource",
 			"key",
 			"source 1"
+		);
+		this.validate(patchFinalReferenceKeySource, "validate_target_with_category", "Update_FinalReferenceKeySource");
+		this.validate(
+			patchFinalReferenceKeySource,
+			"validate_target_with_category_key",
+			"Update_FinalReferenceKeySource"
 		);
 		this.validate(patchFinalReferenceKeySource, "validate_target_without_category");
 
@@ -324,16 +356,171 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
+		this.validate(
+			patchOwnedNaturalOneToManySource,
+			"validate_duplicate_keys",
+			"Update_OwnedNaturalOneToManySource"
+		);
 		// TODO: A patched child without its key is skipped silently instead of being reported
 		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
+		this.validate(patchOwnedNaturalOneToManySource, "validate_only_changed_property");
+		// TODO: A patch that adds an owned child without its required property passes validation.
+		this.validate(patchOwnedNaturalOneToManySource, "validate_new_target_without_value");
 
-		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
-			"Update_UnownedNaturalOptionalManyToOneSource",
+		ValidationCase patchOwnedNaturalOneToOneSource = this.patchCase(
+			"Patch_OwnedNaturalOneToOneSource",
+			"OwnedNaturalOneToOneSource",
+			"key",
+			"source 1"
+		);
+		this.validate(patchOwnedNaturalOneToOneSource, "validate_target_without_key");
+
+		ValidationCase patchOwnedNaturalOneToOneSourceWithoutTarget = this.patchCase(
+			"Patch_OwnedNaturalOneToOneSource",
+			"OwnedNaturalOneToOneSource",
+			"key",
+			"source 2"
+		);
+		// TODO: A patch that adds an owned child without its key or without its required property passes validation.
+		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_key");
+		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_value");
+
+		ValidationCase patchPropertiesOptional = this.patchCase(
+			"Patch_PropertiesOptional",
+			"PropertiesOptional",
+			"propertiesOptionalId",
+			1L
+		);
+		this.validate(patchPropertiesOptional, "validate_expected_primitive_actual_array", "Update_PropertiesOptional");
+		this.validate(
+			patchPropertiesOptional,
+			"validate_expected_primitive_actual_missing",
+			"Update_PropertiesOptional"
+		);
+		this.validate(patchPropertiesOptional, "validate_expected_primitive_actual_null", "Update_PropertiesOptional");
+		this.validate(
+			patchPropertiesOptional,
+			"validate_expected_primitive_actual_object",
+			"Update_PropertiesOptional"
+		);
+		this.validate(
+			patchPropertiesOptional,
+			"validate_expected_primitive_actual_string",
+			"Update_PropertiesOptional"
+		);
+		this.validate(patchPropertiesOptional, "validate_extra_properties", "Update_PropertiesOptional");
+		this.validate(patchPropertiesOptional, "validate_good", "Update_PropertiesOptional");
+		this.validate(patchPropertiesOptional, "validate_infinite_floating_point", "Update_PropertiesOptional");
+		this.validate(patchPropertiesOptional, "validate_mutation_context", "Update_PropertiesOptional");
+		this.validate(
+			patchPropertiesOptional,
+			"validate_version_expected_primitive_actual_object",
+			"Update_PropertiesOptional"
+		);
+		this.validate(patchPropertiesOptional, "validate_wrong_version", "Update_PropertiesOptional");
+
+		ValidationCase patchPropertiesRequired = this.patchCase(
+			"Patch_PropertiesRequired",
+			"PropertiesRequired",
+			"propertiesRequiredId",
+			1L
+		);
+		this.validate(patchPropertiesRequired, "validate_expected_primitive_actual_array", "Update_PropertiesRequired");
+		this.validate(
+			patchPropertiesRequired,
+			"validate_expected_primitive_actual_missing",
+			"Update_PropertiesRequired"
+		);
+		// TODO: A patch that sets a required property to null passes validation.
+		this.validate(patchPropertiesRequired, "validate_expected_primitive_actual_null", "Update_PropertiesRequired");
+		this.validate(
+			patchPropertiesRequired,
+			"validate_expected_primitive_actual_object",
+			"Update_PropertiesRequired"
+		);
+		this.validate(
+			patchPropertiesRequired,
+			"validate_expected_primitive_actual_string",
+			"Update_PropertiesRequired"
+		);
+		this.validate(patchPropertiesRequired, "validate_extra_properties", "Update_PropertiesRequired");
+		this.validate(patchPropertiesRequired, "validate_good", "Update_PropertiesRequired");
+		this.validate(patchPropertiesRequired, "validate_mutation_context", "Update_PropertiesRequired");
+		this.validate(
+			patchPropertiesRequired,
+			"validate_version_expected_primitive_actual_object",
+			"Update_PropertiesRequired"
+		);
+
+		ValidationCase patchUnownedNaturalOneToManySource = this.patchCase(
+			"Patch_UnownedNaturalOneToManySource",
+			"UnownedNaturalOneToManySource",
+			"key",
+			"source 1"
+		);
+		this.validate(
+			patchUnownedNaturalOneToManySource,
+			"validate_existing_target",
+			"Update_UnownedNaturalOneToManySource"
+		);
+		this.validate(
+			patchUnownedNaturalOneToManySource,
+			"validate_new_target_with_key",
+			"Update_UnownedNaturalOneToManySource"
+		);
+		this.validate(
+			patchUnownedNaturalOneToManySource,
+			"validate_new_target_without_key",
+			"Update_UnownedNaturalOneToManySource"
+		);
+
+		ValidationCase patchUnownedNaturalOneToManySourceWithTwoTargets = this.patchCase(
+			"Patch_UnownedNaturalOneToManySource",
+			"UnownedNaturalOneToManySource",
+			"key",
+			"source 2"
+		);
+		this.validate(
+			patchUnownedNaturalOneToManySourceWithTwoTargets,
+			"validate_omitted_target",
+			"Update_UnownedNaturalOneToManySource"
+		);
+
+		ValidationCase patchUnownedNaturalOptionalManyToOneSource = this.patchCase(
+			"Patch_UnownedNaturalOptionalManyToOneSource",
 			"UnownedNaturalOptionalManyToOneSource",
 			"key",
 			"source 1"
 		);
-		this.validate(updateUnownedNaturalOptionalManyToOneSource, "validate_missing_target");
+		this.validate(
+			patchUnownedNaturalOptionalManyToOneSource,
+			"validate_missing_target",
+			"Update_UnownedNaturalOptionalManyToOneSource"
+		);
+
+		ValidationCase patchUnownedSyntheticOneToManySource = this.patchCase(
+			"Patch_UnownedSyntheticOneToManySource",
+			"UnownedSyntheticOneToManySource",
+			"id",
+			1L
+		);
+		this.validate(
+			patchUnownedSyntheticOneToManySource,
+			"validate_new_target_without_id",
+			"Update_UnownedSyntheticOneToManySource"
+		);
+
+		ValidationCase patchUnownedSyntheticOneToOneSource = this.patchCase(
+			"Patch_UnownedSyntheticOneToOneSource",
+			"UnownedSyntheticOneToOneSource",
+			"id",
+			1L
+		);
+		this.validate(
+			patchUnownedSyntheticOneToOneSource,
+			"validate_target_without_id",
+			"Update_UnownedSyntheticOneToOneSource"
+		);
 	}
 
 	@Test
@@ -542,8 +729,19 @@ class PersistentWriterValidatorTest
 	private void validate(ValidationCase validationCase, String testName)
 		throws JsonProcessingException
 	{
+		this.validate(validationCase, testName, validationCase.name());
+	}
+
+	/**
+	 * Validates the input file of another case, so that several operations share one request body.
+	 * The expected errors and warnings are still recorded under the name of {@code validationCase}.
+	 */
+	private void validate(ValidationCase validationCase, String testName, String inputCaseName)
+		throws JsonProcessingException
+	{
 		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
-		String incomingJson = FileSlurper.slurp(prefix + ".json5", this.getClass());
+		String inputPrefix = this.getClass().getSimpleName() + '.' + inputCaseName + '.' + testName;
+		String incomingJson = FileSlurper.slurp(inputPrefix + ".json5", this.getClass());
 		var incomingInstance = (ObjectNode) this.objectMapper.readTree(incomingJson);
 
 		ValidationResult result = this.performValidation(validationCase, incomingInstance);
