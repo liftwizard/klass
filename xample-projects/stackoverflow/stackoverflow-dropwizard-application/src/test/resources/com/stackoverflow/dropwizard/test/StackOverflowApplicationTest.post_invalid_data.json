@@ -12,6 +12,7 @@
 	"Error at Question.tags[2]. Expected json object but value was string: \"oops\".",
 	"Error at Question.version.number. Expected property with type 'QuestionVersion.number: Integer' but got '20000000000' with type 'number'.",
 	"Error at Question.body. Expected value for required property 'Document.body: String' but value was missing.",
+	"Error at Question.answers[0]. Expected a reference to an existing 'Answer' for unowned association end 'Question.answers: Answer[0..*]' but its key property 'id' was missing.",
 	"Error at Question.tags[1].tag.name. Expected value for key property 'Tag.name: String' but value was missing.",
 	"Error at Question.version.number. Expected value for version property 'QuestionVersion.number: Integer' to be 1 during initial creation but value was number."
 ]
