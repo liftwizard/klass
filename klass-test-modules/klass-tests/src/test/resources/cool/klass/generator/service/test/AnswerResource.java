@@ -177,8 +177,8 @@ public class AnswerResource
             throw new BadRequestException("Incoming data failed validation.", response);
         }
 
-        PersistentReplacer replacer           = new PersistentReplacer(mutationContext, this.dataStore);
-        replacer.synchronize(klass, persistentInstance, incomingInstance);
+        PersistentSynchronizer synchronizer   = new PersistentReplacer(mutationContext, this.dataStore);
+        synchronizer.synchronize(klass, persistentInstance, incomingInstance);
     }
 
     @Timed

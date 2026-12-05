@@ -263,8 +263,6 @@ class CoverageExampleApplicationTest
 		);
 		this.assertEmptyResponse(Status.NO_CONTENT, patchOnePropertyResponse);
 
-		// TODO: The second patch sets optionalString to null, though its body leaves optionalString out.
-
 		Response getOnePropertyResponse = this.getPropertiesById(client, "propertiesOptional");
 		this.assertResponse("propertiesOptional.patchFirstOneProperty2", Status.OK, getOnePropertyResponse);
 	}
@@ -278,8 +276,7 @@ class CoverageExampleApplicationTest
 			"propertiesRequired",
 			this.slurp("propertiesRequired.patchFirst.json5")
 		);
-		// TODO: A patch that leaves out a required property fails, because the writer sets every property the body leaves out to null.
-		this.assertResponseStatus(patchResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertEmptyResponse(Status.NO_CONTENT, patchResponse);
 
 		Response getResponse = this.getPropertiesById(client, "propertiesRequired");
 		this.assertResponse("propertiesRequired.patchFirst2", Status.OK, getResponse);
