@@ -1,0 +1,21 @@
+[
+	{
+		"key": "SharedNaturalForeignKeySameClassSource key 1 ☝",
+		"targetKey": "SharedNaturalForeignKeyTarget key 1 ☝",
+		"value": "SharedNaturalForeignKeySameClassSource value 1 ☝",
+		"target":
+		{
+			"key": "SharedNaturalForeignKeyTarget key 1 ☝",
+			"status": "SharedNaturalForeignKeyTarget status 1 ☝",
+			"value": "SharedNaturalForeignKeyTarget value 1 ☝"
+		},
+		"activeTarget": null
+	},
+	{
+		"key": "SharedNaturalForeignKeySameClassSource key 2 ✌",
+		"targetKey": null,
+		"value": "SharedNaturalForeignKeySameClassSource value 2 ✌",
+		"target": null,
+		"activeTarget": null
+	}
+]
