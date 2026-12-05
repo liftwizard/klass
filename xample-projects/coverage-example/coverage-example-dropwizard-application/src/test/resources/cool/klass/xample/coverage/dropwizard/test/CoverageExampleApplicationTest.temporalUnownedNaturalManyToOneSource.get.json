@@ -1,0 +1,22 @@
+[
+	{
+		"key": "TemporalUnownedNaturalManyToOneSource key 1 ☝",
+		"systemFrom": "1999-12-31T23:59:00Z",
+		"systemTo": null,
+		"value": "TemporalUnownedNaturalManyToOneSource value 1 ☝",
+		"target":
+		{
+			"key": "TemporalUnownedNaturalManyToOneTarget key 1 ☝"
+		}
+	},
+	{
+		"key": "TemporalUnownedNaturalManyToOneSource key 2 ✌",
+		"systemFrom": "1999-12-31T23:59:00Z",
+		"systemTo": null,
+		"value": "TemporalUnownedNaturalManyToOneSource value 2 ✌",
+		"target":
+		{
+			"key": "TemporalUnownedNaturalManyToOneTarget key 2 ✌"
+		}
+	}
+]
