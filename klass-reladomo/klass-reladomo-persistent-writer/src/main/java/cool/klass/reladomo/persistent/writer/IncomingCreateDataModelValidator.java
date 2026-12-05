@@ -18,7 +18,6 @@ package cool.klass.reladomo.persistent.writer;
 
 import java.util.LinkedHashMap;
 import java.util.Locale;
-import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
@@ -28,7 +27,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
-import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
 import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
@@ -39,49 +37,15 @@ import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import cool.klass.model.meta.domain.api.property.PropertyVisitor;
-import org.eclipse.collections.api.factory.Maps;
-import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 
 public class IncomingCreateDataModelValidator
+	extends AbstractIncomingDataModelValidator
 {
-	@Nonnull
-	protected final DataStore dataStore;
-
-	// Null for domain models that don't define a User class (e.g. the bootstrapped meta model).
-	// When null, user-related authorization validation is skipped.
-	@Nullable
-	protected final Klass userKlass;
-
-	@Nonnull
-	protected final Klass klass;
-
-	@Nonnull
-	protected final MutationContext mutationContext;
-
-	@Nonnull
-	protected final ObjectNode objectNode;
-
-	@Nonnull
-	protected final MutableList<String> errors;
-
-	@Nonnull
-	protected final MutableList<String> warnings;
-
-	@Nonnull
-	protected final ContextStack contextStack;
-
-	@Nonnull
-	protected final Optional<AssociationEnd> pathHere;
-
-	protected final boolean isRoot;
-
 	public IncomingCreateDataModelValidator(
 		@Nonnull DataStore dataStore,
 		@Nullable Klass userKlass,
@@ -95,16 +59,18 @@ public class IncomingCreateDataModelValidator
 		boolean isRoot
 	)
 	{
-		this.dataStore = Objects.requireNonNull(dataStore);
-		this.userKlass = userKlass;
-		this.klass = Objects.requireNonNull(klass);
-		this.mutationContext = Objects.requireNonNull(mutationContext);
-		this.objectNode = Objects.requireNonNull(objectNode);
-		this.errors = Objects.requireNonNull(errors);
-		this.warnings = Objects.requireNonNull(warnings);
-		this.contextStack = Objects.requireNonNull(contextStack);
-		this.pathHere = Objects.requireNonNull(pathHere);
-		this.isRoot = isRoot;
+		super(
+			dataStore,
+			userKlass,
+			klass,
+			mutationContext,
+			objectNode,
+			errors,
+			warnings,
+			contextStack,
+			pathHere,
+			isRoot
+		);
 	}
 
 	public static void validate(
@@ -132,37 +98,9 @@ public class IncomingCreateDataModelValidator
 		validator.validate();
 	}
 
-	public void validate()
-	{
-		if (this.isRoot)
-		{
-			this.contextStack.push(new ContextNode(this.klass));
-		}
-		try
-		{
-			this.handleDataTypePropertiesInsideProjection();
-			this.handleAssociationEnds();
-		}
-		finally
-		{
-			if (this.isRoot)
-			{
-				this.contextStack.pop();
-			}
-		}
-	}
-
 	// region DataTypeProperties
-	private void handleDataTypePropertiesInsideProjection()
-	{
-		ImmutableList<DataTypeProperty> dataTypeProperties = this.klass.getDataTypeProperties();
-		for (DataTypeProperty dataTypeProperty : dataTypeProperties)
-		{
-			this.handleDataTypePropertyInsideProjection(dataTypeProperty);
-		}
-	}
-
-	private void handleDataTypePropertyInsideProjection(@Nonnull DataTypeProperty dataTypeProperty)
+	@Override
+	protected void handleDataTypePropertyInsideProjection(@Nonnull DataTypeProperty dataTypeProperty)
 	{
 		if (dataTypeProperty.isID())
 		{
@@ -201,42 +139,6 @@ public class IncomingCreateDataModelValidator
 		else if (dataTypeProperty.isVersion())
 		{
 			this.handleVersionProperty(dataTypeProperty);
-		}
-	}
-
-	private void handleKeyProperty(@Nonnull DataTypeProperty dataTypeProperty)
-	{
-		this.contextStack.push(new ContextNode(dataTypeProperty));
-
-		try
-		{
-			JsonNode jsonDataTypeValue = this.objectNode.path(dataTypeProperty.getName());
-			if (jsonDataTypeValue.isMissingNode())
-			{
-				return;
-			}
-
-			ImmutableMap<DataTypeProperty, Object> propertyDataFromUrl = this.mutationContext.getPropertyDataFromUrl();
-			if (!propertyDataFromUrl.containsKey(dataTypeProperty))
-			{
-				return;
-			}
-
-			Object propertyData = propertyDataFromUrl.get(dataTypeProperty);
-
-			PropertyVisitor visitor = new AssertValuesMatchPropertyVisitor(
-				jsonDataTypeValue,
-				propertyData,
-				"url parameter key",
-				this.contextStack,
-				"Error",
-				this.errors
-			);
-			dataTypeProperty.visit(visitor);
-		}
-		finally
-		{
-			this.contextStack.pop();
 		}
 	}
 
@@ -308,51 +210,11 @@ public class IncomingCreateDataModelValidator
 		}
 	}
 
-	public String getContextString()
-	{
-		return this.contextStack.toString();
-	}
-
 	// endregion
 
 	// region AssociationEnds
-	private void handleAssociationEnds()
-	{
-		for (AssociationEnd associationEnd : this.klass.getAssociationEnds())
-		{
-			this.handleAssociationEnd(associationEnd);
-		}
-	}
-
-	private void handleAssociationEnd(@Nonnull AssociationEnd associationEnd)
-	{
-		if (this.isBackward(associationEnd))
-		{
-			return;
-		}
-
-		if (associationEnd.isVersion())
-		{
-			this.handleVersionAssociationEnd(associationEnd);
-			return;
-		}
-		if (associationEnd.isCreatedBy() || associationEnd.isLastUpdatedBy())
-		{
-			this.handleAuditByAssociationEnd(associationEnd);
-			return;
-		}
-
-		if (associationEnd.isOwned())
-		{
-			this.handleOwnedAssociationEnd(associationEnd);
-		}
-		else
-		{
-			this.handleOutsideProjectionReferenceProperty(associationEnd);
-		}
-	}
-
-	private void handleVersionAssociationEnd(AssociationEnd associationEnd)
+	@Override
+	protected void handleVersionAssociationEnd(AssociationEnd associationEnd)
 	{
 		JsonNode childJsonNode = this.objectNode.path(associationEnd.getName());
 
@@ -396,76 +258,8 @@ public class IncomingCreateDataModelValidator
 		}
 	}
 
-	private void handleAuditByAssociationEnd(@Nonnull AssociationEnd associationEnd)
-	{
-		JsonNode jsonNode = this.objectNode.path(associationEnd.getName());
-		if (jsonNode.isMissingNode() || jsonNode.isNull())
-		{
-			return;
-		}
-
-		if (this.userKlass == null)
-		{
-			return;
-		}
-
-		this.mutationContext
-			.getUserId()
-			.ifPresent((userId) -> this.handleAuditByAssociationEnd(associationEnd, jsonNode, userId));
-	}
-
-	private void handleAuditByAssociationEnd(
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull JsonNode jsonNode,
-		@Nonnull String userId
-	)
-	{
-		this.contextStack.push(new ContextNode(associationEnd));
-
-		try
-		{
-			DataTypeProperty userIdProperty = this.userKlass.getKeyProperties().getOnly();
-			ImmutableMap<DataTypeProperty, Object> userKeys = Maps.immutable.with(userIdProperty, userId);
-			Object userPersistentInstance = this.dataStore.findByKey(this.userKlass, userKeys);
-
-			if (userPersistentInstance == null)
-			{
-				String error = String.format(
-					"Error at %s. Couldn't find user with key %s.",
-					this.getContextString(),
-					userKeys
-				);
-				this.errors.add(error);
-				return;
-			}
-
-			if (!(jsonNode instanceof ObjectNode userObjectNode))
-			{
-				throw new AssertionError(this.getJsonTypeError("object", jsonNode));
-			}
-
-			// TODO: Support a IncomingLastUpdatedByDataModelValidator which allows the current user to be substituted in for lastUpdatedBy.
-			var validator = new IncomingCreateDataModelValidator(
-				this.dataStore,
-				this.userKlass,
-				associationEnd.getType(),
-				this.mutationContext,
-				userObjectNode,
-				this.errors,
-				this.warnings,
-				this.contextStack,
-				Optional.of(associationEnd),
-				false
-			);
-			validator.validate();
-		}
-		finally
-		{
-			this.contextStack.pop();
-		}
-	}
-
-	private void handleOutsideProjectionReferenceProperty(@Nonnull AssociationEnd associationEnd)
+	@Override
+	protected void handleOutsideProjectionReferenceProperty(@Nonnull AssociationEnd associationEnd)
 	{
 		Multiplicity multiplicity = associationEnd.getMultiplicity();
 		JsonNode childJsonNode = this.objectNode.path(associationEnd.getName());
@@ -478,25 +272,6 @@ public class IncomingCreateDataModelValidator
 		{
 			this.handleToManyOutsideProjection(associationEnd, childJsonNode, this.objectNode);
 		}
-	}
-
-	private void handleOwnedAssociationEnd(@Nonnull AssociationEnd associationEnd)
-	{
-		Multiplicity multiplicity = associationEnd.getMultiplicity();
-
-		if (multiplicity.isToOne())
-		{
-			this.handleOwnedToOne(associationEnd);
-		}
-		else
-		{
-			this.handleOwnedToMany(associationEnd);
-		}
-	}
-
-	private boolean isBackward(@Nonnull AssociationEnd associationEnd)
-	{
-		return this.pathHere.equals(Optional.of(associationEnd.getOpposite()));
 	}
 
 	protected void handleToOneOutsideProjection(
@@ -635,7 +410,8 @@ public class IncomingCreateDataModelValidator
 		}
 	}
 
-	public void handleOwnedToOne(@Nonnull AssociationEnd associationEnd)
+	@Override
+	protected void handleOwnedToOne(@Nonnull AssociationEnd associationEnd)
 	{
 		JsonNode childJsonNode = this.objectNode.path(associationEnd.getName());
 
@@ -683,7 +459,8 @@ public class IncomingCreateDataModelValidator
 		}
 	}
 
-	public void handleOwnedToMany(@Nonnull AssociationEnd associationEnd)
+	@Override
+	protected void handleOwnedToMany(@Nonnull AssociationEnd associationEnd)
 	{
 		JsonNode incomingChildInstances = this.objectNode.path(associationEnd.getName());
 
@@ -829,15 +606,5 @@ public class IncomingCreateDataModelValidator
 			RequiredPropertiesValidator.class.getCanonicalName()
 		);
 		return new AssertionError(error);
-	}
-
-	private String getJsonTypeError(@Nonnull String expectedType, @Nonnull JsonNode jsonNode)
-	{
-		return "Error at %s. Expected json %s but value was %s. %s must run first, and its errors must stop the request.".formatted(
-			this.getContextString(),
-			expectedType,
-			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT),
-			ObjectNodeTypeCheckingValidator.class.getCanonicalName()
-		);
 	}
 }
