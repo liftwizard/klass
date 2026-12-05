@@ -310,6 +310,23 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updateOwnedNaturalOneToManySource, "validate_duplicate_keys");
 
+		ValidationCase patchFinalReferenceKeySource = this.patchCase(
+			"Patch_FinalReferenceKeySource",
+			"FinalReferenceKeySource",
+			"key",
+			"source 1"
+		);
+		this.validate(patchFinalReferenceKeySource, "validate_target_without_category");
+
+		ValidationCase patchOwnedNaturalOneToManySource = this.patchCase(
+			"Patch_OwnedNaturalOneToManySource",
+			"OwnedNaturalOneToManySource",
+			"key",
+			"source 1"
+		);
+		// TODO: A patched child without its key is skipped silently instead of being reported
+		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
+
 		ValidationCase updateUnownedNaturalManyToOneSource = this.updateCase(
 			"Update_UnownedNaturalManyToOneSource",
 			"UnownedNaturalManyToOneSource",
@@ -497,11 +514,29 @@ class PersistentWriterValidatorTest
 	@Nonnull
 	private ValidationCase updateCase(String caseName, String className, String keyPropertyName, Object key)
 	{
+		return this.existingInstanceCase(caseName, className, keyPropertyName, key, OperationMode.REPLACE);
+	}
+
+	@Nonnull
+	private ValidationCase patchCase(String caseName, String className, String keyPropertyName, Object key)
+	{
+		return this.existingInstanceCase(caseName, className, keyPropertyName, key, OperationMode.PATCH);
+	}
+
+	@Nonnull
+	private ValidationCase existingInstanceCase(
+		String caseName,
+		String className,
+		String keyPropertyName,
+		Object key,
+		OperationMode operationMode
+	)
+	{
 		Klass klass = this.domainModel.getClassByName(className);
 		DataTypeProperty keyProperty = klass.getDataTypePropertyByName(keyPropertyName);
 		ImmutableMap<DataTypeProperty, Object> keys = Maps.immutable.with(keyProperty, key);
 		Object persistentInstance = this.reladomoDataStore.findByKey(klass, keys);
-		return new ValidationCase(caseName, klass, OperationMode.REPLACE, keys, persistentInstance);
+		return new ValidationCase(caseName, klass, operationMode, keys, persistentInstance);
 	}
 
 	private void validate(ValidationCase validationCase, String testName)
