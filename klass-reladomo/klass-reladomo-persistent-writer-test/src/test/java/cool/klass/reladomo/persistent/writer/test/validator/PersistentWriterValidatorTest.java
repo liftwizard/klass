@@ -324,7 +324,6 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: A patched child without its key is skipped silently instead of being reported
 		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
 
 		ValidationCase updateUnownedNaturalManyToOneSource = this.updateCase(

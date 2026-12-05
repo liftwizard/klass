@@ -64,7 +64,6 @@ class JsonDeserializerValidatorTest
 		var ownedNaturalOneToMany = this.validationCase("OwnedNaturalOneToMany");
 		this.validate(ownedNaturalOneToMany, "validate_good");
 		this.validate(ownedNaturalOneToMany, "validate_backwards_association_end");
-		// TODO: This should fail, or there should be an additional validation
 		this.validate(ownedNaturalOneToMany, "validate_duplicate_keys");
 		this.validate(ownedNaturalOneToMany, "validate_extra_properties");
 		this.validate(ownedNaturalOneToMany, "validate_expected_actual_missing");
@@ -96,7 +95,6 @@ class JsonDeserializerValidatorTest
 		var sharedNaturalOneToMany = this.validationCase("SharedNaturalOneToMany");
 		this.validate(sharedNaturalOneToMany, "validate_good");
 		this.validate(sharedNaturalOneToMany, "validate_backwards_association_end");
-		// TODO: This should fail, or there should be an additional validation
 		this.validate(sharedNaturalOneToMany, "validate_duplicate_keys");
 		this.validate(sharedNaturalOneToMany, "validate_extra_properties");
 		this.validate(sharedNaturalOneToMany, "validate_expected_actual_missing");
