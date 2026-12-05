@@ -72,6 +72,11 @@ public class SampleDataGenerator
 		{
 			return;
 		}
+		if (klass.isAbstract())
+		{
+			// An abstract class only has data through its subclasses
+			return;
+		}
 		this.requiredDataGenerator.generateIfRequired(klass);
 		this.optionalDataGenerator.generateIfRequired(klass);
 	}

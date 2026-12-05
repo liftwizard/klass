@@ -69,6 +69,7 @@ import org.eclipse.collections.api.map.ConcurrentMutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.tuple.Pair;
+import org.eclipse.collections.impl.list.fixed.ArrayAdapter;
 import org.eclipse.collections.impl.map.mutable.ConcurrentHashMap;
 import org.eclipse.collections.impl.tuple.Tuples;
 import org.slf4j.Logger;
@@ -101,6 +102,8 @@ public class ReladomoDataStore
 	private final ConcurrentMutableMap<Pair<Class<?>, PrimitiveProperty>, Method> memoizedGenerateAndSetIdMethods =
 		ConcurrentHashMap.newMap();
 	private final ConcurrentMutableMap<Property, Method> memoizedGetters = ConcurrentHashMap.newMap();
+	private final ConcurrentMutableMap<Class<?>, Optional<Method>> memoizedSuperClassGetters =
+		ConcurrentHashMap.newMap();
 
 	public ReladomoDataStore(@Nonnull Supplier<UUID> uuidSupplier, int retryCount)
 	{
@@ -251,9 +254,44 @@ public class ReladomoDataStore
 	{
 		keys.each(Objects::requireNonNull);
 
-		Object newInstance = this.instantiateNewInstance(klass);
+		Object newInstance = this.instantiateWithSuperClasses(klass);
 		this.setKeys(klass, newInstance, keys);
 		return newInstance;
+	}
+
+	/**
+	 * Instantiates the class and each of its superclasses, and links them in memory.
+	 * Each class in the hierarchy is stored as its own Reladomo object, which holds the keys and the properties that the class declares.
+	 */
+	@Nonnull
+	private Object instantiateWithSuperClasses(@Nonnull Klass klass)
+	{
+		Object newInstance = this.instantiateNewInstance(klass);
+		if (klass.getSuperClass().isPresent())
+		{
+			Klass superClass = klass.getSuperClass().get();
+			Object superClassInstance = this.instantiateWithSuperClasses(superClass);
+			this.setSuperClass(newInstance, superClass, superClassInstance);
+		}
+		return newInstance;
+	}
+
+	private void setSuperClass(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass superClass,
+		@Nonnull Object superClassInstance
+	)
+	{
+		String methodName = "set" + superClass.getName() + "SuperClass";
+		try
+		{
+			Method method = persistentInstance.getClass().getMethod(methodName, superClassInstance.getClass());
+			method.invoke(persistentInstance, superClassInstance);
+		}
+		catch (ReflectiveOperationException e)
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Nonnull
@@ -500,39 +538,6 @@ public class ReladomoDataStore
 		return result;
 	}
 
-	@Nullable
-	private Object getDataTypePropertyLenient(
-		@Nonnull Object persistentInstance,
-		@Nonnull DataTypeProperty dataTypeProperty
-	)
-	{
-		if (dataTypeProperty.isDerived())
-		{
-			return this.getPropertyReflectively(persistentInstance, dataTypeProperty);
-		}
-
-		RelatedFinder<?> finder = this.getRelatedFinder((MithraObject) persistentInstance);
-		Attribute attribute = finder.getAttributeByName(dataTypeProperty.getName());
-		if (attribute == null)
-		{
-			String detailMessage =
-				"Domain model and generated code are out of sync. Try rerunning a full clean build. Could not find: " +
-				dataTypeProperty;
-			throw new AssertionError(detailMessage);
-		}
-
-		if (attribute.isAttributeNull(persistentInstance))
-		{
-			return null;
-		}
-
-		return ReladomoDataStore.convertAttributeValue(
-			dataTypeProperty,
-			attribute,
-			attribute.valueOf(persistentInstance)
-		);
-	}
-
 	private Object getPropertyReflectively(@Nonnull Object persistentInstance, @Nonnull Property property)
 	{
 		try
@@ -584,14 +589,49 @@ public class ReladomoDataStore
 			throw new AssertionError(detailMessage);
 		}
 
-		Object oldValue = this.getDataTypePropertyLenient(persistentInstance, dataTypeProperty);
+		// A key is stored on every object in the hierarchy, and any other property only on the object of the class that declares it
+		var found = false;
+		var mutated = false;
+		for (
+			Object eachInstance = persistentInstance;
+			eachInstance != null;
+			eachInstance = this.getSuperClassInstance(eachInstance)
+		)
+		{
+			RelatedFinder<?> finder = this.getRelatedFinder((MithraObject) eachInstance);
+			Attribute attribute = finder.getAttributeByName(dataTypeProperty.getName());
+			if (attribute == null)
+			{
+				continue;
+			}
+			found = true;
+			mutated |= this.setAttribute(eachInstance, attribute, dataTypeProperty, newValue);
+		}
+
+		if (!found)
+		{
+			String detailMessage =
+				"Domain model and generated code are out of sync. Try rerunning a full clean build. Could not find: " +
+				dataTypeProperty;
+			throw new AssertionError(detailMessage);
+		}
+		return mutated;
+	}
+
+	private boolean setAttribute(
+		@Nonnull Object persistentInstance,
+		@Nonnull Attribute attribute,
+		@Nonnull DataTypeProperty dataTypeProperty,
+		@Nullable Object newValue
+	)
+	{
+		Object oldValue = attribute.isAttributeNull(persistentInstance) ?
+			null :
+			ReladomoDataStore.convertAttributeValue(dataTypeProperty, attribute, attribute.valueOf(persistentInstance));
 		if (Objects.equals(oldValue, newValue))
 		{
 			return false;
 		}
-
-		RelatedFinder<?> finder = this.getRelatedFinder((MithraObject) persistentInstance);
-		Attribute attribute = finder.getAttributeByName(dataTypeProperty.getName());
 
 		if (newValue == null)
 		{
@@ -626,6 +666,56 @@ public class ReladomoDataStore
 		}
 
 		return true;
+	}
+
+	/**
+	 * Returns the Reladomo object of the direct superclass, or null when the instance's class has no superclass.
+	 */
+	@Nullable
+	private Object getSuperClassInstance(@Nonnull Object persistentInstance)
+	{
+		Optional<Method> superClassGetter = this.memoizedSuperClassGetters.computeIfAbsent(
+			persistentInstance.getClass(),
+			ReladomoDataStore::findSuperClassGetter
+		);
+		if (superClassGetter.isEmpty())
+		{
+			return null;
+		}
+
+		try
+		{
+			return superClassGetter.get().invoke(persistentInstance);
+		}
+		catch (ReflectiveOperationException e)
+		{
+			throw new RuntimeException(e);
+		}
+	}
+
+	private static Optional<Method> findSuperClassGetter(@Nonnull Class<?> persistentClass)
+	{
+		// The generated relationship to the superclass object is named after the superclass
+		return ArrayAdapter.adapt(persistentClass.getMethods()).detectOptional(
+			(method) ->
+				method.getParameterCount() == 0 &&
+				method.getName().equals("get" + method.getReturnType().getSimpleName() + "SuperClass")
+		);
+	}
+
+	@Nonnull
+	private Object getRootInstance(@Nonnull Object persistentInstance)
+	{
+		Object result = persistentInstance;
+		for (
+			Object eachInstance = persistentInstance;
+			eachInstance != null;
+			eachInstance = this.getSuperClassInstance(eachInstance)
+		)
+		{
+			result = eachInstance;
+		}
+		return result;
 	}
 
 	@Override
@@ -766,7 +856,15 @@ public class ReladomoDataStore
 			throw new AssertionError(detailMessage);
 		}
 
-		((MithraTransactionalObject) persistentInstance).insert();
+		Object rootInstance = this.getRootInstance(persistentInstance);
+		if (rootInstance == persistentInstance)
+		{
+			((MithraTransactionalObject) persistentInstance).insert();
+			return;
+		}
+
+		// The object of a subclass is a dependent of the object of its superclass, so inserting the root inserts the hierarchy
+		((MithraTransactionalObject) rootInstance).cascadeInsert();
 	}
 
 	@Override
