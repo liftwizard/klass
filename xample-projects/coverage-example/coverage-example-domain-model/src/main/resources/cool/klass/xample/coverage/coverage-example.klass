@@ -2211,6 +2211,125 @@ service SharedForeignKeySelfAndOtherResource on SharedForeignKeySelfAndOther
         }
 }
 
+class SharedNaturalForeignKeyTarget
+{
+    key: String key;
+    value: String;
+}
+
+// A String foreign key used by two associations to the same class.
+class SharedNaturalForeignKeySameClassSource
+{
+    key: String key;
+    targetKey: String;
+    value: String;
+}
+
+association SharedNaturalForeignKeySameClassFirst
+{
+    firstSameClassSources: SharedNaturalForeignKeySameClassSource[0..*];
+    firstTarget: SharedNaturalForeignKeyTarget[1..1];
+
+    relationship this.targetKey == SharedNaturalForeignKeyTarget.key
+}
+
+association SharedNaturalForeignKeySameClassSecond
+{
+    secondSameClassSources: SharedNaturalForeignKeySameClassSource[0..*];
+    secondTarget: SharedNaturalForeignKeyTarget[1..1];
+
+    relationship this.targetKey == SharedNaturalForeignKeyTarget.key
+}
+
+// A String foreign key used by two self associations.
+class SharedNaturalForeignKeyTwoSelf
+{
+    key: String key;
+    sourceKey: String? private;
+    value: String;
+}
+
+association SharedNaturalForeignKeyTwoSelfFirst
+{
+    firstSource: SharedNaturalForeignKeyTwoSelf[0..1];
+    firstTargets: SharedNaturalForeignKeyTwoSelf[0..*];
+
+    relationship this.key == SharedNaturalForeignKeyTwoSelf.sourceKey
+}
+
+association SharedNaturalForeignKeyTwoSelfSecond
+{
+    secondSource: SharedNaturalForeignKeyTwoSelf[0..1];
+    secondTargets: SharedNaturalForeignKeyTwoSelf[0..*];
+
+    relationship this.key == SharedNaturalForeignKeyTwoSelf.sourceKey
+}
+
+projection SharedNaturalForeignKeySameClassSourceProjection on SharedNaturalForeignKeySameClassSource
+{
+    key         : "SharedNaturalForeignKeySameClassSource key",
+    targetKey   : "SharedNaturalForeignKeySameClassSource targetKey",
+    value       : "SharedNaturalForeignKeySameClassSource value",
+    firstTarget :
+    {
+        key  : "SharedNaturalForeignKeyTarget key",
+        value: "SharedNaturalForeignKeyTarget value",
+    },
+    secondTarget:
+    {
+        key  : "SharedNaturalForeignKeyTarget key",
+        value: "SharedNaturalForeignKeyTarget value",
+    },
+}
+
+service SharedNaturalForeignKeySameClassSourceResource on SharedNaturalForeignKeySameClassSource
+{
+    /sharedNaturalForeignKeySameClassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeySameClassSourceProjection;
+        }
+}
+
+projection SharedNaturalForeignKeyTwoSelfProjection on SharedNaturalForeignKeyTwoSelf
+{
+    key          : "SharedNaturalForeignKeyTwoSelf key",
+    value        : "SharedNaturalForeignKeyTwoSelf value",
+    firstSource  :
+    {
+        key  : "SharedNaturalForeignKeyTwoSelf key",
+        value: "SharedNaturalForeignKeyTwoSelf value",
+    },
+    firstTargets :
+    {
+        key  : "SharedNaturalForeignKeyTwoSelf key",
+        value: "SharedNaturalForeignKeyTwoSelf value",
+    },
+    secondSource :
+    {
+        key  : "SharedNaturalForeignKeyTwoSelf key",
+        value: "SharedNaturalForeignKeyTwoSelf value",
+    },
+    secondTargets:
+    {
+        key  : "SharedNaturalForeignKeyTwoSelf key",
+        value: "SharedNaturalForeignKeyTwoSelf value",
+    },
+}
+
+service SharedNaturalForeignKeyTwoSelfResource on SharedNaturalForeignKeyTwoSelf
+{
+    /sharedNaturalForeignKeyTwoSelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoSelfProjection;
+        }
+}
+
 class ClassOwningClassWithDerivedProperty
 {
     key: String key;

@@ -1,0 +1,36 @@
+[
+	{
+		"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
+		"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝",
+		"firstSource": null,
+		"firstTargets": [
+			{
+				"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
+				"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌"
+			}
+		],
+		"secondSource": null,
+		"secondTargets": [
+			{
+				"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
+				"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌"
+			}
+		]
+	},
+	{
+		"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
+		"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌",
+		"firstSource":
+		{
+			"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
+			"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝"
+		},
+		"firstTargets": [],
+		"secondSource":
+		{
+			"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
+			"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝"
+		},
+		"secondTargets": []
+	}
+]
