@@ -32,6 +32,10 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import org.eclipse.collections.api.bag.Bag;
+import org.eclipse.collections.api.bag.MutableBag;
+import org.eclipse.collections.api.factory.Bags;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 
@@ -483,12 +487,26 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
+		// On create, every child with an id gets a new one on insert, so no two can collide
+		boolean idsAreGenerated =
+			this.operationMode == OperationMode.CREATE &&
+			associationEnd.getType().getKeyProperties().anySatisfy(DataTypeProperty::isID);
+		ImmutableList<Optional<ImmutableList<Object>>> siblingKeys = idsAreGenerated ?
+			Lists.immutable.empty() :
+			this.getSiblingKeys(associationEnd, jsonNode);
+		Bag<ImmutableList<Object>> siblingKeyCounts = this.getSiblingKeyCounts(siblingKeys);
+
 		for (var index = 0; index < jsonNode.size(); index++)
 		{
 			var contextNode = new ContextNode(associationEnd, index);
 			int finalIndex = index;
 			this.contextStack.runWithContext(contextNode, () ->
 			{
+				if (!idsAreGenerated)
+				{
+					this.handleDuplicateSiblingKey(associationEnd, siblingKeys.get(finalIndex), siblingKeyCounts);
+				}
+
 				JsonNode childJsonNode = jsonNode.path(finalIndex);
 				if (childJsonNode instanceof ObjectNode objectNode)
 				{
@@ -496,6 +514,46 @@ public class RequiredPropertiesValidator
 				}
 			});
 		}
+	}
+
+	@Nonnull
+	private ImmutableList<Optional<ImmutableList<Object>>> getSiblingKeys(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode childrenJsonNode
+	)
+	{
+		return Lists.immutable
+			.withAll(childrenJsonNode)
+			.collect((childJsonNode) -> SiblingKeyReader.readSiblingKey(associationEnd, childJsonNode));
+	}
+
+	@Nonnull
+	private Bag<ImmutableList<Object>> getSiblingKeyCounts(
+		@Nonnull ImmutableList<Optional<ImmutableList<Object>>> siblingKeys
+	)
+	{
+		MutableBag<ImmutableList<Object>> result = Bags.mutable.empty();
+		siblingKeys.each((siblingKey) -> siblingKey.ifPresent(result::add));
+		return result;
+	}
+
+	private void handleDuplicateSiblingKey(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Optional<ImmutableList<Object>> siblingKey,
+		@Nonnull Bag<ImmutableList<Object>> siblingKeyCounts
+	)
+	{
+		siblingKey
+			.filter((keyValues) -> siblingKeyCounts.occurrencesOf(keyValues) > 1)
+			.ifPresent((keyValues) ->
+			{
+				String error = String.format(
+					"Expected unique keys for the children of association end '%s' but got duplicate key %s.",
+					associationEnd,
+					keyValues
+				);
+				this.contextStack.addError(error);
+			});
 	}
 
 	protected void handleAssociationEndOutsideProjection(AssociationEnd associationEnd)
@@ -671,12 +729,17 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
+		ImmutableList<Optional<ImmutableList<Object>>> siblingKeys = this.getSiblingKeys(associationEnd, jsonNode);
+		Bag<ImmutableList<Object>> siblingKeyCounts = this.getSiblingKeyCounts(siblingKeys);
+
 		for (var index = 0; index < jsonNode.size(); index++)
 		{
 			int finalIndex = index;
 			var contextNode = new ContextNode(associationEnd, finalIndex);
 			this.contextStack.runWithContext(contextNode, () ->
 			{
+				this.handleDuplicateSiblingKey(associationEnd, siblingKeys.get(finalIndex), siblingKeyCounts);
+
 				JsonNode childJsonNode = jsonNode.path(finalIndex);
 				if (!(childJsonNode instanceof ObjectNode))
 				{
