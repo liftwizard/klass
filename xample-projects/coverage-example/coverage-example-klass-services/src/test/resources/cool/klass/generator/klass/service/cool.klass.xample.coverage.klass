@@ -166,6 +166,24 @@ service OwnedNaturalOneToOneSourceResource on OwnedNaturalOneToOneSource
         }
 }
 
+service PrivateKeyOnlySourceResource on PrivateKeyOnlySource
+{
+    /privateKeyOnlySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : PrivateKeyOnlySourceProjection;
+        }
+    /privateKeyOnlySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : PrivateKeyOnlySourceProjection;
+        }
+}
+
 service OwnedNaturalOneToManySelfResource on OwnedNaturalOneToManySelf
 {
     /ownedNaturalOneToManySelf/{key: String[1..1]}
