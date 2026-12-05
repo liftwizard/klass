@@ -286,6 +286,7 @@ public class PersistentCreator
 
 		if (incomingChildInstance.isMissingNode() || incomingChildInstance.isNull())
 		{
+			this.assertOptional(associationEnd, incomingChildInstance);
 			return false;
 		}
 
