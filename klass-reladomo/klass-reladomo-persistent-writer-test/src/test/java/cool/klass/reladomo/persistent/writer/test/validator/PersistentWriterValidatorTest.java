@@ -402,7 +402,6 @@ class PersistentWriterValidatorTest
 			"validate_duplicate_keys",
 			"Update_OwnedNaturalOneToManySource"
 		);
-		// TODO: A patched child without its key is skipped silently instead of being reported
 		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
 		this.validate(patchOwnedNaturalOneToManySource, "validate_new_target_with_source");
 		this.validate(patchOwnedNaturalOneToManySource, "validate_only_changed_property");
