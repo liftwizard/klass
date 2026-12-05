@@ -36,7 +36,7 @@
 						"sourceExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"id": 332,
+							"id": 348,
 							"klass":
 							{
 								"name": "User"
@@ -54,7 +54,7 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ParameterReference",
-							"id": 333,
+							"id": 349,
 							"parameter":
 							{
 								"id": 9,

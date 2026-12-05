@@ -1,0 +1,36 @@
+[
+	{
+		"id": 1,
+		"value": "SharedForeignKeyTwoSelf value 1 ☝",
+		"firstSource":
+		{
+			"id": 1,
+			"value": "SharedForeignKeyTwoSelf value 1 ☝"
+		},
+		"firstTargets": [
+			{
+				"id": 1,
+				"value": "SharedForeignKeyTwoSelf value 1 ☝"
+			}
+		],
+		"secondSource":
+		{
+			"id": 1,
+			"value": "SharedForeignKeyTwoSelf value 1 ☝"
+		},
+		"secondTargets": [
+			{
+				"id": 1,
+				"value": "SharedForeignKeyTwoSelf value 1 ☝"
+			}
+		]
+	},
+	{
+		"id": 2,
+		"value": "SharedForeignKeyTwoSelf value 2 ✌",
+		"firstSource": null,
+		"firstTargets": [],
+		"secondSource": null,
+		"secondTargets": []
+	}
+]
