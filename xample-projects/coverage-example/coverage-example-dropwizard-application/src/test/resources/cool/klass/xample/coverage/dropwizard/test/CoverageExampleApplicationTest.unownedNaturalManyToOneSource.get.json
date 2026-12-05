@@ -1,0 +1,18 @@
+[
+	{
+		"key": "UnownedNaturalManyToOneSource key 1 ☝",
+		"value": "UnownedNaturalManyToOneSource value 1 ☝",
+		"target":
+		{
+			"key": "UnownedNaturalManyToOneTarget key 1 ☝"
+		}
+	},
+	{
+		"key": "UnownedNaturalManyToOneSource key 2 ✌",
+		"value": "UnownedNaturalManyToOneSource value 2 ✌",
+		"target":
+		{
+			"key": "UnownedNaturalManyToOneTarget key 2 ✌"
+		}
+	}
+]

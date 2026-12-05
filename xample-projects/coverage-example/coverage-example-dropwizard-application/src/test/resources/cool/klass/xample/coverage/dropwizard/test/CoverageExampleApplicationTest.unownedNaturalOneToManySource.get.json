@@ -1,0 +1,20 @@
+[
+	{
+		"key": "UnownedNaturalOneToManySource key 1 ☝",
+		"value": "UnownedNaturalOneToManySource value 1 ☝",
+		"targets": [
+			{
+				"key": "UnownedNaturalOneToManyTarget key 1 ☝"
+			}
+		]
+	},
+	{
+		"key": "UnownedNaturalOneToManySource key 2 ✌",
+		"value": "UnownedNaturalOneToManySource value 2 ✌",
+		"targets": [
+			{
+				"key": "UnownedNaturalOneToManyTarget key 2 ✌"
+			}
+		]
+	}
+]

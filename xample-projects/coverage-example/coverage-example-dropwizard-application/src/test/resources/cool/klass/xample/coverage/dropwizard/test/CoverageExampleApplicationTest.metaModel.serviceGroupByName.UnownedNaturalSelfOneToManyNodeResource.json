@@ -7,6 +7,28 @@
 	},
 	"urls": [
 		{
+			"url": "/unownedNaturalSelfOneToManyNode",
+			"parameters": [],
+			"services": [
+				{
+					"verb": "GET",
+					"serviceMultiplicity": "many",
+					"projection":
+					{
+						"name": "UnownedNaturalSelfOneToManyNodeProjection"
+					},
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AllCriteria"
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
 			"url": "/unownedNaturalSelfOneToManyNode/{key}",
 			"parameters": [
 				{
