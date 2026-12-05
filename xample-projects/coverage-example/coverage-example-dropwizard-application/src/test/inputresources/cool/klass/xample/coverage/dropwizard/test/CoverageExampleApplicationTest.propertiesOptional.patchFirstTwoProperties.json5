@@ -1,0 +1,8 @@
+{
+	optionalString: "PropertiesOptional optionalString patched",
+	optionalInteger: 3,
+	version:
+	{
+		number: 2,
+	},
+}
