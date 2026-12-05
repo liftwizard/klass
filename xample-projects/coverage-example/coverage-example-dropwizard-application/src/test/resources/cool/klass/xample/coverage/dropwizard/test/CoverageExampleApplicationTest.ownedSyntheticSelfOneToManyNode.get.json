@@ -2,13 +2,22 @@
 	{
 		"id": 1,
 		"value": "OwnedSyntheticSelfOneToManyNode value 1 ☝",
-		"targets": [],
+		"targets": [
+			{
+				"id": 2,
+				"value": "OwnedSyntheticSelfOneToManyNode value 2 ✌",
+				"targets": []
+			}
+		],
 		"source": null
 	},
 	{
 		"id": 2,
 		"value": "OwnedSyntheticSelfOneToManyNode value 2 ✌",
 		"targets": [],
-		"source": null
+		"source":
+		{
+			"id": 1
+		}
 	}
 ]
