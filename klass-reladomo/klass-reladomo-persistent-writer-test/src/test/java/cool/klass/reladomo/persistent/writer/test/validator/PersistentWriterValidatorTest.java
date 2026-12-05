@@ -119,7 +119,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneSource.csv",
-		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneTarget.csv"
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneTarget.csv",
+		"test-data/cool.klass.xample.coverage.OwnedSyntheticOneToManySource.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -363,6 +364,7 @@ class PersistentWriterValidatorTest
 		);
 		// TODO: A patched child without its key is skipped silently instead of being reported
 		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
+		this.validate(patchOwnedNaturalOneToManySource, "validate_new_target_with_source");
 		this.validate(patchOwnedNaturalOneToManySource, "validate_only_changed_property");
 		// TODO: A patch that adds an owned child without its required property passes validation.
 		this.validate(patchOwnedNaturalOneToManySource, "validate_new_target_without_value");
@@ -384,6 +386,15 @@ class PersistentWriterValidatorTest
 		// TODO: A patch that adds an owned child without its key or without its required property passes validation.
 		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_key");
 		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_value");
+
+		ValidationCase patchOwnedSyntheticOneToManySource = this.patchCase(
+			"Patch_OwnedSyntheticOneToManySource",
+			"OwnedSyntheticOneToManySource",
+			"id",
+			1L
+		);
+		// TODO: A patch that adds an owned child with a generated id and without its required property passes validation.
+		this.validate(patchOwnedSyntheticOneToManySource, "validate_new_target_without_value");
 
 		ValidationCase patchPropertiesOptional = this.patchCase(
 			"Patch_PropertiesOptional",
