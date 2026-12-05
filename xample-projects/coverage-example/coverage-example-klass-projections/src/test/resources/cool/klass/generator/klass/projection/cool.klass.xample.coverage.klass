@@ -786,6 +786,42 @@ projection SharedForeignKeySelfAndOtherProjection on SharedForeignKeySelfAndOthe
     },
 }
 
+projection SharedNaturalForeignKeyTargetProjection on SharedNaturalForeignKeyTarget
+{
+    key: "SharedNaturalForeignKeyTarget key",
+    value: "SharedNaturalForeignKeyTarget value",
+}
+
+projection SharedNaturalForeignKeySameClassSourceProjection on SharedNaturalForeignKeySameClassSource
+{
+    key: "SharedNaturalForeignKeySameClassSource key",
+    value: "SharedNaturalForeignKeySameClassSource value",
+    firstTarget: {
+        key: "SharedNaturalForeignKeyTarget key",
+    },
+    secondTarget: {
+        key: "SharedNaturalForeignKeyTarget key",
+    },
+}
+
+projection SharedNaturalForeignKeyTwoSelfProjection on SharedNaturalForeignKeyTwoSelf
+{
+    key: "SharedNaturalForeignKeyTwoSelf key",
+    value: "SharedNaturalForeignKeyTwoSelf value",
+    firstTargets: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+    firstSource: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+    secondTargets: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+    secondSource: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+}
+
 projection ClassOwningClassWithDerivedPropertyProjection on ClassOwningClassWithDerivedProperty
 {
     key: "ClassOwningClassWithDerivedProperty key",
