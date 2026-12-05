@@ -1,0 +1,18 @@
+[
+	{
+		"id": 1,
+		"systemFrom": "1999-12-31T23:59:00Z",
+		"systemTo": null,
+		"value": "TemporalOwnedSyntheticSelfOneToManyNode value 1 ☝",
+		"targets": [],
+		"source": null
+	},
+	{
+		"id": 2,
+		"systemFrom": "1999-12-31T23:59:00Z",
+		"systemTo": null,
+		"value": "TemporalOwnedSyntheticSelfOneToManyNode value 2 ✌",
+		"targets": [],
+		"source": null
+	}
+]

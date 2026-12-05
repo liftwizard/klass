@@ -626,6 +626,51 @@ service OwnedNaturalSelfOneToManyNodeResource on OwnedNaturalSelfOneToManyNode
         }
 }
 
+// TODO: Sample data never links one node to another, so the self association is always read empty.
+class OwnedNaturalSelfOneToOneNode
+{
+    key: String key;
+    sourceKey: String? private;
+    value: String;
+}
+
+association OwnedNaturalSelfOneToOne
+{
+    source: OwnedNaturalSelfOneToOneNode[0..1];
+    target: OwnedNaturalSelfOneToOneNode[0..1] owned;
+
+    relationship this.key == OwnedNaturalSelfOneToOneNode.sourceKey
+}
+
+projection OwnedNaturalSelfOneToOneNodeWithoutSourceProjection on OwnedNaturalSelfOneToOneNode
+{
+    key   : "OwnedNaturalSelfOneToOneNode key",
+    value : "OwnedNaturalSelfOneToOneNode value",
+    target: OwnedNaturalSelfOneToOneNodeWithoutSourceProjection,
+}
+
+projection OwnedNaturalSelfOneToOneNodeProjection on OwnedNaturalSelfOneToOneNode
+{
+    key   : "OwnedNaturalSelfOneToOneNode key",
+    value : "OwnedNaturalSelfOneToOneNode value",
+    target: OwnedNaturalSelfOneToOneNodeWithoutSourceProjection,
+    source:
+    {
+        key: "OwnedNaturalSelfOneToOneNode key",
+    },
+}
+
+service OwnedNaturalSelfOneToOneNodeResource on OwnedNaturalSelfOneToOneNode
+{
+    /ownedNaturalSelfOneToOneNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OwnedNaturalSelfOneToOneNodeProjection;
+        }
+}
+
 class OwnedSyntheticOneToManySource
 {
     id: Long id key;
@@ -765,6 +810,51 @@ service OwnedSyntheticSelfOneToManyNodeResource on OwnedSyntheticSelfOneToManyNo
         }
 }
 
+// TODO: Sample data never links one node to another, so the self association is always read empty.
+class OwnedSyntheticSelfOneToOneNode
+{
+    id: Long id key;
+    sourceId: Long? private;
+    value: String;
+}
+
+association OwnedSyntheticSelfOneToOne
+{
+    source: OwnedSyntheticSelfOneToOneNode[0..1];
+    target: OwnedSyntheticSelfOneToOneNode[0..1] owned;
+
+    relationship this.id == OwnedSyntheticSelfOneToOneNode.sourceId
+}
+
+projection OwnedSyntheticSelfOneToOneNodeWithoutSourceProjection on OwnedSyntheticSelfOneToOneNode
+{
+    id    : "OwnedSyntheticSelfOneToOneNode id",
+    value : "OwnedSyntheticSelfOneToOneNode value",
+    target: OwnedSyntheticSelfOneToOneNodeWithoutSourceProjection,
+}
+
+projection OwnedSyntheticSelfOneToOneNodeProjection on OwnedSyntheticSelfOneToOneNode
+{
+    id    : "OwnedSyntheticSelfOneToOneNode id",
+    value : "OwnedSyntheticSelfOneToOneNode value",
+    target: OwnedSyntheticSelfOneToOneNodeWithoutSourceProjection,
+    source:
+    {
+        id: "OwnedSyntheticSelfOneToOneNode id",
+    },
+}
+
+service OwnedSyntheticSelfOneToOneNodeResource on OwnedSyntheticSelfOneToOneNode
+{
+    /ownedSyntheticSelfOneToOneNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OwnedSyntheticSelfOneToOneNodeProjection;
+        }
+}
+
 // A versioned owner whose owned children bump its version when they change.
 class VersionedOwnedSource
     systemTemporal
@@ -883,6 +973,378 @@ service VersionedOwnedSourceResource on VersionedOwnedSource
         {
             multiplicity: one;
             criteria    : this.key == key;
+        }
+}
+
+// A required unowned reference between two temporal classes.
+class TemporalUnownedNaturalManyToOneTarget
+    systemTemporal
+{
+    key: String key;
+    value: String;
+}
+
+class TemporalUnownedNaturalManyToOneSource
+    systemTemporal
+{
+    key: String key;
+    targetKey: String private;
+    value: String;
+}
+
+association TemporalUnownedNaturalManyToOne
+{
+    sources: TemporalUnownedNaturalManyToOneSource[0..*];
+    target: TemporalUnownedNaturalManyToOneTarget[1..1];
+
+    relationship this.targetKey == TemporalUnownedNaturalManyToOneTarget.key
+}
+
+projection TemporalUnownedNaturalManyToOneSourceProjection on TemporalUnownedNaturalManyToOneSource
+{
+    key       : "TemporalUnownedNaturalManyToOneSource key",
+    systemFrom: "TemporalUnownedNaturalManyToOneSource systemFrom",
+    systemTo  : "TemporalUnownedNaturalManyToOneSource systemTo",
+    value     : "TemporalUnownedNaturalManyToOneSource value",
+    target    :
+    {
+        key: "TemporalUnownedNaturalManyToOneTarget key",
+    },
+}
+
+service TemporalUnownedNaturalManyToOneSourceResource on TemporalUnownedNaturalManyToOneSource
+{
+    /temporalUnownedNaturalManyToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalUnownedNaturalManyToOneSourceProjection;
+        }
+}
+
+// An optional unowned reference between two temporal classes.
+class TemporalUnownedNaturalOptionalManyToOneTarget
+    systemTemporal
+{
+    key: String key;
+    value: String;
+}
+
+class TemporalUnownedNaturalOptionalManyToOneSource
+    systemTemporal
+{
+    key: String key;
+    targetKey: String? private;
+    value: String;
+}
+
+association TemporalUnownedNaturalOptionalManyToOne
+{
+    sources: TemporalUnownedNaturalOptionalManyToOneSource[0..*];
+    target: TemporalUnownedNaturalOptionalManyToOneTarget[0..1];
+
+    relationship this.targetKey == TemporalUnownedNaturalOptionalManyToOneTarget.key
+}
+
+projection TemporalUnownedNaturalOptionalManyToOneSourceProjection on TemporalUnownedNaturalOptionalManyToOneSource
+{
+    key       : "TemporalUnownedNaturalOptionalManyToOneSource key",
+    systemFrom: "TemporalUnownedNaturalOptionalManyToOneSource systemFrom",
+    systemTo  : "TemporalUnownedNaturalOptionalManyToOneSource systemTo",
+    value     : "TemporalUnownedNaturalOptionalManyToOneSource value",
+    target    :
+    {
+        key: "TemporalUnownedNaturalOptionalManyToOneTarget key",
+    },
+}
+
+service TemporalUnownedNaturalOptionalManyToOneSourceResource on TemporalUnownedNaturalOptionalManyToOneSource
+{
+    /temporalUnownedNaturalOptionalManyToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalUnownedNaturalOptionalManyToOneSourceProjection;
+        }
+}
+
+// A reference from a temporal class to a class that is not temporal.
+class TemporalSourceUnownedNaturalManyToOneTarget
+{
+    key: String key;
+    value: String;
+}
+
+class TemporalSourceUnownedNaturalManyToOneSource
+    systemTemporal
+{
+    key: String key;
+    targetKey: String private;
+    value: String;
+}
+
+association TemporalSourceUnownedNaturalManyToOne
+{
+    sources: TemporalSourceUnownedNaturalManyToOneSource[0..*];
+    target: TemporalSourceUnownedNaturalManyToOneTarget[1..1];
+
+    relationship this.targetKey == TemporalSourceUnownedNaturalManyToOneTarget.key
+}
+
+projection TemporalSourceUnownedNaturalManyToOneSourceProjection on TemporalSourceUnownedNaturalManyToOneSource
+{
+    key       : "TemporalSourceUnownedNaturalManyToOneSource key",
+    systemFrom: "TemporalSourceUnownedNaturalManyToOneSource systemFrom",
+    systemTo  : "TemporalSourceUnownedNaturalManyToOneSource systemTo",
+    value     : "TemporalSourceUnownedNaturalManyToOneSource value",
+    target    :
+    {
+        key: "TemporalSourceUnownedNaturalManyToOneTarget key",
+    },
+}
+
+service TemporalSourceUnownedNaturalManyToOneSourceResource on TemporalSourceUnownedNaturalManyToOneSource
+{
+    /temporalSourceUnownedNaturalManyToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalSourceUnownedNaturalManyToOneSourceProjection;
+        }
+}
+
+// A reference from a class that is not temporal to a temporal class.
+class TemporalTargetUnownedNaturalManyToOneTarget
+    systemTemporal
+{
+    key: String key;
+    value: String;
+}
+
+class TemporalTargetUnownedNaturalManyToOneSource
+{
+    key: String key;
+    targetKey: String private;
+    value: String;
+}
+
+association TemporalTargetUnownedNaturalManyToOne
+{
+    sources: TemporalTargetUnownedNaturalManyToOneSource[0..*];
+    target: TemporalTargetUnownedNaturalManyToOneTarget[1..1];
+
+    relationship this.targetKey == TemporalTargetUnownedNaturalManyToOneTarget.key
+}
+
+projection TemporalTargetUnownedNaturalManyToOneSourceProjection on TemporalTargetUnownedNaturalManyToOneSource
+{
+    key   : "TemporalTargetUnownedNaturalManyToOneSource key",
+    value : "TemporalTargetUnownedNaturalManyToOneSource value",
+    target:
+    {
+        key: "TemporalTargetUnownedNaturalManyToOneTarget key",
+    },
+}
+
+service TemporalTargetUnownedNaturalManyToOneSourceResource on TemporalTargetUnownedNaturalManyToOneSource
+{
+    /temporalTargetUnownedNaturalManyToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalTargetUnownedNaturalManyToOneSourceProjection;
+        }
+}
+
+// TODO: Sample data never links one node to another, so the self association is always read empty.
+class TemporalOwnedSyntheticSelfOneToManyNode
+    systemTemporal
+{
+    id: Long id key;
+    sourceId: Long? private;
+    value: String;
+}
+
+association TemporalOwnedSyntheticSelfOneToMany
+{
+    source: TemporalOwnedSyntheticSelfOneToManyNode[0..1];
+    targets: TemporalOwnedSyntheticSelfOneToManyNode[0..*] owned;
+
+    relationship this.id == TemporalOwnedSyntheticSelfOneToManyNode.sourceId
+}
+
+projection TemporalOwnedSyntheticSelfOneToManyNodeWithoutSourceProjection on TemporalOwnedSyntheticSelfOneToManyNode
+{
+    id        : "TemporalOwnedSyntheticSelfOneToManyNode id",
+    systemFrom: "TemporalOwnedSyntheticSelfOneToManyNode systemFrom",
+    systemTo  : "TemporalOwnedSyntheticSelfOneToManyNode systemTo",
+    value     : "TemporalOwnedSyntheticSelfOneToManyNode value",
+    targets   : TemporalOwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
+}
+
+projection TemporalOwnedSyntheticSelfOneToManyNodeProjection on TemporalOwnedSyntheticSelfOneToManyNode
+{
+    id        : "TemporalOwnedSyntheticSelfOneToManyNode id",
+    systemFrom: "TemporalOwnedSyntheticSelfOneToManyNode systemFrom",
+    systemTo  : "TemporalOwnedSyntheticSelfOneToManyNode systemTo",
+    value     : "TemporalOwnedSyntheticSelfOneToManyNode value",
+    targets   : TemporalOwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
+    source    :
+    {
+        id: "TemporalOwnedSyntheticSelfOneToManyNode id",
+    },
+}
+
+service TemporalOwnedSyntheticSelfOneToManyNodeResource on TemporalOwnedSyntheticSelfOneToManyNode
+{
+    /temporalOwnedSyntheticSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalOwnedSyntheticSelfOneToManyNodeProjection;
+        }
+}
+
+// TODO: Sample data never links one node to another, so the self association is always read empty.
+class TemporalUnownedNaturalSelfOneToManyNode
+    systemTemporal
+{
+    key: String key;
+    sourceKey: String? private;
+    value: String;
+}
+
+association TemporalUnownedNaturalSelfOneToMany
+{
+    source: TemporalUnownedNaturalSelfOneToManyNode[0..1];
+    targets: TemporalUnownedNaturalSelfOneToManyNode[0..*];
+
+    relationship this.key == TemporalUnownedNaturalSelfOneToManyNode.sourceKey
+}
+
+projection TemporalUnownedNaturalSelfOneToManyNodeProjection on TemporalUnownedNaturalSelfOneToManyNode
+{
+    key       : "TemporalUnownedNaturalSelfOneToManyNode key",
+    systemFrom: "TemporalUnownedNaturalSelfOneToManyNode systemFrom",
+    systemTo  : "TemporalUnownedNaturalSelfOneToManyNode systemTo",
+    value     : "TemporalUnownedNaturalSelfOneToManyNode value",
+    targets   :
+    {
+        key: "TemporalUnownedNaturalSelfOneToManyNode key",
+    },
+    source    :
+    {
+        key: "TemporalUnownedNaturalSelfOneToManyNode key",
+    },
+}
+
+service TemporalUnownedNaturalSelfOneToManyNodeResource on TemporalUnownedNaturalSelfOneToManyNode
+{
+    /temporalUnownedNaturalSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalUnownedNaturalSelfOneToManyNodeProjection;
+        }
+}
+
+// TODO: Sample data never links one node to another, so the self association is always read empty.
+class TemporalOwnedNaturalSelfOneToOneNode
+    systemTemporal
+{
+    key: String key;
+    sourceKey: String? private;
+    value: String;
+}
+
+association TemporalOwnedNaturalSelfOneToOne
+{
+    source: TemporalOwnedNaturalSelfOneToOneNode[0..1];
+    target: TemporalOwnedNaturalSelfOneToOneNode[0..1] owned;
+
+    relationship this.key == TemporalOwnedNaturalSelfOneToOneNode.sourceKey
+}
+
+projection TemporalOwnedNaturalSelfOneToOneNodeWithoutSourceProjection on TemporalOwnedNaturalSelfOneToOneNode
+{
+    key       : "TemporalOwnedNaturalSelfOneToOneNode key",
+    systemFrom: "TemporalOwnedNaturalSelfOneToOneNode systemFrom",
+    systemTo  : "TemporalOwnedNaturalSelfOneToOneNode systemTo",
+    value     : "TemporalOwnedNaturalSelfOneToOneNode value",
+    target    : TemporalOwnedNaturalSelfOneToOneNodeWithoutSourceProjection,
+}
+
+projection TemporalOwnedNaturalSelfOneToOneNodeProjection on TemporalOwnedNaturalSelfOneToOneNode
+{
+    key       : "TemporalOwnedNaturalSelfOneToOneNode key",
+    systemFrom: "TemporalOwnedNaturalSelfOneToOneNode systemFrom",
+    systemTo  : "TemporalOwnedNaturalSelfOneToOneNode systemTo",
+    value     : "TemporalOwnedNaturalSelfOneToOneNode value",
+    target    : TemporalOwnedNaturalSelfOneToOneNodeWithoutSourceProjection,
+    source    :
+    {
+        key: "TemporalOwnedNaturalSelfOneToOneNode key",
+    },
+}
+
+service TemporalOwnedNaturalSelfOneToOneNodeResource on TemporalOwnedNaturalSelfOneToOneNode
+{
+    /temporalOwnedNaturalSelfOneToOneNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalOwnedNaturalSelfOneToOneNodeProjection;
+        }
+}
+
+// TODO: Sample data never links one node to another, so the self association is always read empty.
+class TemporalUnownedSyntheticSelfOneToManyNode
+    systemTemporal
+{
+    id: Long id key;
+    sourceId: Long? private;
+    value: String;
+}
+
+association TemporalUnownedSyntheticSelfOneToMany
+{
+    source: TemporalUnownedSyntheticSelfOneToManyNode[0..1];
+    targets: TemporalUnownedSyntheticSelfOneToManyNode[0..*];
+
+    relationship this.id == TemporalUnownedSyntheticSelfOneToManyNode.sourceId
+}
+
+projection TemporalUnownedSyntheticSelfOneToManyNodeProjection on TemporalUnownedSyntheticSelfOneToManyNode
+{
+    id        : "TemporalUnownedSyntheticSelfOneToManyNode id",
+    systemFrom: "TemporalUnownedSyntheticSelfOneToManyNode systemFrom",
+    systemTo  : "TemporalUnownedSyntheticSelfOneToManyNode systemTo",
+    value     : "TemporalUnownedSyntheticSelfOneToManyNode value",
+    targets   :
+    {
+        id: "TemporalUnownedSyntheticSelfOneToManyNode id",
+    },
+    source    :
+    {
+        id: "TemporalUnownedSyntheticSelfOneToManyNode id",
+    },
+}
+
+service TemporalUnownedSyntheticSelfOneToManyNodeResource on TemporalUnownedSyntheticSelfOneToManyNode
+{
+    /temporalUnownedSyntheticSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalUnownedSyntheticSelfOneToManyNodeProjection;
         }
 }
 
