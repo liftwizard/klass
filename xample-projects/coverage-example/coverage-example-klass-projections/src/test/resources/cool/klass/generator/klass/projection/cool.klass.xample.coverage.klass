@@ -136,6 +136,16 @@ projection OwnedNaturalSelfOneToManyNodeProjection on OwnedNaturalSelfOneToManyN
     },
 }
 
+projection OwnedNaturalSelfOneToOneNodeProjection on OwnedNaturalSelfOneToOneNode
+{
+    key: "OwnedNaturalSelfOneToOneNode key",
+    value: "OwnedNaturalSelfOneToOneNode value",
+    target: OwnedNaturalSelfOneToOneNodeProjection,
+    source: {
+        key: "OwnedNaturalSelfOneToOneNode key",
+    },
+}
+
 projection OwnedSyntheticOneToManySourceProjection on OwnedSyntheticOneToManySource
 {
     id: "OwnedSyntheticOneToManySource id",
@@ -169,6 +179,16 @@ projection OwnedSyntheticSelfOneToManyNodeProjection on OwnedSyntheticSelfOneToM
     targets: OwnedSyntheticSelfOneToManyNodeProjection,
     source: {
         id: "OwnedSyntheticSelfOneToManyNode id",
+    },
+}
+
+projection OwnedSyntheticSelfOneToOneNodeProjection on OwnedSyntheticSelfOneToOneNode
+{
+    id: "OwnedSyntheticSelfOneToOneNode id",
+    value: "OwnedSyntheticSelfOneToOneNode value",
+    target: OwnedSyntheticSelfOneToOneNodeProjection,
+    source: {
+        id: "OwnedSyntheticSelfOneToOneNode id",
     },
 }
 
@@ -220,6 +240,130 @@ projection VersionedOwnedOneToManyGrandchildProjection on VersionedOwnedOneToMan
     systemFrom: "VersionedOwnedOneToManyGrandchild systemFrom",
     systemTo: "VersionedOwnedOneToManyGrandchild systemTo",
     value: "VersionedOwnedOneToManyGrandchild value",
+}
+
+projection TemporalUnownedNaturalManyToOneTargetProjection on TemporalUnownedNaturalManyToOneTarget
+{
+    key: "TemporalUnownedNaturalManyToOneTarget key",
+    systemFrom: "TemporalUnownedNaturalManyToOneTarget systemFrom",
+    systemTo: "TemporalUnownedNaturalManyToOneTarget systemTo",
+    value: "TemporalUnownedNaturalManyToOneTarget value",
+}
+
+projection TemporalUnownedNaturalManyToOneSourceProjection on TemporalUnownedNaturalManyToOneSource
+{
+    key: "TemporalUnownedNaturalManyToOneSource key",
+    systemFrom: "TemporalUnownedNaturalManyToOneSource systemFrom",
+    systemTo: "TemporalUnownedNaturalManyToOneSource systemTo",
+    value: "TemporalUnownedNaturalManyToOneSource value",
+    target: {
+        key: "TemporalUnownedNaturalManyToOneTarget key",
+    },
+}
+
+projection TemporalUnownedNaturalOptionalManyToOneTargetProjection on TemporalUnownedNaturalOptionalManyToOneTarget
+{
+    key: "TemporalUnownedNaturalOptionalManyToOneTarget key",
+    systemFrom: "TemporalUnownedNaturalOptionalManyToOneTarget systemFrom",
+    systemTo: "TemporalUnownedNaturalOptionalManyToOneTarget systemTo",
+    value: "TemporalUnownedNaturalOptionalManyToOneTarget value",
+}
+
+projection TemporalUnownedNaturalOptionalManyToOneSourceProjection on TemporalUnownedNaturalOptionalManyToOneSource
+{
+    key: "TemporalUnownedNaturalOptionalManyToOneSource key",
+    systemFrom: "TemporalUnownedNaturalOptionalManyToOneSource systemFrom",
+    systemTo: "TemporalUnownedNaturalOptionalManyToOneSource systemTo",
+    value: "TemporalUnownedNaturalOptionalManyToOneSource value",
+    target: {
+        key: "TemporalUnownedNaturalOptionalManyToOneTarget key",
+    },
+}
+
+projection TemporalSourceUnownedNaturalManyToOneTargetProjection on TemporalSourceUnownedNaturalManyToOneTarget
+{
+    key: "TemporalSourceUnownedNaturalManyToOneTarget key",
+    value: "TemporalSourceUnownedNaturalManyToOneTarget value",
+}
+
+projection TemporalSourceUnownedNaturalManyToOneSourceProjection on TemporalSourceUnownedNaturalManyToOneSource
+{
+    key: "TemporalSourceUnownedNaturalManyToOneSource key",
+    systemFrom: "TemporalSourceUnownedNaturalManyToOneSource systemFrom",
+    systemTo: "TemporalSourceUnownedNaturalManyToOneSource systemTo",
+    value: "TemporalSourceUnownedNaturalManyToOneSource value",
+    target: {
+        key: "TemporalSourceUnownedNaturalManyToOneTarget key",
+    },
+}
+
+projection TemporalTargetUnownedNaturalManyToOneTargetProjection on TemporalTargetUnownedNaturalManyToOneTarget
+{
+    key: "TemporalTargetUnownedNaturalManyToOneTarget key",
+    systemFrom: "TemporalTargetUnownedNaturalManyToOneTarget systemFrom",
+    systemTo: "TemporalTargetUnownedNaturalManyToOneTarget systemTo",
+    value: "TemporalTargetUnownedNaturalManyToOneTarget value",
+}
+
+projection TemporalTargetUnownedNaturalManyToOneSourceProjection on TemporalTargetUnownedNaturalManyToOneSource
+{
+    key: "TemporalTargetUnownedNaturalManyToOneSource key",
+    value: "TemporalTargetUnownedNaturalManyToOneSource value",
+    target: {
+        key: "TemporalTargetUnownedNaturalManyToOneTarget key",
+    },
+}
+
+projection TemporalOwnedSyntheticSelfOneToManyNodeProjection on TemporalOwnedSyntheticSelfOneToManyNode
+{
+    id: "TemporalOwnedSyntheticSelfOneToManyNode id",
+    systemFrom: "TemporalOwnedSyntheticSelfOneToManyNode systemFrom",
+    systemTo: "TemporalOwnedSyntheticSelfOneToManyNode systemTo",
+    value: "TemporalOwnedSyntheticSelfOneToManyNode value",
+    targets: TemporalOwnedSyntheticSelfOneToManyNodeProjection,
+    source: {
+        id: "TemporalOwnedSyntheticSelfOneToManyNode id",
+    },
+}
+
+projection TemporalUnownedNaturalSelfOneToManyNodeProjection on TemporalUnownedNaturalSelfOneToManyNode
+{
+    key: "TemporalUnownedNaturalSelfOneToManyNode key",
+    systemFrom: "TemporalUnownedNaturalSelfOneToManyNode systemFrom",
+    systemTo: "TemporalUnownedNaturalSelfOneToManyNode systemTo",
+    value: "TemporalUnownedNaturalSelfOneToManyNode value",
+    targets: {
+        key: "TemporalUnownedNaturalSelfOneToManyNode key",
+    },
+    source: {
+        key: "TemporalUnownedNaturalSelfOneToManyNode key",
+    },
+}
+
+projection TemporalOwnedNaturalSelfOneToOneNodeProjection on TemporalOwnedNaturalSelfOneToOneNode
+{
+    key: "TemporalOwnedNaturalSelfOneToOneNode key",
+    systemFrom: "TemporalOwnedNaturalSelfOneToOneNode systemFrom",
+    systemTo: "TemporalOwnedNaturalSelfOneToOneNode systemTo",
+    value: "TemporalOwnedNaturalSelfOneToOneNode value",
+    target: TemporalOwnedNaturalSelfOneToOneNodeProjection,
+    source: {
+        key: "TemporalOwnedNaturalSelfOneToOneNode key",
+    },
+}
+
+projection TemporalUnownedSyntheticSelfOneToManyNodeProjection on TemporalUnownedSyntheticSelfOneToManyNode
+{
+    id: "TemporalUnownedSyntheticSelfOneToManyNode id",
+    systemFrom: "TemporalUnownedSyntheticSelfOneToManyNode systemFrom",
+    systemTo: "TemporalUnownedSyntheticSelfOneToManyNode systemTo",
+    value: "TemporalUnownedSyntheticSelfOneToManyNode value",
+    targets: {
+        id: "TemporalUnownedSyntheticSelfOneToManyNode id",
+    },
+    source: {
+        id: "TemporalUnownedSyntheticSelfOneToManyNode id",
+    },
 }
 
 projection CompositeKeyReferenceTargetParentProjection on CompositeKeyReferenceTargetParent
