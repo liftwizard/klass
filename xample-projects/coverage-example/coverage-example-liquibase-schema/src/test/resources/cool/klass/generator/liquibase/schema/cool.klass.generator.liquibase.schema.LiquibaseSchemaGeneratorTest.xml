@@ -251,33 +251,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-7-UNOWNED_NATURAL_MANY_TO_ONE_TARGET">
-        <createTable tableName="UNOWNED_NATURAL_MANY_TO_ONE_TARGET">
-            <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_MANY_TO_ONE_TARGET_PK" />
-            </column>
-
-            <column name="VALUE" type="varchar(255)">
-                <constraints nullable="false" />
-            </column>
-        </createTable>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-table-8-UNOWNED_NATURAL_MANY_TO_ONE_SOURCE">
-        <createTable tableName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE">
-            <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_PK" />
-            </column>
-
-            <column name="TARGET_KEY" type="varchar(255)" />
-
-            <column name="VALUE" type="varchar(255)">
-                <constraints nullable="false" />
-            </column>
-        </createTable>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-table-9-OWNED_NATURAL_ONE_TO_MANY_SOURCE">
+    <changeSet author="Klass" id="initial-table-7-OWNED_NATURAL_ONE_TO_MANY_SOURCE">
         <createTable tableName="OWNED_NATURAL_ONE_TO_MANY_SOURCE">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_NATURAL_ONE_TO_MANY_SOURCE_PK" />
@@ -289,7 +263,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-10-OWNED_NATURAL_ONE_TO_MANY_TARGET">
+    <changeSet author="Klass" id="initial-table-8-OWNED_NATURAL_ONE_TO_MANY_TARGET">
         <createTable tableName="OWNED_NATURAL_ONE_TO_MANY_TARGET">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_NATURAL_ONE_TO_MANY_TARGET_PK" />
@@ -305,7 +279,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-11-OWNED_NATURAL_ONE_TO_ONE_SOURCE">
+    <changeSet author="Klass" id="initial-table-9-OWNED_NATURAL_ONE_TO_ONE_SOURCE">
         <createTable tableName="OWNED_NATURAL_ONE_TO_ONE_SOURCE">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_NATURAL_ONE_TO_ONE_SOURCE_PK" />
@@ -317,7 +291,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-12-OWNED_NATURAL_ONE_TO_ONE_TARGET">
+    <changeSet author="Klass" id="initial-table-10-OWNED_NATURAL_ONE_TO_ONE_TARGET">
         <createTable tableName="OWNED_NATURAL_ONE_TO_ONE_TARGET">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_NATURAL_ONE_TO_ONE_TARGET_PK" />
@@ -333,10 +307,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-13-OWNED_NATURAL_ONE_TO_MANY_SELF">
-        <createTable tableName="OWNED_NATURAL_ONE_TO_MANY_SELF">
+    <changeSet author="Klass" id="initial-table-11-OWNED_NATURAL_SELF_ONE_TO_MANY_NODE">
+        <createTable tableName="OWNED_NATURAL_SELF_ONE_TO_MANY_NODE">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_NATURAL_ONE_TO_MANY_SELF_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_NATURAL_SELF_ONE_TO_MANY_NODE_PK" />
             </column>
 
             <column name="SOURCE_KEY" type="varchar(255)" />
@@ -347,7 +321,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-14-OWNED_SYNTHETIC_ONE_TO_MANY_SOURCE">
+    <changeSet author="Klass" id="initial-table-12-OWNED_SYNTHETIC_ONE_TO_MANY_SOURCE">
         <createTable tableName="OWNED_SYNTHETIC_ONE_TO_MANY_SOURCE">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_SYNTHETIC_ONE_TO_MANY_SOURCE_PK" />
@@ -359,7 +333,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-15-OWNED_SYNTHETIC_ONE_TO_MANY_TARGET">
+    <changeSet author="Klass" id="initial-table-13-OWNED_SYNTHETIC_ONE_TO_MANY_TARGET">
         <createTable tableName="OWNED_SYNTHETIC_ONE_TO_MANY_TARGET">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_SYNTHETIC_ONE_TO_MANY_TARGET_PK" />
@@ -375,7 +349,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-16-OWNED_SYNTHETIC_ONE_TO_ONE_SOURCE">
+    <changeSet author="Klass" id="initial-table-14-OWNED_SYNTHETIC_ONE_TO_ONE_SOURCE">
         <createTable tableName="OWNED_SYNTHETIC_ONE_TO_ONE_SOURCE">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_SYNTHETIC_ONE_TO_ONE_SOURCE_PK" />
@@ -387,7 +361,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-17-OWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
+    <changeSet author="Klass" id="initial-table-15-OWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
         <createTable tableName="OWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_SYNTHETIC_ONE_TO_ONE_TARGET_PK" />
@@ -403,10 +377,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-18-OWNED_SYNTHETIC_ONE_TO_MANY_SELF">
-        <createTable tableName="OWNED_SYNTHETIC_ONE_TO_MANY_SELF">
+    <changeSet author="Klass" id="initial-table-16-OWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE">
+        <createTable tableName="OWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE">
             <column name="ID" type="bigint">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_SYNTHETIC_ONE_TO_MANY_SELF_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="OWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE_PK" />
             </column>
 
             <column name="SOURCE_ID" type="bigint" />
@@ -417,7 +391,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-19-VERSIONED_OWNED_SOURCE">
+    <changeSet author="Klass" id="initial-table-17-VERSIONED_OWNED_SOURCE">
         <createTable tableName="VERSIONED_OWNED_SOURCE">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_SOURCE_PK" />
@@ -449,7 +423,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-20-VERSIONED_OWNED_ONE_TO_ONE_TARGET">
+    <changeSet author="Klass" id="initial-table-18-VERSIONED_OWNED_ONE_TO_ONE_TARGET">
         <createTable tableName="VERSIONED_OWNED_ONE_TO_ONE_TARGET">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_ONE_TO_ONE_TARGET_PK" />
@@ -469,7 +443,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-21-VERSIONED_OWNED_ONE_TO_MANY_TARGET">
+    <changeSet author="Klass" id="initial-table-19-VERSIONED_OWNED_ONE_TO_MANY_TARGET">
         <createTable tableName="VERSIONED_OWNED_ONE_TO_MANY_TARGET">
             <column name="SOURCE_KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_ONE_TO_MANY_TARGET_PK" />
@@ -493,7 +467,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-22-VERSIONED_OWNED_ONE_TO_ONE_GRANDCHILD">
+    <changeSet author="Klass" id="initial-table-20-VERSIONED_OWNED_ONE_TO_ONE_GRANDCHILD">
         <createTable tableName="VERSIONED_OWNED_ONE_TO_ONE_GRANDCHILD">
             <column name="SOURCE_KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_ONE_TO_ONE_GRANDCHILD_PK" />
@@ -517,7 +491,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-23-VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD">
+    <changeSet author="Klass" id="initial-table-21-VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD">
         <createTable tableName="VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD">
             <column name="SOURCE_KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD_PK" />
@@ -545,7 +519,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-24-COMPOSITE_KEY_REFERENCE_TARGET_PARENT">
+    <changeSet author="Klass" id="initial-table-22-COMPOSITE_KEY_REFERENCE_TARGET_PARENT">
         <createTable tableName="COMPOSITE_KEY_REFERENCE_TARGET_PARENT">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="COMPOSITE_KEY_REFERENCE_TARGET_PARENT_PK" />
@@ -557,7 +531,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-25-COMPOSITE_KEY_REFERENCE_TARGET">
+    <changeSet author="Klass" id="initial-table-23-COMPOSITE_KEY_REFERENCE_TARGET">
         <createTable tableName="COMPOSITE_KEY_REFERENCE_TARGET">
             <column name="PARENT_KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="COMPOSITE_KEY_REFERENCE_TARGET_PK" />
@@ -573,7 +547,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-26-COMPOSITE_KEY_REFERENCE_SOURCE">
+    <changeSet author="Klass" id="initial-table-24-COMPOSITE_KEY_REFERENCE_SOURCE">
         <createTable tableName="COMPOSITE_KEY_REFERENCE_SOURCE">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="COMPOSITE_KEY_REFERENCE_SOURCE_PK" />
@@ -589,7 +563,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-27-COMPOSITE_KEY_REFERENCE_MAPPING">
+    <changeSet author="Klass" id="initial-table-25-COMPOSITE_KEY_REFERENCE_MAPPING">
         <createTable tableName="COMPOSITE_KEY_REFERENCE_MAPPING">
             <column name="SOURCE_KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="COMPOSITE_KEY_REFERENCE_MAPPING_PK" />
@@ -613,7 +587,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-28-FINAL_REFERENCE_KEY_CATEGORY">
+    <changeSet author="Klass" id="initial-table-26-FINAL_REFERENCE_KEY_CATEGORY">
         <createTable tableName="FINAL_REFERENCE_KEY_CATEGORY">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="FINAL_REFERENCE_KEY_CATEGORY_PK" />
@@ -625,7 +599,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-29-FINAL_REFERENCE_KEY_SOURCE">
+    <changeSet author="Klass" id="initial-table-27-FINAL_REFERENCE_KEY_SOURCE">
         <createTable tableName="FINAL_REFERENCE_KEY_SOURCE">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="FINAL_REFERENCE_KEY_SOURCE_PK" />
@@ -637,7 +611,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-30-FINAL_REFERENCE_KEY_TARGET">
+    <changeSet author="Klass" id="initial-table-28-FINAL_REFERENCE_KEY_TARGET">
         <createTable tableName="FINAL_REFERENCE_KEY_TARGET">
             <column name="SOURCE_KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="FINAL_REFERENCE_KEY_TARGET_PK" />
@@ -653,10 +627,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-31-SHARED_NATURAL_MANY_TO_ONE_TARGET">
-        <createTable tableName="SHARED_NATURAL_MANY_TO_ONE_TARGET">
+    <changeSet author="Klass" id="initial-table-29-UNOWNED_NATURAL_MANY_TO_ONE_TARGET">
+        <createTable tableName="UNOWNED_NATURAL_MANY_TO_ONE_TARGET">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_NATURAL_MANY_TO_ONE_TARGET_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_MANY_TO_ONE_TARGET_PK" />
             </column>
 
             <column name="VALUE" type="varchar(255)">
@@ -665,10 +639,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-32-SHARED_NATURAL_MANY_TO_ONE_SOURCE">
-        <createTable tableName="SHARED_NATURAL_MANY_TO_ONE_SOURCE">
+    <changeSet author="Klass" id="initial-table-30-UNOWNED_NATURAL_MANY_TO_ONE_SOURCE">
+        <createTable tableName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_NATURAL_MANY_TO_ONE_SOURCE_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_PK" />
             </column>
 
             <column name="TARGET_KEY" type="varchar(255)">
@@ -681,10 +655,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-33-SHARED_NATURAL_ONE_TO_MANY_SOURCE">
-        <createTable tableName="SHARED_NATURAL_ONE_TO_MANY_SOURCE">
+    <changeSet author="Klass" id="initial-table-31-UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_TARGET">
+        <createTable tableName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_TARGET">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_NATURAL_ONE_TO_MANY_SOURCE_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_TARGET_PK" />
             </column>
 
             <column name="VALUE" type="varchar(255)">
@@ -693,10 +667,36 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-34-SHARED_NATURAL_ONE_TO_MANY_TARGET">
-        <createTable tableName="SHARED_NATURAL_ONE_TO_MANY_TARGET">
+    <changeSet author="Klass" id="initial-table-32-UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE">
+        <createTable tableName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_NATURAL_ONE_TO_MANY_TARGET_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_PK" />
+            </column>
+
+            <column name="TARGET_KEY" type="varchar(255)" />
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-33-UNOWNED_NATURAL_ONE_TO_MANY_SOURCE">
+        <createTable tableName="UNOWNED_NATURAL_ONE_TO_MANY_SOURCE">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_ONE_TO_MANY_SOURCE_PK" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-34-UNOWNED_NATURAL_ONE_TO_MANY_TARGET">
+        <createTable tableName="UNOWNED_NATURAL_ONE_TO_MANY_TARGET">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_ONE_TO_MANY_TARGET_PK" />
             </column>
 
             <column name="SOURCE_KEY" type="varchar(255)">
@@ -709,10 +709,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-35-SHARED_NATURAL_ONE_TO_ONE_SOURCE">
-        <createTable tableName="SHARED_NATURAL_ONE_TO_ONE_SOURCE">
+    <changeSet author="Klass" id="initial-table-35-UNOWNED_NATURAL_ONE_TO_ONE_SOURCE">
+        <createTable tableName="UNOWNED_NATURAL_ONE_TO_ONE_SOURCE">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_NATURAL_ONE_TO_ONE_SOURCE_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_ONE_TO_ONE_SOURCE_PK" />
             </column>
 
             <column name="VALUE" type="varchar(255)">
@@ -721,10 +721,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-36-SHARED_NATURAL_ONE_TO_ONE_TARGET">
-        <createTable tableName="SHARED_NATURAL_ONE_TO_ONE_TARGET">
+    <changeSet author="Klass" id="initial-table-36-UNOWNED_NATURAL_ONE_TO_ONE_TARGET">
+        <createTable tableName="UNOWNED_NATURAL_ONE_TO_ONE_TARGET">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_NATURAL_ONE_TO_ONE_TARGET_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_ONE_TO_ONE_TARGET_PK" />
             </column>
 
             <column name="SOURCE_KEY" type="varchar(255)">
@@ -737,10 +737,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-37-SHARED_NATURAL_ONE_TO_MANY_SELF">
-        <createTable tableName="SHARED_NATURAL_ONE_TO_MANY_SELF">
+    <changeSet author="Klass" id="initial-table-37-UNOWNED_NATURAL_SELF_ONE_TO_MANY_NODE">
+        <createTable tableName="UNOWNED_NATURAL_SELF_ONE_TO_MANY_NODE">
             <column name="KEY" type="varchar(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_NATURAL_ONE_TO_MANY_SELF_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_NATURAL_SELF_ONE_TO_MANY_NODE_PK" />
             </column>
 
             <column name="SOURCE_KEY" type="varchar(255)" />
@@ -751,10 +751,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-38-SHARED_SYNTHETIC_ONE_TO_MANY_SOURCE">
-        <createTable tableName="SHARED_SYNTHETIC_ONE_TO_MANY_SOURCE">
+    <changeSet author="Klass" id="initial-table-38-UNOWNED_SYNTHETIC_ONE_TO_MANY_SOURCE">
+        <createTable tableName="UNOWNED_SYNTHETIC_ONE_TO_MANY_SOURCE">
             <column name="ID" type="bigint">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_SYNTHETIC_ONE_TO_MANY_SOURCE_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_SYNTHETIC_ONE_TO_MANY_SOURCE_PK" />
             </column>
 
             <column name="VALUE" type="varchar(255)">
@@ -763,10 +763,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-39-SHARED_SYNTHETIC_ONE_TO_MANY_TARGET">
-        <createTable tableName="SHARED_SYNTHETIC_ONE_TO_MANY_TARGET">
+    <changeSet author="Klass" id="initial-table-39-UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET">
+        <createTable tableName="UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET">
             <column name="ID" type="bigint">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_SYNTHETIC_ONE_TO_MANY_TARGET_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET_PK" />
             </column>
 
             <column name="SOURCE_ID" type="bigint">
@@ -779,35 +779,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-40-SHARED_SYNTHETIC_ONE_TO_ONE_SOURCE">
-        <createTable tableName="SHARED_SYNTHETIC_ONE_TO_ONE_SOURCE">
-            <column name="ID" type="bigint">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_SYNTHETIC_ONE_TO_ONE_SOURCE_PK" />
-            </column>
-
-            <column name="VALUE" type="varchar(255)">
-                <constraints nullable="false" />
-            </column>
-        </createTable>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-table-41-SHARED_SYNTHETIC_ONE_TO_ONE_TARGET">
-        <createTable tableName="SHARED_SYNTHETIC_ONE_TO_ONE_TARGET">
-            <column name="ID" type="bigint">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_SYNTHETIC_ONE_TO_ONE_TARGET_PK" />
-            </column>
-
-            <column name="SOURCE_ID" type="bigint">
-                <constraints nullable="false" />
-            </column>
-
-            <column name="VALUE" type="varchar(255)">
-                <constraints nullable="false" />
-            </column>
-        </createTable>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-table-42-UNOWNED_SYNTHETIC_ONE_TO_ONE_SOURCE">
+    <changeSet author="Klass" id="initial-table-40-UNOWNED_SYNTHETIC_ONE_TO_ONE_SOURCE">
         <createTable tableName="UNOWNED_SYNTHETIC_ONE_TO_ONE_SOURCE">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_SYNTHETIC_ONE_TO_ONE_SOURCE_PK" />
@@ -819,10 +791,38 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-43-UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
+    <changeSet author="Klass" id="initial-table-41-UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
         <createTable tableName="UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET_PK" />
+            </column>
+
+            <column name="SOURCE_ID" type="bigint">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-42-UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_SOURCE">
+        <createTable tableName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_SOURCE">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_SOURCE_PK" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-43-UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET">
+        <createTable tableName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET_PK" />
             </column>
 
             <column name="SOURCE_ID" type="bigint" />
@@ -833,10 +833,10 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-44-SHARED_SYNTHETIC_ONE_TO_MANY_SELF">
-        <createTable tableName="SHARED_SYNTHETIC_ONE_TO_MANY_SELF">
+    <changeSet author="Klass" id="initial-table-44-UNOWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE">
+        <createTable tableName="UNOWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE">
             <column name="ID" type="bigint">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_SYNTHETIC_ONE_TO_MANY_SELF_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="UNOWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE_PK" />
             </column>
 
             <column name="SOURCE_ID" type="bigint" />
@@ -1109,17 +1109,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-8-UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_FK_TARGET">
-        <addForeignKeyConstraint
-                constraintName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_FK_TARGET"
-                baseTableName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE"
-                baseColumnNames="TARGET_KEY"
-                referencedTableName="UNOWNED_NATURAL_MANY_TO_ONE_TARGET"
-                referencedColumnNames="KEY"
-        />
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-foreign-key-10-OWNED_NATURAL_ONE_TO_MANY_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-8-OWNED_NATURAL_ONE_TO_MANY_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
                 constraintName="OWNED_NATURAL_ONE_TO_MANY_TARGET_FK_SOURCE"
                 baseTableName="OWNED_NATURAL_ONE_TO_MANY_TARGET"
@@ -1129,7 +1119,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-12-OWNED_NATURAL_ONE_TO_ONE_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-10-OWNED_NATURAL_ONE_TO_ONE_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
                 constraintName="OWNED_NATURAL_ONE_TO_ONE_TARGET_FK_SOURCE"
                 baseTableName="OWNED_NATURAL_ONE_TO_ONE_TARGET"
@@ -1139,7 +1129,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-15-OWNED_SYNTHETIC_ONE_TO_MANY_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-13-OWNED_SYNTHETIC_ONE_TO_MANY_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
                 constraintName="OWNED_SYNTHETIC_ONE_TO_MANY_TARGET_FK_SOURCE"
                 baseTableName="OWNED_SYNTHETIC_ONE_TO_MANY_TARGET"
@@ -1149,7 +1139,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-17-OWNED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-15-OWNED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
                 constraintName="OWNED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE"
                 baseTableName="OWNED_SYNTHETIC_ONE_TO_ONE_TARGET"
@@ -1159,7 +1149,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-25-COMPOSITE_KEY_REFERENCE_TARGET_FK_PARENT">
+    <changeSet author="Klass" id="initial-foreign-key-23-COMPOSITE_KEY_REFERENCE_TARGET_FK_PARENT">
         <addForeignKeyConstraint
                 constraintName="COMPOSITE_KEY_REFERENCE_TARGET_FK_PARENT"
                 baseTableName="COMPOSITE_KEY_REFERENCE_TARGET"
@@ -1169,7 +1159,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-26-COMPOSITE_KEY_REFERENCE_SOURCE_FK_TARGET">
+    <changeSet author="Klass" id="initial-foreign-key-24-COMPOSITE_KEY_REFERENCE_SOURCE_FK_TARGET">
         <addForeignKeyConstraint
                 constraintName="COMPOSITE_KEY_REFERENCE_SOURCE_FK_TARGET"
                 baseTableName="COMPOSITE_KEY_REFERENCE_SOURCE"
@@ -1179,7 +1169,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-30-FINAL_REFERENCE_KEY_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-28-FINAL_REFERENCE_KEY_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
                 constraintName="FINAL_REFERENCE_KEY_TARGET_FK_SOURCE"
                 baseTableName="FINAL_REFERENCE_KEY_TARGET"
@@ -1189,7 +1179,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-30-FINAL_REFERENCE_KEY_TARGET_FK_CATEGORY">
+    <changeSet author="Klass" id="initial-foreign-key-28-FINAL_REFERENCE_KEY_TARGET_FK_CATEGORY">
         <addForeignKeyConstraint
                 constraintName="FINAL_REFERENCE_KEY_TARGET_FK_CATEGORY"
                 baseTableName="FINAL_REFERENCE_KEY_TARGET"
@@ -1199,62 +1189,72 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-32-SHARED_NATURAL_MANY_TO_ONE_SOURCE_FK_TARGET">
+    <changeSet author="Klass" id="initial-foreign-key-30-UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_FK_TARGET">
         <addForeignKeyConstraint
-                constraintName="SHARED_NATURAL_MANY_TO_ONE_SOURCE_FK_TARGET"
-                baseTableName="SHARED_NATURAL_MANY_TO_ONE_SOURCE"
+                constraintName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_FK_TARGET"
+                baseTableName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE"
                 baseColumnNames="TARGET_KEY"
-                referencedTableName="SHARED_NATURAL_MANY_TO_ONE_TARGET"
+                referencedTableName="UNOWNED_NATURAL_MANY_TO_ONE_TARGET"
                 referencedColumnNames="KEY"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-34-SHARED_NATURAL_ONE_TO_MANY_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-32-UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_FK_TARGET">
         <addForeignKeyConstraint
-                constraintName="SHARED_NATURAL_ONE_TO_MANY_TARGET_FK_SOURCE"
-                baseTableName="SHARED_NATURAL_ONE_TO_MANY_TARGET"
+                constraintName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_FK_TARGET"
+                baseTableName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE"
+                baseColumnNames="TARGET_KEY"
+                referencedTableName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_TARGET"
+                referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-34-UNOWNED_NATURAL_ONE_TO_MANY_TARGET_FK_SOURCE">
+        <addForeignKeyConstraint
+                constraintName="UNOWNED_NATURAL_ONE_TO_MANY_TARGET_FK_SOURCE"
+                baseTableName="UNOWNED_NATURAL_ONE_TO_MANY_TARGET"
                 baseColumnNames="SOURCE_KEY"
-                referencedTableName="SHARED_NATURAL_ONE_TO_MANY_SOURCE"
+                referencedTableName="UNOWNED_NATURAL_ONE_TO_MANY_SOURCE"
                 referencedColumnNames="KEY"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-36-SHARED_NATURAL_ONE_TO_ONE_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-36-UNOWNED_NATURAL_ONE_TO_ONE_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
-                constraintName="SHARED_NATURAL_ONE_TO_ONE_TARGET_FK_SOURCE"
-                baseTableName="SHARED_NATURAL_ONE_TO_ONE_TARGET"
+                constraintName="UNOWNED_NATURAL_ONE_TO_ONE_TARGET_FK_SOURCE"
+                baseTableName="UNOWNED_NATURAL_ONE_TO_ONE_TARGET"
                 baseColumnNames="SOURCE_KEY"
-                referencedTableName="SHARED_NATURAL_ONE_TO_ONE_SOURCE"
+                referencedTableName="UNOWNED_NATURAL_ONE_TO_ONE_SOURCE"
                 referencedColumnNames="KEY"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-39-SHARED_SYNTHETIC_ONE_TO_MANY_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-39-UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
-                constraintName="SHARED_SYNTHETIC_ONE_TO_MANY_TARGET_FK_SOURCE"
-                baseTableName="SHARED_SYNTHETIC_ONE_TO_MANY_TARGET"
+                constraintName="UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET_FK_SOURCE"
+                baseTableName="UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET"
                 baseColumnNames="SOURCE_ID"
-                referencedTableName="SHARED_SYNTHETIC_ONE_TO_MANY_SOURCE"
+                referencedTableName="UNOWNED_SYNTHETIC_ONE_TO_MANY_SOURCE"
                 referencedColumnNames="ID"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-41-SHARED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE">
-        <addForeignKeyConstraint
-                constraintName="SHARED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE"
-                baseTableName="SHARED_SYNTHETIC_ONE_TO_ONE_TARGET"
-                baseColumnNames="SOURCE_ID"
-                referencedTableName="SHARED_SYNTHETIC_ONE_TO_ONE_SOURCE"
-                referencedColumnNames="ID"
-        />
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-foreign-key-43-UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE">
+    <changeSet author="Klass" id="initial-foreign-key-41-UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE">
         <addForeignKeyConstraint
                 constraintName="UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET_FK_SOURCE"
                 baseTableName="UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET"
                 baseColumnNames="SOURCE_ID"
                 referencedTableName="UNOWNED_SYNTHETIC_ONE_TO_ONE_SOURCE"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-43-UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET_FK_SOURCE">
+        <addForeignKeyConstraint
+                constraintName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET_FK_SOURCE"
+                baseTableName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET"
+                baseColumnNames="SOURCE_ID"
+                referencedTableName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_SOURCE"
                 referencedColumnNames="ID"
         />
     </changeSet>
@@ -1339,15 +1339,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-8-UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_IDX_TARGET">
-        <createIndex
-                indexName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_IDX_TARGET"
-                tableName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE">
-            <column name="TARGET_KEY" />
-        </createIndex>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-indices-10-OWNED_NATURAL_ONE_TO_MANY_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-8-OWNED_NATURAL_ONE_TO_MANY_TARGET_IDX_SOURCE">
         <createIndex
                 indexName="OWNED_NATURAL_ONE_TO_MANY_TARGET_IDX_SOURCE"
                 tableName="OWNED_NATURAL_ONE_TO_MANY_TARGET">
@@ -1355,7 +1347,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-12-OWNED_NATURAL_ONE_TO_ONE_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-10-OWNED_NATURAL_ONE_TO_ONE_TARGET_IDX_SOURCE">
         <createIndex
                 indexName="OWNED_NATURAL_ONE_TO_ONE_TARGET_IDX_SOURCE"
                 tableName="OWNED_NATURAL_ONE_TO_ONE_TARGET">
@@ -1363,15 +1355,15 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-13-OWNED_NATURAL_ONE_TO_MANY_SELF_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-11-OWNED_NATURAL_SELF_ONE_TO_MANY_NODE_IDX_SOURCE">
         <createIndex
-                indexName="OWNED_NATURAL_ONE_TO_MANY_SELF_IDX_SOURCE"
-                tableName="OWNED_NATURAL_ONE_TO_MANY_SELF">
+                indexName="OWNED_NATURAL_SELF_ONE_TO_MANY_NODE_IDX_SOURCE"
+                tableName="OWNED_NATURAL_SELF_ONE_TO_MANY_NODE">
             <column name="SOURCE_KEY" />
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-15-OWNED_SYNTHETIC_ONE_TO_MANY_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-13-OWNED_SYNTHETIC_ONE_TO_MANY_TARGET_IDX_SOURCE">
         <createIndex
                 indexName="OWNED_SYNTHETIC_ONE_TO_MANY_TARGET_IDX_SOURCE"
                 tableName="OWNED_SYNTHETIC_ONE_TO_MANY_TARGET">
@@ -1379,7 +1371,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-17-OWNED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-15-OWNED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE">
         <createIndex
                 indexName="OWNED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE"
                 tableName="OWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
@@ -1387,15 +1379,15 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-18-OWNED_SYNTHETIC_ONE_TO_MANY_SELF_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-16-OWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE_IDX_SOURCE">
         <createIndex
-                indexName="OWNED_SYNTHETIC_ONE_TO_MANY_SELF_IDX_SOURCE"
-                tableName="OWNED_SYNTHETIC_ONE_TO_MANY_SELF">
+                indexName="OWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE_IDX_SOURCE"
+                tableName="OWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE">
             <column name="SOURCE_ID" />
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-19-VERSIONED_OWNED_SOURCE_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-17-VERSIONED_OWNED_SOURCE_IDX_CREATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_IDX_CREATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE">
@@ -1404,7 +1396,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-19-VERSIONED_OWNED_SOURCE_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-17-VERSIONED_OWNED_SOURCE_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_IDX_LAST_UPDATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE">
@@ -1413,7 +1405,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-21-VERSIONED_OWNED_ONE_TO_MANY_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-19-VERSIONED_OWNED_ONE_TO_MANY_TARGET_IDX_SOURCE">
         <createIndex
                 indexName="VERSIONED_OWNED_ONE_TO_MANY_TARGET_IDX_SOURCE"
                 tableName="VERSIONED_OWNED_ONE_TO_MANY_TARGET">
@@ -1422,7 +1414,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-23-VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD_IDX_ITEM">
+    <changeSet author="Klass" id="initial-indices-21-VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD_IDX_ITEM">
         <createIndex
                 indexName="VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD_IDX_ITEM"
                 tableName="VERSIONED_OWNED_ONE_TO_MANY_GRANDCHILD">
@@ -1432,7 +1424,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-26-COMPOSITE_KEY_REFERENCE_SOURCE_IDX_TARGET">
+    <changeSet author="Klass" id="initial-indices-24-COMPOSITE_KEY_REFERENCE_SOURCE_IDX_TARGET">
         <createIndex
                 indexName="COMPOSITE_KEY_REFERENCE_SOURCE_IDX_TARGET"
                 tableName="COMPOSITE_KEY_REFERENCE_SOURCE">
@@ -1441,7 +1433,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-27-COMPOSITE_KEY_REFERENCE_MAPPING_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-25-COMPOSITE_KEY_REFERENCE_MAPPING_IDX_SOURCE">
         <createIndex
                 indexName="COMPOSITE_KEY_REFERENCE_MAPPING_IDX_SOURCE"
                 tableName="COMPOSITE_KEY_REFERENCE_MAPPING">
@@ -1450,7 +1442,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-27-COMPOSITE_KEY_REFERENCE_MAPPING_IDX_TARGET">
+    <changeSet author="Klass" id="initial-indices-25-COMPOSITE_KEY_REFERENCE_MAPPING_IDX_TARGET">
         <createIndex
                 indexName="COMPOSITE_KEY_REFERENCE_MAPPING_IDX_TARGET"
                 tableName="COMPOSITE_KEY_REFERENCE_MAPPING">
@@ -1460,7 +1452,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-30-FINAL_REFERENCE_KEY_TARGET_IDX_CATEGORY">
+    <changeSet author="Klass" id="initial-indices-28-FINAL_REFERENCE_KEY_TARGET_IDX_CATEGORY">
         <createIndex
                 indexName="FINAL_REFERENCE_KEY_TARGET_IDX_CATEGORY"
                 tableName="FINAL_REFERENCE_KEY_TARGET">
@@ -1468,55 +1460,55 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-32-SHARED_NATURAL_MANY_TO_ONE_SOURCE_IDX_TARGET">
+    <changeSet author="Klass" id="initial-indices-30-UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_IDX_TARGET">
         <createIndex
-                indexName="SHARED_NATURAL_MANY_TO_ONE_SOURCE_IDX_TARGET"
-                tableName="SHARED_NATURAL_MANY_TO_ONE_SOURCE">
+                indexName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_IDX_TARGET"
+                tableName="UNOWNED_NATURAL_MANY_TO_ONE_SOURCE">
             <column name="TARGET_KEY" />
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-34-SHARED_NATURAL_ONE_TO_MANY_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-32-UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_IDX_TARGET">
         <createIndex
-                indexName="SHARED_NATURAL_ONE_TO_MANY_TARGET_IDX_SOURCE"
-                tableName="SHARED_NATURAL_ONE_TO_MANY_TARGET">
+                indexName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_IDX_TARGET"
+                tableName="UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE">
+            <column name="TARGET_KEY" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-34-UNOWNED_NATURAL_ONE_TO_MANY_TARGET_IDX_SOURCE">
+        <createIndex
+                indexName="UNOWNED_NATURAL_ONE_TO_MANY_TARGET_IDX_SOURCE"
+                tableName="UNOWNED_NATURAL_ONE_TO_MANY_TARGET">
             <column name="SOURCE_KEY" />
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-36-SHARED_NATURAL_ONE_TO_ONE_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-36-UNOWNED_NATURAL_ONE_TO_ONE_TARGET_IDX_SOURCE">
         <createIndex
-                indexName="SHARED_NATURAL_ONE_TO_ONE_TARGET_IDX_SOURCE"
-                tableName="SHARED_NATURAL_ONE_TO_ONE_TARGET">
+                indexName="UNOWNED_NATURAL_ONE_TO_ONE_TARGET_IDX_SOURCE"
+                tableName="UNOWNED_NATURAL_ONE_TO_ONE_TARGET">
             <column name="SOURCE_KEY" />
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-37-SHARED_NATURAL_ONE_TO_MANY_SELF_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-37-UNOWNED_NATURAL_SELF_ONE_TO_MANY_NODE_IDX_SOURCE">
         <createIndex
-                indexName="SHARED_NATURAL_ONE_TO_MANY_SELF_IDX_SOURCE"
-                tableName="SHARED_NATURAL_ONE_TO_MANY_SELF">
+                indexName="UNOWNED_NATURAL_SELF_ONE_TO_MANY_NODE_IDX_SOURCE"
+                tableName="UNOWNED_NATURAL_SELF_ONE_TO_MANY_NODE">
             <column name="SOURCE_KEY" />
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-39-SHARED_SYNTHETIC_ONE_TO_MANY_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-39-UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET_IDX_SOURCE">
         <createIndex
-                indexName="SHARED_SYNTHETIC_ONE_TO_MANY_TARGET_IDX_SOURCE"
-                tableName="SHARED_SYNTHETIC_ONE_TO_MANY_TARGET">
+                indexName="UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET_IDX_SOURCE"
+                tableName="UNOWNED_SYNTHETIC_ONE_TO_MANY_TARGET">
             <column name="SOURCE_ID" />
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-41-SHARED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE">
-        <createIndex
-                indexName="SHARED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE"
-                tableName="SHARED_SYNTHETIC_ONE_TO_ONE_TARGET">
-            <column name="SOURCE_ID" />
-        </createIndex>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-indices-43-UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-41-UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE">
         <createIndex
                 indexName="UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET_IDX_SOURCE"
                 tableName="UNOWNED_SYNTHETIC_ONE_TO_ONE_TARGET">
@@ -1524,10 +1516,18 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-44-SHARED_SYNTHETIC_ONE_TO_MANY_SELF_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-43-UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET_IDX_SOURCE">
         <createIndex
-                indexName="SHARED_SYNTHETIC_ONE_TO_MANY_SELF_IDX_SOURCE"
-                tableName="SHARED_SYNTHETIC_ONE_TO_MANY_SELF">
+                indexName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET_IDX_SOURCE"
+                tableName="UNOWNED_SYNTHETIC_OPTIONAL_ONE_TO_ONE_TARGET">
+            <column name="SOURCE_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-44-UNOWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE_IDX_SOURCE">
+        <createIndex
+                indexName="UNOWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE_IDX_SOURCE"
+                tableName="UNOWNED_SYNTHETIC_SELF_ONE_TO_MANY_NODE">
             <column name="SOURCE_ID" />
         </createIndex>
     </changeSet>

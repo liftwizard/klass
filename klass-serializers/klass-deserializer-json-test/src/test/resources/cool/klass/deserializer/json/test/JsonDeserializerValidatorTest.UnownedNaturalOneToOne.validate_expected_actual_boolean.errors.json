@@ -1,0 +1,9 @@
+[
+	"Error at UnownedNaturalOneToOneSource.key. Expected property with type 'UnownedNaturalOneToOneSource.key: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalOneToOneSource. No such property 'UnownedNaturalOneToOneSource.targetKey' but got true. Expected properties: key, value, target.",
+	"Error at UnownedNaturalOneToOneSource.value. Expected property with type 'UnownedNaturalOneToOneSource.value: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalOneToOneSource.target.key. Expected property with type 'UnownedNaturalOneToOneTarget.key: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalOneToOneSource.target.sourceKey. Expected property with type 'UnownedNaturalOneToOneTarget.sourceKey: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalOneToOneSource.target.value. Expected property with type 'UnownedNaturalOneToOneTarget.value: String' but got 'true' with type 'boolean'.",
+	"Error at UnownedNaturalOneToOneSource.target.sourceKey. Didn't expect to receive value for foreign key property 'UnownedNaturalOneToOneTarget.sourceKey: String' but value was boolean: true."
+]

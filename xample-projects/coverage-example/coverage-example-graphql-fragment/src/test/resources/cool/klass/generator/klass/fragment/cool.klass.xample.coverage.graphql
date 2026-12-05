@@ -117,22 +117,6 @@ fragment FinalPropertiesFragment on FinalProperties
 	data
 }
 
-fragment UnownedNaturalManyToOneTargetFragment on UnownedNaturalManyToOneTarget
-{
-	key
-	value
-}
-
-fragment UnownedNaturalManyToOneSourceFragment on UnownedNaturalManyToOneSource
-{
-	key
-	value
-	target
-	{
-		key
-	}
-}
-
 fragment OwnedNaturalOneToManySourceFragment on OwnedNaturalOneToManySource
 {
 	key
@@ -165,13 +149,13 @@ fragment OwnedNaturalOneToOneTargetFragment on OwnedNaturalOneToOneTarget
 	value
 }
 
-fragment OwnedNaturalOneToManySelfFragment on OwnedNaturalOneToManySelf
+fragment OwnedNaturalSelfOneToManyNodeFragment on OwnedNaturalSelfOneToManyNode
 {
 	key
 	value
-	target
+	targets
 	{
-		...OwnedNaturalOneToManySelfFragment
+		...OwnedNaturalSelfOneToManyNodeFragment
 	}
 	source
 	{
@@ -211,13 +195,13 @@ fragment OwnedSyntheticOneToOneTargetFragment on OwnedSyntheticOneToOneTarget
 	value
 }
 
-fragment OwnedSyntheticOneToManySelfFragment on OwnedSyntheticOneToManySelf
+fragment OwnedSyntheticSelfOneToManyNodeFragment on OwnedSyntheticSelfOneToManyNode
 {
 	id
 	value
-	target
+	targets
 	{
-		...OwnedSyntheticOneToManySelfFragment
+		...OwnedSyntheticSelfOneToManyNodeFragment
 	}
 	source
 	{
@@ -364,13 +348,13 @@ fragment FinalReferenceKeyTargetFragment on FinalReferenceKeyTarget
 	}
 }
 
-fragment SharedNaturalManyToOneTargetFragment on SharedNaturalManyToOneTarget
+fragment UnownedNaturalManyToOneTargetFragment on UnownedNaturalManyToOneTarget
 {
 	key
 	value
 }
 
-fragment SharedNaturalManyToOneSourceFragment on SharedNaturalManyToOneSource
+fragment UnownedNaturalManyToOneSourceFragment on UnownedNaturalManyToOneSource
 {
 	key
 	value
@@ -380,7 +364,23 @@ fragment SharedNaturalManyToOneSourceFragment on SharedNaturalManyToOneSource
 	}
 }
 
-fragment SharedNaturalOneToManySourceFragment on SharedNaturalOneToManySource
+fragment UnownedNaturalOptionalManyToOneTargetFragment on UnownedNaturalOptionalManyToOneTarget
+{
+	key
+	value
+}
+
+fragment UnownedNaturalOptionalManyToOneSourceFragment on UnownedNaturalOptionalManyToOneSource
+{
+	key
+	value
+	target
+	{
+		key
+	}
+}
+
+fragment UnownedNaturalOneToManySourceFragment on UnownedNaturalOneToManySource
 {
 	key
 	value
@@ -390,33 +390,33 @@ fragment SharedNaturalOneToManySourceFragment on SharedNaturalOneToManySource
 	}
 }
 
-fragment SharedNaturalOneToManyTargetFragment on SharedNaturalOneToManyTarget
+fragment UnownedNaturalOneToManyTargetFragment on UnownedNaturalOneToManyTarget
 {
 	key
 	value
 }
 
-fragment SharedNaturalOneToOneSourceFragment on SharedNaturalOneToOneSource
+fragment UnownedNaturalOneToOneSourceFragment on UnownedNaturalOneToOneSource
 {
 	key
 	value
 	target
 	{
-		...SharedNaturalOneToOneTargetFragment
+		...UnownedNaturalOneToOneTargetFragment
 	}
 }
 
-fragment SharedNaturalOneToOneTargetFragment on SharedNaturalOneToOneTarget
+fragment UnownedNaturalOneToOneTargetFragment on UnownedNaturalOneToOneTarget
 {
 	key
 	value
 }
 
-fragment SharedNaturalOneToManySelfFragment on SharedNaturalOneToManySelf
+fragment UnownedNaturalSelfOneToManyNodeFragment on UnownedNaturalSelfOneToManyNode
 {
 	key
 	value
-	target
+	targets
 	{
 		key
 	}
@@ -426,7 +426,7 @@ fragment SharedNaturalOneToManySelfFragment on SharedNaturalOneToManySelf
 	}
 }
 
-fragment SharedSyntheticOneToManySourceFragment on SharedSyntheticOneToManySource
+fragment UnownedSyntheticOneToManySourceFragment on UnownedSyntheticOneToManySource
 {
 	id
 	value
@@ -436,23 +436,7 @@ fragment SharedSyntheticOneToManySourceFragment on SharedSyntheticOneToManySourc
 	}
 }
 
-fragment SharedSyntheticOneToManyTargetFragment on SharedSyntheticOneToManyTarget
-{
-	id
-	value
-}
-
-fragment SharedSyntheticOneToOneSourceFragment on SharedSyntheticOneToOneSource
-{
-	id
-	value
-	target
-	{
-		...SharedSyntheticOneToOneTargetFragment
-	}
-}
-
-fragment SharedSyntheticOneToOneTargetFragment on SharedSyntheticOneToOneTarget
+fragment UnownedSyntheticOneToManyTargetFragment on UnownedSyntheticOneToManyTarget
 {
 	id
 	value
@@ -464,7 +448,7 @@ fragment UnownedSyntheticOneToOneSourceFragment on UnownedSyntheticOneToOneSourc
 	value
 	target
 	{
-		id
+		...UnownedSyntheticOneToOneTargetFragment
 	}
 }
 
@@ -474,11 +458,27 @@ fragment UnownedSyntheticOneToOneTargetFragment on UnownedSyntheticOneToOneTarge
 	value
 }
 
-fragment SharedSyntheticOneToManySelfFragment on SharedSyntheticOneToManySelf
+fragment UnownedSyntheticOptionalOneToOneSourceFragment on UnownedSyntheticOptionalOneToOneSource
 {
 	id
 	value
 	target
+	{
+		id
+	}
+}
+
+fragment UnownedSyntheticOptionalOneToOneTargetFragment on UnownedSyntheticOptionalOneToOneTarget
+{
+	id
+	value
+}
+
+fragment UnownedSyntheticSelfOneToManyNodeFragment on UnownedSyntheticSelfOneToManyNode
+{
+	id
+	value
+	targets
 	{
 		id
 	}
