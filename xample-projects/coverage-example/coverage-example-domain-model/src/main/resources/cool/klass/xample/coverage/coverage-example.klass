@@ -523,6 +523,31 @@ association OwnedNaturalOneToOne
     relationship this.key == OwnedNaturalOneToOneTarget.sourceKey
 }
 
+projection OwnedNaturalOneToOneTargetProjection on OwnedNaturalOneToOneTarget
+{
+    key  : "OwnedNaturalOneToOneTarget key",
+    value: "OwnedNaturalOneToOneTarget value",
+}
+
+projection OwnedNaturalOneToOneSourceProjection on OwnedNaturalOneToOneSource
+{
+    key   : "OwnedNaturalOneToOneSource key",
+    value : "OwnedNaturalOneToOneSource value",
+    target: OwnedNaturalOneToOneTargetProjection,
+}
+
+service OwnedNaturalOneToOneSourceResource on OwnedNaturalOneToOneSource
+{
+    /ownedNaturalOneToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OwnedNaturalOneToOneSourceProjection;
+        }
+}
+
+// TODO: Sample data never links one node to another, so the self association is always read empty.
 class OwnedNaturalSelfOneToManyNode
 {
     key: String key;
@@ -536,6 +561,35 @@ association OwnedNaturalSelfOneToMany
     targets: OwnedNaturalSelfOneToManyNode[0..*] owned;
 
     relationship this.key == OwnedNaturalSelfOneToManyNode.sourceKey
+}
+
+projection OwnedNaturalSelfOneToManyNodeWithoutSourceProjection on OwnedNaturalSelfOneToManyNode
+{
+    key    : "OwnedNaturalSelfOneToManyNode key",
+    value  : "OwnedNaturalSelfOneToManyNode value",
+    targets: OwnedNaturalSelfOneToManyNodeWithoutSourceProjection,
+}
+
+projection OwnedNaturalSelfOneToManyNodeProjection on OwnedNaturalSelfOneToManyNode
+{
+    key    : "OwnedNaturalSelfOneToManyNode key",
+    value  : "OwnedNaturalSelfOneToManyNode value",
+    targets: OwnedNaturalSelfOneToManyNodeWithoutSourceProjection,
+    source :
+    {
+        key: "OwnedNaturalSelfOneToManyNode key",
+    },
+}
+
+service OwnedNaturalSelfOneToManyNodeResource on OwnedNaturalSelfOneToManyNode
+{
+    /ownedNaturalSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OwnedNaturalSelfOneToManyNodeProjection;
+        }
 }
 
 class OwnedSyntheticOneToManySource
@@ -557,6 +611,30 @@ association OwnedSyntheticOneToMany
     targets: OwnedSyntheticOneToManyTarget[1..*] owned;
 
     relationship this.id == OwnedSyntheticOneToManyTarget.sourceId
+}
+
+projection OwnedSyntheticOneToManyTargetProjection on OwnedSyntheticOneToManyTarget
+{
+    id   : "OwnedSyntheticOneToManyTarget id",
+    value: "OwnedSyntheticOneToManyTarget value",
+}
+
+projection OwnedSyntheticOneToManySourceProjection on OwnedSyntheticOneToManySource
+{
+    id     : "OwnedSyntheticOneToManySource id",
+    value  : "OwnedSyntheticOneToManySource value",
+    targets: OwnedSyntheticOneToManyTargetProjection,
+}
+
+service OwnedSyntheticOneToManySourceResource on OwnedSyntheticOneToManySource
+{
+    /ownedSyntheticOneToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OwnedSyntheticOneToManySourceProjection;
+        }
 }
 
 class OwnedSyntheticOneToOneSource
@@ -615,6 +693,7 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
         }
 }
 
+// TODO: Sample data never links one node to another, so the self association is always read empty.
 class OwnedSyntheticSelfOneToManyNode
 {
     id: Long id key;
@@ -628,6 +707,35 @@ association OwnedSyntheticSelfOneToMany
     targets: OwnedSyntheticSelfOneToManyNode[0..*] owned;
 
     relationship this.id == OwnedSyntheticSelfOneToManyNode.sourceId
+}
+
+projection OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection on OwnedSyntheticSelfOneToManyNode
+{
+    id     : "OwnedSyntheticSelfOneToManyNode id",
+    value  : "OwnedSyntheticSelfOneToManyNode value",
+    targets: OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
+}
+
+projection OwnedSyntheticSelfOneToManyNodeProjection on OwnedSyntheticSelfOneToManyNode
+{
+    id     : "OwnedSyntheticSelfOneToManyNode id",
+    value  : "OwnedSyntheticSelfOneToManyNode value",
+    targets: OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
+    source :
+    {
+        id: "OwnedSyntheticSelfOneToManyNode id",
+    },
+}
+
+service OwnedSyntheticSelfOneToManyNodeResource on OwnedSyntheticSelfOneToManyNode
+{
+    /ownedSyntheticSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OwnedSyntheticSelfOneToManyNodeProjection;
+        }
 }
 
 // A versioned owner whose owned children bump its version when they change.
@@ -914,8 +1022,25 @@ association UnownedNaturalManyToOne
     relationship this.targetKey == UnownedNaturalManyToOneTarget.key
 }
 
+projection UnownedNaturalManyToOneSourceProjection on UnownedNaturalManyToOneSource
+{
+    key   : "UnownedNaturalManyToOneSource key",
+    value : "UnownedNaturalManyToOneSource value",
+    target:
+    {
+        key: "UnownedNaturalManyToOneTarget key",
+    },
+}
+
 service UnownedNaturalManyToOneSourceResource on UnownedNaturalManyToOneSource
 {
+    /unownedNaturalManyToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedNaturalManyToOneSourceProjection;
+        }
     /unownedNaturalManyToOneSource/{key: String[1..1]}
         DELETE
         {
@@ -993,6 +1118,27 @@ association UnownedNaturalOneToMany
     relationship this.key == UnownedNaturalOneToManyTarget.sourceKey
 }
 
+projection UnownedNaturalOneToManySourceProjection on UnownedNaturalOneToManySource
+{
+    key    : "UnownedNaturalOneToManySource key",
+    value  : "UnownedNaturalOneToManySource value",
+    targets:
+    {
+        key: "UnownedNaturalOneToManyTarget key",
+    },
+}
+
+service UnownedNaturalOneToManySourceResource on UnownedNaturalOneToManySource
+{
+    /unownedNaturalOneToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedNaturalOneToManySourceProjection;
+        }
+}
+
 service UnownedNaturalOneToManyTargetResource on UnownedNaturalOneToManyTarget
 {
     /unownedNaturalOneToManyTarget/{key: String[1..1]}
@@ -1024,6 +1170,31 @@ association UnownedNaturalOneToOne
     relationship this.key == UnownedNaturalOneToOneTarget.sourceKey
 }
 
+projection UnownedNaturalOneToOneTargetProjection on UnownedNaturalOneToOneTarget
+{
+    key  : "UnownedNaturalOneToOneTarget key",
+    value: "UnownedNaturalOneToOneTarget value",
+}
+
+projection UnownedNaturalOneToOneSourceProjection on UnownedNaturalOneToOneSource
+{
+    key   : "UnownedNaturalOneToOneSource key",
+    value : "UnownedNaturalOneToOneSource value",
+    target: UnownedNaturalOneToOneTargetProjection,
+}
+
+service UnownedNaturalOneToOneSourceResource on UnownedNaturalOneToOneSource
+{
+    /unownedNaturalOneToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedNaturalOneToOneSourceProjection;
+        }
+}
+
+// TODO: Sample data never links one node to another, so the self association is always read empty.
 class UnownedNaturalSelfOneToManyNode
 {
     key: String key;
@@ -1041,12 +1212,27 @@ association UnownedNaturalSelfOneToMany
 
 projection UnownedNaturalSelfOneToManyNodeProjection on UnownedNaturalSelfOneToManyNode
 {
-    key  : "UnownedNaturalSelfOneToManyNode key",
-    value: "UnownedNaturalSelfOneToManyNode value",
+    key    : "UnownedNaturalSelfOneToManyNode key",
+    value  : "UnownedNaturalSelfOneToManyNode value",
+    targets:
+    {
+        key: "UnownedNaturalSelfOneToManyNode key",
+    },
+    source :
+    {
+        key: "UnownedNaturalSelfOneToManyNode key",
+    },
 }
 
 service UnownedNaturalSelfOneToManyNodeResource on UnownedNaturalSelfOneToManyNode
 {
+    /unownedNaturalSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedNaturalSelfOneToManyNodeProjection;
+        }
     /unownedNaturalSelfOneToManyNode/{key: String[1..1]}
         DELETE
         {
@@ -1083,6 +1269,27 @@ association UnownedSyntheticOneToMany
     relationship this.id == UnownedSyntheticOneToManyTarget.sourceId
 }
 
+projection UnownedSyntheticOneToManySourceProjection on UnownedSyntheticOneToManySource
+{
+    id     : "UnownedSyntheticOneToManySource id",
+    value  : "UnownedSyntheticOneToManySource value",
+    targets:
+    {
+        id: "UnownedSyntheticOneToManyTarget id",
+    },
+}
+
+service UnownedSyntheticOneToManySourceResource on UnownedSyntheticOneToManySource
+{
+    /unownedSyntheticOneToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedSyntheticOneToManySourceProjection;
+        }
+}
+
 service UnownedSyntheticOneToManyTargetResource on UnownedSyntheticOneToManyTarget
 {
     /unownedSyntheticOneToManyTarget/{id: Long[1..1]}
@@ -1114,6 +1321,30 @@ association UnownedSyntheticOneToOne
     relationship this.id == UnownedSyntheticOneToOneTarget.sourceId
 }
 
+projection UnownedSyntheticOneToOneTargetProjection on UnownedSyntheticOneToOneTarget
+{
+    id   : "UnownedSyntheticOneToOneTarget id",
+    value: "UnownedSyntheticOneToOneTarget value",
+}
+
+projection UnownedSyntheticOneToOneSourceProjection on UnownedSyntheticOneToOneSource
+{
+    id    : "UnownedSyntheticOneToOneSource id",
+    value : "UnownedSyntheticOneToOneSource value",
+    target: UnownedSyntheticOneToOneTargetProjection,
+}
+
+service UnownedSyntheticOneToOneSourceResource on UnownedSyntheticOneToOneSource
+{
+    /unownedSyntheticOneToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedSyntheticOneToOneSourceProjection;
+        }
+}
+
 class UnownedSyntheticOptionalOneToOneSource
 {
     id: Long id key;
@@ -1136,6 +1367,28 @@ association UnownedSyntheticOptionalOneToOne
     relationship this.id == UnownedSyntheticOptionalOneToOneTarget.sourceId
 }
 
+projection UnownedSyntheticOptionalOneToOneSourceProjection on UnownedSyntheticOptionalOneToOneSource
+{
+    id    : "UnownedSyntheticOptionalOneToOneSource id",
+    value : "UnownedSyntheticOptionalOneToOneSource value",
+    target:
+    {
+        id: "UnownedSyntheticOptionalOneToOneTarget id",
+    },
+}
+
+service UnownedSyntheticOptionalOneToOneSourceResource on UnownedSyntheticOptionalOneToOneSource
+{
+    /unownedSyntheticOptionalOneToOneSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedSyntheticOptionalOneToOneSourceProjection;
+        }
+}
+
+// TODO: Sample data never links one node to another, so the self association is always read empty.
 class UnownedSyntheticSelfOneToManyNode
 {
     id: Long id key;
@@ -1151,8 +1404,29 @@ association UnownedSyntheticSelfOneToMany
     relationship this.id == UnownedSyntheticSelfOneToManyNode.sourceId
 }
 
+projection UnownedSyntheticSelfOneToManyNodeProjection on UnownedSyntheticSelfOneToManyNode
+{
+    id     : "UnownedSyntheticSelfOneToManyNode id",
+    value  : "UnownedSyntheticSelfOneToManyNode value",
+    targets:
+    {
+        id: "UnownedSyntheticSelfOneToManyNode id",
+    },
+    source :
+    {
+        id: "UnownedSyntheticSelfOneToManyNode id",
+    },
+}
+
 service UnownedSyntheticSelfOneToManyNodeResource on UnownedSyntheticSelfOneToManyNode
 {
+    /unownedSyntheticSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedSyntheticSelfOneToManyNodeProjection;
+        }
     /unownedSyntheticSelfOneToManyNode/{id: Long[1..1]}
         DELETE
         {
