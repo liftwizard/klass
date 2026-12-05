@@ -31,6 +31,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.OperationMode;
+import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
@@ -543,7 +545,8 @@ public class IncomingUpdateDataModelValidator
 				Object childPersistentInstance = this.dataStore.getToOne(this.persistentInstance, associationEnd);
 				if (childPersistentInstance == null)
 				{
-					// TODO: This is a workaround for a bug and should be revisited to see if it still applies in the happy path. The bug started with an association between Owner[1..1] and Details[1..1] owned. The database wound up corrupted with no row or Details. Here we're trying to validate the incoming Details json against the childPersistentInstance which is null. It's possible that this situation comes up with a nullable Details object as well.
+					// The child does not exist yet, so the update creates it
+					this.reportsErrorsForNewChild(associationEnd, childObjectNode);
 					return;
 				}
 				this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
@@ -594,7 +597,7 @@ public class IncomingUpdateDataModelValidator
 				Optional<ImmutableList<Object>> optionalKeysFromJsonNode = incomingKeys.get(index);
 				if (optionalKeysFromJsonNode.isEmpty())
 				{
-					// The child's id is inferred on insert
+					// The child's id is inferred on insert, and RequiredPropertiesValidator already validated it as a creation
 					continue;
 				}
 
@@ -619,6 +622,11 @@ public class IncomingUpdateDataModelValidator
 				Object childPersistentInstance = persistentChildInstancesByKey.get(keysFromJsonNode);
 				if (childPersistentInstance == null)
 				{
+					if (this.reportsErrorsForNewChild(associationEnd, childObjectNode))
+					{
+						continue;
+					}
+
 					// recurse in create mode
 					var validator = new IncomingCreateDataModelValidator(
 						this.dataStore,
@@ -644,6 +652,32 @@ public class IncomingUpdateDataModelValidator
 				this.contextStack.pop();
 			}
 		}
+	}
+
+	/**
+	 * Reports what the json of a child that does not exist yet lacks to be created, and returns whether it reported anything.
+	 * RequiredPropertiesValidator validated the child as part of an update, which a patch lets leave out required values, because only the data store shows that the child is new.
+	 * It runs here a second time, as a creation, and only its errors are kept, because it already reported the warnings.
+	 */
+	private boolean reportsErrorsForNewChild(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ObjectNode childObjectNode
+	)
+	{
+		int errorCountBefore = this.errors.size();
+
+		var validator = new RequiredPropertiesValidator(
+			this.contextStack.withoutWarnings(),
+			associationEnd.getType(),
+			childObjectNode,
+			OperationMode.CREATE,
+			Optional.of(associationEnd),
+			false,
+			true
+		);
+		validator.validate();
+
+		return this.errors.size() > errorCountBefore;
 	}
 
 	public void handleToOneOutsideProjection(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)

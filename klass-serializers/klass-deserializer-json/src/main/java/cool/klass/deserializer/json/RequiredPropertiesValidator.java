@@ -720,9 +720,38 @@ public class RequiredPropertiesValidator
 		this.contextStack.addError(error);
 	}
 
+	/**
+	 * Returns whether a replace or a patch has to create this child of an owned to-many association end.
+	 * A child whose json has none of its keys cannot be an existing child, so it is validated as a creation.
+	 * A child whose json has a key is new only if the data store has no child with that key, which IncomingUpdateDataModelValidator finds out later.
+	 */
+	private boolean isNewOwnedChild(@Nonnull AssociationEnd associationEnd, @Nonnull ObjectNode objectNode)
+	{
+		if (this.operationMode != OperationMode.REPLACE && this.operationMode != OperationMode.PATCH)
+		{
+			return false;
+		}
+
+		if (!associationEnd.getMultiplicity().isToMany())
+		{
+			return false;
+		}
+
+		return associationEnd
+			.getType()
+			.getKeyProperties()
+			.allSatisfy(
+				(keyProperty) ->
+					keyProperty.getKeysMatchingThisForeignKey().isEmpty() &&
+					JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, objectNode)
+			);
+	}
+
 	protected void handleOwnedAssociationEnd(@Nonnull AssociationEnd associationEnd, @Nonnull ObjectNode objectNode)
 	{
-		OperationMode nextMode = this.getNextMode(this.operationMode, associationEnd);
+		OperationMode nextMode = this.isNewOwnedChild(associationEnd, objectNode) ?
+			OperationMode.CREATE :
+			this.getNextMode(this.operationMode, associationEnd);
 
 		if (associationEnd.isVersion())
 		{

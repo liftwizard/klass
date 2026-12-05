@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.stack.MutableStack;
@@ -28,7 +29,7 @@ import org.eclipse.collections.api.stack.MutableStack;
 public class ContextStack
 {
 	@Nonnull
-	private final MutableStack<ContextNode> delegate = Stacks.mutable.empty();
+	private final MutableStack<ContextNode> delegate;
 
 	@Nonnull
 	private final MutableList<String> errors;
@@ -38,8 +39,28 @@ public class ContextStack
 
 	public ContextStack(@Nonnull MutableList<String> errors, @Nullable MutableList<String> warnings)
 	{
+		this(Stacks.mutable.empty(), errors, warnings);
+	}
+
+	private ContextStack(
+		@Nonnull MutableStack<ContextNode> delegate,
+		@Nonnull MutableList<String> errors,
+		@Nullable MutableList<String> warnings
+	)
+	{
+		this.delegate = Objects.requireNonNull(delegate);
 		this.errors = Objects.requireNonNull(errors);
 		this.warnings = warnings;
+	}
+
+	/**
+	 * Returns a stack that shares the context and the errors of this stack, and drops the warnings added to it.
+	 * A validator that runs a second time over json that was already validated uses it, so that no warning is reported twice.
+	 */
+	@Nonnull
+	public ContextStack withoutWarnings()
+	{
+		return new ContextStack(this.delegate, this.errors, Lists.mutable.empty());
 	}
 
 	public void push(@Nonnull ContextNode contextNode)
