@@ -286,6 +286,15 @@ public class IncomingCreateDataModelValidator
 		@Nonnull ObjectNode parentJsonNode
 	)
 	{
+		if (childJsonNode.isMissingNode() || childJsonNode.isNull())
+		{
+			if (associationEnd.isRequired())
+			{
+				throw this.getMissingAssociationEndAssertion(associationEnd, childJsonNode);
+			}
+			return;
+		}
+
 		this.handleReferenceOutsideProjection(associationEnd, childJsonNode, parentJsonNode, associationEnd.getName());
 	}
 
@@ -608,8 +617,9 @@ public class IncomingCreateDataModelValidator
 	)
 	{
 		String error = String.format(
-			"Error at %s. Expected value for required owned association end '%s' but value was %s. %s must run first, and its errors must stop the request.",
+			"Error at %s. Expected value for required %s association end '%s' but value was %s. %s must run first, and its errors must stop the request.",
 			this.getContextString(),
+			associationEnd.isOwned() ? "owned" : "unowned",
 			associationEnd,
 			childJsonNode.isNull() ? "null" : "missing",
 			RequiredPropertiesValidator.class.getCanonicalName()
