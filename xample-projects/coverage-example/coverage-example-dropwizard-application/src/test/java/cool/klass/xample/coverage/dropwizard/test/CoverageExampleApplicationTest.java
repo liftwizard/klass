@@ -117,11 +117,9 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
 		this.inheritedPropertiesFirstSubclassWrites();
-		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", Status.NO_CONTENT);
-		// TODO: The second patch sets optionalString to null, though its body leaves optionalString out.
-		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", Status.NO_CONTENT);
-		// TODO: A patch that leaves out a required property fails, because the writer sets every property the body leaves out to null.
-		this.patch("propertiesRequired.patchFirst", "propertiesRequired/1", Status.INTERNAL_SERVER_ERROR);
+		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
+		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
+		this.patch("propertiesRequired.patchFirst", "propertiesRequired/1");
 	}
 
 	private void swaggerSpecIsServed()
@@ -456,7 +454,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties");
 	}
 
-	private void patch(String testName, String path, Status expectedStatus)
+	private void patch(String testName, String path)
 	{
 		Response response = this.getClient(testName)
 			.target("http://localhost:{port}/api/" + path)
@@ -464,7 +462,7 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation User userId 1")
 			.method("PATCH", Entity.json(this.slurp(testName + ".json5")));
-		assertEquals(expectedStatus.getStatusCode(), response.getStatus());
+		this.assertEmptyResponse(Status.NO_CONTENT, response);
 
 		this.assertUrlReturns(testName + "2", path);
 	}

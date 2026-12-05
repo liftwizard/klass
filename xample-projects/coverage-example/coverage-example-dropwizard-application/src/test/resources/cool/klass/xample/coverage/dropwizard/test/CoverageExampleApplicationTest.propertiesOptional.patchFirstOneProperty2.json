@@ -3,7 +3,7 @@
 	"systemFrom": "2001-05-18T23:59:59Z",
 	"systemTo": null,
 	"createdOn": "1999-12-31T23:59:00Z",
-	"optionalString": null,
+	"optionalString": "PropertiesOptional optionalString patched",
 	"optionalInteger": 4,
 	"optionalLong": null,
 	"optionalDouble": null,
