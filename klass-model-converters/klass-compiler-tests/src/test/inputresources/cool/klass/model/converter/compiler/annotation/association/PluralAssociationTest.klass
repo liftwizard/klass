@@ -16,3 +16,28 @@ association ParentHasChildren
     parent: Parent[1..1];
     child: Child[0..*];
 }
+
+class Target
+{
+    key: String key;
+    sourceKey: String? private;
+}
+
+class Source
+{
+    key: String key;
+    targetKey: String private;
+}
+
+// TODO: Compiler error. The Reladomo list class names the getter of a to-one end by its plural, so 'target' and 'targets' both become getTargets() on SourceList, and 'source' and 'sources' both become getSources() on TargetList.
+association SourceHasTarget
+{
+    sources: Source[0..*];
+    target: Target[1..1];
+}
+
+association SourceHasTargets
+{
+    source: Source[0..1];
+    targets: Target[0..*];
+}
