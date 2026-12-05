@@ -95,6 +95,10 @@ class CoverageExampleApplicationTest
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
 		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals");
 		this.assertUrlReturns("filteredSource.get", "filteredSource");
+		this.assertUrlReturns("sharedForeignKeySameClassSource.get", "sharedForeignKeySameClassSource");
+		this.assertUrlReturns("sharedForeignKeyTwoClassesSource.get", "sharedForeignKeyTwoClassesSource");
+		this.assertUrlReturns("sharedForeignKeyTwoSelf.get", "sharedForeignKeyTwoSelf");
+		this.assertUrlReturns("sharedForeignKeySelfAndOther.get", "sharedForeignKeySelfAndOther");
 	}
 
 	private void swaggerSpecIsServed()

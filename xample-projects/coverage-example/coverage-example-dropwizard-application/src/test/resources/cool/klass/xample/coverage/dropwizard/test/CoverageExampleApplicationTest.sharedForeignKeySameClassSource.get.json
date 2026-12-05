@@ -1,0 +1,32 @@
+[
+	{
+		"id": 1,
+		"targetId": 1,
+		"value": "SharedForeignKeySameClassSource value 1 ☝",
+		"firstTarget":
+		{
+			"id": 1,
+			"value": "SharedForeignKeyTarget value 1 ☝"
+		},
+		"secondTarget":
+		{
+			"id": 1,
+			"value": "SharedForeignKeyTarget value 1 ☝"
+		}
+	},
+	{
+		"id": 2,
+		"targetId": 2,
+		"value": "SharedForeignKeySameClassSource value 2 ✌",
+		"firstTarget":
+		{
+			"id": 2,
+			"value": "SharedForeignKeyTarget value 2 ✌"
+		},
+		"secondTarget":
+		{
+			"id": 2,
+			"value": "SharedForeignKeyTarget value 2 ✌"
+		}
+	}
+]

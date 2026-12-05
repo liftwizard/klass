@@ -1,0 +1,29 @@
+[
+	{
+		"id": 1,
+		"value": "SharedForeignKeySelfAndOther value 1 ☝",
+		"source":
+		{
+			"id": 1,
+			"value": "SharedForeignKeySelfAndOther value 1 ☝"
+		},
+		"targets": [
+			{
+				"id": 1,
+				"value": "SharedForeignKeySelfAndOther value 1 ☝"
+			}
+		],
+		"otherTarget":
+		{
+			"id": 1,
+			"value": "SharedForeignKeyTarget value 1 ☝"
+		}
+	},
+	{
+		"id": 2,
+		"value": "SharedForeignKeySelfAndOther value 2 ✌",
+		"source": null,
+		"targets": [],
+		"otherTarget": null
+	}
+]
