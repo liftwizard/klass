@@ -107,7 +107,7 @@ public abstract class AbstractDataTypePropertyVisitor
 			}
 
 			// The referenced key may itself be a foreign key, so follow the chain to the key whose value is generated from its own name
-			while (this.isForeignKeyToAnotherClass(keyProperty))
+			while (keyProperty.getKeysMatchingThisForeignKey().size() == 1 && keyProperty.isForeignKeyToAnotherClass())
 			{
 				pair = keyProperty.getKeysMatchingThisForeignKey().keyValuesView().getOnly();
 				associationEnd = pair.getOne();
@@ -321,16 +321,6 @@ public abstract class AbstractDataTypePropertyVisitor
 			.getOnly();
 		AssociationEnd associationEnd = pair.getOne();
 		return associationEnd.getType().equals(primitiveProperty.getOwningClassifier());
-	}
-
-	private boolean isForeignKeyToAnotherClass(@Nonnull DataTypeProperty dataTypeProperty)
-	{
-		if (dataTypeProperty.getKeysMatchingThisForeignKey().size() != 1)
-		{
-			return false;
-		}
-		AssociationEnd associationEnd = dataTypeProperty.getKeysMatchingThisForeignKey().keysView().getOnly();
-		return !associationEnd.getType().equals(dataTypeProperty.getOwningClassifier());
 	}
 
 	private LocalDateTime getUniqueLocalDateTime(@Nonnull PrimitiveProperty primitiveProperty)
