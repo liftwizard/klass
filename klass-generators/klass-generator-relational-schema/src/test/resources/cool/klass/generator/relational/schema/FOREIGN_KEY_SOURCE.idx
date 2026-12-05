@@ -1,0 +1,3 @@
+alter table FOREIGN_KEY_SOURCE add constraint FOREIGN_KEY_SOURCE_PK primary key (key);
+create index FOREIGN_KEY_SOURCE_IDX_FIRST_TARGET on FOREIGN_KEY_SOURCE(first_target_key);
+create index FOREIGN_KEY_SOURCE_IDX_SECOND_TARGET on FOREIGN_KEY_SOURCE(second_target_key);
