@@ -96,4 +96,50 @@ public interface ReferenceProperty
 	{
 		return this.getOwningClassifier().equals(this.getType());
 	}
+
+	/**
+	 * Returns the reference that leads from this reference's type back to its owner, which only an association end has.
+	 */
+	@Nonnull
+	default Optional<AssociationEnd> getWayBack()
+	{
+		return Optional.empty();
+	}
+
+	default boolean isOneRequiredToOneOptional()
+	{
+		return false;
+	}
+
+	/**
+	 * Returns whether a generated projection of the owning classifier follows this reference.
+	 */
+	default boolean isIncludedInGeneratedProjection()
+	{
+		return true;
+	}
+
+	/**
+	 * Returns whether a generated projection follows this reference by naming the projection of its type, rather than by projecting its key.
+	 */
+	default boolean isNamedInGeneratedProjection()
+	{
+		return (
+			!this.isPrivate() &&
+			this.isIncludedInGeneratedProjection() &&
+			(this.isOwned() || this.isOneRequiredToOneOptional())
+		);
+	}
+
+	/**
+	 * Returns the reference that the generated projection of this reference's type leaves out when it is reached through this reference.
+	 * That is the way back, when the projection of the type would otherwise follow it.
+	 */
+	@Nonnull
+	default Optional<AssociationEnd> getEndExcludedFromGeneratedProjection()
+	{
+		return this.getWayBack().filter((end) ->
+			this.getType().getGeneratedProjectionReferenceProperties(false).contains(end)
+		);
+	}
 }
