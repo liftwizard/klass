@@ -1,0 +1,6 @@
+[
+	"Error at PropertiesRequired.system. Didn't expect to receive value for temporal range property 'PropertiesRequired.system: TemporalRange?' but value was null.",
+	"Error at PropertiesRequired.createdById. Didn't expect to receive value for audit property 'PropertiesRequired.createdById: String' but value was null.",
+	"Error at PropertiesRequired.lastUpdatedById. Didn't expect to receive value for audit property 'PropertiesRequired.lastUpdatedById: String' but value was null.",
+	"Error at PropertiesRequired. Expected value for version property 'PropertiesRequired.version: PropertiesRequiredVersion[1..1]' but value was null."
+]
