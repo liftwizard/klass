@@ -280,6 +280,30 @@ class NullLiteral
 {
 }
 
+class BooleanLiteral
+    extends ExpressionValue
+{
+    value: Boolean;
+}
+
+class IntegerLiteral
+    extends ExpressionValue
+{
+    value: Long;
+}
+
+class FloatingPointLiteral
+    extends ExpressionValue
+{
+    value: Double;
+}
+
+class StringLiteral
+    extends ExpressionValue
+{
+    value: String maximumLength(8192);
+}
+
 class ParameterReference
     extends ExpressionValue
 {

@@ -88,33 +88,25 @@ public class BootstrapExpressionValueVisitor1
 	@Override
 	public void visitBooleanLiteral(@Nonnull BooleanLiteralValue booleanLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitBooleanLiteral() not implemented yet"
-		);
+		this.addExpressionValue(booleanLiteralValue);
 	}
 
 	@Override
 	public void visitIntegerLiteral(@Nonnull IntegerLiteralValue integerLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitIntegerLiteral() not implemented yet"
-		);
+		this.addExpressionValue(integerLiteralValue);
 	}
 
 	@Override
 	public void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitFloatingPointLiteral() not implemented yet"
-		);
+		this.addExpressionValue(floatingPointLiteralValue);
 	}
 
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitStringLiteral() not implemented yet"
-		);
+		this.addExpressionValue(stringLiteralValue);
 	}
 
 	@Override
@@ -134,8 +126,6 @@ public class BootstrapExpressionValueVisitor1
 	@Override
 	public void visitNullLiteral(@Nonnull NullLiteral nullLiteral)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitNullLiteral() not implemented yet"
-		);
+		this.addExpressionValue(nullLiteral);
 	}
 }
