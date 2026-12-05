@@ -352,7 +352,6 @@ class PersistentWriterValidatorTest
 		this.validate(patchOwnedNaturalOneToManySource, "validate_duplicate_keys");
 		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
 		this.validate(patchOwnedNaturalOneToManySource, "validate_only_changed_property");
-		// TODO: A patch that adds an owned child without its required property passes validation.
 		this.validate(patchOwnedNaturalOneToManySource, "validate_new_target_without_value");
 
 		ValidationCase patchOwnedNaturalOneToOneSource = this.patchCase(
@@ -369,7 +368,6 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 2"
 		);
-		// TODO: A patch that adds an owned child without its key or without its required property passes validation.
 		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_key");
 		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_value");
 
@@ -379,7 +377,6 @@ class PersistentWriterValidatorTest
 			"id",
 			1L
 		);
-		// TODO: A patch that adds an owned child with a generated id and without its required property passes validation.
 		this.validate(patchOwnedSyntheticOneToManySource, "validate_new_target_without_value");
 
 		ValidationCase patchPropertiesOptional = this.patchCase(
