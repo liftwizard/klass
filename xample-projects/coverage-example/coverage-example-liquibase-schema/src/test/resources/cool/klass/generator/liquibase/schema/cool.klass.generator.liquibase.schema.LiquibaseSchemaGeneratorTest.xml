@@ -933,7 +933,91 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-51-CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
+    <changeSet author="Klass" id="initial-table-51-SHARED_FOREIGN_KEY_TARGET">
+        <createTable tableName="SHARED_FOREIGN_KEY_TARGET">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_TARGET_PK" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-52-SHARED_FOREIGN_KEY_OTHER_TARGET">
+        <createTable tableName="SHARED_FOREIGN_KEY_OTHER_TARGET">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_OTHER_TARGET_PK" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-53-SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE">
+        <createTable tableName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_PK" />
+            </column>
+
+            <column name="TARGET_ID" type="bigint">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-54-SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE">
+        <createTable tableName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_PK" />
+            </column>
+
+            <column name="TARGET_ID" type="bigint">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-55-SHARED_FOREIGN_KEY_TWO_SELF">
+        <createTable tableName="SHARED_FOREIGN_KEY_TWO_SELF">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_TWO_SELF_PK" />
+            </column>
+
+            <column name="SOURCE_ID" type="bigint" />
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-56-SHARED_FOREIGN_KEY_SELF_AND_OTHER">
+        <createTable tableName="SHARED_FOREIGN_KEY_SELF_AND_OTHER">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_SELF_AND_OTHER_PK" />
+            </column>
+
+            <column name="SOURCE_ID" type="bigint" />
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-57-CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
         <createTable tableName="CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY_PK" />
@@ -941,7 +1025,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-52-CLASS_WITH_DERIVED_PROPERTY">
+    <changeSet author="Klass" id="initial-table-58-CLASS_WITH_DERIVED_PROPERTY">
         <createTable tableName="CLASS_WITH_DERIVED_PROPERTY">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="CLASS_WITH_DERIVED_PROPERTY_PK" />
@@ -953,7 +1037,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-53-USER_VERSION">
+    <changeSet author="Klass" id="initial-table-59-USER_VERSION">
         <createTable tableName="USER_VERSION">
             <column name="USER_ID" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="USER_VERSION_PK" />
@@ -973,7 +1057,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-54-PROPERTIES_REQUIRED_VERSION">
+    <changeSet author="Klass" id="initial-table-60-PROPERTIES_REQUIRED_VERSION">
         <createTable tableName="PROPERTIES_REQUIRED_VERSION">
             <column name="PROPERTIES_REQUIRED_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_REQUIRED_VERSION_PK" />
@@ -1005,7 +1089,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-55-PROPERTIES_OPTIONAL_VERSION">
+    <changeSet author="Klass" id="initial-table-61-PROPERTIES_OPTIONAL_VERSION">
         <createTable tableName="PROPERTIES_OPTIONAL_VERSION">
             <column name="PROPERTIES_OPTIONAL_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_OPTIONAL_VERSION_PK" />
@@ -1037,7 +1121,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-56-EVERY_TYPE_KEY_PROPERTY_VERSION">
+    <changeSet author="Klass" id="initial-table-62-EVERY_TYPE_KEY_PROPERTY_VERSION">
         <createTable tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
             <column name="KEY_STRING" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="EVERY_TYPE_KEY_PROPERTY_VERSION_PK" />
@@ -1097,7 +1181,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-57-VERSIONED_OWNED_SOURCE_VERSION">
+    <changeSet author="Klass" id="initial-table-63-VERSIONED_OWNED_SOURCE_VERSION">
         <createTable tableName="VERSIONED_OWNED_SOURCE_VERSION">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_SOURCE_VERSION_PK" />
@@ -1319,7 +1403,57 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-52-CLASS_WITH_DERIVED_PROPERTY_FK_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
+    <changeSet author="Klass" id="initial-foreign-key-53-SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_FK_FIRST_TARGET">
+        <addForeignKeyConstraint
+                constraintName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_FK_FIRST_TARGET"
+                baseTableName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE"
+                baseColumnNames="TARGET_ID"
+                referencedTableName="SHARED_FOREIGN_KEY_TARGET"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-53-SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_FK_SECOND_TARGET">
+        <addForeignKeyConstraint
+                constraintName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_FK_SECOND_TARGET"
+                baseTableName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE"
+                baseColumnNames="TARGET_ID"
+                referencedTableName="SHARED_FOREIGN_KEY_TARGET"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-54-SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_FK_TARGET">
+        <addForeignKeyConstraint
+                constraintName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_FK_TARGET"
+                baseTableName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE"
+                baseColumnNames="TARGET_ID"
+                referencedTableName="SHARED_FOREIGN_KEY_TARGET"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-54-SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_FK_OTHER_TARGET">
+        <addForeignKeyConstraint
+                constraintName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_FK_OTHER_TARGET"
+                baseTableName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE"
+                baseColumnNames="TARGET_ID"
+                referencedTableName="SHARED_FOREIGN_KEY_OTHER_TARGET"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-56-SHARED_FOREIGN_KEY_SELF_AND_OTHER_FK_OTHER_TARGET">
+        <addForeignKeyConstraint
+                constraintName="SHARED_FOREIGN_KEY_SELF_AND_OTHER_FK_OTHER_TARGET"
+                baseTableName="SHARED_FOREIGN_KEY_SELF_AND_OTHER"
+                baseColumnNames="SOURCE_ID"
+                referencedTableName="SHARED_FOREIGN_KEY_TARGET"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-58-CLASS_WITH_DERIVED_PROPERTY_FK_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
         <addForeignKeyConstraint
                 constraintName="CLASS_WITH_DERIVED_PROPERTY_FK_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY"
                 baseTableName="CLASS_WITH_DERIVED_PROPERTY"
@@ -1608,7 +1742,71 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-52-CLASS_WITH_DERIVED_PROPERTY_IDX_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
+    <changeSet author="Klass" id="initial-indices-53-SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_IDX_FIRST_TARGET">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_IDX_FIRST_TARGET"
+                tableName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE">
+            <column name="TARGET_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-53-SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_IDX_SECOND_TARGET">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE_IDX_SECOND_TARGET"
+                tableName="SHARED_FOREIGN_KEY_SAME_CLASS_SOURCE">
+            <column name="TARGET_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-54-SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_IDX_TARGET">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_IDX_TARGET"
+                tableName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE">
+            <column name="TARGET_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-54-SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_IDX_OTHER_TARGET">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE_IDX_OTHER_TARGET"
+                tableName="SHARED_FOREIGN_KEY_TWO_CLASSES_SOURCE">
+            <column name="TARGET_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-55-SHARED_FOREIGN_KEY_TWO_SELF_IDX_FIRST_SOURCE">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_TWO_SELF_IDX_FIRST_SOURCE"
+                tableName="SHARED_FOREIGN_KEY_TWO_SELF">
+            <column name="SOURCE_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-55-SHARED_FOREIGN_KEY_TWO_SELF_IDX_SECOND_SOURCE">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_TWO_SELF_IDX_SECOND_SOURCE"
+                tableName="SHARED_FOREIGN_KEY_TWO_SELF">
+            <column name="SOURCE_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-56-SHARED_FOREIGN_KEY_SELF_AND_OTHER_IDX_SOURCE">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_SELF_AND_OTHER_IDX_SOURCE"
+                tableName="SHARED_FOREIGN_KEY_SELF_AND_OTHER">
+            <column name="SOURCE_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-56-SHARED_FOREIGN_KEY_SELF_AND_OTHER_IDX_OTHER_TARGET">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_SELF_AND_OTHER_IDX_OTHER_TARGET"
+                tableName="SHARED_FOREIGN_KEY_SELF_AND_OTHER">
+            <column name="SOURCE_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-58-CLASS_WITH_DERIVED_PROPERTY_IDX_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
         <createIndex
                 indexName="CLASS_WITH_DERIVED_PROPERTY_IDX_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY"
                 tableName="CLASS_WITH_DERIVED_PROPERTY">
@@ -1616,7 +1814,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-54-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-60-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1625,7 +1823,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-54-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-60-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1634,7 +1832,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-55-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-61-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1643,7 +1841,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-55-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-61-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1652,7 +1850,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-56-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-62-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1661,7 +1859,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-56-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-62-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1670,7 +1868,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-57-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-63-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">
@@ -1679,7 +1877,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-57-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-63-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">

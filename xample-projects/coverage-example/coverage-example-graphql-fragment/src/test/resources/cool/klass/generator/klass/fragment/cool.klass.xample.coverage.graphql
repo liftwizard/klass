@@ -650,6 +650,86 @@ fragment EdgePointFilteredTargetFragment on EdgePointFilteredTarget
 	value
 }
 
+fragment SharedForeignKeyTargetFragment on SharedForeignKeyTarget
+{
+	id
+	value
+}
+
+fragment SharedForeignKeyOtherTargetFragment on SharedForeignKeyOtherTarget
+{
+	id
+	value
+}
+
+fragment SharedForeignKeySameClassSourceFragment on SharedForeignKeySameClassSource
+{
+	id
+	value
+	firstTarget
+	{
+		id
+	}
+	secondTarget
+	{
+		id
+	}
+}
+
+fragment SharedForeignKeyTwoClassesSourceFragment on SharedForeignKeyTwoClassesSource
+{
+	id
+	value
+	target
+	{
+		id
+	}
+	otherTarget
+	{
+		id
+	}
+}
+
+fragment SharedForeignKeyTwoSelfFragment on SharedForeignKeyTwoSelf
+{
+	id
+	value
+	firstTargets
+	{
+		id
+	}
+	firstSource
+	{
+		id
+	}
+	secondTargets
+	{
+		id
+	}
+	secondSource
+	{
+		id
+	}
+}
+
+fragment SharedForeignKeySelfAndOtherFragment on SharedForeignKeySelfAndOther
+{
+	id
+	value
+	targets
+	{
+		id
+	}
+	source
+	{
+		id
+	}
+	otherTarget
+	{
+		id
+	}
+}
+
 fragment ClassOwningClassWithDerivedPropertyFragment on ClassOwningClassWithDerivedProperty
 {
 	key

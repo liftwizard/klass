@@ -541,6 +541,75 @@ projection EdgePointFilteredTargetProjection on EdgePointFilteredTarget
     value: "EdgePointFilteredTarget value",
 }
 
+projection SharedForeignKeyTargetProjection on SharedForeignKeyTarget
+{
+    id: "SharedForeignKeyTarget id",
+    value: "SharedForeignKeyTarget value",
+}
+
+projection SharedForeignKeyOtherTargetProjection on SharedForeignKeyOtherTarget
+{
+    id: "SharedForeignKeyOtherTarget id",
+    value: "SharedForeignKeyOtherTarget value",
+}
+
+projection SharedForeignKeySameClassSourceProjection on SharedForeignKeySameClassSource
+{
+    id: "SharedForeignKeySameClassSource id",
+    value: "SharedForeignKeySameClassSource value",
+    firstTarget: {
+        id: "SharedForeignKeyTarget id",
+    },
+    secondTarget: {
+        id: "SharedForeignKeyTarget id",
+    },
+}
+
+projection SharedForeignKeyTwoClassesSourceProjection on SharedForeignKeyTwoClassesSource
+{
+    id: "SharedForeignKeyTwoClassesSource id",
+    value: "SharedForeignKeyTwoClassesSource value",
+    target: {
+        id: "SharedForeignKeyTarget id",
+    },
+    otherTarget: {
+        id: "SharedForeignKeyOtherTarget id",
+    },
+}
+
+projection SharedForeignKeyTwoSelfProjection on SharedForeignKeyTwoSelf
+{
+    id: "SharedForeignKeyTwoSelf id",
+    value: "SharedForeignKeyTwoSelf value",
+    firstTargets: {
+        id: "SharedForeignKeyTwoSelf id",
+    },
+    firstSource: {
+        id: "SharedForeignKeyTwoSelf id",
+    },
+    secondTargets: {
+        id: "SharedForeignKeyTwoSelf id",
+    },
+    secondSource: {
+        id: "SharedForeignKeyTwoSelf id",
+    },
+}
+
+projection SharedForeignKeySelfAndOtherProjection on SharedForeignKeySelfAndOther
+{
+    id: "SharedForeignKeySelfAndOther id",
+    value: "SharedForeignKeySelfAndOther value",
+    targets: {
+        id: "SharedForeignKeySelfAndOther id",
+    },
+    source: {
+        id: "SharedForeignKeySelfAndOther id",
+    },
+    otherTarget: {
+        id: "SharedForeignKeyTarget id",
+    },
+}
+
 projection ClassOwningClassWithDerivedPropertyProjection on ClassOwningClassWithDerivedProperty
 {
     key: "ClassOwningClassWithDerivedProperty key",
