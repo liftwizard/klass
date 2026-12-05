@@ -1185,6 +1185,7 @@ public class ServiceResourceGenerator
 				+ "                this.dataStore,\n"
 				+ "                userKlass,\n"
 				+ "                klass,\n"
+				+ "                " + operationMode + ",\n"
 				+ "                mutationContext,\n"
 				+ "                persistentInstance,\n"
 				+ "                " + incomingInstanceParameterName + ",\n"

@@ -57,6 +57,8 @@ public class RequiredPropertiesValidator
 	protected final boolean isRoot;
 	protected final boolean isInProjection;
 
+	private boolean hasErrors;
+
 	public RequiredPropertiesValidator(
 		@Nonnull ContextStack contextStack,
 		@Nonnull Klass klass,
@@ -96,7 +98,10 @@ public class RequiredPropertiesValidator
 		validator.validate();
 	}
 
-	public void validate()
+	/**
+	 * Reports the errors and the warnings of the json, and returns whether it reported no error.
+	 */
+	public boolean validate()
 	{
 		if (this.isRoot)
 		{
@@ -111,6 +116,22 @@ public class RequiredPropertiesValidator
 		{
 			this.handleDataTypeProperties();
 			this.handleAssociationEnds();
+		}
+
+		return !this.hasErrors;
+	}
+
+	private void addError(@Nonnull String error)
+	{
+		this.hasErrors = true;
+		this.contextStack.addError(error);
+	}
+
+	private void validateChild(@Nonnull RequiredPropertiesValidator validator)
+	{
+		if (!validator.validate())
+		{
+			this.hasErrors = true;
 		}
 	}
 
@@ -211,7 +232,7 @@ public class RequiredPropertiesValidator
 					dataTypeProperty.isOptional() ? "?" : "",
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addError(error);
+				this.addError(error);
 			}
 		}
 	}
@@ -270,7 +291,7 @@ public class RequiredPropertiesValidator
 				dataTypeProperty.isOptional() ? "?" : "",
 				jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 			);
-			this.contextStack.addError(error);
+			this.addError(error);
 		}
 	}
 
@@ -341,7 +362,7 @@ public class RequiredPropertiesValidator
 		);
 		switch (severity)
 		{
-			case ERROR -> this.contextStack.addError(annotation);
+			case ERROR -> this.addError(annotation);
 			case WARNING -> this.contextStack.addWarning(annotation);
 			default -> throw new AssertionError("Unexpected value: " + severity);
 		}
@@ -399,7 +420,7 @@ public class RequiredPropertiesValidator
 				property.isOptional() ? "?" : "",
 				jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 			);
-			this.contextStack.addError(error);
+			this.addError(error);
 		}
 	}
 
@@ -426,7 +447,7 @@ public class RequiredPropertiesValidator
 				property.isOptional() ? "?" : "",
 				jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 			);
-			this.contextStack.addError(error);
+			this.addError(error);
 		}
 	}
 
@@ -554,7 +575,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addError(error);
+				this.addError(error);
 				return;
 			}
 		}
@@ -590,7 +611,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addError(error);
+				this.addError(error);
 			}
 			return;
 		}
@@ -610,22 +631,10 @@ public class RequiredPropertiesValidator
 		var contextNode = new ContextNode(associationEnd);
 		this.contextStack.runWithContext(contextNode, () ->
 		{
-			if (!(jsonNode instanceof ObjectNode objectNode))
+			if (jsonNode instanceof ObjectNode objectNode)
 			{
-				return;
+				this.handlePlainAssociationEnd(associationEnd, objectNode);
 			}
-			OperationMode nextMode = this.getNextMode(this.operationMode, associationEnd);
-
-			var validator = new RequiredPropertiesValidator(
-				this.contextStack,
-				associationEnd.getType(),
-				objectNode,
-				nextMode,
-				Optional.of(associationEnd),
-				false,
-				false
-			);
-			validator.validate();
 		});
 	}
 
@@ -650,7 +659,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addError(error);
+				this.addError(error);
 			}
 			return;
 		}
@@ -679,23 +688,10 @@ public class RequiredPropertiesValidator
 			this.contextStack.runWithContext(contextNode, () ->
 			{
 				JsonNode childJsonNode = jsonNode.path(finalIndex);
-				if (!(childJsonNode instanceof ObjectNode))
+				if (childJsonNode instanceof ObjectNode objectNode)
 				{
-					return;
+					this.handlePlainAssociationEnd(associationEnd, objectNode);
 				}
-
-				OperationMode nextMode = this.getNextMode(this.operationMode, associationEnd);
-
-				var validator = new RequiredPropertiesValidator(
-					this.contextStack,
-					associationEnd.getType(),
-					(ObjectNode) childJsonNode,
-					nextMode,
-					Optional.of(associationEnd),
-					false,
-					false
-				);
-				validator.validate();
 			});
 		}
 	}
@@ -717,21 +713,18 @@ public class RequiredPropertiesValidator
 			associationEnd.getMultiplicity().getPrettyName(),
 			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 		);
-		this.contextStack.addError(error);
+		this.addError(error);
 	}
 
 	protected void handleOwnedAssociationEnd(@Nonnull AssociationEnd associationEnd, @Nonnull ObjectNode objectNode)
 	{
-		OperationMode nextMode = this.getNextMode(this.operationMode, associationEnd);
-
 		if (associationEnd.isVersion())
 		{
 			this.handleVersionAssociationEnd(associationEnd);
+			return;
 		}
-		else
-		{
-			this.handlePlainAssociationEnd(associationEnd, objectNode, nextMode);
-		}
+
+		this.handlePlainAssociationEnd(associationEnd, objectNode);
 	}
 
 	protected void handleOwnedAssociationEnd(@Nonnull AssociationEnd associationEnd)
@@ -789,7 +782,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addError(error);
+				this.addError(error);
 				return;
 			}
 		}
@@ -819,17 +812,7 @@ public class RequiredPropertiesValidator
 			{
 				if (jsonNode instanceof ObjectNode objectNode)
 				{
-					OperationMode nextMode = this.getNextMode(this.operationMode, associationEnd);
-					var validator = new RequiredPropertiesValidator(
-						this.contextStack,
-						associationEnd.getType(),
-						objectNode,
-						nextMode,
-						Optional.of(associationEnd),
-						false,
-						this.isInProjection && associationEnd.isOwned()
-					);
-					validator.validate();
+					this.handlePlainAssociationEnd(associationEnd, objectNode);
 				}
 			});
 		}
@@ -866,57 +849,73 @@ public class RequiredPropertiesValidator
 		this.handleAssociationEndOutsideProjection(associationEnd);
 	}
 
-	protected void handlePlainAssociationEnd(
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull ObjectNode objectNode,
-		@Nonnull OperationMode nextMode
-	)
+	protected void handlePlainAssociationEnd(@Nonnull AssociationEnd associationEnd, @Nonnull ObjectNode objectNode)
 	{
-		var validator = new RequiredPropertiesValidator(
-			this.contextStack,
-			associationEnd.getType(),
-			objectNode,
-			nextMode,
-			Optional.of(associationEnd),
-			false,
-			this.isInProjection && associationEnd.isOwned()
-		);
-		validator.validate();
+		this.getNextMode(associationEnd, objectNode).ifPresent((nextMode) ->
+		{
+			var validator = new RequiredPropertiesValidator(
+				this.contextStack,
+				associationEnd.getType(),
+				objectNode,
+				nextMode,
+				Optional.of(associationEnd),
+				false,
+				this.isInProjection && associationEnd.isOwned()
+			);
+			this.validateChild(validator);
+		});
 	}
 
+	/**
+	 * Returns the mode in which to validate the json of an object that an association end leads to, or empty if the mode is not known here.
+	 * An object that is not owned is only referenced.
+	 * A creation creates every owned child.
+	 * A replace or a patch creates an owned to-many child whose json has none of its keys, because such a child cannot exist yet.
+	 * Any other owned child of a replace or a patch is new only if the data store does not have it, so IncomingUpdateDataModelValidator validates it, in the mode that the data store shows.
+	 */
 	@Nonnull
-	protected OperationMode getNextMode(OperationMode operationMode, @Nonnull AssociationEnd associationEnd)
+	protected Optional<OperationMode> getNextMode(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ObjectNode objectNode
+	)
 	{
-		if (operationMode == OperationMode.CREATE && associationEnd.isOwned())
+		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION)
 		{
-			return OperationMode.CREATE;
-		}
-		if (operationMode == OperationMode.REPLACE && associationEnd.isOwned())
-		{
-			return OperationMode.REPLACE;
+			return Optional.of(OperationMode.REFERENCE_OUTSIDE_PROJECTION);
 		}
 
-		if (operationMode == OperationMode.PATCH && associationEnd.isOwned())
-		{
-			return OperationMode.PATCH;
-		}
 		if (
-			(operationMode == OperationMode.CREATE ||
-				operationMode == OperationMode.PATCH ||
-				operationMode == OperationMode.REPLACE) &&
-			!associationEnd.isOwned()
+			this.operationMode != OperationMode.CREATE &&
+			this.operationMode != OperationMode.REPLACE &&
+			this.operationMode != OperationMode.PATCH
 		)
 		{
-			return OperationMode.REFERENCE_OUTSIDE_PROJECTION;
-		}
-		if (operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION)
-		{
-			return OperationMode.REFERENCE_OUTSIDE_PROJECTION;
+			throw new UnsupportedOperationException(
+				this.getClass().getSimpleName() + ".getNextMode() not implemented yet: " + this.operationMode
+			);
 		}
 
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".getNextMode() not implemented yet: " + operationMode
-		);
+		if (!associationEnd.isOwned())
+		{
+			return Optional.of(OperationMode.REFERENCE_OUTSIDE_PROJECTION);
+		}
+
+		if (this.operationMode == OperationMode.CREATE)
+		{
+			return Optional.of(OperationMode.CREATE);
+		}
+
+		boolean hasNoKeys =
+			associationEnd.getMultiplicity().isToMany() &&
+			associationEnd
+				.getType()
+				.getKeyProperties()
+				.allSatisfy(
+					(keyProperty) ->
+						keyProperty.getKeysMatchingThisForeignKey().isEmpty() &&
+						JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, objectNode)
+				);
+		return hasNoKeys ? Optional.of(OperationMode.CREATE) : Optional.empty();
 	}
 
 	protected boolean isBackward(@Nonnull AssociationEnd associationEnd)
