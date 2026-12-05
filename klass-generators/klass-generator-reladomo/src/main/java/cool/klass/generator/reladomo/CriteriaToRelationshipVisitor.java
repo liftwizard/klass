@@ -61,9 +61,12 @@ public class CriteriaToRelationshipVisitor
 	@Override
 	public void visitOr(@Nonnull OrCriteria orCriteria)
 	{
+		// Reladomo binds "and" tighter than "or"
+		this.stringBuilder.append("(");
 		orCriteria.getLeft().visit(this);
 		this.stringBuilder.append(" or ");
 		orCriteria.getRight().visit(this);
+		this.stringBuilder.append(")");
 	}
 
 	@Override
@@ -102,8 +105,9 @@ public class CriteriaToRelationshipVisitor
 	@Override
 	public void visitEdgePoint(@Nonnull EdgePointCriteria edgePointCriteria)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitEdgePoint() not implemented yet"
-		);
+		edgePointCriteria
+			.getMemberExpressionValue()
+			.visit(new ExpressionValueToRelationshipVisitor(this.stringBuilder, this.reverse));
+		this.stringBuilder.append(" equalsEdgePoint");
 	}
 }

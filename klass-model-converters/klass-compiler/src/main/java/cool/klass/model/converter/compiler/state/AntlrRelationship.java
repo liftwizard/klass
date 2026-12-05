@@ -69,7 +69,7 @@ public class AntlrRelationship
 	}
 
 	/**
-	 * Sets each criteria that this relationship cannot use, with its text, as found by the phase that walks the criteria.
+	 * Sets each criteria that this relationship cannot use, with the problem, as found by the phase that walks the criteria.
 	 */
 	public void setUnsupportedCriteria(@Nonnull OrderedMap<CriteriaExpressionContext, String> unsupportedCriteria)
 	{
@@ -110,23 +110,20 @@ public class AntlrRelationship
 
 	private void reportUnsupportedCriteria(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.unsupportedCriteria.forEachKeyValue((offendingContext, unsupportedCriteria) ->
-			this.reportUnsupportedCriteria(compilerAnnotationHolder, offendingContext, unsupportedCriteria)
+		this.unsupportedCriteria.forEachKeyValue((offendingContext, problem) ->
+			this.reportUnsupportedCriteria(compilerAnnotationHolder, offendingContext, problem)
 		);
 	}
 
 	private void reportUnsupportedCriteria(
 		CompilerAnnotationHolder compilerAnnotationHolder,
 		CriteriaExpressionContext offendingContext,
-		String unsupportedCriteria
+		String problem
 	)
 	{
 		compilerAnnotationHolder.add(
 			"ERR_REL_CRT",
-			"Relationship in association '%s' cannot use '%s'.".formatted(
-				this.association.getName(),
-				unsupportedCriteria
-			),
+			"Relationship in association '%s' %s.".formatted(this.association.getName(), problem),
 			this.criteria,
 			offendingContext
 		);

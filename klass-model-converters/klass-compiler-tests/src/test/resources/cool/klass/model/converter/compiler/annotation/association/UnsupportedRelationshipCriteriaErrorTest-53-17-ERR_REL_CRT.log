@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
-[31mError: Relationship in association 'SourceHasEdgePointTargets' cannot use 'equalsEdgePoint'.[m
+[31mError: Relationship in association 'SourceHasEdgePointTargets' needs a join between a property of 'this' and a property of 'EdgePointTarget'.[m
 
 At (UnsupportedRelationshipCriteriaErrorTest.klass:53:18)
 
