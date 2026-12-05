@@ -29,7 +29,7 @@ class Source
     targetKey: String private;
 }
 
-// TODO: Compiler error. The Reladomo list class names the getter of a to-one end by its plural, so 'target' and 'targets' both become getTargets() on SourceList, and 'source' and 'sources' both become getSources() on TargetList.
+// The Reladomo list class names the getter of a to-one end by its plural, so 'target' and 'targets' both become getTargets() on SourceList, and 'source' and 'sources' both become getSources() on TargetList.
 association SourceHasTarget
 {
     sources: Source[0..*];
