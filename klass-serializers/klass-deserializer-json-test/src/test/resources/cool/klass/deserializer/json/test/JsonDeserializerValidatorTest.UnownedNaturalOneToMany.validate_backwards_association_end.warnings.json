@@ -1,0 +1,6 @@
+[
+	"Warning at UnownedNaturalOneToManySource.targets[0].value. Didn't expect to receive value for outside projection property 'UnownedNaturalOneToManyTarget.value: String' but value was string: \"value 1\".",
+	"Warning at UnownedNaturalOneToManySource.targets[0]. Didn't expect to receive value for opposite association end 'UnownedNaturalOneToManyTarget.source: UnownedNaturalOneToManySource[1..1]' but value was object: {\"key\":\"key\",\"value\":\"value\"}.",
+	"Warning at UnownedNaturalOneToManySource.targets[1].value. Didn't expect to receive value for outside projection property 'UnownedNaturalOneToManyTarget.value: String' but value was string: \"value 2\".",
+	"Warning at UnownedNaturalOneToManySource.targets[1]. Didn't expect to receive value for opposite association end 'UnownedNaturalOneToManyTarget.source: UnownedNaturalOneToManySource[1..1]' but value was object: {\"key\":\"key\",\"value\":\"value\"}."
+]

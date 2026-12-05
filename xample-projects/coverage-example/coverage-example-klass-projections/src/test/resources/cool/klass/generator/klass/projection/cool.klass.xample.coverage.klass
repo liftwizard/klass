@@ -100,21 +100,6 @@ projection FinalPropertiesProjection on FinalProperties
     data: "FinalProperties data",
 }
 
-projection UnownedNaturalManyToOneTargetProjection on UnownedNaturalManyToOneTarget
-{
-    key: "UnownedNaturalManyToOneTarget key",
-    value: "UnownedNaturalManyToOneTarget value",
-}
-
-projection UnownedNaturalManyToOneSourceProjection on UnownedNaturalManyToOneSource
-{
-    key: "UnownedNaturalManyToOneSource key",
-    value: "UnownedNaturalManyToOneSource value",
-    target: {
-        key: "UnownedNaturalManyToOneTarget key",
-    },
-}
-
 projection OwnedNaturalOneToManySourceProjection on OwnedNaturalOneToManySource
 {
     key: "OwnedNaturalOneToManySource key",
@@ -153,21 +138,21 @@ projection PrivateKeyOnlyTargetProjection on PrivateKeyOnlyTarget
     },
 }
 
-projection OwnedNaturalOneToManySelfProjection on OwnedNaturalOneToManySelf
+projection OwnedNaturalSelfOneToManyNodeProjection on OwnedNaturalSelfOneToManyNode
 {
-    key: "OwnedNaturalOneToManySelf key",
-    value: "OwnedNaturalOneToManySelf value",
-    target: OwnedNaturalOneToManySelfWithoutSourceProjection,
+    key: "OwnedNaturalSelfOneToManyNode key",
+    value: "OwnedNaturalSelfOneToManyNode value",
+    targets: OwnedNaturalSelfOneToManyNodeWithoutSourceProjection,
     source: {
-        key: "OwnedNaturalOneToManySelf key",
+        key: "OwnedNaturalSelfOneToManyNode key",
     },
 }
 
-projection OwnedNaturalOneToManySelfWithoutSourceProjection on OwnedNaturalOneToManySelf
+projection OwnedNaturalSelfOneToManyNodeWithoutSourceProjection on OwnedNaturalSelfOneToManyNode
 {
-    key: "OwnedNaturalOneToManySelf key",
-    value: "OwnedNaturalOneToManySelf value",
-    target: OwnedNaturalOneToManySelfWithoutSourceProjection,
+    key: "OwnedNaturalSelfOneToManyNode key",
+    value: "OwnedNaturalSelfOneToManyNode value",
+    targets: OwnedNaturalSelfOneToManyNodeWithoutSourceProjection,
 }
 
 projection OwnedSyntheticOneToManySourceProjection on OwnedSyntheticOneToManySource
@@ -196,21 +181,21 @@ projection OwnedSyntheticOneToOneTargetProjection on OwnedSyntheticOneToOneTarge
     value: "OwnedSyntheticOneToOneTarget value",
 }
 
-projection OwnedSyntheticOneToManySelfProjection on OwnedSyntheticOneToManySelf
+projection OwnedSyntheticSelfOneToManyNodeProjection on OwnedSyntheticSelfOneToManyNode
 {
-    id: "OwnedSyntheticOneToManySelf id",
-    value: "OwnedSyntheticOneToManySelf value",
-    target: OwnedSyntheticOneToManySelfWithoutSourceProjection,
+    id: "OwnedSyntheticSelfOneToManyNode id",
+    value: "OwnedSyntheticSelfOneToManyNode value",
+    targets: OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
     source: {
-        id: "OwnedSyntheticOneToManySelf id",
+        id: "OwnedSyntheticSelfOneToManyNode id",
     },
 }
 
-projection OwnedSyntheticOneToManySelfWithoutSourceProjection on OwnedSyntheticOneToManySelf
+projection OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection on OwnedSyntheticSelfOneToManyNode
 {
-    id: "OwnedSyntheticOneToManySelf id",
-    value: "OwnedSyntheticOneToManySelf value",
-    target: OwnedSyntheticOneToManySelfWithoutSourceProjection,
+    id: "OwnedSyntheticSelfOneToManyNode id",
+    value: "OwnedSyntheticSelfOneToManyNode value",
+    targets: OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
 }
 
 projection VersionedOwnedSourceProjection on VersionedOwnedSource
@@ -401,96 +386,96 @@ projection FinalReferenceKeyTargetWithoutSourceProjection on FinalReferenceKeyTa
     },
 }
 
-projection SharedNaturalManyToOneTargetProjection on SharedNaturalManyToOneTarget
+projection UnownedNaturalManyToOneTargetProjection on UnownedNaturalManyToOneTarget
 {
-    key: "SharedNaturalManyToOneTarget key",
-    value: "SharedNaturalManyToOneTarget value",
+    key: "UnownedNaturalManyToOneTarget key",
+    value: "UnownedNaturalManyToOneTarget value",
 }
 
-projection SharedNaturalManyToOneSourceProjection on SharedNaturalManyToOneSource
+projection UnownedNaturalManyToOneSourceProjection on UnownedNaturalManyToOneSource
 {
-    key: "SharedNaturalManyToOneSource key",
-    value: "SharedNaturalManyToOneSource value",
+    key: "UnownedNaturalManyToOneSource key",
+    value: "UnownedNaturalManyToOneSource value",
     target: {
-        key: "SharedNaturalManyToOneTarget key",
+        key: "UnownedNaturalManyToOneTarget key",
     },
 }
 
-projection SharedNaturalOneToManySourceProjection on SharedNaturalOneToManySource
+projection UnownedNaturalOptionalManyToOneTargetProjection on UnownedNaturalOptionalManyToOneTarget
 {
-    key: "SharedNaturalOneToManySource key",
-    value: "SharedNaturalOneToManySource value",
+    key: "UnownedNaturalOptionalManyToOneTarget key",
+    value: "UnownedNaturalOptionalManyToOneTarget value",
+}
+
+projection UnownedNaturalOptionalManyToOneSourceProjection on UnownedNaturalOptionalManyToOneSource
+{
+    key: "UnownedNaturalOptionalManyToOneSource key",
+    value: "UnownedNaturalOptionalManyToOneSource value",
+    target: {
+        key: "UnownedNaturalOptionalManyToOneTarget key",
+    },
+}
+
+projection UnownedNaturalOneToManySourceProjection on UnownedNaturalOneToManySource
+{
+    key: "UnownedNaturalOneToManySource key",
+    value: "UnownedNaturalOneToManySource value",
     targets: {
-        key: "SharedNaturalOneToManyTarget key",
+        key: "UnownedNaturalOneToManyTarget key",
     },
 }
 
-projection SharedNaturalOneToManyTargetProjection on SharedNaturalOneToManyTarget
+projection UnownedNaturalOneToManyTargetProjection on UnownedNaturalOneToManyTarget
 {
-    key: "SharedNaturalOneToManyTarget key",
-    value: "SharedNaturalOneToManyTarget value",
+    key: "UnownedNaturalOneToManyTarget key",
+    value: "UnownedNaturalOneToManyTarget value",
 }
 
-projection SharedNaturalOneToOneSourceProjection on SharedNaturalOneToOneSource
+projection UnownedNaturalOneToOneSourceProjection on UnownedNaturalOneToOneSource
 {
-    key: "SharedNaturalOneToOneSource key",
-    value: "SharedNaturalOneToOneSource value",
-    target: SharedNaturalOneToOneTargetProjection,
+    key: "UnownedNaturalOneToOneSource key",
+    value: "UnownedNaturalOneToOneSource value",
+    target: UnownedNaturalOneToOneTargetProjection,
 }
 
-projection SharedNaturalOneToOneTargetProjection on SharedNaturalOneToOneTarget
+projection UnownedNaturalOneToOneTargetProjection on UnownedNaturalOneToOneTarget
 {
-    key: "SharedNaturalOneToOneTarget key",
-    value: "SharedNaturalOneToOneTarget value",
+    key: "UnownedNaturalOneToOneTarget key",
+    value: "UnownedNaturalOneToOneTarget value",
 }
 
-projection SharedNaturalOneToManySelfProjection on SharedNaturalOneToManySelf
+projection UnownedNaturalSelfOneToManyNodeProjection on UnownedNaturalSelfOneToManyNode
 {
-    key: "SharedNaturalOneToManySelf key",
-    value: "SharedNaturalOneToManySelf value",
-    target: {
-        key: "SharedNaturalOneToManySelf key",
+    key: "UnownedNaturalSelfOneToManyNode key",
+    value: "UnownedNaturalSelfOneToManyNode value",
+    targets: {
+        key: "UnownedNaturalSelfOneToManyNode key",
     },
     source: {
-        key: "SharedNaturalOneToManySelf key",
+        key: "UnownedNaturalSelfOneToManyNode key",
     },
 }
 
-projection SharedSyntheticOneToManySourceProjection on SharedSyntheticOneToManySource
+projection UnownedSyntheticOneToManySourceProjection on UnownedSyntheticOneToManySource
 {
-    id: "SharedSyntheticOneToManySource id",
-    value: "SharedSyntheticOneToManySource value",
+    id: "UnownedSyntheticOneToManySource id",
+    value: "UnownedSyntheticOneToManySource value",
     targets: {
-        id: "SharedSyntheticOneToManyTarget id",
+        id: "UnownedSyntheticOneToManyTarget id",
     },
 }
 
-projection SharedSyntheticOneToManyTargetProjection on SharedSyntheticOneToManyTarget
+projection UnownedSyntheticOneToManyTargetProjection on UnownedSyntheticOneToManyTarget
 {
-    id: "SharedSyntheticOneToManyTarget id",
-    value: "SharedSyntheticOneToManyTarget value",
-}
-
-projection SharedSyntheticOneToOneSourceProjection on SharedSyntheticOneToOneSource
-{
-    id: "SharedSyntheticOneToOneSource id",
-    value: "SharedSyntheticOneToOneSource value",
-    target: SharedSyntheticOneToOneTargetProjection,
-}
-
-projection SharedSyntheticOneToOneTargetProjection on SharedSyntheticOneToOneTarget
-{
-    id: "SharedSyntheticOneToOneTarget id",
-    value: "SharedSyntheticOneToOneTarget value",
+    id: "UnownedSyntheticOneToManyTarget id",
+    value: "UnownedSyntheticOneToManyTarget value",
 }
 
 projection UnownedSyntheticOneToOneSourceProjection on UnownedSyntheticOneToOneSource
 {
     id: "UnownedSyntheticOneToOneSource id",
     value: "UnownedSyntheticOneToOneSource value",
-    target: {
-        id: "UnownedSyntheticOneToOneTarget id",
-    },
+    target: UnownedSyntheticOneToOneTargetProjection,
 }
 
 projection UnownedSyntheticOneToOneTargetProjection on UnownedSyntheticOneToOneTarget
@@ -499,15 +484,30 @@ projection UnownedSyntheticOneToOneTargetProjection on UnownedSyntheticOneToOneT
     value: "UnownedSyntheticOneToOneTarget value",
 }
 
-projection SharedSyntheticOneToManySelfProjection on SharedSyntheticOneToManySelf
+projection UnownedSyntheticOptionalOneToOneSourceProjection on UnownedSyntheticOptionalOneToOneSource
 {
-    id: "SharedSyntheticOneToManySelf id",
-    value: "SharedSyntheticOneToManySelf value",
+    id: "UnownedSyntheticOptionalOneToOneSource id",
+    value: "UnownedSyntheticOptionalOneToOneSource value",
     target: {
-        id: "SharedSyntheticOneToManySelf id",
+        id: "UnownedSyntheticOptionalOneToOneTarget id",
+    },
+}
+
+projection UnownedSyntheticOptionalOneToOneTargetProjection on UnownedSyntheticOptionalOneToOneTarget
+{
+    id: "UnownedSyntheticOptionalOneToOneTarget id",
+    value: "UnownedSyntheticOptionalOneToOneTarget value",
+}
+
+projection UnownedSyntheticSelfOneToManyNodeProjection on UnownedSyntheticSelfOneToManyNode
+{
+    id: "UnownedSyntheticSelfOneToManyNode id",
+    value: "UnownedSyntheticSelfOneToManyNode value",
+    targets: {
+        id: "UnownedSyntheticSelfOneToManyNode id",
     },
     source: {
-        id: "SharedSyntheticOneToManySelf id",
+        id: "UnownedSyntheticSelfOneToManyNode id",
     },
 }
 

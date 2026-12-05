@@ -453,54 +453,6 @@ service FinalPropertiesResource on FinalProperties
         }
 }
 
-class UnownedNaturalManyToOneTarget
-{
-    key: String key;
-    value: String;
-}
-
-class UnownedNaturalManyToOneSource
-{
-    key: String key;
-    targetKey: String? private;
-    value: String;
-}
-
-// An optional unowned reference, so a PUT that omits the target clears the source's foreign key.
-association UnownedNaturalManyToOne
-{
-    sources: UnownedNaturalManyToOneSource[0..*];
-    target: UnownedNaturalManyToOneTarget[0..1];
-
-    relationship this.targetKey == UnownedNaturalManyToOneTarget.key
-}
-
-projection UnownedNaturalManyToOneSourceProjection on UnownedNaturalManyToOneSource
-{
-    key   : "UnownedNaturalManyToOneSource key",
-    value : "UnownedNaturalManyToOneSource value",
-    target:
-    {
-        key  : "UnownedNaturalManyToOneTarget key",
-        value: "UnownedNaturalManyToOneTarget value",
-    },
-}
-
-service UnownedNaturalManyToOneSourceResource on UnownedNaturalManyToOneSource
-{
-    /unownedNaturalManyToOneSource/{key: String[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.key == key;
-            projection  : UnownedNaturalManyToOneSourceProjection;
-        }
-        PUT
-        {
-            criteria    : this.key == key;
-        }
-}
-
 class OwnedNaturalOneToManySource
 {
     key: String key;
@@ -520,6 +472,34 @@ association OwnedNaturalOneToMany
     targets: OwnedNaturalOneToManyTarget[1..*] owned;
 
     relationship this.key == OwnedNaturalOneToManyTarget.sourceKey
+}
+
+projection OwnedNaturalOneToManySourceProjection on OwnedNaturalOneToManySource
+{
+    key    : "OwnedNaturalOneToManySource key",
+    value  : "OwnedNaturalOneToManySource value",
+    targets:
+    {
+        key  : "OwnedNaturalOneToManyTarget key",
+        value: "OwnedNaturalOneToManyTarget value",
+    },
+}
+
+service OwnedNaturalOneToManySourceResource on OwnedNaturalOneToManySource
+{
+    /ownedNaturalOneToManySource
+        POST
+        {
+            multiplicity: one;
+            projection  : OwnedNaturalOneToManySourceProjection;
+        }
+    /ownedNaturalOneToManySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OwnedNaturalOneToManySourceProjection;
+        }
 }
 
 class OwnedNaturalOneToOneSource
@@ -577,19 +557,19 @@ association PrivateKeyOnlySourceHasPrivateIdOnlyTargets
     relationship this.key == PrivateIdOnlyTarget.sourceKey
 }
 
-class OwnedNaturalOneToManySelf
+class OwnedNaturalSelfOneToManyNode
 {
     key: String key;
     sourceKey: String? private;
     value: String;
 }
 
-association SelfOwnedNaturalOneToMany
+association OwnedNaturalSelfOneToMany
 {
-    source: OwnedNaturalOneToManySelf[0..1];
-    target: OwnedNaturalOneToManySelf[0..*] owned;
+    source: OwnedNaturalSelfOneToManyNode[0..1];
+    targets: OwnedNaturalSelfOneToManyNode[0..*] owned;
 
-    relationship this.key == OwnedNaturalOneToManySelf.sourceKey
+    relationship this.key == OwnedNaturalSelfOneToManyNode.sourceKey
 }
 
 class OwnedSyntheticOneToManySource
@@ -634,19 +614,47 @@ association OwnedSyntheticOneToOne
     relationship this.id == OwnedSyntheticOneToOneTarget.sourceId
 }
 
-class OwnedSyntheticOneToManySelf
+projection OwnedSyntheticOneToOneSourceProjection on OwnedSyntheticOneToOneSource
+{
+    id    : "OwnedSyntheticOneToOneSource id",
+    value : "OwnedSyntheticOneToOneSource value",
+    target:
+    {
+        id   : "OwnedSyntheticOneToOneTarget id",
+        value: "OwnedSyntheticOneToOneTarget value",
+    },
+}
+
+service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
+{
+    /ownedSyntheticOneToOneSource
+        POST
+        {
+            multiplicity: one;
+            projection  : OwnedSyntheticOneToOneSourceProjection;
+        }
+    /ownedSyntheticOneToOneSource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : OwnedSyntheticOneToOneSourceProjection;
+        }
+}
+
+class OwnedSyntheticSelfOneToManyNode
 {
     id: Long id key;
     sourceId: Long? private;
     value: String;
 }
 
-association SelfOwnedSyntheticOneToMany
+association OwnedSyntheticSelfOneToMany
 {
-    source: OwnedSyntheticOneToManySelf[0..1];
-    target: OwnedSyntheticOneToManySelf[0..*] owned;
+    source: OwnedSyntheticSelfOneToManyNode[0..1];
+    targets: OwnedSyntheticSelfOneToManyNode[0..*] owned;
 
-    relationship this.id == OwnedSyntheticOneToManySelf.sourceId
+    relationship this.id == OwnedSyntheticSelfOneToManyNode.sourceId
 }
 
 // A versioned owner whose owned children bump its version when they change.
@@ -911,126 +919,191 @@ projection FinalReferenceKeySourceProjection on FinalReferenceKeySource
     },
 }
 
-class SharedNaturalManyToOneTarget
+class UnownedNaturalManyToOneTarget
 {
     key: String key;
     value: String;
 }
 
-class SharedNaturalManyToOneSource
+class UnownedNaturalManyToOneSource
 {
     key: String key;
     targetKey: String private;
     value: String;
 }
 
-// TODO: Add ManyToOneOptional [0..*]-->[0..1]
-
-association SharedNaturalManyToOne
+association UnownedNaturalManyToOne
 {
-    sources: SharedNaturalManyToOneSource[0..*];
-    target: SharedNaturalManyToOneTarget[1..1];
+    sources: UnownedNaturalManyToOneSource[0..*];
+    target: UnownedNaturalManyToOneTarget[1..1];
 
-    relationship this.targetKey == SharedNaturalManyToOneTarget.key
+    relationship this.targetKey == UnownedNaturalManyToOneTarget.key
 }
 
-class SharedNaturalOneToManySource
+service UnownedNaturalManyToOneSourceResource on UnownedNaturalManyToOneSource
+{
+    /unownedNaturalManyToOneSource/{key: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+class UnownedNaturalOptionalManyToOneTarget
 {
     key: String key;
     value: String;
 }
 
-class SharedNaturalOneToManyTarget
+class UnownedNaturalOptionalManyToOneSource
+{
+    key: String key;
+    targetKey: String? private;
+    value: String;
+}
+
+// An optional unowned reference, so a PUT that omits the target clears the source's foreign key.
+association UnownedNaturalOptionalManyToOne
+{
+    sources: UnownedNaturalOptionalManyToOneSource[0..*];
+    target: UnownedNaturalOptionalManyToOneTarget[0..1];
+
+    relationship this.targetKey == UnownedNaturalOptionalManyToOneTarget.key
+}
+
+projection UnownedNaturalOptionalManyToOneSourceProjection on UnownedNaturalOptionalManyToOneSource
+{
+    key   : "UnownedNaturalOptionalManyToOneSource key",
+    value : "UnownedNaturalOptionalManyToOneSource value",
+    target:
+    {
+        key  : "UnownedNaturalOptionalManyToOneTarget key",
+        value: "UnownedNaturalOptionalManyToOneTarget value",
+    },
+}
+
+service UnownedNaturalOptionalManyToOneSourceResource on UnownedNaturalOptionalManyToOneSource
+{
+    /unownedNaturalOptionalManyToOneSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : UnownedNaturalOptionalManyToOneSourceProjection;
+        }
+        PUT
+        {
+            criteria    : this.key == key;
+        }
+}
+
+class UnownedNaturalOneToManySource
+{
+    key: String key;
+    value: String;
+}
+
+class UnownedNaturalOneToManyTarget
 {
     key: String key;
     sourceKey: String private;
     value: String;
 }
 
-association SharedNaturalOneToMany
+association UnownedNaturalOneToMany
 {
-    source: SharedNaturalOneToManySource[1..1];
-    targets: SharedNaturalOneToManyTarget[1..*];
+    source: UnownedNaturalOneToManySource[1..1];
+    targets: UnownedNaturalOneToManyTarget[1..*];
 
-    relationship this.key == SharedNaturalOneToManyTarget.sourceKey
+    relationship this.key == UnownedNaturalOneToManyTarget.sourceKey
 }
 
-class SharedNaturalOneToOneSource
+service UnownedNaturalOneToManyTargetResource on UnownedNaturalOneToManyTarget
+{
+    /unownedNaturalOneToManyTarget/{key: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+class UnownedNaturalOneToOneSource
 {
     key: String key;
     value: String;
 }
 
-class SharedNaturalOneToOneTarget
+class UnownedNaturalOneToOneTarget
 {
     key: String key;
     sourceKey: String private;
     value: String;
 }
 
-association SharedNaturalOneToOne
+association UnownedNaturalOneToOne
 {
-    source: SharedNaturalOneToOneSource[1..1];
-    target: SharedNaturalOneToOneTarget[0..1];
+    source: UnownedNaturalOneToOneSource[1..1];
+    target: UnownedNaturalOneToOneTarget[0..1];
 
-    relationship this.key == SharedNaturalOneToOneTarget.sourceKey
+    relationship this.key == UnownedNaturalOneToOneTarget.sourceKey
 }
 
-class SharedNaturalOneToManySelf
+class UnownedNaturalSelfOneToManyNode
 {
     key: String key;
     sourceKey: String? private;
     value: String;
 }
 
-association SelfSharedNaturalOneToMany
+association UnownedNaturalSelfOneToMany
 {
-    source: SharedNaturalOneToManySelf[0..1];
-    target: SharedNaturalOneToManySelf[0..*];
+    source: UnownedNaturalSelfOneToManyNode[0..1];
+    targets: UnownedNaturalSelfOneToManyNode[0..*];
 
-    relationship this.key == SharedNaturalOneToManySelf.sourceKey
+    relationship this.key == UnownedNaturalSelfOneToManyNode.sourceKey
 }
 
-class SharedSyntheticOneToManySource
+service UnownedNaturalSelfOneToManyNodeResource on UnownedNaturalSelfOneToManyNode
 {
-    id: Long id key;
-    value: String;
+    /unownedNaturalSelfOneToManyNode/{key: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
 }
 
-class SharedSyntheticOneToManyTarget
-{
-    id: Long id key;
-    sourceId: Long private;
-    value: String;
-}
-
-association SharedSyntheticOneToMany
-{
-    source: SharedSyntheticOneToManySource[1..1];
-    targets: SharedSyntheticOneToManyTarget[1..*];
-
-    relationship this.id == SharedSyntheticOneToManyTarget.sourceId
-}
-
-class SharedSyntheticOneToOneSource
+class UnownedSyntheticOneToManySource
 {
     id: Long id key;
     value: String;
 }
 
-class SharedSyntheticOneToOneTarget
+class UnownedSyntheticOneToManyTarget
 {
     id: Long id key;
     sourceId: Long private;
     value: String;
 }
 
-association SharedSyntheticOneToOne
+association UnownedSyntheticOneToMany
 {
-    source: SharedSyntheticOneToOneSource[1..1];
-    target: SharedSyntheticOneToOneTarget[0..1];
+    source: UnownedSyntheticOneToManySource[1..1];
+    targets: UnownedSyntheticOneToManyTarget[1..*];
 
-    relationship this.id == SharedSyntheticOneToOneTarget.sourceId
+    relationship this.id == UnownedSyntheticOneToManyTarget.sourceId
+}
+
+service UnownedSyntheticOneToManyTargetResource on UnownedSyntheticOneToManyTarget
+{
+    /unownedSyntheticOneToManyTarget/{id: Long[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
 }
 
 class UnownedSyntheticOneToOneSource
@@ -1042,77 +1115,58 @@ class UnownedSyntheticOneToOneSource
 class UnownedSyntheticOneToOneTarget
 {
     id: Long id key;
-    sourceId: Long? private;
+    sourceId: Long private;
     value: String;
 }
 
-// The foreign key is on the target and optional, so reassigning or clearing a source's target nulls the old target's foreign key.
 association UnownedSyntheticOneToOne
 {
-    source: UnownedSyntheticOneToOneSource[0..1];
-    target: UnownedSyntheticOneToOneTarget[1..1];
+    source: UnownedSyntheticOneToOneSource[1..1];
+    target: UnownedSyntheticOneToOneTarget[0..1];
 
     relationship this.id == UnownedSyntheticOneToOneTarget.sourceId
 }
 
-class SharedSyntheticOneToManySelf
+class UnownedSyntheticOptionalOneToOneSource
+{
+    id: Long id key;
+    value: String;
+}
+
+class UnownedSyntheticOptionalOneToOneTarget
 {
     id: Long id key;
     sourceId: Long? private;
     value: String;
 }
 
-association SelfSharedSyntheticOneToMany
+// The foreign key is on the target and optional, so reassigning or clearing a source's target nulls the old target's foreign key.
+association UnownedSyntheticOptionalOneToOne
 {
-    source: SharedSyntheticOneToManySelf[0..1];
-    target: SharedSyntheticOneToManySelf[0..*];
+    source: UnownedSyntheticOptionalOneToOneSource[0..1];
+    target: UnownedSyntheticOptionalOneToOneTarget[1..1];
 
-    relationship this.id == SharedSyntheticOneToManySelf.sourceId
+    relationship this.id == UnownedSyntheticOptionalOneToOneTarget.sourceId
 }
 
-service SharedNaturalManyToOneSourceResource on SharedNaturalManyToOneSource
+class UnownedSyntheticSelfOneToManyNode
 {
-    /sharedNaturalManyToOneSource/{key: String[1..1]}
-        DELETE
-        {
-            multiplicity: one;
-            criteria    : this.key == key;
-        }
+    id: Long id key;
+    sourceId: Long? private;
+    value: String;
 }
 
-service SharedNaturalOneToManyTargetResource on SharedNaturalOneToManyTarget
+association UnownedSyntheticSelfOneToMany
 {
-    /sharedNaturalOneToManyTarget/{key: String[1..1]}
-        DELETE
-        {
-            multiplicity: one;
-            criteria    : this.key == key;
-        }
+    source: UnownedSyntheticSelfOneToManyNode[0..1];
+    targets: UnownedSyntheticSelfOneToManyNode[0..*];
+
+    relationship this.id == UnownedSyntheticSelfOneToManyNode.sourceId
 }
 
-service SharedNaturalOneToManySelfResource on SharedNaturalOneToManySelf
+service UnownedSyntheticSelfOneToManyNodeResource on UnownedSyntheticSelfOneToManyNode
 {
-    /sharedNaturalOneToManySelf/{key: String[1..1]}
-        DELETE
-        {
-            multiplicity: one;
-            criteria    : this.key == key;
-        }
-}
-
-service SharedSyntheticOneToManyTargetResource on SharedSyntheticOneToManyTarget
-{
-    /sharedSyntheticOneToManyTarget/{id: Long[1..1]}
-        DELETE
-        {
-            multiplicity: one;
-            criteria    : this.id == id;
-        }
-}
-
-service SharedSyntheticOneToManySelfResource on SharedSyntheticOneToManySelf
-{
-    /sharedSyntheticOneToManySelf/{id: Long[1..1]}
+    /unownedSyntheticSelfOneToManyNode/{id: Long[1..1]}
         DELETE
         {
             multiplicity: one;
@@ -1474,60 +1528,4 @@ association ClassHasClassesWithDerivedProperty
         this.derivedOptionalBoolean ascending,
         this.derivedOptionalInstant ascending,
         this.derivedOptionalLocalDate ascending;
-}
-
-projection OwnedNaturalOneToManySourceProjection on OwnedNaturalOneToManySource
-{
-    key    : "OwnedNaturalOneToManySource key",
-    value  : "OwnedNaturalOneToManySource value",
-    targets:
-    {
-        key  : "OwnedNaturalOneToManyTarget key",
-        value: "OwnedNaturalOneToManyTarget value",
-    },
-}
-
-service OwnedNaturalOneToManySourceResource on OwnedNaturalOneToManySource
-{
-    /ownedNaturalOneToManySource
-        POST
-        {
-            multiplicity: one;
-            projection  : OwnedNaturalOneToManySourceProjection;
-        }
-    /ownedNaturalOneToManySource/{key: String[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.key == key;
-            projection  : OwnedNaturalOneToManySourceProjection;
-        }
-}
-
-projection OwnedSyntheticOneToOneSourceProjection on OwnedSyntheticOneToOneSource
-{
-    id    : "OwnedSyntheticOneToOneSource id",
-    value : "OwnedSyntheticOneToOneSource value",
-    target:
-    {
-        id   : "OwnedSyntheticOneToOneTarget id",
-        value: "OwnedSyntheticOneToOneTarget value",
-    },
-}
-
-service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
-{
-    /ownedSyntheticOneToOneSource
-        POST
-        {
-            multiplicity: one;
-            projection  : OwnedSyntheticOneToOneSourceProjection;
-        }
-    /ownedSyntheticOneToOneSource/{id: Long[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.id == id;
-            projection  : OwnedSyntheticOneToOneSourceProjection;
-        }
 }

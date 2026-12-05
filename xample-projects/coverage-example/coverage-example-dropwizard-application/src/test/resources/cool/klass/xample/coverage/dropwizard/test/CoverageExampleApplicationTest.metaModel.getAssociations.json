@@ -5005,75 +5005,6 @@
 		}
 	},
 	{
-		"name": "UnownedNaturalManyToOne",
-		"packageName": "cool.klass.xample.coverage",
-		"associationEnds": [
-			{
-				"name": "sources",
-				"direction": "source",
-				"multiplicity": "0..*",
-				"resultType":
-				{
-					"name": "UnownedNaturalManyToOneSource"
-				},
-				"associationEndModifiers": [],
-				"orderBys": []
-			},
-			{
-				"name": "target",
-				"direction": "target",
-				"multiplicity": "0..1",
-				"resultType":
-				{
-					"name": "UnownedNaturalManyToOneTarget"
-				},
-				"associationEndModifiers": [],
-				"orderBys": []
-			}
-		],
-		"criteria":
-		{
-			"__typename": "klass.model.meta.domain.OperatorCriteria",
-			"operator": "==",
-			"sourceExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 155,
-				"klass":
-				{
-					"name": "UnownedNaturalManyToOneSource"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "UnownedNaturalManyToOneSource"
-					},
-					"name": "targetKey"
-				}
-			},
-			"targetExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 156,
-				"klass":
-				{
-					"name": "UnownedNaturalManyToOneTarget"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "UnownedNaturalManyToOneTarget"
-					},
-					"name": "key"
-				}
-			}
-		}
-	},
-	{
 		"name": "OwnedNaturalOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
@@ -5111,7 +5042,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 157,
+				"id": 155,
 				"klass":
 				{
 					"name": "OwnedNaturalOneToManySource"
@@ -5129,7 +5060,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 158,
+				"id": 156,
 				"klass":
 				{
 					"name": "OwnedNaturalOneToManyTarget"
@@ -5184,7 +5115,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 159,
+				"id": 157,
 				"klass":
 				{
 					"name": "OwnedNaturalOneToOneSource"
@@ -5202,7 +5133,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 160,
+				"id": 158,
 				"klass":
 				{
 					"name": "OwnedNaturalOneToOneTarget"
@@ -5257,7 +5188,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 161,
+				"id": 159,
 				"klass":
 				{
 					"name": "PrivateKeyOnlySource"
@@ -5275,7 +5206,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 162,
+				"id": 160,
 				"klass":
 				{
 					"name": "PrivateKeyOnlyTarget"
@@ -5330,7 +5261,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 163,
+				"id": 161,
 				"klass":
 				{
 					"name": "PrivateKeyOnlySource"
@@ -5348,7 +5279,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 164,
+				"id": 162,
 				"klass":
 				{
 					"name": "PrivateIdOnlyTarget"
@@ -5366,7 +5297,7 @@
 		}
 	},
 	{
-		"name": "SelfOwnedNaturalOneToMany",
+		"name": "OwnedNaturalSelfOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -5375,18 +5306,18 @@
 				"multiplicity": "0..1",
 				"resultType":
 				{
-					"name": "OwnedNaturalOneToManySelf"
+					"name": "OwnedNaturalSelfOneToManyNode"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
 			},
 			{
-				"name": "target",
+				"name": "targets",
 				"direction": "target",
 				"multiplicity": "0..*",
 				"resultType":
 				{
-					"name": "OwnedNaturalOneToManySelf"
+					"name": "OwnedNaturalSelfOneToManyNode"
 				},
 				"associationEndModifiers": [
 					{
@@ -5403,17 +5334,17 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 165,
+				"id": 163,
 				"klass":
 				{
-					"name": "OwnedNaturalOneToManySelf"
+					"name": "OwnedNaturalSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "OwnedNaturalOneToManySelf"
+						"name": "OwnedNaturalSelfOneToManyNode"
 					},
 					"name": "key"
 				}
@@ -5421,17 +5352,17 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 166,
+				"id": 164,
 				"klass":
 				{
-					"name": "OwnedNaturalOneToManySelf"
+					"name": "OwnedNaturalSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "OwnedNaturalOneToManySelf"
+						"name": "OwnedNaturalSelfOneToManyNode"
 					},
 					"name": "sourceKey"
 				}
@@ -5476,7 +5407,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 167,
+				"id": 165,
 				"klass":
 				{
 					"name": "OwnedSyntheticOneToManySource"
@@ -5494,7 +5425,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 168,
+				"id": 166,
 				"klass":
 				{
 					"name": "OwnedSyntheticOneToManyTarget"
@@ -5549,7 +5480,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 169,
+				"id": 167,
 				"klass":
 				{
 					"name": "OwnedSyntheticOneToOneSource"
@@ -5567,7 +5498,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 170,
+				"id": 168,
 				"klass":
 				{
 					"name": "OwnedSyntheticOneToOneTarget"
@@ -5585,7 +5516,7 @@
 		}
 	},
 	{
-		"name": "SelfOwnedSyntheticOneToMany",
+		"name": "OwnedSyntheticSelfOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -5594,18 +5525,18 @@
 				"multiplicity": "0..1",
 				"resultType":
 				{
-					"name": "OwnedSyntheticOneToManySelf"
+					"name": "OwnedSyntheticSelfOneToManyNode"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
 			},
 			{
-				"name": "target",
+				"name": "targets",
 				"direction": "target",
 				"multiplicity": "0..*",
 				"resultType":
 				{
-					"name": "OwnedSyntheticOneToManySelf"
+					"name": "OwnedSyntheticSelfOneToManyNode"
 				},
 				"associationEndModifiers": [
 					{
@@ -5622,17 +5553,17 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 171,
+				"id": 169,
 				"klass":
 				{
-					"name": "OwnedSyntheticOneToManySelf"
+					"name": "OwnedSyntheticSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "OwnedSyntheticOneToManySelf"
+						"name": "OwnedSyntheticSelfOneToManyNode"
 					},
 					"name": "id"
 				}
@@ -5640,17 +5571,17 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 172,
+				"id": 170,
 				"klass":
 				{
-					"name": "OwnedSyntheticOneToManySelf"
+					"name": "OwnedSyntheticSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "OwnedSyntheticOneToManySelf"
+						"name": "OwnedSyntheticSelfOneToManyNode"
 					},
 					"name": "sourceId"
 				}
@@ -5695,7 +5626,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 173,
+				"id": 171,
 				"klass":
 				{
 					"name": "VersionedOwnedSource"
@@ -5713,7 +5644,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 174,
+				"id": 172,
 				"klass":
 				{
 					"name": "VersionedOwnedOneToOneTarget"
@@ -5768,7 +5699,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 175,
+				"id": 173,
 				"klass":
 				{
 					"name": "VersionedOwnedSource"
@@ -5786,7 +5717,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 176,
+				"id": 174,
 				"klass":
 				{
 					"name": "VersionedOwnedOneToManyTarget"
@@ -5844,7 +5775,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 177,
+					"id": 175,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToManyTarget"
@@ -5862,7 +5793,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 178,
+					"id": 176,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToOneGrandchild"
@@ -5885,7 +5816,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 179,
+					"id": 177,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToManyTarget"
@@ -5903,7 +5834,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 180,
+					"id": 178,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToOneGrandchild"
@@ -5962,7 +5893,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 181,
+					"id": 179,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToManyTarget"
@@ -5980,7 +5911,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 182,
+					"id": 180,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToManyGrandchild"
@@ -6003,7 +5934,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 183,
+					"id": 181,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToManyTarget"
@@ -6021,7 +5952,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 184,
+					"id": 182,
 					"klass":
 					{
 						"name": "VersionedOwnedOneToManyGrandchild"
@@ -6073,7 +6004,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 185,
+				"id": 183,
 				"klass":
 				{
 					"name": "CompositeKeyReferenceTarget"
@@ -6091,7 +6022,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 186,
+				"id": 184,
 				"klass":
 				{
 					"name": "CompositeKeyReferenceTargetParent"
@@ -6145,7 +6076,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 187,
+					"id": 185,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceSource"
@@ -6163,7 +6094,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 188,
+					"id": 186,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceTarget"
@@ -6186,7 +6117,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 189,
+					"id": 187,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceSource"
@@ -6204,7 +6135,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 190,
+					"id": 188,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceTarget"
@@ -6260,7 +6191,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 191,
+				"id": 189,
 				"klass":
 				{
 					"name": "CompositeKeyReferenceSource"
@@ -6278,7 +6209,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 192,
+				"id": 190,
 				"klass":
 				{
 					"name": "CompositeKeyReferenceMapping"
@@ -6332,7 +6263,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 193,
+					"id": 191,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceTarget"
@@ -6350,7 +6281,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 194,
+					"id": 192,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceMapping"
@@ -6373,7 +6304,7 @@
 				"sourceExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-					"id": 195,
+					"id": 193,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceTarget"
@@ -6391,7 +6322,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-					"id": 196,
+					"id": 194,
 					"klass":
 					{
 						"name": "CompositeKeyReferenceMapping"
@@ -6447,7 +6378,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 197,
+				"id": 195,
 				"klass":
 				{
 					"name": "FinalReferenceKeySource"
@@ -6465,7 +6396,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 198,
+				"id": 196,
 				"klass":
 				{
 					"name": "FinalReferenceKeyTarget"
@@ -6520,7 +6451,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 199,
+				"id": 197,
 				"klass":
 				{
 					"name": "FinalReferenceKeyTarget"
@@ -6538,7 +6469,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 200,
+				"id": 198,
 				"klass":
 				{
 					"name": "FinalReferenceKeyCategory"
@@ -6556,7 +6487,7 @@
 		}
 	},
 	{
-		"name": "SharedNaturalManyToOne",
+		"name": "UnownedNaturalManyToOne",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -6565,7 +6496,7 @@
 				"multiplicity": "0..*",
 				"resultType":
 				{
-					"name": "SharedNaturalManyToOneSource"
+					"name": "UnownedNaturalManyToOneSource"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6576,7 +6507,76 @@
 				"multiplicity": "1..1",
 				"resultType":
 				{
-					"name": "SharedNaturalManyToOneTarget"
+					"name": "UnownedNaturalManyToOneTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"id": 199,
+				"klass":
+				{
+					"name": "UnownedNaturalManyToOneSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "UnownedNaturalManyToOneSource"
+					},
+					"name": "targetKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"id": 200,
+				"klass":
+				{
+					"name": "UnownedNaturalManyToOneTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "UnownedNaturalManyToOneTarget"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "UnownedNaturalOptionalManyToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "UnownedNaturalOptionalManyToOneSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "UnownedNaturalOptionalManyToOneTarget"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6592,14 +6592,14 @@
 				"id": 201,
 				"klass":
 				{
-					"name": "SharedNaturalManyToOneSource"
+					"name": "UnownedNaturalOptionalManyToOneSource"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalManyToOneSource"
+						"name": "UnownedNaturalOptionalManyToOneSource"
 					},
 					"name": "targetKey"
 				}
@@ -6610,14 +6610,14 @@
 				"id": 202,
 				"klass":
 				{
-					"name": "SharedNaturalManyToOneTarget"
+					"name": "UnownedNaturalOptionalManyToOneTarget"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalManyToOneTarget"
+						"name": "UnownedNaturalOptionalManyToOneTarget"
 					},
 					"name": "key"
 				}
@@ -6625,7 +6625,7 @@
 		}
 	},
 	{
-		"name": "SharedNaturalOneToMany",
+		"name": "UnownedNaturalOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -6634,7 +6634,7 @@
 				"multiplicity": "1..1",
 				"resultType":
 				{
-					"name": "SharedNaturalOneToManySource"
+					"name": "UnownedNaturalOneToManySource"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6645,7 +6645,7 @@
 				"multiplicity": "1..*",
 				"resultType":
 				{
-					"name": "SharedNaturalOneToManyTarget"
+					"name": "UnownedNaturalOneToManyTarget"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6661,14 +6661,14 @@
 				"id": 203,
 				"klass":
 				{
-					"name": "SharedNaturalOneToManySource"
+					"name": "UnownedNaturalOneToManySource"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalOneToManySource"
+						"name": "UnownedNaturalOneToManySource"
 					},
 					"name": "key"
 				}
@@ -6679,14 +6679,14 @@
 				"id": 204,
 				"klass":
 				{
-					"name": "SharedNaturalOneToManyTarget"
+					"name": "UnownedNaturalOneToManyTarget"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalOneToManyTarget"
+						"name": "UnownedNaturalOneToManyTarget"
 					},
 					"name": "sourceKey"
 				}
@@ -6694,7 +6694,7 @@
 		}
 	},
 	{
-		"name": "SharedNaturalOneToOne",
+		"name": "UnownedNaturalOneToOne",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -6703,7 +6703,7 @@
 				"multiplicity": "1..1",
 				"resultType":
 				{
-					"name": "SharedNaturalOneToOneSource"
+					"name": "UnownedNaturalOneToOneSource"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6714,7 +6714,7 @@
 				"multiplicity": "0..1",
 				"resultType":
 				{
-					"name": "SharedNaturalOneToOneTarget"
+					"name": "UnownedNaturalOneToOneTarget"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6730,14 +6730,14 @@
 				"id": 205,
 				"klass":
 				{
-					"name": "SharedNaturalOneToOneSource"
+					"name": "UnownedNaturalOneToOneSource"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalOneToOneSource"
+						"name": "UnownedNaturalOneToOneSource"
 					},
 					"name": "key"
 				}
@@ -6748,14 +6748,14 @@
 				"id": 206,
 				"klass":
 				{
-					"name": "SharedNaturalOneToOneTarget"
+					"name": "UnownedNaturalOneToOneTarget"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalOneToOneTarget"
+						"name": "UnownedNaturalOneToOneTarget"
 					},
 					"name": "sourceKey"
 				}
@@ -6763,7 +6763,7 @@
 		}
 	},
 	{
-		"name": "SelfSharedNaturalOneToMany",
+		"name": "UnownedNaturalSelfOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -6772,18 +6772,18 @@
 				"multiplicity": "0..1",
 				"resultType":
 				{
-					"name": "SharedNaturalOneToManySelf"
+					"name": "UnownedNaturalSelfOneToManyNode"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
 			},
 			{
-				"name": "target",
+				"name": "targets",
 				"direction": "target",
 				"multiplicity": "0..*",
 				"resultType":
 				{
-					"name": "SharedNaturalOneToManySelf"
+					"name": "UnownedNaturalSelfOneToManyNode"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6799,14 +6799,14 @@
 				"id": 207,
 				"klass":
 				{
-					"name": "SharedNaturalOneToManySelf"
+					"name": "UnownedNaturalSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalOneToManySelf"
+						"name": "UnownedNaturalSelfOneToManyNode"
 					},
 					"name": "key"
 				}
@@ -6817,14 +6817,14 @@
 				"id": 208,
 				"klass":
 				{
-					"name": "SharedNaturalOneToManySelf"
+					"name": "UnownedNaturalSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedNaturalOneToManySelf"
+						"name": "UnownedNaturalSelfOneToManyNode"
 					},
 					"name": "sourceKey"
 				}
@@ -6832,7 +6832,7 @@
 		}
 	},
 	{
-		"name": "SharedSyntheticOneToMany",
+		"name": "UnownedSyntheticOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -6841,7 +6841,7 @@
 				"multiplicity": "1..1",
 				"resultType":
 				{
-					"name": "SharedSyntheticOneToManySource"
+					"name": "UnownedSyntheticOneToManySource"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6852,7 +6852,7 @@
 				"multiplicity": "1..*",
 				"resultType":
 				{
-					"name": "SharedSyntheticOneToManyTarget"
+					"name": "UnownedSyntheticOneToManyTarget"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -6868,14 +6868,14 @@
 				"id": 209,
 				"klass":
 				{
-					"name": "SharedSyntheticOneToManySource"
+					"name": "UnownedSyntheticOneToManySource"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedSyntheticOneToManySource"
+						"name": "UnownedSyntheticOneToManySource"
 					},
 					"name": "id"
 				}
@@ -6886,83 +6886,14 @@
 				"id": 210,
 				"klass":
 				{
-					"name": "SharedSyntheticOneToManyTarget"
+					"name": "UnownedSyntheticOneToManyTarget"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedSyntheticOneToManyTarget"
-					},
-					"name": "sourceId"
-				}
-			}
-		}
-	},
-	{
-		"name": "SharedSyntheticOneToOne",
-		"packageName": "cool.klass.xample.coverage",
-		"associationEnds": [
-			{
-				"name": "source",
-				"direction": "source",
-				"multiplicity": "1..1",
-				"resultType":
-				{
-					"name": "SharedSyntheticOneToOneSource"
-				},
-				"associationEndModifiers": [],
-				"orderBys": []
-			},
-			{
-				"name": "target",
-				"direction": "target",
-				"multiplicity": "0..1",
-				"resultType":
-				{
-					"name": "SharedSyntheticOneToOneTarget"
-				},
-				"associationEndModifiers": [],
-				"orderBys": []
-			}
-		],
-		"criteria":
-		{
-			"__typename": "klass.model.meta.domain.OperatorCriteria",
-			"operator": "==",
-			"sourceExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 211,
-				"klass":
-				{
-					"name": "SharedSyntheticOneToOneSource"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "SharedSyntheticOneToOneSource"
-					},
-					"name": "id"
-				}
-			},
-			"targetExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 212,
-				"klass":
-				{
-					"name": "SharedSyntheticOneToOneTarget"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "SharedSyntheticOneToOneTarget"
+						"name": "UnownedSyntheticOneToManyTarget"
 					},
 					"name": "sourceId"
 				}
@@ -6976,7 +6907,7 @@
 			{
 				"name": "source",
 				"direction": "source",
-				"multiplicity": "0..1",
+				"multiplicity": "1..1",
 				"resultType":
 				{
 					"name": "UnownedSyntheticOneToOneSource"
@@ -6987,7 +6918,7 @@
 			{
 				"name": "target",
 				"direction": "target",
-				"multiplicity": "1..1",
+				"multiplicity": "0..1",
 				"resultType":
 				{
 					"name": "UnownedSyntheticOneToOneTarget"
@@ -7003,7 +6934,7 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 213,
+				"id": 211,
 				"klass":
 				{
 					"name": "UnownedSyntheticOneToOneSource"
@@ -7021,7 +6952,7 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 214,
+				"id": 212,
 				"klass":
 				{
 					"name": "UnownedSyntheticOneToOneTarget"
@@ -7039,7 +6970,7 @@
 		}
 	},
 	{
-		"name": "SelfSharedSyntheticOneToMany",
+		"name": "UnownedSyntheticOptionalOneToOne",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
 			{
@@ -7048,7 +6979,7 @@
 				"multiplicity": "0..1",
 				"resultType":
 				{
-					"name": "SharedSyntheticOneToManySelf"
+					"name": "UnownedSyntheticOptionalOneToOneSource"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -7056,10 +6987,79 @@
 			{
 				"name": "target",
 				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "UnownedSyntheticOptionalOneToOneTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"id": 213,
+				"klass":
+				{
+					"name": "UnownedSyntheticOptionalOneToOneSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "UnownedSyntheticOptionalOneToOneSource"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"id": 214,
+				"klass":
+				{
+					"name": "UnownedSyntheticOptionalOneToOneTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "UnownedSyntheticOptionalOneToOneTarget"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
+		"name": "UnownedSyntheticSelfOneToMany",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "UnownedSyntheticSelfOneToManyNode"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "targets",
+				"direction": "target",
 				"multiplicity": "0..*",
 				"resultType":
 				{
-					"name": "SharedSyntheticOneToManySelf"
+					"name": "UnownedSyntheticSelfOneToManyNode"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -7075,14 +7075,14 @@
 				"id": 215,
 				"klass":
 				{
-					"name": "SharedSyntheticOneToManySelf"
+					"name": "UnownedSyntheticSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedSyntheticOneToManySelf"
+						"name": "UnownedSyntheticSelfOneToManyNode"
 					},
 					"name": "id"
 				}
@@ -7093,14 +7093,14 @@
 				"id": 216,
 				"klass":
 				{
-					"name": "SharedSyntheticOneToManySelf"
+					"name": "UnownedSyntheticSelfOneToManyNode"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "SharedSyntheticOneToManySelf"
+						"name": "UnownedSyntheticSelfOneToManyNode"
 					},
 					"name": "sourceId"
 				}

@@ -1,0 +1,6 @@
+[
+	"Error at UnownedNaturalOneToOneSource. No such property 'UnownedNaturalOneToOneSource.targetKey' but got null. Expected properties: key, value, target.",
+	"Error at UnownedNaturalOneToOneSource.value. Expected value for required property 'UnownedNaturalOneToOneSource.value: String' but value was null.",
+	"Error at UnownedNaturalOneToOneSource.target.key. Expected value for key property 'UnownedNaturalOneToOneTarget.key: String' but value was null.",
+	"Error at UnownedNaturalOneToOneSource.target.sourceKey. Didn't expect to receive value for foreign key property 'UnownedNaturalOneToOneTarget.sourceKey: String' but value was null."
+]
