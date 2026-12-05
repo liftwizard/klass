@@ -1,0 +1,20 @@
+[
+	{
+		"key": "OwnedNaturalOneToOneSource key 1 ☝",
+		"value": "OwnedNaturalOneToOneSource value 1 ☝",
+		"target":
+		{
+			"key": "OwnedNaturalOneToOneTarget key 1 ☝",
+			"value": "OwnedNaturalOneToOneTarget value 1 ☝"
+		}
+	},
+	{
+		"key": "OwnedNaturalOneToOneSource key 2 ✌",
+		"value": "OwnedNaturalOneToOneSource value 2 ✌",
+		"target":
+		{
+			"key": "OwnedNaturalOneToOneTarget key 2 ✌",
+			"value": "OwnedNaturalOneToOneTarget value 2 ✌"
+		}
+	}
+]
