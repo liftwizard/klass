@@ -1,0 +1,7 @@
+{
+	value: "value 1",
+	target:
+	{
+		key: "missing target",
+	},
+}

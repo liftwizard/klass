@@ -1,0 +1,7 @@
+{
+	targets: [
+		{
+			key: "target 1",
+		},
+	],
+}
