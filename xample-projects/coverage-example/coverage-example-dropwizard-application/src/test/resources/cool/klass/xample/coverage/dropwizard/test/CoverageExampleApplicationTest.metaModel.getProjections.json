@@ -7543,6 +7543,339 @@
 		}
 	},
 	{
+		"name": "SharedNaturalForeignKeySameClassSourceProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"name": "SharedNaturalForeignKeySameClassSourceProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "key",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "targetKey",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "targetKey"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "value",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "value"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "firstTarget",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "firstTarget"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "secondTarget",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "secondTarget"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "SharedNaturalForeignKeySameClassSource"
+			}
+		}
+	},
+	{
+		"name": "SharedNaturalForeignKeyTwoSelfProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"name": "SharedNaturalForeignKeyTwoSelfProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "key",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "value",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "value"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "firstSource",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "firstSource"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "firstTargets",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "firstTargets"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "secondSource",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "secondSource"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "secondTargets",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "secondTargets"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "SharedNaturalForeignKeyTwoSelf"
+			}
+		}
+	},
+	{
 		"name": "SharedKeySourceProjection",
 		"packageName": "cool.klass.xample.coverage",
 		"rootProjection":

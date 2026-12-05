@@ -5689,6 +5689,70 @@
 		]
 	},
 	{
+		"name": "SharedNaturalForeignKeySameClassSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "SharedNaturalForeignKeySameClassSource"
+		},
+		"urls": [
+			{
+				"url": "/sharedNaturalForeignKeySameClassSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "SharedNaturalForeignKeySameClassSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "SharedNaturalForeignKeyTwoSelfResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "SharedNaturalForeignKeyTwoSelf"
+		},
+		"urls": [
+			{
+				"url": "/sharedNaturalForeignKeyTwoSelf",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelfProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
 		"name": "SharedKeySourceResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
