@@ -15650,6 +15650,163 @@
 	},
 	{
 		"__typename": "klass.model.meta.domain.Klass",
+		"name": "AbstractInheritedProperties",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "key",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "inheritedRequiredString",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "inheritedOptionalString",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": true,
+		"superClass": null,
+		"associationEnds": [],
+		"parameterizedProperties": []
+	},
+	{
+		"__typename": "klass.model.meta.domain.Klass",
+		"name": "InheritedPropertiesFirstSubclass",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "firstRequiredString",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "firstOptionalString",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass":
+		{
+			"name": "AbstractInheritedProperties"
+		},
+		"associationEnds": [],
+		"parameterizedProperties": []
+	},
+	{
+		"__typename": "klass.model.meta.domain.Klass",
+		"name": "InheritedPropertiesSecondSubclass",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "secondRequiredString",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass":
+		{
+			"name": "AbstractInheritedProperties"
+		},
+		"associationEnds": [],
+		"parameterizedProperties": []
+	},
+	{
+		"__typename": "klass.model.meta.domain.NamedProjection",
+		"name": "InheritedPropertiesFirstSubclassProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"id": 49
+		}
+	},
+	{
+		"__typename": "klass.model.meta.domain.ServiceGroup",
+		"name": "InheritedPropertiesFirstSubclassResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "InheritedPropertiesFirstSubclass"
+		},
+		"urls": [
+			{
+				"url": "/inheritedPropertiesFirstSubclass",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "InheritedPropertiesFirstSubclassProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"__typename": "klass.model.meta.domain.Klass",
 		"name": "UserVersion",
 		"packageName": "cool.klass.xample.coverage",
 		"superInterfaces": [],

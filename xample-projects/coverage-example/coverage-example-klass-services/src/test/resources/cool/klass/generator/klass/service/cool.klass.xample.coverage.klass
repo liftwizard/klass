@@ -615,3 +615,57 @@ service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDeriv
             projection  : ClassOwningClassWithDerivedPropertyProjection;
         }
 }
+
+service AbstractInheritedPropertiesResource on AbstractInheritedProperties
+{
+    /abstractInheritedProperties/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractInheritedPropertiesProjection;
+        }
+    /abstractInheritedProperties
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedPropertiesProjection;
+        }
+}
+
+service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubclass
+{
+    /inheritedPropertiesFirstSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedPropertiesFirstSubclassProjection;
+        }
+    /inheritedPropertiesFirstSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedPropertiesFirstSubclassProjection;
+        }
+}
+
+service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSubclass
+{
+    /inheritedPropertiesSecondSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedPropertiesSecondSubclassProjection;
+        }
+    /inheritedPropertiesSecondSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedPropertiesSecondSubclassProjection;
+        }
+}
