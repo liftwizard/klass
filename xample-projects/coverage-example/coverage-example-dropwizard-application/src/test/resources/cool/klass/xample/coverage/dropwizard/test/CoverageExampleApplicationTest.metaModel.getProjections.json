@@ -9,7 +9,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 86,
+					"id": 88,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -23,7 +23,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 87,
+					"id": 89,
 					"name": "prettyName",
 					"children": [],
 					"dataTypeProperty":
@@ -52,7 +52,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 88,
+					"id": 90,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -66,7 +66,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 89,
+					"id": 91,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -80,7 +80,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 90,
+					"id": 92,
 					"name": "enumerationLiterals",
 					"children": [],
 					"associationEnd":
@@ -113,7 +113,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 91,
+					"id": 93,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -127,7 +127,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 92,
+					"id": 94,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -141,7 +141,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 93,
+					"id": 95,
 					"name": "enumerationLiterals",
 					"children": [],
 					"associationEnd":
@@ -159,7 +159,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 94,
+					"id": 96,
 					"name": "superInterfaces",
 					"children": [],
 					"associationEnd":
@@ -177,7 +177,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 95,
+					"id": 97,
 					"name": "classifierModifiers",
 					"children": [],
 					"associationEnd":
@@ -195,7 +195,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 96,
+					"id": 98,
 					"name": "dataTypeProperties",
 					"children": [],
 					"associationEnd":
@@ -213,7 +213,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 97,
+					"id": 99,
 					"name": "abstractClass",
 					"children": [],
 					"dataTypeProperty":
@@ -227,12 +227,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 98,
+					"id": 100,
 					"name": "superClass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 99,
+							"id": 101,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -256,12 +256,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 100,
+					"id": 102,
 					"name": "associationEnds",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 101,
+							"id": 103,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -285,7 +285,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 102,
+					"id": 104,
 					"name": "parameterizedProperties",
 					"children": [],
 					"associationEnd":
@@ -303,7 +303,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 103,
+					"id": 105,
 					"name": "associationEnds",
 					"children": [],
 					"associationEnd":
@@ -321,12 +321,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 104,
+					"id": 106,
 					"name": "criteria",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 105,
+							"id": 107,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -350,12 +350,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 106,
+					"id": 108,
 					"name": "rootProjection",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 107,
+							"id": 109,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -379,12 +379,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 108,
+					"id": 110,
 					"name": "owningClass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 109,
+							"id": 111,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -408,7 +408,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 110,
+					"id": 112,
 					"name": "urls",
 					"children": [],
 					"associationEnd":
@@ -441,7 +441,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 111,
+					"id": 113,
 					"name": "keyword",
 					"children": [],
 					"dataTypeProperty":
@@ -470,12 +470,12 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 112,
+					"id": 114,
 					"name": "superInterface",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 113,
+							"id": 115,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -514,7 +514,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 114,
+					"id": 116,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -528,7 +528,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 115,
+					"id": 117,
 					"name": "multiplicity",
 					"children": [],
 					"dataTypeProperty":
@@ -542,12 +542,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 116,
+					"id": 118,
 					"name": "resultType",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 117,
+							"id": 119,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -571,7 +571,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 118,
+					"id": 120,
 					"name": "parameterizedPropertyOrderings",
 					"children": [],
 					"associationEnd":
@@ -589,12 +589,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 119,
+					"id": 121,
 					"name": "parameters",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 120,
+							"id": 122,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -633,7 +633,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 121,
+					"id": 123,
 					"name": "ordinal",
 					"children": [],
 					"dataTypeProperty":
@@ -662,7 +662,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 122,
+					"id": 124,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -676,7 +676,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 123,
+					"id": 125,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -690,7 +690,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 124,
+					"id": 126,
 					"name": "children",
 					"children": [],
 					"associationEnd":
@@ -708,12 +708,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 125,
+					"id": 127,
 					"name": "classifier",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 126,
+							"id": 128,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -737,17 +737,17 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 127,
+					"id": 129,
 					"name": "associationEnd",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"id": 128,
+							"id": 130,
 							"name": "owningClass",
 							"children": [
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"id": 129,
+									"id": 131,
 									"name": "name",
 									"children": [],
 									"dataTypeProperty":
@@ -771,7 +771,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 130,
+							"id": 132,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -795,12 +795,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 131,
+					"id": 133,
 					"name": "projection",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 132,
+							"id": 134,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -824,17 +824,17 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 133,
+					"id": 135,
 					"name": "dataTypeProperty",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"id": 134,
+							"id": 136,
 							"name": "owningClassifier",
 							"children": [
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"id": 135,
+									"id": 137,
 									"name": "name",
 									"children": [],
 									"dataTypeProperty":
@@ -858,7 +858,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 136,
+							"id": 138,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -897,7 +897,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 137,
+					"id": 139,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -911,7 +911,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 138,
+					"id": 140,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -925,7 +925,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 139,
+					"id": 141,
 					"name": "rootProjection",
 					"children": [],
 					"associationEnd":
@@ -958,7 +958,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 140,
+					"id": 142,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -972,7 +972,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 141,
+					"id": 143,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -986,12 +986,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 142,
+					"id": 144,
 					"name": "owningClass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 143,
+							"id": 145,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -1015,7 +1015,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 144,
+					"id": 146,
 					"name": "urls",
 					"children": [],
 					"associationEnd":
@@ -1048,7 +1048,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 145,
+					"id": 147,
 					"name": "url",
 					"children": [],
 					"dataTypeProperty":
@@ -1062,7 +1062,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 146,
+					"id": 148,
 					"name": "parameters",
 					"children": [],
 					"associationEnd":
@@ -1080,7 +1080,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 147,
+					"id": 149,
 					"name": "services",
 					"children": [],
 					"associationEnd":
@@ -1113,7 +1113,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 148,
+					"id": 150,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -1127,7 +1127,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 149,
+					"id": 151,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -1141,7 +1141,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 150,
+					"id": 152,
 					"name": "multiplicity",
 					"children": [],
 					"dataTypeProperty":
@@ -1155,12 +1155,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 151,
+					"id": 153,
 					"name": "enumeration",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 152,
+							"id": 154,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -1184,7 +1184,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 153,
+					"id": 155,
 					"name": "primitiveType",
 					"children": [],
 					"dataTypeProperty":
@@ -1213,7 +1213,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 154,
+					"id": 156,
 					"name": "type",
 					"children": [],
 					"dataTypeProperty":
@@ -1227,7 +1227,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 155,
+					"id": 157,
 					"name": "parameter",
 					"children": [],
 					"associationEnd":
@@ -1260,7 +1260,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 156,
+					"id": 158,
 					"name": "verb",
 					"children": [],
 					"dataTypeProperty":
@@ -1274,7 +1274,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 157,
+					"id": 159,
 					"name": "serviceMultiplicity",
 					"children": [],
 					"dataTypeProperty":
@@ -1288,12 +1288,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 158,
+					"id": 160,
 					"name": "projection",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 159,
+							"id": 161,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -1317,7 +1317,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 160,
+					"id": 162,
 					"name": "queryCriteria",
 					"children": [],
 					"associationEnd":
@@ -1335,7 +1335,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 161,
+					"id": 163,
 					"name": "authorizeCriteria",
 					"children": [],
 					"associationEnd":
@@ -1353,7 +1353,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 162,
+					"id": 164,
 					"name": "validateCriteria",
 					"children": [],
 					"associationEnd":
@@ -1371,7 +1371,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 163,
+					"id": 165,
 					"name": "conflictCriteria",
 					"children": [],
 					"associationEnd":
@@ -1389,7 +1389,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 164,
+					"id": 166,
 					"name": "orderBys",
 					"children": [],
 					"associationEnd":
@@ -1422,7 +1422,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 165,
+					"id": 167,
 					"name": "orderByDirection",
 					"children": [],
 					"dataTypeProperty":
@@ -1436,12 +1436,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 166,
+					"id": 168,
 					"name": "thisMemberReferencePath",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 167,
+							"id": 169,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -1480,7 +1480,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 168,
+					"id": 170,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -1494,7 +1494,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 169,
+					"id": 171,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -1508,7 +1508,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 170,
+					"id": 172,
 					"name": "superInterfaces",
 					"children": [],
 					"associationEnd":
@@ -1526,7 +1526,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 171,
+					"id": 173,
 					"name": "classifierModifiers",
 					"children": [],
 					"associationEnd":
@@ -1544,7 +1544,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 172,
+					"id": 174,
 					"name": "dataTypeProperties",
 					"children": [],
 					"associationEnd":
@@ -1577,7 +1577,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 173,
+					"id": 175,
 					"name": "number",
 					"children": [],
 					"dataTypeProperty":
@@ -1606,7 +1606,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 174,
+					"id": 176,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -1620,7 +1620,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 175,
+					"id": 177,
 					"name": "optional",
 					"children": [],
 					"dataTypeProperty":
@@ -1634,7 +1634,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 176,
+					"id": 178,
 					"name": "minLengthValidation",
 					"children": [],
 					"associationEnd":
@@ -1652,7 +1652,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 177,
+					"id": 179,
 					"name": "maxLengthValidation",
 					"children": [],
 					"associationEnd":
@@ -1670,12 +1670,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 178,
+					"id": 180,
 					"name": "propertyModifiers",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 179,
+							"id": 181,
 							"name": "keyword",
 							"children": [],
 							"dataTypeProperty":
@@ -1699,7 +1699,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 180,
+					"id": 182,
 					"name": "primitiveType",
 					"children": [],
 					"dataTypeProperty":
@@ -1713,7 +1713,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 181,
+					"id": 183,
 					"name": "minValidation",
 					"children": [],
 					"associationEnd":
@@ -1731,7 +1731,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 182,
+					"id": 184,
 					"name": "maxValidation",
 					"children": [],
 					"associationEnd":
@@ -1749,12 +1749,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 183,
+					"id": 185,
 					"name": "enumeration",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 184,
+							"id": 186,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -1793,7 +1793,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 185,
+					"id": 187,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -1807,7 +1807,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 186,
+					"id": 188,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -1821,7 +1821,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 187,
+					"id": 189,
 					"name": "abstractClass",
 					"children": [],
 					"dataTypeProperty":
@@ -1835,7 +1835,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 188,
+					"id": 190,
 					"name": "superInterfaces",
 					"children": [],
 					"associationEnd":
@@ -1853,7 +1853,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 189,
+					"id": 191,
 					"name": "classifierModifiers",
 					"children": [],
 					"associationEnd":
@@ -1871,7 +1871,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 190,
+					"id": 192,
 					"name": "dataTypeProperties",
 					"children": [],
 					"associationEnd":
@@ -1889,12 +1889,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 191,
+					"id": 193,
 					"name": "superClass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 192,
+							"id": 194,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -1918,12 +1918,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 193,
+					"id": 195,
 					"name": "associationEnds",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 194,
+							"id": 196,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -1947,7 +1947,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 195,
+					"id": 197,
 					"name": "parameterizedProperties",
 					"children": [],
 					"associationEnd":
@@ -1980,7 +1980,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 196,
+					"id": 198,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -1994,7 +1994,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 197,
+					"id": 199,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -2008,7 +2008,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 198,
+					"id": 200,
 					"name": "superInterfaces",
 					"children": [],
 					"associationEnd":
@@ -2026,7 +2026,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 199,
+					"id": 201,
 					"name": "classifierModifiers",
 					"children": [],
 					"associationEnd":
@@ -2044,7 +2044,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 200,
+					"id": 202,
 					"name": "dataTypeProperties",
 					"children": [],
 					"associationEnd":
@@ -2062,7 +2062,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 201,
+					"id": 203,
 					"name": "abstractClass",
 					"children": [],
 					"dataTypeProperty":
@@ -2076,12 +2076,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 202,
+					"id": 204,
 					"name": "superClass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 203,
+							"id": 205,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2105,12 +2105,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 204,
+					"id": 206,
 					"name": "associationEnds",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 205,
+							"id": 207,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2134,7 +2134,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 206,
+					"id": 208,
 					"name": "parameterizedProperties",
 					"children": [],
 					"associationEnd":
@@ -2167,7 +2167,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 207,
+					"id": 209,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -2181,12 +2181,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 208,
+					"id": 210,
 					"name": "klass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 209,
+							"id": 211,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2210,7 +2210,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 210,
+					"id": 212,
 					"name": "associationEnds",
 					"children": [],
 					"associationEnd":
@@ -2228,17 +2228,17 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 211,
+					"id": 213,
 					"name": "dataTypeProperty",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"id": 212,
+							"id": 214,
 							"name": "owningClassifier",
 							"children": [
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"id": 213,
+									"id": 215,
 									"name": "name",
 									"children": [],
 									"dataTypeProperty":
@@ -2262,7 +2262,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 214,
+							"id": 216,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2301,7 +2301,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 215,
+					"id": 217,
 					"name": "keyword",
 					"children": [],
 					"dataTypeProperty":
@@ -2330,7 +2330,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 216,
+					"id": 218,
 					"name": "orderByDirection",
 					"children": [],
 					"dataTypeProperty":
@@ -2344,12 +2344,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 217,
+					"id": 219,
 					"name": "thisMemberReferencePath",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 218,
+							"id": 220,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -2388,7 +2388,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 219,
+					"id": 221,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -2402,7 +2402,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 220,
+					"id": 222,
 					"name": "direction",
 					"children": [],
 					"dataTypeProperty":
@@ -2416,7 +2416,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 221,
+					"id": 223,
 					"name": "multiplicity",
 					"children": [],
 					"dataTypeProperty":
@@ -2430,12 +2430,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 222,
+					"id": 224,
 					"name": "resultType",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 223,
+							"id": 225,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2459,7 +2459,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 224,
+					"id": 226,
 					"name": "associationEndModifiers",
 					"children": [],
 					"associationEnd":
@@ -2477,7 +2477,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 225,
+					"id": 227,
 					"name": "orderBys",
 					"children": [],
 					"associationEnd":
@@ -2510,17 +2510,17 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 226,
+					"id": 228,
 					"name": "associationEnd",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"id": 227,
+							"id": 229,
 							"name": "owningClass",
 							"children": [
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"id": 228,
+									"id": 230,
 									"name": "name",
 									"children": [],
 									"dataTypeProperty":
@@ -2544,7 +2544,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 229,
+							"id": 231,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2583,7 +2583,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 230,
+					"id": 232,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -2597,12 +2597,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 231,
+					"id": 233,
 					"name": "parameter",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 232,
+							"id": 234,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -2616,7 +2616,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 233,
+							"id": 235,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2640,12 +2640,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 234,
+					"id": 236,
 					"name": "klass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 235,
+							"id": 237,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2669,7 +2669,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 236,
+					"id": 238,
 					"name": "associationEnds",
 					"children": [],
 					"associationEnd":
@@ -2687,17 +2687,17 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 237,
+					"id": 239,
 					"name": "dataTypeProperty",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"id": 238,
+							"id": 240,
 							"name": "owningClassifier",
 							"children": [
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"id": 239,
+									"id": 241,
 									"name": "name",
 									"children": [],
 									"dataTypeProperty":
@@ -2721,7 +2721,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 240,
+							"id": 242,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2760,7 +2760,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 241,
+					"id": 243,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -2774,12 +2774,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 242,
+					"id": 244,
 					"name": "klass",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 243,
+							"id": 245,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2803,7 +2803,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 244,
+					"id": 246,
 					"name": "associationEnds",
 					"children": [],
 					"associationEnd":
@@ -2821,17 +2821,17 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 245,
+					"id": 247,
 					"name": "dataTypeProperty",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"id": 246,
+							"id": 248,
 							"name": "owningClassifier",
 							"children": [
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"id": 247,
+									"id": 249,
 									"name": "name",
 									"children": [],
 									"dataTypeProperty":
@@ -2855,7 +2855,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 248,
+							"id": 250,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -2894,7 +2894,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 249,
+					"id": 251,
 					"name": "left",
 					"children": [],
 					"associationEnd":
@@ -2912,7 +2912,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 250,
+					"id": 252,
 					"name": "right",
 					"children": [],
 					"associationEnd":
@@ -2930,7 +2930,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 251,
+					"id": 253,
 					"name": "operator",
 					"children": [],
 					"dataTypeProperty":
@@ -2944,7 +2944,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 252,
+					"id": 254,
 					"name": "sourceExpressionValue",
 					"children": [],
 					"associationEnd":
@@ -2962,7 +2962,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 253,
+					"id": 255,
 					"name": "targetExpressionValue",
 					"children": [],
 					"associationEnd":
@@ -2980,7 +2980,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 254,
+					"id": 256,
 					"name": "memberReferencePath",
 					"children": [],
 					"associationEnd":
@@ -3013,7 +3013,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 255,
+					"id": 257,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -3027,7 +3027,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 256,
+					"id": 258,
 					"name": "packageName",
 					"children": [],
 					"dataTypeProperty":
@@ -3041,7 +3041,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 257,
+					"id": 259,
 					"name": "associationEnds",
 					"children": [],
 					"associationEnd":
@@ -3059,7 +3059,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 258,
+					"id": 260,
 					"name": "criteria",
 					"children": [],
 					"associationEnd":
@@ -3092,7 +3092,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 259,
+					"id": 261,
 					"name": "userId",
 					"children": [],
 					"dataTypeProperty":
@@ -3106,7 +3106,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 260,
+					"id": 262,
 					"name": "firstName",
 					"children": [],
 					"dataTypeProperty":
@@ -3120,7 +3120,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 261,
+					"id": 263,
 					"name": "lastName",
 					"children": [],
 					"dataTypeProperty":
@@ -3134,7 +3134,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 262,
+					"id": 264,
 					"name": "email",
 					"children": [],
 					"dataTypeProperty":
@@ -3163,7 +3163,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 263,
+					"id": 265,
 					"name": "userId",
 					"children": [],
 					"dataTypeProperty":
@@ -3177,7 +3177,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 264,
+					"id": 266,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -3191,7 +3191,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 265,
+					"id": 267,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -3205,7 +3205,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 266,
+					"id": 268,
 					"name": "firstName",
 					"children": [],
 					"dataTypeProperty":
@@ -3219,7 +3219,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 267,
+					"id": 269,
 					"name": "lastName",
 					"children": [],
 					"dataTypeProperty":
@@ -3233,7 +3233,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 268,
+					"id": 270,
 					"name": "email",
 					"children": [],
 					"dataTypeProperty":
@@ -3262,7 +3262,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 269,
+					"id": 271,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -3276,7 +3276,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 270,
+					"id": 272,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -3290,7 +3290,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 271,
+					"id": 273,
 					"name": "createdOn",
 					"children": [],
 					"dataTypeProperty":
@@ -3304,7 +3304,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 272,
+					"id": 274,
 					"name": "number",
 					"children": [],
 					"dataTypeProperty":
@@ -3318,7 +3318,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 273,
+					"id": 275,
 					"name": "createdBy",
 					"children": [],
 					"associationEnd":
@@ -3336,7 +3336,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 274,
+					"id": 276,
 					"name": "lastUpdatedBy",
 					"children": [],
 					"associationEnd":
@@ -3369,7 +3369,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 275,
+					"id": 277,
 					"name": "propertiesRequiredId",
 					"children": [],
 					"dataTypeProperty":
@@ -3383,7 +3383,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 276,
+					"id": 278,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -3397,7 +3397,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 277,
+					"id": 279,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -3411,7 +3411,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 278,
+					"id": 280,
 					"name": "createdOn",
 					"children": [],
 					"dataTypeProperty":
@@ -3425,7 +3425,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 279,
+					"id": 281,
 					"name": "requiredString",
 					"children": [],
 					"dataTypeProperty":
@@ -3439,7 +3439,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 280,
+					"id": 282,
 					"name": "requiredInteger",
 					"children": [],
 					"dataTypeProperty":
@@ -3453,7 +3453,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 281,
+					"id": 283,
 					"name": "requiredLong",
 					"children": [],
 					"dataTypeProperty":
@@ -3467,7 +3467,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 282,
+					"id": 284,
 					"name": "requiredDouble",
 					"children": [],
 					"dataTypeProperty":
@@ -3481,7 +3481,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 283,
+					"id": 285,
 					"name": "requiredFloat",
 					"children": [],
 					"dataTypeProperty":
@@ -3495,7 +3495,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 284,
+					"id": 286,
 					"name": "requiredBoolean",
 					"children": [],
 					"dataTypeProperty":
@@ -3509,7 +3509,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 285,
+					"id": 287,
 					"name": "requiredInstant",
 					"children": [],
 					"dataTypeProperty":
@@ -3523,7 +3523,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 286,
+					"id": 288,
 					"name": "requiredLocalDate",
 					"children": [],
 					"dataTypeProperty":
@@ -3537,7 +3537,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 287,
+					"id": 289,
 					"name": "requiredDerived",
 					"children": [],
 					"dataTypeProperty":
@@ -3551,7 +3551,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 288,
+					"id": 290,
 					"name": "version",
 					"children": [],
 					"associationEnd":
@@ -3569,7 +3569,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 289,
+					"id": 291,
 					"name": "createdBy",
 					"children": [],
 					"associationEnd":
@@ -3587,7 +3587,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 290,
+					"id": 292,
 					"name": "lastUpdatedBy",
 					"children": [],
 					"associationEnd":
@@ -3620,7 +3620,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 291,
+					"id": 293,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -3634,7 +3634,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 292,
+					"id": 294,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -3648,7 +3648,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 293,
+					"id": 295,
 					"name": "createdOn",
 					"children": [],
 					"dataTypeProperty":
@@ -3662,7 +3662,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 294,
+					"id": 296,
 					"name": "number",
 					"children": [],
 					"dataTypeProperty":
@@ -3676,7 +3676,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 295,
+					"id": 297,
 					"name": "createdBy",
 					"children": [],
 					"associationEnd":
@@ -3694,7 +3694,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 296,
+					"id": 298,
 					"name": "lastUpdatedBy",
 					"children": [],
 					"associationEnd":
@@ -3727,7 +3727,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 297,
+					"id": 299,
 					"name": "propertiesOptionalId",
 					"children": [],
 					"dataTypeProperty":
@@ -3741,7 +3741,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 298,
+					"id": 300,
 					"name": "createdOn",
 					"children": [],
 					"dataTypeProperty":
@@ -3755,7 +3755,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 299,
+					"id": 301,
 					"name": "optionalString",
 					"children": [],
 					"dataTypeProperty":
@@ -3784,7 +3784,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 300,
+					"id": 302,
 					"name": "propertiesOptionalId",
 					"children": [],
 					"dataTypeProperty":
@@ -3798,7 +3798,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 301,
+					"id": 303,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -3812,7 +3812,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 302,
+					"id": 304,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -3826,7 +3826,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 303,
+					"id": 305,
 					"name": "createdOn",
 					"children": [],
 					"dataTypeProperty":
@@ -3840,7 +3840,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 304,
+					"id": 306,
 					"name": "optionalString",
 					"children": [],
 					"dataTypeProperty":
@@ -3854,7 +3854,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 305,
+					"id": 307,
 					"name": "optionalInteger",
 					"children": [],
 					"dataTypeProperty":
@@ -3868,7 +3868,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 306,
+					"id": 308,
 					"name": "optionalLong",
 					"children": [],
 					"dataTypeProperty":
@@ -3882,7 +3882,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 307,
+					"id": 309,
 					"name": "optionalDouble",
 					"children": [],
 					"dataTypeProperty":
@@ -3896,7 +3896,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 308,
+					"id": 310,
 					"name": "optionalFloat",
 					"children": [],
 					"dataTypeProperty":
@@ -3910,7 +3910,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 309,
+					"id": 311,
 					"name": "optionalBoolean",
 					"children": [],
 					"dataTypeProperty":
@@ -3924,7 +3924,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 310,
+					"id": 312,
 					"name": "optionalInstant",
 					"children": [],
 					"dataTypeProperty":
@@ -3938,7 +3938,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 311,
+					"id": 313,
 					"name": "optionalLocalDate",
 					"children": [],
 					"dataTypeProperty":
@@ -3952,7 +3952,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 312,
+					"id": 314,
 					"name": "optionalDerived",
 					"children": [],
 					"dataTypeProperty":
@@ -3966,7 +3966,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 313,
+					"id": 315,
 					"name": "version",
 					"children": [],
 					"associationEnd":
@@ -3984,7 +3984,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 314,
+					"id": 316,
 					"name": "createdBy",
 					"children": [],
 					"associationEnd":
@@ -4002,7 +4002,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 315,
+					"id": 317,
 					"name": "lastUpdatedBy",
 					"children": [],
 					"associationEnd":
@@ -4035,7 +4035,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 316,
+					"id": 318,
 					"name": "keyString",
 					"children": [],
 					"dataTypeProperty":
@@ -4049,7 +4049,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 317,
+					"id": 319,
 					"name": "keyInteger",
 					"children": [],
 					"dataTypeProperty":
@@ -4063,7 +4063,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 318,
+					"id": 320,
 					"name": "keyLong",
 					"children": [],
 					"dataTypeProperty":
@@ -4077,7 +4077,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 319,
+					"id": 321,
 					"name": "keyDouble",
 					"children": [],
 					"dataTypeProperty":
@@ -4091,7 +4091,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 320,
+					"id": 322,
 					"name": "keyFloat",
 					"children": [],
 					"dataTypeProperty":
@@ -4105,7 +4105,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 321,
+					"id": 323,
 					"name": "keyBoolean",
 					"children": [],
 					"dataTypeProperty":
@@ -4119,7 +4119,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 322,
+					"id": 324,
 					"name": "keyInstant",
 					"children": [],
 					"dataTypeProperty":
@@ -4133,7 +4133,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 323,
+					"id": 325,
 					"name": "keyLocalDate",
 					"children": [],
 					"dataTypeProperty":
@@ -4147,12 +4147,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 324,
+					"id": 326,
 					"name": "everyTypeForeignKeyProperties",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 325,
+							"id": 327,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -4166,7 +4166,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 326,
+							"id": 328,
 							"name": "foreignKeyString",
 							"children": [],
 							"dataTypeProperty":
@@ -4180,7 +4180,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 327,
+							"id": 329,
 							"name": "foreignKeyInteger",
 							"children": [],
 							"dataTypeProperty":
@@ -4194,7 +4194,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 328,
+							"id": 330,
 							"name": "foreignKeyLong",
 							"children": [],
 							"dataTypeProperty":
@@ -4208,7 +4208,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 329,
+							"id": 331,
 							"name": "foreignKeyDouble",
 							"children": [],
 							"dataTypeProperty":
@@ -4222,7 +4222,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 330,
+							"id": 332,
 							"name": "foreignKeyFloat",
 							"children": [],
 							"dataTypeProperty":
@@ -4236,7 +4236,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 331,
+							"id": 333,
 							"name": "foreignKeyBoolean",
 							"children": [],
 							"dataTypeProperty":
@@ -4250,7 +4250,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 332,
+							"id": 334,
 							"name": "foreignKeyInstant",
 							"children": [],
 							"dataTypeProperty":
@@ -4264,7 +4264,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 333,
+							"id": 335,
 							"name": "foreignKeyLocalDate",
 							"children": [],
 							"dataTypeProperty":
@@ -4278,7 +4278,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 334,
+							"id": 336,
 							"name": "data",
 							"children": [],
 							"dataTypeProperty":
@@ -4302,12 +4302,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 335,
+					"id": 337,
 					"name": "version",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 336,
+							"id": 338,
 							"name": "number",
 							"children": [],
 							"dataTypeProperty":
@@ -4346,7 +4346,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 337,
+					"id": 339,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -4360,7 +4360,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 338,
+					"id": 340,
 					"name": "data",
 					"children": [],
 					"dataTypeProperty":
@@ -4389,7 +4389,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 339,
+					"id": 341,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -4403,7 +4403,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 340,
+					"id": 342,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4417,12 +4417,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 341,
+					"id": 343,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 342,
+							"id": 344,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -4436,7 +4436,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 343,
+							"id": 345,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -4475,7 +4475,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 344,
+					"id": 346,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -4489,7 +4489,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 345,
+					"id": 347,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4518,7 +4518,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 346,
+					"id": 348,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -4532,7 +4532,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 347,
+					"id": 349,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4546,7 +4546,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 348,
+					"id": 350,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -4579,7 +4579,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 349,
+					"id": 351,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -4593,7 +4593,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 350,
+					"id": 352,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4607,7 +4607,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 351,
+					"id": 353,
 					"name": "targets",
 					"children": [],
 					"associationEnd":
@@ -4640,7 +4640,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 352,
+					"id": 354,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -4654,7 +4654,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 353,
+					"id": 355,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4668,7 +4668,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 354,
+					"id": 356,
 					"name": "targets",
 					"children": [],
 					"associationEnd":
@@ -4686,12 +4686,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 355,
+					"id": 357,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 356,
+							"id": 358,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -4730,7 +4730,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 357,
+					"id": 359,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -4744,7 +4744,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 358,
+					"id": 360,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4758,7 +4758,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 359,
+					"id": 361,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -4791,7 +4791,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 360,
+					"id": 362,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -4805,7 +4805,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 361,
+					"id": 363,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4819,7 +4819,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 362,
+					"id": 364,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -4837,12 +4837,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 363,
+					"id": 365,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 364,
+							"id": 366,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -4881,7 +4881,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 365,
+					"id": 367,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -4895,7 +4895,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 366,
+					"id": 368,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4924,7 +4924,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 367,
+					"id": 369,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -4938,7 +4938,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 368,
+					"id": 370,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -4952,7 +4952,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 369,
+					"id": 371,
 					"name": "targets",
 					"children": [],
 					"associationEnd":
@@ -4985,7 +4985,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 370,
+					"id": 372,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -4999,7 +4999,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 371,
+					"id": 373,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5013,12 +5013,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 372,
+					"id": 374,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 373,
+							"id": 375,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -5032,7 +5032,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 374,
+							"id": 376,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -5071,7 +5071,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 375,
+					"id": 377,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -5085,7 +5085,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 376,
+					"id": 378,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5099,7 +5099,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 377,
+					"id": 379,
 					"name": "targets",
 					"children": [],
 					"associationEnd":
@@ -5132,7 +5132,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 378,
+					"id": 380,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -5146,7 +5146,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 379,
+					"id": 381,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5160,7 +5160,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 380,
+					"id": 382,
 					"name": "targets",
 					"children": [],
 					"associationEnd":
@@ -5178,12 +5178,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 381,
+					"id": 383,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 382,
+							"id": 384,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -5222,7 +5222,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 383,
+					"id": 385,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -5236,7 +5236,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 384,
+					"id": 386,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5250,7 +5250,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 385,
+					"id": 387,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -5283,7 +5283,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 386,
+					"id": 388,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -5297,7 +5297,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 387,
+					"id": 389,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5311,7 +5311,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 388,
+					"id": 390,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -5329,12 +5329,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 389,
+					"id": 391,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 390,
+							"id": 392,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -5373,7 +5373,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 391,
+					"id": 393,
 					"name": "number",
 					"children": [],
 					"dataTypeProperty":
@@ -5402,7 +5402,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 392,
+					"id": 394,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5431,7 +5431,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 393,
+					"id": 395,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5460,7 +5460,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 394,
+					"id": 396,
 					"name": "name",
 					"children": [],
 					"dataTypeProperty":
@@ -5474,7 +5474,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 395,
+					"id": 397,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5488,7 +5488,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 396,
+					"id": 398,
 					"name": "grandchild",
 					"children": [],
 					"associationEnd":
@@ -5521,7 +5521,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 397,
+					"id": 399,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -5535,7 +5535,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 398,
+					"id": 400,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5549,7 +5549,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 399,
+					"id": 401,
 					"name": "version",
 					"children": [],
 					"associationEnd":
@@ -5567,7 +5567,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 400,
+					"id": 402,
 					"name": "detail",
 					"children": [],
 					"associationEnd":
@@ -5585,7 +5585,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 401,
+					"id": 403,
 					"name": "items",
 					"children": [],
 					"associationEnd":
@@ -5618,7 +5618,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 402,
+					"id": 404,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -5632,7 +5632,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 403,
+					"id": 405,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -5646,7 +5646,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 404,
+					"id": 406,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -5660,7 +5660,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 405,
+					"id": 407,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5674,12 +5674,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 406,
+					"id": 408,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 407,
+							"id": 409,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -5718,7 +5718,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 408,
+					"id": 410,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -5732,7 +5732,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 409,
+					"id": 411,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -5746,7 +5746,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 410,
+					"id": 412,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -5760,7 +5760,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 411,
+					"id": 413,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5774,12 +5774,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 412,
+					"id": 414,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 413,
+							"id": 415,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -5818,7 +5818,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 414,
+					"id": 416,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -5832,7 +5832,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 415,
+					"id": 417,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -5846,7 +5846,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 416,
+					"id": 418,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -5860,7 +5860,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 417,
+					"id": 419,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5874,12 +5874,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 418,
+					"id": 420,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 419,
+							"id": 421,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -5918,7 +5918,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 420,
+					"id": 422,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -5932,7 +5932,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 421,
+					"id": 423,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -5946,12 +5946,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 422,
+					"id": 424,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 423,
+							"id": 425,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -5990,7 +5990,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 424,
+					"id": 426,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -6004,7 +6004,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 425,
+					"id": 427,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -6018,7 +6018,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 426,
+					"id": 428,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -6032,7 +6032,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 427,
+					"id": 429,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6046,7 +6046,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 428,
+					"id": 430,
 					"name": "targets",
 					"children": [],
 					"associationEnd":
@@ -6079,7 +6079,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 429,
+					"id": 431,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -6093,7 +6093,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 430,
+					"id": 432,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -6107,7 +6107,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 431,
+					"id": 433,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -6121,7 +6121,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 432,
+					"id": 434,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6135,7 +6135,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 433,
+					"id": 435,
 					"name": "targets",
 					"children": [],
 					"associationEnd":
@@ -6153,12 +6153,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 434,
+					"id": 436,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 435,
+							"id": 437,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -6197,7 +6197,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 436,
+					"id": 438,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -6211,7 +6211,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 437,
+					"id": 439,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -6225,7 +6225,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 438,
+					"id": 440,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -6239,7 +6239,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 439,
+					"id": 441,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6253,12 +6253,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 440,
+					"id": 442,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 441,
+							"id": 443,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -6282,12 +6282,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 442,
+					"id": 444,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 443,
+							"id": 445,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -6326,7 +6326,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 444,
+					"id": 446,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -6340,7 +6340,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 445,
+					"id": 447,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -6354,7 +6354,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 446,
+					"id": 448,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -6368,7 +6368,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 447,
+					"id": 449,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6382,7 +6382,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 448,
+					"id": 450,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -6415,7 +6415,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 449,
+					"id": 451,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -6429,7 +6429,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 450,
+					"id": 452,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -6443,7 +6443,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 451,
+					"id": 453,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -6457,7 +6457,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 452,
+					"id": 454,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6471,7 +6471,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 453,
+					"id": 455,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -6489,12 +6489,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 454,
+					"id": 456,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 455,
+							"id": 457,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -6533,7 +6533,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 456,
+					"id": 458,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -6547,7 +6547,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 457,
+					"id": 459,
 					"name": "systemFrom",
 					"children": [],
 					"dataTypeProperty":
@@ -6561,7 +6561,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 458,
+					"id": 460,
 					"name": "systemTo",
 					"children": [],
 					"dataTypeProperty":
@@ -6575,7 +6575,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 459,
+					"id": 461,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6589,12 +6589,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 460,
+					"id": 462,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 461,
+							"id": 463,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -6618,12 +6618,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 462,
+					"id": 464,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 463,
+							"id": 465,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -6662,7 +6662,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 464,
+					"id": 466,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -6676,7 +6676,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 465,
+					"id": 467,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6690,12 +6690,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 466,
+					"id": 468,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 467,
+							"id": 469,
 							"name": "name",
 							"children": [],
 							"dataTypeProperty":
@@ -6709,7 +6709,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 468,
+							"id": 470,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -6748,7 +6748,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 469,
+					"id": 471,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -6762,7 +6762,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 470,
+					"id": 472,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6776,12 +6776,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 471,
+					"id": 473,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 472,
+							"id": 474,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -6795,12 +6795,12 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"id": 473,
+							"id": 475,
 							"name": "category",
 							"children": [
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"id": 474,
+									"id": 476,
 									"name": "key",
 									"children": [],
 									"dataTypeProperty":
@@ -6849,7 +6849,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 475,
+					"id": 477,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -6863,7 +6863,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 476,
+					"id": 478,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6877,12 +6877,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 477,
+					"id": 479,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 478,
+							"id": 480,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -6921,7 +6921,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 479,
+					"id": 481,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -6935,7 +6935,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 480,
+					"id": 482,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -6949,12 +6949,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 481,
+					"id": 483,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 482,
+							"id": 484,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -6968,7 +6968,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 483,
+							"id": 485,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -7007,7 +7007,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 484,
+					"id": 486,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -7021,7 +7021,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 485,
+					"id": 487,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7035,12 +7035,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 486,
+					"id": 488,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 487,
+							"id": 489,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -7079,7 +7079,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 488,
+					"id": 490,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -7093,7 +7093,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 489,
+					"id": 491,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7122,7 +7122,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 490,
+					"id": 492,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -7136,7 +7136,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 491,
+					"id": 493,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7150,7 +7150,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 492,
+					"id": 494,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -7183,7 +7183,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 493,
+					"id": 495,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -7197,7 +7197,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 494,
+					"id": 496,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7211,12 +7211,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 495,
+					"id": 497,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 496,
+							"id": 498,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -7240,12 +7240,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 497,
+					"id": 499,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 498,
+							"id": 500,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -7284,7 +7284,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 499,
+					"id": 501,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -7298,7 +7298,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 500,
+					"id": 502,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7312,12 +7312,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 501,
+					"id": 503,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 502,
+							"id": 504,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -7356,7 +7356,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 503,
+					"id": 505,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -7370,7 +7370,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 504,
+					"id": 506,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7399,7 +7399,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 505,
+					"id": 507,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -7413,7 +7413,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 506,
+					"id": 508,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7427,7 +7427,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"id": 507,
+					"id": 509,
 					"name": "target",
 					"children": [],
 					"associationEnd":
@@ -7460,7 +7460,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 508,
+					"id": 510,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -7474,7 +7474,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 509,
+					"id": 511,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7488,12 +7488,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 510,
+					"id": 512,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 511,
+							"id": 513,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -7532,7 +7532,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 512,
+					"id": 514,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -7546,7 +7546,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 513,
+					"id": 515,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7560,12 +7560,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 514,
+					"id": 516,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 515,
+							"id": 517,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -7589,12 +7589,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 516,
+					"id": 518,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 517,
+							"id": 519,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -7633,7 +7633,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 518,
+					"id": 520,
 					"name": "key",
 					"children": [],
 					"dataTypeProperty":
@@ -7647,7 +7647,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 519,
+					"id": 521,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7661,12 +7661,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 520,
+					"id": 522,
 					"name": "orFilteredTargets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 521,
+							"id": 523,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -7680,7 +7680,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 522,
+							"id": 524,
 							"name": "status",
 							"children": [],
 							"dataTypeProperty":
@@ -7704,12 +7704,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 523,
+					"id": 525,
 					"name": "edgePointFilteredTargets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 524,
+							"id": 526,
 							"name": "key",
 							"children": [],
 							"dataTypeProperty":
@@ -7723,7 +7723,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 525,
+							"id": 527,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -7737,7 +7737,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 526,
+							"id": 528,
 							"name": "systemFrom",
 							"children": [],
 							"dataTypeProperty":
@@ -7751,7 +7751,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 527,
+							"id": 529,
 							"name": "systemTo",
 							"children": [],
 							"dataTypeProperty":
@@ -7790,7 +7790,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 528,
+					"id": 530,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -7804,7 +7804,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 529,
+					"id": 531,
 					"name": "targetId",
 					"children": [],
 					"dataTypeProperty":
@@ -7818,7 +7818,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 530,
+					"id": 532,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7832,12 +7832,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 531,
+					"id": 533,
 					"name": "firstTarget",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 532,
+							"id": 534,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -7851,7 +7851,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 533,
+							"id": 535,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -7875,12 +7875,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 534,
+					"id": 536,
 					"name": "secondTarget",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 535,
+							"id": 537,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -7894,7 +7894,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 536,
+							"id": 538,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -7933,7 +7933,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 537,
+					"id": 539,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -7947,7 +7947,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 538,
+					"id": 540,
 					"name": "targetId",
 					"children": [],
 					"dataTypeProperty":
@@ -7961,7 +7961,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 539,
+					"id": 541,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -7975,12 +7975,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 540,
+					"id": 542,
 					"name": "target",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 541,
+							"id": 543,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -7994,7 +7994,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 542,
+							"id": 544,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8018,12 +8018,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 543,
+					"id": 545,
 					"name": "otherTarget",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 544,
+							"id": 546,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8037,7 +8037,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 545,
+							"id": 547,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8076,7 +8076,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 546,
+					"id": 548,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -8090,7 +8090,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 547,
+					"id": 549,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -8104,12 +8104,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 548,
+					"id": 550,
 					"name": "firstSource",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 549,
+							"id": 551,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8123,7 +8123,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 550,
+							"id": 552,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8147,12 +8147,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 551,
+					"id": 553,
 					"name": "firstTargets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 552,
+							"id": 554,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8166,7 +8166,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 553,
+							"id": 555,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8190,12 +8190,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 554,
+					"id": 556,
 					"name": "secondSource",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 555,
+							"id": 557,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8209,7 +8209,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 556,
+							"id": 558,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8233,12 +8233,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 557,
+					"id": 559,
 					"name": "secondTargets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 558,
+							"id": 560,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8252,7 +8252,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 559,
+							"id": 561,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8291,7 +8291,7 @@
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 560,
+					"id": 562,
 					"name": "id",
 					"children": [],
 					"dataTypeProperty":
@@ -8305,7 +8305,7 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-					"id": 561,
+					"id": 563,
 					"name": "value",
 					"children": [],
 					"dataTypeProperty":
@@ -8319,12 +8319,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 562,
+					"id": 564,
 					"name": "source",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 563,
+							"id": 565,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8338,7 +8338,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 564,
+							"id": 566,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8362,12 +8362,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 565,
+					"id": 567,
 					"name": "targets",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 566,
+							"id": 568,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8381,7 +8381,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 567,
+							"id": 569,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8405,12 +8405,12 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"id": 568,
+					"id": 570,
 					"name": "otherTarget",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 569,
+							"id": 571,
 							"name": "id",
 							"children": [],
 							"dataTypeProperty":
@@ -8424,7 +8424,7 @@
 						},
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"id": 570,
+							"id": 572,
 							"name": "value",
 							"children": [],
 							"dataTypeProperty":
@@ -8450,6 +8450,364 @@
 			"classifier":
 			{
 				"name": "SharedForeignKeySelfAndOther"
+			}
+		}
+	},
+	{
+		"name": "SharedNaturalForeignKeySameClassSourceProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"id": 86,
+			"name": "SharedNaturalForeignKeySameClassSourceProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"id": 573,
+					"name": "key",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"id": 574,
+					"name": "targetKey",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "targetKey"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"id": 575,
+					"name": "value",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "value"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"id": 576,
+					"name": "firstTarget",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 577,
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 578,
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "firstTarget"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"id": 579,
+					"name": "secondTarget",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 580,
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 581,
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTarget"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "secondTarget"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "SharedNaturalForeignKeySameClassSource"
+			}
+		}
+	},
+	{
+		"name": "SharedNaturalForeignKeyTwoSelfProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"id": 87,
+			"name": "SharedNaturalForeignKeyTwoSelfProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"id": 582,
+					"name": "key",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"id": 583,
+					"name": "value",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "value"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"id": 584,
+					"name": "firstSource",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 585,
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 586,
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "firstSource"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"id": 587,
+					"name": "firstTargets",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 588,
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 589,
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "firstTargets"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"id": 590,
+					"name": "secondSource",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 591,
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 592,
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "secondSource"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"id": 593,
+					"name": "secondTargets",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 594,
+							"name": "key",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"id": 595,
+							"name": "value",
+							"children": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "SharedNaturalForeignKeyTwoSelf"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "secondTargets"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "SharedNaturalForeignKeyTwoSelf"
 			}
 		}
 	}
