@@ -313,6 +313,14 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updateOwnedNaturalOneToManySource, "validate_duplicate_keys");
 
+		ValidationCase updateVersionedOwnedSource = this.updateCase(
+			"Update_VersionedOwnedSource",
+			"VersionedOwnedSource",
+			"key",
+			"source 1"
+		);
+		this.validate(updateVersionedOwnedSource, "validate_new_children_without_value");
+
 		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
 			"Update_UnownedNaturalOptionalManyToOneSource",
 			"UnownedNaturalOptionalManyToOneSource",
@@ -362,11 +370,9 @@ class PersistentWriterValidatorTest
 			"validate_duplicate_keys",
 			"Update_OwnedNaturalOneToManySource"
 		);
-		// TODO: A patched child without its key is skipped silently instead of being reported
 		this.validate(patchOwnedNaturalOneToManySource, "validate_target_without_key");
 		this.validate(patchOwnedNaturalOneToManySource, "validate_new_target_with_source");
 		this.validate(patchOwnedNaturalOneToManySource, "validate_only_changed_property");
-		// TODO: A patch that adds an owned child without its required property passes validation.
 		this.validate(patchOwnedNaturalOneToManySource, "validate_new_target_without_value");
 
 		ValidationCase patchOwnedNaturalOneToOneSource = this.patchCase(
@@ -383,7 +389,6 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 2"
 		);
-		// TODO: A patch that adds an owned child without its key or without its required property passes validation.
 		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_key");
 		this.validate(patchOwnedNaturalOneToOneSourceWithoutTarget, "validate_new_target_without_value");
 
@@ -393,8 +398,15 @@ class PersistentWriterValidatorTest
 			"id",
 			1L
 		);
-		// TODO: A patch that adds an owned child with a generated id and without its required property passes validation.
 		this.validate(patchOwnedSyntheticOneToManySource, "validate_new_target_without_value");
+
+		ValidationCase patchVersionedOwnedSource = this.patchCase(
+			"Patch_VersionedOwnedSource",
+			"VersionedOwnedSource",
+			"key",
+			"source 1"
+		);
+		this.validate(patchVersionedOwnedSource, "validate_new_children_without_value", "Update_VersionedOwnedSource");
 
 		ValidationCase patchPropertiesOptional = this.patchCase(
 			"Patch_PropertiesOptional",
@@ -867,6 +879,7 @@ class PersistentWriterValidatorTest
 				this.reladomoDataStore,
 				userClass,
 				klass,
+				validationCase.mode(),
 				mutationContext,
 				validationCase.persistentInstance(),
 				incomingInstance,

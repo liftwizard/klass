@@ -31,6 +31,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.OperationMode;
+import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
@@ -67,6 +69,9 @@ public class IncomingUpdateDataModelValidator
 	protected final Klass klass;
 
 	@Nonnull
+	protected final OperationMode operationMode;
+
+	@Nonnull
 	protected final MutationContext mutationContext;
 
 	@Nonnull
@@ -94,6 +99,7 @@ public class IncomingUpdateDataModelValidator
 		@Nonnull DataStore dataStore,
 		@Nullable Klass userKlass,
 		@Nonnull Klass klass,
+		@Nonnull OperationMode operationMode,
 		@Nonnull MutationContext mutationContext,
 		@Nonnull Object persistentInstance,
 		@Nonnull ObjectNode objectNode,
@@ -108,6 +114,7 @@ public class IncomingUpdateDataModelValidator
 		this.dataStore = Objects.requireNonNull(dataStore);
 		this.userKlass = userKlass;
 		this.klass = Objects.requireNonNull(klass);
+		this.operationMode = Objects.requireNonNull(operationMode);
 		this.mutationContext = Objects.requireNonNull(mutationContext);
 		this.persistentInstance = Objects.requireNonNull(persistentInstance);
 		this.objectNode = Objects.requireNonNull(objectNode);
@@ -123,6 +130,7 @@ public class IncomingUpdateDataModelValidator
 		@Nonnull DataStore dataStore,
 		@Nullable Klass userKlass,
 		@Nonnull Klass klass,
+		@Nonnull OperationMode operationMode,
 		@Nonnull MutationContext mutationContext,
 		@Nonnull Object persistentInstance,
 		@Nonnull ObjectNode objectNode,
@@ -134,6 +142,7 @@ public class IncomingUpdateDataModelValidator
 			dataStore,
 			userKlass,
 			klass,
+			operationMode,
 			mutationContext,
 			persistentInstance,
 			objectNode,
@@ -338,6 +347,7 @@ public class IncomingUpdateDataModelValidator
 			this.dataStore,
 			this.userKlass,
 			associationEnd.getType(),
+			this.operationMode,
 			this.mutationContext,
 			persistentInstance,
 			objectNode,
@@ -543,10 +553,15 @@ public class IncomingUpdateDataModelValidator
 				Object childPersistentInstance = this.dataStore.getToOne(this.persistentInstance, associationEnd);
 				if (childPersistentInstance == null)
 				{
-					// TODO: This is a workaround for a bug and should be revisited to see if it still applies in the happy path. The bug started with an association between Owner[1..1] and Details[1..1] owned. The database wound up corrupted with no row or Details. Here we're trying to validate the incoming Details json against the childPersistentInstance which is null. It's possible that this situation comes up with a nullable Details object as well.
+					// The child does not exist yet, so the update creates it
+					this.hasRequiredProperties(associationEnd, childObjectNode, OperationMode.CREATE);
 					return;
 				}
-				this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
+
+				if (this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode))
+				{
+					this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
+				}
 			}
 		}
 		finally
@@ -594,7 +609,7 @@ public class IncomingUpdateDataModelValidator
 				Optional<ImmutableList<Object>> optionalKeysFromJsonNode = incomingKeys.get(index);
 				if (optionalKeysFromJsonNode.isEmpty())
 				{
-					// The child's id is inferred on insert
+					// The child's id is inferred on insert, and RequiredPropertiesValidator already validated it as a creation
 					continue;
 				}
 
@@ -619,6 +634,11 @@ public class IncomingUpdateDataModelValidator
 				Object childPersistentInstance = persistentChildInstancesByKey.get(keysFromJsonNode);
 				if (childPersistentInstance == null)
 				{
+					if (!this.hasRequiredProperties(associationEnd, childObjectNode, OperationMode.CREATE))
+					{
+						continue;
+					}
+
 					// recurse in create mode
 					var validator = new IncomingCreateDataModelValidator(
 						this.dataStore,
@@ -634,7 +654,7 @@ public class IncomingUpdateDataModelValidator
 					);
 					validator.validate();
 				}
-				else
+				else if (this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode))
 				{
 					this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
 				}
@@ -644,6 +664,35 @@ public class IncomingUpdateDataModelValidator
 				this.contextStack.pop();
 			}
 		}
+	}
+
+	/**
+	 * Reports what the json of an owned child lacks or should not have in the given mode, and returns whether it reported no error.
+	 * RequiredPropertiesValidator leaves such a child of a replace or a patch to this validator, because only the data store shows whether the child exists and so whether it is created or updated.
+	 * The validators that query the data store only see a child that has no error here.
+	 */
+	private boolean hasRequiredProperties(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ObjectNode childObjectNode,
+		@Nonnull OperationMode childOperationMode
+	)
+	{
+		if (!this.isInProjection)
+		{
+			// RequiredPropertiesValidator already validated everything inside a reference to an object outside the projection
+			return true;
+		}
+
+		var validator = new RequiredPropertiesValidator(
+			this.contextStack,
+			associationEnd.getType(),
+			childObjectNode,
+			childOperationMode,
+			Optional.of(associationEnd),
+			false,
+			true
+		);
+		return validator.validate();
 	}
 
 	public void handleToOneOutsideProjection(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)
