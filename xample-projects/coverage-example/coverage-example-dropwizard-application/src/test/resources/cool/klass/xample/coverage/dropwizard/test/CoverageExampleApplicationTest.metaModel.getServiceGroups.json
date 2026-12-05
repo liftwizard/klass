@@ -4951,6 +4951,70 @@
 		]
 	},
 	{
+		"name": "SharedForeignKeyTwoClassesSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "SharedForeignKeyTwoClassesSource"
+		},
+		"urls": [
+			{
+				"url": "/sharedForeignKeyTwoClassesSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "SharedForeignKeyTwoClassesSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "SharedForeignKeySelfAndOtherResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "SharedForeignKeySelfAndOther"
+		},
+		"urls": [
+			{
+				"url": "/sharedForeignKeySelfAndOther",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "SharedForeignKeySelfAndOtherProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
 		"name": "SharedKeySourceResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
