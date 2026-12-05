@@ -135,6 +135,8 @@ class CoverageExampleApplicationTest
 			"temporalTargetUnownedNaturalManyToOneSource.get",
 			"temporalTargetUnownedNaturalManyToOneSource"
 		);
+		this.propertiesOptionalPatchFirst();
+		this.propertiesRequiredPatchFirst();
 	}
 
 	private void swaggerSpecIsServed()
@@ -240,6 +242,49 @@ class CoverageExampleApplicationTest
 		this.assertResponse("propertiesRequired.putFirst2", Status.OK, getResponse);
 	}
 
+	private void propertiesOptionalPatchFirst()
+	{
+		Client client = this.getClient("propertiesOptional.patchFirst");
+
+		Response patchTwoPropertiesResponse = this.patchPropertiesById(
+			client,
+			"propertiesOptional",
+			this.slurp("propertiesOptional.patchFirstTwoProperties.json5")
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, patchTwoPropertiesResponse);
+
+		Response getTwoPropertiesResponse = this.getPropertiesById(client, "propertiesOptional");
+		this.assertResponse("propertiesOptional.patchFirstTwoProperties2", Status.OK, getTwoPropertiesResponse);
+
+		Response patchOnePropertyResponse = this.patchPropertiesById(
+			client,
+			"propertiesOptional",
+			this.slurp("propertiesOptional.patchFirstOneProperty.json5")
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, patchOnePropertyResponse);
+
+		// TODO: The second patch sets optionalString to null, though its body leaves optionalString out.
+
+		Response getOnePropertyResponse = this.getPropertiesById(client, "propertiesOptional");
+		this.assertResponse("propertiesOptional.patchFirstOneProperty2", Status.OK, getOnePropertyResponse);
+	}
+
+	private void propertiesRequiredPatchFirst()
+	{
+		Client client = this.getClient("propertiesRequired.patchFirst");
+
+		Response patchResponse = this.patchPropertiesById(
+			client,
+			"propertiesRequired",
+			this.slurp("propertiesRequired.patchFirst.json5")
+		);
+		// TODO: A patch that leaves out a required property fails, because the writer sets every property the body leaves out to null.
+		this.assertResponseStatus(patchResponse, Status.INTERNAL_SERVER_ERROR);
+
+		Response getResponse = this.getPropertiesById(client, "propertiesRequired");
+		this.assertResponse("propertiesRequired.patchFirst2", Status.OK, getResponse);
+	}
+
 	private void unownedNaturalOptionalManyToOnePutWithoutTarget()
 	{
 		Client client = this.getClient("unownedNaturalOptionalManyToOne.putWithoutTarget");
@@ -278,6 +323,17 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation User userId 1")
 			.put(Entity.json(json));
+	}
+
+	private Response patchPropertiesById(Client client, String resource, String json)
+	{
+		return client
+			.target("http://localhost:{port}/api/" + resource + "/{id}")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.resolveTemplate("id", 1)
+			.request()
+			.header("Authorization", "Impersonation User userId 1")
+			.method("PATCH", Entity.json(json));
 	}
 
 	private Response getPropertiesById(Client client, String resource)
