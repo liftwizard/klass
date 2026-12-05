@@ -82,38 +82,38 @@ class JsonDeserializerValidatorTest
 		this.validate(ownedNaturalOneToOne, "validate_expected_actual_null");
 		this.validate(ownedNaturalOneToOne, "validate_expected_actual_boolean");
 
-		var sharedNaturalManyToOne = this.validationCase("SharedNaturalManyToOne");
-		this.validate(sharedNaturalManyToOne, "validate_good");
-		this.validate(sharedNaturalManyToOne, "validate_backwards_association_end");
-		this.validate(sharedNaturalManyToOne, "validate_extra_properties");
-		this.validate(sharedNaturalManyToOne, "validate_expected_actual_missing");
-		this.validate(sharedNaturalManyToOne, "validate_expected_actual_array");
-		this.validate(sharedNaturalManyToOne, "validate_expected_actual_object");
-		this.validate(sharedNaturalManyToOne, "validate_expected_actual_null");
-		this.validate(sharedNaturalManyToOne, "validate_expected_actual_boolean");
+		var unownedNaturalManyToOne = this.validationCase("UnownedNaturalManyToOne");
+		this.validate(unownedNaturalManyToOne, "validate_good");
+		this.validate(unownedNaturalManyToOne, "validate_backwards_association_end");
+		this.validate(unownedNaturalManyToOne, "validate_extra_properties");
+		this.validate(unownedNaturalManyToOne, "validate_expected_actual_missing");
+		this.validate(unownedNaturalManyToOne, "validate_expected_actual_array");
+		this.validate(unownedNaturalManyToOne, "validate_expected_actual_object");
+		this.validate(unownedNaturalManyToOne, "validate_expected_actual_null");
+		this.validate(unownedNaturalManyToOne, "validate_expected_actual_boolean");
 
-		var sharedNaturalOneToMany = this.validationCase("SharedNaturalOneToMany");
-		this.validate(sharedNaturalOneToMany, "validate_good");
-		this.validate(sharedNaturalOneToMany, "validate_backwards_association_end");
-		this.validate(sharedNaturalOneToMany, "validate_duplicate_keys");
-		this.validate(sharedNaturalOneToMany, "validate_extra_properties");
-		this.validate(sharedNaturalOneToMany, "validate_expected_actual_missing");
-		this.validate(sharedNaturalOneToMany, "validate_expected_actual_array");
-		this.validate(sharedNaturalOneToMany, "validate_expected_actual_object");
-		this.validate(sharedNaturalOneToMany, "validate_expected_actual_null");
-		this.validate(sharedNaturalOneToMany, "validate_expected_actual_boolean");
+		var unownedNaturalOneToMany = this.validationCase("UnownedNaturalOneToMany");
+		this.validate(unownedNaturalOneToMany, "validate_good");
+		this.validate(unownedNaturalOneToMany, "validate_backwards_association_end");
+		this.validate(unownedNaturalOneToMany, "validate_duplicate_keys");
+		this.validate(unownedNaturalOneToMany, "validate_extra_properties");
+		this.validate(unownedNaturalOneToMany, "validate_expected_actual_missing");
+		this.validate(unownedNaturalOneToMany, "validate_expected_actual_array");
+		this.validate(unownedNaturalOneToMany, "validate_expected_actual_object");
+		this.validate(unownedNaturalOneToMany, "validate_expected_actual_null");
+		this.validate(unownedNaturalOneToMany, "validate_expected_actual_boolean");
 
-		var sharedNaturalOneToOne = this.validationCase("SharedNaturalOneToOne");
-		this.validate(sharedNaturalOneToOne, "validate_good");
-		this.validate(sharedNaturalOneToOne, "validate_backwards_association_end");
+		var unownedNaturalOneToOne = this.validationCase("UnownedNaturalOneToOne");
+		this.validate(unownedNaturalOneToOne, "validate_good");
+		this.validate(unownedNaturalOneToOne, "validate_backwards_association_end");
 		// TODO: This should fail, or there should be an additional validation
-		this.validate(sharedNaturalOneToOne, "validate_duplicate_keys");
-		this.validate(sharedNaturalOneToOne, "validate_extra_properties");
-		this.validate(sharedNaturalOneToOne, "validate_expected_actual_missing");
-		this.validate(sharedNaturalOneToOne, "validate_expected_actual_array");
-		this.validate(sharedNaturalOneToOne, "validate_expected_actual_object");
-		this.validate(sharedNaturalOneToOne, "validate_expected_actual_null");
-		this.validate(sharedNaturalOneToOne, "validate_expected_actual_boolean");
+		this.validate(unownedNaturalOneToOne, "validate_duplicate_keys");
+		this.validate(unownedNaturalOneToOne, "validate_extra_properties");
+		this.validate(unownedNaturalOneToOne, "validate_expected_actual_missing");
+		this.validate(unownedNaturalOneToOne, "validate_expected_actual_array");
+		this.validate(unownedNaturalOneToOne, "validate_expected_actual_object");
+		this.validate(unownedNaturalOneToOne, "validate_expected_actual_null");
+		this.validate(unownedNaturalOneToOne, "validate_expected_actual_boolean");
 	}
 
 	private void validatePrimitiveCases(String className)

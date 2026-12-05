@@ -94,42 +94,6 @@ service FinalPropertiesResource on FinalProperties
         }
 }
 
-service UnownedNaturalManyToOneTargetResource on UnownedNaturalManyToOneTarget
-{
-    /unownedNaturalManyToOneTarget/{key: String[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.key == key;
-            projection  : UnownedNaturalManyToOneTargetProjection;
-        }
-    /unownedNaturalManyToOneTarget
-        GET
-        {
-            multiplicity: many;
-            criteria    : all;
-            projection  : UnownedNaturalManyToOneTargetProjection;
-        }
-}
-
-service UnownedNaturalManyToOneSourceResource on UnownedNaturalManyToOneSource
-{
-    /unownedNaturalManyToOneSource/{key: String[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.key == key;
-            projection  : UnownedNaturalManyToOneSourceProjection;
-        }
-    /unownedNaturalManyToOneSource
-        GET
-        {
-            multiplicity: many;
-            criteria    : all;
-            projection  : UnownedNaturalManyToOneSourceProjection;
-        }
-}
-
 service OwnedNaturalOneToManySourceResource on OwnedNaturalOneToManySource
 {
     /ownedNaturalOneToManySource/{key: String[1..1]}
@@ -184,21 +148,21 @@ service PrivateKeyOnlySourceResource on PrivateKeyOnlySource
         }
 }
 
-service OwnedNaturalOneToManySelfResource on OwnedNaturalOneToManySelf
+service OwnedNaturalSelfOneToManyNodeResource on OwnedNaturalSelfOneToManyNode
 {
-    /ownedNaturalOneToManySelf/{key: String[1..1]}
+    /ownedNaturalSelfOneToManyNode/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : OwnedNaturalOneToManySelfProjection;
+            projection  : OwnedNaturalSelfOneToManyNodeProjection;
         }
-    /ownedNaturalOneToManySelf
+    /ownedNaturalSelfOneToManyNode
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : OwnedNaturalOneToManySelfProjection;
+            projection  : OwnedNaturalSelfOneToManyNodeProjection;
         }
 }
 
@@ -238,21 +202,21 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
         }
 }
 
-service OwnedSyntheticOneToManySelfResource on OwnedSyntheticOneToManySelf
+service OwnedSyntheticSelfOneToManyNodeResource on OwnedSyntheticSelfOneToManyNode
 {
-    /ownedSyntheticOneToManySelf/{id: Long[1..1]}
+    /ownedSyntheticSelfOneToManyNode/{id: Long[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.id == id;
-            projection  : OwnedSyntheticOneToManySelfProjection;
+            projection  : OwnedSyntheticSelfOneToManyNodeProjection;
         }
-    /ownedSyntheticOneToManySelf
+    /ownedSyntheticSelfOneToManyNode
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : OwnedSyntheticOneToManySelfProjection;
+            projection  : OwnedSyntheticSelfOneToManyNodeProjection;
         }
 }
 
@@ -364,201 +328,201 @@ service FinalReferenceKeySourceResource on FinalReferenceKeySource
         }
 }
 
-service SharedNaturalManyToOneTargetResource on SharedNaturalManyToOneTarget
+service UnownedNaturalManyToOneTargetResource on UnownedNaturalManyToOneTarget
 {
-    /sharedNaturalManyToOneTarget/{key: String[1..1]}
+    /unownedNaturalManyToOneTarget/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : SharedNaturalManyToOneTargetProjection;
+            projection  : UnownedNaturalManyToOneTargetProjection;
         }
-    /sharedNaturalManyToOneTarget
+    /unownedNaturalManyToOneTarget
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedNaturalManyToOneTargetProjection;
+            projection  : UnownedNaturalManyToOneTargetProjection;
         }
 }
 
-service SharedNaturalManyToOneSourceResource on SharedNaturalManyToOneSource
+service UnownedNaturalManyToOneSourceResource on UnownedNaturalManyToOneSource
 {
-    /sharedNaturalManyToOneSource/{key: String[1..1]}
+    /unownedNaturalManyToOneSource/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : SharedNaturalManyToOneSourceProjection;
+            projection  : UnownedNaturalManyToOneSourceProjection;
         }
-    /sharedNaturalManyToOneSource
+    /unownedNaturalManyToOneSource
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedNaturalManyToOneSourceProjection;
+            projection  : UnownedNaturalManyToOneSourceProjection;
         }
 }
 
-service SharedNaturalOneToManySourceResource on SharedNaturalOneToManySource
+service UnownedNaturalOptionalManyToOneTargetResource on UnownedNaturalOptionalManyToOneTarget
 {
-    /sharedNaturalOneToManySource/{key: String[1..1]}
+    /unownedNaturalOptionalManyToOneTarget/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : SharedNaturalOneToManySourceProjection;
+            projection  : UnownedNaturalOptionalManyToOneTargetProjection;
         }
-    /sharedNaturalOneToManySource
+    /unownedNaturalOptionalManyToOneTarget
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedNaturalOneToManySourceProjection;
+            projection  : UnownedNaturalOptionalManyToOneTargetProjection;
         }
 }
 
-service SharedNaturalOneToManyTargetResource on SharedNaturalOneToManyTarget
+service UnownedNaturalOptionalManyToOneSourceResource on UnownedNaturalOptionalManyToOneSource
 {
-    /sharedNaturalOneToManyTarget/{key: String[1..1]}
+    /unownedNaturalOptionalManyToOneSource/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : SharedNaturalOneToManyTargetProjection;
+            projection  : UnownedNaturalOptionalManyToOneSourceProjection;
         }
-    /sharedNaturalOneToManyTarget
+    /unownedNaturalOptionalManyToOneSource
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedNaturalOneToManyTargetProjection;
+            projection  : UnownedNaturalOptionalManyToOneSourceProjection;
         }
 }
 
-service SharedNaturalOneToOneSourceResource on SharedNaturalOneToOneSource
+service UnownedNaturalOneToManySourceResource on UnownedNaturalOneToManySource
 {
-    /sharedNaturalOneToOneSource/{key: String[1..1]}
+    /unownedNaturalOneToManySource/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : SharedNaturalOneToOneSourceProjection;
+            projection  : UnownedNaturalOneToManySourceProjection;
         }
-    /sharedNaturalOneToOneSource
+    /unownedNaturalOneToManySource
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedNaturalOneToOneSourceProjection;
+            projection  : UnownedNaturalOneToManySourceProjection;
         }
 }
 
-service SharedNaturalOneToOneTargetResource on SharedNaturalOneToOneTarget
+service UnownedNaturalOneToManyTargetResource on UnownedNaturalOneToManyTarget
 {
-    /sharedNaturalOneToOneTarget/{key: String[1..1]}
+    /unownedNaturalOneToManyTarget/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : SharedNaturalOneToOneTargetProjection;
+            projection  : UnownedNaturalOneToManyTargetProjection;
         }
-    /sharedNaturalOneToOneTarget
+    /unownedNaturalOneToManyTarget
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedNaturalOneToOneTargetProjection;
+            projection  : UnownedNaturalOneToManyTargetProjection;
         }
 }
 
-service SharedNaturalOneToManySelfResource on SharedNaturalOneToManySelf
+service UnownedNaturalOneToOneSourceResource on UnownedNaturalOneToOneSource
 {
-    /sharedNaturalOneToManySelf/{key: String[1..1]}
+    /unownedNaturalOneToOneSource/{key: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.key == key;
-            projection  : SharedNaturalOneToManySelfProjection;
+            projection  : UnownedNaturalOneToOneSourceProjection;
         }
-    /sharedNaturalOneToManySelf
+    /unownedNaturalOneToOneSource
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedNaturalOneToManySelfProjection;
+            projection  : UnownedNaturalOneToOneSourceProjection;
         }
 }
 
-service SharedSyntheticOneToManySourceResource on SharedSyntheticOneToManySource
+service UnownedNaturalOneToOneTargetResource on UnownedNaturalOneToOneTarget
 {
-    /sharedSyntheticOneToManySource/{id: Long[1..1]}
+    /unownedNaturalOneToOneTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : UnownedNaturalOneToOneTargetProjection;
+        }
+    /unownedNaturalOneToOneTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedNaturalOneToOneTargetProjection;
+        }
+}
+
+service UnownedNaturalSelfOneToManyNodeResource on UnownedNaturalSelfOneToManyNode
+{
+    /unownedNaturalSelfOneToManyNode/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : UnownedNaturalSelfOneToManyNodeProjection;
+        }
+    /unownedNaturalSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedNaturalSelfOneToManyNodeProjection;
+        }
+}
+
+service UnownedSyntheticOneToManySourceResource on UnownedSyntheticOneToManySource
+{
+    /unownedSyntheticOneToManySource/{id: Long[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.id == id;
-            projection  : SharedSyntheticOneToManySourceProjection;
+            projection  : UnownedSyntheticOneToManySourceProjection;
         }
-    /sharedSyntheticOneToManySource
+    /unownedSyntheticOneToManySource
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedSyntheticOneToManySourceProjection;
+            projection  : UnownedSyntheticOneToManySourceProjection;
         }
 }
 
-service SharedSyntheticOneToManyTargetResource on SharedSyntheticOneToManyTarget
+service UnownedSyntheticOneToManyTargetResource on UnownedSyntheticOneToManyTarget
 {
-    /sharedSyntheticOneToManyTarget/{id: Long[1..1]}
+    /unownedSyntheticOneToManyTarget/{id: Long[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.id == id;
-            projection  : SharedSyntheticOneToManyTargetProjection;
+            projection  : UnownedSyntheticOneToManyTargetProjection;
         }
-    /sharedSyntheticOneToManyTarget
+    /unownedSyntheticOneToManyTarget
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedSyntheticOneToManyTargetProjection;
-        }
-}
-
-service SharedSyntheticOneToOneSourceResource on SharedSyntheticOneToOneSource
-{
-    /sharedSyntheticOneToOneSource/{id: Long[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.id == id;
-            projection  : SharedSyntheticOneToOneSourceProjection;
-        }
-    /sharedSyntheticOneToOneSource
-        GET
-        {
-            multiplicity: many;
-            criteria    : all;
-            projection  : SharedSyntheticOneToOneSourceProjection;
-        }
-}
-
-service SharedSyntheticOneToOneTargetResource on SharedSyntheticOneToOneTarget
-{
-    /sharedSyntheticOneToOneTarget/{id: Long[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.id == id;
-            projection  : SharedSyntheticOneToOneTargetProjection;
-        }
-    /sharedSyntheticOneToOneTarget
-        GET
-        {
-            multiplicity: many;
-            criteria    : all;
-            projection  : SharedSyntheticOneToOneTargetProjection;
+            projection  : UnownedSyntheticOneToManyTargetProjection;
         }
 }
 
@@ -598,21 +562,57 @@ service UnownedSyntheticOneToOneTargetResource on UnownedSyntheticOneToOneTarget
         }
 }
 
-service SharedSyntheticOneToManySelfResource on SharedSyntheticOneToManySelf
+service UnownedSyntheticOptionalOneToOneSourceResource on UnownedSyntheticOptionalOneToOneSource
 {
-    /sharedSyntheticOneToManySelf/{id: Long[1..1]}
+    /unownedSyntheticOptionalOneToOneSource/{id: Long[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.id == id;
-            projection  : SharedSyntheticOneToManySelfProjection;
+            projection  : UnownedSyntheticOptionalOneToOneSourceProjection;
         }
-    /sharedSyntheticOneToManySelf
+    /unownedSyntheticOptionalOneToOneSource
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : SharedSyntheticOneToManySelfProjection;
+            projection  : UnownedSyntheticOptionalOneToOneSourceProjection;
+        }
+}
+
+service UnownedSyntheticOptionalOneToOneTargetResource on UnownedSyntheticOptionalOneToOneTarget
+{
+    /unownedSyntheticOptionalOneToOneTarget/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : UnownedSyntheticOptionalOneToOneTargetProjection;
+        }
+    /unownedSyntheticOptionalOneToOneTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedSyntheticOptionalOneToOneTargetProjection;
+        }
+}
+
+service UnownedSyntheticSelfOneToManyNodeResource on UnownedSyntheticSelfOneToManyNode
+{
+    /unownedSyntheticSelfOneToManyNode/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : UnownedSyntheticSelfOneToManyNodeProjection;
+        }
+    /unownedSyntheticSelfOneToManyNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : UnownedSyntheticSelfOneToManyNodeProjection;
         }
 }
 

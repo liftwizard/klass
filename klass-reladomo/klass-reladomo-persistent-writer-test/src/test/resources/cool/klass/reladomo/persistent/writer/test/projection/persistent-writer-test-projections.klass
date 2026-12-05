@@ -1,16 +1,5 @@
 package cool.klass.reladomo.persistent.writer.test.projection
 
-projection SharedSyntheticOneToOneSourceWriterProjection on SharedSyntheticOneToOneSource
-{
-    id    : "SharedSyntheticOneToOneSource id",
-    value : "SharedSyntheticOneToOneSource value",
-    target:
-    {
-        id   : "SharedSyntheticOneToOneTarget id",
-        value: "SharedSyntheticOneToOneTarget value",
-    },
-}
-
 projection UnownedSyntheticOneToOneSourceWriterProjection on UnownedSyntheticOneToOneSource
 {
     id    : "UnownedSyntheticOneToOneSource id",
@@ -19,6 +8,17 @@ projection UnownedSyntheticOneToOneSourceWriterProjection on UnownedSyntheticOne
     {
         id   : "UnownedSyntheticOneToOneTarget id",
         value: "UnownedSyntheticOneToOneTarget value",
+    },
+}
+
+projection UnownedSyntheticOptionalOneToOneSourceWriterProjection on UnownedSyntheticOptionalOneToOneSource
+{
+    id    : "UnownedSyntheticOptionalOneToOneSource id",
+    value : "UnownedSyntheticOptionalOneToOneSource value",
+    target:
+    {
+        id   : "UnownedSyntheticOptionalOneToOneTarget id",
+        value: "UnownedSyntheticOptionalOneToOneTarget value",
     },
 }
 
