@@ -28,6 +28,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.OperationMode;
+import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -285,6 +286,16 @@ public class PersistentCreator
 
 		if (incomingChildInstance.isMissingNode() || incomingChildInstance.isNull())
 		{
+			if (associationEnd.isRequired())
+			{
+				String error = String.format(
+					"Expected value for required unowned association end '%s' but value was %s. %s must run first, and its errors must stop the request.",
+					associationEnd,
+					incomingChildInstance.isNull() ? "null" : "missing",
+					RequiredPropertiesValidator.class.getCanonicalName()
+				);
+				throw new AssertionError(error);
+			}
 			return false;
 		}
 
