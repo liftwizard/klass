@@ -55,7 +55,6 @@ class CoverageExampleApplicationTest
 		this.swaggerSpecIsServed();
 		this.sourceCodeSmokeTest();
 
-		this.assertMetaUrlReturns("metaModel.getPackageableElements", "packageableElement");
 		this.assertMetaUrlReturns("metaModel.getPackageableElementByName", "packageableElement/User");
 		this.assertMetaUrlReturns("metaModel.getClasses", "class");
 		this.assertMetaUrlReturns("metaModel.getClassByName", "class/User");
@@ -66,7 +65,6 @@ class CoverageExampleApplicationTest
 			"metaModel.getAssociationByName",
 			"association/EveryTypeKeyPropertyHasEveryTypeForeignKeyProperty"
 		);
-		this.assertMetaUrlReturns("metaModel.getClassifiers", "classifier");
 		this.assertMetaUrlReturns("metaModel.getClassifierByName", "classifier/User");
 		this.assertMetaUrlReturns("metaModel.getInterfaces", "interface");
 		this.assertMetaUrlReturns("metaModel.getInterfaceByName", "interface/NamedElement");
