@@ -41,7 +41,11 @@ public class KlassOptionalDataGenerator
 	@Override
 	protected void generateIfRequired(Object persistentInstance, @Nonnull DataTypeProperty dataTypeProperty)
 	{
-		if (!dataTypeProperty.isRequired())
+		// A foreign key to the property's own class is optional, and is the only link from this record to the first one
+		if (
+			!dataTypeProperty.isRequired() &&
+			!AbstractDataTypePropertyVisitor.isSelfReferentialForeignKey(dataTypeProperty)
+		)
 		{
 			return;
 		}
