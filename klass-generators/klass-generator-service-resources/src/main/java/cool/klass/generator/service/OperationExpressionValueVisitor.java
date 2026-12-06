@@ -144,9 +144,7 @@ public class OperationExpressionValueVisitor
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		this.stringBuilder.append('"');
-		this.stringBuilder.append(stringLiteralValue.getValue());
-		this.stringBuilder.append('"');
+		this.stringBuilder.append(stringLiteralValue.getQuotedValue());
 	}
 
 	// TODO: Support enumeration literals
