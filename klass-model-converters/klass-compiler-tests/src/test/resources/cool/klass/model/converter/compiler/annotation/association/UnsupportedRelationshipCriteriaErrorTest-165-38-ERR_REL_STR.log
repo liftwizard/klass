@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_REL_STR[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasWideCharacterTargets' compares with string literal "☝", but a string literal in a relationship can only hold ASCII characters.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:165:39)
+
+[39m  1║ [35mpackage [39mdummy
+[39m159║ [35massociation [39mSourceHasWideCharacterTargets
+[39m160║ [36m{
+[39m164║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m165║             [35m&& [39mFilterTarget[36m.[39mstatus [35m== [34m"☝"
+[39m   ║ [31m                                      ^^^
+[39m166║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:165:39[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m165[m
+[36mCharacter: [m39
+═════════════════════════════════════════════════════════════════════════════════════════════

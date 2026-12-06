@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasInTargets' cannot use the operator 'in'.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:114:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m108║ [35massociation [39mSourceHasInTargets
+[39m109║ [36m{
+[39m113║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m114║             [35m&& [39mFilterTarget[36m.[39mstatus [35min [36m([34m"a"[36m, [34m"b"[36m)
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m115║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:114:16[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m114[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasTwoHopTargets' references 'FilterTarget', and a relationship can only reference 'this' and 'TwoHopTarget'.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:175:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m169║ [35massociation [39mSourceHasTwoHopTargets
+[39m170║ [36m{
+[39m174║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m175║             [35m&& [39mFilterTarget[36m.[39mkey [35m== [39mTwoHopTarget[36m.[39mfilterTargetKey
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m176║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:175:16[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m175[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════

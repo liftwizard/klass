@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasOtherClassFilterTargets' references 'AllTarget', and a relationship can only reference 'this' and 'FilterTarget'.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:104:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m 98║ [35massociation [39mSourceHasOtherClassFilterTargets
+[39m 99║ [36m{
+[39m103║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m104║             [35m&& [39mAllTarget[36m.[39mkey [35m== [34m"a"
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^
+[39m105║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:104:16[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m104[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════
