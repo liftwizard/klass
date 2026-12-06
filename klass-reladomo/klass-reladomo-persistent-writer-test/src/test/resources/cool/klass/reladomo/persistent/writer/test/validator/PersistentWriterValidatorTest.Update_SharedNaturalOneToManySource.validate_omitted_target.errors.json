@@ -1,3 +1,0 @@
-[
-	"Error at SharedNaturalOneToManySource.targets. Expected every existing child of unowned association end 'SharedNaturalOneToManySource.targets: SharedNaturalOneToManyTarget[1..*]' but the child with key [omitted target] was missing."
-]

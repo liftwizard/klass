@@ -1,0 +1,4 @@
+[
+	"Error at UnownedNaturalOneToManySource.targets[0].sourceKey. Didn't expect to receive value for foreign key property 'UnownedNaturalOneToManyTarget.sourceKey: String' but value was string: \"key\".",
+	"Error at UnownedNaturalOneToManySource.targets[1].sourceKey. Didn't expect to receive value for foreign key property 'UnownedNaturalOneToManyTarget.sourceKey: String' but value was string: \"key\"."
+]
