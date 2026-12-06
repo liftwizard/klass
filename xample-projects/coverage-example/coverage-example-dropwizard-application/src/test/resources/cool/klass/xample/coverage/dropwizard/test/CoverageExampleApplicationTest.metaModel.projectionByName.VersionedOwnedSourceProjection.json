@@ -1,0 +1,91 @@
+{
+	"name": "VersionedOwnedSourceProjection",
+	"packageName": "cool.klass.xample.coverage",
+	"rootProjection":
+	{
+		"name": "VersionedOwnedSourceProjection",
+		"children": [
+			{
+				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+				"name": "key",
+				"children": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "VersionedOwnedSource"
+					},
+					"name": "key"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+				"name": "value",
+				"children": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "VersionedOwnedSource"
+					},
+					"name": "value"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "version",
+				"children": [],
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "VersionedOwnedSource"
+					},
+					"name": "version"
+				},
+				"projection":
+				{
+					"name": "VersionedOwnedSourceVersionProjection"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "detail",
+				"children": [],
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "VersionedOwnedSource"
+					},
+					"name": "detail"
+				},
+				"projection":
+				{
+					"name": "VersionedOwnedOneToOneTargetProjection"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "items",
+				"children": [],
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "VersionedOwnedSource"
+					},
+					"name": "items"
+				},
+				"projection":
+				{
+					"name": "VersionedOwnedOneToManyTargetProjection"
+				}
+			}
+		],
+		"classifier":
+		{
+			"name": "VersionedOwnedSource"
+		}
+	}
+}

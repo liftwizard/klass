@@ -72,6 +72,7 @@ class CoverageExampleApplicationTest
 		this.assertMetaUrlReturns("metaModel.getProjectionByName", "projection/UserProjection");
 		this.assertMetaUrlReturns("metaModel.getServiceGroups", "serviceGroup");
 		this.assertMetaUrlReturns("metaModel.getServiceGroupByName", "serviceGroup/UserResource");
+		this.metaModelShapesByName();
 
 		this.assertUrlReturns("propertiesOptional.getFirst", "propertiesOptional/1");
 		this.assertUrlReturns("propertiesOptional.getSecond", "propertiesOptional/2");
@@ -142,6 +143,32 @@ class CoverageExampleApplicationTest
 
 		String expectedStringClasspathLocation = this.getClass().getCanonicalName() + "#readOnlySmoke.smoke_test.html";
 		this.fileMatchExtension.assertFileContents(expectedStringClasspathLocation, responseHtml);
+	}
+
+	private void metaModelShapesByName()
+	{
+		this.assertMetaUrlReturns("metaModel.classByName.PropertiesOptional", "class/PropertiesOptional");
+		this.assertMetaUrlReturns("metaModel.classByName.ClassWithDerivedProperty", "class/ClassWithDerivedProperty");
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.ClassHasClassesWithDerivedProperty",
+			"association/ClassHasClassesWithDerivedProperty"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.SelfOwnedNaturalOneToMany",
+			"association/SelfOwnedNaturalOneToMany"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.CompositeKeyReference",
+			"association/CompositeKeyReference"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.projectionByName.VersionedOwnedSourceProjection",
+			"projection/VersionedOwnedSourceProjection"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.serviceGroupByName.PropertiesOptionalResource",
+			"serviceGroup/PropertiesOptionalResource"
+		);
 	}
 
 	private void assertMetaUrlReturns(String testName, String path)

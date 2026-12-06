@@ -1,0 +1,270 @@
+{
+	"name": "PropertiesOptional",
+	"packageName": "cool.klass.xample.coverage",
+	"superInterfaces": [],
+	"classifierModifiers": [
+		{
+			"keyword": "systemTemporal"
+		},
+		{
+			"keyword": "versioned"
+		},
+		{
+			"keyword": "audited"
+		}
+	],
+	"dataTypeProperties": [
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "propertiesOptionalId",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "id"
+				},
+				{
+					"keyword": "key"
+				}
+			],
+			"primitiveType": "Long",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalString",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalInteger",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "Integer",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalLong",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "Long",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalDouble",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "Double",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalFloat",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "Float",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalBoolean",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "Boolean",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalInstant",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "Instant",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalLocalDate",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "LocalDate",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "optionalDerived",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "derived"
+				}
+			],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "system",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "system"
+				},
+				{
+					"keyword": "private"
+				}
+			],
+			"primitiveType": "TemporalRange",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "systemFrom",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "system"
+				},
+				{
+					"keyword": "from"
+				}
+			],
+			"primitiveType": "TemporalInstant",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "systemTo",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "system"
+				},
+				{
+					"keyword": "to"
+				}
+			],
+			"primitiveType": "TemporalInstant",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "createdById",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "createdBy"
+				},
+				{
+					"keyword": "private"
+				},
+				{
+					"keyword": "userId"
+				},
+				{
+					"keyword": "final"
+				}
+			],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "createdOn",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "createdOn"
+				},
+				{
+					"keyword": "final"
+				}
+			],
+			"primitiveType": "Instant",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "lastUpdatedById",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "lastUpdatedBy"
+				},
+				{
+					"keyword": "private"
+				},
+				{
+					"keyword": "userId"
+				}
+			],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		}
+	],
+	"abstractClass": false,
+	"superClass": null,
+	"associationEnds": [
+		{
+			"name": "version"
+		},
+		{
+			"name": "createdBy"
+		},
+		{
+			"name": "lastUpdatedBy"
+		}
+	],
+	"parameterizedProperties": []
+}
