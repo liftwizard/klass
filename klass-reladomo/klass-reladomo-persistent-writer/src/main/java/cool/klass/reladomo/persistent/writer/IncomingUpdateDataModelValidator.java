@@ -31,6 +31,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
@@ -605,14 +606,12 @@ public class IncomingUpdateDataModelValidator
 				ImmutableList<Object> keysFromJsonNode = optionalKeysFromJsonNode.get();
 				if (keysFromJsonNode.contains(null))
 				{
-					this.reportMissingKeys(associationEnd, keysFromJsonNode);
-					continue;
+					throw this.getMissingKeyAssertion(associationEnd, keysFromJsonNode);
 				}
 
 				if (incomingKeyCounts.occurrencesOf(keysFromJsonNode) > 1)
 				{
-					this.reportDuplicateKeys(associationEnd, keysFromJsonNode);
-					continue;
+					throw this.getDuplicateKeysAssertion(associationEnd, keysFromJsonNode);
 				}
 
 				if (!(childJsonNode instanceof ObjectNode childObjectNode))
@@ -660,8 +659,7 @@ public class IncomingUpdateDataModelValidator
 				ImmutableList<Object> keys = this.getKeysFromJsonNode(objectNode, associationEnd, this.objectNode);
 				if (keys.contains(null))
 				{
-					this.reportMissingKeys(associationEnd, keys);
-					return;
+					throw this.getMissingKeyAssertion(associationEnd, keys);
 				}
 
 				// PersistentSynchronizer points the reference at the instance with the incoming key
@@ -735,25 +733,23 @@ public class IncomingUpdateDataModelValidator
 				{
 					// PersistentSynchronizer only updates the existing children of an unowned association end
 					String error = String.format(
-						"Error at %s. Expected an existing child for unowned association end '%s' but got one without a key.",
+						"Error at %s. Expected an existing child for unowned association end '%s' but got one without a key. %s must run first, and its errors must stop the request.",
 						this.getContextString(),
-						associationEnd
+						associationEnd,
+						RequiredPropertiesValidator.class.getCanonicalName()
 					);
-					this.errors.add(error);
-					continue;
+					throw new AssertionError(error);
 				}
 
 				ImmutableList<Object> keysFromJsonNode = optionalKeysFromJsonNode.get();
 				if (keysFromJsonNode.contains(null))
 				{
-					this.reportMissingKeys(associationEnd, keysFromJsonNode);
-					continue;
+					throw this.getMissingKeyAssertion(associationEnd, keysFromJsonNode);
 				}
 
 				if (incomingKeyCounts.occurrencesOf(keysFromJsonNode) > 1)
 				{
-					this.reportDuplicateKeys(associationEnd, keysFromJsonNode);
-					continue;
+					throw this.getDuplicateKeysAssertion(associationEnd, keysFromJsonNode);
 				}
 
 				if (!(childJsonNode instanceof ObjectNode childObjectNode))
@@ -859,11 +855,11 @@ public class IncomingUpdateDataModelValidator
 		{
 			if (optionalKeys.isEmpty() || optionalKeys.get().contains(null))
 			{
-				// Reported with its context by the caller's loop over the incoming children
+				// Handled with its context by the caller's loop over the incoming children
 				return;
 			}
 
-			// A duplicate key is reported with its context by the caller's loop over the incoming children
+			// A duplicate key is asserted on with its context by the caller's loop over the incoming children
 			result.getIfAbsentPut(optionalKeys.get(), incomingInstances.path(index));
 		});
 		return result.asUnmodifiable();
@@ -911,29 +907,22 @@ public class IncomingUpdateDataModelValidator
 		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, jsonObjectNode);
 	}
 
-	private void reportMissingKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
+	private AssertionError getMissingKeyAssertion(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ImmutableList<Object> keys
+	)
 	{
-		associationEnd
-			.getType()
-			.getKeyProperties()
-			.forEachWithIndex((keyProperty, index) ->
-			{
-				if (keys.get(index) != null)
-				{
-					return;
-				}
-
-				String error = String.format(
-					"Error at %s. Expected value for key property '%s.%s: %s%s' but value was %s.",
-					this.getContextString(),
-					keyProperty.getOwningClassifier().getName(),
-					keyProperty.getName(),
-					keyProperty.getType(),
-					keyProperty.isOptional() ? "?" : "",
-					null
-				);
-				this.errors.add(error);
-			});
+		DataTypeProperty keyProperty = associationEnd.getType().getKeyProperties().get(keys.indexOf(null));
+		String error = String.format(
+			"Error at %s. Expected value for key property '%s.%s: %s%s' but value was null. %s must run first, and its errors must stop the request.",
+			this.getContextString(),
+			keyProperty.getOwningClassifier().getName(),
+			keyProperty.getName(),
+			keyProperty.getType(),
+			keyProperty.isOptional() ? "?" : "",
+			RequiredPropertiesValidator.class.getCanonicalName()
+		);
+		return new AssertionError(error);
 	}
 
 	private void reportOmittedChildren(
@@ -965,15 +954,19 @@ public class IncomingUpdateDataModelValidator
 		}
 	}
 
-	private void reportDuplicateKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ImmutableList<Object> keys)
+	private AssertionError getDuplicateKeysAssertion(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ImmutableList<Object> keys
+	)
 	{
 		String error = String.format(
-			"Error at %s. Expected unique keys for the children of association end '%s' but got duplicate key %s.",
+			"Error at %s. Expected unique keys for the children of association end '%s' but got duplicate key %s. %s must run first, and its errors must stop the request.",
 			this.getContextString(),
 			associationEnd,
-			keys
+			keys,
+			RequiredPropertiesValidator.class.getCanonicalName()
 		);
-		this.errors.add(error);
+		return new AssertionError(error);
 	}
 
 	private ImmutableList<Object> getKeysFromJsonNode(
@@ -1029,7 +1022,7 @@ public class IncomingUpdateDataModelValidator
 			}
 			if (childNode.isMissingNode() || childNode.isNull())
 			{
-				// The key is a foreign key, so its value has to come from the nested reference
+				// The key is a foreign key, so its value has to come from the nested reference, and the caller asserts that it did
 				return null;
 			}
 			throw new AssertionError(childNode.getClass().getCanonicalName());
@@ -1037,7 +1030,7 @@ public class IncomingUpdateDataModelValidator
 
 		if (jsonNode instanceof ObjectNode objectNode)
 		{
-			// The json validation does not require a generated id on every reference, so the caller reports a missing key
+			// The caller asserts that the json validation rejected a missing key
 			return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
 		}
 
