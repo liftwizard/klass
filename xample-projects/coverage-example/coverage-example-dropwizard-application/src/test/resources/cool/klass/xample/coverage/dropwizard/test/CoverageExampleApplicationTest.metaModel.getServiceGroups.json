@@ -37,7 +37,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 280,
+								"id": 284,
 								"klass":
 								{
 									"name": "PackageableElement"
@@ -55,7 +55,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 281,
+								"id": 285,
 								"parameter":
 								{
 									"id": 1,
@@ -79,7 +79,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 282,
+								"id": 286,
 								"klass":
 								{
 									"name": "PackageableElement"
@@ -97,7 +97,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 283,
+								"id": 287,
 								"parameter":
 								{
 									"id": 1,
@@ -121,7 +121,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 284,
+								"id": 288,
 								"klass":
 								{
 									"name": "PackageableElement"
@@ -139,7 +139,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 285,
+								"id": 289,
 								"parameter":
 								{
 									"id": 1,
@@ -242,7 +242,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 286,
+								"id": 290,
 								"klass":
 								{
 									"name": "Enumeration"
@@ -260,7 +260,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 287,
+								"id": 291,
 								"parameter":
 								{
 									"id": 2,
@@ -284,7 +284,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 288,
+								"id": 292,
 								"klass":
 								{
 									"name": "Enumeration"
@@ -302,7 +302,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 289,
+								"id": 293,
 								"parameter":
 								{
 									"id": 2,
@@ -326,7 +326,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 290,
+								"id": 294,
 								"klass":
 								{
 									"name": "Enumeration"
@@ -344,7 +344,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 291,
+								"id": 295,
 								"parameter":
 								{
 									"id": 2,
@@ -447,7 +447,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 292,
+								"id": 296,
 								"klass":
 								{
 									"name": "Interface"
@@ -465,7 +465,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 293,
+								"id": 297,
 								"parameter":
 								{
 									"id": 3,
@@ -489,7 +489,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 294,
+								"id": 298,
 								"klass":
 								{
 									"name": "Interface"
@@ -507,7 +507,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 295,
+								"id": 299,
 								"parameter":
 								{
 									"id": 3,
@@ -531,7 +531,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 296,
+								"id": 300,
 								"klass":
 								{
 									"name": "Interface"
@@ -549,7 +549,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 297,
+								"id": 301,
 								"parameter":
 								{
 									"id": 3,
@@ -652,7 +652,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 298,
+								"id": 302,
 								"klass":
 								{
 									"name": "Klass"
@@ -670,7 +670,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 299,
+								"id": 303,
 								"parameter":
 								{
 									"id": 4,
@@ -694,7 +694,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 300,
+								"id": 304,
 								"klass":
 								{
 									"name": "Klass"
@@ -712,7 +712,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 301,
+								"id": 305,
 								"parameter":
 								{
 									"id": 4,
@@ -736,7 +736,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 302,
+								"id": 306,
 								"klass":
 								{
 									"name": "Klass"
@@ -754,7 +754,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 303,
+								"id": 307,
 								"parameter":
 								{
 									"id": 4,
@@ -857,7 +857,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 304,
+								"id": 308,
 								"klass":
 								{
 									"name": "Classifier"
@@ -875,7 +875,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 305,
+								"id": 309,
 								"parameter":
 								{
 									"id": 5,
@@ -899,7 +899,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 306,
+								"id": 310,
 								"klass":
 								{
 									"name": "Classifier"
@@ -917,7 +917,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 307,
+								"id": 311,
 								"parameter":
 								{
 									"id": 5,
@@ -941,7 +941,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 308,
+								"id": 312,
 								"klass":
 								{
 									"name": "Classifier"
@@ -959,7 +959,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 309,
+								"id": 313,
 								"parameter":
 								{
 									"id": 5,
@@ -1062,7 +1062,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 310,
+								"id": 314,
 								"klass":
 								{
 									"name": "Association"
@@ -1080,7 +1080,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 311,
+								"id": 315,
 								"parameter":
 								{
 									"id": 6,
@@ -1104,7 +1104,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 312,
+								"id": 316,
 								"klass":
 								{
 									"name": "Association"
@@ -1122,7 +1122,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 313,
+								"id": 317,
 								"parameter":
 								{
 									"id": 6,
@@ -1146,7 +1146,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 314,
+								"id": 318,
 								"klass":
 								{
 									"name": "Association"
@@ -1164,7 +1164,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 315,
+								"id": 319,
 								"parameter":
 								{
 									"id": 6,
@@ -1267,7 +1267,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 316,
+								"id": 320,
 								"klass":
 								{
 									"name": "NamedProjection"
@@ -1285,7 +1285,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 317,
+								"id": 321,
 								"parameter":
 								{
 									"id": 7,
@@ -1309,7 +1309,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 318,
+								"id": 322,
 								"klass":
 								{
 									"name": "NamedProjection"
@@ -1327,7 +1327,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 319,
+								"id": 323,
 								"parameter":
 								{
 									"id": 7,
@@ -1351,7 +1351,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 320,
+								"id": 324,
 								"klass":
 								{
 									"name": "NamedProjection"
@@ -1369,7 +1369,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 321,
+								"id": 325,
 								"parameter":
 								{
 									"id": 7,
@@ -1472,7 +1472,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 322,
+								"id": 326,
 								"klass":
 								{
 									"name": "ServiceGroup"
@@ -1490,7 +1490,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 323,
+								"id": 327,
 								"parameter":
 								{
 									"id": 8,
@@ -1514,7 +1514,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 324,
+								"id": 328,
 								"klass":
 								{
 									"name": "ServiceGroup"
@@ -1532,7 +1532,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 325,
+								"id": 329,
 								"parameter":
 								{
 									"id": 8,
@@ -1556,7 +1556,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 326,
+								"id": 330,
 								"klass":
 								{
 									"name": "ServiceGroup"
@@ -1574,7 +1574,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 327,
+								"id": 331,
 								"parameter":
 								{
 									"id": 8,
@@ -1677,7 +1677,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 328,
+								"id": 332,
 								"klass":
 								{
 									"name": "User"
@@ -1695,7 +1695,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 329,
+								"id": 333,
 								"parameter":
 								{
 									"id": 9,
@@ -1788,7 +1788,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 330,
+								"id": 334,
 								"klass":
 								{
 									"name": "PropertiesRequired"
@@ -1806,7 +1806,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 331,
+								"id": 335,
 								"parameter":
 								{
 									"id": 10,
@@ -1821,48 +1821,6 @@
 					},
 					{
 						"verb": "PUT",
-						"serviceMultiplicity": "one",
-						"projection": null,
-						"queryCriteria":
-						{
-							"__typename": "klass.model.meta.domain.OperatorCriteria",
-							"operator": "==",
-							"sourceExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 332,
-								"klass":
-								{
-									"name": "PropertiesRequired"
-								},
-								"associationEnds": [],
-								"dataTypeProperty":
-								{
-									"owningClassifier":
-									{
-										"name": "PropertiesRequired"
-									},
-									"name": "propertiesRequiredId"
-								}
-							},
-							"targetExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 333,
-								"parameter":
-								{
-									"id": 10,
-									"name": "propertiesRequiredId"
-								}
-							}
-						},
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					},
-					{
-						"verb": "PATCH",
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1904,7 +1862,7 @@
 						"orderBys": []
 					},
 					{
-						"verb": "DELETE",
+						"verb": "PATCH",
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1933,6 +1891,48 @@
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
 								"id": 341,
+								"parameter":
+								{
+									"id": 10,
+									"name": "propertiesRequiredId"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "DELETE",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 344,
+								"klass":
+								{
+									"name": "PropertiesRequired"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "PropertiesRequired"
+									},
+									"name": "propertiesRequiredId"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 345,
 								"parameter":
 								{
 									"id": 10,
@@ -1999,7 +1999,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 344,
+								"id": 348,
 								"klass":
 								{
 									"name": "PropertiesRequired"
@@ -2017,7 +2017,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 345,
+								"id": 349,
 								"parameter":
 								{
 									"id": 11,
@@ -2062,7 +2062,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 346,
+								"id": 350,
 								"klass":
 								{
 									"name": "PropertiesRequired"
@@ -2080,7 +2080,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 347,
+								"id": 351,
 								"parameter":
 								{
 									"id": 32,
@@ -2135,7 +2135,7 @@
 											"sourceExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-												"id": 348,
+												"id": 352,
 												"klass":
 												{
 													"name": "PropertiesOptional"
@@ -2153,7 +2153,7 @@
 											"targetExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.StringLiteral",
-												"id": 349
+												"id": 353
 											}
 										},
 										"right":
@@ -2163,7 +2163,7 @@
 											"sourceExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-												"id": 350,
+												"id": 354,
 												"klass":
 												{
 													"name": "PropertiesOptional"
@@ -2181,7 +2181,7 @@
 											"targetExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.IntegerLiteral",
-												"id": 351
+												"id": 355
 											}
 										}
 									},
@@ -2192,7 +2192,7 @@
 										"sourceExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-											"id": 352,
+											"id": 356,
 											"klass":
 											{
 												"name": "PropertiesOptional"
@@ -2210,7 +2210,7 @@
 										"targetExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.FloatingPointLiteral",
-											"id": 353
+											"id": 357
 										}
 									}
 								},
@@ -2221,7 +2221,7 @@
 									"sourceExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-										"id": 354,
+										"id": 358,
 										"klass":
 										{
 											"name": "PropertiesOptional"
@@ -2239,7 +2239,7 @@
 									"targetExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.BooleanLiteral",
-										"id": 355
+										"id": 359
 									}
 								}
 							},
@@ -2250,7 +2250,7 @@
 								"sourceExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-									"id": 356,
+									"id": 360,
 									"klass":
 									{
 										"name": "PropertiesOptional"
@@ -2268,7 +2268,7 @@
 								"targetExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.NullLiteral",
-									"id": 357
+									"id": 361
 								}
 							}
 						},
@@ -2328,90 +2328,6 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 358,
-								"klass":
-								{
-									"name": "PropertiesOptional"
-								},
-								"associationEnds": [],
-								"dataTypeProperty":
-								{
-									"owningClassifier":
-									{
-										"name": "PropertiesOptional"
-									},
-									"name": "propertiesOptionalId"
-								}
-							},
-							"targetExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 359,
-								"parameter":
-								{
-									"id": 12,
-									"name": "propertiesOptionalId"
-								}
-							}
-						},
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					},
-					{
-						"verb": "PUT",
-						"serviceMultiplicity": "one",
-						"projection": null,
-						"queryCriteria":
-						{
-							"__typename": "klass.model.meta.domain.OperatorCriteria",
-							"operator": "==",
-							"sourceExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 360,
-								"klass":
-								{
-									"name": "PropertiesOptional"
-								},
-								"associationEnds": [],
-								"dataTypeProperty":
-								{
-									"owningClassifier":
-									{
-										"name": "PropertiesOptional"
-									},
-									"name": "propertiesOptionalId"
-								}
-							},
-							"targetExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 361,
-								"parameter":
-								{
-									"id": 12,
-									"name": "propertiesOptionalId"
-								}
-							}
-						},
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					},
-					{
-						"verb": "PATCH",
-						"serviceMultiplicity": "one",
-						"projection": null,
-						"queryCriteria":
-						{
-							"__typename": "klass.model.meta.domain.OperatorCriteria",
-							"operator": "==",
-							"sourceExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"id": 362,
 								"klass":
 								{
@@ -2444,7 +2360,7 @@
 						"orderBys": []
 					},
 					{
-						"verb": "DELETE",
+						"verb": "PUT",
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2473,6 +2389,90 @@
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
 								"id": 365,
+								"parameter":
+								{
+									"id": 12,
+									"name": "propertiesOptionalId"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "PATCH",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 366,
+								"klass":
+								{
+									"name": "PropertiesOptional"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "PropertiesOptional"
+									},
+									"name": "propertiesOptionalId"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 367,
+								"parameter":
+								{
+									"id": 12,
+									"name": "propertiesOptionalId"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "DELETE",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 368,
+								"klass":
+								{
+									"name": "PropertiesOptional"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "PropertiesOptional"
+									},
+									"name": "propertiesOptionalId"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 369,
 								"parameter":
 								{
 									"id": 12,
@@ -2717,7 +2717,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 366,
+															"id": 370,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -2735,7 +2735,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 367,
+															"id": 371,
 															"parameter":
 															{
 																"id": 13,
@@ -2750,7 +2750,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 368,
+															"id": 372,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -2768,7 +2768,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 369,
+															"id": 373,
 															"parameter":
 															{
 																"id": 14,
@@ -2784,7 +2784,7 @@
 													"sourceExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-														"id": 370,
+														"id": 374,
 														"klass":
 														{
 															"name": "EveryTypeKeyProperty"
@@ -2802,7 +2802,7 @@
 													"targetExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ParameterReference",
-														"id": 371,
+														"id": 375,
 														"parameter":
 														{
 															"id": 15,
@@ -2818,7 +2818,7 @@
 												"sourceExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-													"id": 372,
+													"id": 376,
 													"klass":
 													{
 														"name": "EveryTypeKeyProperty"
@@ -2836,7 +2836,7 @@
 												"targetExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ParameterReference",
-													"id": 373,
+													"id": 377,
 													"parameter":
 													{
 														"id": 16,
@@ -2852,7 +2852,7 @@
 											"sourceExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-												"id": 374,
+												"id": 378,
 												"klass":
 												{
 													"name": "EveryTypeKeyProperty"
@@ -2870,7 +2870,7 @@
 											"targetExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ParameterReference",
-												"id": 375,
+												"id": 379,
 												"parameter":
 												{
 													"id": 17,
@@ -2886,7 +2886,7 @@
 										"sourceExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-											"id": 376,
+											"id": 380,
 											"klass":
 											{
 												"name": "EveryTypeKeyProperty"
@@ -2904,7 +2904,7 @@
 										"targetExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ParameterReference",
-											"id": 377,
+											"id": 381,
 											"parameter":
 											{
 												"id": 18,
@@ -2920,7 +2920,7 @@
 									"sourceExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-										"id": 378,
+										"id": 382,
 										"klass":
 										{
 											"name": "EveryTypeKeyProperty"
@@ -2938,7 +2938,7 @@
 									"targetExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ParameterReference",
-										"id": 379,
+										"id": 383,
 										"parameter":
 										{
 											"id": 19,
@@ -2954,7 +2954,7 @@
 								"sourceExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-									"id": 380,
+									"id": 384,
 									"klass":
 									{
 										"name": "EveryTypeKeyProperty"
@@ -2972,7 +2972,7 @@
 								"targetExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ParameterReference",
-									"id": 381,
+									"id": 385,
 									"parameter":
 									{
 										"id": 20,
@@ -3018,7 +3018,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 382,
+															"id": 386,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -3036,7 +3036,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 383,
+															"id": 387,
 															"parameter":
 															{
 																"id": 13,
@@ -3051,7 +3051,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 384,
+															"id": 388,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -3069,7 +3069,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 385,
+															"id": 389,
 															"parameter":
 															{
 																"id": 14,
@@ -3085,7 +3085,7 @@
 													"sourceExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-														"id": 386,
+														"id": 390,
 														"klass":
 														{
 															"name": "EveryTypeKeyProperty"
@@ -3103,7 +3103,7 @@
 													"targetExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ParameterReference",
-														"id": 387,
+														"id": 391,
 														"parameter":
 														{
 															"id": 15,
@@ -3119,7 +3119,7 @@
 												"sourceExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-													"id": 388,
+													"id": 392,
 													"klass":
 													{
 														"name": "EveryTypeKeyProperty"
@@ -3137,7 +3137,7 @@
 												"targetExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ParameterReference",
-													"id": 389,
+													"id": 393,
 													"parameter":
 													{
 														"id": 16,
@@ -3153,7 +3153,7 @@
 											"sourceExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-												"id": 390,
+												"id": 394,
 												"klass":
 												{
 													"name": "EveryTypeKeyProperty"
@@ -3171,7 +3171,7 @@
 											"targetExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ParameterReference",
-												"id": 391,
+												"id": 395,
 												"parameter":
 												{
 													"id": 17,
@@ -3187,7 +3187,7 @@
 										"sourceExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-											"id": 392,
+											"id": 396,
 											"klass":
 											{
 												"name": "EveryTypeKeyProperty"
@@ -3205,7 +3205,7 @@
 										"targetExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ParameterReference",
-											"id": 393,
+											"id": 397,
 											"parameter":
 											{
 												"id": 18,
@@ -3221,7 +3221,7 @@
 									"sourceExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-										"id": 394,
+										"id": 398,
 										"klass":
 										{
 											"name": "EveryTypeKeyProperty"
@@ -3239,7 +3239,7 @@
 									"targetExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ParameterReference",
-										"id": 395,
+										"id": 399,
 										"parameter":
 										{
 											"id": 19,
@@ -3255,7 +3255,7 @@
 								"sourceExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-									"id": 396,
+									"id": 400,
 									"klass":
 									{
 										"name": "EveryTypeKeyProperty"
@@ -3273,7 +3273,7 @@
 								"targetExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ParameterReference",
-									"id": 397,
+									"id": 401,
 									"parameter":
 									{
 										"id": 20,
@@ -3319,7 +3319,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 398,
+															"id": 402,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -3337,7 +3337,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 399,
+															"id": 403,
 															"parameter":
 															{
 																"id": 13,
@@ -3352,7 +3352,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 400,
+															"id": 404,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -3370,7 +3370,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 401,
+															"id": 405,
 															"parameter":
 															{
 																"id": 14,
@@ -3386,7 +3386,7 @@
 													"sourceExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-														"id": 402,
+														"id": 406,
 														"klass":
 														{
 															"name": "EveryTypeKeyProperty"
@@ -3404,7 +3404,7 @@
 													"targetExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ParameterReference",
-														"id": 403,
+														"id": 407,
 														"parameter":
 														{
 															"id": 15,
@@ -3420,7 +3420,7 @@
 												"sourceExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-													"id": 404,
+													"id": 408,
 													"klass":
 													{
 														"name": "EveryTypeKeyProperty"
@@ -3438,7 +3438,7 @@
 												"targetExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ParameterReference",
-													"id": 405,
+													"id": 409,
 													"parameter":
 													{
 														"id": 16,
@@ -3454,7 +3454,7 @@
 											"sourceExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-												"id": 406,
+												"id": 410,
 												"klass":
 												{
 													"name": "EveryTypeKeyProperty"
@@ -3472,7 +3472,7 @@
 											"targetExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ParameterReference",
-												"id": 407,
+												"id": 411,
 												"parameter":
 												{
 													"id": 17,
@@ -3488,7 +3488,7 @@
 										"sourceExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-											"id": 408,
+											"id": 412,
 											"klass":
 											{
 												"name": "EveryTypeKeyProperty"
@@ -3506,7 +3506,7 @@
 										"targetExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ParameterReference",
-											"id": 409,
+											"id": 413,
 											"parameter":
 											{
 												"id": 18,
@@ -3522,7 +3522,7 @@
 									"sourceExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-										"id": 410,
+										"id": 414,
 										"klass":
 										{
 											"name": "EveryTypeKeyProperty"
@@ -3540,7 +3540,7 @@
 									"targetExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ParameterReference",
-										"id": 411,
+										"id": 415,
 										"parameter":
 										{
 											"id": 19,
@@ -3556,7 +3556,7 @@
 								"sourceExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-									"id": 412,
+									"id": 416,
 									"klass":
 									{
 										"name": "EveryTypeKeyProperty"
@@ -3574,7 +3574,7 @@
 								"targetExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ParameterReference",
-									"id": 413,
+									"id": 417,
 									"parameter":
 									{
 										"id": 20,
@@ -3620,7 +3620,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 414,
+															"id": 418,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -3638,7 +3638,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 415,
+															"id": 419,
 															"parameter":
 															{
 																"id": 13,
@@ -3653,7 +3653,7 @@
 														"sourceExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-															"id": 416,
+															"id": 420,
 															"klass":
 															{
 																"name": "EveryTypeKeyProperty"
@@ -3671,7 +3671,7 @@
 														"targetExpressionValue":
 														{
 															"__typename": "klass.model.meta.domain.ParameterReference",
-															"id": 417,
+															"id": 421,
 															"parameter":
 															{
 																"id": 14,
@@ -3687,7 +3687,7 @@
 													"sourceExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-														"id": 418,
+														"id": 422,
 														"klass":
 														{
 															"name": "EveryTypeKeyProperty"
@@ -3705,7 +3705,7 @@
 													"targetExpressionValue":
 													{
 														"__typename": "klass.model.meta.domain.ParameterReference",
-														"id": 419,
+														"id": 423,
 														"parameter":
 														{
 															"id": 15,
@@ -3721,7 +3721,7 @@
 												"sourceExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-													"id": 420,
+													"id": 424,
 													"klass":
 													{
 														"name": "EveryTypeKeyProperty"
@@ -3739,7 +3739,7 @@
 												"targetExpressionValue":
 												{
 													"__typename": "klass.model.meta.domain.ParameterReference",
-													"id": 421,
+													"id": 425,
 													"parameter":
 													{
 														"id": 16,
@@ -3755,7 +3755,7 @@
 											"sourceExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-												"id": 422,
+												"id": 426,
 												"klass":
 												{
 													"name": "EveryTypeKeyProperty"
@@ -3773,7 +3773,7 @@
 											"targetExpressionValue":
 											{
 												"__typename": "klass.model.meta.domain.ParameterReference",
-												"id": 423,
+												"id": 427,
 												"parameter":
 												{
 													"id": 17,
@@ -3789,7 +3789,7 @@
 										"sourceExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-											"id": 424,
+											"id": 428,
 											"klass":
 											{
 												"name": "EveryTypeKeyProperty"
@@ -3807,7 +3807,7 @@
 										"targetExpressionValue":
 										{
 											"__typename": "klass.model.meta.domain.ParameterReference",
-											"id": 425,
+											"id": 429,
 											"parameter":
 											{
 												"id": 18,
@@ -3823,7 +3823,7 @@
 									"sourceExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-										"id": 426,
+										"id": 430,
 										"klass":
 										{
 											"name": "EveryTypeKeyProperty"
@@ -3841,7 +3841,7 @@
 									"targetExpressionValue":
 									{
 										"__typename": "klass.model.meta.domain.ParameterReference",
-										"id": 427,
+										"id": 431,
 										"parameter":
 										{
 											"id": 19,
@@ -3857,7 +3857,7 @@
 								"sourceExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-									"id": 428,
+									"id": 432,
 									"klass":
 									{
 										"name": "EveryTypeKeyProperty"
@@ -3875,7 +3875,7 @@
 								"targetExpressionValue":
 								{
 									"__typename": "klass.model.meta.domain.ParameterReference",
-									"id": 429,
+									"id": 433,
 									"parameter":
 									{
 										"id": 20,
@@ -3931,90 +3931,6 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 430,
-								"klass":
-								{
-									"name": "FinalProperties"
-								},
-								"associationEnds": [],
-								"dataTypeProperty":
-								{
-									"owningClassifier":
-									{
-										"name": "FinalProperties"
-									},
-									"name": "id"
-								}
-							},
-							"targetExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 431,
-								"parameter":
-								{
-									"id": 21,
-									"name": "id"
-								}
-							}
-						},
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					},
-					{
-						"verb": "PUT",
-						"serviceMultiplicity": "one",
-						"projection": null,
-						"queryCriteria":
-						{
-							"__typename": "klass.model.meta.domain.OperatorCriteria",
-							"operator": "==",
-							"sourceExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 432,
-								"klass":
-								{
-									"name": "FinalProperties"
-								},
-								"associationEnds": [],
-								"dataTypeProperty":
-								{
-									"owningClassifier":
-									{
-										"name": "FinalProperties"
-									},
-									"name": "id"
-								}
-							},
-							"targetExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 433,
-								"parameter":
-								{
-									"id": 21,
-									"name": "id"
-								}
-							}
-						},
-						"authorizeCriteria": null,
-						"validateCriteria": null,
-						"conflictCriteria": null,
-						"orderBys": []
-					},
-					{
-						"verb": "PATCH",
-						"serviceMultiplicity": "one",
-						"projection": null,
-						"queryCriteria":
-						{
-							"__typename": "klass.model.meta.domain.OperatorCriteria",
-							"operator": "==",
-							"sourceExpressionValue":
-							{
-								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"id": 434,
 								"klass":
 								{
@@ -4047,7 +3963,7 @@
 						"orderBys": []
 					},
 					{
-						"verb": "DELETE",
+						"verb": "PUT",
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4076,6 +3992,90 @@
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
 								"id": 437,
+								"parameter":
+								{
+									"id": 21,
+									"name": "id"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "PATCH",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 438,
+								"klass":
+								{
+									"name": "FinalProperties"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "FinalProperties"
+									},
+									"name": "id"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 439,
+								"parameter":
+								{
+									"id": 21,
+									"name": "id"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "DELETE",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"id": 440,
+								"klass":
+								{
+									"name": "FinalProperties"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "FinalProperties"
+									},
+									"name": "id"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"id": 441,
 								"parameter":
 								{
 									"id": 21,
@@ -4162,7 +4162,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 438,
+								"id": 442,
 								"klass":
 								{
 									"name": "UnownedNaturalManyToOneSource"
@@ -4180,7 +4180,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 439,
+								"id": 443,
 								"parameter":
 								{
 									"id": 22,
@@ -4204,7 +4204,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 440,
+								"id": 444,
 								"klass":
 								{
 									"name": "UnownedNaturalManyToOneSource"
@@ -4222,7 +4222,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 441,
+								"id": 445,
 								"parameter":
 								{
 									"id": 22,
@@ -4277,7 +4277,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 442,
+								"id": 446,
 								"klass":
 								{
 									"name": "VersionedOwnedSource"
@@ -4295,7 +4295,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 443,
+								"id": 447,
 								"parameter":
 								{
 									"id": 23,
@@ -4319,7 +4319,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 444,
+								"id": 448,
 								"klass":
 								{
 									"name": "VersionedOwnedSource"
@@ -4337,7 +4337,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 445,
+								"id": 449,
 								"parameter":
 								{
 									"id": 23,
@@ -4411,7 +4411,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 446,
+								"id": 450,
 								"klass":
 								{
 									"name": "CompositeKeyReferenceSource"
@@ -4429,7 +4429,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 447,
+								"id": 451,
 								"parameter":
 								{
 									"id": 24,
@@ -4481,7 +4481,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 448,
+								"id": 452,
 								"klass":
 								{
 									"name": "SharedNaturalManyToOneSource"
@@ -4499,7 +4499,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 449,
+								"id": 453,
 								"parameter":
 								{
 									"id": 25,
@@ -4551,7 +4551,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 450,
+								"id": 454,
 								"klass":
 								{
 									"name": "SharedNaturalOneToManyTarget"
@@ -4569,7 +4569,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 451,
+								"id": 455,
 								"parameter":
 								{
 									"id": 26,
@@ -4621,7 +4621,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 452,
+								"id": 456,
 								"klass":
 								{
 									"name": "SharedNaturalOneToManySelf"
@@ -4639,7 +4639,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 453,
+								"id": 457,
 								"parameter":
 								{
 									"id": 27,
@@ -4691,7 +4691,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 454,
+								"id": 458,
 								"klass":
 								{
 									"name": "SharedSyntheticOneToManyTarget"
@@ -4709,7 +4709,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 455,
+								"id": 459,
 								"parameter":
 								{
 									"id": 28,
@@ -4761,7 +4761,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 456,
+								"id": 460,
 								"klass":
 								{
 									"name": "SharedSyntheticOneToManySelf"
@@ -4779,7 +4779,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 457,
+								"id": 461,
 								"parameter":
 								{
 									"id": 29,
@@ -4885,7 +4885,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 458,
+								"id": 462,
 								"klass":
 								{
 									"name": "OwnedNaturalOneToManySource"
@@ -4903,7 +4903,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 459,
+								"id": 463,
 								"parameter":
 								{
 									"id": 30,
@@ -4977,7 +4977,7 @@
 							"sourceExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-								"id": 460,
+								"id": 464,
 								"klass":
 								{
 									"name": "OwnedSyntheticOneToOneSource"
@@ -4995,7 +4995,7 @@
 							"targetExpressionValue":
 							{
 								"__typename": "klass.model.meta.domain.ParameterReference",
-								"id": 461,
+								"id": 465,
 								"parameter":
 								{
 									"id": 31,
