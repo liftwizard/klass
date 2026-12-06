@@ -398,7 +398,6 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(patchPropertiesRequired, "validate_expected_primitive_actual_array");
 		this.validate(patchPropertiesRequired, "validate_expected_primitive_actual_missing");
-		// TODO: A patch that sets a required property to null passes validation.
 		this.validate(patchPropertiesRequired, "validate_expected_primitive_actual_null");
 		this.validate(patchPropertiesRequired, "validate_expected_primitive_actual_object");
 		this.validate(patchPropertiesRequired, "validate_expected_primitive_actual_string");

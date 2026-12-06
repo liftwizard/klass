@@ -454,12 +454,13 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		if (this.operationMode == OperationMode.PATCH)
+		JsonNode jsonNode = this.objectNode.path(property.getName());
+		if (this.operationMode == OperationMode.PATCH && jsonNode.isMissingNode())
 		{
+			// A patch leaves out what it does not change
 			return;
 		}
 
-		JsonNode jsonNode = this.objectNode.path(property.getName());
 		if (jsonNode.isMissingNode() || jsonNode.isNull())
 		{
 			String error = String.format(
