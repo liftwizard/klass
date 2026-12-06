@@ -1192,6 +1192,241 @@ service FilteredSourceResource on FilteredSource
         }
 }
 
+class SharedForeignKeyTarget
+{
+    id: Long id key;
+    value: String;
+}
+
+class SharedForeignKeyOtherTarget
+{
+    id: Long id key;
+    value: String;
+}
+
+// A foreign key used by two associations to the same class.
+class SharedForeignKeySameClassSource
+{
+    id: Long id key;
+    targetId: Long;
+    value: String;
+}
+
+association SharedForeignKeySameClassFirst
+{
+    firstSameClassSources: SharedForeignKeySameClassSource[0..*];
+    firstTarget: SharedForeignKeyTarget[1..1];
+
+    relationship this.targetId == SharedForeignKeyTarget.id
+}
+
+association SharedForeignKeySameClassSecond
+{
+    secondSameClassSources: SharedForeignKeySameClassSource[0..*];
+    secondTarget: SharedForeignKeyTarget[1..1];
+
+    relationship this.targetId == SharedForeignKeyTarget.id
+}
+
+// A foreign key used by associations to two different classes.
+class SharedForeignKeyTwoClassesSource
+{
+    id: Long id key;
+    targetId: Long;
+    value: String;
+}
+
+association SharedForeignKeyTwoClassesTarget
+{
+    twoClassesSources: SharedForeignKeyTwoClassesSource[0..*];
+    target: SharedForeignKeyTarget[1..1];
+
+    relationship this.targetId == SharedForeignKeyTarget.id
+}
+
+association SharedForeignKeyTwoClassesOtherTarget
+{
+    twoClassesSources: SharedForeignKeyTwoClassesSource[0..*];
+    otherTarget: SharedForeignKeyOtherTarget[1..1];
+
+    relationship this.targetId == SharedForeignKeyOtherTarget.id
+}
+
+// A foreign key used by two self associations.
+// TODO: Sample data makes the first record its own source, because AbstractDataTypePropertyVisitor only treats a foreign key as self-referential when exactly one association uses it.
+class SharedForeignKeyTwoSelf
+{
+    id: Long id key;
+    sourceId: Long? private;
+    value: String;
+}
+
+association SharedForeignKeyTwoSelfFirst
+{
+    firstSource: SharedForeignKeyTwoSelf[0..1];
+    firstTargets: SharedForeignKeyTwoSelf[0..*];
+
+    relationship this.id == SharedForeignKeyTwoSelf.sourceId
+}
+
+association SharedForeignKeyTwoSelfSecond
+{
+    secondSource: SharedForeignKeyTwoSelf[0..1];
+    secondTargets: SharedForeignKeyTwoSelf[0..*];
+
+    relationship this.id == SharedForeignKeyTwoSelf.sourceId
+}
+
+// A foreign key used by a self association and by an association to another class.
+// TODO: Sample data makes the first record its own source, because AbstractDataTypePropertyVisitor only treats a foreign key as self-referential when exactly one association uses it.
+class SharedForeignKeySelfAndOther
+{
+    id: Long id key;
+    sourceId: Long? private;
+    value: String;
+}
+
+association SharedForeignKeySelfAndOtherSelf
+{
+    source: SharedForeignKeySelfAndOther[0..1];
+    targets: SharedForeignKeySelfAndOther[0..*];
+
+    relationship this.id == SharedForeignKeySelfAndOther.sourceId
+}
+
+association SharedForeignKeySelfAndOtherTarget
+{
+    selfAndOtherSources: SharedForeignKeySelfAndOther[0..*];
+    otherTarget: SharedForeignKeyTarget[0..1];
+
+    relationship this.sourceId == SharedForeignKeyTarget.id
+}
+
+projection SharedForeignKeySameClassSourceProjection on SharedForeignKeySameClassSource
+{
+    id          : "SharedForeignKeySameClassSource id",
+    targetId    : "SharedForeignKeySameClassSource targetId",
+    value       : "SharedForeignKeySameClassSource value",
+    firstTarget :
+    {
+        id   : "SharedForeignKeyTarget id",
+        value: "SharedForeignKeyTarget value",
+    },
+    secondTarget:
+    {
+        id   : "SharedForeignKeyTarget id",
+        value: "SharedForeignKeyTarget value",
+    },
+}
+
+service SharedForeignKeySameClassSourceResource on SharedForeignKeySameClassSource
+{
+    /sharedForeignKeySameClassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeySameClassSourceProjection;
+        }
+}
+
+projection SharedForeignKeyTwoClassesSourceProjection on SharedForeignKeyTwoClassesSource
+{
+    id         : "SharedForeignKeyTwoClassesSource id",
+    targetId   : "SharedForeignKeyTwoClassesSource targetId",
+    value      : "SharedForeignKeyTwoClassesSource value",
+    target     :
+    {
+        id   : "SharedForeignKeyTarget id",
+        value: "SharedForeignKeyTarget value",
+    },
+    otherTarget:
+    {
+        id   : "SharedForeignKeyOtherTarget id",
+        value: "SharedForeignKeyOtherTarget value",
+    },
+}
+
+service SharedForeignKeyTwoClassesSourceResource on SharedForeignKeyTwoClassesSource
+{
+    /sharedForeignKeyTwoClassesSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeyTwoClassesSourceProjection;
+        }
+}
+
+projection SharedForeignKeyTwoSelfProjection on SharedForeignKeyTwoSelf
+{
+    id           : "SharedForeignKeyTwoSelf id",
+    value        : "SharedForeignKeyTwoSelf value",
+    firstSource  :
+    {
+        id   : "SharedForeignKeyTwoSelf id",
+        value: "SharedForeignKeyTwoSelf value",
+    },
+    firstTargets :
+    {
+        id   : "SharedForeignKeyTwoSelf id",
+        value: "SharedForeignKeyTwoSelf value",
+    },
+    secondSource :
+    {
+        id   : "SharedForeignKeyTwoSelf id",
+        value: "SharedForeignKeyTwoSelf value",
+    },
+    secondTargets:
+    {
+        id   : "SharedForeignKeyTwoSelf id",
+        value: "SharedForeignKeyTwoSelf value",
+    },
+}
+
+service SharedForeignKeyTwoSelfResource on SharedForeignKeyTwoSelf
+{
+    /sharedForeignKeyTwoSelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeyTwoSelfProjection;
+        }
+}
+
+projection SharedForeignKeySelfAndOtherProjection on SharedForeignKeySelfAndOther
+{
+    id         : "SharedForeignKeySelfAndOther id",
+    value      : "SharedForeignKeySelfAndOther value",
+    source     :
+    {
+        id   : "SharedForeignKeySelfAndOther id",
+        value: "SharedForeignKeySelfAndOther value",
+    },
+    targets    :
+    {
+        id   : "SharedForeignKeySelfAndOther id",
+        value: "SharedForeignKeySelfAndOther value",
+    },
+    otherTarget:
+    {
+        id   : "SharedForeignKeyTarget id",
+        value: "SharedForeignKeyTarget value",
+    },
+}
+
+service SharedForeignKeySelfAndOtherResource on SharedForeignKeySelfAndOther
+{
+    /sharedForeignKeySelfAndOther
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeySelfAndOtherProjection;
+        }
+}
+
 class ClassOwningClassWithDerivedProperty
 {
     key: String key;

@@ -670,6 +670,114 @@ service EdgePointFilteredTargetResource on EdgePointFilteredTarget
         }
 }
 
+service SharedForeignKeyTargetResource on SharedForeignKeyTarget
+{
+    /sharedForeignKeyTarget/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SharedForeignKeyTargetProjection;
+        }
+    /sharedForeignKeyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeyTargetProjection;
+        }
+}
+
+service SharedForeignKeyOtherTargetResource on SharedForeignKeyOtherTarget
+{
+    /sharedForeignKeyOtherTarget/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SharedForeignKeyOtherTargetProjection;
+        }
+    /sharedForeignKeyOtherTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeyOtherTargetProjection;
+        }
+}
+
+service SharedForeignKeySameClassSourceResource on SharedForeignKeySameClassSource
+{
+    /sharedForeignKeySameClassSource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SharedForeignKeySameClassSourceProjection;
+        }
+    /sharedForeignKeySameClassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeySameClassSourceProjection;
+        }
+}
+
+service SharedForeignKeyTwoClassesSourceResource on SharedForeignKeyTwoClassesSource
+{
+    /sharedForeignKeyTwoClassesSource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SharedForeignKeyTwoClassesSourceProjection;
+        }
+    /sharedForeignKeyTwoClassesSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeyTwoClassesSourceProjection;
+        }
+}
+
+service SharedForeignKeyTwoSelfResource on SharedForeignKeyTwoSelf
+{
+    /sharedForeignKeyTwoSelf/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SharedForeignKeyTwoSelfProjection;
+        }
+    /sharedForeignKeyTwoSelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeyTwoSelfProjection;
+        }
+}
+
+service SharedForeignKeySelfAndOtherResource on SharedForeignKeySelfAndOther
+{
+    /sharedForeignKeySelfAndOther/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SharedForeignKeySelfAndOtherProjection;
+        }
+    /sharedForeignKeySelfAndOther
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedForeignKeySelfAndOtherProjection;
+        }
+}
+
 service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDerivedProperty
 {
     /classOwningClassWithDerivedProperty/{key: String[1..1]}
