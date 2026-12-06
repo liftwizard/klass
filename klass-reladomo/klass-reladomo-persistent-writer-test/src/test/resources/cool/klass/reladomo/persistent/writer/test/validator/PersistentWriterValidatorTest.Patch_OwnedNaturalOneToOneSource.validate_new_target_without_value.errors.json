@@ -1,1 +1,3 @@
-[]
+[
+	"Error at OwnedNaturalOneToOneSource.target.value. Expected value for required property 'OwnedNaturalOneToOneTarget.value: String' but value was missing."
+]
