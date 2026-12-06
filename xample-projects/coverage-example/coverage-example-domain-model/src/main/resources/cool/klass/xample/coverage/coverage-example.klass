@@ -1434,3 +1434,95 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             criteria    : this.key == key;
         }
 }
+
+class OperatorFilteredSource
+{
+    key: String key;
+    value: String;
+}
+
+class NotEqualFilteredTarget
+{
+    key: String key;
+    sourceKey: String private;
+    rank: Integer;
+}
+
+class RangeFilteredTarget
+{
+    key: String key;
+    sourceKey: String private;
+    rank: Integer;
+}
+
+class NotNullFilteredTarget
+{
+    key: String key;
+    sourceKey: String private;
+    optionalRank: Integer?;
+}
+
+// The relationship joins on the foreign key and filters with !=, so the source only has the targets whose rank is not 1.
+// TODO: The filter is generated as an equality, so the source only has the targets whose rank is 1.
+association OperatorFilteredSourceHasNotEqualFilteredTargets
+{
+    source: OperatorFilteredSource[1..1];
+    notEqualFilteredTargets: NotEqualFilteredTarget[0..*];
+
+    relationship this.key == NotEqualFilteredTarget.sourceKey
+            && NotEqualFilteredTarget.rank != 1
+}
+
+// The relationship joins on the foreign key and filters with > and >=, so the source only has the targets whose rank is 2.
+// TODO: Cover < and <=, which stop the Javadoc build because Reladomo copies the relationship into the Javadoc of its generated classes without escaping it.
+association OperatorFilteredSourceHasRangeFilteredTargets
+{
+    source: OperatorFilteredSource[1..1];
+    rangeFilteredTargets: RangeFilteredTarget[0..*];
+
+    relationship this.key == RangeFilteredTarget.sourceKey
+            && RangeFilteredTarget.rank > 1
+            && RangeFilteredTarget.rank >= 2
+}
+
+// The relationship joins on the foreign key and filters with != null, so the source only has the targets that have an optionalRank.
+association OperatorFilteredSourceHasNotNullFilteredTargets
+{
+    source: OperatorFilteredSource[1..1];
+    notNullFilteredTargets: NotNullFilteredTarget[0..*];
+
+    relationship this.key == NotNullFilteredTarget.sourceKey
+            && NotNullFilteredTarget.optionalRank != null
+}
+
+projection OperatorFilteredSourceProjection on OperatorFilteredSource
+{
+    key  : "OperatorFilteredSource key",
+    value: "OperatorFilteredSource value",
+    notEqualFilteredTargets:
+    {
+        key : "NotEqualFilteredTarget key",
+        rank: "NotEqualFilteredTarget rank",
+    },
+    rangeFilteredTargets:
+    {
+        key : "RangeFilteredTarget key",
+        rank: "RangeFilteredTarget rank",
+    },
+    notNullFilteredTargets:
+    {
+        key         : "NotNullFilteredTarget key",
+        optionalRank: "NotNullFilteredTarget optionalRank",
+    },
+}
+
+service OperatorFilteredSourceResource on OperatorFilteredSource
+{
+    /operatorFilteredSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OperatorFilteredSourceProjection;
+        }
+}
