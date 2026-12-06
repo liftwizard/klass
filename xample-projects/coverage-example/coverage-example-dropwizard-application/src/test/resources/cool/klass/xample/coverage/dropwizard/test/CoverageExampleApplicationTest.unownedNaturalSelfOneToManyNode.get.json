@@ -1,0 +1,14 @@
+[
+	{
+		"key": "UnownedNaturalSelfOneToManyNode key 1 ☝",
+		"value": "UnownedNaturalSelfOneToManyNode value 1 ☝",
+		"targets": [],
+		"source": null
+	},
+	{
+		"key": "UnownedNaturalSelfOneToManyNode key 2 ✌",
+		"value": "UnownedNaturalSelfOneToManyNode value 2 ✌",
+		"targets": [],
+		"source": null
+	}
+]

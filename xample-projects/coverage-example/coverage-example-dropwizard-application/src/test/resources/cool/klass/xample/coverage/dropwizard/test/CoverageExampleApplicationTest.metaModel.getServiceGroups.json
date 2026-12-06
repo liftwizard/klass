@@ -4217,6 +4217,102 @@
 		]
 	},
 	{
+		"name": "OwnedNaturalOneToOneSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "OwnedNaturalOneToOneSource"
+		},
+		"urls": [
+			{
+				"url": "/ownedNaturalOneToOneSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "OwnedNaturalOneToOneSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "OwnedNaturalSelfOneToManyNodeResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "OwnedNaturalSelfOneToManyNode"
+		},
+		"urls": [
+			{
+				"url": "/ownedNaturalSelfOneToManyNode",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "OwnedNaturalSelfOneToManyNodeProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "OwnedSyntheticOneToManySourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "OwnedSyntheticOneToManySource"
+		},
+		"urls": [
+			{
+				"url": "/ownedSyntheticOneToManySource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "OwnedSyntheticOneToManySourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
 		"name": "OwnedSyntheticOneToOneSourceResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
@@ -4298,6 +4394,38 @@
 									"name": "id"
 								}
 							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "OwnedSyntheticSelfOneToManyNodeResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "OwnedSyntheticSelfOneToManyNode"
+		},
+		"urls": [
+			{
+				"url": "/ownedSyntheticSelfOneToManyNode",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "OwnedSyntheticSelfOneToManyNodeProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
 						},
 						"authorizeCriteria": null,
 						"validateCriteria": null,
@@ -4524,6 +4652,28 @@
 		},
 		"urls": [
 			{
+				"url": "/unownedNaturalManyToOneSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedNaturalManyToOneSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
 				"url": "/unownedNaturalManyToOneSource/{key}",
 				"parameters": [
 					{
@@ -4701,6 +4851,38 @@
 		]
 	},
 	{
+		"name": "UnownedNaturalOneToManySourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "UnownedNaturalOneToManySource"
+		},
+		"urls": [
+			{
+				"url": "/unownedNaturalOneToManySource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedNaturalOneToManySourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
 		"name": "UnownedNaturalOneToManyTargetResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
@@ -4771,6 +4953,38 @@
 		]
 	},
 	{
+		"name": "UnownedNaturalOneToOneSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "UnownedNaturalOneToOneSource"
+		},
+		"urls": [
+			{
+				"url": "/unownedNaturalOneToOneSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedNaturalOneToOneSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
 		"name": "UnownedNaturalSelfOneToManyNodeResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
@@ -4778,6 +4992,28 @@
 			"name": "UnownedNaturalSelfOneToManyNode"
 		},
 		"urls": [
+			{
+				"url": "/unownedNaturalSelfOneToManyNode",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedNaturalSelfOneToManyNodeProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
 			{
 				"url": "/unownedNaturalSelfOneToManyNode/{key}",
 				"parameters": [
@@ -4830,6 +5066,38 @@
 									"name": "key"
 								}
 							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "UnownedSyntheticOneToManySourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "UnownedSyntheticOneToManySource"
+		},
+		"urls": [
+			{
+				"url": "/unownedSyntheticOneToManySource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedSyntheticOneToManySourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
 						},
 						"authorizeCriteria": null,
 						"validateCriteria": null,
@@ -4911,6 +5179,70 @@
 		]
 	},
 	{
+		"name": "UnownedSyntheticOneToOneSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "UnownedSyntheticOneToOneSource"
+		},
+		"urls": [
+			{
+				"url": "/unownedSyntheticOneToOneSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedSyntheticOneToOneSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "UnownedSyntheticOptionalOneToOneSourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "UnownedSyntheticOptionalOneToOneSource"
+		},
+		"urls": [
+			{
+				"url": "/unownedSyntheticOptionalOneToOneSource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedSyntheticOptionalOneToOneSourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
 		"name": "UnownedSyntheticSelfOneToManyNodeResource",
 		"packageName": "cool.klass.xample.coverage",
 		"owningClass":
@@ -4918,6 +5250,28 @@
 			"name": "UnownedSyntheticSelfOneToManyNode"
 		},
 		"urls": [
+			{
+				"url": "/unownedSyntheticSelfOneToManyNode",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedSyntheticSelfOneToManyNodeProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
 			{
 				"url": "/unownedSyntheticSelfOneToManyNode/{id}",
 				"parameters": [

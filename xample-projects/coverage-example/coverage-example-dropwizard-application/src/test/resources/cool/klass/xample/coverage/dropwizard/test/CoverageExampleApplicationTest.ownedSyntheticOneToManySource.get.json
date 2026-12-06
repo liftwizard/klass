@@ -1,0 +1,22 @@
+[
+	{
+		"id": 1,
+		"value": "OwnedSyntheticOneToManySource value 1 ☝",
+		"targets": [
+			{
+				"id": 1,
+				"value": "OwnedSyntheticOneToManyTarget value 1 ☝"
+			}
+		]
+	},
+	{
+		"id": 2,
+		"value": "OwnedSyntheticOneToManySource value 2 ✌",
+		"targets": [
+			{
+				"id": 2,
+				"value": "OwnedSyntheticOneToManyTarget value 2 ✌"
+			}
+		]
+	}
+]
