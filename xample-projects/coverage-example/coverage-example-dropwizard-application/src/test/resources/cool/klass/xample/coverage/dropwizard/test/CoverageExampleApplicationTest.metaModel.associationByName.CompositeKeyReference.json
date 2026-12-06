@@ -1,0 +1,110 @@
+{
+	"name": "CompositeKeyReference",
+	"packageName": "cool.klass.xample.coverage",
+	"associationEnds": [
+		{
+			"name": "sources",
+			"direction": "source",
+			"multiplicity": "0..*",
+			"resultType":
+			{
+				"name": "CompositeKeyReferenceSource"
+			},
+			"associationEndModifiers": [],
+			"orderBys": []
+		},
+		{
+			"name": "target",
+			"direction": "target",
+			"multiplicity": "0..1",
+			"resultType":
+			{
+				"name": "CompositeKeyReferenceTarget"
+			},
+			"associationEndModifiers": [],
+			"orderBys": []
+		}
+	],
+	"criteria":
+	{
+		"__typename": "klass.model.meta.domain.AndCriteria",
+		"left":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "CompositeKeyReferenceSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "CompositeKeyReferenceSource"
+					},
+					"name": "targetParentKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "CompositeKeyReferenceTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "CompositeKeyReferenceTarget"
+					},
+					"name": "parentKey"
+				}
+			}
+		},
+		"right":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "CompositeKeyReferenceSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "CompositeKeyReferenceSource"
+					},
+					"name": "targetName"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "CompositeKeyReferenceTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "CompositeKeyReferenceTarget"
+					},
+					"name": "name"
+				}
+			}
+		}
+	}
+}
