@@ -1,0 +1,18 @@
+[
+	{
+		"key": "TemporalTargetUnownedNaturalManyToOneSource key 1 ☝",
+		"value": "TemporalTargetUnownedNaturalManyToOneSource value 1 ☝",
+		"target":
+		{
+			"key": "TemporalTargetUnownedNaturalManyToOneTarget key 1 ☝"
+		}
+	},
+	{
+		"key": "TemporalTargetUnownedNaturalManyToOneSource key 2 ✌",
+		"value": "TemporalTargetUnownedNaturalManyToOneSource value 2 ✌",
+		"target":
+		{
+			"key": "TemporalTargetUnownedNaturalManyToOneTarget key 2 ✌"
+		}
+	}
+]
