@@ -166,6 +166,7 @@ class CoverageExampleApplicationTest
 			"temporalTargetUnownedNaturalManyToOneSource.get",
 			"temporalTargetUnownedNaturalManyToOneSource"
 		);
+		this.assertUrlReturns("operatorFilteredSource.get", "operatorFilteredSource");
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
@@ -292,6 +293,14 @@ class CoverageExampleApplicationTest
 		this.assertMetaUrlReturns(
 			"metaModel.associationByName.FilteredSourceHasEdgePointFilteredTargets",
 			"association/FilteredSourceHasEdgePointFilteredTargets"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.OperatorFilteredSourceHasNotEqualFilteredTargets",
+			"association/OperatorFilteredSourceHasNotEqualFilteredTargets"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.OperatorFilteredSourceHasRangeFilteredTargets",
+			"association/OperatorFilteredSourceHasRangeFilteredTargets"
 		);
 		this.assertMetaUrlReturns(
 			"metaModel.associationByName.PropertiesRequiredHasCreatedBy",

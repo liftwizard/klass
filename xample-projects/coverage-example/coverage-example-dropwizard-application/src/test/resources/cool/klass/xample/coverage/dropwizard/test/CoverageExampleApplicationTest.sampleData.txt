@@ -90,6 +90,21 @@ key                                  , secondRequiredString
 "AbstractInheritedProperties key 3 ☝", "InheritedPropertiesSecondSubclass secondRequiredString 1 ☝"
 "AbstractInheritedProperties key 4 ✌", "InheritedPropertiesSecondSubclass secondRequiredString 2 ✌"
 
+class cool.klass.xample.coverage.NotEqualFilteredTarget
+key                             , sourceKey                       , rank
+"NotEqualFilteredTarget key 1 ☝", "OperatorFilteredSource key 1 ☝",    1
+"NotEqualFilteredTarget key 2 ✌", "OperatorFilteredSource key 2 ✌",    2
+
+class cool.klass.xample.coverage.NotNullFilteredTarget
+key                            , sourceKey                       , optionalRank
+"NotNullFilteredTarget key 1 ☝", "OperatorFilteredSource key 1 ☝",            1
+"NotNullFilteredTarget key 2 ✌", "OperatorFilteredSource key 2 ✌",         null
+
+class cool.klass.xample.coverage.OperatorFilteredSource
+key                             , value
+"OperatorFilteredSource key 1 ☝", "OperatorFilteredSource value 1 ☝"
+"OperatorFilteredSource key 2 ✌", "OperatorFilteredSource value 2 ✌"
+
 class cool.klass.xample.coverage.OrFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , status
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "OrFilteredTarget status 1 ☝"
@@ -184,6 +199,11 @@ class cool.klass.xample.coverage.PropertiesRequiredVersion
 systemFrom             , systemTo, propertiesRequiredId, createdById    , createdOn              , lastUpdatedById, number
 "1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
 "1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
+
+class cool.klass.xample.coverage.RangeFilteredTarget
+key                          , sourceKey                       , rank
+"RangeFilteredTarget key 1 ☝", "OperatorFilteredSource key 1 ☝",    1
+"RangeFilteredTarget key 2 ✌", "OperatorFilteredSource key 2 ✌",    2
 
 class cool.klass.xample.coverage.SharedKeySource
 id, value
