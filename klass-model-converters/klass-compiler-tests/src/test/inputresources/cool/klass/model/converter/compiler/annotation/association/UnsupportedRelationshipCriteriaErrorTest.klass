@@ -75,7 +75,6 @@ class TwoHopTarget
 }
 
 // A filter on 'this' and a filter on the target class inside the same '||'.
-// TODO: Report a compiler error.
 association SourceHasMixedSideOrTargets
 {
     mixedSideOrSource: Source[1..1];
@@ -86,7 +85,6 @@ association SourceHasMixedSideOrTargets
 }
 
 // Filters on two different classes inside the same '||'.
-// TODO: Report a compiler error.
 association SourceHasOtherClassOrTargets
 {
     otherClassOrSource: Source[1..1];
@@ -97,7 +95,6 @@ association SourceHasOtherClassOrTargets
 }
 
 // A filter on a class that is not in the association.
-// TODO: Report a compiler error.
 association SourceHasOtherClassFilterTargets
 {
     otherClassFilterSource: Source[1..1];
@@ -108,7 +105,6 @@ association SourceHasOtherClassFilterTargets
 }
 
 // A filter with 'in'.
-// TODO: Report a compiler error.
 association SourceHasInTargets
 {
     inSource: Source[1..1];
@@ -119,7 +115,6 @@ association SourceHasInTargets
 }
 
 // A filter with a string operator.
-// TODO: Report a compiler error.
 association SourceHasStartsWithTargets
 {
     startsWithSource: Source[1..1];
@@ -130,7 +125,7 @@ association SourceHasStartsWithTargets
 }
 
 // A filter with null on the left.
-// TODO: Report that null must be on the right, instead of incompatible types that are the same type.
+// TODO: The type check also reports incompatible types that are the same type.
 association SourceHasLeftNullTargets
 {
     leftNullSource: Source[1..1];
@@ -141,7 +136,6 @@ association SourceHasLeftNullTargets
 }
 
 // A filter that compares a property with null using '<'.
-// TODO: Report a compiler error.
 association SourceHasLessThanNullTargets
 {
     lessThanNullSource: Source[1..1];
@@ -152,7 +146,6 @@ association SourceHasLessThanNullTargets
 }
 
 // A filter that compares a property with 'user'.
-// TODO: Report a compiler error.
 association SourceHasUserTargets
 {
     userSource: Source[1..1];
@@ -163,7 +156,6 @@ association SourceHasUserTargets
 }
 
 // A filter whose string literal has a character above U+00FF.
-// TODO: Report a compiler error.
 association SourceHasWideCharacterTargets
 {
     wideCharacterSource: Source[1..1];
@@ -174,7 +166,6 @@ association SourceHasWideCharacterTargets
 }
 
 // A join through a class that is not in the association.
-// TODO: Report a compiler error.
 association SourceHasTwoHopTargets
 {
     twoHopSource: Source[1..1];

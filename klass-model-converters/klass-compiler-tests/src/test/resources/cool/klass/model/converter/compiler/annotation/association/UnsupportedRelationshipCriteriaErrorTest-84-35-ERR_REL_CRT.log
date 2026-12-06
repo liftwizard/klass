@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasMixedSideOrTargets' filters 'FilterTarget.status' inside the same '||' as 'this.key', and every filter inside one '||' has to be on the same class.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:84:36)
+
+[39m 1║ [35mpackage [39mdummy
+[39m78║ [35massociation [39mSourceHasMixedSideOrTargets
+[39m79║ [36m{
+[39m83║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m84║             [35m&& [36m([32mthis[36m.[39mkey [35m== [34m"a" [35m|| [39mFilterTarget[36m.[39mstatus [35m== [34m"b"[36m)
+[39m  ║ [31m                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m85║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:84:36[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m84[m
+[36mCharacter: [m36
+═════════════════════════════════════════════════════════════════════════════════════════════
