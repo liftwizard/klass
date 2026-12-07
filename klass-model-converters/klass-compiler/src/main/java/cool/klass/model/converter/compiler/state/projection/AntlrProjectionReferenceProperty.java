@@ -21,6 +21,7 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
@@ -36,6 +37,7 @@ import cool.klass.model.meta.domain.projection.AbstractProjectionElement.Project
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionReferencePropertyImpl.ProjectionReferencePropertyBuilder;
+import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -118,6 +120,13 @@ public class AntlrProjectionReferenceProperty
 		return (ProjectionReferencePropertyContext) super.getElementContext();
 	}
 
+	@Nullable
+	@Override
+	public ClassifierReferenceContext getClassifierReferenceContext()
+	{
+		return this.getElementContext().classifierReference();
+	}
+
 	@Nonnull
 	@Override
 	public ProjectionReferencePropertyBuilder build()
@@ -193,6 +202,12 @@ public class AntlrProjectionReferenceProperty
 			parentClassifier == AntlrClassifier.NOT_FOUND
 		)
 		{
+			return;
+		}
+
+		if (this.isClassifierQualifierNotFound())
+		{
+			this.reportClassifierQualifierNotFound(compilerAnnotationHolder);
 			return;
 		}
 

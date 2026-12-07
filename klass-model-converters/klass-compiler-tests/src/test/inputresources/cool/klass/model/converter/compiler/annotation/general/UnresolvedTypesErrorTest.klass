@@ -176,7 +176,7 @@ service UnresolvedClassResource on UnresolvedClass
 
 projection ProjectionWithUnresolvedQualifiers on Parent
 {
-    // TODO: Report that each qualifier names a missing class, instead of duplicate members, nothing, or a missing member of Parent.
+    // Each qualifier names a missing class.
     FirstUnresolvedSubclass.value : "Value",
     SecondUnresolvedSubclass.value: "Value",
     ThirdUnresolvedSubclass.other : "Other",

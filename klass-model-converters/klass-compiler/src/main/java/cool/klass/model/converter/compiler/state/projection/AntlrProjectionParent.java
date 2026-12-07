@@ -86,9 +86,9 @@ public abstract class AntlrProjectionParent
 	protected ImmutableSet<AntlrProjectionChild> getDuplicateMembers()
 	{
 		MutableSet<AntlrProjectionChild> duplicates = Sets.mutable.empty();
-		MutableListMultimap<String, AntlrProjectionChild> byName = this.children.groupBy(
-			AntlrProjectionElement::getName
-		);
+		MutableListMultimap<String, AntlrProjectionChild> byName = this.children
+			.reject(AntlrProjectionChild::isClassifierQualifierNotFound)
+			.groupBy(AntlrProjectionElement::getName);
 
 		byName.forEachKeyMultiValues((name, members) ->
 		{
