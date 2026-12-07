@@ -428,6 +428,19 @@
 			"name": "ClassifierInterfaceMappingProjection",
 			"children": [
 				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "ordinal",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "ClassifierInterfaceMapping"
+						},
+						"name": "ordinal"
+					}
+				},
+				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 					"name": "superInterface",
 					"children": [
@@ -967,6 +980,19 @@
 					}
 				},
 				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "ordinal",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Url"
+						},
+						"name": "ordinal"
+					}
+				},
+				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameters",
 					"children": [],
@@ -1108,6 +1134,19 @@
 					}
 				},
 				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "ordinal",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "UrlParameter"
+						},
+						"name": "ordinal"
+					}
+				},
+				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameter",
 					"children": [],
@@ -1149,6 +1188,19 @@
 							"name": "Service"
 						},
 						"name": "verb"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "ordinal",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Service"
+						},
+						"name": "ordinal"
 					}
 				},
 				{
@@ -2151,6 +2203,19 @@
 							"name": "AssociationEndOrderBy"
 						},
 						"name": "orderByDirection"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "ordinal",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "AssociationEndOrderBy"
+						},
+						"name": "ordinal"
 					}
 				},
 				{

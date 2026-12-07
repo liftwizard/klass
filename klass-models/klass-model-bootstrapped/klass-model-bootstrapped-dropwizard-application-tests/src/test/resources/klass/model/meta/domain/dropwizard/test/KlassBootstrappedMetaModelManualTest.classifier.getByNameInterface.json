@@ -4,6 +4,7 @@
 	"packageName": "klass.model.meta.domain",
 	"superInterfaces": [
 		{
+			"ordinal": 0,
 			"superInterface":
 			{
 				"name": "Element"

@@ -444,11 +444,7 @@
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
+						"propertyModifiers": [],
 						"primitiveType": "INTEGER",
 						"minValidation": null,
 						"maxValidation": null
@@ -2024,11 +2020,7 @@
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
+						"propertyModifiers": [],
 						"primitiveType": "INTEGER",
 						"minValidation": null,
 						"maxValidation": null
@@ -2542,11 +2534,7 @@
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
+						"propertyModifiers": [],
 						"primitiveType": "INTEGER",
 						"minValidation": null,
 						"maxValidation": null
@@ -2648,11 +2636,7 @@
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
+						"propertyModifiers": [],
 						"primitiveType": "INTEGER",
 						"minValidation": null,
 						"maxValidation": null
@@ -2830,11 +2814,7 @@
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
+						"propertyModifiers": [],
 						"primitiveType": "INTEGER",
 						"minValidation": null,
 						"maxValidation": null
