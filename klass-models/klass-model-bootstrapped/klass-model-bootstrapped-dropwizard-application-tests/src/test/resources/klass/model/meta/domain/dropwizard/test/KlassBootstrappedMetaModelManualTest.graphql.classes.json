@@ -2070,6 +2070,20 @@
 						"primitiveType": "STRING",
 						"minValidation": null,
 						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "headerText",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation":
+						{
+							"number": 8192
+						},
+						"propertyModifiers": [],
+						"primitiveType": "STRING",
+						"minValidation": null,
+						"maxValidation": null
 					}
 				],
 				"superClass":
