@@ -1361,8 +1361,79 @@
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+							"name": "klass",
+							"children": [
+								{
+									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+									"name": "name",
+									"children": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "name"
+									}
+								}
+							],
+							"associationEnd":
+							{
+								"owningClass":
+								{
+									"name": "MemberReferencePath"
+								},
+								"name": "klass"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+							"name": "associationEnds",
+							"children": [],
+							"associationEnd":
+							{
+								"owningClass":
+								{
+									"name": "MemberReferencePath"
+								},
+								"name": "associationEnds"
+							},
+							"projection":
+							{
+								"name": "MemberReferencePathAssociationEndMappingProjection"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 							"name": "dataTypeProperty",
 							"children": [
+								{
+									"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+									"name": "owningClassifier",
+									"children": [
+										{
+											"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+											"name": "name",
+											"children": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "NamedElement"
+												},
+												"name": "name"
+											}
+										}
+									],
+									"associationEnd":
+									{
+										"owningClass":
+										{
+											"name": "DataTypeProperty"
+										},
+										"name": "owningClassifier"
+									}
+								},
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
@@ -2224,8 +2295,79 @@
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+							"name": "klass",
+							"children": [
+								{
+									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+									"name": "name",
+									"children": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "name"
+									}
+								}
+							],
+							"associationEnd":
+							{
+								"owningClass":
+								{
+									"name": "MemberReferencePath"
+								},
+								"name": "klass"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+							"name": "associationEnds",
+							"children": [],
+							"associationEnd":
+							{
+								"owningClass":
+								{
+									"name": "MemberReferencePath"
+								},
+								"name": "associationEnds"
+							},
+							"projection":
+							{
+								"name": "MemberReferencePathAssociationEndMappingProjection"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 							"name": "dataTypeProperty",
 							"children": [
+								{
+									"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+									"name": "owningClassifier",
+									"children": [
+										{
+											"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+											"name": "name",
+											"children": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "NamedElement"
+												},
+												"name": "name"
+											}
+										}
+									],
+									"associationEnd":
+									{
+										"owningClass":
+										{
+											"name": "DataTypeProperty"
+										},
+										"name": "owningClassifier"
+									}
+								},
 								{
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
