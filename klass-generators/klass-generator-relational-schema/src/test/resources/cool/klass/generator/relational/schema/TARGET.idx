@@ -1,0 +1,1 @@
+alter table TARGET add constraint TARGET_PK primary key (parent_key, name);

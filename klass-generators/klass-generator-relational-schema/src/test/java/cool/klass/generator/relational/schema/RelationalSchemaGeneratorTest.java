@@ -22,6 +22,7 @@ import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.loader.compiler.DomainModelCompilerLoader;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
@@ -70,6 +71,22 @@ public class RelationalSchemaGeneratorTest
 			this.fileMatchExtension.assertFileContents(tableName + ".idx", idxSourceCode);
 
 			Optional<String> maybeFkSourceCode = FkGenerator.getFk(klass);
+			maybeFkSourceCode.ifPresent((fkSourceCode) ->
+				this.fileMatchExtension.assertFileContents(tableName + ".fk", fkSourceCode)
+			);
+		}
+
+		for (MappingTable mappingTable : domainModel.getMappingTables())
+		{
+			String tableName = CONVERTER.convert(mappingTable.getName());
+
+			String ddlSourceCode = DdlGenerator.getDdl(mappingTable);
+			this.fileMatchExtension.assertFileContents(tableName + ".ddl", ddlSourceCode);
+
+			String idxSourceCode = IdxGenerator.getIdx(mappingTable);
+			this.fileMatchExtension.assertFileContents(tableName + ".idx", idxSourceCode);
+
+			Optional<String> maybeFkSourceCode = FkGenerator.getFk(mappingTable);
 			maybeFkSourceCode.ifPresent((fkSourceCode) ->
 				this.fileMatchExtension.assertFileContents(tableName + ".fk", fkSourceCode)
 			);

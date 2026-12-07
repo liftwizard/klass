@@ -1,0 +1,13 @@
+alter table MANAGERS_HAVE_REPORTS add constraint MANAGERS_HAVE_REPORTS_FK_MANAGER foreign key (
+    manager_id
+)
+references EMPLOYEE(
+    id
+);
+
+alter table MANAGERS_HAVE_REPORTS add constraint MANAGERS_HAVE_REPORTS_FK_REPORT foreign key (
+    report_id
+)
+references EMPLOYEE(
+    id
+);

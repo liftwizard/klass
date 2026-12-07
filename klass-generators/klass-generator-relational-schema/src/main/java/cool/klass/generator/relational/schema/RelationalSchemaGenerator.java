@@ -25,6 +25,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 
@@ -32,6 +33,7 @@ import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingTable;
 
 public class RelationalSchemaGenerator
 {
@@ -50,33 +52,60 @@ public class RelationalSchemaGenerator
 	{
 		for (Klass klass : this.domainModel.getClasses())
 		{
-			String tableName = CONVERTER.convert(klass.getName());
+			this.writeTableFiles(
+				path,
+				klass.getPackageName(),
+				klass.getName(),
+				() -> DdlGenerator.getDdl(klass),
+				() -> IdxGenerator.getIdx(klass),
+				() -> FkGenerator.getFk(klass)
+			);
+		}
 
-			String packageName = klass.getPackageName();
-			String relativePath = packageName.replaceAll("\\.", "/");
-			Path parentPath = path.resolve(relativePath);
-			createDirectories(parentPath);
+		for (MappingTable mappingTable : this.domainModel.getMappingTables())
+		{
+			this.writeTableFiles(
+				path,
+				mappingTable.getPackageName(),
+				mappingTable.getName(),
+				() -> DdlGenerator.getDdl(mappingTable),
+				() -> IdxGenerator.getIdx(mappingTable),
+				() -> FkGenerator.getFk(mappingTable)
+			);
+		}
+	}
 
-			Path ddlOutputPath = parentPath.resolve(tableName + ".ddl");
-			if (!ddlOutputPath.toFile().exists())
-			{
-				String sourceCode = DdlGenerator.getDdl(klass);
-				this.printStringToFile(ddlOutputPath, sourceCode);
-			}
+	private void writeTableFiles(
+		@Nonnull Path path,
+		String packageName,
+		String name,
+		Supplier<String> ddlSupplier,
+		Supplier<String> idxSupplier,
+		Supplier<Optional<String>> fkSupplier
+	)
+	{
+		String tableName = CONVERTER.convert(name);
 
-			Path idxOutputPath = parentPath.resolve(tableName + ".idx");
-			if (!idxOutputPath.toFile().exists())
-			{
-				String sourceCode = IdxGenerator.getIdx(klass);
-				this.printStringToFile(idxOutputPath, sourceCode);
-			}
+		String relativePath = packageName.replaceAll("\\.", "/");
+		Path parentPath = path.resolve(relativePath);
+		createDirectories(parentPath);
 
-			Path fkOutputPath = parentPath.resolve(tableName + ".fk");
-			if (!fkOutputPath.toFile().exists())
-			{
-				Optional<String> sourceCode = FkGenerator.getFk(klass);
-				sourceCode.ifPresent((s) -> this.printStringToFile(fkOutputPath, s));
-			}
+		Path ddlOutputPath = parentPath.resolve(tableName + ".ddl");
+		if (!ddlOutputPath.toFile().exists())
+		{
+			this.printStringToFile(ddlOutputPath, ddlSupplier.get());
+		}
+
+		Path idxOutputPath = parentPath.resolve(tableName + ".idx");
+		if (!idxOutputPath.toFile().exists())
+		{
+			this.printStringToFile(idxOutputPath, idxSupplier.get());
+		}
+
+		Path fkOutputPath = parentPath.resolve(tableName + ".fk");
+		if (!fkOutputPath.toFile().exists())
+		{
+			fkSupplier.get().ifPresent((s) -> this.printStringToFile(fkOutputPath, s));
 		}
 	}
 

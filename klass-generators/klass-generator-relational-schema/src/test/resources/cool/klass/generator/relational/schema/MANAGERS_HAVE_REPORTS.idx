@@ -1,0 +1,2 @@
+alter table MANAGERS_HAVE_REPORTS add constraint MANAGERS_HAVE_REPORTS_PK primary key (manager_id, report_id);
+create index MANAGERS_HAVE_REPORTS_IDX_REPORT on MANAGERS_HAVE_REPORTS(report_id);
