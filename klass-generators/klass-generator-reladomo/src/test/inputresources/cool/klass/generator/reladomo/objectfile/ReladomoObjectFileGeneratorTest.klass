@@ -1,0 +1,58 @@
+package cool.klass.test
+
+class Owner
+    systemTemporal
+{
+    key  : String key;
+    value: String;
+}
+
+class OwnedItem
+    systemTemporal
+{
+    ownerKey: String key private;
+    name    : String key;
+}
+
+class Category
+{
+    key  : String key;
+    title: String;
+}
+
+class Product
+{
+    key        : String key;
+    categoryKey: String private;
+    rank       : Integer;
+}
+
+class Animal
+    abstract
+{
+    key : String key;
+    name: String;
+}
+
+class Dog
+    extends Animal
+{
+    breed: String;
+}
+
+association OwnerHasOwnedItems
+{
+    owner     : Owner[1..1];
+    ownedItems: OwnedItem[0..*] owned;
+
+    relationship this.key == OwnedItem.ownerKey
+}
+
+association CategoryHasProducts
+{
+    category: Category[1..1];
+    products: Product[0..*]
+        orderBy: this.rank descending;
+
+    relationship this.key == Product.categoryKey
+}
