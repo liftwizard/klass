@@ -332,10 +332,7 @@ public class AntlrAssociation
 
 	private void reportManyToManyErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.getSourceEnd().ownsLinks() && this.getTargetEnd().ownsLinks())
-		{
-			this.reportBothEndsOwned(compilerAnnotationHolder);
-		}
+		this.reportManyToManyOwnershipErrors(compilerAnnotationHolder);
 
 		if (this.reportEndTypeErrors(compilerAnnotationHolder))
 		{
@@ -356,17 +353,52 @@ public class AntlrAssociation
 		}
 	}
 
+	private void reportManyToManyOwnershipErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		boolean sourceOwnsLinks = this.getSourceEnd().ownsLinks();
+		boolean targetOwnsLinks = this.getTargetEnd().ownsLinks();
+		if (sourceOwnsLinks && targetOwnsLinks)
+		{
+			String message = String.format(
+				"Both ends of many-to-many association '%s' are owned. Exactly one end may be owned, because only the owned end adds and removes links.",
+				this.getName()
+			);
+			this.reportBothEndsOwned(compilerAnnotationHolder, "ERR_MTM_OWN", message);
+		}
+		else if (!sourceOwnsLinks && !targetOwnsLinks)
+		{
+			String message = String.format(
+				"Many-to-many association '%s' must have exactly one owned end, the end whose JSON adds and removes links. Neither '%s.%s' nor '%s.%s' is owned.",
+				this.getName(),
+				this.getSourceEnd().getOwningClassifier().getName(),
+				this.getSourceEnd().getName(),
+				this.getTargetEnd().getOwningClassifier().getName(),
+				this.getTargetEnd().getName()
+			);
+			compilerAnnotationHolder.add("ERR_MTM_OWN", message, this);
+		}
+	}
+
 	private void reportBothEndsOwned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		String message = String.format(
 			"Both association ends are owned in '%s'. At most one end may be owned.",
 			this.getName()
 		);
+		this.reportBothEndsOwned(compilerAnnotationHolder, "ERR_ASO_OWN", message);
+	}
+
+	private void reportBothEndsOwned(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String message
+	)
+	{
 		AntlrModifier sourceOwnedModifier = this.getSourceEnd().getModifiers().detect(AntlrModifier::isOwned);
 		AntlrModifier targetOwnedModifier = this.getTargetEnd().getModifiers().detect(AntlrModifier::isOwned);
 
 		compilerAnnotationHolder.add(
-			"ERR_ASO_OWN",
+			annotationCode,
 			message,
 			this,
 			Lists.immutable
