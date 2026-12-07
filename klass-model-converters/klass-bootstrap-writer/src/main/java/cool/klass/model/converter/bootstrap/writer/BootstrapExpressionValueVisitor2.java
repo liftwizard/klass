@@ -38,6 +38,7 @@ import klass.model.meta.domain.BooleanLiteral;
 import klass.model.meta.domain.FloatingPointLiteral;
 import klass.model.meta.domain.IntegerLiteral;
 import klass.model.meta.domain.MemberReferencePath;
+import klass.model.meta.domain.MemberReferencePathAssociationEndMapping;
 import klass.model.meta.domain.StringLiteral;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
@@ -52,6 +53,8 @@ public class BootstrapExpressionValueVisitor2
 	> expressionValuesByExpressionValue;
 
 	private final MutableList<MemberReferencePath> bootstrappedMemberReferencePaths = Lists.mutable.empty();
+	private final MutableList<MemberReferencePathAssociationEndMapping> bootstrappedMemberReferencePathAssociationEndMappings =
+		Lists.mutable.empty();
 	private final MutableList<klass.model.meta.domain.TypeMemberReferencePath> bootstrappedTypeMemberReferencePaths =
 		Lists.mutable.empty();
 	private final MutableList<klass.model.meta.domain.ThisMemberReferencePath> bootstrappedThisMemberReferencePaths =
@@ -73,6 +76,11 @@ public class BootstrapExpressionValueVisitor2
 	public MutableList<MemberReferencePath> getBootstrappedMemberReferencePaths()
 	{
 		return this.bootstrappedMemberReferencePaths;
+	}
+
+	public MutableList<MemberReferencePathAssociationEndMapping> getBootstrappedMemberReferencePathAssociationEndMappings()
+	{
+		return this.bootstrappedMemberReferencePathAssociationEndMappings;
 	}
 
 	public MutableList<klass.model.meta.domain.TypeMemberReferencePath> getBootstrappedTypeMemberReferencePaths()
@@ -135,11 +143,6 @@ public class BootstrapExpressionValueVisitor2
 		@Nonnull cool.klass.model.meta.domain.api.value.MemberReferencePath memberReferencePath
 	)
 	{
-		if (memberReferencePath.getAssociationEnds().notEmpty())
-		{
-			throw new AssertionError("TODO");
-		}
-
 		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(memberReferencePath);
 
 		Klass klass = memberReferencePath.getKlass();
@@ -151,6 +154,16 @@ public class BootstrapExpressionValueVisitor2
 		bootstrappedMemberReferencePath.setClassName(klass.getName());
 		bootstrappedMemberReferencePath.setPropertyClassName(property.getOwningClassifier().getName());
 		bootstrappedMemberReferencePath.setPropertyName(property.getName());
+
+		memberReferencePath.getAssociationEnds().forEachWithIndex((associationEnd, index) ->
+		{
+			var bootstrappedMapping = new MemberReferencePathAssociationEndMapping();
+			this.bootstrappedMemberReferencePathAssociationEndMappings.add(bootstrappedMapping);
+			bootstrappedMapping.setMemberReferencePathId(bootstrappedExpressionValue.getId());
+			bootstrappedMapping.setAssociationOwningClassName(associationEnd.getOwningClassifier().getName());
+			bootstrappedMapping.setAssociationEndName(associationEnd.getName());
+			bootstrappedMapping.setOrdinal(index);
+		});
 		return bootstrappedExpressionValue;
 	}
 

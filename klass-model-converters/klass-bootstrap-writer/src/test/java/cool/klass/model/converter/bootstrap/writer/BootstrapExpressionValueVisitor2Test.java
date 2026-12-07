@@ -26,11 +26,13 @@ import cool.klass.model.meta.domain.api.service.Service;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
 import cool.klass.model.meta.domain.api.service.url.Url;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
+import klass.model.meta.domain.ExpressionValueList;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @ExtendWith(LogMarkerTestExtension.class)
 class BootstrapExpressionValueVisitor2Test
@@ -111,14 +113,29 @@ class BootstrapExpressionValueVisitor2Test
 
 		var expressionValueVisitor1 = new BootstrapExpressionValueVisitor1();
 		criteria.visit(new BootstrapExpressionValueCriteriaVisitor(expressionValueVisitor1));
+		// Stands in for the ids that the database assigns when KlassBootstrapWriter inserts the expression values.
+		ExpressionValueList expressionValues = expressionValueVisitor1.getBootstrappedExpressionValues();
+		for (int index = 0; index < expressionValues.size(); index++)
+		{
+			expressionValues.get(index).setId(index + 1L);
+		}
 
 		var expressionValueVisitor2 = new BootstrapExpressionValueVisitor2(
 			expressionValueVisitor1.getExpressionValuesByExpressionValue()
 		);
-		var criteriaVisitor2 = new BootstrapExpressionValueCriteriaVisitor(expressionValueVisitor2);
+		criteria.visit(new BootstrapExpressionValueCriteriaVisitor(expressionValueVisitor2));
 
-		assertThatThrownBy(() -> criteria.visit(criteriaVisitor2))
-			.isInstanceOf(AssertionError.class)
-			.hasMessage("TODO");
+		ImmutableList<String> mappings = expressionValueVisitor2
+			.getBootstrappedMemberReferencePathAssociationEndMappings()
+			.collect((mapping) ->
+				"%d %s.%s %d".formatted(
+					mapping.getMemberReferencePathId(),
+					mapping.getAssociationOwningClassName(),
+					mapping.getAssociationEndName(),
+					mapping.getOrdinal()
+				)
+			)
+			.toImmutable();
+		assertThat(mappings).isEqualTo(Lists.immutable.with("1 Comment.answer 0", "1 Answer.question 1"));
 	}
 }

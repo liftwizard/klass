@@ -94,6 +94,14 @@ class CoverageExampleApplicationTest
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
 		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals");
 		this.assertUrlReturns("filteredSource.get", "filteredSource");
+		this.assertUrlReturns(
+			"ownedSyntheticOneToOneSource.searchByTargetValue",
+			"ownedSyntheticOneToOneSource/search-by-target-value?targetValue=target%20value%201"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.serviceGroupByName.OwnedSyntheticOneToOneSourceResource",
+			"serviceGroup/OwnedSyntheticOneToOneSourceResource"
+		);
 	}
 
 	private void swaggerSpecIsServed()
