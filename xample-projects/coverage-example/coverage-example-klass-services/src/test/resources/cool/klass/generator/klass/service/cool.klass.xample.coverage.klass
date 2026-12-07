@@ -669,3 +669,57 @@ service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDeriv
             projection  : ClassOwningClassWithDerivedPropertyProjection;
         }
 }
+
+service NaturalManyToManySourceResource on NaturalManyToManySource
+{
+    /naturalManyToManySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : NaturalManyToManySourceProjection;
+        }
+    /naturalManyToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : NaturalManyToManySourceProjection;
+        }
+}
+
+service NaturalManyToManyTargetParentResource on NaturalManyToManyTargetParent
+{
+    /naturalManyToManyTargetParent/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : NaturalManyToManyTargetParentProjection;
+        }
+    /naturalManyToManyTargetParent
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : NaturalManyToManyTargetParentProjection;
+        }
+}
+
+service NaturalManyToManyTargetResource on NaturalManyToManyTarget
+{
+    /naturalManyToManyTarget/{parentKey: String[1..1]}/{name: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.parentKey == parentKey && this.name == name;
+            projection  : NaturalManyToManyTargetProjection;
+        }
+    /naturalManyToManyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : NaturalManyToManyTargetProjection;
+        }
+}

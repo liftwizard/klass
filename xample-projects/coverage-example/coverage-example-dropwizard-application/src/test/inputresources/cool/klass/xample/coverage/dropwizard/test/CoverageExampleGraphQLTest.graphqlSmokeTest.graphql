@@ -55,4 +55,28 @@ query
 			number
 		}
 	}
+	naturalManyToManySources
+	{
+		key
+		targets
+		{
+			name
+			parent
+			{
+				key
+			}
+		}
+	}
+	naturalManyToManyTargets
+	{
+		name
+		parent
+		{
+			key
+		}
+		sources
+		{
+			key
+		}
+	}
 }

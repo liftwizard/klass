@@ -112,6 +112,34 @@
 					"number": 1
 				}
 			}
+		],
+		"naturalManyToManySources": [
+			{
+				"key": "NaturalManyToManySource key 1 ☝",
+				"targets": []
+			},
+			{
+				"key": "NaturalManyToManySource key 2 ✌",
+				"targets": []
+			}
+		],
+		"naturalManyToManyTargets": [
+			{
+				"name": "NaturalManyToManyTarget name 1 ☝",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 1 ☝"
+				},
+				"sources": []
+			},
+			{
+				"name": "NaturalManyToManyTarget name 2 ✌",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 2 ✌"
+				},
+				"sources": []
+			}
 		]
 	}
 }

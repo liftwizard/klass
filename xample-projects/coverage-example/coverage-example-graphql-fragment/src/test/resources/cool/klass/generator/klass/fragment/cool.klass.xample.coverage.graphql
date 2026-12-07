@@ -550,6 +550,31 @@ fragment ClassWithDerivedPropertyFragment on ClassWithDerivedProperty
 	derivedOptionalLocalDate
 }
 
+fragment NaturalManyToManySourceFragment on NaturalManyToManySource
+{
+	key
+	value
+	targets
+	{
+		name
+	}
+}
+
+fragment NaturalManyToManyTargetParentFragment on NaturalManyToManyTargetParent
+{
+	key
+}
+
+fragment NaturalManyToManyTargetFragment on NaturalManyToManyTarget
+{
+	name
+	value
+	parent
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
