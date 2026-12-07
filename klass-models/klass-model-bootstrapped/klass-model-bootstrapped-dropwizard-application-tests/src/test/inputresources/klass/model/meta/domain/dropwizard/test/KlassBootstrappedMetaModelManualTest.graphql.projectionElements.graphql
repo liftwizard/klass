@@ -1,11 +1,10 @@
 fragment ProjectionElementFragment on ProjectionElement
 {
 	__typename
-	id
 	name
 	parent
 	{
-		id
+		name
 	}
 	... on RootProjection
 	{
