@@ -613,6 +613,13 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
             criteria    : this.target.value == targetValue;
             projection  : OwnedSyntheticOneToOneSourceProjection;
         }
+    /ownedSyntheticOneToOneSource/literalList
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.id in (1, 3);
+            projection  : OwnedSyntheticOneToOneSourceProjection;
+        }
 }
 
 class OwnedSyntheticSelfOneToManyNode

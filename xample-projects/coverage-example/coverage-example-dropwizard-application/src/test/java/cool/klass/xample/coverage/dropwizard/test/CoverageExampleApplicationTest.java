@@ -97,6 +97,10 @@ class CoverageExampleApplicationTest
 		this.compositeKeyReferenceSourcePost();
 		this.ownedPost("ownedNaturalOneToManySource", "ownedNaturalOneToManySource/source key 1");
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
+		this.assertUrlReturns(
+			"ownedSyntheticOneToOneSource.getLiteralList",
+			"ownedSyntheticOneToOneSource/literalList"
+		);
 		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals");
 		this.assertUrlReturns("filteredSource.get", "filteredSource");
 		this.assertUrlReturns(

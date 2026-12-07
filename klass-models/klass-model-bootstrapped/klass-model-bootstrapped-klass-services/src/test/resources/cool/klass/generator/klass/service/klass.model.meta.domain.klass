@@ -220,6 +220,24 @@ service StringLiteralResource on StringLiteral
         }
 }
 
+service LiteralListResource on LiteralList
+{
+    /literalList/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : LiteralListProjection;
+        }
+    /literalList
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : LiteralListProjection;
+        }
+}
+
 service ParameterReferenceResource on ParameterReference
 {
     /parameterReference/{id: Long[1..1]}
