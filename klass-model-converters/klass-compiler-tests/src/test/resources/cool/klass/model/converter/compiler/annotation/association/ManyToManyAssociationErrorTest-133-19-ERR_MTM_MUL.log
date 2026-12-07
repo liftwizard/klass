@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_MTM_MUL[m ════════════════════════════════════════
+[31mError: Association end 'Book.authors' has multiplicity [1..*], but it is the unowned end of many-to-many association 'AuthorBook'. Links are written only through the owned end 'Author.books', so a lower bound on this end cannot be enforced. Use [0..*].[m
+
+At (ManyToManyAssociationErrorTest.klass:133:20)
+
+[39m  1║ [35mpackage [39mdummy
+[39m131║ [35massociation [39mAuthorBook
+[39m132║ [36m{
+[39m133║     [39mauthors[36m: [39mAuthor[36m[[34m1[36m..[34m*[36m][36m;
+[39m   ║ [31m                   ^^^^^^
+[39m135║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:133:20[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m133[m
+[36mCharacter: [m20
+═════════════════════════════════════════════════════════════════════════════════════════════
