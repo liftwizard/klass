@@ -291,9 +291,10 @@ public class KlassBootstrapWriter
 						.getOrderBy()
 						.map(OrderBy::getOrderByMemberReferencePaths)
 						.orElseGet(Lists.immutable::empty)
-						.collect((memberReferencePath) ->
+						.collectWithIndex((memberReferencePath, ordinal) ->
 							this.handleOrderByMemberReferencePath(
 								memberReferencePath,
+								ordinal,
 								associationEnd,
 								expressionValuesByExpressionValue
 							)
@@ -442,18 +443,22 @@ public class KlassBootstrapWriter
 	{
 		return classifier
 			.getInterfaces()
-			.collect((superInterface) -> getClassifierInterfaceMapping(classifier, superInterface));
+			.collectWithIndex((superInterface, ordinal) ->
+				getClassifierInterfaceMapping(classifier, superInterface, ordinal)
+			);
 	}
 
 	@Nonnull
 	private static ClassifierInterfaceMapping getClassifierInterfaceMapping(
 		@Nonnull Classifier classifier,
-		Interface superInterface
+		Interface superInterface,
+		int ordinal
 	)
 	{
 		var classifierInterfaceMapping = new ClassifierInterfaceMapping();
 		classifierInterfaceMapping.setClassifierName(classifier.getName());
 		classifierInterfaceMapping.setInterfaceName(superInterface.getName());
+		classifierInterfaceMapping.setOrdinal(ordinal);
 		return classifierInterfaceMapping;
 	}
 
@@ -652,6 +657,7 @@ public class KlassBootstrapWriter
 	@Nonnull
 	private AssociationEndOrderBy handleOrderByMemberReferencePath(
 		@Nonnull OrderByMemberReferencePath orderByMemberReferencePath,
+		int ordinal,
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull ImmutableMap<
 			ExpressionValue,
@@ -667,6 +673,7 @@ public class KlassBootstrapWriter
 		associationEndOrderBy.setAssociationEndClassName(associationEnd.getOwningClassifier().getName());
 		associationEndOrderBy.setAssociationEndName(associationEnd.getName());
 		associationEndOrderBy.setThisMemberReferencePathId(expressionValue.getId());
+		associationEndOrderBy.setOrdinal(ordinal);
 		associationEndOrderBy.setOrderByDirection(
 			orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection().getPrettyName()
 		);
@@ -854,6 +861,7 @@ public class KlassBootstrapWriter
 		var bootstrappedUrl = new klass.model.meta.domain.Url();
 		bootstrappedUrl.setServiceGroupName(serviceGroup.getName());
 		bootstrappedUrl.setUrl(url.getUrlString());
+		bootstrappedUrl.setOrdinal(serviceGroup.getUrls().indexOf(url));
 		return bootstrappedUrl;
 	}
 
@@ -883,6 +891,7 @@ public class KlassBootstrapWriter
 		bootstrappedUrlParameter.setServiceGroupName(url.getServiceGroup().getName());
 		bootstrappedUrlParameter.setUrlString(url.getUrlString());
 		bootstrappedUrlParameter.setType(urlParameterType);
+		bootstrappedUrlParameter.setOrdinal(url.getParameters().indexOf(parameter));
 
 		return bootstrappedUrlParameter;
 	}
@@ -929,6 +938,7 @@ public class KlassBootstrapWriter
 		bootstrappedService.setServiceGroupName(serviceGroup.getName());
 		bootstrappedService.setUrlString(url.getUrlString());
 		bootstrappedService.setVerb(service.getVerb().name());
+		bootstrappedService.setOrdinal(url.getServices().indexOf(service));
 		bootstrappedService.setServiceMultiplicity(service.getServiceMultiplicity().getPrettyName());
 		service
 			.getProjectionDispatch()

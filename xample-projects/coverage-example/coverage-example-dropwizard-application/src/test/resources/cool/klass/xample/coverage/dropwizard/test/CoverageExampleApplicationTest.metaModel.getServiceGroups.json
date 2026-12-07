@@ -69,7 +69,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -109,7 +109,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -151,7 +151,7 @@
 			},
 			{
 				"url": "/meta/packageableElement",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -173,7 +173,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -187,7 +187,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -273,7 +273,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -313,7 +313,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -355,7 +355,7 @@
 			},
 			{
 				"url": "/meta/enumeration",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -377,7 +377,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -391,7 +391,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -477,7 +477,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -517,7 +517,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -559,7 +559,7 @@
 			},
 			{
 				"url": "/meta/interface",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -581,7 +581,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -595,7 +595,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -681,7 +681,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -721,7 +721,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -763,7 +763,7 @@
 			},
 			{
 				"url": "/meta/class",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -785,7 +785,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -799,7 +799,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -885,7 +885,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -925,7 +925,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -967,7 +967,7 @@
 			},
 			{
 				"url": "/meta/classifier",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -989,7 +989,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1003,7 +1003,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1089,7 +1089,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1129,7 +1129,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1171,7 +1171,7 @@
 			},
 			{
 				"url": "/meta/association",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -1193,7 +1193,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1207,7 +1207,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1293,7 +1293,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1333,7 +1333,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1375,7 +1375,7 @@
 			},
 			{
 				"url": "/meta/projection",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -1397,7 +1397,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1411,7 +1411,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1497,7 +1497,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1537,7 +1537,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1579,7 +1579,7 @@
 			},
 			{
 				"url": "/meta/serviceGroup",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -1601,7 +1601,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1615,7 +1615,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1703,7 +1703,7 @@
 			},
 			{
 				"url": "/user",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -1755,7 +1755,7 @@
 			},
 			{
 				"url": "/propertiesRequired/{propertiesRequiredId}",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
@@ -1815,7 +1815,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1880,7 +1880,7 @@
 					},
 					{
 						"verb": "PATCH",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1945,7 +1945,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 3,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2012,7 +2012,7 @@
 			},
 			{
 				"url": "/properties-required",
-				"ordinal": 0,
+				"ordinal": 2,
 				"parameters": [],
 				"services": [
 					{
@@ -2036,7 +2036,7 @@
 			},
 			{
 				"url": "/properties-required/{propertiesRequiredId}",
-				"ordinal": 0,
+				"ordinal": 3,
 				"parameters": [
 					{
 						"type": "path",
@@ -2098,7 +2098,7 @@
 			},
 			{
 				"url": "/properties-required/search-by-name",
-				"ordinal": 0,
+				"ordinal": 4,
 				"parameters": [
 					{
 						"type": "query",
@@ -2340,7 +2340,7 @@
 			},
 			{
 				"url": "/propertiesOptional",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -2361,7 +2361,7 @@
 			},
 			{
 				"url": "/propertiesOptional/{propertiesOptionalId}",
-				"ordinal": 0,
+				"ordinal": 2,
 				"parameters": [
 					{
 						"type": "path",
@@ -2421,7 +2421,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2461,7 +2461,7 @@
 					},
 					{
 						"verb": "PATCH",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2501,7 +2501,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 3,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2577,7 +2577,7 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/single",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -2595,7 +2595,7 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/singleWithProjection",
-				"ordinal": 0,
+				"ordinal": 2,
 				"parameters": [],
 				"services": [
 					{
@@ -2616,7 +2616,7 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/multiple",
-				"ordinal": 0,
+				"ordinal": 3,
 				"parameters": [],
 				"services": [
 					{
@@ -2634,7 +2634,7 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/multipleWithProjection",
-				"ordinal": 0,
+				"ordinal": 4,
 				"parameters": [],
 				"services": [
 					{
@@ -2655,7 +2655,7 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/{keyString}/{keyInteger}/{keyLong}/{keyDouble}/{keyFloat}/{keyBoolean}/{keyInstant}/{keyLocalDate}",
-				"ordinal": 0,
+				"ordinal": 5,
 				"parameters": [
 					{
 						"type": "path",
@@ -2670,7 +2670,7 @@
 					},
 					{
 						"type": "path",
-						"ordinal": 0,
+						"ordinal": 1,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2681,7 +2681,7 @@
 					},
 					{
 						"type": "path",
-						"ordinal": 0,
+						"ordinal": 2,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2692,7 +2692,7 @@
 					},
 					{
 						"type": "path",
-						"ordinal": 0,
+						"ordinal": 3,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2703,7 +2703,7 @@
 					},
 					{
 						"type": "path",
-						"ordinal": 0,
+						"ordinal": 4,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2714,7 +2714,7 @@
 					},
 					{
 						"type": "path",
-						"ordinal": 0,
+						"ordinal": 5,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2725,7 +2725,7 @@
 					},
 					{
 						"type": "path",
-						"ordinal": 0,
+						"ordinal": 6,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2736,7 +2736,7 @@
 					},
 					{
 						"type": "path",
-						"ordinal": 0,
+						"ordinal": 7,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -3030,7 +3030,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3308,7 +3308,7 @@
 					},
 					{
 						"verb": "PATCH",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3586,7 +3586,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 3,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3936,7 +3936,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3976,7 +3976,7 @@
 					},
 					{
 						"verb": "PATCH",
-						"ordinal": 0,
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4016,7 +4016,7 @@
 					},
 					{
 						"verb": "DELETE",
-						"ordinal": 0,
+						"ordinal": 3,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4058,7 +4058,7 @@
 			},
 			{
 				"url": "/finalProperties",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [],
 				"services": [
 					{
@@ -4074,7 +4074,7 @@
 					},
 					{
 						"verb": "GET",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4124,7 +4124,7 @@
 			},
 			{
 				"url": "/ownedNaturalOneToManySource/{key}",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
@@ -4217,7 +4217,7 @@
 			},
 			{
 				"url": "/ownedSyntheticOneToOneSource/{id}",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
@@ -4279,7 +4279,7 @@
 			},
 			{
 				"url": "/ownedSyntheticOneToOneSource/search-by-target-value",
-				"ordinal": 0,
+				"ordinal": 2,
 				"parameters": [
 					{
 						"type": "query",
@@ -4422,7 +4422,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4495,7 +4495,7 @@
 			},
 			{
 				"url": "/compositeKeyReferenceSource/{key}",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
@@ -4696,7 +4696,7 @@
 					},
 					{
 						"verb": "PUT",
-						"ordinal": 0,
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4876,7 +4876,7 @@
 			},
 			{
 				"url": "/unownedNaturalSelfOneToManyNode/search-by-source-source-value",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "query",
