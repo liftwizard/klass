@@ -7002,7 +7002,7 @@
 				"__typename": "klass.model.meta.domain.EdgePointCriteria",
 				"memberReferencePath":
 				{
-					"__typename": "klass.model.meta.domain.MemberReferencePath",
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
 					"klass":
 					{
 						"name": "EdgePointFilteredTarget"
