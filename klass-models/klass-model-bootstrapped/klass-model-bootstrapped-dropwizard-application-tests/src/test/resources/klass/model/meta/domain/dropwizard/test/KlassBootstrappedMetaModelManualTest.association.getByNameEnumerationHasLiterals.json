@@ -29,6 +29,7 @@
 			"orderBys": [
 				{
 					"orderByDirection": "ascending",
+					"ordinal": 0,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":

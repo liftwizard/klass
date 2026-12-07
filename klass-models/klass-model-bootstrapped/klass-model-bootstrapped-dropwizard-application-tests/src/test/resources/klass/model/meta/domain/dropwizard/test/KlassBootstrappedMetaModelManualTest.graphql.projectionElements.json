@@ -655,6 +655,22 @@
 				}
 			},
 			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "ordinal",
+				"parent":
+				{
+					"name": "ClassifierInterfaceMappingProjection"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ClassifierInterfaceMapping"
+					},
+					"name": "ordinal"
+				}
+			},
+			{
 				"__typename": "ProjectionReferenceProperty",
 				"name": "superInterface",
 				"parent":
@@ -1183,6 +1199,22 @@
 				}
 			},
 			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "ordinal",
+				"parent":
+				{
+					"name": "UrlProjection"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "Url"
+					},
+					"name": "ordinal"
+				}
+			},
+			{
 				"__typename": "ProjectionProjectionReference",
 				"name": "parameters",
 				"parent":
@@ -1311,6 +1343,22 @@
 				}
 			},
 			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "ordinal",
+				"parent":
+				{
+					"name": "UrlParameterProjection"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "UrlParameter"
+					},
+					"name": "ordinal"
+				}
+			},
+			{
 				"__typename": "ProjectionProjectionReference",
 				"name": "parameter",
 				"parent":
@@ -1340,6 +1388,22 @@
 						"name": "Service"
 					},
 					"name": "verb"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "ordinal",
+				"parent":
+				{
+					"name": "ServiceProjection"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "Service"
+					},
+					"name": "ordinal"
 				}
 			},
 			{
@@ -2300,6 +2364,22 @@
 						"name": "AssociationEndOrderBy"
 					},
 					"name": "orderByDirection"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "ordinal",
+				"parent":
+				{
+					"name": "AssociationEndOrderByProjection"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "AssociationEndOrderBy"
+					},
+					"name": "ordinal"
 				}
 			},
 			{
