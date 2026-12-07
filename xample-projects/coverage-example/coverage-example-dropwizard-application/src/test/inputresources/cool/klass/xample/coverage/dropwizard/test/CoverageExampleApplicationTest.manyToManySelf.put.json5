@@ -1,0 +1,8 @@
+{
+	value: "ManyToManySelf value 1 ☝",
+	reports: [
+		{
+			key: "ManyToManySelf key 1 ☝",
+		},
+	],
+}
