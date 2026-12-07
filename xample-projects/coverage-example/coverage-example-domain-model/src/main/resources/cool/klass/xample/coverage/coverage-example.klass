@@ -1389,3 +1389,108 @@ service NaturalManyToManyTargetResource on NaturalManyToManyTarget
             criteria    : this.parentKey == parentKey && this.name == name;
         }
 }
+
+class SyntheticManyToManySource
+    systemTemporal
+    versioned
+{
+    id: Long id key;
+    value: String;
+}
+
+class SyntheticManyToManyTarget
+    systemTemporal
+{
+    id: Long id key;
+    value: String;
+}
+
+// A systemTemporal many-to-many association. Writing the owned end bumps the source's version, and every source needs at least one target.
+association SyntheticManyToMany
+{
+    sources: SyntheticManyToManySource[0..*]
+        orderBy: this.id descending;
+    targets: SyntheticManyToManyTarget[1..*] owned
+        orderBy: this.id descending;
+}
+
+projection SyntheticManyToManySourceProjection on SyntheticManyToManySource
+{
+    id     : "SyntheticManyToManySource id",
+    value  : "SyntheticManyToManySource value",
+    version:
+    {
+        number: "SyntheticManyToManySourceVersion number",
+    },
+    targets:
+    {
+        id   : "SyntheticManyToManyTarget id",
+        value: "SyntheticManyToManyTarget value",
+    },
+}
+
+projection SyntheticManyToManyTargetProjection on SyntheticManyToManyTarget
+{
+    id     : "SyntheticManyToManyTarget id",
+    value  : "SyntheticManyToManyTarget value",
+    sources:
+    {
+        id   : "SyntheticManyToManySource id",
+        value: "SyntheticManyToManySource value",
+    },
+}
+
+service SyntheticManyToManySourceResource on SyntheticManyToManySource
+{
+    /syntheticManyToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+    /syntheticManyToManySource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+}
+
+service SyntheticManyToManyTargetResource on SyntheticManyToManyTarget
+{
+    /syntheticManyToManyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SyntheticManyToManyTargetProjection;
+        }
+    /syntheticManyToManyTarget/{id: Long[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+}

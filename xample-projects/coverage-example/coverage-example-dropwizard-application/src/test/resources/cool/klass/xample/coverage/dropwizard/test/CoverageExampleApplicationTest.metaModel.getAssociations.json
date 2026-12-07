@@ -7374,6 +7374,61 @@
 		"criteria": null
 	},
 	{
+		"name": "SyntheticManyToMany",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "SyntheticManyToManySource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": [
+					{
+						"orderByDirection": "descending",
+						"thisMemberReferencePath":
+						{
+							"dataTypeProperty":
+							{
+								"name": "id"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "targets",
+				"direction": "target",
+				"multiplicity": "1..*",
+				"resultType":
+				{
+					"name": "SyntheticManyToManyTarget"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": [
+					{
+						"orderByDirection": "descending",
+						"thisMemberReferencePath":
+						{
+							"dataTypeProperty":
+							{
+								"name": "id"
+							}
+						}
+					}
+				]
+			}
+		],
+		"criteria": null
+	},
+	{
 		"name": "UserHasVersion",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
@@ -8040,6 +8095,80 @@
 						"name": "VersionedOwnedSourceVersion"
 					},
 					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "SyntheticManyToManySourceHasVersion",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "syntheticManyToManySource",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "SyntheticManyToManySource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "version",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "SyntheticManyToManySourceVersion"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					},
+					{
+						"keyword": "version"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "SyntheticManyToManySource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SyntheticManyToManySource"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "SyntheticManyToManySourceVersion"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SyntheticManyToManySourceVersion"
+					},
+					"name": "id"
 				}
 			}
 		}

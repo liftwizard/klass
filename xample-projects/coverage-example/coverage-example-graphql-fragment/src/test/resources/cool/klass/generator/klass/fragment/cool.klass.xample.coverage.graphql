@@ -575,6 +575,30 @@ fragment NaturalManyToManyTargetFragment on NaturalManyToManyTarget
 	}
 }
 
+fragment SyntheticManyToManySourceFragment on SyntheticManyToManySource
+{
+	id
+	systemFrom
+	systemTo
+	value
+	targets
+	{
+		id
+	}
+	version
+	{
+		...SyntheticManyToManySourceVersionFragment
+	}
+}
+
+fragment SyntheticManyToManyTargetFragment on SyntheticManyToManyTarget
+{
+	id
+	systemFrom
+	systemTo
+	value
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
@@ -644,4 +668,11 @@ fragment VersionedOwnedSourceVersionFragment on VersionedOwnedSourceVersion
 	{
 		userId
 	}
+}
+
+fragment SyntheticManyToManySourceVersionFragment on SyntheticManyToManySourceVersion
+{
+	systemFrom
+	systemTo
+	number
 }
