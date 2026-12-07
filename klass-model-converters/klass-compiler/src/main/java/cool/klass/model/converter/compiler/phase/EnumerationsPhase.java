@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.phase.criteria.LiteralValueVisitor;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrEnumerationLiteral;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
@@ -86,6 +87,6 @@ public class EnumerationsPhase
 	@Nonnull
 	private String trimQuotes(@Nonnull String text)
 	{
-		return text.substring(1, text.length() - 1);
+		return LiteralValueVisitor.replaceEscapeSequences(text.substring(1, text.length() - 1));
 	}
 }

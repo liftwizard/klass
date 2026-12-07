@@ -201,11 +201,11 @@
 		"enumerationLiterals": [
 			{
 				"name": "QUOTE_AND_BACKSLASH",
-				"prettyName": "quote \\\" backslash \\\\"
+				"prettyName": "quote \" backslash \\"
 			},
 			{
 				"name": "UNICODE_ESCAPE",
-				"prettyName": "unicode \\u00E9"
+				"prettyName": "unicode é"
 			}
 		]
 	}

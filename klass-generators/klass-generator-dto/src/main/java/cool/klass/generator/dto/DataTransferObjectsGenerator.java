@@ -39,6 +39,7 @@ import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.visitor.PrimitiveToJavaTypeVisitor;
+import org.apache.commons.text.StringEscapeUtils;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class DataTransferObjectsGenerator
@@ -179,7 +180,7 @@ public class DataTransferObjectsGenerator
 	{
 		String line1 = enumerationLiteral
 			.getDeclaredPrettyName()
-			.map((prettyName) -> "    @JsonProperty(\"" + prettyName + "\")\n")
+			.map((prettyName) -> "    @JsonProperty(\"" + StringEscapeUtils.escapeJava(prettyName) + "\")\n")
 			.orElse("");
 
 		String line2 = "    " + enumerationLiteral.getName() + ",\n";
