@@ -19,8 +19,13 @@ package cool.klass.generator.liquibase.schema;
 import java.util.Objects;
 
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingColumn;
+import cool.klass.model.meta.domain.api.MappingForeignKey;
+import cool.klass.model.meta.domain.api.MappingTable;
+import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
@@ -62,6 +67,53 @@ public final class IndexGenerator
 		return result.makeString("");
 	}
 
+	/**
+	 * Returns one index per end of a many-to-many mapping table, on its columns plus the systemTo column when temporal, like class foreign key indexes.
+	 * An index whose columns are a prefix of the primary key is left out.
+	 */
+	public static String getIndex(MappingTable mappingTable, int ordinal)
+	{
+		String tableName = TableGenerator.TABLE_NAME_CONVERTER.convert(mappingTable.getName());
+
+		ImmutableList<String> toColumnNames = Lists.immutable
+			.fromStream(mappingTable.getSystemToProperty().stream())
+			.collect(NamedElement::getName);
+		ImmutableList<String> primaryKeyColumnNames = mappingTable
+			.getColumns()
+			.collect(MappingColumn::getName)
+			.newWithAll(toColumnNames);
+
+		return mappingTable
+			.getForeignKeys()
+			.collect((foreignKey) ->
+				getMappingForeignKeyIndex(foreignKey, toColumnNames, primaryKeyColumnNames, tableName, ordinal)
+			)
+			.makeString("");
+	}
+
+	private static String getMappingForeignKeyIndex(
+		MappingForeignKey foreignKey,
+		ImmutableList<String> toColumnNames,
+		ImmutableList<String> primaryKeyColumnNames,
+		String tableName,
+		int ordinal
+	)
+	{
+		ImmutableList<String> columnNames = foreignKey
+			.getColumns()
+			.collect(MappingColumn::getName)
+			.newWithAll(toColumnNames);
+
+		if (isPrefixList(columnNames, primaryKeyColumnNames))
+		{
+			return "";
+		}
+
+		String constraintName =
+			tableName + "_IDX_" + TableGenerator.COLUMN_NAME_CONVERTER.convert(foreignKey.getName());
+		return getIndexSourceCode(constraintName, tableName, columnNames, ordinal);
+	}
+
 	private static String getForeignKeyIndex(
 		AssociationEnd associationEnd,
 		MutableOrderedMap<DataTypeProperty, DataTypeProperty> dataTypeProperties,
@@ -86,8 +138,18 @@ public final class IndexGenerator
 			return "";
 		}
 
-		ImmutableList<String> foreignKeyColumns = allKeyProperties
-			.collect(DataTypeProperty::getName)
+		ImmutableList<String> columnNames = allKeyProperties.collect(DataTypeProperty::getName);
+		return getIndexSourceCode(constraintName, tableName, columnNames, ordinal);
+	}
+
+	private static String getIndexSourceCode(
+		String constraintName,
+		String tableName,
+		ImmutableList<String> columnNames,
+		int ordinal
+	)
+	{
+		ImmutableList<String> foreignKeyColumns = columnNames
 			.collect(TableGenerator.COLUMN_NAME_CONVERTER::convert)
 			.collect((columnName) -> "            <column name=\"" + columnName + "\" />\n");
 
@@ -111,7 +173,7 @@ public final class IndexGenerator
 		);
 	}
 
-	private static boolean isPrefixList(ImmutableList<DataTypeProperty> list1, ImmutableList<DataTypeProperty> list2)
+	private static <T> boolean isPrefixList(ImmutableList<T> list1, ImmutableList<T> list2)
 	{
 		if (list1.size() > list2.size())
 		{

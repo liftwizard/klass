@@ -19,6 +19,9 @@ package cool.klass.generator.liquibase.schema;
 import java.util.Optional;
 
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingColumn;
+import cool.klass.model.meta.domain.api.MappingForeignKey;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -49,6 +52,54 @@ public final class ForeignKeyGenerator
 			.toImmutableList();
 		String result = foreignKeyStrings.makeString("");
 		return Optional.of(result);
+	}
+
+	/**
+	 * Returns one foreign key per end of a many-to-many mapping table, or none when the mapping table is temporal, like foreign keys between temporal classes.
+	 */
+	public static String getForeignKeys(MappingTable mappingTable, int ordinal)
+	{
+		if (mappingTable.isSystemTemporal())
+		{
+			return "";
+		}
+
+		String tableName = TableGenerator.TABLE_NAME_CONVERTER.convert(mappingTable.getName());
+		return mappingTable
+			.getForeignKeys()
+			.collect((foreignKey) -> getMappingForeignKey(foreignKey, tableName, ordinal))
+			.makeString("");
+	}
+
+	private static String getMappingForeignKey(MappingForeignKey foreignKey, String tableName, int ordinal)
+	{
+		String constraintName = tableName + "_FK_" + TableGenerator.COLUMN_NAME_CONVERTER.convert(foreignKey.getName());
+
+		String foreignKeyColumnNames = foreignKey
+			.getColumns()
+			.collect(MappingColumn::getName)
+			.collect(TableGenerator.COLUMN_NAME_CONVERTER::convert)
+			.makeString(", ");
+
+		String referencedTableName = TableGenerator.TABLE_NAME_CONVERTER.convert(
+			foreignKey.getAssociationEnd().getType().getName()
+		);
+
+		String referencedKeyColumnNames = foreignKey
+			.getColumns()
+			.collect(MappingColumn::getKeyProperty)
+			.collect(DataTypeProperty::getName)
+			.collect(TableGenerator.COLUMN_NAME_CONVERTER::convert)
+			.makeString(", ");
+
+		return getForeignKey(
+			ordinal,
+			constraintName,
+			tableName,
+			foreignKeyColumnNames,
+			referencedTableName,
+			referencedKeyColumnNames
+		);
 	}
 
 	private static boolean isSelfToOneOptional(
@@ -88,6 +139,25 @@ public final class ForeignKeyGenerator
 			.collect(TableGenerator.COLUMN_NAME_CONVERTER::convert)
 			.makeString(", ");
 
+		return getForeignKey(
+			ordinal,
+			constraintName,
+			tableName,
+			foreignKeyColumnNames,
+			referencedTableName,
+			referencedKeyColumnNames
+		);
+	}
+
+	private static String getForeignKey(
+		int ordinal,
+		String constraintName,
+		String tableName,
+		String foreignKeyColumnNames,
+		String referencedTableName,
+		String referencedKeyColumnNames
+	)
+	{
 		// language=XML
 		var format = """
 			    <changeSet author="Klass" id="initial-foreign-key-%d-%s">

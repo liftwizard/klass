@@ -13,4 +13,209 @@
         </createTable>
     </changeSet>
 
+    <changeSet author="Klass" id="initial-table-2-QUESTION">
+        <createTable tableName="QUESTION">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="QUESTION_PK" />
+            </column>
+
+            <column name="SYSTEM_FROM" type="timestamp">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="SYSTEM_TO" type="timestamp">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="QUESTION_PK" />
+            </column>
+
+            <column name="TITLE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-3-TAG">
+        <createTable tableName="TAG">
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="TAG_PK" />
+            </column>
+
+            <column name="SYSTEM_FROM" type="timestamp">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="SYSTEM_TO" type="timestamp">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="TAG_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-4-TARGET_PARENT">
+        <createTable tableName="TARGET_PARENT">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="TARGET_PARENT_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-5-TARGET">
+        <createTable tableName="TARGET">
+            <column name="PARENT_KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="TARGET_PK" />
+            </column>
+
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="TARGET_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-6-SOURCE">
+        <createTable tableName="SOURCE">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SOURCE_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-7-EMPLOYEE">
+        <createTable tableName="EMPLOYEE">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="EMPLOYEE_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-8-QUESTION_TAG">
+        <createTable tableName="QUESTION_TAG">
+            <column name="QUESTION_ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="QUESTION_TAG_PK" />
+            </column>
+
+            <column name="TAG_NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="QUESTION_TAG_PK" />
+            </column>
+
+            <column name="SYSTEM_FROM" type="timestamp">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="SYSTEM_TO" type="timestamp">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="QUESTION_TAG_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-9-SOURCE_TARGET">
+        <createTable tableName="SOURCE_TARGET">
+            <column name="SOURCE_KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SOURCE_TARGET_PK" />
+            </column>
+
+            <column name="TARGET_PARENT_KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SOURCE_TARGET_PK" />
+            </column>
+
+            <column name="TARGET_NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SOURCE_TARGET_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-10-MANAGERS_HAVE_REPORTS">
+        <createTable tableName="MANAGERS_HAVE_REPORTS">
+            <column name="MANAGER_ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="MANAGERS_HAVE_REPORTS_PK" />
+            </column>
+
+            <column name="REPORT_ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="MANAGERS_HAVE_REPORTS_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-5-TARGET_FK_PARENT">
+        <addForeignKeyConstraint
+                constraintName="TARGET_FK_PARENT"
+                baseTableName="TARGET"
+                baseColumnNames="PARENT_KEY"
+                referencedTableName="TARGET_PARENT"
+                referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-9-SOURCE_TARGET_FK_SOURCE">
+        <addForeignKeyConstraint
+                constraintName="SOURCE_TARGET_FK_SOURCE"
+                baseTableName="SOURCE_TARGET"
+                baseColumnNames="SOURCE_KEY"
+                referencedTableName="SOURCE"
+                referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-9-SOURCE_TARGET_FK_TARGET">
+        <addForeignKeyConstraint
+                constraintName="SOURCE_TARGET_FK_TARGET"
+                baseTableName="SOURCE_TARGET"
+                baseColumnNames="TARGET_PARENT_KEY, TARGET_NAME"
+                referencedTableName="TARGET"
+                referencedColumnNames="PARENT_KEY, NAME"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-10-MANAGERS_HAVE_REPORTS_FK_MANAGER">
+        <addForeignKeyConstraint
+                constraintName="MANAGERS_HAVE_REPORTS_FK_MANAGER"
+                baseTableName="MANAGERS_HAVE_REPORTS"
+                baseColumnNames="MANAGER_ID"
+                referencedTableName="EMPLOYEE"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-10-MANAGERS_HAVE_REPORTS_FK_REPORT">
+        <addForeignKeyConstraint
+                constraintName="MANAGERS_HAVE_REPORTS_FK_REPORT"
+                baseTableName="MANAGERS_HAVE_REPORTS"
+                baseColumnNames="REPORT_ID"
+                referencedTableName="EMPLOYEE"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-8-QUESTION_TAG_IDX_QUESTION">
+        <createIndex
+                indexName="QUESTION_TAG_IDX_QUESTION"
+                tableName="QUESTION_TAG">
+            <column name="QUESTION_ID" />
+            <column name="SYSTEM_TO" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-8-QUESTION_TAG_IDX_TAG">
+        <createIndex
+                indexName="QUESTION_TAG_IDX_TAG"
+                tableName="QUESTION_TAG">
+            <column name="TAG_NAME" />
+            <column name="SYSTEM_TO" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-9-SOURCE_TARGET_IDX_TARGET">
+        <createIndex
+                indexName="SOURCE_TARGET_IDX_TARGET"
+                tableName="SOURCE_TARGET">
+            <column name="TARGET_PARENT_KEY" />
+            <column name="TARGET_NAME" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-10-MANAGERS_HAVE_REPORTS_IDX_REPORT">
+        <createIndex
+                indexName="MANAGERS_HAVE_REPORTS_IDX_REPORT"
+                tableName="MANAGERS_HAVE_REPORTS">
+            <column name="REPORT_ID" />
+        </createIndex>
+    </changeSet>
+
 </databaseChangeLog>
