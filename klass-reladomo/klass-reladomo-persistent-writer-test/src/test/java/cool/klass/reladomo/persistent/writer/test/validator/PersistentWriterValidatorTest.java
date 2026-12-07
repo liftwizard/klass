@@ -117,7 +117,15 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
-		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv"
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToManySource.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToManyTargetParent.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToMany.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToManySource.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToManySourceVersion.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToMany.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -334,6 +342,113 @@ class PersistentWriterValidatorTest
 			"source 1"
 		);
 		this.validate(updateUnownedNaturalManyToOneSource, "validate_missing_target");
+
+		ValidationCase createNaturalManyToManySource = this.ownedCreateCase(
+			"Create_NaturalManyToManySource",
+			"NaturalManyToManySource"
+		);
+		this.validate(createNaturalManyToManySource, "create_with_links");
+		this.validate(createNaturalManyToManySource, "create_with_no_links");
+		// TODO: A missing owned many-to-many array is accepted on create
+		this.validate(createNaturalManyToManySource, "create_without_links");
+		// TODO: A null owned many-to-many array is accepted on create
+		this.validate(createNaturalManyToManySource, "create_with_null_links");
+		// TODO: A duplicate link is accepted
+		this.validate(createNaturalManyToManySource, "create_with_duplicate_links");
+		this.validate(createNaturalManyToManySource, "create_with_keyless_link");
+		this.validate(createNaturalManyToManySource, "create_with_unknown_link");
+		this.validate(createNaturalManyToManySource, "create_with_link_extra_fields");
+
+		ValidationCase updateNaturalManyToManySource = this.updateCase(
+			"Update_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			"key",
+			"source 1"
+		);
+		// TODO: An added link is reported as a missing existing child
+		this.validate(updateNaturalManyToManySource, "replace_adding_link");
+		// TODO: A removed link is reported as an omitted existing child
+		this.validate(updateNaturalManyToManySource, "replace_removing_link");
+		// TODO: Removed links are reported as omitted existing children
+		this.validate(updateNaturalManyToManySource, "replace_with_no_links");
+		// TODO: A missing owned many-to-many array is accepted on replace
+		this.validate(updateNaturalManyToManySource, "replace_without_links");
+		// TODO: A null owned many-to-many array is accepted on replace
+		this.validate(updateNaturalManyToManySource, "replace_with_null_links");
+		this.validate(updateNaturalManyToManySource, "replace_duplicate_links");
+		this.validate(updateNaturalManyToManySource, "replace_unknown_link");
+
+		ValidationCase patchNaturalManyToManySource = this.patchCase(
+			"Patch_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			"key",
+			"source 1"
+		);
+		this.validate(patchNaturalManyToManySource, "patch_without_links");
+		this.validate(patchNaturalManyToManySource, "patch_with_null_links");
+		// TODO: Removed links are reported as omitted existing children
+		this.validate(patchNaturalManyToManySource, "patch_with_no_links");
+
+		ValidationCase createSyntheticManyToManySource = this.createCase(
+			"Create_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id"
+		);
+		this.validate(createSyntheticManyToManySource, "create_with_links");
+		// TODO: An empty required owned many-to-many array is accepted on create
+		this.validate(createSyntheticManyToManySource, "create_with_no_links");
+		this.validate(createSyntheticManyToManySource, "create_without_links");
+		this.validate(createSyntheticManyToManySource, "create_with_keyless_link");
+
+		ValidationCase updateSyntheticManyToManySource = this.updateCase(
+			"Update_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id"
+		);
+		// TODO: An added link is reported as a missing existing child
+		this.validate(updateSyntheticManyToManySource, "replace_adding_link");
+		// TODO: A removed link is reported as an omitted existing child
+		this.validate(updateSyntheticManyToManySource, "replace_removing_link");
+		this.validate(updateSyntheticManyToManySource, "replace_keyless_link");
+		// TODO: An empty required owned many-to-many array is reported as omitted existing children instead of as empty
+		this.validate(updateSyntheticManyToManySource, "replace_with_no_links");
+		this.validate(updateSyntheticManyToManySource, "replace_without_links");
+
+		ValidationCase patchSyntheticManyToManySource = this.patchCase(
+			"Patch_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id",
+			1L
+		);
+		// TODO: A missing owned many-to-many array is a required-property error on patch
+		this.validate(patchSyntheticManyToManySource, "patch_without_links");
+		// TODO: A null owned many-to-many array is a required-property error on patch
+		this.validate(patchSyntheticManyToManySource, "patch_with_null_links");
+		// TODO: An empty required owned many-to-many array is reported as omitted existing children instead of as empty
+		this.validate(patchSyntheticManyToManySource, "patch_with_no_links");
+
+		// TODO: The unowned end of a many-to-many association is accepted without a warning
+		this.validate(
+			this.ownedCreateCase("Create_NaturalManyToManyTarget", "NaturalManyToManyTarget"),
+			"with_sources"
+		);
+
+		Klass naturalManyToManyTarget = this.domainModel.getClassByName("NaturalManyToManyTarget");
+		ImmutableMap<DataTypeProperty, Object> naturalManyToManyTargetKeys = Maps.immutable.with(
+			naturalManyToManyTarget.getDataTypePropertyByName("parentKey"),
+			"parent 1",
+			naturalManyToManyTarget.getDataTypePropertyByName("name"),
+			"target 1"
+		);
+		var updateNaturalManyToManyTarget = new ValidationCase(
+			"Update_NaturalManyToManyTarget",
+			naturalManyToManyTarget,
+			OperationMode.REPLACE,
+			naturalManyToManyTargetKeys,
+			this.reladomoDataStore.findByKey(naturalManyToManyTarget, naturalManyToManyTargetKeys)
+		);
+		// TODO: The unowned end of a many-to-many association has no warning, and its changed links are reported as omitted and missing existing children
+		this.validate(updateNaturalManyToManyTarget, "with_sources");
 	}
 
 	@Test
