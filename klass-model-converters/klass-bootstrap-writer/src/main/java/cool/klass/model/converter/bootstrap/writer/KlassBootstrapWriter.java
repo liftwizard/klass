@@ -81,7 +81,6 @@ import klass.model.meta.domain.MaxLengthPropertyValidation;
 import klass.model.meta.domain.MaxLengthPropertyValidationList;
 import klass.model.meta.domain.MaxPropertyValidation;
 import klass.model.meta.domain.MaxPropertyValidationList;
-import klass.model.meta.domain.MemberReferencePath;
 import klass.model.meta.domain.MemberReferencePathAssociationEndMappingList;
 import klass.model.meta.domain.MemberReferencePathList;
 import klass.model.meta.domain.MinLengthPropertyValidation;
@@ -137,8 +136,6 @@ public class KlassBootstrapWriter
 
 	private void bootstrapMetaModelInTransaction()
 	{
-		// BOOTSTRAP_FINDERS.each(this::deleteAll);
-
 		this.domainModel
 			.getTopLevelElements()
 			.collect(this::handlePackageableElement, new PackageableElementList())
@@ -405,16 +402,6 @@ public class KlassBootstrapWriter
 
 		services.collectWith(this::handleService, criteriaByCriteria, new ServiceList()).insertAll();
 	}
-
-	/*
-    private void deleteAll(@Nonnull RelatedFinder<?> finder)
-    {
-        Operation     operation               = finder.all();
-        MithraList<?> mithraList              = finder.findMany(operation);
-        var           transactionalDomainList = (TransactionalDomainList<?>) mithraList;
-        transactionalDomainList.deleteAll();
-    }
-    */
 
 	private klass.model.meta.domain.PackageableElement handlePackageableElement(
 		@Nonnull PackageableElement packageableElement
@@ -684,26 +671,6 @@ public class KlassBootstrapWriter
 			orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection().getPrettyName()
 		);
 		return associationEndOrderBy;
-	}
-
-	private void bootstrapAssociationEndOrderBy(@Nonnull AssociationEnd associationEnd, @Nonnull OrderBy orderBy)
-	{
-		for (OrderByMemberReferencePath orderByMemberReferencePath : orderBy.getOrderByMemberReferencePaths())
-		{
-			ThisMemberReferencePath thisMemberReferencePath = orderByMemberReferencePath.getThisMemberReferencePath();
-
-			klass.model.meta.domain.ThisMemberReferencePath bootstrappedThisMemberReferencePath =
-				this.bootstrapThisMemberReferencePath(thisMemberReferencePath);
-
-			var associationEndOrderBy = new AssociationEndOrderBy();
-			associationEndOrderBy.setAssociationEndClassName(associationEnd.getOwningClassifier().getName());
-			associationEndOrderBy.setAssociationEndName(associationEnd.getName());
-			associationEndOrderBy.setThisMemberReferencePathId(bootstrappedThisMemberReferencePath.getId());
-			associationEndOrderBy.setOrderByDirection(
-				orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection().getPrettyName()
-			);
-			associationEndOrderBy.insert();
-		}
 	}
 
 	@Nonnull
@@ -981,33 +948,6 @@ public class KlassBootstrapWriter
 		// bootstrappedService.insert();
 
 		return bootstrappedService;
-	}
-
-	@Nonnull
-	private klass.model.meta.domain.ThisMemberReferencePath bootstrapThisMemberReferencePath(
-		@Nonnull ThisMemberReferencePath thisMemberReferencePath
-	)
-	{
-		var bootstrappedExpressionValue = new klass.model.meta.domain.ExpressionValue();
-		bootstrappedExpressionValue.insert();
-
-		Klass klass = thisMemberReferencePath.getKlass();
-		DataTypeProperty property = thisMemberReferencePath.getProperty();
-
-		var bootstrappedMemberReferencePath = new MemberReferencePath();
-		bootstrappedMemberReferencePath.setId(bootstrappedExpressionValue.getId());
-		bootstrappedMemberReferencePath.setClassName(klass.getName());
-		bootstrappedMemberReferencePath.setPropertyClassName(property.getOwningClassifier().getName());
-		bootstrappedMemberReferencePath.setPropertyName(property.getName());
-
-		var bootstrappedThisMemberReferencePath = new klass.model.meta.domain.ThisMemberReferencePath();
-		bootstrappedThisMemberReferencePath.setId(bootstrappedExpressionValue.getId());
-
-		if (thisMemberReferencePath.getAssociationEnds().notEmpty())
-		{
-			throw new AssertionError("TODO");
-		}
-		return bootstrappedThisMemberReferencePath;
 	}
 
 	public static void handleNamedElement(
