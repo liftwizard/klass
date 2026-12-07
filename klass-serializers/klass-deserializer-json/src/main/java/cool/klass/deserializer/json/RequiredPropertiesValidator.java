@@ -454,6 +454,10 @@ public class RequiredPropertiesValidator
 		{
 			this.handleAuditAssociationEnd(associationEnd);
 		}
+		else if (associationEnd.isManyToMany() && !associationEnd.ownsLinks())
+		{
+			this.handleIfPresent(associationEnd, "unowned many-to-many");
+		}
 		else if (associationEnd.isOwned())
 		{
 			this.handleOwnedAssociationEnd(associationEnd);
