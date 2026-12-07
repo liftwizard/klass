@@ -333,6 +333,7 @@ public class AntlrAssociation
 	private void reportManyToManyErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportManyToManyOwnershipErrors(compilerAnnotationHolder);
+		this.reportManyToManyMultiplicityErrors(compilerAnnotationHolder);
 
 		if (this.reportEndTypeErrors(compilerAnnotationHolder))
 		{
@@ -377,6 +378,36 @@ public class AntlrAssociation
 			);
 			compilerAnnotationHolder.add("ERR_MTM_OWN", message, this);
 		}
+	}
+
+	/**
+	 * Reports a required multiplicity on the unowned end, because links are written only through the owned end.
+	 */
+	private void reportManyToManyMultiplicityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		AntlrAssociationEnd sourceEnd = this.getSourceEnd();
+		AntlrAssociationEnd targetEnd = this.getTargetEnd();
+		if (sourceEnd.ownsLinks() == targetEnd.ownsLinks())
+		{
+			return;
+		}
+
+		AntlrAssociationEnd ownedEnd = sourceEnd.ownsLinks() ? sourceEnd : targetEnd;
+		AntlrAssociationEnd unownedEnd = sourceEnd.ownsLinks() ? targetEnd : sourceEnd;
+		if (!unownedEnd.getMultiplicity().getMultiplicity().isRequired())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Association end '%s.%s' has multiplicity [1..*], but it is the unowned end of many-to-many association '%s'. Links are written only through the owned end '%s.%s', so a lower bound on this end cannot be enforced. Use [0..*].",
+			unownedEnd.getOwningClassifier().getName(),
+			unownedEnd.getName(),
+			this.getName(),
+			ownedEnd.getOwningClassifier().getName(),
+			ownedEnd.getName()
+		);
+		compilerAnnotationHolder.add("ERR_MTM_MUL", message, unownedEnd.getMultiplicity());
 	}
 
 	private void reportBothEndsOwned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
