@@ -9,4 +9,10 @@
     <MithraObjectResource name="Product" />
     <MithraObjectResource name="Animal" />
     <MithraObjectResource name="Dog" />
+    <MithraObjectResource name="Question" />
+    <MithraObjectResource name="Tag" />
+    <MithraObjectResource name="TargetParent" />
+    <MithraObjectResource name="Target" />
+    <MithraObjectResource name="Source" />
+    <MithraObjectResource name="Employee" />
 </Mithra>

@@ -35,12 +35,22 @@ class AttributeTypeVisitor
 	private final Klass owningClass;
 	private final PrimitiveProperty primitiveProperty;
 	private final AttributePureType attributeType;
+	private final boolean generatesId;
 
-	AttributeTypeVisitor(Klass owningClass, PrimitiveProperty primitiveProperty, AttributePureType attributeType)
+	/**
+	 * @param generatesId whether an id property gets a generated sequence, which is false for a mapping table column that only references an id.
+	 */
+	AttributeTypeVisitor(
+		Klass owningClass,
+		PrimitiveProperty primitiveProperty,
+		AttributePureType attributeType,
+		boolean generatesId
+	)
 	{
 		this.owningClass = Objects.requireNonNull(owningClass);
 		this.primitiveProperty = Objects.requireNonNull(primitiveProperty);
 		this.attributeType = Objects.requireNonNull(attributeType);
+		this.generatesId = generatesId;
 	}
 
 	@Override
@@ -67,6 +77,7 @@ class AttributeTypeVisitor
 		this.attributeType.setJavaType("long");
 
 		if (
+			this.generatesId &&
 			this.primitiveProperty.isID() &&
 			(this.owningClass == this.primitiveProperty.getOwningClassifier() ||
 				this.owningClass.getSuperClass().isEmpty())
