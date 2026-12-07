@@ -18,6 +18,7 @@ package cool.klass.generator.liquibase.schema;
 
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingTable;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public final class SchemaGenerator
@@ -32,11 +33,32 @@ public final class SchemaGenerator
 		ImmutableList<Klass> classes = domainModel
 			.getClasses()
 			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage));
-		ImmutableList<String> tableSourceCodes = classes.collectWithIndex(SchemaGenerator::getTableSourceCode);
-		ImmutableList<String> foreignKeySourceCodes = classes.collectWithIndex(
-			SchemaGenerator::getForeignKeySourceCode
-		);
-		ImmutableList<String> indexSourceCodes = classes.collectWithIndex(SchemaGenerator::getIndexSourceCode);
+		ImmutableList<MappingTable> mappingTables = domainModel
+			.getMappingTables()
+			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage));
+		int firstMappingTableOrdinal = classes.size() + 1;
+
+		ImmutableList<String> tableSourceCodes = classes
+			.collectWithIndex(SchemaGenerator::getTableSourceCode)
+			.newWithAll(
+				mappingTables.collectWithIndex((mappingTable, index) ->
+					TableGenerator.getTable(mappingTable, firstMappingTableOrdinal + index)
+				)
+			);
+		ImmutableList<String> foreignKeySourceCodes = classes
+			.collectWithIndex(SchemaGenerator::getForeignKeySourceCode)
+			.newWithAll(
+				mappingTables.collectWithIndex((mappingTable, index) ->
+					ForeignKeyGenerator.getForeignKeys(mappingTable, firstMappingTableOrdinal + index)
+				)
+			);
+		ImmutableList<String> indexSourceCodes = classes
+			.collectWithIndex(SchemaGenerator::getIndexSourceCode)
+			.newWithAll(
+				mappingTables.collectWithIndex((mappingTable, index) ->
+					IndexGenerator.getIndex(mappingTable, firstMappingTableOrdinal + index)
+				)
+			);
 
 		// language=XML
 		return (
