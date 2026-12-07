@@ -349,9 +349,7 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(createNaturalManyToManySource, "create_with_links");
 		this.validate(createNaturalManyToManySource, "create_with_no_links");
-		// TODO: A missing owned many-to-many array is accepted on create
 		this.validate(createNaturalManyToManySource, "create_without_links");
-		// TODO: A null owned many-to-many array is accepted on create
 		this.validate(createNaturalManyToManySource, "create_with_null_links");
 		// TODO: A duplicate link is accepted
 		this.validate(createNaturalManyToManySource, "create_with_duplicate_links");
@@ -371,9 +369,7 @@ class PersistentWriterValidatorTest
 		this.validate(updateNaturalManyToManySource, "replace_removing_link");
 		// TODO: Removed links are reported as omitted existing children
 		this.validate(updateNaturalManyToManySource, "replace_with_no_links");
-		// TODO: A missing owned many-to-many array is accepted on replace
 		this.validate(updateNaturalManyToManySource, "replace_without_links");
-		// TODO: A null owned many-to-many array is accepted on replace
 		this.validate(updateNaturalManyToManySource, "replace_with_null_links");
 		this.validate(updateNaturalManyToManySource, "replace_duplicate_links");
 		this.validate(updateNaturalManyToManySource, "replace_unknown_link");
@@ -395,7 +391,6 @@ class PersistentWriterValidatorTest
 			"id"
 		);
 		this.validate(createSyntheticManyToManySource, "create_with_links");
-		// TODO: An empty required owned many-to-many array is accepted on create
 		this.validate(createSyntheticManyToManySource, "create_with_no_links");
 		this.validate(createSyntheticManyToManySource, "create_without_links");
 		this.validate(createSyntheticManyToManySource, "create_with_keyless_link");
@@ -410,7 +405,6 @@ class PersistentWriterValidatorTest
 		// TODO: A removed link is reported as an omitted existing child
 		this.validate(updateSyntheticManyToManySource, "replace_removing_link");
 		this.validate(updateSyntheticManyToManySource, "replace_keyless_link");
-		// TODO: An empty required owned many-to-many array is reported as omitted existing children instead of as empty
 		this.validate(updateSyntheticManyToManySource, "replace_with_no_links");
 		this.validate(updateSyntheticManyToManySource, "replace_without_links");
 
@@ -420,11 +414,8 @@ class PersistentWriterValidatorTest
 			"id",
 			1L
 		);
-		// TODO: A missing owned many-to-many array is a required-property error on patch
 		this.validate(patchSyntheticManyToManySource, "patch_without_links");
-		// TODO: A null owned many-to-many array is a required-property error on patch
 		this.validate(patchSyntheticManyToManySource, "patch_with_null_links");
-		// TODO: An empty required owned many-to-many array is reported as omitted existing children instead of as empty
 		this.validate(patchSyntheticManyToManySource, "patch_with_no_links");
 
 		this.validate(

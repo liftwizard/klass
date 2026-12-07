@@ -1,1 +1,3 @@
-[]
+[
+	"Error at SyntheticManyToManySource. Expected at least one link for association end 'SyntheticManyToManySource.targets: SyntheticManyToManyTarget[1..*]' but value was an empty array."
+]
