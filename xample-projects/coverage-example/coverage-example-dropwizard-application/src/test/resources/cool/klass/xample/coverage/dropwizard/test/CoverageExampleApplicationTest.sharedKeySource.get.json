@@ -1,0 +1,26 @@
+[
+	{
+		"id": 1,
+		"value": "SharedKeySource value 1 ☝",
+		"detail":
+		{
+			"detail": "SharedKeySourceDetail detail 1 ☝"
+		},
+		"moreDetail":
+		{
+			"moreDetail": "SharedKeySourceMoreDetail moreDetail 1 ☝"
+		}
+	},
+	{
+		"id": 2,
+		"value": "SharedKeySource value 2 ✌",
+		"detail":
+		{
+			"detail": "SharedKeySourceDetail detail 2 ✌"
+		},
+		"moreDetail":
+		{
+			"moreDetail": "SharedKeySourceMoreDetail moreDetail 2 ✌"
+		}
+	}
+]

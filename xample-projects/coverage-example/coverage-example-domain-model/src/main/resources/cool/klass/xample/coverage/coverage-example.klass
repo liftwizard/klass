@@ -1268,3 +1268,63 @@ association ClassHasClassesWithDerivedProperty
         this.derivedOptionalInstant ascending,
         this.derivedOptionalLocalDate ascending;
 }
+
+// A source with two one-to-one details, each keyed by the id of the source.
+class SharedKeySource
+{
+    id: Long id key;
+    value: String;
+}
+
+class SharedKeySourceDetail
+{
+    sourceId: Long key private;
+    detail: String;
+}
+
+class SharedKeySourceMoreDetail
+{
+    sourceId: Long key private;
+    moreDetail: String;
+}
+
+association SharedKeySourceHasDetail
+{
+    source: SharedKeySource[1..1];
+    detail: SharedKeySourceDetail[0..1];
+
+    relationship this.id == SharedKeySourceDetail.sourceId
+}
+
+association SharedKeySourceHasMoreDetail
+{
+    source: SharedKeySource[1..1];
+    moreDetail: SharedKeySourceMoreDetail[0..1];
+
+    relationship this.id == SharedKeySourceMoreDetail.sourceId
+}
+
+projection SharedKeySourceProjection on SharedKeySource
+{
+    id        : "SharedKeySource id",
+    value     : "SharedKeySource value",
+    detail    :
+    {
+        detail: "SharedKeySourceDetail detail",
+    },
+    moreDetail:
+    {
+        moreDetail: "SharedKeySourceMoreDetail moreDetail",
+    },
+}
+
+service SharedKeySourceResource on SharedKeySource
+{
+    /sharedKeySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedKeySourceProjection;
+        }
+}
