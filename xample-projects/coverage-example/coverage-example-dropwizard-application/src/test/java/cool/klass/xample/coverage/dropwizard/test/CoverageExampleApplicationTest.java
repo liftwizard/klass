@@ -102,6 +102,7 @@ class CoverageExampleApplicationTest
 			"metaModel.serviceGroupByName.OwnedSyntheticOneToOneSourceResource",
 			"serviceGroup/OwnedSyntheticOneToOneSourceResource"
 		);
+		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
 	}
 
 	private void swaggerSpecIsServed()

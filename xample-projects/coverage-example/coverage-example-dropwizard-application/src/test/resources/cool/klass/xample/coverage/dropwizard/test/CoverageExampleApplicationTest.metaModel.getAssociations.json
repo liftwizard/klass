@@ -7252,6 +7252,140 @@
 		}
 	},
 	{
+		"name": "SharedKeySourceHasDetail",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "SharedKeySource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "detail",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "SharedKeySourceDetail"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedKeySource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedKeySource"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedKeySourceDetail"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedKeySourceDetail"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
+		"name": "SharedKeySourceHasMoreDetail",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "SharedKeySource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "moreDetail",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "SharedKeySourceMoreDetail"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedKeySource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedKeySource"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedKeySourceMoreDetail"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedKeySourceMoreDetail"
+					},
+					"name": "sourceId"
+				}
+			}
+		}
+	},
+	{
 		"name": "UserHasVersion",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [

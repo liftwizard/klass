@@ -550,6 +550,30 @@ fragment ClassWithDerivedPropertyFragment on ClassWithDerivedProperty
 	derivedOptionalLocalDate
 }
 
+fragment SharedKeySourceFragment on SharedKeySource
+{
+	id
+	value
+	detail
+	{
+		...SharedKeySourceDetailFragment
+	}
+	moreDetail
+	{
+		...SharedKeySourceMoreDetailFragment
+	}
+}
+
+fragment SharedKeySourceDetailFragment on SharedKeySourceDetail
+{
+	detail
+}
+
+fragment SharedKeySourceMoreDetailFragment on SharedKeySourceMoreDetail
+{
+	moreDetail
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
