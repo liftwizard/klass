@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_MTM_COL[m ════════════════════════════════════════
+[31mError: Many-to-many association 'PersonClub' would give its mapping table the duplicate column names [personId]. Rename an association end.[m
+
+At (ManyToManyAssociationErrorTest.klass:232:13)
+
+[39m  1║ [35mpackage [39mdummy
+[39m232║ [35massociation [39mPersonClub
+[39m   ║ [31m            ^^^^^^^^^^
+[39m233║ [36m{
+[39m236║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:232:13[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m232[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════

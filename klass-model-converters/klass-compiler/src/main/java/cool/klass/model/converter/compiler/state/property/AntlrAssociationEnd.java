@@ -313,14 +313,7 @@ public class AntlrAssociationEnd
 	{
 		if (this.multiplicity.isToMany())
 		{
-			if (
-				this.classReference
-					.getElementContext()
-					.identifier()
-					.getText()
-					.toLowerCase(Locale.ROOT)
-					.endsWith(this.getName().toLowerCase(Locale.ROOT))
-			)
+			if (this.hasTypeNameSuffix())
 			{
 				String message =
 					"Expected to-many association end '%s.%s' to have a plural name, but name exactly matched type association end type '%s'.".formatted(
@@ -331,6 +324,19 @@ public class AntlrAssociationEnd
 				compilerAnnotationHolder.add("ERR_ASS_PLU", message, this, this.nameContext);
 			}
 		}
+	}
+
+	/**
+	 * Returns whether the referenced type name ends with this end's name, ignoring case, which makes a to-many end name look singular.
+	 */
+	public boolean hasTypeNameSuffix()
+	{
+		return this.classReference
+			.getElementContext()
+			.identifier()
+			.getText()
+			.toLowerCase(Locale.ROOT)
+			.endsWith(this.getName().toLowerCase(Locale.ROOT));
 	}
 
 	private void reportDeclarationOrderTypes(CompilerAnnotationHolder compilerAnnotationHolder)
