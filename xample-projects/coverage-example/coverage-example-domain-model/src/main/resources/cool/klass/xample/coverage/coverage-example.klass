@@ -1526,7 +1526,7 @@ service OperatorFilteredSourceResource on OperatorFilteredSource
         }
 }
 
-// TODO: Replace the escape sequences in a pretty name, which keeps them as written.
+// Pretty names with escape sequences.
 enumeration EscapedPrettyName
 {
     QUOTE_AND_BACKSLASH("quote \" backslash \\"),
