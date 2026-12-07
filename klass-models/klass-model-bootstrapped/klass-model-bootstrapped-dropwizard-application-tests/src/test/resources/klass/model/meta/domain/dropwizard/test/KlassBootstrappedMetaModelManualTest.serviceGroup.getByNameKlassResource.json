@@ -168,7 +168,27 @@
 					"authorizeCriteria": null,
 					"validateCriteria": null,
 					"conflictCriteria": null,
-					"orderBys": []
+					"orderBys": [
+						{
+							"orderByDirection": "ascending",
+							"thisMemberReferencePath":
+							{
+								"klass":
+								{
+									"name": "Klass"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "NamedElement"
+									},
+									"name": "ordinal"
+								}
+							}
+						}
+					]
 				},
 				{
 					"verb": "PUT",
