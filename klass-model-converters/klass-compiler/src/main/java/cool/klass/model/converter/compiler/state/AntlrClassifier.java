@@ -268,6 +268,22 @@ public abstract class AntlrClassifier
 		return this.getAllModifiers().anySatisfy(AntlrModifier::isTransient);
 	}
 
+	/**
+	 * Returns whether this classifier has a system temporal range property, whether declared, inherited, or added by a temporal modifier.
+	 */
+	public boolean isSystemTemporal()
+	{
+		return this.getAllDataTypeProperties().anySatisfy(AntlrDataTypeProperty::isSystemRange);
+	}
+
+	/**
+	 * Returns whether this classifier has a valid temporal range property, whether declared, inherited, or added by a temporal modifier.
+	 */
+	public boolean isValidTemporal()
+	{
+		return this.getAllDataTypeProperties().anySatisfy(AntlrDataTypeProperty::isValidRange);
+	}
+
 	public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 	{
 		Objects.requireNonNull(antlrDataTypeProperty);

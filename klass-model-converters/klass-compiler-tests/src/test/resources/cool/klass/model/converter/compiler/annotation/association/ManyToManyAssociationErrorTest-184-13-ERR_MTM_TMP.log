@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_MTM_TMP[m ════════════════════════════════════════
+[31mError: Many-to-many association 'ShiftWorker' does not support class 'Shift' because it is validTemporal.[m
+
+At (ManyToManyAssociationErrorTest.klass:184:14)
+
+[39m  1║ [35mpackage [39mdummy
+[39m182║ [35massociation [39mShiftWorker
+[39m183║ [36m{
+[39m184║     [39mshifts [36m: [39mShift[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m             ^^^^^
+[39m186║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:184:14[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m184[m
+[36mCharacter: [m14
+═════════════════════════════════════════════════════════════════════════════════════════════

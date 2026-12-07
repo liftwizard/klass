@@ -342,6 +342,9 @@ public class AntlrAssociation
 			return;
 		}
 
+		this.reportManyToManyTemporalityErrors(compilerAnnotationHolder);
+		this.reportManyToManyTransientErrors(compilerAnnotationHolder);
+
 		if (this.relationship == null)
 		{
 			this.reportMissingRelationship(compilerAnnotationHolder);
@@ -436,6 +439,92 @@ public class AntlrAssociation
 			);
 			compilerAnnotationHolder.add("ERR_MTM_MOD", message, modifier);
 		}
+	}
+
+	/**
+	 * Reports end classes whose temporality the mapping table cannot share.
+	 * Both classes must be systemTemporal or both must be non-temporal, and valid time is not supported yet.
+	 */
+	private void reportManyToManyTemporalityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<AntlrAssociationEnd> validTemporalEnds = this.getEndsWithDistinctTypes().select(
+			(associationEnd) -> associationEnd.getType().isValidTemporal()
+		);
+		for (AntlrAssociationEnd associationEnd : validTemporalEnds)
+		{
+			AntlrClass type = associationEnd.getType();
+			String message = String.format(
+				"Many-to-many association '%s' does not support class '%s' because it is %s.",
+				this.getName(),
+				type.getName(),
+				type.isSystemTemporal() ? "bitemporal" : "validTemporal"
+			);
+			compilerAnnotationHolder.add(
+				"ERR_MTM_TMP",
+				message,
+				associationEnd,
+				associationEnd.getElementContext().classReference()
+			);
+		}
+
+		if (validTemporalEnds.notEmpty())
+		{
+			return;
+		}
+
+		AntlrClass sourceType = this.getSourceEnd().getType();
+		AntlrClass targetType = this.getTargetEnd().getType();
+		if (sourceType.isSystemTemporal() == targetType.isSystemTemporal())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Many-to-many association '%s' relates '%s', which is %s, to '%s', which is %s. Both classes must be systemTemporal or both must be non-temporal, because the mapping table gets their temporality.",
+			this.getName(),
+			sourceType.getName(),
+			AntlrAssociation.getTemporalityDescription(sourceType),
+			targetType.getName(),
+			AntlrAssociation.getTemporalityDescription(targetType)
+		);
+		compilerAnnotationHolder.add("ERR_MTM_TMP", message, this);
+	}
+
+	private static String getTemporalityDescription(@Nonnull AntlrClass type)
+	{
+		return type.isSystemTemporal() ? "systemTemporal" : "not temporal";
+	}
+
+	/**
+	 * Reports transient end classes, because links are stored in a mapping table.
+	 */
+	private void reportManyToManyTransientErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<AntlrAssociationEnd> transientEnds = this.getEndsWithDistinctTypes().select((associationEnd) ->
+			associationEnd.getType().isTransient()
+		);
+		for (AntlrAssociationEnd associationEnd : transientEnds)
+		{
+			String message = String.format(
+				"Many-to-many association '%s' relates transient class '%s'. Its links are stored in a mapping table, so both classes must be persistent.",
+				this.getName(),
+				associationEnd.getType().getName()
+			);
+			compilerAnnotationHolder.add(
+				"ERR_MTM_TRN",
+				message,
+				associationEnd,
+				associationEnd.getElementContext().classReference()
+			);
+		}
+	}
+
+	/**
+	 * Returns both ends, or only the source end of a self association, so an error about a class is reported once.
+	 */
+	private ImmutableList<AntlrAssociationEnd> getEndsWithDistinctTypes()
+	{
+		return Lists.immutable.with(this.getSourceEnd(), this.getTargetEnd()).distinctBy(AntlrAssociationEnd::getType);
 	}
 
 	private void reportBothEndsOwned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
