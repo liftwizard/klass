@@ -16,6 +16,12 @@
 
 package cool.klass.xample.coverage.dropwizard.test;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.Entity;
 import javax.ws.rs.core.MediaType;
@@ -73,6 +79,7 @@ class CoverageExampleApplicationTest
 		this.assertMetaUrlReturns("metaModel.getServiceGroups", "serviceGroup");
 		this.assertMetaUrlReturns("metaModel.getServiceGroupByName", "serviceGroup/UserResource");
 		this.metaModelShapesByName();
+		this.metaModelMemberReferencePathRows();
 
 		this.assertUrlReturns("propertiesOptional.getFirst", "propertiesOptional/1");
 		this.assertUrlReturns("propertiesOptional.getSecond", "propertiesOptional/2");
@@ -176,6 +183,40 @@ class CoverageExampleApplicationTest
 		this.assertMetaUrlReturns(
 			"metaModel.serviceGroupByName.PropertiesOptionalResource",
 			"serviceGroup/PropertiesOptionalResource"
+		);
+	}
+
+	private void metaModelMemberReferencePathRows()
+		throws SQLException
+	{
+		String[] queries =
+		{
+			"SELECT COUNT(*) FROM EXPRESSION_VALUE",
+			"SELECT COUNT(*) FROM MEMBER_REFERENCE_PATH",
+			"SELECT COUNT(*) FROM THIS_MEMBER_REFERENCE_PATH",
+			"SELECT COUNT(*) FROM TYPE_MEMBER_REFERENCE_PATH",
+			"SELECT COUNT(*) FROM MEMBER_REFERENCE_PATH WHERE ID NOT IN (SELECT ID FROM THIS_MEMBER_REFERENCE_PATH) AND ID NOT IN (SELECT ID FROM TYPE_MEMBER_REFERENCE_PATH)",
+		};
+
+		var rowCounts = new StringBuilder();
+		try (
+			Connection connection = DriverManager.getConnection("jdbc:h2:mem:coverage-example-h2", "sa", "");
+			Statement statement = connection.createStatement()
+		)
+		{
+			for (String query : queries)
+			{
+				try (ResultSet resultSet = statement.executeQuery(query))
+				{
+					resultSet.next();
+					rowCounts.append(query).append(": ").append(resultSet.getLong(1)).append('\n');
+				}
+			}
+		}
+
+		this.fileMatchExtension.assertFileContents(
+			this.getClass().getSimpleName() + ".metaModel.memberReferencePathRows.txt",
+			rowCounts.toString()
 		);
 	}
 
