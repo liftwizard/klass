@@ -14,7 +14,6 @@
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
-						"id": 4,
 						"name": "name",
 						"multiplicity": "1..1",
 						"primitiveType": "String"
@@ -36,7 +35,6 @@
 						"sourceExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"id": 157,
 							"klass":
 							{
 								"name": "Klass"
@@ -54,10 +52,8 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ParameterReference",
-							"id": 158,
 							"parameter":
 							{
-								"id": 4,
 								"name": "name"
 							}
 						}
@@ -78,7 +74,6 @@
 						"sourceExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"id": 159,
 							"klass":
 							{
 								"name": "Klass"
@@ -96,10 +91,8 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ParameterReference",
-							"id": 160,
 							"parameter":
 							{
-								"id": 4,
 								"name": "name"
 							}
 						}
@@ -120,7 +113,6 @@
 						"sourceExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"id": 161,
 							"klass":
 							{
 								"name": "Klass"
@@ -138,10 +130,8 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ParameterReference",
-							"id": 162,
 							"parameter":
 							{
-								"id": 4,
 								"name": "name"
 							}
 						}

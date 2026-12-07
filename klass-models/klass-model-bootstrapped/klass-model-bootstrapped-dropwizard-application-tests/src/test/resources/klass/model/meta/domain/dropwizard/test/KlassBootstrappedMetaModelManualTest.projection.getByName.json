@@ -3,12 +3,10 @@
 	"packageName": "klass.model.meta.domain",
 	"rootProjection":
 	{
-		"id": 19,
 		"name": "KlassProjection",
 		"children": [
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"id": 129,
 				"name": "name",
 				"children": [],
 				"dataTypeProperty":
@@ -22,7 +20,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"id": 130,
 				"name": "packageName",
 				"children": [],
 				"dataTypeProperty":
@@ -36,7 +33,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"id": 131,
 				"name": "abstractClass",
 				"children": [],
 				"dataTypeProperty":
@@ -50,7 +46,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"id": 132,
 				"name": "superInterfaces",
 				"children": [],
 				"associationEnd":
@@ -68,7 +63,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"id": 133,
 				"name": "classifierModifiers",
 				"children": [],
 				"associationEnd":
@@ -86,7 +80,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"id": 134,
 				"name": "dataTypeProperties",
 				"children": [],
 				"associationEnd":
@@ -104,12 +97,10 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-				"id": 135,
 				"name": "superClass",
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-						"id": 136,
 						"name": "name",
 						"children": [],
 						"dataTypeProperty":
@@ -133,12 +124,10 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-				"id": 137,
 				"name": "associationEnds",
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-						"id": 138,
 						"name": "name",
 						"children": [],
 						"dataTypeProperty":
@@ -162,7 +151,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"id": 139,
 				"name": "parameterizedProperties",
 				"children": [],
 				"associationEnd":

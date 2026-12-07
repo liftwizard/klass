@@ -44,7 +44,6 @@
 		"sourceExpressionValue":
 		{
 			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-			"id": 1,
 			"klass":
 			{
 				"name": "Enumeration"
@@ -62,7 +61,6 @@
 		"targetExpressionValue":
 		{
 			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-			"id": 2,
 			"klass":
 			{
 				"name": "EnumerationLiteral"

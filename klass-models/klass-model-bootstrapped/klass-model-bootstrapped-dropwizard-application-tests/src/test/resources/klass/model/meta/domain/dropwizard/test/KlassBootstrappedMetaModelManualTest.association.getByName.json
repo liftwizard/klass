@@ -32,7 +32,6 @@
 		"sourceExpressionValue":
 		{
 			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-			"id": 9,
 			"klass":
 			{
 				"name": "Klass"
@@ -50,7 +49,6 @@
 		"targetExpressionValue":
 		{
 			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-			"id": 10,
 			"klass":
 			{
 				"name": "Klass"
