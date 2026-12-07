@@ -66,7 +66,7 @@ class AssociationEndSingularizerTest
 		for (String key : expected.keySet())
 		{
 			List<String> names = List.of(key.split("/"));
-			actual.put(key, AssociationEndSingularizer.singularize(names.get(0), names.get(1)));
+			actual.put(key, AssociationEndSingularizer.singularize(names.getFirst(), names.get(1)));
 		}
 
 		assertThat(actual).isEqualTo(expected);
