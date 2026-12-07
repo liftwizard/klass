@@ -31,13 +31,18 @@ class Question
     dueDate    : LocalDate?;
 }
 
-// Same column as the inferred createdBy audit relationship, so its index is an exact duplicate
+class Profile
+{
+    userId: String key;
+}
+
+// Same column as the inferred createdBy audit relationship, but to a different class, so its index is an exact duplicate
 association QuestionHasAuthor
 {
     questionsAuthored: Question[0..*];
-    author           : Account[0..1] final;
+    author           : Profile[0..1] final;
 
-    relationship this.createdById == Account.userId
+    relationship this.createdById == Profile.userId
 }
 
 class Tag
