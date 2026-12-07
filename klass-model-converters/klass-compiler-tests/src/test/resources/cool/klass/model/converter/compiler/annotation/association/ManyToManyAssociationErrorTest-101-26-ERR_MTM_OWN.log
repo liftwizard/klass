@@ -1,5 +1,5 @@
-════════════════════════════════════════ [35mERR_ASO_OWN[m ════════════════════════════════════════
-[31mError: Both association ends are owned in 'PlayerTeam'. At most one end may be owned.[m
+════════════════════════════════════════ [35mERR_MTM_OWN[m ════════════════════════════════════════
+[31mError: Both ends of many-to-many association 'PlayerTeam' are owned. Exactly one end may be owned, because only the owned end adds and removes links.[m
 
 At (ManyToManyAssociationErrorTest.klass:101:27)
 
