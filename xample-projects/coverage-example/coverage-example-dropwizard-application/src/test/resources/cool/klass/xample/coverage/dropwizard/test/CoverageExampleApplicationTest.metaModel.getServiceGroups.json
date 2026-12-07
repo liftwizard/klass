@@ -169,7 +169,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "PackageableElement"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
@@ -373,7 +393,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "Enumeration"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
@@ -577,7 +617,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "Interface"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
@@ -781,7 +841,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "Klass"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
@@ -985,7 +1065,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "Classifier"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
@@ -1189,7 +1289,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "Association"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
@@ -1393,7 +1513,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "NamedProjection"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
@@ -1597,7 +1737,27 @@
 						"authorizeCriteria": null,
 						"validateCriteria": null,
 						"conflictCriteria": null,
-						"orderBys": []
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "ServiceGroup"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
 					},
 					{
 						"verb": "PUT",
