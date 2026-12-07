@@ -1765,7 +1765,32 @@
 								}
 							}
 						},
-						"authorizeCriteria": null,
+						"authorizeCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "PropertiesRequired"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "PropertiesRequired"
+									},
+									"name": "createdById"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.UserLiteral"
+							}
+						},
 						"validateCriteria": null,
 						"conflictCriteria": null,
 						"orderBys": []
@@ -1804,7 +1829,32 @@
 								}
 							}
 						},
-						"authorizeCriteria": null,
+						"authorizeCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "PropertiesRequired"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "PropertiesRequired"
+									},
+									"name": "createdById"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.UserLiteral"
+							}
+						},
 						"validateCriteria": null,
 						"conflictCriteria": null,
 						"orderBys": []
@@ -1843,7 +1893,32 @@
 								}
 							}
 						},
-						"authorizeCriteria": null,
+						"authorizeCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "PropertiesRequired"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "PropertiesRequired"
+									},
+									"name": "createdById"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.UserLiteral"
+							}
+						},
 						"validateCriteria": null,
 						"conflictCriteria": null,
 						"orderBys": []
