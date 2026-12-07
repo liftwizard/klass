@@ -72,9 +72,14 @@ public class DrizzleSchemaGenerator
 			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage));
 
 		MutableSortedSet<String> sqliteCoreImports = SortedSets.mutable.with("sqliteTable");
-		ImmutableList<String> tables = classes.collect((klass) ->
+		ImmutableList<String> classTables = classes.collect((klass) ->
 			DrizzleTableGenerator.getTable(klass, sqliteCoreImports)
 		);
+		ImmutableList<String> mappingTables = domainModel
+			.getMappingTables()
+			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage))
+			.collect((mappingTable) -> DrizzleTableGenerator.getTable(mappingTable, sqliteCoreImports));
+		ImmutableList<String> tables = classTables.newWithAll(mappingTables);
 		boolean usesSql = tables.anySatisfyWith(String::contains, "sql`");
 
 		String sqlImport = usesSql ? "import {sql} from \"drizzle-orm\";\n" : "";

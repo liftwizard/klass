@@ -18,6 +18,7 @@ package cool.klass.generator.drizzle.schema;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import javax.annotation.Nonnull;
 
@@ -25,21 +26,21 @@ import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingColumn;
+import cool.klass.model.meta.domain.api.MappingForeignKey;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.api.set.sorted.MutableSortedSet;
-import org.eclipse.collections.api.tuple.Pair;
 
 /**
- * Generates one Drizzle {@code sqliteTable} definition per Klass class.
+ * Generates one Drizzle {@code sqliteTable} definition per Klass class and per many-to-many mapping table.
  *
  * <p>Columns, primary keys, and indexes follow the Liquibase schema generator, with SQLite types. Temporal instants
  * are epoch milliseconds, the open-ended {@code to} sentinel is {@value #FAR_FUTURE_EPOCH_MILLIS}
@@ -77,18 +78,139 @@ public final class DrizzleTableGenerator
 		ImmutableList<DataTypeProperty> properties = getColumnProperties(klass);
 
 		String columns = properties.collect((property) -> getColumn(property, sqliteCoreImports)).makeString("");
-		String generatedColumns = properties
-			.select(DrizzleTableGenerator::isEpochMillis)
-			.collect((property) -> getGeneratedTextColumn(property, sqliteCoreImports))
+		String generatedColumns = getGeneratedTextColumns(properties, sqliteCoreImports);
+
+		ImmutableList<String> keyColumns = klass.getKeyProperties().collect(NamedElement::getName);
+		ImmutableList<String> fromColumns = klass
+			.getDataTypeProperties()
+			.select(DataTypeProperty::isFrom)
+			.collect(NamedElement::getName);
+		ImmutableList<String> toColumns = klass
+			.getDataTypeProperties()
+			.select(DataTypeProperty::isTo)
+			.collect(NamedElement::getName);
+
+		MutableList<IndexDefinition> indexCandidates = klass
+			.getForeignKeys()
+			.keyValuesView()
+			.collect((pair) ->
+				new IndexDefinition(
+					tableName + "_idx_" + COLUMN_NAME_CONVERTER.convert(pair.getOne().getName()),
+					pair.getTwo().keysView().collect(NamedElement::getName).toList().toImmutable().newWithAll(toColumns)
+				)
+			)
+			.toList();
+		getRecencyIndex(
+			klass.isSystemTemporal(),
+			klass.getSystemToProperty(),
+			klass.getSystemFromProperty(),
+			tableName
+		).ifPresent(indexCandidates::add);
+
+		ImmutableList<String> constraints = getConstraints(
+			tableName,
+			keyColumns,
+			fromColumns,
+			toColumns,
+			indexCandidates,
+			sqliteCoreImports
+		);
+
+		return getTable(
+			getRelationshipComments(klass, tableName),
+			tableIdentifier,
+			tableName,
+			columns + generatedColumns,
+			constraints
+		);
+	}
+
+	/**
+	 * Returns the table of a many-to-many mapping table, with every mapping column not null.
+	 * A systemTemporal mapping table also gets the systemFrom and systemTo columns of its end types, rendered exactly as class tables render them.
+	 * The primary key, unique, foreign key and recency indexes follow the class table rules, with the mapping columns as the key.
+	 */
+	public static String getTable(
+		@Nonnull MappingTable mappingTable,
+		@Nonnull MutableSortedSet<String> sqliteCoreImports
+	)
+	{
+		Objects.requireNonNull(mappingTable);
+
+		String tableName = TABLE_NAME_CONVERTER.convert(mappingTable.getName());
+		String tableIdentifier = TABLE_IDENTIFIER_CONVERTER.convert(mappingTable.getName());
+
+		Optional<PrimitiveProperty> systemFrom = mappingTable.getSystemFromProperty();
+		Optional<PrimitiveProperty> systemTo = mappingTable.getSystemToProperty();
+		ImmutableList<DataTypeProperty> temporalProperties = Lists.immutable.fromStream(
+			Stream.of(systemFrom, systemTo).flatMap(Optional::stream)
+		);
+
+		String mappingColumns = mappingTable
+			.getColumns()
+			.collect((mappingColumn) -> getMappingColumn(mappingColumn, sqliteCoreImports))
+			.makeString("");
+		String temporalColumns = temporalProperties
+			.collect((property) -> getColumn(property, sqliteCoreImports))
+			.makeString("");
+		String generatedColumns = getGeneratedTextColumns(temporalProperties, sqliteCoreImports);
+
+		ImmutableList<String> keyColumns = mappingTable.getColumns().collect(MappingColumn::getName);
+		ImmutableList<String> fromColumns = Lists.immutable
+			.fromStream(systemFrom.stream())
+			.collect(NamedElement::getName);
+		ImmutableList<String> toColumns = Lists.immutable.fromStream(systemTo.stream()).collect(NamedElement::getName);
+
+		MutableList<IndexDefinition> indexCandidates = mappingTable
+			.getForeignKeys()
+			.collect((foreignKey) ->
+				new IndexDefinition(
+					tableName + "_idx_" + COLUMN_NAME_CONVERTER.convert(foreignKey.getName()),
+					foreignKey.getColumns().collect(MappingColumn::getName).newWithAll(toColumns)
+				)
+			)
+			.toList();
+		getRecencyIndex(mappingTable.isSystemTemporal(), systemTo, systemFrom, tableName).ifPresent(
+			indexCandidates::add
+		);
+
+		ImmutableList<String> constraints = getConstraints(
+			tableName,
+			keyColumns,
+			fromColumns,
+			toColumns,
+			indexCandidates,
+			sqliteCoreImports
+		);
+
+		String relationshipComments = mappingTable
+			.getForeignKeys()
+			.collect((foreignKey) -> getRelationshipComment(foreignKey, tableName))
 			.makeString("");
 
-		ImmutableList<String> constraints = getConstraints(klass, tableName, sqliteCoreImports);
+		return getTable(
+			relationshipComments,
+			tableIdentifier,
+			tableName,
+			mappingColumns + temporalColumns + generatedColumns,
+			constraints
+		);
+	}
+
+	private static String getTable(
+		String relationshipComments,
+		String tableIdentifier,
+		String tableName,
+		String columns,
+		ImmutableList<String> constraints
+	)
+	{
 		String constraintsSourceCode = constraints.isEmpty() ?
 			"" :
 			"\t(table) => [\n" + constraints.collect((each) -> each + ",\n").makeString("") + "\t],\n";
 
 		return (
-			getRelationshipComments(klass, tableName) +
+			relationshipComments +
 			"export const " +
 			tableIdentifier +
 			" = sqliteTable(\n" +
@@ -97,7 +219,6 @@ public final class DrizzleTableGenerator
 			"\",\n" +
 			"\t{\n" +
 			columns +
-			generatedColumns +
 			"\t},\n" +
 			constraintsSourceCode +
 			");\n"
@@ -121,11 +242,7 @@ public final class DrizzleTableGenerator
 
 	private static String getColumn(DataTypeProperty property, MutableSortedSet<String> sqliteCoreImports)
 	{
-		String columnName = COLUMN_NAME_CONVERTER.convert(property.getName());
-		var visitor = new DrizzleSchemaGeneratorDataTypePropertyVisitor(columnName);
-		property.visit(visitor);
-		String columnBuilder = visitor.getColumnBuilder();
-		sqliteCoreImports.add(columnBuilder.substring(0, columnBuilder.indexOf('(')));
+		String columnBuilder = getColumnBuilder(property, property.getName(), sqliteCoreImports);
 
 		boolean notNull = property.isTemporalInstant() || property.isRequired();
 		String nullability = notNull ? ".notNull()" : "";
@@ -134,12 +251,46 @@ public final class DrizzleTableGenerator
 		return "\t\t" + property.getName() + ": " + columnBuilder + nullability + defaultValue + ",\n";
 	}
 
+	private static String getMappingColumn(MappingColumn mappingColumn, MutableSortedSet<String> sqliteCoreImports)
+	{
+		String columnBuilder = getColumnBuilder(
+			mappingColumn.getKeyProperty(),
+			mappingColumn.getName(),
+			sqliteCoreImports
+		);
+		return "\t\t" + mappingColumn.getName() + ": " + columnBuilder + ".notNull(),\n";
+	}
+
+	private static String getColumnBuilder(
+		DataTypeProperty property,
+		String name,
+		MutableSortedSet<String> sqliteCoreImports
+	)
+	{
+		var visitor = new DrizzleSchemaGeneratorDataTypePropertyVisitor(COLUMN_NAME_CONVERTER.convert(name));
+		property.visit(visitor);
+		String columnBuilder = visitor.getColumnBuilder();
+		sqliteCoreImports.add(columnBuilder.substring(0, columnBuilder.indexOf('(')));
+		return columnBuilder;
+	}
+
 	/**
 	 * Instants and temporal instants are stored as epoch milliseconds, and each gets a human-readable text column.
 	 */
 	private static boolean isEpochMillis(DataTypeProperty property)
 	{
 		return property.getType() == PrimitiveType.INSTANT || property.getType() == PrimitiveType.TEMPORAL_INSTANT;
+	}
+
+	private static String getGeneratedTextColumns(
+		ImmutableList<DataTypeProperty> properties,
+		MutableSortedSet<String> sqliteCoreImports
+	)
+	{
+		return properties
+			.select(DrizzleTableGenerator::isEpochMillis)
+			.collect((property) -> getGeneratedTextColumn(property, sqliteCoreImports))
+			.makeString("");
 	}
 
 	private static String getGeneratedTextColumn(DataTypeProperty property, MutableSortedSet<String> sqliteCoreImports)
@@ -162,44 +313,45 @@ public final class DrizzleTableGenerator
 		);
 	}
 
+	/**
+	 * Columns are named by their TypeScript property names, like {@code questionId}.
+	 */
 	private static ImmutableList<String> getConstraints(
-		Klass klass,
 		String tableName,
+		ImmutableList<String> keyColumns,
+		ImmutableList<String> fromColumns,
+		ImmutableList<String> toColumns,
+		MutableList<IndexDefinition> indexCandidates,
 		MutableSortedSet<String> sqliteCoreImports
 	)
 	{
 		MutableList<String> result = Lists.mutable.empty();
 
-		ImmutableList<DataTypeProperty> toProperties = klass.getDataTypeProperties().select(DataTypeProperty::isTo);
-		ImmutableList<DataTypeProperty> primaryKeyProperties = klass.getKeyProperties().newWithAll(toProperties);
-		if (primaryKeyProperties.notEmpty())
+		ImmutableList<String> primaryKeyColumns = keyColumns.newWithAll(toColumns);
+		if (primaryKeyColumns.notEmpty())
 		{
 			sqliteCoreImports.add("primaryKey");
 			result.add(
 				"\t\tprimaryKey(\n" +
 					"\t\t\t{\n" +
 					"\t\t\t\tcolumns: [" +
-					getColumnReferences(primaryKeyProperties) +
+					getColumnReferences(primaryKeyColumns) +
 					"],\n" +
 					"\t\t\t},\n" +
 					"\t\t)"
 			);
 		}
 
-		ImmutableList<DataTypeProperty> fromProperties = klass.getDataTypeProperties().select(DataTypeProperty::isFrom);
-		if (fromProperties.notEmpty())
+		if (fromColumns.notEmpty())
 		{
 			sqliteCoreImports.add("uniqueIndex");
-			String fromColumnNames = fromProperties
-				.collect(DataTypeProperty::getName)
-				.collect(COLUMN_NAME_CONVERTER::convert)
-				.makeString("_");
+			String fromColumnNames = fromColumns.collect(COLUMN_NAME_CONVERTER::convert).makeString("_");
 			String indexName = tableName + "_" + fromColumnNames + "_idx";
-			ImmutableList<DataTypeProperty> uniqueProperties = klass.getKeyProperties().newWithAll(fromProperties);
-			result.add("\t\tuniqueIndex(\"" + indexName + "\").on(" + getColumnReferences(uniqueProperties) + ")");
+			ImmutableList<String> uniqueColumns = keyColumns.newWithAll(fromColumns);
+			result.add("\t\tuniqueIndex(\"" + indexName + "\").on(" + getColumnReferences(uniqueColumns) + ")");
 		}
 
-		ImmutableList<String> indexes = getIndexes(klass, tableName, toProperties, primaryKeyProperties);
+		ImmutableList<String> indexes = getIndexes(indexCandidates, primaryKeyColumns);
 		if (indexes.notEmpty())
 		{
 			sqliteCoreImports.add("index");
@@ -216,31 +368,12 @@ public final class DrizzleTableGenerator
 	 * several indexes have identical columns only the first by name is kept.
 	 */
 	private static ImmutableList<String> getIndexes(
-		Klass klass,
-		String tableName,
-		ImmutableList<DataTypeProperty> toProperties,
-		ImmutableList<DataTypeProperty> primaryKeyProperties
+		MutableList<IndexDefinition> candidates,
+		ImmutableList<String> primaryKeyColumns
 	)
 	{
-		MutableList<IndexDefinition> candidates = Lists.mutable.empty();
-		for (Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>> pair : klass
-			.getForeignKeys()
-			.keyValuesView())
-		{
-			ImmutableList<DataTypeProperty> indexProperties = pair
-				.getTwo()
-				.keysView()
-				.asLazy()
-				.concatenate(toProperties)
-				.toImmutableList();
-			String indexName = tableName + "_idx_" + COLUMN_NAME_CONVERTER.convert(pair.getOne().getName());
-			candidates.add(new IndexDefinition(indexName, indexProperties));
-		}
-
-		getRecencyIndex(klass, tableName).ifPresent(candidates::add);
-
 		MutableList<IndexDefinition> indexes = candidates.reject((each) ->
-			isPrefixList(each.columns(), primaryKeyProperties)
+			isPrefixList(each.columns(), primaryKeyColumns)
 		);
 
 		MutableSet<String> keptIndexNames = indexes
@@ -259,19 +392,28 @@ public final class DrizzleTableGenerator
 	 * An index on (system_to, system_from) serves "current rows ordered by recency" and the global watermark query
 	 * {@code WHERE system_to = sentinel AND system_from > ?} without scanning and sorting the whole table.
 	 */
-	private static Optional<IndexDefinition> getRecencyIndex(Klass klass, String tableName)
+	private static Optional<IndexDefinition> getRecencyIndex(
+		boolean systemTemporal,
+		Optional<PrimitiveProperty> systemTo,
+		Optional<PrimitiveProperty> systemFrom,
+		String tableName
+	)
 	{
-		Optional<PrimitiveProperty> systemTo = klass.getSystemToProperty();
-		Optional<PrimitiveProperty> systemFrom = klass.getSystemFromProperty();
-		if (!klass.isSystemTemporal() || systemTo.isEmpty() || systemFrom.isEmpty())
+		if (!systemTemporal)
 		{
 			return Optional.empty();
 		}
-		ImmutableList<DataTypeProperty> columns = Lists.immutable.with(systemTo.get(), systemFrom.get());
-		return Optional.of(new IndexDefinition(tableName + "_idx_system_to_from", columns));
+		return systemTo.flatMap((to) ->
+			systemFrom.map((from) ->
+				new IndexDefinition(
+					tableName + "_idx_system_to_from",
+					Lists.immutable.with(to.getName(), from.getName())
+				)
+			)
+		);
 	}
 
-	private static boolean isPrefixList(ImmutableList<DataTypeProperty> list1, ImmutableList<DataTypeProperty> list2)
+	private static boolean isPrefixList(ImmutableList<String> list1, ImmutableList<String> list2)
 	{
 		if (list1.size() > list2.size())
 		{
@@ -281,9 +423,9 @@ public final class DrizzleTableGenerator
 		return list1.equals(list2.subList(0, list1.size()));
 	}
 
-	private static String getColumnReferences(ImmutableList<DataTypeProperty> properties)
+	private static String getColumnReferences(ImmutableList<String> columns)
 	{
-		return properties.collect((property) -> "table." + property.getName()).makeString(", ");
+		return columns.collect((column) -> "table." + column).makeString(", ");
 	}
 
 	private static String getRelationshipComments(Klass klass, String tableName)
@@ -291,43 +433,54 @@ public final class DrizzleTableGenerator
 		return klass
 			.getForeignKeys()
 			.keyValuesView()
-			.collect((pair) -> getRelationshipComment(pair.getOne(), pair.getTwo(), tableName))
+			.collect((pair) ->
+				getRelationshipComment(
+					pair.getOne().getName(),
+					tableName,
+					pair.getTwo().keysView().collect(NamedElement::getName).toList().toImmutable(),
+					pair.getOne().getType(),
+					pair.getTwo().valuesView().collect(NamedElement::getName).toList().toImmutable()
+				)
+			)
 			.makeString("");
 	}
 
+	private static String getRelationshipComment(MappingForeignKey foreignKey, String tableName)
+	{
+		return getRelationshipComment(
+			foreignKey.getName(),
+			tableName,
+			foreignKey.getColumns().collect(MappingColumn::getName),
+			foreignKey.getAssociationEnd().getType(),
+			foreignKey.getColumns().collect(MappingColumn::getKeyProperty).collect(NamedElement::getName)
+		);
+	}
+
 	private static String getRelationshipComment(
-		AssociationEnd associationEnd,
-		MutableOrderedMap<DataTypeProperty, DataTypeProperty> foreignKeyProperties,
-		String tableName
+		String relationshipName,
+		String tableName,
+		ImmutableList<String> columns,
+		Klass referencedType,
+		ImmutableList<String> referencedColumns
 	)
 	{
-		String columns = foreignKeyProperties
-			.keysView()
-			.collect(DataTypeProperty::getName)
-			.collect(COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
-		String referencedColumns = foreignKeyProperties
-			.valuesView()
-			.collect(DataTypeProperty::getName)
-			.collect(COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
-		String referencedTableName = TABLE_NAME_CONVERTER.convert(associationEnd.getType().getName());
+		String referencedTableName = TABLE_NAME_CONVERTER.convert(referencedType.getName());
 		return (
 			"// Relationship " +
-			associationEnd.getName() +
+			relationshipName +
 			": " +
 			tableName +
 			" (" +
-			columns +
+			columns.collect(COLUMN_NAME_CONVERTER::convert).makeString(", ") +
 			") -> " +
 			referencedTableName +
 			" (" +
-			referencedColumns +
+			referencedColumns.collect(COLUMN_NAME_CONVERTER::convert).makeString(", ") +
 			")\n"
 		);
 	}
 
-	private record IndexDefinition(String name, ImmutableList<DataTypeProperty> columns)
+	private record IndexDefinition(String name, ImmutableList<String> columns)
 	{
 	}
 }

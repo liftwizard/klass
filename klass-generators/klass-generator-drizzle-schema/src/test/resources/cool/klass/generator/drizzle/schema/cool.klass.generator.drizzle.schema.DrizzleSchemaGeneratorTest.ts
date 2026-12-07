@@ -226,6 +226,125 @@ export const contentBlobPart = sqliteTable(
 	],
 );
 
+export const article = sqliteTable(
+	"article",
+	{
+		id: integer("id").notNull(),
+		systemFrom: integer("system_from").notNull(),
+		systemTo: integer("system_to").notNull().default(253402300799999),
+		title: text("title").notNull(),
+		systemFromText: text("system_from_text").generatedAlwaysAs(
+			sql`strftime('%Y-%m-%d %H:%M:%f', system_from / 1000.0, 'unixepoch')`,
+			{
+				mode: "virtual",
+			},
+		),
+		systemToText: text("system_to_text").generatedAlwaysAs(
+			sql`strftime('%Y-%m-%d %H:%M:%f', system_to / 1000.0, 'unixepoch')`,
+			{
+				mode: "virtual",
+			},
+		),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.id, table.systemTo],
+			},
+		),
+		uniqueIndex("article_system_from_idx").on(table.id, table.systemFrom),
+		index("article_idx_system_to_from").on(table.systemTo, table.systemFrom),
+	],
+);
+
+export const topic = sqliteTable(
+	"topic",
+	{
+		name: text("name").notNull(),
+		systemFrom: integer("system_from").notNull(),
+		systemTo: integer("system_to").notNull().default(253402300799999),
+		systemFromText: text("system_from_text").generatedAlwaysAs(
+			sql`strftime('%Y-%m-%d %H:%M:%f', system_from / 1000.0, 'unixepoch')`,
+			{
+				mode: "virtual",
+			},
+		),
+		systemToText: text("system_to_text").generatedAlwaysAs(
+			sql`strftime('%Y-%m-%d %H:%M:%f', system_to / 1000.0, 'unixepoch')`,
+			{
+				mode: "virtual",
+			},
+		),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.name, table.systemTo],
+			},
+		),
+		uniqueIndex("topic_system_from_idx").on(table.name, table.systemFrom),
+		index("topic_idx_system_to_from").on(table.systemTo, table.systemFrom),
+	],
+);
+
+export const targetParent = sqliteTable(
+	"target_parent",
+	{
+		key: text("key").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.key],
+			},
+		),
+	],
+);
+
+// Relationship parent: target (parent_key) -> target_parent (key)
+export const target = sqliteTable(
+	"target",
+	{
+		parentKey: text("parent_key").notNull(),
+		name: text("name").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.parentKey, table.name],
+			},
+		),
+	],
+);
+
+export const source = sqliteTable(
+	"source",
+	{
+		key: text("key").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.key],
+			},
+		),
+	],
+);
+
+export const employee = sqliteTable(
+	"employee",
+	{
+		id: integer("id").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.id],
+			},
+		),
+	],
+);
+
 // Relationship question: question_version (id) -> question (id)
 // Relationship createdBy: question_version (created_by_id) -> account (user_id)
 // Relationship lastUpdatedBy: question_version (last_updated_by_id) -> account (user_id)
@@ -268,5 +387,77 @@ export const questionVersion = sqliteTable(
 		index("question_version_idx_created_by").on(table.createdById, table.systemTo),
 		index("question_version_idx_last_updated_by").on(table.lastUpdatedById, table.systemTo),
 		index("question_version_idx_system_to_from").on(table.systemTo, table.systemFrom),
+	],
+);
+
+// Relationship article: article_topic (article_id) -> article (id)
+// Relationship topic: article_topic (topic_name) -> topic (name)
+export const articleTopic = sqliteTable(
+	"article_topic",
+	{
+		articleId: integer("article_id").notNull(),
+		topicName: text("topic_name").notNull(),
+		systemFrom: integer("system_from").notNull(),
+		systemTo: integer("system_to").notNull().default(253402300799999),
+		systemFromText: text("system_from_text").generatedAlwaysAs(
+			sql`strftime('%Y-%m-%d %H:%M:%f', system_from / 1000.0, 'unixepoch')`,
+			{
+				mode: "virtual",
+			},
+		),
+		systemToText: text("system_to_text").generatedAlwaysAs(
+			sql`strftime('%Y-%m-%d %H:%M:%f', system_to / 1000.0, 'unixepoch')`,
+			{
+				mode: "virtual",
+			},
+		),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.articleId, table.topicName, table.systemTo],
+			},
+		),
+		uniqueIndex("article_topic_system_from_idx").on(table.articleId, table.topicName, table.systemFrom),
+		index("article_topic_idx_article").on(table.articleId, table.systemTo),
+		index("article_topic_idx_topic").on(table.topicName, table.systemTo),
+		index("article_topic_idx_system_to_from").on(table.systemTo, table.systemFrom),
+	],
+);
+
+// Relationship source: source_target (source_key) -> source (key)
+// Relationship target: source_target (target_parent_key, target_name) -> target (parent_key, name)
+export const sourceTarget = sqliteTable(
+	"source_target",
+	{
+		sourceKey: text("source_key").notNull(),
+		targetParentKey: text("target_parent_key").notNull(),
+		targetName: text("target_name").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.sourceKey, table.targetParentKey, table.targetName],
+			},
+		),
+		index("source_target_idx_target").on(table.targetParentKey, table.targetName),
+	],
+);
+
+// Relationship manager: managers_have_reports (manager_id) -> employee (id)
+// Relationship report: managers_have_reports (report_id) -> employee (id)
+export const managersHaveReports = sqliteTable(
+	"managers_have_reports",
+	{
+		managerId: integer("manager_id").notNull(),
+		reportId: integer("report_id").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.managerId, table.reportId],
+			},
+		),
+		index("managers_have_reports_idx_report").on(table.reportId),
 	],
 );
