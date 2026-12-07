@@ -167,6 +167,7 @@ class CoverageExampleApplicationTest
 			"temporalTargetUnownedNaturalManyToOneSource"
 		);
 		this.assertUrlReturns("operatorFilteredSource.get", "operatorFilteredSource");
+		this.assertMetaUrlReturns("metaModel.enumerationByName.EscapedPrettyName", "enumeration/EscapedPrettyName");
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
