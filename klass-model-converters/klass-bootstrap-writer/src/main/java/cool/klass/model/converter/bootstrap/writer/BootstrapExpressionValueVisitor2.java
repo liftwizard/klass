@@ -170,11 +170,7 @@ public class BootstrapExpressionValueVisitor2
 	@Override
 	public void visitParameterReference(@Nonnull ParameterReference parameterReference)
 	{
-		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(parameterReference);
-
-		var bootstrappedParameterReference = new klass.model.meta.domain.ParameterReference();
-		bootstrappedParameterReference.setId(bootstrappedExpressionValue.getId());
-		// bootstrappedParameterReference.setParameterId(parameterId);
+		// Inserted by BootstrapExpressionValueVisitor3, after the parameters it refers to
 	}
 
 	@Override
