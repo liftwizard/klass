@@ -1,1 +1,3 @@
-[]
+[
+	"Warning at NaturalManyToManyTarget. Didn't expect to receive value for unowned many-to-many association end 'NaturalManyToManyTarget.sources: NaturalManyToManySource[0..*]' but value was array: [{\"key\":\"source 2\"}]."
+]

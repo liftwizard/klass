@@ -307,6 +307,11 @@ public class IncomingUpdateDataModelValidator
 			return;
 		}
 
+		if (associationEnd.isManyToMany() && !associationEnd.ownsLinks())
+		{
+			return;
+		}
+
 		if (associationEnd.isVersion())
 		{
 			this.handleVersionAssociationEnd(associationEnd);

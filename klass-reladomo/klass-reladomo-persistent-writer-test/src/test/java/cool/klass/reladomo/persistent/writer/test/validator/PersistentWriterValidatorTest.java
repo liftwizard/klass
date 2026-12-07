@@ -427,7 +427,6 @@ class PersistentWriterValidatorTest
 		// TODO: An empty required owned many-to-many array is reported as omitted existing children instead of as empty
 		this.validate(patchSyntheticManyToManySource, "patch_with_no_links");
 
-		// TODO: The unowned end of a many-to-many association is accepted without a warning
 		this.validate(
 			this.ownedCreateCase("Create_NaturalManyToManyTarget", "NaturalManyToManyTarget"),
 			"with_sources"
@@ -447,7 +446,6 @@ class PersistentWriterValidatorTest
 			naturalManyToManyTargetKeys,
 			this.reladomoDataStore.findByKey(naturalManyToManyTarget, naturalManyToManyTargetKeys)
 		);
-		// TODO: The unowned end of a many-to-many association has no warning, and its changed links are reported as omitted and missing existing children
 		this.validate(updateNaturalManyToManyTarget, "with_sources");
 	}
 

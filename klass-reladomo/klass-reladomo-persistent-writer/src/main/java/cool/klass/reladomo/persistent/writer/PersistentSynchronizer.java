@@ -108,6 +108,7 @@ public abstract class PersistentSynchronizer
 			.reject((associationEnd) -> pathHere.equals(Optional.of(associationEnd.getOpposite())))
 			.reject(AssociationEnd::isVersion)
 			.reject(AssociationEnd::isAudit)
+			.reject((associationEnd) -> associationEnd.isManyToMany() && !associationEnd.ownsLinks())
 			.partition(AssociationEnd::holdsForeignKey);
 
 		boolean associatedMutationOccurred = this.synchronizeAssociationEnds(
