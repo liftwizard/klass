@@ -464,7 +464,9 @@ public class KlassBootstrapWriter
 
 	private ImmutableList<ClassifierModifier> handleClassifierModifier(@Nonnull Classifier classifier)
 	{
-		return classifier.getModifiers().collect((modifier) -> this.getClassifierModifier(classifier, modifier));
+		return classifier
+			.getDeclaredModifiers()
+			.collect((modifier) -> this.getClassifierModifier(classifier, modifier));
 	}
 
 	private ClassifierModifier getClassifierModifier(Classifier classifier, Modifier modifier)
