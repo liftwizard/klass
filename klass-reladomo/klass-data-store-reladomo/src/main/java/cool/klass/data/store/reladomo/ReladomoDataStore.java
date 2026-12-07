@@ -66,6 +66,7 @@ import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.meta.domain.api.visitor.AssertObjectMatchesDataTypePropertyVisitor;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ConcurrentMutableMap;
 import org.eclipse.collections.api.map.MapIterable;
@@ -789,7 +790,56 @@ public class ReladomoDataStore
 		this.setMappingColumns(link, mappingFinder, sourceColumns, persistentSourceInstance);
 		this.setMappingColumns(link, mappingFinder, targetColumns, persistentTargetInstance);
 
+		// Reladomo batches inserts by class and does not know that a link depends on the rows it references, so write those rows first.
+		MithraManagerProvider.getMithraManager().getCurrentTransaction().executeBufferedOperations();
 		this.insert(link);
+	}
+
+	@Override
+	public void unlink(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentTargetInstance
+	)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		AbstractRelatedFinder mappingFinder = this.getRelatedFinder(mappingTable.getFullyQualifiedName());
+
+		ImmutableList<MappingColumn> sourceColumns = mappingTable
+			.getForeignKey(associationEnd.getOpposite())
+			.getColumns();
+		ImmutableList<MappingColumn> targetColumns = mappingTable.getForeignKey(associationEnd).getColumns();
+		ImmutableList<Operation> operations = Lists.immutable
+			.withAll(this.getMappingColumnOperations(mappingFinder, sourceColumns, persistentSourceInstance))
+			.newWithAll(this.getMappingColumnOperations(mappingFinder, targetColumns, persistentTargetInstance));
+		Operation operation = operations.reduce(Operation::and).orElseThrow();
+
+		Object link = Objects.requireNonNull(
+			mappingFinder.findOne(operation),
+			() -> "Expected a link in " + mappingTable.getName() + " matching " + operation
+		);
+		this.deleteOrTerminate(link);
+	}
+
+	@Nonnull
+	private ImmutableList<Operation> getMappingColumnOperations(
+		@Nonnull RelatedFinder<?> mappingFinder,
+		@Nonnull ImmutableList<MappingColumn> columns,
+		@Nonnull Object persistentInstance
+	)
+	{
+		return columns.collect((column) ->
+		{
+			DataTypeProperty keyProperty = column.getKeyProperty();
+			Object keyValue = Objects.requireNonNull(
+				this.getDataTypeProperty(persistentInstance, keyProperty),
+				() -> "Expected non-null key for property: " + keyProperty
+			);
+			Attribute attribute = mappingFinder.getAttributeByName(column.getName());
+			var visitor = new OperationVisitor(attribute, keyValue);
+			keyProperty.visit(visitor);
+			return visitor.getResult();
+		});
 	}
 
 	@Nonnull

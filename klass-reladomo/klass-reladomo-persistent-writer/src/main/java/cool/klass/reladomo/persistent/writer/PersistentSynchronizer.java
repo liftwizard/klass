@@ -230,11 +230,20 @@ public abstract class PersistentSynchronizer
 		@Nonnull ObjectNode incomingObjectNode
 	)
 	{
-		PartitionImmutableList<AssociationEnd> forwardOwnedAssociationEnds = associationEnds.partition(
-			AssociationEnd::isOwned
+		PartitionImmutableList<AssociationEnd> linksAssociationEnds = associationEnds.partition(
+			AssociationEnd::ownsLinks
 		);
+		PartitionImmutableList<AssociationEnd> forwardOwnedAssociationEnds = linksAssociationEnds
+			.getRejected()
+			.partition(AssociationEnd::isOwned);
 
 		var mutationOccurred = false;
+		for (AssociationEnd associationEnd : linksAssociationEnds.getSelected())
+		{
+			JsonNode jsonNode = incomingObjectNode.path(associationEnd.getName());
+			mutationOccurred |= this.handleLinks(associationEnd, persistentInstance, jsonNode);
+		}
+
 		for (AssociationEnd associationEnd : forwardOwnedAssociationEnds.getSelected())
 		{
 			Multiplicity multiplicity = associationEnd.getMultiplicity();
@@ -467,6 +476,60 @@ public abstract class PersistentSynchronizer
 					persistentChildInstance,
 					(ObjectNode) incomingChildInstance
 				);
+			}
+		}
+
+		return mutationOccurred;
+	}
+
+	private boolean handleLinks(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull JsonNode incomingLinks
+	)
+	{
+		if (incomingLinks.isMissingNode() || incomingLinks.isNull())
+		{
+			// Generated PATCH resources also write through PersistentReplacer, and the validators reject a missing array on create and replace.
+			return false;
+		}
+
+		Klass targetType = associationEnd.getType();
+		List<Object> persistentTargetInstances = this.dataStore.getToMany(persistentSourceInstance, associationEnd);
+		MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentTargetInstancesByKey =
+			this.indexPersistentInstances(persistentTargetInstances, targetType);
+
+		ImmutableList<ImmutableMap<DataTypeProperty, Object>> incomingKeys = Lists.immutable
+			.withAll(incomingLinks)
+			.collect((incomingLink) ->
+				targetType
+					.getKeyProperties()
+					.toImmutableMap(
+						(keyProperty) -> keyProperty,
+						(keyProperty) -> extractKeyFromJson(keyProperty, incomingLink)
+					)
+			);
+
+		var mutationOccurred = false;
+		for (Pair<MapIterable<DataTypeProperty, Object>, Object> pair : persistentTargetInstancesByKey.keyValuesView())
+		{
+			if (!incomingKeys.contains(pair.getOne()))
+			{
+				this.dataStore.unlink(persistentSourceInstance, associationEnd, pair.getTwo());
+				mutationOccurred = true;
+			}
+		}
+
+		for (ImmutableMap<DataTypeProperty, Object> keys : incomingKeys)
+		{
+			if (!persistentTargetInstancesByKey.containsKey(keys))
+			{
+				Object persistentTargetInstance = Objects.requireNonNull(
+					this.dataStore.findByKey(targetType, keys),
+					() -> "Expected an existing " + targetType.getName() + " with key " + keys
+				);
+				this.dataStore.link(persistentSourceInstance, associationEnd, persistentTargetInstance);
+				mutationOccurred = true;
 			}
 		}
 
