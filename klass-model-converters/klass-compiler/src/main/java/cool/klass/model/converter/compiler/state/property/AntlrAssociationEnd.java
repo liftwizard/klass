@@ -443,6 +443,24 @@ public class AntlrAssociationEnd
 		return this.getElementContext().classReference().identifier();
 	}
 
+	/**
+	 * Returns whether this end owns the objects it references.
+	 * The {@code owned} modifier on an end of a many-to-many association means the end writes the links instead, so this returns false for it.
+	 */
+	@Override
+	public boolean isOwned()
+	{
+		return super.isOwned() && !this.owningAssociation.isManyToMany();
+	}
+
+	/**
+	 * Returns whether this end writes the links of a many-to-many association, which is what the {@code owned} modifier means on such an end.
+	 */
+	public boolean ownsLinks()
+	{
+		return super.isOwned() && this.owningAssociation.isManyToMany();
+	}
+
 	public boolean isSourceEnd()
 	{
 		return this == this.owningAssociation.getSourceEnd();

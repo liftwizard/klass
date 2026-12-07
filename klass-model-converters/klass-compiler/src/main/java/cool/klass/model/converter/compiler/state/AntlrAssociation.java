@@ -332,7 +332,7 @@ public class AntlrAssociation
 
 	private void reportManyToManyErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.getSourceEnd().isOwned() && this.getTargetEnd().isOwned())
+		if (this.getSourceEnd().ownsLinks() && this.getTargetEnd().ownsLinks())
 		{
 			this.reportBothEndsOwned(compilerAnnotationHolder);
 		}
@@ -430,7 +430,7 @@ public class AntlrAssociation
 
 	public boolean isManyToMany()
 	{
-		return this.getSourceEnd().isToMany() && this.getTargetEnd().isToMany();
+		return this.associationEnds.size() == 2 && this.getSourceEnd().isToMany() && this.getTargetEnd().isToMany();
 	}
 
 	/**
