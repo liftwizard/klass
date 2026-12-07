@@ -1179,7 +1179,7 @@
 					{
 						"__typename": "PrimitiveProperty",
 						"name": "criteriaId",
-						"optional": false,
+						"optional": true,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
 						"propertyModifiers": [
