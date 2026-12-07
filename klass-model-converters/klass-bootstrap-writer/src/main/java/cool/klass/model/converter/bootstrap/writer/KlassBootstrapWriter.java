@@ -104,6 +104,8 @@ import klass.model.meta.domain.RootProjection;
 import klass.model.meta.domain.RootProjectionList;
 import klass.model.meta.domain.ServiceGroupList;
 import klass.model.meta.domain.ServiceList;
+import klass.model.meta.domain.ServiceOrderBy;
+import klass.model.meta.domain.ServiceOrderByList;
 import klass.model.meta.domain.StringLiteralList;
 import klass.model.meta.domain.ThisMemberReferencePathList;
 import klass.model.meta.domain.TypeMemberReferencePathList;
@@ -222,6 +224,7 @@ public class KlassBootstrapWriter
 			.flatCollect(Association::getAssociationEnds);
 		ImmutableList<ThisMemberReferencePath> orderByReferencePaths = associationEnds
 			.collect(AssociationEnd::getOrderBy)
+			.newWithAll(services.collect(Service::getOrderBy))
 			.reject(Optional::isEmpty)
 			.collect(Optional::get)
 			.flatCollect(OrderBy::getOrderByMemberReferencePaths)
@@ -402,6 +405,24 @@ public class KlassBootstrapWriter
 		serviceCriteria.each((criteria) -> criteria.visit(criteriaVisitor5));
 
 		services.collectWith(this::handleService, criteriaByCriteria, new ServiceList()).insertAll();
+		services
+			.flatCollect(
+				(service) ->
+					service
+						.getOrderBy()
+						.map(OrderBy::getOrderByMemberReferencePaths)
+						.orElseGet(Lists.immutable::empty)
+						.collectWithIndex((memberReferencePath, ordinal) ->
+							this.handleServiceOrderBy(
+								memberReferencePath,
+								ordinal,
+								service,
+								expressionValuesByExpressionValue
+							)
+						),
+				new ServiceOrderByList()
+			)
+			.insertAll();
 	}
 
 	private klass.model.meta.domain.PackageableElement handlePackageableElement(
@@ -965,11 +986,34 @@ public class KlassBootstrapWriter
 			.map((criteria) -> getBootstrappedCriteriaId(criteria, criteriaByCriteria))
 			.ifPresent(bootstrappedService::setConflictCriteriaId);
 
-		// TODO: Bootstrap service orderBy
-		// Optional<OrderBy> orderBy = service.getOrderBy();
-		// bootstrappedService.insert();
-
 		return bootstrappedService;
+	}
+
+	@Nonnull
+	private ServiceOrderBy handleServiceOrderBy(
+		@Nonnull OrderByMemberReferencePath orderByMemberReferencePath,
+		int ordinal,
+		@Nonnull Service service,
+		@Nonnull ImmutableMap<
+			ExpressionValue,
+			klass.model.meta.domain.ExpressionValue
+		> expressionValuesByExpressionValue
+	)
+	{
+		ThisMemberReferencePath thisMemberReferencePath = orderByMemberReferencePath.getThisMemberReferencePath();
+		var expressionValue = expressionValuesByExpressionValue.get(thisMemberReferencePath);
+		Url url = service.getUrl();
+
+		var serviceOrderBy = new ServiceOrderBy();
+		serviceOrderBy.setServiceGroupName(url.getServiceGroup().getName());
+		serviceOrderBy.setServiceUrlString(url.getUrlString());
+		serviceOrderBy.setServiceVerb(service.getVerb().name());
+		serviceOrderBy.setThisMemberReferencePathId(expressionValue.getId());
+		serviceOrderBy.setOrderByDirection(
+			orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection().getPrettyName()
+		);
+		serviceOrderBy.setOrdinal(ordinal);
+		return serviceOrderBy;
 	}
 
 	private static long getBootstrappedCriteriaId(
