@@ -933,7 +933,43 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-50-USER_VERSION">
+    <changeSet author="Klass" id="initial-table-50-NATURAL_MANY_TO_MANY_SOURCE">
+        <createTable tableName="NATURAL_MANY_TO_MANY_SOURCE">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NATURAL_MANY_TO_MANY_SOURCE_PK" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-51-NATURAL_MANY_TO_MANY_TARGET_PARENT">
+        <createTable tableName="NATURAL_MANY_TO_MANY_TARGET_PARENT">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NATURAL_MANY_TO_MANY_TARGET_PARENT_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-52-NATURAL_MANY_TO_MANY_TARGET">
+        <createTable tableName="NATURAL_MANY_TO_MANY_TARGET">
+            <column name="PARENT_KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NATURAL_MANY_TO_MANY_TARGET_PK" />
+            </column>
+
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NATURAL_MANY_TO_MANY_TARGET_PK" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-53-USER_VERSION">
         <createTable tableName="USER_VERSION">
             <column name="USER_ID" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="USER_VERSION_PK" />
@@ -953,7 +989,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-51-PROPERTIES_REQUIRED_VERSION">
+    <changeSet author="Klass" id="initial-table-54-PROPERTIES_REQUIRED_VERSION">
         <createTable tableName="PROPERTIES_REQUIRED_VERSION">
             <column name="PROPERTIES_REQUIRED_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_REQUIRED_VERSION_PK" />
@@ -985,7 +1021,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-52-PROPERTIES_OPTIONAL_VERSION">
+    <changeSet author="Klass" id="initial-table-55-PROPERTIES_OPTIONAL_VERSION">
         <createTable tableName="PROPERTIES_OPTIONAL_VERSION">
             <column name="PROPERTIES_OPTIONAL_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_OPTIONAL_VERSION_PK" />
@@ -1017,7 +1053,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-53-EVERY_TYPE_KEY_PROPERTY_VERSION">
+    <changeSet author="Klass" id="initial-table-56-EVERY_TYPE_KEY_PROPERTY_VERSION">
         <createTable tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
             <column name="KEY_STRING" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="EVERY_TYPE_KEY_PROPERTY_VERSION_PK" />
@@ -1077,7 +1113,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-54-VERSIONED_OWNED_SOURCE_VERSION">
+    <changeSet author="Klass" id="initial-table-57-VERSIONED_OWNED_SOURCE_VERSION">
         <createTable tableName="VERSIONED_OWNED_SOURCE_VERSION">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_SOURCE_VERSION_PK" />
@@ -1105,6 +1141,22 @@
 
             <column name="NUMBER" type="int">
                 <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-58-NATURAL_MANY_TO_MANY">
+        <createTable tableName="NATURAL_MANY_TO_MANY">
+            <column name="SOURCE_KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NATURAL_MANY_TO_MANY_PK" />
+            </column>
+
+            <column name="TARGET_PARENT_KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NATURAL_MANY_TO_MANY_PK" />
+            </column>
+
+            <column name="TARGET_NAME" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="NATURAL_MANY_TO_MANY_PK" />
             </column>
         </createTable>
     </changeSet>
@@ -1266,6 +1318,36 @@
                 baseColumnNames="CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY_KEY"
                 referencedTableName="CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY"
                 referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-52-NATURAL_MANY_TO_MANY_TARGET_FK_PARENT">
+        <addForeignKeyConstraint
+                constraintName="NATURAL_MANY_TO_MANY_TARGET_FK_PARENT"
+                baseTableName="NATURAL_MANY_TO_MANY_TARGET"
+                baseColumnNames="PARENT_KEY"
+                referencedTableName="NATURAL_MANY_TO_MANY_TARGET_PARENT"
+                referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-58-NATURAL_MANY_TO_MANY_FK_SOURCE">
+        <addForeignKeyConstraint
+                constraintName="NATURAL_MANY_TO_MANY_FK_SOURCE"
+                baseTableName="NATURAL_MANY_TO_MANY"
+                baseColumnNames="SOURCE_KEY"
+                referencedTableName="NATURAL_MANY_TO_MANY_SOURCE"
+                referencedColumnNames="KEY"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-58-NATURAL_MANY_TO_MANY_FK_TARGET">
+        <addForeignKeyConstraint
+                constraintName="NATURAL_MANY_TO_MANY_FK_TARGET"
+                baseTableName="NATURAL_MANY_TO_MANY"
+                baseColumnNames="TARGET_PARENT_KEY, TARGET_NAME"
+                referencedTableName="NATURAL_MANY_TO_MANY_TARGET"
+                referencedColumnNames="PARENT_KEY, NAME"
         />
     </changeSet>
 
@@ -1558,7 +1640,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-51-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-54-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1567,7 +1649,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-51-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-54-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1576,7 +1658,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-52-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-55-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1585,7 +1667,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-52-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-55-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1594,7 +1676,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-53-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-56-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1603,7 +1685,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-53-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-56-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1612,7 +1694,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-54-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-57-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">
@@ -1621,12 +1703,21 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-54-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-57-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">
             <column name="LAST_UPDATED_BY_ID" />
             <column name="SYSTEM_TO" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-58-NATURAL_MANY_TO_MANY_IDX_TARGET">
+        <createIndex
+                indexName="NATURAL_MANY_TO_MANY_IDX_TARGET"
+                tableName="NATURAL_MANY_TO_MANY">
+            <column name="TARGET_PARENT_KEY" />
+            <column name="TARGET_NAME" />
         </createIndex>
     </changeSet>
 

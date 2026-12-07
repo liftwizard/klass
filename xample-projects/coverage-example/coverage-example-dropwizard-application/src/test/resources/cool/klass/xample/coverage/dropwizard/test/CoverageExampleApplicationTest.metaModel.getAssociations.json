@@ -7252,6 +7252,128 @@
 		}
 	},
 	{
+		"name": "NaturalManyToManyTargetHasParent",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "targets",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "NaturalManyToManyTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "parent",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "NaturalManyToManyTargetParent"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "NaturalManyToManyTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NaturalManyToManyTarget"
+					},
+					"name": "parentKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "NaturalManyToManyTargetParent"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NaturalManyToManyTargetParent"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "NaturalManyToMany",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "NaturalManyToManySource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": [
+					{
+						"orderByDirection": "descending",
+						"thisMemberReferencePath":
+						{
+							"dataTypeProperty":
+							{
+								"name": "key"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "targets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "NaturalManyToManyTarget"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": [
+					{
+						"orderByDirection": "descending",
+						"thisMemberReferencePath":
+						{
+							"dataTypeProperty":
+							{
+								"name": "name"
+							}
+						}
+					}
+				]
+			}
+		],
+		"criteria": null
+	},
+	{
 		"name": "UserHasVersion",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [

@@ -456,6 +456,29 @@ projection ClassWithDerivedPropertyProjection on ClassWithDerivedProperty
     derivedOptionalLocalDate: "ClassWithDerivedProperty derivedOptionalLocalDate",
 }
 
+projection NaturalManyToManySourceProjection on NaturalManyToManySource
+{
+    key: "NaturalManyToManySource key",
+    value: "NaturalManyToManySource value",
+    targets: {
+        name: "NaturalManyToManyTarget name",
+    },
+}
+
+projection NaturalManyToManyTargetParentProjection on NaturalManyToManyTargetParent
+{
+    key: "NaturalManyToManyTargetParent key",
+}
+
+projection NaturalManyToManyTargetProjection on NaturalManyToManyTarget
+{
+    name: "NaturalManyToManyTarget name",
+    value: "NaturalManyToManyTarget value",
+    parent: {
+        key: "NaturalManyToManyTargetParent key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

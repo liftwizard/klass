@@ -1,0 +1,20 @@
+[
+	{
+		"name": "NaturalManyToManyTarget name 1 ☝",
+		"value": "NaturalManyToManyTarget value 1 ☝",
+		"parent":
+		{
+			"key": "NaturalManyToManyTargetParent key 1 ☝"
+		},
+		"sources": []
+	},
+	{
+		"name": "NaturalManyToManyTarget name 2 ✌",
+		"value": "NaturalManyToManyTarget value 2 ✌",
+		"parent":
+		{
+			"key": "NaturalManyToManyTargetParent key 2 ✌"
+		},
+		"sources": []
+	}
+]
