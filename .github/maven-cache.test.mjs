@@ -10,12 +10,48 @@ const hashedFiles = "hashFiles('**/pom.xml', '.github/workflows/push.yml')";
 const mavenCacheKeys = [`maven-main-\${{ ${hashedFiles} }}`, `codegenome-maven-rewrite-main-\${{ ${hashedFiles} }}`];
 const mavenRestoreKeys = ["maven-main-", "codegenome-maven-rewrite-main-"];
 
+function workflowLines(workflow)
+{
+	return readFileSync(new URL(workflow, workflowsDirectory), "utf8").split("\n");
+}
+
+// Maps each job name to the text of that job's lines.
+function jobs(workflow)
+{
+	const jobTexts = new Map();
+	let job;
+	for (const line of workflowLines(workflow))
+	{
+		const jobStart = /^ {2}([A-Za-z0-9_-]+):\s*$/.exec(line);
+		if (jobStart)
+		{
+			job = jobStart[1];
+			jobTexts.set(job, "");
+		}
+		else if (job !== undefined && /^\S/.test(line))
+		{
+			job = undefined;
+		}
+		if (job !== undefined)
+		{
+			jobTexts.set(job, `${jobTexts.get(job)}${line}\n`);
+		}
+	}
+	return jobTexts;
+}
+
 function cacheSteps(workflow)
 {
-	const lines = readFileSync(new URL(workflow, workflowsDirectory), "utf8").split("\n");
+	const lines = workflowLines(workflow);
 	const steps = [];
+	let job;
 	for (let index = 0; index < lines.length; index++)
 	{
+		const jobStart = /^ {2}([A-Za-z0-9_-]+):\s*$/.exec(lines[index]);
+		if (jobStart)
+		{
+			job = jobStart[1];
+		}
 		const start = /^(\s*)- uses: (actions\/cache[^@]*)@/.exec(lines[index]);
 		if (!start)
 		{
@@ -50,6 +86,7 @@ function cacheSteps(workflow)
 		steps.push(
 			{
 				workflow,
+				job,
 				action: start[2],
 				id: value("id"),
 				key: value("key"),
@@ -101,6 +138,24 @@ test("push.yml warms up only on a cache miss, since a hit was saved by the same 
 	assert.deepEqual(
 		savingSteps.filter(
 			(step) => step.id === undefined || !push.includes(`if: steps.${step.id}.outputs.cache-hit != 'true'`),
+		),
+		[],
+	);
+});
+
+// The release job publishes to Maven Central, so it builds from a clean ~/.m2 rather than trusting a cache.
+const jobsWithoutMavenCache = ["release.yml release"];
+
+test("every job that runs Maven restores a Maven cache, since a cold ~/.m2 downloads every dependency and Central answers HTTP 429", () =>
+{
+	const workflows = readdirSync(workflowsDirectory).filter((file) => file.endsWith(".yml"));
+	assert.deepEqual(
+		workflows.flatMap((workflow) =>
+			[...jobs(workflow)]
+				.filter(([, text]) => /\bmvn\b/.test(text))
+				.filter(([job]) => !mavenSteps.some((step) => step.workflow === workflow && step.job === job))
+				.map(([job]) => `${workflow} ${job}`)
+				.filter((workflowJob) => !jobsWithoutMavenCache.includes(workflowJob)),
 		),
 		[],
 	);

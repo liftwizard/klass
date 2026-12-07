@@ -52,6 +52,11 @@ jobs:
         if: steps.maven-cache.outputs.cache-hit != 'true'
         run: mvn package --projects docs --also-make --activate-profiles 'znai-maven-plugin' -DskipTests
 
+      # Loads the dependencies of the project that the maven-archetype job generates, such as jaxb-runtime, which no Klass module depends on.
+      - name: Warm up the dependencies of the archetype's generated project
+        if: steps.maven-cache.outputs.cache-hit != 'true'
+        run: just test-archetype
+
       # Remove any jars we may have created before actions/cache caches .m2
       - name: "Clean Maven cache"
         run: rm -rf ~/.m2/repository/${{ env.GROUP_ID }}
