@@ -971,7 +971,7 @@ projection PackageableElementProjection on PackageableElement
         id: "Criteria id",
     },
     NamedProjection.rootProjection: {
-        id: "ProjectionElement id",
+        name: "ProjectionElement name",
     },
     ServiceGroup.owningClass: {
         name: "NamedElement name",
@@ -1091,7 +1091,9 @@ projection ServiceOrderByProjection on ServiceOrderBy
 {
     orderByDirection: "ServiceOrderBy orderByDirection",
     thisMemberReferencePath: {
-        id: "ExpressionValue id",
+        dataTypeProperty: {
+            name: "NamedElement name",
+        },
     },
 }
 
@@ -1360,7 +1362,9 @@ projection AssociationEndOrderByProjection on AssociationEndOrderBy
 {
     orderByDirection: "AssociationEndOrderBy orderByDirection",
     thisMemberReferencePath: {
-        id: "ExpressionValue id",
+        dataTypeProperty: {
+            name: "NamedElement name",
+        },
     },
 }
 
