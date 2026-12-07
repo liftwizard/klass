@@ -1039,6 +1039,12 @@ association UnownedNaturalSelfOneToMany
     relationship this.key == UnownedNaturalSelfOneToManyNode.sourceKey
 }
 
+projection UnownedNaturalSelfOneToManyNodeProjection on UnownedNaturalSelfOneToManyNode
+{
+    key  : "UnownedNaturalSelfOneToManyNode key",
+    value: "UnownedNaturalSelfOneToManyNode value",
+}
+
 service UnownedNaturalSelfOneToManyNodeResource on UnownedNaturalSelfOneToManyNode
 {
     /unownedNaturalSelfOneToManyNode/{key: String[1..1]}
@@ -1046,6 +1052,13 @@ service UnownedNaturalSelfOneToManyNodeResource on UnownedNaturalSelfOneToManyNo
         {
             multiplicity: one;
             criteria    : this.key == key;
+        }
+    /unownedNaturalSelfOneToManyNode/search-by-source-source-value?{sourceSourceValue: String[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.source.source.value == sourceSourceValue;
+            projection  : UnownedNaturalSelfOneToManyNodeProjection;
         }
 }
 

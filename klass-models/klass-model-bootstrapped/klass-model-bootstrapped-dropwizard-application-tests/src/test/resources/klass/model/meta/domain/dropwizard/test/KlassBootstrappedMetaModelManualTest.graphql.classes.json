@@ -1395,7 +1395,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "memberReferencePathId",
+						"name": "id",
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
@@ -1403,6 +1403,21 @@
 							{
 								"keyword": "key"
 							},
+							{
+								"keyword": "id"
+							}
+						],
+						"primitiveType": "LONG",
+						"minValidation": null,
+						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "memberReferencePathId",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [
 							{
 								"keyword": "private"
 							}
@@ -1422,9 +1437,6 @@
 						},
 						"propertyModifiers": [
 							{
-								"keyword": "key"
-							},
-							{
 								"keyword": "private"
 							}
 						],
@@ -1442,9 +1454,6 @@
 							"number": 256
 						},
 						"propertyModifiers": [
-							{
-								"keyword": "key"
-							},
 							{
 								"keyword": "private"
 							}
