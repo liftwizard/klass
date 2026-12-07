@@ -1,0 +1,15 @@
+{
+	"error": "JdbcSQLIntegrityConstraintViolationException: Referential integrity constraint violation: \"NATURAL_MANY_TO_MANY_FK_SOURCE: PUBLIC.NATURAL_MANY_TO_MANY FOREIGN KEY(SOURCE_KEY) REFERENCES PUBLIC.NATURAL_MANY_TO_MANY_SOURCE(\"\"KEY\"\") ('source 1')\"; SQL statement:\ndelete from \"NATURAL_MANY_TO_MANY_SOURCE\" where \"KEY\" = ? [23503-252]",
+	"links": [
+		{
+			"sourceKey": "source 1",
+			"targetParentKey": "parent 1",
+			"targetName": "target 1"
+		},
+		{
+			"sourceKey": "source 1",
+			"targetParentKey": "parent 1",
+			"targetName": "target 2"
+		}
+	]
+}

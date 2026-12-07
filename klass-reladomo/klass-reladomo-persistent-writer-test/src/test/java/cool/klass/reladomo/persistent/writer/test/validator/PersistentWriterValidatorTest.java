@@ -21,12 +21,14 @@ import java.io.StringWriter;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
@@ -43,9 +45,19 @@ import cool.klass.reladomo.persistent.writer.IncomingCreateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.MutationContext;
 import cool.klass.reladomo.persistent.writer.PersistentCreator;
+import cool.klass.reladomo.persistent.writer.PersistentDeleter;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
 import cool.klass.serialization.jackson.response.KlassResponseMetadata;
 import cool.klass.serialization.jackson.response.reladomo.ReladomoContextJsonSerializer;
+import cool.klass.xample.coverage.ManagersHaveReports;
+import cool.klass.xample.coverage.ManagersHaveReportsFinder;
+import cool.klass.xample.coverage.ManagersHaveReportsList;
+import cool.klass.xample.coverage.NaturalManyToMany;
+import cool.klass.xample.coverage.NaturalManyToManyFinder;
+import cool.klass.xample.coverage.NaturalManyToManyList;
+import cool.klass.xample.coverage.SyntheticManyToMany;
+import cool.klass.xample.coverage.SyntheticManyToManyFinder;
+import cool.klass.xample.coverage.SyntheticManyToManyList;
 import io.dropwizard.jackson.Jackson;
 import io.liftwizard.dropwizard.configuration.uuid.seed.SeedUUIDSupplier;
 import io.liftwizard.junit.extension.liquibase.migrations.LiquibaseTestExtension;
@@ -62,10 +74,12 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
+import org.eclipse.collections.api.map.MutableMap;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 class PersistentWriterValidatorTest
 {
@@ -125,7 +139,9 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.SyntheticManyToManySource.csv",
 		"test-data/cool.klass.xample.coverage.SyntheticManyToManySourceVersion.csv",
 		"test-data/cool.klass.xample.coverage.SyntheticManyToManyTarget.csv",
-		"test-data/cool.klass.xample.coverage.SyntheticManyToMany.csv"
+		"test-data/cool.klass.xample.coverage.SyntheticManyToMany.csv",
+		"test-data/cool.klass.xample.coverage.ManyToManySelf.csv",
+		"test-data/cool.klass.xample.coverage.ManagersHaveReports.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -624,6 +640,144 @@ class PersistentWriterValidatorTest
 			"create_with_links",
 			"SyntheticManyToManySourceProjection"
 		);
+	}
+
+	@Test
+	void deleteAllCases()
+		throws JsonProcessingException
+	{
+		// Each case starts from the links the previous case on the same association left, so the unowned side goes first.
+		// The schema has foreign keys on non-temporal mapping tables, so deleting a linked non-temporal object fails.
+		this.delete(
+			"Delete_NaturalManyToManyTarget",
+			"NaturalManyToManyTarget",
+			Maps.immutable.with("parentKey", "parent 1", "name", "target 2"),
+			PersistentWriterValidatorTest::getNaturalManyToManyLinks
+		);
+		this.delete(
+			"Delete_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			Maps.immutable.with("key", "source 1"),
+			PersistentWriterValidatorTest::getNaturalManyToManyLinks
+		);
+		this.delete(
+			"Delete_SyntheticManyToManyTarget",
+			"SyntheticManyToManyTarget",
+			Maps.immutable.with("id", 2L),
+			PersistentWriterValidatorTest::getSyntheticManyToManyLinks
+		);
+		this.delete(
+			"Delete_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			Maps.immutable.with("id", 1L),
+			PersistentWriterValidatorTest::getSyntheticManyToManyLinks
+		);
+		this.delete(
+			"Delete_ManyToManySelf",
+			"ManyToManySelf",
+			Maps.immutable.with("key", "self 1"),
+			PersistentWriterValidatorTest::getManagersHaveReportsLinks
+		);
+	}
+
+	private void delete(
+		String caseName,
+		String className,
+		ImmutableMap<String, Object> keyValuesByName,
+		Function<ObjectMapper, ArrayNode> linksFunction
+	)
+		throws JsonProcessingException
+	{
+		Klass klass = this.domainModel.getClassByName(className);
+		MutableMap<DataTypeProperty, Object> keys = Maps.mutable.empty();
+		keyValuesByName.forEachKeyValue((name, value) -> keys.put(klass.getDataTypePropertyByName(name), value));
+		Object persistentInstance = this.reladomoDataStore.findByKey(klass, keys);
+		assertThat(persistentInstance).as(caseName).isNotNull();
+
+		var mutationContext = new MutationContext(
+			Optional.of("test user 1"),
+			Instant.parse("1999-12-31T23:59:59.999Z"),
+			keys.toImmutable()
+		);
+		var persistentDeleter = new PersistentDeleter(mutationContext, this.reladomoDataStore);
+		Throwable throwable = catchThrowable(() ->
+			this.reladomoDataStore.runInTransaction(() ->
+				persistentDeleter.deleteOrTerminate(klass, persistentInstance)
+			)
+		);
+
+		ObjectNode result = this.objectMapper.createObjectNode();
+		result.put("error", throwable == null ? null : PersistentWriterValidatorTest.getRootCauseMessage(throwable));
+		result.set("links", linksFunction.apply(this.objectMapper));
+
+		String prefix = this.getClass().getSimpleName() + '.' + caseName;
+		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.objectMapper.writeValueAsString(result));
+	}
+
+	private static String getRootCauseMessage(Throwable throwable)
+	{
+		Throwable rootCause = throwable;
+		while (rootCause.getCause() != null)
+		{
+			rootCause = rootCause.getCause();
+		}
+		return rootCause.getClass().getSimpleName() + ": " + rootCause.getMessage();
+	}
+
+	private static ArrayNode getNaturalManyToManyLinks(ObjectMapper objectMapper)
+	{
+		NaturalManyToManyList links = NaturalManyToManyFinder.findMany(NaturalManyToManyFinder.all());
+		links.setBypassCache(true);
+		links.setOrderBy(
+			NaturalManyToManyFinder.sourceKey()
+				.ascendingOrderBy()
+				.and(NaturalManyToManyFinder.targetParentKey().ascendingOrderBy())
+				.and(NaturalManyToManyFinder.targetName().ascendingOrderBy())
+		);
+		ArrayNode result = objectMapper.createArrayNode();
+		for (NaturalManyToMany link : links)
+		{
+			result
+				.addObject()
+				.put("sourceKey", link.getSourceKey())
+				.put("targetParentKey", link.getTargetParentKey())
+				.put("targetName", link.getTargetName());
+		}
+		return result;
+	}
+
+	private static ArrayNode getSyntheticManyToManyLinks(ObjectMapper objectMapper)
+	{
+		SyntheticManyToManyList links = SyntheticManyToManyFinder.findMany(SyntheticManyToManyFinder.all());
+		links.setBypassCache(true);
+		links.setOrderBy(
+			SyntheticManyToManyFinder.sourceId()
+				.ascendingOrderBy()
+				.and(SyntheticManyToManyFinder.targetId().ascendingOrderBy())
+		);
+		ArrayNode result = objectMapper.createArrayNode();
+		for (SyntheticManyToMany link : links)
+		{
+			result.addObject().put("sourceId", link.getSourceId()).put("targetId", link.getTargetId());
+		}
+		return result;
+	}
+
+	private static ArrayNode getManagersHaveReportsLinks(ObjectMapper objectMapper)
+	{
+		ManagersHaveReportsList links = ManagersHaveReportsFinder.findMany(ManagersHaveReportsFinder.all());
+		links.setBypassCache(true);
+		links.setOrderBy(
+			ManagersHaveReportsFinder.managerKey()
+				.ascendingOrderBy()
+				.and(ManagersHaveReportsFinder.reportKey().ascendingOrderBy())
+		);
+		ArrayNode result = objectMapper.createArrayNode();
+		for (ManagersHaveReports link : links)
+		{
+			result.addObject().put("managerKey", link.getManagerKey()).put("reportKey", link.getReportKey());
+		}
+		return result;
 	}
 
 	@Nonnull

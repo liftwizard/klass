@@ -37,16 +37,16 @@
         <!--<editor-fold desc="Project">-->
         <dependency>
             <groupId>cool.klass.xample.coverage</groupId>
-            <artifactId>coverage-example-reladomo-pojos</artifactId>
+            <artifactId>coverage-example-relational-schema</artifactId>
             <version>${project.version}</version>
             <scope>runtime</scope>
         </dependency>
 
         <dependency>
             <groupId>cool.klass.xample.coverage</groupId>
-            <artifactId>coverage-example-relational-schema</artifactId>
+            <artifactId>coverage-example-reladomo-pojos</artifactId>
             <version>${project.version}</version>
-            <scope>runtime</scope>
+            <scope>test</scope>
         </dependency>
 
         <dependency>
