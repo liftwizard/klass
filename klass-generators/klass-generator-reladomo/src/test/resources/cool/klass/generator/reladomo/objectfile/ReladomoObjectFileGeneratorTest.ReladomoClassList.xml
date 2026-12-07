@@ -15,4 +15,7 @@
     <MithraObjectResource name="Target" />
     <MithraObjectResource name="Source" />
     <MithraObjectResource name="Employee" />
+    <MithraObjectResource name="QuestionTag" />
+    <MithraObjectResource name="SourceTarget" />
+    <MithraObjectResource name="ManagersHaveReports" />
 </Mithra>

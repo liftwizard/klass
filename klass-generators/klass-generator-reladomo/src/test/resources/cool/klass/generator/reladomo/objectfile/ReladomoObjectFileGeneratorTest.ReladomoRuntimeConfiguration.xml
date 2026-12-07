@@ -17,6 +17,9 @@
         <MithraObjectConfiguration className="cool.klass.test.Target" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.test.Source" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.test.Employee" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.test.QuestionTag" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.test.SourceTarget" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.test.ManagersHaveReports" cacheType="partial" offHeapReplicationExport="false" />
     </ConnectionManager>
     <PureObjects notificationIdentifier="cool.klass.generator.reladomo.objectfile" />
 </MithraRuntime>
