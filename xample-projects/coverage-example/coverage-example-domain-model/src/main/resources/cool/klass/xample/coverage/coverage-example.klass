@@ -606,6 +606,13 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
             criteria    : this.id == id;
             projection  : OwnedSyntheticOneToOneSourceProjection;
         }
+    /ownedSyntheticOneToOneSource/search-by-target-value?{targetValue: String[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.target.value == targetValue;
+            projection  : OwnedSyntheticOneToOneSourceProjection;
+        }
 }
 
 class OwnedSyntheticSelfOneToManyNode
