@@ -42,6 +42,9 @@ import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Interface;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingColumn;
+import cool.klass.model.meta.domain.api.MappingForeignKey;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.criteria.Criteria;
@@ -83,6 +86,25 @@ public class ReladomoObjectFileGenerator
 		{
 			this.writeObjectFile(outputPath, klass);
 		}
+		for (MappingTable mappingTable : this.domainModel.getMappingTables())
+		{
+			this.writeMappingObjectFile(outputPath, mappingTable);
+		}
+	}
+
+	private void writeMappingObjectFile(@Nonnull Path outputPath, @Nonnull MappingTable mappingTable)
+		throws IOException
+	{
+		var mithraGeneratorMarshaller = new MithraGeneratorMarshaller();
+		mithraGeneratorMarshaller.setIndent(true);
+		var stringBuilder = new StringBuilder();
+
+		mithraGeneratorMarshaller.marshall(stringBuilder, this.convertToMithraObject(mappingTable));
+
+		String xmlString = this.sanitizeXmlString(stringBuilder);
+
+		Path fullPath = outputPath.resolve(mappingTable.getName() + ".xml");
+		this.printStringToFile(fullPath, xmlString);
 	}
 
 	private void writeObjectFile(@Nonnull Path outputPath, @Nonnull Klass klass)
@@ -176,6 +198,55 @@ public class ReladomoObjectFileGenerator
 		return mithraObject;
 	}
 
+	@Nonnull
+	private MithraObject convertToMithraObject(@Nonnull MappingTable mappingTable)
+	{
+		var mithraObject = new MithraObject();
+
+		var objectType = new ObjectType();
+		objectType.with("transactional", mithraObject);
+		mithraObject.setObjectType(objectType);
+
+		mithraObject.setPackageName(mappingTable.getPackageName());
+		mithraObject.setClassName(mappingTable.getName());
+		mithraObject.setInitializePrimitivesToNull(true);
+		mithraObject.setDefaultTable(quote(TABLE_NAME_CONVERTER.convert(mappingTable.getName())));
+
+		if (mappingTable.isSystemTemporal())
+		{
+			AsOfAttributeType asOfAttributeType = this.convertToAsOfAttributeType(
+				mappingTable.getSystemProperty().orElseThrow()
+			);
+			mithraObject.setAsOfAttributes(List.of(asOfAttributeType));
+		}
+
+		ImmutableList<AttributeType> attributeTypes = mappingTable
+			.getForeignKeys()
+			.flatCollect((foreignKey) ->
+				foreignKey
+					.getColumns()
+					.collectWith(this::convertToAttributeType, foreignKey.getAssociationEnd().getType())
+			);
+		mithraObject.setAttributes(attributeTypes.castToList());
+
+		return mithraObject;
+	}
+
+	@Nonnull
+	private AttributeType convertToAttributeType(@Nonnull MappingColumn mappingColumn, @Nonnull Klass referencedClass)
+	{
+		String columnName = mappingColumn.getName();
+		var attributeType = new AttributeType();
+		attributeType.setName(columnName);
+		attributeType.setColumnName(quote(COLUMN_NAME_CONVERTER.convert(columnName)));
+		attributeType.setPrimaryKey(true);
+		attributeType.setNullable(false);
+		attributeType.setFinalGetter(true);
+
+		this.handleType(referencedClass, mappingColumn.getKeyProperty(), attributeType, false);
+		return attributeType;
+	}
+
 	private ImmutableList<DataTypeProperty> getDataTypeProperties(@Nonnull Klass klass)
 	{
 		ImmutableList<String> superClassPropertyNames = klass
@@ -202,7 +273,9 @@ public class ReladomoObjectFileGenerator
 
 	private List<RelationshipType> convertRelationships(@Nonnull Klass klass)
 	{
-		ImmutableList<AssociationEnd> associationEnds = klass.getDeclaredAssociationEnds();
+		ImmutableList<AssociationEnd> associationEnds = klass
+			.getDeclaredAssociationEnds()
+			.reject(AssociationEnd::isManyToMany);
 
 		for (AssociationEnd associationEnd : associationEnds)
 		{
@@ -237,14 +310,59 @@ public class ReladomoObjectFileGenerator
 			this::convertRelationship,
 			true
 		);
+		ImmutableList<RelationshipType> manyToManyRelationshipTypes = klass
+			.getDeclaredAssociationEnds()
+			.select(AssociationEnd::isManyToMany)
+			.collect(this::convertManyToManyRelationship);
 		ImmutableList<RelationshipType> subClassRelationships = klass
 			.getSubClasses()
 			.collect(this::convertSubClassRelationship);
 
 		return relationshipTypes
 			.newWithAll(reverseAbstractRelationshipTypes)
+			.newWithAll(manyToManyRelationshipTypes)
 			.newWithAll(subClassRelationships)
 			.castToList();
+	}
+
+	/**
+	 * Converts a many-to-many association end into a relationship that joins through the mapping object.
+	 * Each end gets its own relationship with no reverse relationship name, because a derived reverse relationship has no orderBy.
+	 * The relationship is never dependent, because the end owns only links, not the related objects.
+	 */
+	@Nonnull
+	private RelationshipType convertManyToManyRelationship(@Nonnull AssociationEnd associationEnd)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		MappingForeignKey thisForeignKey = mappingTable.getForeignKey(associationEnd.getOpposite());
+		MappingForeignKey relatedForeignKey = mappingTable.getForeignKey(associationEnd);
+		String mappingTableName = mappingTable.getName();
+		String relatedClassName = associationEnd.getType().getName();
+
+		ImmutableList<String> thisClauses = thisForeignKey
+			.getColumns()
+			.collect((column) ->
+				"this.%s = %s.%s".formatted(column.getKeyProperty().getName(), mappingTableName, column.getName())
+			);
+		ImmutableList<String> relatedClauses = relatedForeignKey
+			.getColumns()
+			.collect((column) ->
+				"%s.%s = %s.%s".formatted(
+					mappingTableName,
+					column.getName(),
+					relatedClassName,
+					column.getKeyProperty().getName()
+				)
+			);
+
+		var relationshipType = new RelationshipType();
+		relationshipType.setName(associationEnd.getName());
+		relationshipType.setCardinality(this.getCardinalityType("many-to-many"));
+		relationshipType.setRelatedIsDependent(false);
+		relationshipType.setRelatedObject(relatedClassName);
+		relationshipType.setOrderBy(this.getOrderBy(associationEnd));
+		relationshipType._setValue(thisClauses.newWithAll(relatedClauses).makeString(" and "));
+		return relationshipType;
 	}
 
 	private boolean isForwardRelationship(AssociationEnd associationEnd)
@@ -481,13 +599,14 @@ public class ReladomoObjectFileGenerator
 			attributeType.setFinalGetter(true);
 		}
 
-		this.handleType(owningClass, dataTypeProperty, attributeType);
+		this.handleType(owningClass, dataTypeProperty, attributeType, true);
 	}
 
 	private void handleType(
 		@Nonnull Klass owningClass,
 		@Nonnull DataTypeProperty dataTypeProperty,
-		@Nonnull AttributePureType attributeType
+		@Nonnull AttributePureType attributeType,
+		boolean generatesId
 	)
 	{
 		if (dataTypeProperty instanceof EnumerationProperty)
@@ -504,7 +623,7 @@ public class ReladomoObjectFileGenerator
 		if (dataTypeProperty instanceof PrimitiveProperty primitiveProperty)
 		{
 			PrimitiveType primitiveType = primitiveProperty.getType();
-			primitiveType.visit(new AttributeTypeVisitor(owningClass, primitiveProperty, attributeType));
+			primitiveType.visit(new AttributeTypeVisitor(owningClass, primitiveProperty, attributeType, generatesId));
 		}
 	}
 

@@ -25,6 +25,7 @@ import cool.klass.generator.reladomo.classlist.ReladomoClassListGenerator;
 import cool.klass.generator.reladomo.runtimeconfig.ReladomoRuntimeConfigurationGenerator;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.loader.compiler.DomainModelCompilerLoader;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
@@ -58,6 +59,11 @@ class ReladomoObjectFileGeneratorTest
 		for (Klass klass : domainModel.getClasses())
 		{
 			String fileName = klass.getName() + ".xml";
+			this.assertFileContents(fileName, ReladomoObjectFileGeneratorTest.readFile(outputPath, fileName));
+		}
+		for (MappingTable mappingTable : domainModel.getMappingTables())
+		{
+			String fileName = mappingTable.getName() + ".xml";
 			this.assertFileContents(fileName, ReladomoObjectFileGeneratorTest.readFile(outputPath, fileName));
 		}
 
