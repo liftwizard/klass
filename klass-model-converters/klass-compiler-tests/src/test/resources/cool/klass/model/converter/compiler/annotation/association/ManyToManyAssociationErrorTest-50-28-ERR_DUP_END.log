@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_DUP_END[m ════════════════════════════════════════
+[33mWarning: Multiple owned association ends point at 'Label'.[m
+
+At (ManyToManyAssociationErrorTest.klass:50:29)
+
+[39m 1║ [35mpackage [39mdummy
+[39m47║ [35massociation [39mLabelGroupHasLabels
+[39m48║ [36m{
+[39m50║     [39mlabels    [36m: [39mLabel[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
+[39m  ║ [33m                            ^^^^^
+[39m51║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:50:29[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m50[m
+[36mCharacter: [m29
+═════════════════════════════════════════════════════════════════════════════════════════════

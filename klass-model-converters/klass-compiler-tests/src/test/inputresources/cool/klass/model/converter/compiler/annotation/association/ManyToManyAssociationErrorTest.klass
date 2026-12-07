@@ -1,0 +1,255 @@
+package dummy
+
+class Question
+{
+    id: Long id key;
+}
+
+class Tag
+{
+    name: String key;
+}
+
+class TagNote
+{
+    id     : Long id key;
+    tagName: String private;
+}
+
+// A valid many-to-many association
+association QuestionTag
+{
+    questions: Question[0..*]
+        orderBy: this.id;
+    tags: Tag[0..*] owned
+        orderBy: this.name;
+}
+
+// Tag has no DELETE service and nothing owns it, so its notes cannot be orphaned through it
+association TagHasNotes
+{
+    tag  : Tag[1..1];
+    notes: TagNote[0..*];
+}
+
+class LabelGroup
+{
+    name: String key;
+}
+
+class Label
+{
+    name          : String key;
+    labelGroupName: String private;
+}
+
+// Label is owned by its group, and is also the target of an owned many-to-many end
+association LabelGroupHasLabels
+{
+    labelGroup: LabelGroup[1..1];
+    labels    : Label[0..*] owned;
+}
+
+association QuestionLabel
+{
+    labeledQuestions: Question[0..*];
+    questionLabels  : Label[0..*] owned;
+}
+
+class Employee
+{
+    id: Long id key;
+}
+
+// A valid self many-to-many association
+association ManagersHaveReports
+{
+    managers: Employee[0..*];
+    reports : Employee[0..*] owned;
+}
+
+class Article
+{
+    id: Long id key;
+}
+
+class Topic
+{
+    id: Long id key;
+}
+
+association ArticleTopic
+{
+    articles: Article[0..*];
+    topics  : Topic[0..*] owned;
+
+    relationship this.id == Topic.id
+}
+
+class Player
+{
+    id: Long id key;
+}
+
+class Team
+{
+    id: Long id key;
+}
+
+association PlayerTeam
+{
+    players: Player[0..*] owned;
+    teams  : Team[0..*] owned;
+}
+
+class Student
+{
+    id: Long id key;
+}
+
+class Course
+{
+    id: Long id key;
+}
+
+association StudentCourse
+{
+    students: Student[0..*];
+    courses : Course[0..*];
+}
+
+class Author
+{
+    id: Long id key;
+}
+
+class Book
+{
+    id: Long id key;
+}
+
+association AuthorBook
+{
+    authors: Author[1..*];
+    books  : Book[1..*] owned;
+}
+
+class Actor
+{
+    id: Long id key;
+}
+
+class Movie
+{
+    id: Long id key;
+}
+
+association ActorMovie
+{
+    actors: Actor[0..*] private;
+    movies: Movie[0..*] owned final;
+}
+
+class Event
+    systemTemporal
+{
+    id: Long id key;
+}
+
+class Venue
+{
+    id: Long id key;
+}
+
+association EventVenue
+{
+    events: Event[0..*];
+    venues: Venue[0..*] owned;
+}
+
+class Shift
+    validTemporal
+{
+    id: Long id key;
+}
+
+class Worker
+    validTemporal
+{
+    id: Long id key;
+}
+
+association ShiftWorker
+{
+    shifts : Shift[0..*];
+    workers: Worker[0..*] owned;
+}
+
+class Draft
+    transient
+{
+    key: String key;
+}
+
+class Reviewer
+{
+    key: String key;
+}
+
+association DraftReviewer
+{
+    drafts   : Draft[0..*];
+    reviewers: Reviewer[0..*] owned;
+}
+
+class Recipe
+{
+    id: Long id key;
+}
+
+class Ingredient
+{
+    name: String key;
+}
+
+association RecipeIngredient
+{
+    recipes             : Recipe[0..*];
+    ingredientCollection: Ingredient[0..*] owned;
+}
+
+class Person
+{
+    id: Long id key;
+}
+
+class Club
+{
+    id: Long id key;
+}
+
+// Both end names singularize to 'person', so both ends would get the column personId
+association PersonClub
+{
+    persons: Person[0..*];
+    people : Club[0..*] owned;
+}
+
+class Gauge
+    systemTemporal
+{
+    from: String key;
+}
+
+class Meter
+    systemTemporal
+{
+    id: Long id key;
+}
+
+// The column systemFrom would clash with the temporal column systemFrom
+association GaugeMeter
+{
+    systems: Gauge[0..*];
+    meters : Meter[0..*] owned;
+}

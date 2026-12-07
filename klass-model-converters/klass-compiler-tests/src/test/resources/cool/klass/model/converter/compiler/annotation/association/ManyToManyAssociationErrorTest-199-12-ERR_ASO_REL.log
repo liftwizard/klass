@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
+[31mError: Association 'DraftReviewer' has no relationship[m
+
+At (ManyToManyAssociationErrorTest.klass:199:13)
+
+[39m  1║ [35mpackage [39mdummy
+[39m199║ [35massociation [39mDraftReviewer
+[39m   ║ [31m            ^^^^^^^^^^^^^
+[39m200║ [36m{
+[39m203║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:199:13[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m199[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════
