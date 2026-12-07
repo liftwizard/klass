@@ -9179,15 +9179,6 @@
 	},
 	{
 		"__typename": "klass.model.meta.domain.NamedProjection",
-		"name": "MemberReferencePathProjection",
-		"packageName": "klass.model.meta.domain",
-		"rootProjection":
-		{
-			"name": "MemberReferencePathProjection"
-		}
-	},
-	{
-		"__typename": "klass.model.meta.domain.NamedProjection",
 		"name": "CriteriaProjection",
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":

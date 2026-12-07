@@ -2575,118 +2575,6 @@
 		}
 	},
 	{
-		"name": "MemberReferencePathProjection",
-		"packageName": "klass.model.meta.domain",
-		"rootProjection":
-		{
-			"name": "MemberReferencePathProjection",
-			"children": [
-				{
-					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"name": "klass",
-					"children": [
-						{
-							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "name",
-							"children": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "NamedElement"
-								},
-								"name": "name"
-							}
-						}
-					],
-					"associationEnd":
-					{
-						"owningClass":
-						{
-							"name": "MemberReferencePath"
-						},
-						"name": "klass"
-					}
-				},
-				{
-					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-					"name": "associationEnds",
-					"children": [],
-					"associationEnd":
-					{
-						"owningClass":
-						{
-							"name": "MemberReferencePath"
-						},
-						"name": "associationEnds"
-					},
-					"projection":
-					{
-						"name": "MemberReferencePathAssociationEndMappingProjection"
-					}
-				},
-				{
-					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"name": "dataTypeProperty",
-					"children": [
-						{
-							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-							"name": "owningClassifier",
-							"children": [
-								{
-									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-									"name": "name",
-									"children": [],
-									"dataTypeProperty":
-									{
-										"owningClassifier":
-										{
-											"name": "NamedElement"
-										},
-										"name": "name"
-									}
-								}
-							],
-							"associationEnd":
-							{
-								"owningClass":
-								{
-									"name": "DataTypeProperty"
-								},
-								"name": "owningClassifier"
-							}
-						},
-						{
-							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "name",
-							"children": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "NamedElement"
-								},
-								"name": "name"
-							}
-						}
-					],
-					"associationEnd":
-					{
-						"owningClass":
-						{
-							"name": "MemberReferencePath"
-						},
-						"name": "dataTypeProperty"
-					}
-				}
-			],
-			"classifier":
-			{
-				"name": "MemberReferencePath"
-			}
-		}
-	},
-	{
 		"name": "CriteriaProjection",
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
@@ -2788,7 +2676,7 @@
 					},
 					"projection":
 					{
-						"name": "MemberReferencePathProjection"
+						"name": "ExpressionValueProjection"
 					}
 				}
 			],

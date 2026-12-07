@@ -238,15 +238,6 @@
 			},
 			{
 				"__typename": "RootProjection",
-				"name": "MemberReferencePathProjection",
-				"parent": null,
-				"classifier":
-				{
-					"name": "MemberReferencePath"
-				}
-			},
-			{
-				"__typename": "RootProjection",
 				"name": "CriteriaProjection",
 				"parent": null,
 				"classifier":
@@ -2685,118 +2676,6 @@
 				"parent":
 				{
 					"name": "ExpressionValueProjection"
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "MemberReferencePath"
-					},
-					"name": "dataTypeProperty"
-				}
-			},
-			{
-				"__typename": "ProjectionReferenceProperty",
-				"name": "owningClassifier",
-				"parent":
-				{
-					"name": "dataTypeProperty"
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "DataTypeProperty"
-					},
-					"name": "owningClassifier"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"name": "name",
-				"parent":
-				{
-					"name": "owningClassifier"
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"name": "name",
-				"parent":
-				{
-					"name": "dataTypeProperty"
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionReferenceProperty",
-				"name": "klass",
-				"parent":
-				{
-					"name": "MemberReferencePathProjection"
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "MemberReferencePath"
-					},
-					"name": "klass"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"name": "name",
-				"parent":
-				{
-					"name": "klass"
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionProjectionReference",
-				"name": "associationEnds",
-				"parent":
-				{
-					"name": "MemberReferencePathProjection"
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "MemberReferencePath"
-					},
-					"name": "associationEnds"
-				}
-			},
-			{
-				"__typename": "ProjectionReferenceProperty",
-				"name": "dataTypeProperty",
-				"parent":
-				{
-					"name": "MemberReferencePathProjection"
 				},
 				"associationEnd":
 				{
