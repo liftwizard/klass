@@ -349,7 +349,7 @@ class StackOverflowApplicationTest
 
 	// TODO: Should PUT return the version number as an indicator that something changed? Or some other HTTP code?
 
-	// Each tag mapping's key is the name inside its nested tag, so the second mapping is a duplicate even though its tag also carries a description
+	// Each tag link's key is the tag name, so the second link is a duplicate even though it also carries a description
 	private void post_duplicate_tags()
 	{
 		Client client = this.getClient("post_duplicate_tags");

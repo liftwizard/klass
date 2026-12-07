@@ -238,25 +238,12 @@ class Tag
     description            : String;
 }
 
-class QuestionTagMapping
-    systemTemporal
+association QuestionTag
 {
-    questionId             : Long key private final;
-    tagName                : String key private final;
-}
-
-association QuestionHasTagMappings
-{
-    question               : Question[1..1] final;
-    tags: QuestionTagMapping[0..*] owned
-        orderBy: this.tagName;
-}
-
-association TagHasQuestionMappings
-{
-    questions              : QuestionTagMapping[0..*]
-        orderBy: this.questionId;
-    tag                    : Tag[1..1] final;
+    questions: Question[0..*]
+        orderBy: this.id;
+    tags     : Tag[0..*] owned
+        orderBy: this.name;
 }
 
 projection UserProjection on User
@@ -305,13 +292,6 @@ projection TagProjection on Tag
     systemTo: "Tag systemTo",
 }
 
-projection QuestionTagMappingProjection on QuestionTagMapping
-{
-    systemFrom: "QuestionTagMapping systemFrom",
-    systemTo: "QuestionTagMapping systemTo",
-    tag: TagProjection,
-}
-
 projection QuestionVersionProjection on QuestionVersion
 {
     systemFrom: "QuestionVersion systemFrom",
@@ -335,7 +315,10 @@ projection QuestionReadProjection on Question
     status         : "Question status",
     deleted        : "Question is deleted",
     answers: AnswerProjection,
-    tags: QuestionTagMappingProjection,
+    tags:
+    {
+        name: "Tag name",
+    },
     version: QuestionVersionProjection,
     createdBy: UserProjection,
     lastUpdatedBy: UserProjection,

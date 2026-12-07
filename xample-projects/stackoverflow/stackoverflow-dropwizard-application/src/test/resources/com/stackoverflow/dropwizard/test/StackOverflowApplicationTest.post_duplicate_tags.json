@@ -1,4 +1,4 @@
 [
-	"Error at Question.tags[0]. Expected unique keys for the children of association end 'Question.tags: QuestionTagMapping[0..*]' but got duplicate key [test tag 1].",
-	"Error at Question.tags[1]. Expected unique keys for the children of association end 'Question.tags: QuestionTagMapping[0..*]' but got duplicate key [test tag 1]."
+	"Error at Question.tags[0]. Expected unique keys for the children of association end 'Question.tags: Tag[0..*]' but got duplicate key [test tag 1].",
+	"Error at Question.tags[1]. Expected unique keys for the children of association end 'Question.tags: Tag[0..*]' but got duplicate key [test tag 1]."
 ]

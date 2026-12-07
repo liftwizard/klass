@@ -13,14 +13,12 @@
 	tags: [
 		{
 			name: [{}],
-			tag: [],
 		},
 		{
 			name:
 			{
 				name: {},
 			},
-			tag: {},
 		},
 		"oops",
 	],

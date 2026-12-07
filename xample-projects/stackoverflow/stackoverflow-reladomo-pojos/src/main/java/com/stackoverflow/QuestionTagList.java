@@ -16,22 +16,29 @@
 
 package com.stackoverflow;
 
-import java.sql.Timestamp;
+import java.util.Collection;
 
-import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
+import com.gs.fw.finder.Operation;
 
-public class QuestionTagMapping
-	extends QuestionTagMappingAbstract
+public class QuestionTagList
+	extends QuestionTagListAbstract
 {
-	public QuestionTagMapping(Timestamp system)
+	public QuestionTagList()
 	{
-		super(system);
-		// You must not modify this constructor. Mithra calls this internally.
-		// You can call this constructor. You can also add new constructors.
 	}
 
-	public QuestionTagMapping()
+	public QuestionTagList(int initialSize)
 	{
-		this(UtcInfinityTimestamp.getDefaultInfinity());
+		super(initialSize);
+	}
+
+	public QuestionTagList(Collection c)
+	{
+		super(c);
+	}
+
+	public QuestionTagList(Operation operation)
+	{
+		super(operation);
 	}
 }
