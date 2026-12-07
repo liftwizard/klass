@@ -1,0 +1,67 @@
+package cool.klass.model.converter.compiler.manytomany
+
+class Question
+    systemTemporal
+{
+    id: Long key id;
+    title: String;
+}
+
+class Tag
+    systemTemporal
+{
+    name: String key;
+}
+
+association QuestionTag
+{
+    questions: Question[0..*]
+        orderBy: this.id;
+    tags: Tag[0..*] owned
+        orderBy: this.name;
+}
+
+class TargetParent
+{
+    key: String key;
+}
+
+class Target
+{
+    parentKey: String key private;
+    name: String key;
+}
+
+association TargetHasParent
+{
+    targets: Target[0..*];
+    parent: TargetParent[1..1];
+
+    relationship this.parentKey == TargetParent.key
+}
+
+class Source
+{
+    key: String key;
+}
+
+association SourceTarget
+{
+    sources: Source[0..*]
+        orderBy: this.key;
+    targets: Target[0..*] owned
+        orderBy: this.name;
+}
+
+class Employee
+{
+    id: Long key id;
+}
+
+association ManagersHaveReports
+{
+    managers: Employee[0..*]
+        orderBy: this.id;
+    reports: Employee[0..*] owned
+        orderBy: this.id;
+}
