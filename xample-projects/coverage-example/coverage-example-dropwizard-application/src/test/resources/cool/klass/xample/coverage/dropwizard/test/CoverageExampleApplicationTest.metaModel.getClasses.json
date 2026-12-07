@@ -874,6 +874,9 @@
 		"superClass": null,
 		"associationEnds": [
 			{
+				"name": "literalListElement"
+			},
+			{
 				"name": "operatorCriteriaSourceOf"
 			},
 			{
@@ -1015,6 +1018,94 @@
 			"name": "ExpressionValue"
 		},
 		"associationEnds": [],
+		"parameterizedProperties": []
+	},
+	{
+		"name": "LiteralList",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [],
+		"abstractClass": false,
+		"superClass":
+		{
+			"name": "ExpressionValue"
+		},
+		"associationEnds": [
+			{
+				"name": "elements"
+			}
+		],
+		"parameterizedProperties": []
+	},
+	{
+		"name": "LiteralListElement",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "literalListId",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "literalId",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "ordinal",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "Integer",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [
+			{
+				"name": "literalList"
+			},
+			{
+				"name": "literal"
+			}
+		],
 		"parameterizedProperties": []
 	},
 	{

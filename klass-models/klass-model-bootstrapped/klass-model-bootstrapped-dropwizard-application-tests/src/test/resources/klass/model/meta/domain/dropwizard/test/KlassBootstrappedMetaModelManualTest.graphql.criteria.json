@@ -677,6 +677,76 @@
 					"id": 35,
 					"klass":
 					{
+						"name": "LiteralList"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "id"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 36,
+					"klass":
+					{
+						"name": "LiteralListElement"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "literalListId"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 24,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 37,
+					"klass":
+					{
+						"name": "LiteralListElement"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "literalId"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 38,
+					"klass":
+					{
+						"name": "ExpressionValue"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "id"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 25,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 39,
+					"klass":
+					{
 						"name": "ParameterReference"
 					},
 					"associationEnds": [],
@@ -689,7 +759,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 36,
+					"id": 40,
 					"klass":
 					{
 						"name": "Parameter"
@@ -704,12 +774,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 24,
+				"id": 26,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 37,
+					"id": 41,
 					"klass":
 					{
 						"name": "Association"
@@ -724,7 +794,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 38,
+					"id": 42,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -739,12 +809,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 25,
+				"id": 27,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 39,
+					"id": 43,
 					"klass":
 					{
 						"name": "Klass"
@@ -759,7 +829,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 40,
+					"id": 44,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -774,12 +844,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 26,
+				"id": 28,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 41,
+					"id": 45,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -794,7 +864,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 42,
+					"id": 46,
 					"klass":
 					{
 						"name": "Klass"
@@ -809,26 +879,26 @@
 			},
 			{
 				"__typename": "AndCriteria",
-				"id": 27,
+				"id": 29,
 				"left":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 28
+					"id": 30
 				},
 				"right":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 29
+					"id": 31
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 28,
+				"id": 30,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 43,
+					"id": 47,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -843,7 +913,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 44,
+					"id": 48,
 					"klass":
 					{
 						"name": "AssociationEndModifier"
@@ -858,12 +928,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 29,
+				"id": 31,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 45,
+					"id": 49,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -878,7 +948,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 46,
+					"id": 50,
 					"klass":
 					{
 						"name": "AssociationEndModifier"
@@ -893,12 +963,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 30,
+				"id": 32,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 47,
+					"id": 51,
 					"klass":
 					{
 						"name": "Association"
@@ -913,80 +983,10 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 48,
-					"klass":
-					{
-						"name": "Criteria"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "id"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 31,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 49,
-					"klass":
-					{
-						"name": "OperatorCriteria"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "sourceExpressionId"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 50,
-					"klass":
-					{
-						"name": "ExpressionValue"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "id"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 32,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 51,
-					"klass":
-					{
-						"name": "OperatorCriteria"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "targetExpressionId"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
 					"id": 52,
 					"klass":
 					{
-						"name": "ExpressionValue"
+						"name": "Criteria"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -1006,13 +1006,13 @@
 					"id": 53,
 					"klass":
 					{
-						"name": "EdgePointCriteria"
+						"name": "OperatorCriteria"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "memberReferencePathId"
+						"name": "sourceExpressionId"
 					}
 				},
 				"targetExpressionValue":
@@ -1021,7 +1021,7 @@
 					"id": 54,
 					"klass":
 					{
-						"name": "MemberReferencePath"
+						"name": "ExpressionValue"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -1041,6 +1041,76 @@
 					"id": 55,
 					"klass":
 					{
+						"name": "OperatorCriteria"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "targetExpressionId"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 56,
+					"klass":
+					{
+						"name": "ExpressionValue"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "id"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 35,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 57,
+					"klass":
+					{
+						"name": "EdgePointCriteria"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "memberReferencePathId"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 58,
+					"klass":
+					{
+						"name": "MemberReferencePath"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "id"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 36,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 59,
+					"klass":
+					{
 						"name": "EnumerationParameter"
 					},
 					"associationEnds": [],
@@ -1053,7 +1123,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 56,
+					"id": 60,
 					"klass":
 					{
 						"name": "Enumeration"
@@ -1068,12 +1138,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 35,
+				"id": 37,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 57,
+					"id": 61,
 					"klass":
 					{
 						"name": "MemberReferencePath"
@@ -1088,7 +1158,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 58,
+					"id": 62,
 					"klass":
 					{
 						"name": "Klass"
@@ -1103,12 +1173,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 36,
+				"id": 38,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 59,
+					"id": 63,
 					"klass":
 					{
 						"name": "MemberReferencePath"
@@ -1123,7 +1193,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 60,
+					"id": 64,
 					"klass":
 					{
 						"name": "MemberReferencePathAssociationEndMapping"
@@ -1138,26 +1208,26 @@
 			},
 			{
 				"__typename": "AndCriteria",
-				"id": 37,
+				"id": 39,
 				"left":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 38
+					"id": 40
 				},
 				"right":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 39
+					"id": 41
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 38,
+				"id": 40,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 61,
+					"id": 65,
 					"klass":
 					{
 						"name": "MemberReferencePathAssociationEndMapping"
@@ -1172,7 +1242,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 62,
+					"id": 66,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -1187,12 +1257,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 39,
+				"id": 41,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 63,
+					"id": 67,
 					"klass":
 					{
 						"name": "MemberReferencePathAssociationEndMapping"
@@ -1207,7 +1277,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 64,
+					"id": 68,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -1222,26 +1292,26 @@
 			},
 			{
 				"__typename": "AndCriteria",
-				"id": 40,
+				"id": 42,
 				"left":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 41
+					"id": 43
 				},
 				"right":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 42
+					"id": 44
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 41,
+				"id": 43,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 65,
+					"id": 69,
 					"klass":
 					{
 						"name": "MemberReferencePath"
@@ -1256,7 +1326,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 66,
+					"id": 70,
 					"klass":
 					{
 						"name": "DataTypeProperty"
@@ -1271,12 +1341,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 42,
+				"id": 44,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 67,
+					"id": 71,
 					"klass":
 					{
 						"name": "MemberReferencePath"
@@ -1291,7 +1361,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 68,
+					"id": 72,
 					"klass":
 					{
 						"name": "DataTypeProperty"
@@ -1306,12 +1376,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 43,
+				"id": 45,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 69,
+					"id": 73,
 					"klass":
 					{
 						"name": "BinaryCriteria"
@@ -1326,7 +1396,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 70,
+					"id": 74,
 					"klass":
 					{
 						"name": "Criteria"
@@ -1341,12 +1411,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 44,
+				"id": 46,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 71,
+					"id": 75,
 					"klass":
 					{
 						"name": "BinaryCriteria"
@@ -1361,7 +1431,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 72,
+					"id": 76,
 					"klass":
 					{
 						"name": "Criteria"
@@ -1376,91 +1446,7 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 45,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 73,
-					"klass":
-					{
-						"name": "Klass"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 74,
-					"klass":
-					{
-						"name": "ParameterizedProperty"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "owningClassName"
-					}
-				}
-			},
-			{
-				"__typename": "AndCriteria",
-				"id": 46,
-				"left":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 47
-				},
-				"right":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 48
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
 				"id": 47,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 75,
-					"klass":
-					{
-						"name": "AssociationEnd"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "owningClassName"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 76,
-					"klass":
-					{
-						"name": "AssociationEndOrderBy"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "associationEndClassName"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 48,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -1468,7 +1454,7 @@
 					"id": 77,
 					"klass":
 					{
-						"name": "AssociationEnd"
+						"name": "Klass"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -1483,6 +1469,90 @@
 					"id": 78,
 					"klass":
 					{
+						"name": "ParameterizedProperty"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "owningClassName"
+					}
+				}
+			},
+			{
+				"__typename": "AndCriteria",
+				"id": 48,
+				"left":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 49
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 50
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 49,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 79,
+					"klass":
+					{
+						"name": "AssociationEnd"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "owningClassName"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 80,
+					"klass":
+					{
+						"name": "AssociationEndOrderBy"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "associationEndClassName"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 50,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 81,
+					"klass":
+					{
+						"name": "AssociationEnd"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 82,
+					"klass":
+					{
 						"name": "AssociationEndOrderBy"
 					},
 					"associationEnds": [],
@@ -1495,12 +1565,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 49,
+				"id": 51,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 79,
+					"id": 83,
 					"klass":
 					{
 						"name": "AssociationEndOrderBy"
@@ -1515,7 +1585,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 80,
+					"id": 84,
 					"klass":
 					{
 						"name": "ThisMemberReferencePath"
@@ -1530,12 +1600,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 50,
+				"id": 52,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 81,
+					"id": 85,
 					"klass":
 					{
 						"name": "ParameterizedProperty"
@@ -1550,7 +1620,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 82,
+					"id": 86,
 					"klass":
 					{
 						"name": "Klass"
@@ -1565,105 +1635,21 @@
 			},
 			{
 				"__typename": "AndCriteria",
-				"id": 51,
+				"id": 53,
 				"left":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 52
+					"id": 54
 				},
 				"right":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 53
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 52,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 83,
-					"klass":
-					{
-						"name": "ParameterizedProperty"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "owningClassName"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 84,
-					"klass":
-					{
-						"name": "ParameterizedPropertyOrdering"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "owningClassName"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 53,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 85,
-					"klass":
-					{
-						"name": "ParameterizedProperty"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 86,
-					"klass":
-					{
-						"name": "ParameterizedPropertyOrdering"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				}
-			},
-			{
-				"__typename": "AndCriteria",
-				"id": 54,
-				"left":
 				{
 					"__typename": "OperatorCriteria",
 					"id": 55
-				},
-				"right":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 56
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 55,
+				"id": 54,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -1686,19 +1672,19 @@
 					"id": 88,
 					"klass":
 					{
-						"name": "ParameterizedPropertyParameter"
+						"name": "ParameterizedPropertyOrdering"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "classifierName"
+						"name": "owningClassName"
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 56,
+				"id": 55,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -1721,6 +1707,90 @@
 					"id": 90,
 					"klass":
 					{
+						"name": "ParameterizedPropertyOrdering"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				}
+			},
+			{
+				"__typename": "AndCriteria",
+				"id": 56,
+				"left":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 57
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 58
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 57,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 91,
+					"klass":
+					{
+						"name": "ParameterizedProperty"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "owningClassName"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 92,
+					"klass":
+					{
+						"name": "ParameterizedPropertyParameter"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "classifierName"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 58,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 93,
+					"klass":
+					{
+						"name": "ParameterizedProperty"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 94,
+					"klass":
+					{
 						"name": "ParameterizedPropertyParameter"
 					},
 					"associationEnds": [],
@@ -1733,12 +1803,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 57,
+				"id": 59,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 91,
+					"id": 95,
 					"klass":
 					{
 						"name": "NamedProjection"
@@ -1753,7 +1823,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 92,
+					"id": 96,
 					"klass":
 					{
 						"name": "RootProjection"
@@ -1768,12 +1838,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 58,
+				"id": 60,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 93,
+					"id": 97,
 					"klass":
 					{
 						"name": "ProjectionElement"
@@ -1788,7 +1858,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 94,
+					"id": 98,
 					"klass":
 					{
 						"name": "ProjectionElement"
@@ -1803,26 +1873,26 @@
 			},
 			{
 				"__typename": "AndCriteria",
-				"id": 59,
+				"id": 61,
 				"left":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 60
+					"id": 62
 				},
 				"right":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 61
+					"id": 63
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 60,
+				"id": 62,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 95,
+					"id": 99,
 					"klass":
 					{
 						"name": "ProjectionWithAssociationEnd"
@@ -1837,7 +1907,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 96,
+					"id": 100,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -1852,12 +1922,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 61,
+				"id": 63,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 97,
+					"id": 101,
 					"klass":
 					{
 						"name": "ProjectionWithAssociationEnd"
@@ -1872,7 +1942,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 98,
+					"id": 102,
 					"klass":
 					{
 						"name": "AssociationEnd"
@@ -1887,26 +1957,26 @@
 			},
 			{
 				"__typename": "AndCriteria",
-				"id": 62,
+				"id": 64,
 				"left":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 63
+					"id": 65
 				},
 				"right":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 64
+					"id": 66
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 63,
+				"id": 65,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 99,
+					"id": 103,
 					"klass":
 					{
 						"name": "ProjectionDataTypeProperty"
@@ -1921,7 +1991,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 100,
+					"id": 104,
 					"klass":
 					{
 						"name": "DataTypeProperty"
@@ -1936,12 +2006,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 64,
+				"id": 66,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 101,
+					"id": 105,
 					"klass":
 					{
 						"name": "ProjectionDataTypeProperty"
@@ -1956,80 +2026,10 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 102,
-					"klass":
-					{
-						"name": "DataTypeProperty"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 65,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 103,
-					"klass":
-					{
-						"name": "ProjectionElement"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "qualifyingClassifierName"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 104,
-					"klass":
-					{
-						"name": "Classifier"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 66,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 105,
-					"klass":
-					{
-						"name": "RootProjection"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "classifierName"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
 					"id": 106,
 					"klass":
 					{
-						"name": "Classifier"
+						"name": "DataTypeProperty"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2049,13 +2049,13 @@
 					"id": 107,
 					"klass":
 					{
-						"name": "ProjectionProjectionReference"
+						"name": "ProjectionElement"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "projectionName"
+						"name": "qualifyingClassifierName"
 					}
 				},
 				"targetExpressionValue":
@@ -2064,7 +2064,7 @@
 					"id": 108,
 					"klass":
 					{
-						"name": "NamedProjection"
+						"name": "Classifier"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2084,13 +2084,13 @@
 					"id": 109,
 					"klass":
 					{
-						"name": "ServiceGroup"
+						"name": "RootProjection"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "className"
+						"name": "classifierName"
 					}
 				},
 				"targetExpressionValue":
@@ -2099,7 +2099,7 @@
 					"id": 110,
 					"klass":
 					{
-						"name": "Klass"
+						"name": "Classifier"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2110,22 +2110,8 @@
 				}
 			},
 			{
-				"__typename": "AndCriteria",
-				"id": 69,
-				"left":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 70
-				},
-				"right":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 71
-				}
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 70,
+				"id": 69,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -2133,231 +2119,7 @@
 					"id": 111,
 					"klass":
 					{
-						"name": "Url"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "serviceGroupName"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 112,
-					"klass":
-					{
-						"name": "UrlParameter"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "serviceGroupName"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 71,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 113,
-					"klass":
-					{
-						"name": "Url"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "url"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 114,
-					"klass":
-					{
-						"name": "UrlParameter"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "urlString"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 72,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 115,
-					"klass":
-					{
-						"name": "UrlParameter"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "parameterId"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 116,
-					"klass":
-					{
-						"name": "Parameter"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "id"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 73,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 117,
-					"klass":
-					{
-						"name": "ServiceGroup"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 118,
-					"klass":
-					{
-						"name": "Url"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "serviceGroupName"
-					}
-				}
-			},
-			{
-				"__typename": "AndCriteria",
-				"id": 74,
-				"left":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 75
-				},
-				"right":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 76
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 75,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 119,
-					"klass":
-					{
-						"name": "Url"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "serviceGroupName"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 120,
-					"klass":
-					{
-						"name": "Service"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "serviceGroupName"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 76,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 121,
-					"klass":
-					{
-						"name": "Url"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "url"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"id": 122,
-					"klass":
-					{
-						"name": "Service"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "urlString"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 77,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 123,
-					"klass":
-					{
-						"name": "Service"
+						"name": "ProjectionProjectionReference"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2369,7 +2131,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 124,
+					"id": 112,
 					"klass":
 					{
 						"name": "NamedProjection"
@@ -2384,12 +2146,230 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 78,
+				"id": 70,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 125,
+					"id": 113,
+					"klass":
+					{
+						"name": "ServiceGroup"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "className"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 114,
+					"klass":
+					{
+						"name": "Klass"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				}
+			},
+			{
+				"__typename": "AndCriteria",
+				"id": 71,
+				"left":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 72
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 73
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 72,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 115,
+					"klass":
+					{
+						"name": "Url"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "serviceGroupName"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 116,
+					"klass":
+					{
+						"name": "UrlParameter"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "serviceGroupName"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 73,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 117,
+					"klass":
+					{
+						"name": "Url"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "url"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 118,
+					"klass":
+					{
+						"name": "UrlParameter"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "urlString"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 74,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 119,
+					"klass":
+					{
+						"name": "UrlParameter"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "parameterId"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 120,
+					"klass":
+					{
+						"name": "Parameter"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "id"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 75,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 121,
+					"klass":
+					{
+						"name": "ServiceGroup"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 122,
+					"klass":
+					{
+						"name": "Url"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "serviceGroupName"
+					}
+				}
+			},
+			{
+				"__typename": "AndCriteria",
+				"id": 76,
+				"left":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 77
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 78
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 77,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 123,
+					"klass":
+					{
+						"name": "Url"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "serviceGroupName"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 124,
 					"klass":
 					{
 						"name": "Service"
@@ -2398,7 +2378,27 @@
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "queryCriteriaId"
+						"name": "serviceGroupName"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 78,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 125,
+					"klass":
+					{
+						"name": "Url"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "url"
 					}
 				},
 				"targetExpressionValue":
@@ -2407,13 +2407,13 @@
 					"id": 126,
 					"klass":
 					{
-						"name": "Criteria"
+						"name": "Service"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "id"
+						"name": "urlString"
 					}
 				}
 			},
@@ -2433,7 +2433,7 @@
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "authorizeCriteriaId"
+						"name": "projectionName"
 					}
 				},
 				"targetExpressionValue":
@@ -2442,13 +2442,13 @@
 					"id": 128,
 					"klass":
 					{
-						"name": "Criteria"
+						"name": "NamedProjection"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "id"
+						"name": "name"
 					}
 				}
 			},
@@ -2468,7 +2468,7 @@
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "validateCriteriaId"
+						"name": "queryCriteriaId"
 					}
 				},
 				"targetExpressionValue":
@@ -2503,7 +2503,7 @@
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "conflictCriteriaId"
+						"name": "authorizeCriteriaId"
 					}
 				},
 				"targetExpressionValue":
@@ -2523,36 +2523,8 @@
 				}
 			},
 			{
-				"__typename": "AndCriteria",
-				"id": 82,
-				"left":
-				{
-					"__typename": "AndCriteria",
-					"id": 83
-				},
-				"right":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 86
-				}
-			},
-			{
-				"__typename": "AndCriteria",
-				"id": 83,
-				"left":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 84
-				},
-				"right":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 85
-				}
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 84,
+				"id": 82,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -2566,7 +2538,7 @@
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "serviceGroupName"
+						"name": "validateCriteriaId"
 					}
 				},
 				"targetExpressionValue":
@@ -2575,19 +2547,19 @@
 					"id": 134,
 					"klass":
 					{
-						"name": "ServiceOrderBy"
+						"name": "Criteria"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "serviceGroupName"
+						"name": "id"
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 85,
+				"id": 83,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -2601,7 +2573,7 @@
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "urlString"
+						"name": "conflictCriteriaId"
 					}
 				},
 				"targetExpressionValue":
@@ -2610,14 +2582,42 @@
 					"id": 136,
 					"klass":
 					{
-						"name": "ServiceOrderBy"
+						"name": "Criteria"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "serviceUrlString"
+						"name": "id"
 					}
+				}
+			},
+			{
+				"__typename": "AndCriteria",
+				"id": 84,
+				"left":
+				{
+					"__typename": "AndCriteria",
+					"id": 85
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 88
+				}
+			},
+			{
+				"__typename": "AndCriteria",
+				"id": 85,
+				"left":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 86
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 87
 				}
 			},
 			{
@@ -2635,6 +2635,76 @@
 					"associationEnds": [],
 					"dataTypeProperty":
 					{
+						"__typename": "PrimitiveProperty",
+						"name": "serviceGroupName"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 138,
+					"klass":
+					{
+						"name": "ServiceOrderBy"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "serviceGroupName"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 87,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 139,
+					"klass":
+					{
+						"name": "Service"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "urlString"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"id": 140,
+					"klass":
+					{
+						"name": "ServiceOrderBy"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "serviceUrlString"
+					}
+				}
+			},
+			{
+				"__typename": "OperatorCriteria",
+				"id": 88,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 141,
+					"klass":
+					{
+						"name": "Service"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
 						"__typename": "EnumerationProperty",
 						"name": "verb"
 					}
@@ -2642,7 +2712,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 138,
+					"id": 142,
 					"klass":
 					{
 						"name": "ServiceOrderBy"
@@ -2657,12 +2727,12 @@
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 87,
+				"id": 89,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
 					"__typename": "ThisMemberReferencePath",
-					"id": 139,
+					"id": 143,
 					"klass":
 					{
 						"name": "ServiceOrderBy"
@@ -2677,7 +2747,7 @@
 				"targetExpressionValue":
 				{
 					"__typename": "TypeMemberReferencePath",
-					"id": 140,
+					"id": 144,
 					"klass":
 					{
 						"name": "ThisMemberReferencePath"
@@ -2687,66 +2757,6 @@
 					{
 						"__typename": "PrimitiveProperty",
 						"name": "id"
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 88,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 141,
-					"klass":
-					{
-						"name": "PackageableElement"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "ParameterReference",
-					"id": 142,
-					"parameter":
-					{
-						"__typename": "PrimitiveParameter",
-						"id": 1
-					}
-				}
-			},
-			{
-				"__typename": "OperatorCriteria",
-				"id": 89,
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"id": 143,
-					"klass":
-					{
-						"name": "PackageableElement"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "name"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "ParameterReference",
-					"id": 144,
-					"parameter":
-					{
-						"__typename": "PrimitiveParameter",
-						"id": 1
 					}
 				}
 			},
@@ -2781,20 +2791,8 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 91
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 92
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 93
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 94,
+				"id": 91,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -2802,7 +2800,7 @@
 					"id": 147,
 					"klass":
 					{
-						"name": "Enumeration"
+						"name": "PackageableElement"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2818,13 +2816,13 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 2
+						"id": 1
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 95,
+				"id": 92,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -2832,7 +2830,7 @@
 					"id": 149,
 					"klass":
 					{
-						"name": "Enumeration"
+						"name": "PackageableElement"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2848,9 +2846,21 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 2
+						"id": 1
 					}
 				}
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 93
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 94
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 95
 			},
 			{
 				"__typename": "OperatorCriteria",
@@ -2883,20 +2893,8 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 97
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 98
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 99
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 100,
+				"id": 97,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -2904,7 +2902,7 @@
 					"id": 153,
 					"klass":
 					{
-						"name": "Interface"
+						"name": "Enumeration"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2920,13 +2918,13 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 3
+						"id": 2
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 101,
+				"id": 98,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -2934,7 +2932,7 @@
 					"id": 155,
 					"klass":
 					{
-						"name": "Interface"
+						"name": "Enumeration"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -2950,9 +2948,21 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 3
+						"id": 2
 					}
 				}
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 99
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 100
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 101
 			},
 			{
 				"__typename": "OperatorCriteria",
@@ -2985,20 +2995,8 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 103
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 104
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 105
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 106,
+				"id": 103,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3006,7 +3004,7 @@
 					"id": 159,
 					"klass":
 					{
-						"name": "Klass"
+						"name": "Interface"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3022,13 +3020,13 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 4
+						"id": 3
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 107,
+				"id": 104,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3036,7 +3034,7 @@
 					"id": 161,
 					"klass":
 					{
-						"name": "Klass"
+						"name": "Interface"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3052,9 +3050,21 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 4
+						"id": 3
 					}
 				}
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 105
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 106
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 107
 			},
 			{
 				"__typename": "OperatorCriteria",
@@ -3087,20 +3097,8 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 109
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 110
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 111
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 112,
+				"id": 109,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3108,7 +3106,7 @@
 					"id": 165,
 					"klass":
 					{
-						"name": "Classifier"
+						"name": "Klass"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3124,13 +3122,13 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 5
+						"id": 4
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 113,
+				"id": 110,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3138,7 +3136,7 @@
 					"id": 167,
 					"klass":
 					{
-						"name": "Classifier"
+						"name": "Klass"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3154,9 +3152,21 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 5
+						"id": 4
 					}
 				}
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 111
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 112
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 113
 			},
 			{
 				"__typename": "OperatorCriteria",
@@ -3189,20 +3199,8 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 115
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 116
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 117
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 118,
+				"id": 115,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3210,7 +3208,7 @@
 					"id": 171,
 					"klass":
 					{
-						"name": "Association"
+						"name": "Classifier"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3226,13 +3224,13 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 6
+						"id": 5
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 119,
+				"id": 116,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3240,7 +3238,7 @@
 					"id": 173,
 					"klass":
 					{
-						"name": "Association"
+						"name": "Classifier"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3256,9 +3254,21 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 6
+						"id": 5
 					}
 				}
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 117
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 118
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 119
 			},
 			{
 				"__typename": "OperatorCriteria",
@@ -3291,20 +3301,8 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 121
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 122
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 123
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 124,
+				"id": 121,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3312,7 +3310,7 @@
 					"id": 177,
 					"klass":
 					{
-						"name": "NamedProjection"
+						"name": "Association"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3328,13 +3326,13 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 7
+						"id": 6
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 125,
+				"id": 122,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3342,7 +3340,7 @@
 					"id": 179,
 					"klass":
 					{
-						"name": "NamedProjection"
+						"name": "Association"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3358,9 +3356,21 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 7
+						"id": 6
 					}
 				}
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 123
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 124
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 125
 			},
 			{
 				"__typename": "OperatorCriteria",
@@ -3393,20 +3403,8 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 127
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 128
-			},
-			{
-				"__typename": "AllCriteria",
-				"id": 129
-			},
-			{
 				"__typename": "OperatorCriteria",
-				"id": 130,
+				"id": 127,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3414,7 +3412,7 @@
 					"id": 183,
 					"klass":
 					{
-						"name": "ServiceGroup"
+						"name": "NamedProjection"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3430,13 +3428,13 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 8
+						"id": 7
 					}
 				}
 			},
 			{
 				"__typename": "OperatorCriteria",
-				"id": 131,
+				"id": 128,
 				"operator": "EQUALS",
 				"sourceExpressionValue":
 				{
@@ -3444,7 +3442,7 @@
 					"id": 185,
 					"klass":
 					{
-						"name": "ServiceGroup"
+						"name": "NamedProjection"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":
@@ -3460,9 +3458,21 @@
 					"parameter":
 					{
 						"__typename": "PrimitiveParameter",
-						"id": 8
+						"id": 7
 					}
 				}
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 129
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 130
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 131
 			},
 			{
 				"__typename": "OperatorCriteria",
@@ -3495,16 +3505,76 @@
 				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 133
+				"__typename": "OperatorCriteria",
+				"id": 133,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 189,
+					"klass":
+					{
+						"name": "ServiceGroup"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "ParameterReference",
+					"id": 190,
+					"parameter":
+					{
+						"__typename": "PrimitiveParameter",
+						"id": 8
+					}
+				}
 			},
 			{
-				"__typename": "AllCriteria",
-				"id": 134
+				"__typename": "OperatorCriteria",
+				"id": 134,
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"id": 191,
+					"klass":
+					{
+						"name": "ServiceGroup"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "ParameterReference",
+					"id": 192,
+					"parameter":
+					{
+						"__typename": "PrimitiveParameter",
+						"id": 8
+					}
+				}
 			},
 			{
 				"__typename": "AllCriteria",
 				"id": 135
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 136
+			},
+			{
+				"__typename": "AllCriteria",
+				"id": 137
 			}
 		]
 	}

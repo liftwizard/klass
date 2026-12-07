@@ -209,6 +209,7 @@ projection ExpressionValueProjection on ExpressionValue
     IntegerLiteral.value: "IntegerLiteral value",
     FloatingPointLiteral.value: "FloatingPointLiteral value",
     StringLiteral.value: "StringLiteral value",
+    LiteralList.elements: LiteralListElementProjection,
     ParameterReference.parameter: {
         Parameter.id: "Parameter id",
     },
@@ -253,6 +254,17 @@ projection StringLiteralProjection on StringLiteral
 {
     id: "ExpressionValue id",
     value: "StringLiteral value",
+}
+
+projection LiteralListProjection on LiteralList
+{
+    id: "ExpressionValue id",
+    elements: LiteralListElementProjection,
+}
+
+projection LiteralListElementProjection on LiteralListElement
+{
+    literal: ExpressionValueProjection,
 }
 
 projection ParameterReferenceProjection on ParameterReference

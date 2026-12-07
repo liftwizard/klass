@@ -847,6 +847,81 @@
 				"parameterizedProperties": []
 			},
 			{
+				"name": "LiteralList",
+				"packageName": "klass.model.meta.domain",
+				"abstractClass": false,
+				"superInterfaces": [],
+				"classifierModifiers": [],
+				"dataTypeProperties": [],
+				"superClass":
+				{
+					"name": "ExpressionValue"
+				},
+				"parameterizedProperties": []
+			},
+			{
+				"name": "LiteralListElement",
+				"packageName": "klass.model.meta.domain",
+				"abstractClass": false,
+				"superInterfaces": [],
+				"classifierModifiers": [],
+				"dataTypeProperties": [
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "literalListId",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [
+							{
+								"keyword": "key"
+							},
+							{
+								"keyword": "private"
+							}
+						],
+						"primitiveType": "LONG",
+						"minValidation": null,
+						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "literalId",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [
+							{
+								"keyword": "key"
+							},
+							{
+								"keyword": "private"
+							}
+						],
+						"primitiveType": "LONG",
+						"minValidation": null,
+						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "ordinal",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [
+							{
+								"keyword": "private"
+							}
+						],
+						"primitiveType": "INTEGER",
+						"minValidation": null,
+						"maxValidation": null
+					}
+				],
+				"superClass": null,
+				"parameterizedProperties": []
+			},
+			{
 				"name": "ParameterReference",
 				"packageName": "klass.model.meta.domain",
 				"abstractClass": false,
