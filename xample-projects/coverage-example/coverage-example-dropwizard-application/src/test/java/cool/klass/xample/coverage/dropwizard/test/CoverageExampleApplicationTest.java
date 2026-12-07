@@ -24,8 +24,21 @@ import javax.ws.rs.core.Response.Status;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.gs.fw.common.mithra.MithraList;
+import com.gs.fw.common.mithra.MithraManagerProvider;
+import com.gs.fw.common.mithra.attribute.AsOfAttribute;
+import com.gs.fw.common.mithra.attribute.Attribute;
+import com.gs.fw.common.mithra.finder.Operation;
+import com.gs.fw.common.mithra.finder.RelatedFinder;
+import com.gs.fw.common.mithra.finder.orderby.OrderBy;
+import com.gs.fw.common.mithra.util.MithraRuntimeCacheController;
+import com.gs.reladomo.metadata.ReladomoClassMetaData;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import io.liftwizard.junit.extension.match.file.FileMatchExtension;
+import io.liftwizard.reladomo.test.resource.writer.ReladomoTestResourceGrid;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.impl.list.fixed.ArrayAdapter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
@@ -45,6 +58,8 @@ class CoverageExampleApplicationTest
 	private static final String UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL =
 		"http://localhost:{port}/api/unownedNaturalOptionalManyToOneSource/UnownedNaturalOptionalManyToOneSource key 1 ☝";
 
+	private static final String SAMPLE_DATA_PACKAGE = "cool.klass.xample.coverage.";
+
 	@RegisterExtension
 	final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
 
@@ -52,6 +67,7 @@ class CoverageExampleApplicationTest
 	void readsThenWrites()
 		throws Exception
 	{
+		this.sampleDataIsRecorded();
 		this.swaggerSpecIsServed();
 		this.sourceCodeSmokeTest();
 
@@ -94,6 +110,50 @@ class CoverageExampleApplicationTest
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
 		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals");
 		this.assertUrlReturns("filteredSource.get", "filteredSource");
+	}
+
+	/**
+	 * Records every row the sample data generator inserted at startup, before any request changes them.
+	 * Rows are ordered by primary key, then by system-from time, so the recorded file is stable.
+	 */
+	private void sampleDataIsRecorded()
+	{
+		String sampleData = Lists.immutable
+			.withAll(MithraManagerProvider.getMithraManager().getRuntimeCacheControllerSet())
+			.collect(MithraRuntimeCacheController::getMetaData)
+			.select((metaData) -> metaData.getBusinessOrInterfaceClassName().startsWith(SAMPLE_DATA_PACKAGE))
+			.toSortedListBy(ReladomoClassMetaData::getBusinessOrInterfaceClassName)
+			.collect(CoverageExampleApplicationTest::getOrderedGrid)
+			.reject(ReladomoTestResourceGrid::isEmpty)
+			.tap(ReladomoTestResourceGrid::freeze)
+			.collect(ReladomoTestResourceGrid::toString)
+			.makeString("\n");
+
+		String resourceClassPathLocation = this.getClass().getSimpleName() + ".sampleData.txt";
+		this.fileMatchExtension.assertFileContents(resourceClassPathLocation, sampleData);
+	}
+
+	private static ReladomoTestResourceGrid getOrderedGrid(ReladomoClassMetaData metaData)
+	{
+		RelatedFinder<?> finder = metaData.getFinderInstance();
+		ImmutableList<AsOfAttribute> asOfAttributes =
+			metaData.getAsOfAttributes() == null ?
+				Lists.immutable.empty() :
+				Lists.immutable.with(metaData.getAsOfAttributes());
+
+		Operation operation = asOfAttributes
+			.collect(AsOfAttribute::equalsEdgePoint)
+			.injectInto(finder.all(), Operation::and);
+
+		OrderBy orderBy = ArrayAdapter.adapt(metaData.getPrimaryKeyAttributes())
+			.collect(Attribute::ascendingOrderBy)
+			.withAll(asOfAttributes.collect((asOfAttribute) -> asOfAttribute.getFromAttribute().ascendingOrderBy()))
+			.reduce((left, right) -> left.and(right))
+			.orElseThrow();
+
+		MithraList<?> mithraList = finder.findMany(operation);
+		mithraList.setOrderBy(orderBy);
+		return new ReladomoTestResourceGrid(metaData, mithraList);
 	}
 
 	private void swaggerSpecIsServed()
