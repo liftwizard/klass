@@ -220,9 +220,4 @@ public interface DataTypeProperty
 	{
 		return this.getKeysMatchingThisForeignKey().containsKey(associationEnd);
 	}
-
-	default boolean isForeignKeyMatchingKeyOnPath(AssociationEnd pathHere)
-	{
-		return this.isForeignKeyThrough(pathHere.getOpposite());
-	}
 }
