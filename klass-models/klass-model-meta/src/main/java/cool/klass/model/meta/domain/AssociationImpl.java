@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.api.Element;
+import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.source.AssociationWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -64,9 +65,9 @@ public final class AssociationImpl
 
 	@Override
 	@Nonnull
-	public AbstractCriteria getCriteria()
+	public Optional<Criteria> getCriteria()
 	{
-		return this.criteria;
+		return Optional.of(this.criteria);
 	}
 
 	@Override
