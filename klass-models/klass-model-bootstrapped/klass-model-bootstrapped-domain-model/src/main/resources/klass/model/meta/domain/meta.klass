@@ -1094,7 +1094,14 @@ projection ServiceOrderByProjection on ServiceOrderBy
 {
     orderByDirection: "ServiceOrderBy orderByDirection",
     thisMemberReferencePath: {
+        klass: {
+            name: "NamedElement name",
+        },
+        associationEnds: MemberReferencePathAssociationEndMappingProjection,
         dataTypeProperty: {
+            owningClassifier: {
+                name: "NamedElement name",
+            },
             name: "NamedElement name",
         },
     },
@@ -1366,7 +1373,14 @@ projection AssociationEndOrderByProjection on AssociationEndOrderBy
     orderByDirection: "AssociationEndOrderBy orderByDirection",
     ordinal: "AssociationEndOrderBy ordinal",
     thisMemberReferencePath: {
+        klass: {
+            name: "NamedElement name",
+        },
+        associationEnds: MemberReferencePathAssociationEndMappingProjection,
         dataTypeProperty: {
+            owningClassifier: {
+                name: "NamedElement name",
+            },
             name: "NamedElement name",
         },
     },

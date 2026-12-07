@@ -33,8 +33,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "EnumerationLiteral"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -116,8 +125,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassifierInterfaceMapping"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassifierInterfaceMapping"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -266,8 +284,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassifierModifier"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassifierModifier"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -483,8 +510,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "DataTypeProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -1022,8 +1058,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "PropertyModifier"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "PropertyModifier"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -1215,8 +1260,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "AssociationEnd"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "AssociationEnd"
+								},
 								"name": "direction"
 							}
 						}
@@ -1432,8 +1486,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "AssociationEndModifier"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "AssociationEndModifier"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -1972,8 +2035,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "MemberReferencePathAssociationEndMapping"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "MemberReferencePathAssociationEndMapping"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -2417,8 +2489,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ParameterizedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -2500,8 +2581,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "AssociationEndOrderBy"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "AssociationEndOrderBy"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -2760,8 +2850,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ParameterizedPropertyOrdering"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ParameterizedPropertyOrdering"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -2886,8 +2985,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ParameterizedPropertyParameter"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ParameterizedPropertyParameter"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -3083,8 +3191,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ProjectionElement"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -3587,8 +3704,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "UrlParameter"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "UrlParameter"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -3784,8 +3910,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "Url"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "Url"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -3867,8 +4002,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "Service"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "Service"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -4344,8 +4488,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ServiceOrderBy"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ServiceOrderBy"
+								},
 								"name": "ordinal"
 							}
 						}
@@ -7071,8 +7224,17 @@
 						"ordinal": 0,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredString"
 							}
 						}
@@ -7082,8 +7244,17 @@
 						"ordinal": 1,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredInteger"
 							}
 						}
@@ -7093,8 +7264,17 @@
 						"ordinal": 2,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredLong"
 							}
 						}
@@ -7104,8 +7284,17 @@
 						"ordinal": 3,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredDouble"
 							}
 						}
@@ -7115,8 +7304,17 @@
 						"ordinal": 4,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredFloat"
 							}
 						}
@@ -7126,8 +7324,17 @@
 						"ordinal": 5,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredBoolean"
 							}
 						}
@@ -7137,8 +7344,17 @@
 						"ordinal": 6,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredInstant"
 							}
 						}
@@ -7148,8 +7364,17 @@
 						"ordinal": 7,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedRequiredLocalDate"
 							}
 						}
@@ -7159,8 +7384,17 @@
 						"ordinal": 8,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalString"
 							}
 						}
@@ -7170,8 +7404,17 @@
 						"ordinal": 9,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalInteger"
 							}
 						}
@@ -7181,8 +7424,17 @@
 						"ordinal": 10,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalLong"
 							}
 						}
@@ -7192,8 +7444,17 @@
 						"ordinal": 11,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalDouble"
 							}
 						}
@@ -7203,8 +7464,17 @@
 						"ordinal": 12,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalFloat"
 							}
 						}
@@ -7214,8 +7484,17 @@
 						"ordinal": 13,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalBoolean"
 							}
 						}
@@ -7225,8 +7504,17 @@
 						"ordinal": 14,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalInstant"
 							}
 						}
@@ -7236,8 +7524,17 @@
 						"ordinal": 15,
 						"thisMemberReferencePath":
 						{
+							"klass":
+							{
+								"name": "ClassWithDerivedProperty"
+							},
+							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"owningClassifier":
+								{
+									"name": "ClassWithDerivedProperty"
+								},
 								"name": "derivedOptionalLocalDate"
 							}
 						}
