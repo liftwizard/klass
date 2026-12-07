@@ -40,7 +40,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 1,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -51,7 +51,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 2,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -62,7 +62,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 3,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -73,7 +73,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 4,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -84,7 +84,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 5,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -95,7 +95,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 6,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -106,7 +106,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 7,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -117,7 +117,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 8,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -128,7 +128,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 9,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -139,7 +139,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 10,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -150,7 +150,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 11,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -161,7 +161,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 12,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -172,7 +172,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 13,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -183,7 +183,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 14,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":
@@ -194,7 +194,7 @@
 				},
 				{
 					"orderByDirection": "ascending",
-					"ordinal": 0,
+					"ordinal": 15,
 					"thisMemberReferencePath":
 					{
 						"dataTypeProperty":

@@ -178,7 +178,7 @@
 		},
 		{
 			"url": "/propertiesOptional",
-			"ordinal": 0,
+			"ordinal": 1,
 			"parameters": [],
 			"services": [
 				{
@@ -199,7 +199,7 @@
 		},
 		{
 			"url": "/propertiesOptional/{propertiesOptionalId}",
-			"ordinal": 0,
+			"ordinal": 2,
 			"parameters": [
 				{
 					"type": "path",
@@ -259,7 +259,7 @@
 				},
 				{
 					"verb": "PUT",
-					"ordinal": 0,
+					"ordinal": 1,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -299,7 +299,7 @@
 				},
 				{
 					"verb": "PATCH",
-					"ordinal": 0,
+					"ordinal": 2,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -339,7 +339,7 @@
 				},
 				{
 					"verb": "DELETE",
-					"ordinal": 0,
+					"ordinal": 3,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
