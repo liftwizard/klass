@@ -1,0 +1,33 @@
+package cool.klass.test
+
+class Node
+{
+    id: Long id key;
+    parentId: Long? private;
+    name: String;
+}
+
+association NodeHasChildren
+{
+    parent: Node[0..1];
+    children: Node[0..*];
+
+    relationship this.id == Node.parentId
+}
+
+projection NodeProjection on Node
+{
+    name: "Node name",
+}
+
+service NodeResource on Node
+{
+    /node/{grandparentName: String[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.parent.parent.name == grandparentName;
+            projection  : NodeProjection;
+            orderBy     : this.id ascending;
+        }
+}
