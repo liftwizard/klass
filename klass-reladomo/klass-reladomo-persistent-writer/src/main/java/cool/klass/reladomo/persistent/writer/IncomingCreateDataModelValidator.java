@@ -353,6 +353,12 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
+		if (associationEnd.ownsLinks())
+		{
+			this.handleLinks(associationEnd, this.objectNode.path(associationEnd.getName()), this.objectNode);
+			return;
+		}
+
 		if (associationEnd.isOwned())
 		{
 			this.handleOwnedAssociationEnd(associationEnd);
@@ -544,55 +550,63 @@ public class IncomingCreateDataModelValidator
 				associationEnd,
 				parentJsonNode
 			);
-			if (keys.contains(null))
-			{
-				return;
-			}
-
-			Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(associationEnd, keys);
-			if (childPersistentInstanceWithKey == null)
-			{
-				String keysString = keys
-					.keyValuesView()
-					.collect((keyValue) -> keyValue.getOne().getName() + ": " + keyValue.getTwo())
-					.makeString("{", ", ", "}");
-
-				String error = String.format(
-					"Error at '%s'. Could not find existing persistent instance for association end '%s' with key %s.",
-					this.getContextString(),
-					associationEnd,
-					keysString
-				);
-
-				this.errors.add(error);
-			}
-			else
-			{
-				// validate that present properties match, if they are temporal, version, created on, created by
-				if (!(childJsonNode instanceof ObjectNode childObjectNode))
-				{
-					throw new AssertionError(this.getJsonTypeError("object", childJsonNode));
-				}
-				// TODO: Add isInProject == false
-				var validator = new IncomingCreateDataModelValidator(
-					this.dataStore,
-					this.userKlass,
-					associationEnd.getType(),
-					this.mutationContext,
-					childObjectNode,
-					this.errors,
-					this.warnings,
-					this.contextStack,
-					Optional.of(associationEnd),
-					false
-				);
-				validator.validate();
-			}
+			this.handleReferenceWithKeys(associationEnd, childJsonNode, keys);
 		}
 		finally
 		{
 			this.contextStack.pop();
 		}
+	}
+
+	private void handleReferenceWithKeys(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode childJsonNode,
+		@Nonnull MapIterable<DataTypeProperty, Object> keys
+	)
+	{
+		if (keys.contains(null))
+		{
+			return;
+		}
+
+		Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(associationEnd, keys);
+		if (childPersistentInstanceWithKey == null)
+		{
+			String keysString = keys
+				.keyValuesView()
+				.collect((keyValue) -> keyValue.getOne().getName() + ": " + keyValue.getTwo())
+				.makeString("{", ", ", "}");
+
+			String error = String.format(
+				"Error at '%s'. Could not find existing persistent instance for association end '%s' with key %s.",
+				this.getContextString(),
+				associationEnd,
+				keysString
+			);
+
+			this.errors.add(error);
+			return;
+		}
+
+		// validate that present properties match, if they are temporal, version, created on, created by
+		if (!(childJsonNode instanceof ObjectNode childObjectNode))
+		{
+			throw new AssertionError(this.getJsonTypeError("object", childJsonNode));
+		}
+		// TODO: Add isInProject == false
+		var validator = new IncomingCreateDataModelValidator(
+			this.dataStore,
+			this.userKlass,
+			associationEnd.getType(),
+			this.mutationContext,
+			childObjectNode,
+			this.errors,
+			this.warnings,
+			this.contextStack,
+			Optional.of(associationEnd),
+			false
+		);
+		validator.validate();
 	}
 
 	protected Object findExistingChildPersistentInstance(
@@ -635,6 +649,70 @@ public class IncomingCreateDataModelValidator
 				parentJsonNode,
 				String.format("%s[%d]", associationEnd.getName(), index)
 			);
+		}
+	}
+
+	/**
+	 * Validates the array of references on the end of a many-to-many association that owns the links.
+	 * Each reference must name an existing instance, and no instance may be named twice.
+	 */
+	private void handleLinks(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode incomingLinks,
+		@Nonnull ObjectNode parentJsonNode
+	)
+	{
+		// RequiredPropertiesValidator reports a missing array
+		if (incomingLinks.isMissingNode() || incomingLinks.isNull())
+		{
+			return;
+		}
+
+		if (!(incomingLinks instanceof ArrayNode))
+		{
+			this.contextStack.push(associationEnd.getName());
+			throw new AssertionError(this.getJsonTypeError("array", incomingLinks));
+		}
+
+		MutableList<MapIterable<DataTypeProperty, Object>> incomingKeys = Lists.mutable.empty();
+		for (var index = 0; index < incomingLinks.size(); index++)
+		{
+			this.contextStack.push(String.format("%s[%d]", associationEnd.getName(), index));
+
+			try
+			{
+				incomingKeys.add(this.getKeysFromJsonNode(incomingLinks.path(index), associationEnd, parentJsonNode));
+			}
+			finally
+			{
+				this.contextStack.pop();
+			}
+		}
+
+		Bag<ImmutableList<Object>> incomingKeyCounts = incomingKeys
+			.collect((keys) -> keys.valuesView().toList().toImmutable())
+			.toBag();
+
+		for (var index = 0; index < incomingLinks.size(); index++)
+		{
+			this.contextStack.push(String.format("%s[%d]", associationEnd.getName(), index));
+
+			try
+			{
+				MapIterable<DataTypeProperty, Object> keys = incomingKeys.get(index);
+				ImmutableList<Object> keyValues = keys.valuesView().toList().toImmutable();
+				if (!keyValues.contains(null) && incomingKeyCounts.occurrencesOf(keyValues) > 1)
+				{
+					this.reportDuplicateKeys(associationEnd, keyValues);
+					continue;
+				}
+
+				this.handleReferenceWithKeys(associationEnd, incomingLinks.path(index), keys);
+			}
+			finally
+			{
+				this.contextStack.pop();
+			}
 		}
 	}
 
