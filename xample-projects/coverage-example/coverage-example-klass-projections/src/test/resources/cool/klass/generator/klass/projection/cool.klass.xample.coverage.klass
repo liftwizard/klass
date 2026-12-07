@@ -456,6 +456,24 @@ projection ClassWithDerivedPropertyProjection on ClassWithDerivedProperty
     derivedOptionalLocalDate: "ClassWithDerivedProperty derivedOptionalLocalDate",
 }
 
+projection SharedKeySourceProjection on SharedKeySource
+{
+    id: "SharedKeySource id",
+    value: "SharedKeySource value",
+    detail: SharedKeySourceDetailProjection,
+    moreDetail: SharedKeySourceMoreDetailProjection,
+}
+
+projection SharedKeySourceDetailProjection on SharedKeySourceDetail
+{
+    detail: "SharedKeySourceDetail detail",
+}
+
+projection SharedKeySourceMoreDetailProjection on SharedKeySourceMoreDetail
+{
+    moreDetail: "SharedKeySourceMoreDetail moreDetail",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

@@ -669,3 +669,57 @@ service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDeriv
             projection  : ClassOwningClassWithDerivedPropertyProjection;
         }
 }
+
+service SharedKeySourceResource on SharedKeySource
+{
+    /sharedKeySource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SharedKeySourceProjection;
+        }
+    /sharedKeySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedKeySourceProjection;
+        }
+}
+
+service SharedKeySourceDetailResource on SharedKeySourceDetail
+{
+    /sharedKeySourceDetail/{sourceId: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.sourceId == sourceId;
+            projection  : SharedKeySourceDetailProjection;
+        }
+    /sharedKeySourceDetail
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedKeySourceDetailProjection;
+        }
+}
+
+service SharedKeySourceMoreDetailResource on SharedKeySourceMoreDetail
+{
+    /sharedKeySourceMoreDetail/{sourceId: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.sourceId == sourceId;
+            projection  : SharedKeySourceMoreDetailProjection;
+        }
+    /sharedKeySourceMoreDetail
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedKeySourceMoreDetailProjection;
+        }
+}
