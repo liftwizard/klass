@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_MTM_MOD[m ════════════════════════════════════════
+[31mError: Modifier 'final' is not allowed on association end 'Actor.movies' of many-to-many association 'ActorMovie'. Only 'owned' is allowed.[m
+
+At (ManyToManyAssociationErrorTest.klass:150:31)
+
+[39m  1║ [35mpackage [39mdummy
+[39m147║ [35massociation [39mActorMovie
+[39m148║ [36m{
+[39m150║     [39mmovies[36m: [39mMovie[36m[[34m0[36m..[34m*[36m] [32mowned [32mfinal[36m;
+[39m   ║ [31m                              ^^^^^
+[39m151║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:150:31[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m150[m
+[36mCharacter: [m31
+═════════════════════════════════════════════════════════════════════════════════════════════

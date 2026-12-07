@@ -174,12 +174,36 @@ public class AntlrAssociationEnd
 		this.orderBy.ifPresent((o) -> o.reportErrors(compilerAnnotationHolder));
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
-		this.reportVersionEndUnowned(compilerAnnotationHolder);
-		this.reportNonVersionEnd(compilerAnnotationHolder);
-		this.reportNonUserAuditEnd(compilerAnnotationHolder);
+		// Many-to-many ends report every modifier but 'owned' as ERR_MTM_MOD, so the modifier checks would report the same mistake twice
+		if (!this.owningAssociation.isManyToMany())
+		{
+			this.reportVersionEndUnowned(compilerAnnotationHolder);
+			this.reportNonVersionEnd(compilerAnnotationHolder);
+			this.reportNonUserAuditEnd(compilerAnnotationHolder);
+		}
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
+	}
+
+	@Override
+	protected void reportDuplicateAuditModifiers(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// Many-to-many ends report 'createdBy' and 'lastUpdatedBy' as ERR_MTM_MOD
+		if (!this.owningAssociation.isManyToMany())
+		{
+			super.reportDuplicateAuditModifiers(compilerAnnotationHolder);
+		}
+	}
+
+	@Override
+	protected void reportInvalidAuditProperties(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// Many-to-many ends report 'createdBy', 'lastUpdatedBy' and 'final' as ERR_MTM_MOD
+		if (!this.owningAssociation.isManyToMany())
+		{
+			super.reportInvalidAuditProperties(compilerAnnotationHolder);
+		}
 	}
 
 	private void reportVersionEndUnowned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
