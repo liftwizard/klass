@@ -543,15 +543,15 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_PK" />
             </column>
 
-            <column name="ASSOCIATION_OWNING_CLASS_NAME" type="varchar(256)">
+            <column name="ORDINAL" type="int">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_PK" />
+            </column>
+
+            <column name="ASSOCIATION_OWNING_CLASS_NAME" type="varchar(256)">
+                <constraints nullable="false" />
             </column>
 
             <column name="ASSOCIATION_END_NAME" type="varchar(256)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_PK" />
-            </column>
-
-            <column name="ORDINAL" type="int">
                 <constraints nullable="false" />
             </column>
         </createTable>

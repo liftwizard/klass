@@ -19,7 +19,6 @@ package cool.klass.model.converter.bootstrap.writer;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.gs.fw.common.mithra.MithraUniqueIndexViolationException;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
@@ -28,13 +27,18 @@ import cool.klass.model.meta.domain.api.DomainModel;
 import io.liftwizard.junit.extension.liquibase.migrations.LiquibaseTestExtension;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.reladomo.test.extension.ReladomoExtensionBuilder;
+import klass.model.meta.domain.MemberReferencePathAssociationEndMappingFinder;
+import klass.model.meta.domain.MemberReferencePathAssociationEndMappingList;
+import klass.model.meta.domain.ThisMemberReferencePathFinder;
+import klass.model.meta.domain.ThisMemberReferencePathList;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @ExtendWith(LogMarkerTestExtension.class)
 class KlassBootstrapWriterTest
@@ -103,10 +107,31 @@ class KlassBootstrapWriterTest
 		var dataStore = new ReladomoDataStore(UUID::randomUUID, 0);
 		var klassBootstrapWriter = new KlassBootstrapWriter(domainModel, dataStore);
 
-		assertThatThrownBy(klassBootstrapWriter::bootstrapMetaModel)
-			.isInstanceOf(MithraUniqueIndexViolationException.class)
-			.hasMessageContaining(
-				"Primary Key: associationEndName: 'parent' / associationOwningClassName: 'Node' / memberReferencePathId: 3 /  Primary Key: associationEndName: 'parent' / associationOwningClassName: 'Node' / memberReferencePathId: 3 /"
+		klassBootstrapWriter.bootstrapMetaModel();
+
+		MemberReferencePathAssociationEndMappingList bootstrappedMappings =
+			MemberReferencePathAssociationEndMappingFinder.findMany(
+				MemberReferencePathAssociationEndMappingFinder.all()
 			);
+		bootstrappedMappings.setOrderBy(MemberReferencePathAssociationEndMappingFinder.ordinal().ascendingOrderBy());
+		ImmutableList<String> mappings = bootstrappedMappings
+			.asEcList()
+			.collect((mapping) ->
+				"%d %s.%s %d".formatted(
+					mapping.getMemberReferencePathId(),
+					mapping.getAssociationOwningClassName(),
+					mapping.getAssociationEndName(),
+					mapping.getOrdinal()
+				)
+			)
+			.toImmutable();
+		assertThat(mappings).isEqualTo(Lists.immutable.with("3 Node.parent 0", "3 Node.parent 1"));
+
+		ThisMemberReferencePathList thisMemberReferencePaths = ThisMemberReferencePathFinder.findMany(
+			ThisMemberReferencePathFinder.all()
+		);
+		thisMemberReferencePaths.setOrderBy(ThisMemberReferencePathFinder.id().ascendingOrderBy());
+		ImmutableList<String> paths = thisMemberReferencePaths.asEcList().collect(Object::toString).toImmutable();
+		assertThat(paths).isEqualTo(Lists.immutable.with("this.id", "this.parent.parent.name"));
 	}
 }

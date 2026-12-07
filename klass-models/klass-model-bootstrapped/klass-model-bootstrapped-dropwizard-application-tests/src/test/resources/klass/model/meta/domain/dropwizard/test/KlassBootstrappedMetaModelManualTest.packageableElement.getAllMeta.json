@@ -3918,6 +3918,24 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "ordinal",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "Integer",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"name": "associationOwningClassName",
 				"optional": false,
 				"minLengthValidation": null,
@@ -3926,9 +3944,6 @@
 					"number": 256
 				},
 				"propertyModifiers": [
-					{
-						"keyword": "key"
-					},
 					{
 						"keyword": "private"
 					}
@@ -3948,28 +3963,10 @@
 				},
 				"propertyModifiers": [
 					{
-						"keyword": "key"
-					},
-					{
 						"keyword": "private"
 					}
 				],
 				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "ordinal",
-				"optional": false,
-				"minLengthValidation": null,
-				"maxLengthValidation": null,
-				"propertyModifiers": [
-					{
-						"keyword": "private"
-					}
-				],
-				"primitiveType": "Integer",
 				"minValidation": null,
 				"maxValidation": null
 			}
