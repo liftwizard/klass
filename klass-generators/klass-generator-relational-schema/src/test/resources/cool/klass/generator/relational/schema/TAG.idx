@@ -1,0 +1,1 @@
+alter table TAG add constraint TAG_PK primary key (name, system_to);

@@ -1,0 +1,2 @@
+alter table SOURCE_TARGET add constraint SOURCE_TARGET_PK primary key (source_key, target_parent_key, target_name);
+create index SOURCE_TARGET_IDX_TARGET on SOURCE_TARGET(target_parent_key, target_name);

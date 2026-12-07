@@ -19,6 +19,9 @@ package cool.klass.generator.relational.schema;
 import java.util.Optional;
 
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingColumn;
+import cool.klass.model.meta.domain.api.MappingForeignKey;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.map.MutableOrderedMap;
@@ -51,6 +54,48 @@ public final class FkGenerator
 		return Optional.of(result);
 	}
 
+	/**
+	 * Returns one foreign key constraint per end of a many-to-many mapping table, or none when the mapping table is temporal, like foreign keys between temporal classes.
+	 */
+	public static Optional<String> getFk(MappingTable mappingTable)
+	{
+		if (mappingTable.isSystemTemporal())
+		{
+			return Optional.empty();
+		}
+
+		String tableName = DdlGenerator.TABLE_NAME_CONVERTER.convert(mappingTable.getName());
+		String result = mappingTable
+			.getForeignKeys()
+			.collect((foreignKey) -> getFk(tableName, foreignKey))
+			.makeString("\n");
+		return Optional.of(result);
+	}
+
+	private static String getFk(String tableName, MappingForeignKey foreignKey)
+	{
+		String constraintName = tableName + "_FK_" + DdlGenerator.TABLE_NAME_CONVERTER.convert(foreignKey.getName());
+
+		String foreignKeyColumnNames = foreignKey
+			.getColumns()
+			.collect(MappingColumn::getName)
+			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
+			.makeString(", ");
+
+		String referencedTableName = DdlGenerator.TABLE_NAME_CONVERTER.convert(
+			foreignKey.getAssociationEnd().getType().getName()
+		);
+
+		String referencedKeyColumnNames = foreignKey
+			.getColumns()
+			.collect(MappingColumn::getKeyProperty)
+			.collect(DataTypeProperty::getName)
+			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
+			.makeString(", ");
+
+		return getFk(tableName, constraintName, foreignKeyColumnNames, referencedTableName, referencedKeyColumnNames);
+	}
+
 	private static String getFk(
 		Klass klass,
 		AssociationEnd associationEnd,
@@ -75,6 +120,17 @@ public final class FkGenerator
 			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
 			.makeString(", ");
 
+		return getFk(tableName, constraintName, foreignKeyColumnNames, referencedTableName, referencedKeyColumnNames);
+	}
+
+	private static String getFk(
+		String tableName,
+		String constraintName,
+		String foreignKeyColumnNames,
+		String referencedTableName,
+		String referencedKeyColumnNames
+	)
+	{
 		// language=SQL
 		var format = """
 			alter table %s add constraint %s foreign key (

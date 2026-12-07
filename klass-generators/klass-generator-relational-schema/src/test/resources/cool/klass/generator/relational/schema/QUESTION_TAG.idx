@@ -1,0 +1,3 @@
+alter table QUESTION_TAG add constraint QUESTION_TAG_PK primary key (question_id, tag_name, system_to);
+create index QUESTION_TAG_IDX_QUESTION on QUESTION_TAG(question_id, system_to);
+create index QUESTION_TAG_IDX_TAG on QUESTION_TAG(tag_name, system_to);
