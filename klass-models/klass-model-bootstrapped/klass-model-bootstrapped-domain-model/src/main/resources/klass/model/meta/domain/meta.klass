@@ -967,9 +967,7 @@ projection PackageableElementProjection on PackageableElement
     },
     Klass.parameterizedProperties: ParameterizedPropertyProjection,
     Association.associationEnds: AssociationEndProjection,
-    Association.criteria: {
-        id: "Criteria id",
-    },
+    Association.criteria: CriteriaProjection,
     NamedProjection.rootProjection: {
         name: "ProjectionElement name",
     },

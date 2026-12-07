@@ -299,23 +299,9 @@
 					}
 				},
 				{
-					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "criteria",
-					"children": [
-						{
-							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "id",
-							"children": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "Criteria"
-								},
-								"name": "id"
-							}
-						}
-					],
+					"children": [],
 					"associationEnd":
 					{
 						"owningClass":
@@ -323,6 +309,10 @@
 							"name": "Association"
 						},
 						"name": "criteria"
+					},
+					"projection":
+					{
+						"name": "CriteriaProjection"
 					}
 				},
 				{
