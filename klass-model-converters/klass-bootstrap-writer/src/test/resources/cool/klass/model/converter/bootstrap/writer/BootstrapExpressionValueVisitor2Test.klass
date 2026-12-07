@@ -1,0 +1,50 @@
+package cool.klass.test
+
+class Question
+{
+    id: Long id key;
+    title: String;
+}
+
+class Answer
+{
+    id: Long id key;
+    questionId: Long private;
+    body: String;
+}
+
+class Comment
+{
+    id: Long id key;
+    answerId: Long private;
+    text: String;
+}
+
+association QuestionHasAnswers
+{
+    question: Question[1..1];
+    answers: Answer[0..*];
+}
+
+association AnswerHasComments
+{
+    answer: Answer[1..1];
+    comments: Comment[0..*];
+}
+
+projection CommentProjection on Comment
+{
+    text: "Comment text",
+}
+
+service CommentResource on Comment
+{
+    /comment/{title: String[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.answer.question.title == title;
+            projection  : CommentProjection;
+            orderBy     : this.id ascending;
+        }
+}
