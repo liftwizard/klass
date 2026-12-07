@@ -20,22 +20,19 @@ query
 		deleted
 		tags
 		{
-			tag
+			name
+			systemFrom
+			systemTo
+			createdBy
 			{
-				name
-				systemFrom
-				systemTo
-				createdBy
-				{
-					userId
-				}
-				createdOn
-				lastUpdatedBy
-				{
-					userId
-				}
-				description
+				userId
 			}
+			createdOn
+			lastUpdatedBy
+			{
+				userId
+			}
+			description
 		}
 		version
 		{

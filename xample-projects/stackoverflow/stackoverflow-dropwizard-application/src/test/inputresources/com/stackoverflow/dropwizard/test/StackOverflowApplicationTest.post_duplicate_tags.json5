@@ -6,17 +6,11 @@
 	answers: [],
 	tags: [
 		{
-			tag:
-			{
-				name: "test tag 1",
-			},
+			name: "test tag 1",
 		},
 		{
-			tag:
-			{
-				name: "test tag 1",
-				description: "test tag 1 description",
-			},
+			name: "test tag 1",
+			description: "test tag 1 description",
 		},
 	],
 }
