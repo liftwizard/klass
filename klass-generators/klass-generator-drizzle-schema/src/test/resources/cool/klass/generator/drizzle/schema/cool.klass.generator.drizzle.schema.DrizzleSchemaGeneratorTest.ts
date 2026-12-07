@@ -34,7 +34,7 @@ export const account = sqliteTable(
 	],
 );
 
-// Relationship author: question (created_by_id) -> account (user_id)
+// Relationship author: question (created_by_id) -> profile (user_id)
 // Relationship createdBy: question (created_by_id) -> account (user_id)
 // Relationship lastUpdatedBy: question (last_updated_by_id) -> account (user_id)
 export const question = sqliteTable(
@@ -100,6 +100,20 @@ export const question = sqliteTable(
 		index("question_idx_author").on(table.createdById, table.systemTo),
 		index("question_idx_last_updated_by").on(table.lastUpdatedById, table.systemTo),
 		index("question_idx_system_to_from").on(table.systemTo, table.systemFrom),
+	],
+);
+
+export const profile = sqliteTable(
+	"profile",
+	{
+		userId: text("user_id").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.userId],
+			},
+		),
 	],
 );
 
