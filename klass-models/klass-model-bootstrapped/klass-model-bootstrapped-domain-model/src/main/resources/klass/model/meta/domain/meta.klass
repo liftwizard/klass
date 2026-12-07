@@ -1414,20 +1414,6 @@ projection ExpressionValueProjection on ExpressionValue
     },
 }
 
-projection MemberReferencePathProjection on MemberReferencePath
-{
-    klass: {
-        name: "NamedElement name",
-    },
-    associationEnds: MemberReferencePathAssociationEndMappingProjection,
-    dataTypeProperty: {
-        owningClassifier: {
-            name: "NamedElement name",
-        },
-        name: "NamedElement name",
-    },
-}
-
 projection CriteriaProjection on Criteria
 {
     BinaryCriteria.left                   : CriteriaProjection,
@@ -1435,7 +1421,7 @@ projection CriteriaProjection on Criteria
     OperatorCriteria.operator: "OperatorCriteria operator",
     OperatorCriteria.sourceExpressionValue: ExpressionValueProjection,
     OperatorCriteria.targetExpressionValue: ExpressionValueProjection,
-    EdgePointCriteria.memberReferencePath : MemberReferencePathProjection,
+    EdgePointCriteria.memberReferencePath : ExpressionValueProjection,
 }
 
 projection AssociationProjection on Association
