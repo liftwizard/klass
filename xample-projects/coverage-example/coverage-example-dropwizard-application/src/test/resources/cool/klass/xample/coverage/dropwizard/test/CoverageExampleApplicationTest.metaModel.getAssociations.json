@@ -1535,7 +1535,7 @@
 			{
 				"name": "criteria",
 				"direction": "target",
-				"multiplicity": "1..1",
+				"multiplicity": "0..1",
 				"resultType":
 				{
 					"name": "Criteria"

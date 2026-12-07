@@ -2880,7 +2880,7 @@
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"name": "criteriaId",
-				"optional": false,
+				"optional": true,
 				"minLengthValidation": null,
 				"maxLengthValidation": null,
 				"propertyModifiers": [
@@ -3490,7 +3490,7 @@
 			{
 				"name": "criteria",
 				"direction": "target",
-				"multiplicity": "1..1",
+				"multiplicity": "0..1",
 				"resultType":
 				{
 					"name": "Criteria"

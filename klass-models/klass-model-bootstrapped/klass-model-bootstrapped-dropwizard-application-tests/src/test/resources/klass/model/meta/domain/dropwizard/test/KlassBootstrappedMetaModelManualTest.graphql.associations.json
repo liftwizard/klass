@@ -681,7 +681,7 @@
 					{
 						"name": "criteria",
 						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
+						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
 							"name": "Criteria"
