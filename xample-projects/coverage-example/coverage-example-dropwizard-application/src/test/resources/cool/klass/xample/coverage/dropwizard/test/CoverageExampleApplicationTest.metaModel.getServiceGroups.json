@@ -5386,5 +5386,226 @@
 				]
 			}
 		]
+	},
+	{
+		"name": "ManyToManySelfResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "ManyToManySelf"
+		},
+		"urls": [
+			{
+				"url": "/manyToManySelf",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "ManyToManySelfProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "POST",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "ManyToManySelfProjection"
+						},
+						"queryCriteria": null,
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/manyToManySelf/{key}",
+				"parameters": [
+					{
+						"type": "path",
+						"parameter":
+						{
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"name": "key",
+							"multiplicity": "1..1",
+							"primitiveType": "String"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "ManyToManySelfProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "ManyToManySelf"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "ManyToManySelf"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "PUT",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "ManyToManySelf"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "ManyToManySelf"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "PATCH",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "ManyToManySelf"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "ManyToManySelf"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "DELETE",
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "ManyToManySelf"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "ManyToManySelf"
+									},
+									"name": "key"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "key"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
 	}
 ]

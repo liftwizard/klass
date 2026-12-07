@@ -95,4 +95,16 @@ query
 			id
 		}
 	}
+	manyToManySelves
+	{
+		key
+		managers
+		{
+			key
+		}
+		reports
+		{
+			key
+		}
+	}
 }

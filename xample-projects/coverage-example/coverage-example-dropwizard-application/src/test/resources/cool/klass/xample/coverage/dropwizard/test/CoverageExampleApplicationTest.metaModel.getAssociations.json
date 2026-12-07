@@ -7429,6 +7429,61 @@
 		"criteria": null
 	},
 	{
+		"name": "ManagersHaveReports",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "managers",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "ManyToManySelf"
+				},
+				"associationEndModifiers": [],
+				"orderBys": [
+					{
+						"orderByDirection": "descending",
+						"thisMemberReferencePath":
+						{
+							"dataTypeProperty":
+							{
+								"name": "key"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "reports",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "ManyToManySelf"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": [
+					{
+						"orderByDirection": "descending",
+						"thisMemberReferencePath":
+						{
+							"dataTypeProperty":
+							{
+								"name": "key"
+							}
+						}
+					}
+				]
+			}
+		],
+		"criteria": null
+	},
+	{
 		"name": "UserHasVersion",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
