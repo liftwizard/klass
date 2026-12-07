@@ -8,9 +8,11 @@
 	"urls": [
 		{
 			"url": "/user/{userId}",
+			"ordinal": 0,
 			"parameters": [
 				{
 					"type": "path",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -23,6 +25,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -67,10 +70,12 @@
 		},
 		{
 			"url": "/user",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{

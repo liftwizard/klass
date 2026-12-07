@@ -55,7 +55,7 @@ class ClassifierInterfaceMapping
 {
     classifierName: String key private maximumLength(256);
     interfaceName: String key private maximumLength(256);
-    ordinal: Integer private;
+    ordinal: Integer;
 }
 
 association ClassifierHasClassifierInterfaceMapping
@@ -594,7 +594,7 @@ class AssociationEndOrderBy
     associationEndName: String key private maximumLength(256);
     thisMemberReferencePathId: Long key private;
     orderByDirection: OrderByDirection maximumLength(256);
-    ordinal: Integer private;
+    ordinal: Integer;
 }
 
 association AssociationEndHasOrderBy
@@ -787,7 +787,7 @@ class Url
 {
     serviceGroupName              : String key maximumLength(256);
     url                           : String key maximumLength(8192);
-    ordinal: Integer private;
+    ordinal: Integer;
 }
 
 enumeration UrlParameterType
@@ -803,7 +803,7 @@ class UrlParameter
     urlString                     : String key private maximumLength(8192);
     parameterId                   : Long key private;
     type                          : UrlParameterType;
-    ordinal: Integer private;
+    ordinal: Integer;
 }
 
 association UrlHasUrlParameters
@@ -858,7 +858,7 @@ class Service
     validateCriteriaId            : Long? private;
     conflictCriteriaId            : Long? private;
     serviceMultiplicity           : ServiceMultiplicity maximumLength(256);
-    ordinal: Integer private;
+    ordinal: Integer;
 }
 
 association UrlHasServices
@@ -985,6 +985,7 @@ projection ClassifierModifierProjection on ClassifierModifier
 
 projection ClassifierInterfaceMappingProjection on ClassifierInterfaceMapping
 {
+    ordinal: "ClassifierInterfaceMapping ordinal",
     superInterface: {
         name: "NamedElement name",
     },
@@ -1052,6 +1053,7 @@ projection ServiceGroupProjection on ServiceGroup
 projection UrlProjection on Url
 {
     url: "Url url",
+    ordinal: "Url ordinal",
     parameters: UrlParameterProjection,
     services: ServiceProjection,
 }
@@ -1069,12 +1071,14 @@ projection ParameterProjection on Parameter
 projection UrlParameterProjection on UrlParameter
 {
     type: "UrlParameter type",
+    ordinal: "UrlParameter ordinal",
     parameter: ParameterProjection,
 }
 
 projection ServiceProjection on Service
 {
     verb: "Service verb",
+    ordinal: "Service ordinal",
     serviceMultiplicity: "Service serviceMultiplicity",
     projection: {
         name: "NamedElement name",
@@ -1360,6 +1364,7 @@ projection AssociationEndModifierProjection on AssociationEndModifier
 projection AssociationEndOrderByProjection on AssociationEndOrderBy
 {
     orderByDirection: "AssociationEndOrderBy orderByDirection",
+    ordinal: "AssociationEndOrderBy ordinal",
     thisMemberReferencePath: {
         dataTypeProperty: {
             name: "NamedElement name",
