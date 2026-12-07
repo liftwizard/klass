@@ -351,7 +351,6 @@ class PersistentWriterValidatorTest
 		this.validate(createNaturalManyToManySource, "create_with_no_links");
 		this.validate(createNaturalManyToManySource, "create_without_links");
 		this.validate(createNaturalManyToManySource, "create_with_null_links");
-		// TODO: A duplicate link is accepted
 		this.validate(createNaturalManyToManySource, "create_with_duplicate_links");
 		this.validate(createNaturalManyToManySource, "create_with_keyless_link");
 		this.validate(createNaturalManyToManySource, "create_with_unknown_link");
