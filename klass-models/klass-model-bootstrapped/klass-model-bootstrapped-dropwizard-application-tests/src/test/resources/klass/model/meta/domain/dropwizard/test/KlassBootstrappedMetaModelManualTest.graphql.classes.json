@@ -1413,6 +1413,24 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"name": "ordinal",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [
+							{
+								"keyword": "key"
+							},
+							{
+								"keyword": "private"
+							}
+						],
+						"primitiveType": "INTEGER",
+						"minValidation": null,
+						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
 						"name": "associationOwningClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1421,9 +1439,6 @@
 							"number": 256
 						},
 						"propertyModifiers": [
-							{
-								"keyword": "key"
-							},
 							{
 								"keyword": "private"
 							}
@@ -1443,28 +1458,10 @@
 						},
 						"propertyModifiers": [
 							{
-								"keyword": "key"
-							},
-							{
 								"keyword": "private"
 							}
 						],
 						"primitiveType": "STRING",
-						"minValidation": null,
-						"maxValidation": null
-					},
-					{
-						"__typename": "PrimitiveProperty",
-						"name": "ordinal",
-						"optional": false,
-						"minLengthValidation": null,
-						"maxLengthValidation": null,
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
-						"primitiveType": "INTEGER",
 						"minValidation": null,
 						"maxValidation": null
 					}

@@ -507,9 +507,10 @@ association MemberReferencePathHasClass
 
 class MemberReferencePathAssociationEndMapping
 {
-    memberReferencePathId: Long key private;
-    associationOwningClassName: String key private maximumLength(256);
-    associationEndName: String key private maximumLength(256);
+    id: Long key id;
+    memberReferencePathId: Long private;
+    associationOwningClassName: String private maximumLength(256);
+    associationEndName: String private maximumLength(256);
     ordinal: Integer private;
 }
 

@@ -102,6 +102,14 @@ class CoverageExampleApplicationTest
 			"metaModel.serviceGroupByName.OwnedSyntheticOneToOneSourceResource",
 			"serviceGroup/OwnedSyntheticOneToOneSourceResource"
 		);
+		this.assertUrlReturns(
+			"unownedNaturalSelfOneToManyNode.searchBySourceSourceValue",
+			"unownedNaturalSelfOneToManyNode/search-by-source-source-value?sourceSourceValue=source%20source%20value"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.serviceGroupByName.UnownedNaturalSelfOneToManyNodeResource",
+			"serviceGroup/UnownedNaturalSelfOneToManyNodeResource"
+		);
 	}
 
 	private void swaggerSpecIsServed()
