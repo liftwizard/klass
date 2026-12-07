@@ -82,6 +82,7 @@ import klass.model.meta.domain.MaxLengthPropertyValidationList;
 import klass.model.meta.domain.MaxPropertyValidation;
 import klass.model.meta.domain.MaxPropertyValidationList;
 import klass.model.meta.domain.MemberReferencePath;
+import klass.model.meta.domain.MemberReferencePathAssociationEndMappingList;
 import klass.model.meta.domain.MemberReferencePathList;
 import klass.model.meta.domain.MinLengthPropertyValidation;
 import klass.model.meta.domain.MinLengthPropertyValidationList;
@@ -275,6 +276,9 @@ public class KlassBootstrapWriter
 			.collectWith(this::handleAssociation, criteriaByCriteria, new AssociationList())
 			.insertAll();
 		associationEnds.collect(this::handleAssociationEnd, new AssociationEndList()).insertAll();
+		new MemberReferencePathAssociationEndMappingList(
+			expressionValueVisitor2.getBootstrappedMemberReferencePathAssociationEndMappings()
+		).insertAll();
 		associationEnds
 			.flatCollect(
 				(associationEnd) ->
