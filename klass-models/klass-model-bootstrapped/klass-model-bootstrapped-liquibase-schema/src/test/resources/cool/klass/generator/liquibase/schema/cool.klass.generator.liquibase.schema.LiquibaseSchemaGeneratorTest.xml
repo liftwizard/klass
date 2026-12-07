@@ -539,16 +539,20 @@
 
     <changeSet author="Klass" id="initial-table-39-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
         <createTable tableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
-            <column name="MEMBER_REFERENCE_PATH_ID" type="bigint">
+            <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_PK" />
+            </column>
+
+            <column name="MEMBER_REFERENCE_PATH_ID" type="bigint">
+                <constraints nullable="false" />
             </column>
 
             <column name="ASSOCIATION_OWNING_CLASS_NAME" type="varchar(256)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_PK" />
+                <constraints nullable="false" />
             </column>
 
             <column name="ASSOCIATION_END_NAME" type="varchar(256)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_PK" />
+                <constraints nullable="false" />
             </column>
 
             <column name="ORDINAL" type="int">
@@ -1443,6 +1447,14 @@
                 indexName="ASSOCIATION_END_IDX_RESULT_TYPE"
                 tableName="ASSOCIATION_END">
             <column name="RESULT_TYPE_NAME" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-39-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_MEMBER_REFERENCE_PATH">
+        <createIndex
+                indexName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_MEMBER_REFERENCE_PATH"
+                tableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
+            <column name="MEMBER_REFERENCE_PATH_ID" />
         </createIndex>
     </changeSet>
 

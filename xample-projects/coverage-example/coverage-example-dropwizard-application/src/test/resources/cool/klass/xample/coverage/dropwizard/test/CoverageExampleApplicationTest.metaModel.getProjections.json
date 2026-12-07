@@ -4724,6 +4724,46 @@
 		}
 	},
 	{
+		"name": "UnownedNaturalSelfOneToManyNodeProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"name": "UnownedNaturalSelfOneToManyNodeProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "key",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "UnownedNaturalSelfOneToManyNode"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "value",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "UnownedNaturalSelfOneToManyNode"
+						},
+						"name": "value"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "UnownedNaturalSelfOneToManyNode"
+			}
+		}
+	},
+	{
 		"name": "FilteredSourceProjection",
 		"packageName": "cool.klass.xample.coverage",
 		"rootProjection":

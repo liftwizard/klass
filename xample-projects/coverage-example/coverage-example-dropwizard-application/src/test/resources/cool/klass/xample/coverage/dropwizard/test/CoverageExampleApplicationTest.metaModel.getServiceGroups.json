@@ -4628,6 +4628,86 @@
 						"orderBys": []
 					}
 				]
+			},
+			{
+				"url": "/unownedNaturalSelfOneToManyNode/search-by-source-source-value",
+				"parameters": [
+					{
+						"type": "query",
+						"parameter":
+						{
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"name": "sourceSourceValue",
+							"multiplicity": "1..1",
+							"primitiveType": "String"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "UnownedNaturalSelfOneToManyNodeProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "UnownedNaturalSelfOneToManyNode"
+								},
+								"associationEnds": [
+									{
+										"associationEnd":
+										{
+											"owningClass":
+											{
+												"name": "UnownedNaturalSelfOneToManyNode"
+											},
+											"name": "source"
+										}
+									},
+									{
+										"associationEnd":
+										{
+											"owningClass":
+											{
+												"name": "UnownedNaturalSelfOneToManyNode"
+											},
+											"name": "source"
+										}
+									}
+								],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "UnownedNaturalSelfOneToManyNode"
+									},
+									"name": "value"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "sourceSourceValue"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
 			}
 		]
 	},
