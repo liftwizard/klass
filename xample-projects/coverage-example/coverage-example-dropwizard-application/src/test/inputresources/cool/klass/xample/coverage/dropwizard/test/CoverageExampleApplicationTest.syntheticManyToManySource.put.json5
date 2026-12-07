@@ -1,0 +1,12 @@
+{
+	value: "SyntheticManyToManySource value 1 ☝",
+	version:
+	{
+		number: 1,
+	},
+	targets: [
+		{
+			id: 2,
+		},
+	],
+}

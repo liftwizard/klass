@@ -1,0 +1,14 @@
+{
+	"id": 1,
+	"value": "SyntheticManyToManySource value 1 patched",
+	"version":
+	{
+		"number": 3
+	},
+	"targets": [
+		{
+			"id": 2,
+			"value": "SyntheticManyToManyTarget value 2 ✌"
+		}
+	]
+}
