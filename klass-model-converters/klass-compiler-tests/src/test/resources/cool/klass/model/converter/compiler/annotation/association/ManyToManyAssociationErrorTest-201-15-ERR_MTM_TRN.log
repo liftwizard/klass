@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_MTM_TRN[m ════════════════════════════════════════
+[31mError: Many-to-many association 'DraftReviewer' relates transient class 'Draft'. Its links are stored in a mapping table, so both classes must be persistent.[m
+
+At (ManyToManyAssociationErrorTest.klass:201:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m199║ [35massociation [39mDraftReviewer
+[39m200║ [36m{
+[39m201║     [39mdrafts   [36m: [39mDraft[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m               ^^^^^
+[39m203║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:201:16[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m201[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════

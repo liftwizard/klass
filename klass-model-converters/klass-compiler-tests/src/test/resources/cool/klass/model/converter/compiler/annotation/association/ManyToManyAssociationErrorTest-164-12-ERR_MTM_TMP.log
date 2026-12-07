@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_MTM_TMP[m ════════════════════════════════════════
+[31mError: Many-to-many association 'EventVenue' relates 'Event', which is systemTemporal, to 'Venue', which is not temporal. Both classes must be systemTemporal or both must be non-temporal, because the mapping table gets their temporality.[m
+
+At (ManyToManyAssociationErrorTest.klass:164:13)
+
+[39m  1║ [35mpackage [39mdummy
+[39m164║ [35massociation [39mEventVenue
+[39m   ║ [31m            ^^^^^^^^^^
+[39m165║ [36m{
+[39m168║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:164:13[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m164[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════
