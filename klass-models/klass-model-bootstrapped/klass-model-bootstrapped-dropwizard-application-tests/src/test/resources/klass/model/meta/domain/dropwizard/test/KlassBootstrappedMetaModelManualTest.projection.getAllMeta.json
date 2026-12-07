@@ -3039,6 +3039,27 @@
 					}
 				},
 				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "elements",
+					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "LiteralList"
+					},
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "LiteralList"
+						},
+						"name": "elements"
+					},
+					"projection":
+					{
+						"name": "LiteralListElementProjection"
+					}
+				},
+				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 					"name": "parameter",
 					"children": [
@@ -3192,6 +3213,38 @@
 			"classifier":
 			{
 				"name": "ExpressionValue"
+			}
+		}
+	},
+	{
+		"name": "LiteralListElementProjection",
+		"packageName": "klass.model.meta.domain",
+		"rootProjection":
+		{
+			"name": "LiteralListElementProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "literal",
+					"children": [],
+					"qualifyingClassifier": null,
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "LiteralListElement"
+						},
+						"name": "literal"
+					},
+					"projection":
+					{
+						"name": "ExpressionValueProjection"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "LiteralListElement"
 			}
 		}
 	},
