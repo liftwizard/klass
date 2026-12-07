@@ -432,6 +432,9 @@ projection ProjectionElementProjection on ProjectionElement
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     RootProjection.classifier: {
         NamedElement.name: "NamedElement name",
     },
@@ -441,6 +444,7 @@ projection ProjectionElementProjection on ProjectionElement
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
     },
+    ProjectionDataTypeProperty.headerText: "ProjectionDataTypeProperty headerText",
     ProjectionDataTypeProperty.dataTypeProperty: {
         NamedElement.name: "NamedElement name",
     },
@@ -453,6 +457,9 @@ projection RootProjectionProjection on RootProjection
     children: ProjectionElementProjection,
     parent: {
         id: "ProjectionElement id",
+    },
+    qualifyingClassifier: {
+        name: "NamedElement name",
     },
     classifier: {
         name: "NamedElement name",
@@ -474,6 +481,9 @@ projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEn
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     associationEnd: {
         name: "NamedElement name",
     },
@@ -490,6 +500,9 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     associationEnd: {
         name: "NamedElement name",
     },
@@ -503,6 +516,9 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     associationEnd: {
         name: "NamedElement name",
     },
@@ -515,9 +531,13 @@ projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
+    headerText: "ProjectionDataTypeProperty headerText",
     children: ProjectionElementProjection,
     parent: {
         id: "ProjectionElement id",
+    },
+    qualifyingClassifier: {
+        name: "NamedElement name",
     },
     dataTypeProperty: {
         name: "NamedElement name",

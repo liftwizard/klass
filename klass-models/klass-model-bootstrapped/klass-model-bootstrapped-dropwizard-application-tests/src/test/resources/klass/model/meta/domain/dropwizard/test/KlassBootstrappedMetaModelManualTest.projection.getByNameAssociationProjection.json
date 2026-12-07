@@ -4,11 +4,14 @@
 	"rootProjection":
 	{
 		"name": "AssociationProjection",
+		"qualifyingClassifier": null,
 		"children": [
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
+				"qualifyingClassifier": null,
 				"children": [],
+				"headerText": "NamedElement name",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -21,7 +24,9 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
+				"qualifyingClassifier": null,
 				"children": [],
+				"headerText": "PackageableElement packageName",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -34,6 +39,7 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "associationEnds",
+				"qualifyingClassifier": null,
 				"children": [],
 				"associationEnd":
 				{
@@ -51,6 +57,7 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "criteria",
+				"qualifyingClassifier": null,
 				"children": [],
 				"associationEnd":
 				{
