@@ -331,7 +331,7 @@
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "id",
+							"name": "name",
 							"children": [],
 							"dataTypeProperty":
 							{
@@ -339,7 +339,7 @@
 								{
 									"name": "ProjectionElement"
 								},
-								"name": "id"
+								"name": "name"
 							}
 						}
 					],
@@ -1318,16 +1318,30 @@
 					"name": "thisMemberReferencePath",
 					"children": [
 						{
-							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "id",
-							"children": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
+							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+							"name": "dataTypeProperty",
+							"children": [
 								{
-									"name": "ExpressionValue"
+									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+									"name": "name",
+									"children": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "name"
+									}
+								}
+							],
+							"associationEnd":
+							{
+								"owningClass":
+								{
+									"name": "MemberReferencePath"
 								},
-								"name": "id"
+								"name": "dataTypeProperty"
 							}
 						}
 					],
@@ -2154,16 +2168,30 @@
 					"name": "thisMemberReferencePath",
 					"children": [
 						{
-							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "id",
-							"children": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
+							"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+							"name": "dataTypeProperty",
+							"children": [
 								{
-									"name": "ExpressionValue"
+									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+									"name": "name",
+									"children": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "name"
+									}
+								}
+							],
+							"associationEnd":
+							{
+								"owningClass":
+								{
+									"name": "MemberReferencePath"
 								},
-								"name": "id"
+								"name": "dataTypeProperty"
 							}
 						}
 					],

@@ -31,7 +31,10 @@
 					"orderByDirection": "ascending",
 					"thisMemberReferencePath":
 					{
-						"id": 191
+						"dataTypeProperty":
+						{
+							"name": "ordinal"
+						}
 					}
 				}
 			]
