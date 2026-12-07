@@ -1443,7 +1443,7 @@ public class JavaConstantsMetaModelGenerator
 				+ "    }\n"
 				+ "\n"
 				+ "    @Override\n"
-				+ "    public Criteria getCriteria()\n"
+				+ "    public Optional<Criteria> getCriteria()\n"
 				+ "    {\n"
 				+ "        throw new UnsupportedOperationException(this.getClass().getSimpleName() + \".getCriteria() not implemented yet\");\n"
 				+ "    }\n"

@@ -289,7 +289,7 @@ public class ReladomoObjectFileGenerator
 		relationshipType.setRelatedObject(associationEnd.getType().getName());
 		relationshipType.setOrderBy(this.getOrderBy(associationEnd));
 		String relationshipString = this.getRelationshipString(
-			associationEnd.getOwningAssociation().getCriteria(),
+			associationEnd.getOwningAssociation().getCriteria().orElseThrow(),
 			reverse
 		);
 		relationshipType._setValue(relationshipString);
