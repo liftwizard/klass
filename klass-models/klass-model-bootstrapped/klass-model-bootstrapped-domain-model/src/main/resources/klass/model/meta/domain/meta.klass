@@ -310,6 +310,35 @@ class StringLiteral
     value: String maximumLength(8192);
 }
 
+class LiteralList
+    extends ExpressionValue
+{
+}
+
+class LiteralListElement
+{
+    literalListId: Long key private;
+    literalId: Long key private;
+    ordinal: Integer private;
+}
+
+association LiteralListHasElements
+{
+    literalList: LiteralList[1..1];
+    elements: LiteralListElement[0..*] owned
+        orderBy: this.ordinal ascending;
+
+    relationship this.id == LiteralListElement.literalListId
+}
+
+association LiteralListElementHasLiteral
+{
+    literalListElement: LiteralListElement[0..1];
+    literal: LiteralValue[1..1] owned;
+
+    relationship this.literalId == LiteralValue.id
+}
+
 class ParameterReference
     extends ExpressionValue
 {
@@ -1442,6 +1471,7 @@ projection ExpressionValueProjection on ExpressionValue
     IntegerLiteral.value      : "IntegerLiteral value",
     FloatingPointLiteral.value: "FloatingPointLiteral value",
     StringLiteral.value       : "StringLiteral value",
+    LiteralList.elements      : LiteralListElementProjection,
     ParameterReference.parameter: {
         name: "Parameter name",
     },
@@ -1457,6 +1487,11 @@ projection ExpressionValueProjection on ExpressionValue
         },
         name: "NamedElement name",
     },
+}
+
+projection LiteralListElementProjection on LiteralListElement
+{
+    literal: ExpressionValueProjection,
 }
 
 projection CriteriaProjection on Criteria
