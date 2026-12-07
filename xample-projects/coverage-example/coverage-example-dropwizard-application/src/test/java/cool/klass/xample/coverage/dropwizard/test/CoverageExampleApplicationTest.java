@@ -81,6 +81,8 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
 		this.assertUrlReturns("naturalManyToManySource.get", "naturalManyToManySource");
 		this.assertUrlReturns("naturalManyToManyTarget.get", "naturalManyToManyTarget");
+		this.assertUrlReturns("syntheticManyToManySource.get", "syntheticManyToManySource");
+		this.assertUrlReturns("syntheticManyToManyTarget.get", "syntheticManyToManyTarget");
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();

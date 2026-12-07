@@ -723,3 +723,39 @@ service NaturalManyToManyTargetResource on NaturalManyToManyTarget
             projection  : NaturalManyToManyTargetProjection;
         }
 }
+
+service SyntheticManyToManySourceResource on SyntheticManyToManySource
+{
+    /syntheticManyToManySource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+    /syntheticManyToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+}
+
+service SyntheticManyToManyTargetResource on SyntheticManyToManyTarget
+{
+    /syntheticManyToManyTarget/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SyntheticManyToManyTargetProjection;
+        }
+    /syntheticManyToManyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SyntheticManyToManyTargetProjection;
+        }
+}

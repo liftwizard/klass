@@ -79,4 +79,20 @@ query
 			key
 		}
 	}
+	syntheticManyToManySources
+	{
+		id
+		targets
+		{
+			id
+		}
+	}
+	syntheticManyToManyTargets
+	{
+		id
+		sources
+		{
+			id
+		}
+	}
 }

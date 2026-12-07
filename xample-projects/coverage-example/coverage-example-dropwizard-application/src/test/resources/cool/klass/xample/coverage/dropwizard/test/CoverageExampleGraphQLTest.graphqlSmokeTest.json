@@ -140,6 +140,26 @@
 				},
 				"sources": []
 			}
+		],
+		"syntheticManyToManySources": [
+			{
+				"id": 1,
+				"targets": []
+			},
+			{
+				"id": 2,
+				"targets": []
+			}
+		],
+		"syntheticManyToManyTargets": [
+			{
+				"id": 1,
+				"sources": []
+			},
+			{
+				"id": 2,
+				"sources": []
+			}
 		]
 	}
 }

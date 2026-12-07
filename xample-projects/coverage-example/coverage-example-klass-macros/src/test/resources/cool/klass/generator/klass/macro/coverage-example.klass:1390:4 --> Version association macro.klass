@@ -1,0 +1,9 @@
+package cool.klass.xample.coverage
+
+association SyntheticManyToManySourceHasVersion
+{
+    syntheticManyToManySource: SyntheticManyToManySource[1..1];
+    version: SyntheticManyToManySourceVersion[1..1] owned version;
+
+    relationship this.id == SyntheticManyToManySourceVersion.id
+}
