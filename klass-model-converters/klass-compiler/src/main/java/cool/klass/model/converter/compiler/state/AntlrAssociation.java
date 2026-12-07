@@ -31,6 +31,9 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
+import cool.klass.model.meta.domain.MappingColumnImpl.MappingColumnBuilder;
+import cool.klass.model.meta.domain.MappingForeignKeyImpl.MappingForeignKeyBuilder;
+import cool.klass.model.meta.domain.MappingTableImpl.MappingTableBuilder;
 import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationBlockContext;
@@ -216,10 +219,36 @@ public class AntlrAssociation
 
 		this.associationBuilder.setAssociationEndBuilders(associationEndBuilders);
 
-		AbstractCriteriaBuilder<?> criteriaBuilder = this.relationship.getCriteria().build();
-		this.associationBuilder.setCriteriaBuilder(criteriaBuilder);
+		if (this.isManyToMany())
+		{
+			var mappingTableBuilder = new MappingTableBuilder(
+				Lists.immutable.with(
+					this.buildMappingForeignKey(this.getSourceEnd(), associationEndBuilders.get(0)),
+					this.buildMappingForeignKey(this.getTargetEnd(), associationEndBuilders.get(1))
+				)
+			);
+			this.associationBuilder.setMappingTableBuilder(mappingTableBuilder);
+		}
+		else
+		{
+			AbstractCriteriaBuilder<?> criteriaBuilder = this.relationship.getCriteria().build();
+			this.associationBuilder.setCriteriaBuilder(criteriaBuilder);
+		}
 
 		return this.associationBuilder;
+	}
+
+	private MappingForeignKeyBuilder buildMappingForeignKey(
+		@Nonnull AntlrAssociationEnd associationEnd,
+		@Nonnull AssociationEndBuilder associationEndBuilder
+	)
+	{
+		MappingForeignKeyNames names = this.getMappingForeignKeyNames(associationEnd).orElseThrow();
+		ImmutableList<MappingColumnBuilder> columnBuilders = names
+			.columnNames()
+			.zip(associationEnd.getType().getAllKeyProperties())
+			.collect((pair) -> new MappingColumnBuilder(pair.getOne(), pair.getTwo().getElementBuilder()));
+		return new MappingForeignKeyBuilder(associationEndBuilder, names.stem(), columnBuilders);
 	}
 
 	@Nonnull
@@ -362,8 +391,6 @@ public class AntlrAssociation
 			compilerAnnotationHolder.add("ERR_MTM_REL", message, this.relationship);
 			return;
 		}
-
-		this.reportMissingRelationship(compilerAnnotationHolder);
 
 		if (
 			hasOwnershipErrors ||
