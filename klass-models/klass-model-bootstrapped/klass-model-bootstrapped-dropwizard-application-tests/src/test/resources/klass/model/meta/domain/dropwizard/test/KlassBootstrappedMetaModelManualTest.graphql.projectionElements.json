@@ -912,8 +912,42 @@
 				}
 			},
 			{
-				"__typename": "ProjectionProjectionReference",
+				"__typename": "ProjectionReferenceProperty",
 				"id": 66,
+				"name": "qualifyingClassifier",
+				"parent":
+				{
+					"id": 8
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "ProjectionElement"
+					},
+					"name": "qualifyingClassifier"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"id": 67,
+				"name": "name",
+				"parent":
+				{
+					"id": 66
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionProjectionReference",
+				"id": 68,
 				"name": "children",
 				"parent":
 				{
@@ -930,7 +964,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 67,
+				"id": 69,
 				"name": "classifier",
 				"parent":
 				{
@@ -947,11 +981,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 68,
+				"id": 70,
 				"name": "name",
 				"parent":
 				{
-					"id": 67
+					"id": 69
 				},
 				"dataTypeProperty":
 				{
@@ -964,7 +998,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 69,
+				"id": 71,
 				"name": "associationEnd",
 				"parent":
 				{
@@ -981,11 +1015,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 70,
+				"id": 72,
 				"name": "owningClass",
 				"parent":
 				{
-					"id": 69
+					"id": 71
 				},
 				"associationEnd":
 				{
@@ -998,11 +1032,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 71,
+				"id": 73,
 				"name": "name",
 				"parent":
 				{
-					"id": 70
+					"id": 72
 				},
 				"dataTypeProperty":
 				{
@@ -1015,11 +1049,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 72,
+				"id": 74,
 				"name": "name",
 				"parent":
 				{
-					"id": 69
+					"id": 71
 				},
 				"dataTypeProperty":
 				{
@@ -1032,7 +1066,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 73,
+				"id": 75,
 				"name": "projection",
 				"parent":
 				{
@@ -1049,11 +1083,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 74,
+				"id": 76,
 				"name": "name",
 				"parent":
 				{
-					"id": 73
+					"id": 75
 				},
 				"dataTypeProperty":
 				{
@@ -1065,8 +1099,25 @@
 				}
 			},
 			{
+				"__typename": "ProjectionDataTypeProperty",
+				"id": 77,
+				"name": "headerText",
+				"parent":
+				{
+					"id": 8
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ProjectionDataTypeProperty"
+					},
+					"name": "headerText"
+				}
+			},
+			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 75,
+				"id": 78,
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -1083,11 +1134,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 76,
+				"id": 79,
 				"name": "owningClassifier",
 				"parent":
 				{
-					"id": 75
+					"id": 78
 				},
 				"associationEnd":
 				{
@@ -1100,87 +1151,36 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 77,
-				"name": "name",
-				"parent":
-				{
-					"id": 76
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"id": 78,
-				"name": "name",
-				"parent":
-				{
-					"id": 75
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"id": 79,
-				"name": "name",
-				"parent":
-				{
-					"id": 9
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
 				"id": 80,
-				"name": "packageName",
+				"name": "name",
 				"parent":
 				{
-					"id": 9
+					"id": 79
 				},
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "PackageableElement"
+						"name": "NamedElement"
 					},
-					"name": "packageName"
+					"name": "name"
 				}
 			},
 			{
-				"__typename": "ProjectionProjectionReference",
+				"__typename": "ProjectionDataTypeProperty",
 				"id": 81,
-				"name": "rootProjection",
+				"name": "name",
 				"parent":
 				{
-					"id": 9
+					"id": 78
 				},
-				"associationEnd":
+				"dataTypeProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
-						"name": "NamedProjection"
+						"name": "NamedElement"
 					},
-					"name": "rootProjection"
+					"name": "name"
 				}
 			},
 			{
@@ -1189,7 +1189,7 @@
 				"name": "name",
 				"parent":
 				{
-					"id": 10
+					"id": 9
 				},
 				"dataTypeProperty":
 				{
@@ -1206,6 +1206,57 @@
 				"name": "packageName",
 				"parent":
 				{
+					"id": 9
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "PackageableElement"
+					},
+					"name": "packageName"
+				}
+			},
+			{
+				"__typename": "ProjectionProjectionReference",
+				"id": 84,
+				"name": "rootProjection",
+				"parent":
+				{
+					"id": 9
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "NamedProjection"
+					},
+					"name": "rootProjection"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"id": 85,
+				"name": "name",
+				"parent":
+				{
+					"id": 10
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"id": 86,
+				"name": "packageName",
+				"parent":
+				{
 					"id": 10
 				},
 				"dataTypeProperty":
@@ -1219,7 +1270,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 84,
+				"id": 87,
 				"name": "owningClass",
 				"parent":
 				{
@@ -1236,11 +1287,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 85,
+				"id": 88,
 				"name": "name",
 				"parent":
 				{
-					"id": 84
+					"id": 87
 				},
 				"dataTypeProperty":
 				{
@@ -1253,7 +1304,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 86,
+				"id": 89,
 				"name": "urls",
 				"parent":
 				{
@@ -1270,7 +1321,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 87,
+				"id": 90,
 				"name": "url",
 				"parent":
 				{
@@ -1287,7 +1338,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 88,
+				"id": 91,
 				"name": "ordinal",
 				"parent":
 				{
@@ -1304,7 +1355,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 89,
+				"id": 92,
 				"name": "parameters",
 				"parent":
 				{
@@ -1321,7 +1372,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 90,
+				"id": 93,
 				"name": "services",
 				"parent":
 				{
@@ -1338,7 +1389,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 91,
+				"id": 94,
 				"name": "name",
 				"parent":
 				{
@@ -1355,7 +1406,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 92,
+				"id": 95,
 				"name": "multiplicity",
 				"parent":
 				{
@@ -1372,7 +1423,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 93,
+				"id": 96,
 				"name": "enumeration",
 				"parent":
 				{
@@ -1389,11 +1440,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 94,
+				"id": 97,
 				"name": "name",
 				"parent":
 				{
-					"id": 93
+					"id": 96
 				},
 				"dataTypeProperty":
 				{
@@ -1406,7 +1457,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 95,
+				"id": 98,
 				"name": "primitiveType",
 				"parent":
 				{
@@ -1423,7 +1474,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 96,
+				"id": 99,
 				"name": "type",
 				"parent":
 				{
@@ -1440,7 +1491,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 97,
+				"id": 100,
 				"name": "ordinal",
 				"parent":
 				{
@@ -1457,7 +1508,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 98,
+				"id": 101,
 				"name": "parameter",
 				"parent":
 				{
@@ -1474,7 +1525,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 99,
+				"id": 102,
 				"name": "verb",
 				"parent":
 				{
@@ -1491,7 +1542,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 100,
+				"id": 103,
 				"name": "ordinal",
 				"parent":
 				{
@@ -1508,7 +1559,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 101,
+				"id": 104,
 				"name": "serviceMultiplicity",
 				"parent":
 				{
@@ -1525,7 +1576,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 102,
+				"id": 105,
 				"name": "projection",
 				"parent":
 				{
@@ -1542,11 +1593,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 103,
+				"id": 106,
 				"name": "name",
 				"parent":
 				{
-					"id": 102
+					"id": 105
 				},
 				"dataTypeProperty":
 				{
@@ -1559,7 +1610,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 104,
+				"id": 107,
 				"name": "queryCriteria",
 				"parent":
 				{
@@ -1576,7 +1627,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 105,
+				"id": 108,
 				"name": "authorizeCriteria",
 				"parent":
 				{
@@ -1593,7 +1644,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 106,
+				"id": 109,
 				"name": "validateCriteria",
 				"parent":
 				{
@@ -1610,7 +1661,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 107,
+				"id": 110,
 				"name": "conflictCriteria",
 				"parent":
 				{
@@ -1627,7 +1678,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 108,
+				"id": 111,
 				"name": "orderBys",
 				"parent":
 				{
@@ -1644,7 +1695,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 109,
+				"id": 112,
 				"name": "orderByDirection",
 				"parent":
 				{
@@ -1661,7 +1712,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 110,
+				"id": 113,
 				"name": "thisMemberReferencePath",
 				"parent":
 				{
@@ -1678,11 +1729,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 111,
+				"id": 114,
 				"name": "klass",
 				"parent":
 				{
-					"id": 110
+					"id": 113
 				},
 				"associationEnd":
 				{
@@ -1695,11 +1746,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 112,
+				"id": 115,
 				"name": "name",
 				"parent":
 				{
-					"id": 111
+					"id": 114
 				},
 				"dataTypeProperty":
 				{
@@ -1712,11 +1763,11 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 113,
+				"id": 116,
 				"name": "associationEnds",
 				"parent":
 				{
-					"id": 110
+					"id": 113
 				},
 				"associationEnd":
 				{
@@ -1729,11 +1780,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 114,
+				"id": 117,
 				"name": "dataTypeProperty",
 				"parent":
 				{
-					"id": 110
+					"id": 113
 				},
 				"associationEnd":
 				{
@@ -1746,11 +1797,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 115,
+				"id": 118,
 				"name": "owningClassifier",
 				"parent":
 				{
-					"id": 114
+					"id": 117
 				},
 				"associationEnd":
 				{
@@ -1763,11 +1814,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 116,
+				"id": 119,
 				"name": "name",
 				"parent":
 				{
-					"id": 115
+					"id": 118
 				},
 				"dataTypeProperty":
 				{
@@ -1780,11 +1831,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 117,
+				"id": 120,
 				"name": "name",
 				"parent":
 				{
-					"id": 114
+					"id": 117
 				},
 				"dataTypeProperty":
 				{
@@ -1797,7 +1848,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 118,
+				"id": 121,
 				"name": "name",
 				"parent":
 				{
@@ -1814,7 +1865,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 119,
+				"id": 122,
 				"name": "packageName",
 				"parent":
 				{
@@ -1831,7 +1882,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 120,
+				"id": 123,
 				"name": "superInterfaces",
 				"parent":
 				{
@@ -1848,7 +1899,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 121,
+				"id": 124,
 				"name": "classifierModifiers",
 				"parent":
 				{
@@ -1865,7 +1916,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 122,
+				"id": 125,
 				"name": "dataTypeProperties",
 				"parent":
 				{
@@ -1882,7 +1933,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 123,
+				"id": 126,
 				"name": "number",
 				"parent":
 				{
@@ -1899,7 +1950,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 124,
+				"id": 127,
 				"name": "name",
 				"parent":
 				{
@@ -1916,7 +1967,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 125,
+				"id": 128,
 				"name": "optional",
 				"parent":
 				{
@@ -1933,7 +1984,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 126,
+				"id": 129,
 				"name": "minLengthValidation",
 				"parent":
 				{
@@ -1950,7 +2001,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 127,
+				"id": 130,
 				"name": "maxLengthValidation",
 				"parent":
 				{
@@ -1967,7 +2018,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 128,
+				"id": 131,
 				"name": "propertyModifiers",
 				"parent":
 				{
@@ -1984,11 +2035,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 129,
+				"id": 132,
 				"name": "keyword",
 				"parent":
 				{
-					"id": 128
+					"id": 131
 				},
 				"dataTypeProperty":
 				{
@@ -2001,7 +2052,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 130,
+				"id": 133,
 				"name": "primitiveType",
 				"parent":
 				{
@@ -2018,7 +2069,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 131,
+				"id": 134,
 				"name": "minValidation",
 				"parent":
 				{
@@ -2035,7 +2086,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 132,
+				"id": 135,
 				"name": "maxValidation",
 				"parent":
 				{
@@ -2052,7 +2103,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 133,
+				"id": 136,
 				"name": "enumeration",
 				"parent":
 				{
@@ -2069,11 +2120,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 134,
+				"id": 137,
 				"name": "name",
 				"parent":
 				{
-					"id": 133
+					"id": 136
 				},
 				"dataTypeProperty":
 				{
@@ -2086,7 +2137,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 135,
+				"id": 138,
 				"name": "name",
 				"parent":
 				{
@@ -2103,7 +2154,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 136,
+				"id": 139,
 				"name": "packageName",
 				"parent":
 				{
@@ -2120,7 +2171,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 137,
+				"id": 140,
 				"name": "abstractClass",
 				"parent":
 				{
@@ -2137,7 +2188,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 138,
+				"id": 141,
 				"name": "superInterfaces",
 				"parent":
 				{
@@ -2154,7 +2205,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 139,
+				"id": 142,
 				"name": "classifierModifiers",
 				"parent":
 				{
@@ -2171,7 +2222,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 140,
+				"id": 143,
 				"name": "dataTypeProperties",
 				"parent":
 				{
@@ -2188,7 +2239,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 141,
+				"id": 144,
 				"name": "superClass",
 				"parent":
 				{
@@ -2205,11 +2256,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 142,
+				"id": 145,
 				"name": "name",
 				"parent":
 				{
-					"id": 141
+					"id": 144
 				},
 				"dataTypeProperty":
 				{
@@ -2222,7 +2273,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 143,
+				"id": 146,
 				"name": "associationEnds",
 				"parent":
 				{
@@ -2235,62 +2286,62 @@
 						"name": "Klass"
 					},
 					"name": "associationEnds"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"id": 144,
-				"name": "name",
-				"parent":
-				{
-					"id": 143
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionProjectionReference",
-				"id": 145,
-				"name": "parameterizedProperties",
-				"parent":
-				{
-					"id": 19
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "Klass"
-					},
-					"name": "parameterizedProperties"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"id": 146,
-				"name": "name",
-				"parent":
-				{
-					"id": 20
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
 				}
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
 				"id": 147,
+				"name": "name",
+				"parent":
+				{
+					"id": 146
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionProjectionReference",
+				"id": 148,
+				"name": "parameterizedProperties",
+				"parent":
+				{
+					"id": 19
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "Klass"
+					},
+					"name": "parameterizedProperties"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"id": 149,
+				"name": "name",
+				"parent":
+				{
+					"id": 20
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"id": 150,
 				"name": "packageName",
 				"parent":
 				{
@@ -2307,7 +2358,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 148,
+				"id": 151,
 				"name": "superInterfaces",
 				"parent":
 				{
@@ -2324,7 +2375,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 149,
+				"id": 152,
 				"name": "classifierModifiers",
 				"parent":
 				{
@@ -2341,7 +2392,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 150,
+				"id": 153,
 				"name": "dataTypeProperties",
 				"parent":
 				{
@@ -2358,7 +2409,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 151,
+				"id": 154,
 				"name": "abstractClass",
 				"parent":
 				{
@@ -2375,7 +2426,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 152,
+				"id": 155,
 				"name": "superClass",
 				"parent":
 				{
@@ -2392,11 +2443,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 153,
+				"id": 156,
 				"name": "name",
 				"parent":
 				{
-					"id": 152
+					"id": 155
 				},
 				"dataTypeProperty":
 				{
@@ -2409,7 +2460,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 154,
+				"id": 157,
 				"name": "associationEnds",
 				"parent":
 				{
@@ -2422,57 +2473,6 @@
 						"name": "Klass"
 					},
 					"name": "associationEnds"
-				}
-			},
-			{
-				"__typename": "ProjectionDataTypeProperty",
-				"id": 155,
-				"name": "name",
-				"parent":
-				{
-					"id": 154
-				},
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionProjectionReference",
-				"id": 156,
-				"name": "parameterizedProperties",
-				"parent":
-				{
-					"id": 20
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "Klass"
-					},
-					"name": "parameterizedProperties"
-				}
-			},
-			{
-				"__typename": "ProjectionReferenceProperty",
-				"id": 157,
-				"name": "klass",
-				"parent":
-				{
-					"id": 21
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "MemberReferencePath"
-					},
-					"name": "klass"
 				}
 			},
 			{
@@ -2495,6 +2495,57 @@
 			{
 				"__typename": "ProjectionProjectionReference",
 				"id": 159,
+				"name": "parameterizedProperties",
+				"parent":
+				{
+					"id": 20
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "Klass"
+					},
+					"name": "parameterizedProperties"
+				}
+			},
+			{
+				"__typename": "ProjectionReferenceProperty",
+				"id": 160,
+				"name": "klass",
+				"parent":
+				{
+					"id": 21
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "MemberReferencePath"
+					},
+					"name": "klass"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"id": 161,
+				"name": "name",
+				"parent":
+				{
+					"id": 160
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionProjectionReference",
+				"id": 162,
 				"name": "associationEnds",
 				"parent":
 				{
@@ -2511,7 +2562,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 160,
+				"id": 163,
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -2528,11 +2579,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 161,
+				"id": 164,
 				"name": "owningClassifier",
 				"parent":
 				{
-					"id": 160
+					"id": 163
 				},
 				"associationEnd":
 				{
@@ -2545,11 +2596,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 162,
+				"id": 165,
 				"name": "name",
 				"parent":
 				{
-					"id": 161
+					"id": 164
 				},
 				"dataTypeProperty":
 				{
@@ -2562,11 +2613,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 163,
+				"id": 166,
 				"name": "name",
 				"parent":
 				{
-					"id": 160
+					"id": 163
 				},
 				"dataTypeProperty":
 				{
@@ -2579,7 +2630,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 164,
+				"id": 167,
 				"name": "keyword",
 				"parent":
 				{
@@ -2596,7 +2647,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 165,
+				"id": 168,
 				"name": "orderByDirection",
 				"parent":
 				{
@@ -2613,7 +2664,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 166,
+				"id": 169,
 				"name": "ordinal",
 				"parent":
 				{
@@ -2630,7 +2681,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 167,
+				"id": 170,
 				"name": "thisMemberReferencePath",
 				"parent":
 				{
@@ -2647,11 +2698,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 168,
+				"id": 171,
 				"name": "klass",
 				"parent":
 				{
-					"id": 167
+					"id": 170
 				},
 				"associationEnd":
 				{
@@ -2664,11 +2715,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 169,
+				"id": 172,
 				"name": "name",
 				"parent":
 				{
-					"id": 168
+					"id": 171
 				},
 				"dataTypeProperty":
 				{
@@ -2681,11 +2732,11 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 170,
+				"id": 173,
 				"name": "associationEnds",
 				"parent":
 				{
-					"id": 167
+					"id": 170
 				},
 				"associationEnd":
 				{
@@ -2698,11 +2749,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 171,
+				"id": 174,
 				"name": "dataTypeProperty",
 				"parent":
 				{
-					"id": 167
+					"id": 170
 				},
 				"associationEnd":
 				{
@@ -2715,11 +2766,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 172,
+				"id": 175,
 				"name": "owningClassifier",
 				"parent":
 				{
-					"id": 171
+					"id": 174
 				},
 				"associationEnd":
 				{
@@ -2732,11 +2783,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 173,
+				"id": 176,
 				"name": "name",
 				"parent":
 				{
-					"id": 172
+					"id": 175
 				},
 				"dataTypeProperty":
 				{
@@ -2749,11 +2800,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 174,
+				"id": 177,
 				"name": "name",
 				"parent":
 				{
-					"id": 171
+					"id": 174
 				},
 				"dataTypeProperty":
 				{
@@ -2766,7 +2817,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 175,
+				"id": 178,
 				"name": "name",
 				"parent":
 				{
@@ -2783,7 +2834,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 176,
+				"id": 179,
 				"name": "direction",
 				"parent":
 				{
@@ -2800,7 +2851,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 177,
+				"id": 180,
 				"name": "multiplicity",
 				"parent":
 				{
@@ -2817,7 +2868,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 178,
+				"id": 181,
 				"name": "resultType",
 				"parent":
 				{
@@ -2834,11 +2885,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 179,
+				"id": 182,
 				"name": "name",
 				"parent":
 				{
-					"id": 178
+					"id": 181
 				},
 				"dataTypeProperty":
 				{
@@ -2851,7 +2902,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 180,
+				"id": 183,
 				"name": "associationEndModifiers",
 				"parent":
 				{
@@ -2868,7 +2919,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 181,
+				"id": 184,
 				"name": "orderBys",
 				"parent":
 				{
@@ -2885,7 +2936,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 182,
+				"id": 185,
 				"name": "associationEnd",
 				"parent":
 				{
@@ -2902,11 +2953,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 183,
+				"id": 186,
 				"name": "owningClass",
 				"parent":
 				{
-					"id": 182
+					"id": 185
 				},
 				"associationEnd":
 				{
@@ -2919,11 +2970,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 184,
+				"id": 187,
 				"name": "name",
 				"parent":
 				{
-					"id": 183
+					"id": 186
 				},
 				"dataTypeProperty":
 				{
@@ -2936,11 +2987,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 185,
+				"id": 188,
 				"name": "name",
 				"parent":
 				{
-					"id": 182
+					"id": 185
 				},
 				"dataTypeProperty":
 				{
@@ -2953,7 +3004,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 186,
+				"id": 189,
 				"name": "value",
 				"parent":
 				{
@@ -2970,7 +3021,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 187,
+				"id": 190,
 				"name": "value",
 				"parent":
 				{
@@ -2987,7 +3038,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 188,
+				"id": 191,
 				"name": "value",
 				"parent":
 				{
@@ -3004,7 +3055,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 189,
+				"id": 192,
 				"name": "value",
 				"parent":
 				{
@@ -3021,7 +3072,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 190,
+				"id": 193,
 				"name": "parameter",
 				"parent":
 				{
@@ -3038,11 +3089,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 191,
+				"id": 194,
 				"name": "name",
 				"parent":
 				{
-					"id": 190
+					"id": 193
 				},
 				"dataTypeProperty":
 				{
@@ -3055,7 +3106,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 192,
+				"id": 195,
 				"name": "klass",
 				"parent":
 				{
@@ -3072,11 +3123,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 193,
+				"id": 196,
 				"name": "name",
 				"parent":
 				{
-					"id": 192
+					"id": 195
 				},
 				"dataTypeProperty":
 				{
@@ -3089,7 +3140,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 194,
+				"id": 197,
 				"name": "associationEnds",
 				"parent":
 				{
@@ -3106,7 +3157,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 195,
+				"id": 198,
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -3123,11 +3174,11 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
-				"id": 196,
+				"id": 199,
 				"name": "owningClassifier",
 				"parent":
 				{
-					"id": 195
+					"id": 198
 				},
 				"associationEnd":
 				{
@@ -3140,11 +3191,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 197,
+				"id": 200,
 				"name": "name",
 				"parent":
 				{
-					"id": 196
+					"id": 199
 				},
 				"dataTypeProperty":
 				{
@@ -3157,11 +3208,11 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 198,
+				"id": 201,
 				"name": "name",
 				"parent":
 				{
-					"id": 195
+					"id": 198
 				},
 				"dataTypeProperty":
 				{
@@ -3174,7 +3225,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 199,
+				"id": 202,
 				"name": "left",
 				"parent":
 				{
@@ -3191,7 +3242,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 200,
+				"id": 203,
 				"name": "right",
 				"parent":
 				{
@@ -3208,7 +3259,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 201,
+				"id": 204,
 				"name": "operator",
 				"parent":
 				{
@@ -3225,7 +3276,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 202,
+				"id": 205,
 				"name": "sourceExpressionValue",
 				"parent":
 				{
@@ -3242,7 +3293,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 203,
+				"id": 206,
 				"name": "targetExpressionValue",
 				"parent":
 				{
@@ -3259,7 +3310,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 204,
+				"id": 207,
 				"name": "memberReferencePath",
 				"parent":
 				{
@@ -3276,7 +3327,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 205,
+				"id": 208,
 				"name": "name",
 				"parent":
 				{
@@ -3293,7 +3344,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
-				"id": 206,
+				"id": 209,
 				"name": "packageName",
 				"parent":
 				{
@@ -3310,7 +3361,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 207,
+				"id": 210,
 				"name": "associationEnds",
 				"parent":
 				{
@@ -3327,7 +3378,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
-				"id": 208,
+				"id": 211,
 				"name": "criteria",
 				"parent":
 				{

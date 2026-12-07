@@ -665,6 +665,8 @@
 
             <column name="PARENT_ID" type="bigint" />
 
+            <column name="QUALIFYING_CLASSIFIER_NAME" type="varchar(256)" />
+
             <column name="ORDINAL" type="int">
                 <constraints nullable="false" />
             </column>
@@ -746,6 +748,10 @@
             </column>
 
             <column name="PROPERTY_NAME" type="varchar(256)">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="HEADER_TEXT" type="varchar(8192)">
                 <constraints nullable="false" />
             </column>
         </createTable>
@@ -1155,6 +1161,16 @@
         />
     </changeSet>
 
+    <changeSet author="Klass" id="initial-foreign-key-46-PROJECTION_ELEMENT_FK_QUALIFYING_CLASSIFIER">
+        <addForeignKeyConstraint
+                constraintName="PROJECTION_ELEMENT_FK_QUALIFYING_CLASSIFIER"
+                baseTableName="PROJECTION_ELEMENT"
+                baseColumnNames="QUALIFYING_CLASSIFIER_NAME"
+                referencedTableName="CLASSIFIER"
+                referencedColumnNames="NAME"
+        />
+    </changeSet>
+
     <changeSet author="Klass" id="initial-foreign-key-47-ROOT_PROJECTION_FK_CLASSIFIER">
         <addForeignKeyConstraint
                 constraintName="ROOT_PROJECTION_FK_CLASSIFIER"
@@ -1476,6 +1492,14 @@
                 indexName="PROJECTION_ELEMENT_IDX_PARENT"
                 tableName="PROJECTION_ELEMENT">
             <column name="PARENT_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-46-PROJECTION_ELEMENT_IDX_QUALIFYING_CLASSIFIER">
+        <createIndex
+                indexName="PROJECTION_ELEMENT_IDX_QUALIFYING_CLASSIFIER"
+                tableName="PROJECTION_ELEMENT">
+            <column name="QUALIFYING_CLASSIFIER_NAME" />
         </createIndex>
     </changeSet>
 

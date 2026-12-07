@@ -826,6 +826,7 @@ public class KlassBootstrapWriter
 					bootstrappedProjectionDataTypeProperty.setPropertyName(
 						projectionDataTypeProperty.getProperty().getName()
 					);
+					bootstrappedProjectionDataTypeProperty.setHeaderText(projectionDataTypeProperty.getHeaderText());
 					bootstrappedProjectionDataTypeProperty.insert();
 				}
 			}
@@ -842,6 +843,11 @@ public class KlassBootstrapWriter
 		bootstrappedProjectionElement.setName(projectionChild.getName());
 		bootstrappedProjectionElement.setOrdinal(projectionChild.getOrdinal());
 		bootstrappedProjectionElement.setParentId(bootstrappedProjectionParent.getId());
+		Classifier declaredClassifier = projectionChild.getDeclaredClassifier();
+		if (declaredClassifier != projectionChild.getParent().orElseThrow().getClassifier())
+		{
+			bootstrappedProjectionElement.setQualifyingClassifierName(declaredClassifier.getName());
+		}
 		bootstrappedProjectionElement.insert();
 		return bootstrappedProjectionElement;
 	}

@@ -1845,6 +1845,24 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"name": "qualifyingClassifierName",
+						"optional": true,
+						"minLengthValidation": null,
+						"maxLengthValidation":
+						{
+							"number": 256
+						},
+						"propertyModifiers": [
+							{
+								"keyword": "private"
+							}
+						],
+						"primitiveType": "STRING",
+						"minValidation": null,
+						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
 						"name": "name",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2058,6 +2076,20 @@
 								"keyword": "private"
 							}
 						],
+						"primitiveType": "STRING",
+						"minValidation": null,
+						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "headerText",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation":
+						{
+							"number": 8192
+						},
+						"propertyModifiers": [],
 						"primitiveType": "STRING",
 						"minValidation": null,
 						"maxValidation": null
