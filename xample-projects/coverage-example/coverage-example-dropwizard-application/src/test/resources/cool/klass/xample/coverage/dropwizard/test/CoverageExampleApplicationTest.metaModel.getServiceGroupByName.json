@@ -70,7 +70,7 @@
 		},
 		{
 			"url": "/user",
-			"ordinal": 0,
+			"ordinal": 1,
 			"parameters": [],
 			"services": [
 				{
