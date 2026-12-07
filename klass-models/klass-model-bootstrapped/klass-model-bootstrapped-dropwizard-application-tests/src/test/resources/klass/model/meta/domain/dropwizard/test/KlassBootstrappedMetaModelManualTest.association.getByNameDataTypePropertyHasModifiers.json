@@ -47,7 +47,6 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 31,
 				"klass":
 				{
 					"name": "DataTypeProperty"
@@ -65,7 +64,6 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 32,
 				"klass":
 				{
 					"name": "PropertyModifier"
@@ -88,7 +86,6 @@
 			"sourceExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"id": 33,
 				"klass":
 				{
 					"name": "DataTypeProperty"
@@ -106,7 +103,6 @@
 			"targetExpressionValue":
 			{
 				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"id": 34,
 				"klass":
 				{
 					"name": "PropertyModifier"

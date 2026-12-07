@@ -3,12 +3,10 @@
 	"packageName": "klass.model.meta.domain",
 	"rootProjection":
 	{
-		"id": 29,
 		"name": "AssociationProjection",
 		"children": [
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"id": 199,
 				"name": "name",
 				"children": [],
 				"dataTypeProperty":
@@ -22,7 +20,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"id": 200,
 				"name": "packageName",
 				"children": [],
 				"dataTypeProperty":
@@ -36,7 +33,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"id": 201,
 				"name": "associationEnds",
 				"children": [],
 				"associationEnd":
@@ -54,7 +50,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"id": 202,
 				"name": "criteria",
 				"children": [],
 				"associationEnd":

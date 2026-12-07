@@ -14,7 +14,6 @@
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
-						"id": 9,
 						"name": "userId",
 						"multiplicity": "1..1",
 						"primitiveType": "String"
@@ -36,7 +35,6 @@
 						"sourceExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"id": 328,
 							"klass":
 							{
 								"name": "User"
@@ -54,10 +52,8 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.ParameterReference",
-							"id": 329,
 							"parameter":
 							{
-								"id": 9,
 								"name": "userId"
 							}
 						}

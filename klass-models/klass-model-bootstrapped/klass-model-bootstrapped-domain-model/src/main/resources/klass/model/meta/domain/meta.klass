@@ -1011,7 +1011,6 @@ projection ParameterizedPropertyOrderingProjection on ParameterizedPropertyOrder
 
 projection ProjectionElementProjection on ProjectionElement
 {
-    id: "ProjectionElement id",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
     RootProjection.classifier: {
@@ -1060,7 +1059,6 @@ projection UrlProjection on Url
 
 projection ParameterProjection on Parameter
 {
-    id: "Parameter id",
     name: "Parameter name",
     multiplicity: "Parameter multiplicity",
     EnumerationParameter.enumeration: {
@@ -1339,7 +1337,6 @@ service ClassifierResource on Classifier
 
 projection ThisMemberReferencePathProjection on ThisMemberReferencePath
 {
-    id: "ExpressionValue id",
     klass: {
         name: "NamedElement name",
     },
@@ -1393,9 +1390,11 @@ projection MemberReferencePathAssociationEndMappingProjection on MemberReference
 
 projection ExpressionValueProjection on ExpressionValue
 {
-    id: "ExpressionValue id",
+    BooleanLiteral.value      : "BooleanLiteral value",
+    IntegerLiteral.value      : "IntegerLiteral value",
+    FloatingPointLiteral.value: "FloatingPointLiteral value",
+    StringLiteral.value       : "StringLiteral value",
     ParameterReference.parameter: {
-        id: "Parameter id",
         name: "Parameter name",
     },
     MemberReferencePath.klass: {
@@ -1414,7 +1413,6 @@ projection ExpressionValueProjection on ExpressionValue
 
 projection MemberReferencePathProjection on MemberReferencePath
 {
-    id: "ExpressionValue id",
     klass: {
         name: "NamedElement name",
     },
