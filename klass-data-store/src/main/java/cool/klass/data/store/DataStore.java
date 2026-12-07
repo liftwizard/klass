@@ -77,6 +77,14 @@ public interface DataStore
 	 */
 	void link(Object persistentSourceInstance, AssociationEnd associationEnd, Object persistentTargetInstance);
 
+	/**
+	 * Removes the link of the many-to-many association of {@code associationEnd} from the source to the target.
+	 * The source is an instance of {@code associationEnd.getOwningClassifier()} and the target is an instance of {@code associationEnd.getType()}.
+	 * Deletes the link, or terminates it when the association is system temporal.
+	 * Runs in the caller's transaction.
+	 */
+	void unlink(Object persistentSourceInstance, AssociationEnd associationEnd, Object persistentTargetInstance);
+
 	void deleteOrTerminate(@Nonnull Object persistentInstance);
 
 	void purgeAll(@Nonnull Klass klass);

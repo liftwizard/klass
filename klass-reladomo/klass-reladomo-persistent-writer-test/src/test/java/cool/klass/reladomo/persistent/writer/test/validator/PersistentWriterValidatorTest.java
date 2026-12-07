@@ -527,6 +527,56 @@ class PersistentWriterValidatorTest
 			"FinalReferenceKeySourceProjection",
 			true
 		);
+
+		// Each case starts from the links the previous case left behind, so the cases that change nothing come first.
+		ValidationCase updateNaturalManyToManySource = this.updateCase(
+			"Update_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			"key",
+			"source 1"
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_unchanged_links",
+			"NaturalManyToManySourceProjection",
+			false
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_without_links",
+			"NaturalManyToManySourceProjection",
+			false
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_null_links",
+			"NaturalManyToManySourceProjection",
+			false
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_adding_and_removing_links",
+			"NaturalManyToManySourceProjection",
+			true
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_no_links",
+			"NaturalManyToManySourceProjection",
+			true
+		);
+
+		ValidationCase updateSyntheticManyToManySource = this.updateCase(
+			"Update_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id"
+		);
+		this.synchronize(
+			updateSyntheticManyToManySource,
+			"synchronize_adding_and_removing_links",
+			"SyntheticManyToManySourceProjection",
+			true
+		);
 	}
 
 	@Test
@@ -563,6 +613,16 @@ class PersistentWriterValidatorTest
 			this.ownedCreateCase("Create_VersionedOwnedSource", "VersionedOwnedSource"),
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
+		);
+		this.create(
+			this.ownedCreateCase("Create_NaturalManyToManySource", "NaturalManyToManySource"),
+			"create_with_key_and_links",
+			"NaturalManyToManySourceProjection"
+		);
+		this.create(
+			this.ownedCreateCase("Create_SyntheticManyToManySource", "SyntheticManyToManySource"),
+			"create_with_links",
+			"SyntheticManyToManySourceProjection"
 		);
 	}
 
