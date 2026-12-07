@@ -8,10 +8,12 @@
 	"urls": [
 		{
 			"url": "/unownedNaturalSelfOneToManyNode",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{
@@ -30,9 +32,11 @@
 		},
 		{
 			"url": "/unownedNaturalSelfOneToManyNode/{key}",
+			"ordinal": 0,
 			"parameters": [
 				{
 					"type": "path",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -45,6 +49,7 @@
 			"services": [
 				{
 					"verb": "DELETE",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -86,9 +91,11 @@
 		},
 		{
 			"url": "/unownedNaturalSelfOneToManyNode/search-by-source-source-value",
+			"ordinal": 0,
 			"parameters": [
 				{
 					"type": "query",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -101,6 +108,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{
