@@ -8,10 +8,12 @@
 	"urls": [
 		{
 			"url": "/ownedSyntheticOneToOneSource",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "POST",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -27,9 +29,11 @@
 		},
 		{
 			"url": "/ownedSyntheticOneToOneSource/{id}",
+			"ordinal": 0,
 			"parameters": [
 				{
 					"type": "path",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -42,6 +46,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -86,9 +91,11 @@
 		},
 		{
 			"url": "/ownedSyntheticOneToOneSource/search-by-target-value",
+			"ordinal": 0,
 			"parameters": [
 				{
 					"type": "query",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -101,6 +108,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{

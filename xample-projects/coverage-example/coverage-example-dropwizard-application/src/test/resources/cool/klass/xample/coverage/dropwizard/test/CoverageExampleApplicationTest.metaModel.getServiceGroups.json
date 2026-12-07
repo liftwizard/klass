@@ -9,9 +9,11 @@
 		"urls": [
 			{
 				"url": "/meta/packageableElement/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -24,6 +26,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -66,6 +69,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -105,6 +109,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -146,10 +151,12 @@
 			},
 			{
 				"url": "/meta/packageableElement",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -166,6 +173,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -179,6 +187,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -204,9 +213,11 @@
 		"urls": [
 			{
 				"url": "/meta/enumeration/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -219,6 +230,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -261,6 +273,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -300,6 +313,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -341,10 +355,12 @@
 			},
 			{
 				"url": "/meta/enumeration",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -361,6 +377,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -374,6 +391,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -399,9 +417,11 @@
 		"urls": [
 			{
 				"url": "/meta/interface/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -414,6 +434,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -456,6 +477,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -495,6 +517,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -536,10 +559,12 @@
 			},
 			{
 				"url": "/meta/interface",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -556,6 +581,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -569,6 +595,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -594,9 +621,11 @@
 		"urls": [
 			{
 				"url": "/meta/class/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -609,6 +638,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -651,6 +681,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -690,6 +721,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -731,10 +763,12 @@
 			},
 			{
 				"url": "/meta/class",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -751,6 +785,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -764,6 +799,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -789,9 +825,11 @@
 		"urls": [
 			{
 				"url": "/meta/classifier/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -804,6 +842,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -846,6 +885,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -885,6 +925,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -926,10 +967,12 @@
 			},
 			{
 				"url": "/meta/classifier",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -946,6 +989,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -959,6 +1003,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -984,9 +1029,11 @@
 		"urls": [
 			{
 				"url": "/meta/association/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -999,6 +1046,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -1041,6 +1089,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1080,6 +1129,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1121,10 +1171,12 @@
 			},
 			{
 				"url": "/meta/association",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -1141,6 +1193,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1154,6 +1207,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1179,9 +1233,11 @@
 		"urls": [
 			{
 				"url": "/meta/projection/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -1194,6 +1250,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -1236,6 +1293,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1275,6 +1333,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1316,10 +1375,12 @@
 			},
 			{
 				"url": "/meta/projection",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -1336,6 +1397,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1349,6 +1411,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1374,9 +1437,11 @@
 		"urls": [
 			{
 				"url": "/meta/serviceGroup/{name}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -1389,6 +1454,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -1431,6 +1497,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1470,6 +1537,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1511,10 +1579,12 @@
 			},
 			{
 				"url": "/meta/serviceGroup",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -1531,6 +1601,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1544,6 +1615,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1569,9 +1641,11 @@
 		"urls": [
 			{
 				"url": "/user/{userId}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -1584,6 +1658,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -1628,10 +1703,12 @@
 			},
 			{
 				"url": "/user",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -1660,10 +1737,12 @@
 		"urls": [
 			{
 				"url": "/propertiesRequired",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria": null,
@@ -1676,9 +1755,11 @@
 			},
 			{
 				"url": "/propertiesRequired/{propertiesRequiredId}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -1691,6 +1772,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -1733,6 +1815,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1797,6 +1880,7 @@
 					},
 					{
 						"verb": "PATCH",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1861,6 +1945,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -1927,10 +2012,12 @@
 			},
 			{
 				"url": "/properties-required",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -1949,9 +2036,11 @@
 			},
 			{
 				"url": "/properties-required/{propertiesRequiredId}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -1964,6 +2053,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -2008,9 +2098,11 @@
 			},
 			{
 				"url": "/properties-required/search-by-name",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "query",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2023,6 +2115,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -2077,10 +2170,12 @@
 		"urls": [
 			{
 				"url": "/propertiesOptional/literals",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -2245,10 +2340,12 @@
 			},
 			{
 				"url": "/propertiesOptional",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -2264,9 +2361,11 @@
 			},
 			{
 				"url": "/propertiesOptional/{propertiesOptionalId}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2279,6 +2378,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -2321,6 +2421,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2360,6 +2461,7 @@
 					},
 					{
 						"verb": "PATCH",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2399,6 +2501,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -2450,10 +2553,12 @@
 		"urls": [
 			{
 				"url": "/everyTypeKeyProperty",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -2472,10 +2577,12 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/single",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria": null,
@@ -2488,10 +2595,12 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/singleWithProjection",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -2507,10 +2616,12 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/multiple",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection": null,
 						"queryCriteria": null,
@@ -2523,10 +2634,12 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/multipleWithProjection",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -2542,9 +2655,11 @@
 			},
 			{
 				"url": "/everyTypeKeyProperty/{keyString}/{keyInteger}/{keyLong}/{keyDouble}/{keyFloat}/{keyBoolean}/{keyInstant}/{keyLocalDate}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2555,6 +2670,7 @@
 					},
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2565,6 +2681,7 @@
 					},
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2575,6 +2692,7 @@
 					},
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2585,6 +2703,7 @@
 					},
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2595,6 +2714,7 @@
 					},
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2605,6 +2725,7 @@
 					},
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2615,6 +2736,7 @@
 					},
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -2627,6 +2749,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -2907,6 +3030,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3184,6 +3308,7 @@
 					},
 					{
 						"verb": "PATCH",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3461,6 +3586,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3750,9 +3876,11 @@
 		"urls": [
 			{
 				"url": "/finalProperties/{id}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -3765,6 +3893,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -3807,6 +3936,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3846,6 +3976,7 @@
 					},
 					{
 						"verb": "PATCH",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3885,6 +4016,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -3926,10 +4058,12 @@
 			},
 			{
 				"url": "/finalProperties",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria": null,
@@ -3940,6 +4074,7 @@
 					},
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -3968,10 +4103,12 @@
 		"urls": [
 			{
 				"url": "/ownedNaturalOneToManySource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -3987,9 +4124,11 @@
 			},
 			{
 				"url": "/ownedNaturalOneToManySource/{key}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4002,6 +4141,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -4056,10 +4196,12 @@
 		"urls": [
 			{
 				"url": "/ownedSyntheticOneToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -4075,9 +4217,11 @@
 			},
 			{
 				"url": "/ownedSyntheticOneToOneSource/{id}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4090,6 +4234,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -4134,9 +4279,11 @@
 			},
 			{
 				"url": "/ownedSyntheticOneToOneSource/search-by-target-value",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "query",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4149,6 +4296,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4214,9 +4362,11 @@
 		"urls": [
 			{
 				"url": "/versionedOwnedSource/{key}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4229,6 +4379,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -4271,6 +4422,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4322,10 +4474,12 @@
 		"urls": [
 			{
 				"url": "/compositeKeyReferenceSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "POST",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -4341,9 +4495,11 @@
 			},
 			{
 				"url": "/compositeKeyReferenceSource/{key}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4356,6 +4512,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -4410,9 +4567,11 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalManyToOneSource/{key}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4425,6 +4584,7 @@
 				"services": [
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4476,9 +4636,11 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalOptionalManyToOneSource/{key}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4491,6 +4653,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -4533,6 +4696,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4584,9 +4748,11 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalOneToManyTarget/{key}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4599,6 +4765,7 @@
 				"services": [
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4650,9 +4817,11 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalSelfOneToManyNode/{key}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4665,6 +4834,7 @@
 				"services": [
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4716,9 +4886,11 @@
 		"urls": [
 			{
 				"url": "/unownedSyntheticOneToManyTarget/{id}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4731,6 +4903,7 @@
 				"services": [
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4782,9 +4955,11 @@
 		"urls": [
 			{
 				"url": "/unownedSyntheticSelfOneToManyNode/{id}",
+				"ordinal": 0,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -4797,6 +4972,7 @@
 				"services": [
 					{
 						"verb": "DELETE",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -4848,10 +5024,12 @@
 		"urls": [
 			{
 				"url": "/filteredSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4880,10 +5058,12 @@
 		"urls": [
 			{
 				"url": "/sharedKeySource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{

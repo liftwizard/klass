@@ -8,10 +8,12 @@
 	"urls": [
 		{
 			"url": "/propertiesOptional/literals",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{
@@ -176,10 +178,12 @@
 		},
 		{
 			"url": "/propertiesOptional",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "POST",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -195,9 +199,11 @@
 		},
 		{
 			"url": "/propertiesOptional/{propertiesOptionalId}",
+			"ordinal": 0,
 			"parameters": [
 				{
 					"type": "path",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -210,6 +216,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -252,6 +259,7 @@
 				},
 				{
 					"verb": "PUT",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -291,6 +299,7 @@
 				},
 				{
 					"verb": "PATCH",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -330,6 +339,7 @@
 				},
 				{
 					"verb": "DELETE",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":

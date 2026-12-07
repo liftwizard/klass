@@ -76,6 +76,7 @@ projection InterfaceProjection on Interface
 
 projection ClassifierInterfaceMappingProjection on ClassifierInterfaceMapping
 {
+    ordinal: "ClassifierInterfaceMapping ordinal",
     superInterface: {
         name: "NamedElement name",
     },
@@ -406,6 +407,7 @@ projection ParameterizedPropertyProjection on ParameterizedProperty
 projection AssociationEndOrderByProjection on AssociationEndOrderBy
 {
     orderByDirection: "AssociationEndOrderBy orderByDirection",
+    ordinal: "AssociationEndOrderBy ordinal",
     thisMemberReferencePath: {
         id: "ExpressionValue id",
     },
@@ -534,6 +536,7 @@ projection ServiceGroupProjection on ServiceGroup
 projection UrlProjection on Url
 {
     url: "Url url",
+    ordinal: "Url ordinal",
     parameters: UrlParameterProjection,
     services: ServiceProjection,
 }
@@ -541,6 +544,7 @@ projection UrlProjection on Url
 projection UrlParameterProjection on UrlParameter
 {
     type: "UrlParameter type",
+    ordinal: "UrlParameter ordinal",
     parameter: ParameterProjection,
 }
 
@@ -548,6 +552,7 @@ projection ServiceProjection on Service
 {
     verb: "Service verb",
     serviceMultiplicity: "Service serviceMultiplicity",
+    ordinal: "Service ordinal",
     projection: {
         name: "NamedElement name",
     },
