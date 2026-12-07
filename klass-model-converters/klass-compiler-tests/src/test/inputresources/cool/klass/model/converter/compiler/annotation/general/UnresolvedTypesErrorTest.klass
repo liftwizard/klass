@@ -173,3 +173,16 @@ service UnresolvedClassResource on UnresolvedClass
             orderBy     : this.irrelevantProperty;
         }
 }
+
+projection ProjectionWithUnresolvedQualifiers on Parent
+{
+    // TODO: Report that each qualifier names a missing class, instead of duplicate members, nothing, or a missing member of Parent.
+    FirstUnresolvedSubclass.value : "Value",
+    SecondUnresolvedSubclass.value: "Value",
+    ThirdUnresolvedSubclass.other : "Other",
+    FourthUnresolvedSubclass.otherEnd:
+    {
+        key: "Key",
+    },
+    FifthUnresolvedSubclass.otherReference: ParentProjection2,
+}
