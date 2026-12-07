@@ -752,6 +752,10 @@
             <column name="PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
+
+            <column name="HEADER_TEXT" type="varchar(8192)">
+                <constraints nullable="false" />
+            </column>
         </createTable>
     </changeSet>
 

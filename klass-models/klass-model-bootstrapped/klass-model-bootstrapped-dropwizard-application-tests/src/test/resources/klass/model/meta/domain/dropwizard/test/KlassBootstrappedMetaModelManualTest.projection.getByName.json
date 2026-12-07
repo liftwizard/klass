@@ -9,6 +9,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"children": [],
+				"headerText": "NamedElement name",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -22,6 +23,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"children": [],
+				"headerText": "PackageableElement packageName",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -35,6 +37,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "abstractClass",
 				"children": [],
+				"headerText": "Klass abstractClass",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -103,6 +106,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
@@ -130,6 +134,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":

@@ -991,6 +991,22 @@
 				}
 			},
 			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "headerText",
+				"parent":
+				{
+					"name": "ProjectionElementProjection"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ProjectionDataTypeProperty"
+					},
+					"name": "headerText"
+				}
+			},
+			{
 				"__typename": "ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":

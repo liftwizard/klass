@@ -9,6 +9,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"children": [],
+				"headerText": "ProjectionElement name",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -43,6 +44,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
@@ -74,6 +76,7 @@
 								"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 								"name": "name",
 								"children": [],
+								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
 									"owningClassifier":
@@ -97,6 +100,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
@@ -124,6 +128,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
@@ -144,6 +149,20 @@
 				}
 			},
 			{
+				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+				"name": "headerText",
+				"children": [],
+				"headerText": "ProjectionDataTypeProperty headerText",
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ProjectionDataTypeProperty"
+					},
+					"name": "headerText"
+				}
+			},
+			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"children": [
@@ -155,6 +174,7 @@
 								"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 								"name": "name",
 								"children": [],
+								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
 									"owningClassifier":
@@ -178,6 +198,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":

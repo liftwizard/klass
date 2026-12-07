@@ -9,6 +9,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "key",
 				"children": [],
+				"headerText": "key",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -22,6 +23,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "value",
 				"children": [],
+				"headerText": "value",
 				"dataTypeProperty":
 				{
 					"owningClassifier":

@@ -2606,6 +2606,20 @@
 				"primitiveType": "String",
 				"minValidation": null,
 				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "headerText",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation":
+				{
+					"number": 8192
+				},
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
 			}
 		],
 		"abstractClass": false,
