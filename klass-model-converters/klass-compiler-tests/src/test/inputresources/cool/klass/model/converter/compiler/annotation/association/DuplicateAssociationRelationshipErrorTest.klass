@@ -1,0 +1,80 @@
+package dummy
+
+class Source
+{
+    id             : Long key;
+    primaryTargetId: Long?;
+    otherTargetId  : Long?;
+}
+
+class Target
+{
+    id: Long key;
+}
+
+class OtherTarget
+{
+    id: Long key;
+}
+
+association SourceHasTarget
+{
+    sources: Source[0..*];
+    target : Target[0..1];
+
+    relationship this.primaryTargetId == Target.id
+}
+
+association SourceHasDuplicateTarget
+{
+    duplicateSources: Source[0..*];
+    duplicateTarget : Target[0..1];
+
+    relationship this.primaryTargetId == Target.id
+}
+
+association SourceHasReversedDuplicateTarget
+{
+    reversedSources: Source[0..*];
+    reversedTarget : Target[0..1];
+
+    relationship Target.id == this.primaryTargetId
+}
+
+association SourceHasOtherTarget
+{
+    otherSources: Source[0..*];
+    otherTarget : Target[0..1];
+
+    relationship this.otherTargetId == Target.id
+}
+
+association SourceHasOtherTargetClass
+{
+    sourcesOfOtherTargetClass: Source[0..*];
+    otherTargetClass         : OtherTarget[0..1];
+
+    relationship this.primaryTargetId == OtherTarget.id
+}
+
+class Node
+{
+    id      : Long key;
+    parentId: Long?;
+}
+
+association NodeHasChildren
+{
+    parent  : Node[0..1];
+    children: Node[0..*];
+
+    relationship this.id == Node.parentId
+}
+
+association NodeHasDuplicateChildren
+{
+    duplicateParent  : Node[0..1];
+    duplicateChildren: Node[0..*];
+
+    relationship this.id == Node.parentId
+}
