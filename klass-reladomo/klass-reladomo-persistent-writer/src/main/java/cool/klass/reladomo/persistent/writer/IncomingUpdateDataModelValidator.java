@@ -323,6 +323,12 @@ public class IncomingUpdateDataModelValidator
 			return;
 		}
 
+		if (associationEnd.ownsLinks())
+		{
+			this.handleLinks(associationEnd);
+			return;
+		}
+
 		if (associationEnd.isOwned())
 		{
 			this.handleOwnedAssociationEnd(associationEnd);
@@ -788,6 +794,98 @@ public class IncomingUpdateDataModelValidator
 				this.contextStack.pop();
 			}
 		}
+	}
+
+	/**
+	 * Validates the array of references on the end of a many-to-many association that owns the links.
+	 * The array decides which links exist, so a reference may name any existing instance, linked or not.
+	 */
+	private void handleLinks(@Nonnull AssociationEnd associationEnd)
+	{
+		JsonNode incomingLinks = this.objectNode.path(associationEnd.getName());
+
+		// RequiredPropertiesValidator reports a missing array on replace, and on patch it leaves the links unchanged
+		if (incomingLinks.isMissingNode() || incomingLinks.isNull())
+		{
+			return;
+		}
+
+		if (!(incomingLinks instanceof ArrayNode))
+		{
+			this.contextStack.push(associationEnd.getName());
+			throw new AssertionError(this.getJsonTypeError("array", incomingLinks));
+		}
+
+		Bag<ImmutableList<Object>> incomingKeyCounts = Lists.immutable
+			.withAll(incomingLinks)
+			.collect((incomingLink) -> this.getKeysFromJsonNode(incomingLink, associationEnd, this.objectNode))
+			.toBag();
+
+		for (var index = 0; index < incomingLinks.size(); index++)
+		{
+			String contextString = String.format("%s[%d]", associationEnd.getName(), index);
+			this.contextStack.push(contextString);
+
+			try
+			{
+				this.handleLink(associationEnd, incomingLinks.path(index), incomingKeyCounts);
+			}
+			finally
+			{
+				this.contextStack.pop();
+			}
+		}
+	}
+
+	private void handleLink(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode incomingLink,
+		@Nonnull Bag<ImmutableList<Object>> incomingKeyCounts
+	)
+	{
+		if (!(incomingLink instanceof ObjectNode incomingLinkObjectNode))
+		{
+			throw new AssertionError(this.getJsonTypeError("object", incomingLink));
+		}
+
+		ImmutableList<Object> keys = this.getKeysFromJsonNode(incomingLink, associationEnd, this.objectNode);
+		if (keys.contains(null))
+		{
+			this.reportMissingKeys(associationEnd, keys);
+			return;
+		}
+
+		if (incomingKeyCounts.occurrencesOf(keys) > 1)
+		{
+			this.reportDuplicateKeys(associationEnd, keys);
+			return;
+		}
+
+		MutableOrderedMap<DataTypeProperty, Object> keysByProperty = OrderedMapAdapter.adapt(new LinkedHashMap<>());
+		associationEnd
+			.getType()
+			.getKeyProperties()
+			.forEachWithIndex((keyProperty, index) -> keysByProperty.put(keyProperty, keys.get(index)));
+
+		Object targetPersistentInstance = this.dataStore.findByKey(associationEnd.getType(), keysByProperty);
+		if (targetPersistentInstance == null)
+		{
+			String keysString = keysByProperty
+				.keyValuesView()
+				.collect((keyValue) -> keyValue.getOne().getName() + ": " + keyValue.getTwo())
+				.makeString("{", ", ", "}");
+
+			String error = String.format(
+				"Error at '%s'. Could not find existing persistent instance for association end '%s' with key %s.",
+				this.getContextString(),
+				associationEnd,
+				keysString
+			);
+			this.errors.add(error);
+			return;
+		}
+
+		this.handleAssociationEnd(associationEnd, incomingLinkObjectNode, targetPersistentInstance);
 	}
 
 	@Nonnull

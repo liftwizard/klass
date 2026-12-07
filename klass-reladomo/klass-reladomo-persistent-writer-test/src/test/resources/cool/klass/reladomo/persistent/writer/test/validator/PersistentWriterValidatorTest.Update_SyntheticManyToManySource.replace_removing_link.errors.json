@@ -1,3 +1,1 @@
-[
-	"Error at SyntheticManyToManySource.targets. Expected every existing child of unowned association end 'SyntheticManyToManySource.targets: SyntheticManyToManyTarget[1..*]' but the child with key [2] was missing."
-]
+[]

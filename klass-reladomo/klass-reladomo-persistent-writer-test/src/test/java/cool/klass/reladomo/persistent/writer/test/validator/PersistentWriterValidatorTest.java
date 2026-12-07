@@ -363,11 +363,8 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: An added link is reported as a missing existing child
 		this.validate(updateNaturalManyToManySource, "replace_adding_link");
-		// TODO: A removed link is reported as an omitted existing child
 		this.validate(updateNaturalManyToManySource, "replace_removing_link");
-		// TODO: Removed links are reported as omitted existing children
 		this.validate(updateNaturalManyToManySource, "replace_with_no_links");
 		this.validate(updateNaturalManyToManySource, "replace_without_links");
 		this.validate(updateNaturalManyToManySource, "replace_with_null_links");
@@ -382,7 +379,6 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(patchNaturalManyToManySource, "patch_without_links");
 		this.validate(patchNaturalManyToManySource, "patch_with_null_links");
-		// TODO: Removed links are reported as omitted existing children
 		this.validate(patchNaturalManyToManySource, "patch_with_no_links");
 
 		ValidationCase createSyntheticManyToManySource = this.createCase(
@@ -400,9 +396,7 @@ class PersistentWriterValidatorTest
 			"SyntheticManyToManySource",
 			"id"
 		);
-		// TODO: An added link is reported as a missing existing child
 		this.validate(updateSyntheticManyToManySource, "replace_adding_link");
-		// TODO: A removed link is reported as an omitted existing child
 		this.validate(updateSyntheticManyToManySource, "replace_removing_link");
 		this.validate(updateSyntheticManyToManySource, "replace_keyless_link");
 		this.validate(updateSyntheticManyToManySource, "replace_with_no_links");
