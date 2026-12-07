@@ -126,6 +126,37 @@ class CoverageExampleApplicationTest
 		this.syntheticManyToManySourcePatchNoTargets();
 		this.syntheticManyToManySourcePatch();
 		this.manyToManySelfPut();
+		this.manyToManyDelete();
+	}
+
+	private void manyToManyDelete()
+	{
+		// Deleting a non-temporal object that still has links fails on the mapping table's foreign key
+		Response naturalResponse = this.delete(
+			"naturalManyToManySource.delete",
+			"naturalManyToManySource/NaturalManyToManySource key 1 ☝"
+		);
+		this.assertResponseStatus(naturalResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertUrlReturns("naturalManyToManyTarget.getAfterDelete", "naturalManyToManyTarget");
+
+		Response selfResponse = this.delete("manyToManySelf.delete", "manyToManySelf/ManyToManySelf key 2 ✌");
+		this.assertResponseStatus(selfResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertUrlReturns("manyToManySelf.getAfterDelete", "manyToManySelf");
+
+		// Terminating a systemTemporal object succeeds, but its links stay current
+		Response syntheticResponse = this.delete("syntheticManyToManySource.delete", "syntheticManyToManySource/2");
+		this.assertEmptyResponse(Status.NO_CONTENT, syntheticResponse);
+		this.assertUrlReturns("syntheticManyToManyTarget.getAfterDelete", "syntheticManyToManyTarget");
+	}
+
+	private Response delete(String testName, String path)
+	{
+		return this.getClient(testName)
+			.target("http://localhost:{port}/api/" + path)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation User userId 1")
+			.delete();
 	}
 
 	private void naturalManyToManySourcePost()

@@ -1,0 +1,42 @@
+[
+	{
+		"key": "ManyToManySelf key 1 ☝",
+		"value": "ManyToManySelf value 1 ☝",
+		"managers": [
+			{
+				"key": "ManyToManySelf key 2 ✌",
+				"value": "ManyToManySelf value 2 ✌"
+			},
+			{
+				"key": "ManyToManySelf key 1 ☝",
+				"value": "ManyToManySelf value 1 ☝"
+			}
+		],
+		"reports": [
+			{
+				"key": "ManyToManySelf key 1 ☝",
+				"value": "ManyToManySelf value 1 ☝"
+			}
+		]
+	},
+	{
+		"key": "ManyToManySelf key 2 ✌",
+		"value": "ManyToManySelf value 2 ✌",
+		"managers": [
+			{
+				"key": "ManyToManySelf key 2 ✌",
+				"value": "ManyToManySelf value 2 ✌"
+			}
+		],
+		"reports": [
+			{
+				"key": "ManyToManySelf key 2 ✌",
+				"value": "ManyToManySelf value 2 ✌"
+			},
+			{
+				"key": "ManyToManySelf key 1 ☝",
+				"value": "ManyToManySelf value 1 ☝"
+			}
+		]
+	}
+]
