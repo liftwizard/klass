@@ -1,3 +1,1 @@
-[
-	"Error at SyntheticManyToManySource. Expected value for required property 'SyntheticManyToManySource.targets: SyntheticManyToManyTarget[1..*]' but value was missing."
-]
+[]

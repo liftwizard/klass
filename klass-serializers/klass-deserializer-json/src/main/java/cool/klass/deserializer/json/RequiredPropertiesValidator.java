@@ -458,6 +458,10 @@ public class RequiredPropertiesValidator
 		{
 			this.handleIfPresent(associationEnd, "unowned many-to-many");
 		}
+		else if (associationEnd.ownsLinks())
+		{
+			this.handleLinksAssociationEnd(associationEnd);
+		}
 		else if (associationEnd.isOwned())
 		{
 			this.handleOwnedAssociationEnd(associationEnd);
@@ -570,6 +574,53 @@ public class RequiredPropertiesValidator
 		{
 			this.handleToManyOutsideProjection(associationEnd, jsonNode);
 		}
+	}
+
+	/**
+	 * Validates the array of links on the end of a many-to-many association that owns the links.
+	 * Create and replace require the array, patch leaves the links unchanged when the array is missing or null, and a required end rejects an empty array.
+	 */
+	protected void handleLinksAssociationEnd(@Nonnull AssociationEnd associationEnd)
+	{
+		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION)
+		{
+			this.handleAssociationEndOutsideProjection(associationEnd);
+			return;
+		}
+
+		JsonNode jsonNode = this.objectNode.path(associationEnd.getName());
+
+		if (jsonNode.isMissingNode() || jsonNode.isNull())
+		{
+			if (this.operationMode == OperationMode.CREATE || this.operationMode == OperationMode.REPLACE)
+			{
+				String error = String.format(
+					"Expected an array of links for owned many-to-many association end '%s.%s: %s[%s]' but value was %s.",
+					associationEnd.getOwningClassifier().getName(),
+					associationEnd.getName(),
+					associationEnd.getType(),
+					associationEnd.getMultiplicity().getPrettyName(),
+					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
+				);
+				this.contextStack.addError(error);
+			}
+			return;
+		}
+
+		if (jsonNode instanceof ArrayNode && jsonNode.isEmpty() && associationEnd.getMultiplicity().isRequired())
+		{
+			String error = String.format(
+				"Expected at least one link for association end '%s.%s: %s[%s]' but value was an empty array.",
+				associationEnd.getOwningClassifier().getName(),
+				associationEnd.getName(),
+				associationEnd.getType(),
+				associationEnd.getMultiplicity().getPrettyName()
+			);
+			this.contextStack.addError(error);
+			return;
+		}
+
+		this.handleToManyOutsideProjection(associationEnd, jsonNode);
 	}
 
 	protected void handleToOneOutsideProjection(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)

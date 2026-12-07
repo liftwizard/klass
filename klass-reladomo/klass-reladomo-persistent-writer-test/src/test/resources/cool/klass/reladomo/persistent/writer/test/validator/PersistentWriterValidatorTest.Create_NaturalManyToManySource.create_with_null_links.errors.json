@@ -1,1 +1,3 @@
-[]
+[
+	"Error at NaturalManyToManySource. Expected an array of links for owned many-to-many association end 'NaturalManyToManySource.targets: NaturalManyToManyTarget[0..*]' but value was null."
+]
