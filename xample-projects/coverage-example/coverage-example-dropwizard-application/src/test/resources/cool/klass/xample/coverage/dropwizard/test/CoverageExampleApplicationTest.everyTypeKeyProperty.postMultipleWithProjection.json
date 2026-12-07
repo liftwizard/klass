@@ -3,7 +3,7 @@
 	{
 		"multiplicity": "1..*",
 		"projection": "cool.klass.xample.coverage.EveryTypeKeyPropertyProjection",
-		"transactionTimestamp": "2001-04-03T23:59:59Z"
+		"transactionTimestamp": "2001-04-05T23:59:59Z"
 	},
 	"_data": [
 		{

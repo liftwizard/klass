@@ -499,6 +499,15 @@ projection SyntheticManyToManyTargetProjection on SyntheticManyToManyTarget
     value: "SyntheticManyToManyTarget value",
 }
 
+projection ManyToManySelfProjection on ManyToManySelf
+{
+    key: "ManyToManySelf key",
+    value: "ManyToManySelf value",
+    reports: {
+        key: "ManyToManySelf key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

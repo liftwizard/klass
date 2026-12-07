@@ -160,6 +160,18 @@
 				"id": 2,
 				"sources": []
 			}
+		],
+		"manyToManySelves": [
+			{
+				"key": "ManyToManySelf key 1 ☝",
+				"managers": [],
+				"reports": []
+			},
+			{
+				"key": "ManyToManySelf key 2 ✌",
+				"managers": [],
+				"reports": []
+			}
 		]
 	}
 }

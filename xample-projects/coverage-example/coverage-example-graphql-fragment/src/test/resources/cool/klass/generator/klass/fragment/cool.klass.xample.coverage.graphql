@@ -599,6 +599,16 @@ fragment SyntheticManyToManyTargetFragment on SyntheticManyToManyTarget
 	value
 }
 
+fragment ManyToManySelfFragment on ManyToManySelf
+{
+	key
+	value
+	reports
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

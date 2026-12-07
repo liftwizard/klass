@@ -759,3 +759,21 @@ service SyntheticManyToManyTargetResource on SyntheticManyToManyTarget
             projection  : SyntheticManyToManyTargetProjection;
         }
 }
+
+service ManyToManySelfResource on ManyToManySelf
+{
+    /manyToManySelf/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : ManyToManySelfProjection;
+        }
+    /manyToManySelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ManyToManySelfProjection;
+        }
+}

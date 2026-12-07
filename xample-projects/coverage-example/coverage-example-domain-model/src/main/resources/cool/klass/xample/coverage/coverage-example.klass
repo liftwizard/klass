@@ -1494,3 +1494,72 @@ service SyntheticManyToManyTargetResource on SyntheticManyToManyTarget
             criteria    : this.id == id;
         }
 }
+
+class ManyToManySelf
+{
+    key: String key;
+    value: String;
+}
+
+// A many-to-many association from a class to itself. The end names keep the mapping table's columns apart.
+association ManagersHaveReports
+{
+    managers: ManyToManySelf[0..*]
+        orderBy: this.key descending;
+    reports: ManyToManySelf[0..*] owned
+        orderBy: this.key descending;
+}
+
+projection ManyToManySelfProjection on ManyToManySelf
+{
+    key     : "ManyToManySelf key",
+    value   : "ManyToManySelf value",
+    managers:
+    {
+        key  : "ManyToManySelf key",
+        value: "ManyToManySelf value",
+    },
+    reports :
+    {
+        key  : "ManyToManySelf key",
+        value: "ManyToManySelf value",
+    },
+}
+
+service ManyToManySelfResource on ManyToManySelf
+{
+    /manyToManySelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ManyToManySelfProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : ManyToManySelfProjection;
+        }
+    /manyToManySelf/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : ManyToManySelfProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
