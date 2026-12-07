@@ -1,0 +1,14 @@
+{
+	"name": "EscapedPrettyName",
+	"packageName": "cool.klass.xample.coverage",
+	"enumerationLiterals": [
+		{
+			"name": "QUOTE_AND_BACKSLASH",
+			"prettyName": "quote \\\" backslash \\\\"
+		},
+		{
+			"name": "UNICODE_ESCAPE",
+			"prettyName": "unicode \\u00E9"
+		}
+	]
+}

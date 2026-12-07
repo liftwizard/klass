@@ -117,6 +117,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
 		this.assertUrlReturns("operatorFilteredSource.get", "operatorFilteredSource");
+		this.assertMetaUrlReturns("metaModel.enumerationByName.EscapedPrettyName", "enumeration/EscapedPrettyName");
 		this.inheritedPropertiesFirstSubclassWrites();
 	}
 
