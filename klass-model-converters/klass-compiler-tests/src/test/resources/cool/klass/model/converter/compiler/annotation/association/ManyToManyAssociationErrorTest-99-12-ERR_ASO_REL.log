@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
+[31mError: Association 'PlayerTeam' has no relationship[m
+
+At (ManyToManyAssociationErrorTest.klass:99:13)
+
+[39m  1║ [35mpackage [39mdummy
+[39m 99║ [35massociation [39mPlayerTeam
+[39m   ║ [31m            ^^^^^^^^^^
+[39m100║ [36m{
+[39m103║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:99:13[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m99[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════

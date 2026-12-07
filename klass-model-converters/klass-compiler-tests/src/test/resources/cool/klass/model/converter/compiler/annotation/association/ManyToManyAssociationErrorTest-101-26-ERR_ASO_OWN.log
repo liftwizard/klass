@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_ASO_OWN[m ════════════════════════════════════════
+[31mError: Both association ends are owned in 'PlayerTeam'. At most one end may be owned.[m
+
+At (ManyToManyAssociationErrorTest.klass:101:27)
+
+[39m  1║ [35mpackage [39mdummy
+[39m 99║ [35massociation [39mPlayerTeam
+[39m100║ [36m{
+[39m101║     [39mplayers[36m: [39mPlayer[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
+[39m   ║ [31m                          ^^^^^
+[39m102║     [39mteams  [36m: [39mTeam[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
+[39m   ║ [31m                        ^^^^^
+[39m103║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:101:27[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m101[m
+[36mCharacter: [m27
+═════════════════════════════════════════════════════════════════════════════════════════════
