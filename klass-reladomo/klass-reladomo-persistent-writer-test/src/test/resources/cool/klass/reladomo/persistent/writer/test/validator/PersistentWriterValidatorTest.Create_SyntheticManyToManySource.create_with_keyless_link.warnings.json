@@ -1,0 +1,3 @@
+[
+	"Warning at SyntheticManyToManySource.targets[0].value. Didn't expect to receive value for outside projection property 'SyntheticManyToManyTarget.value: String' but value was string: \"target value 1\"."
+]

@@ -1,0 +1,3 @@
+[
+	"Error at NaturalManyToManySource.targets[2]. Expected an existing child for unowned association end 'NaturalManyToManySource.targets: NaturalManyToManyTarget[0..*]' with key [parent 1, target 3]."
+]

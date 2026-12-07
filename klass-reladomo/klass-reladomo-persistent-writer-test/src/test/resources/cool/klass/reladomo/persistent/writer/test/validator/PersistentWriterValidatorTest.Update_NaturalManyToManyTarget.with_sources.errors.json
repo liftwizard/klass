@@ -1,0 +1,4 @@
+[
+	"Error at NaturalManyToManyTarget.sources. Expected every existing child of unowned association end 'NaturalManyToManyTarget.sources: NaturalManyToManySource[0..*]' but the child with key [source 1] was missing.",
+	"Error at NaturalManyToManyTarget.sources[0]. Expected an existing child for unowned association end 'NaturalManyToManyTarget.sources: NaturalManyToManySource[0..*]' with key [source 2]."
+]
