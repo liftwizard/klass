@@ -242,25 +242,15 @@ public class AntlrAssociation
 			return;
 		}
 
+		if (this.isManyToMany())
+		{
+			this.reportManyToManyErrors(compilerAnnotationHolder);
+			return;
+		}
+
 		if (this.getSourceEnd().isOwned() && this.getTargetEnd().isOwned())
 		{
-			String message = String.format(
-				"Both association ends are owned in '%s'. At most one end may be owned.",
-				this.getName()
-			);
-			AntlrModifier sourceOwnedModifier = this.getSourceEnd().getModifiers().detect(AntlrModifier::isOwned);
-			AntlrModifier targetOwnedModifier = this.getTargetEnd().getModifiers().detect(AntlrModifier::isOwned);
-
-			compilerAnnotationHolder.add(
-				"ERR_ASO_OWN",
-				message,
-				this,
-				Lists.immutable
-					.<IAntlrElement>with(this.getTargetEnd())
-					.newWithAll(this.getSourceEnd().getSurroundingElements())
-					.distinct(),
-				Lists.immutable.with(sourceOwnedModifier.getElementContext(), targetOwnedModifier.getElementContext())
-			);
+			this.reportBothEndsOwned(compilerAnnotationHolder);
 		}
 		else if (this.getSourceEnd().isToMany() && this.getTargetEnd().isToOne() && this.getTargetEnd().isOwned())
 		{
@@ -325,6 +315,73 @@ public class AntlrAssociation
 			);
 		}
 
+		if (this.reportEndTypeErrors(compilerAnnotationHolder))
+		{
+			return;
+		}
+
+		if (this.relationship == null)
+		{
+			this.reportMissingRelationship(compilerAnnotationHolder);
+		}
+		else
+		{
+			this.relationship.reportErrors(compilerAnnotationHolder);
+		}
+	}
+
+	private void reportManyToManyErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.getSourceEnd().isOwned() && this.getTargetEnd().isOwned())
+		{
+			this.reportBothEndsOwned(compilerAnnotationHolder);
+		}
+
+		if (this.reportEndTypeErrors(compilerAnnotationHolder))
+		{
+			return;
+		}
+
+		if (this.relationship == null)
+		{
+			this.reportMissingRelationship(compilerAnnotationHolder);
+		}
+		else
+		{
+			String message = String.format(
+				"Association '%s' has two to-many ends, so it is a many-to-many association and must not declare a relationship. Its mapping table and foreign keys are inferred from the association name and the association end names.",
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_MTM_REL", message, this.relationship);
+		}
+	}
+
+	private void reportBothEndsOwned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format(
+			"Both association ends are owned in '%s'. At most one end may be owned.",
+			this.getName()
+		);
+		AntlrModifier sourceOwnedModifier = this.getSourceEnd().getModifiers().detect(AntlrModifier::isOwned);
+		AntlrModifier targetOwnedModifier = this.getTargetEnd().getModifiers().detect(AntlrModifier::isOwned);
+
+		compilerAnnotationHolder.add(
+			"ERR_ASO_OWN",
+			message,
+			this,
+			Lists.immutable
+				.<IAntlrElement>with(this.getTargetEnd())
+				.newWithAll(this.getSourceEnd().getSurroundingElements())
+				.distinct(),
+			Lists.immutable.with(sourceOwnedModifier.getElementContext(), targetOwnedModifier.getElementContext())
+		);
+	}
+
+	/**
+	 * Reports end types that are not found, and returns whether either end type is not found or ambiguous.
+	 */
+	private boolean reportEndTypeErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
 		if (
 			this.getSourceEnd().getType() == AntlrClass.NOT_FOUND ||
 			this.getTargetEnd().getType() == AntlrClass.NOT_FOUND
@@ -332,27 +389,19 @@ public class AntlrAssociation
 		{
 			this.getSourceEnd().reportTypeNotFound(compilerAnnotationHolder);
 			this.getTargetEnd().reportTypeNotFound(compilerAnnotationHolder);
-
-			return;
+			return true;
 		}
 
-		if (
+		return (
 			this.getSourceEnd().getType() == AntlrClass.AMBIGUOUS ||
 			this.getTargetEnd().getType() == AntlrClass.AMBIGUOUS
-		)
-		{
-			return;
-		}
+		);
+	}
 
-		if (this.relationship == null)
-		{
-			String message = String.format("Association '%s' has no relationship", this.getName());
-			compilerAnnotationHolder.add("ERR_ASO_REL", message, this);
-		}
-		else
-		{
-			this.relationship.reportErrors(compilerAnnotationHolder);
-		}
+	private void reportMissingRelationship(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format("Association '%s' has no relationship", this.getName());
+		compilerAnnotationHolder.add("ERR_ASO_REL", message, this);
 	}
 
 	public AntlrRelationship getRelationship()
