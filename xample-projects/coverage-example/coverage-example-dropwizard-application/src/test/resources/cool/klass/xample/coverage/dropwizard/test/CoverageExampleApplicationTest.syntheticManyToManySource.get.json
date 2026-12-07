@@ -6,7 +6,16 @@
 		{
 			"number": 1
 		},
-		"targets": []
+		"targets": [
+			{
+				"id": 2,
+				"value": "SyntheticManyToManyTarget value 2 ✌"
+			},
+			{
+				"id": 1,
+				"value": "SyntheticManyToManyTarget value 1 ☝"
+			}
+		]
 	},
 	{
 		"id": 2,
@@ -15,6 +24,15 @@
 		{
 			"number": 1
 		},
-		"targets": []
+		"targets": [
+			{
+				"id": 2,
+				"value": "SyntheticManyToManyTarget value 2 ✌"
+			},
+			{
+				"id": 1,
+				"value": "SyntheticManyToManyTarget value 1 ☝"
+			}
+		]
 	}
 ]
