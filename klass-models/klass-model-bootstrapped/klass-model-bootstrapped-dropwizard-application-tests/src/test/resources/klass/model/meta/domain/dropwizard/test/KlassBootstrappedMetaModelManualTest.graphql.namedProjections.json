@@ -31,7 +31,7 @@
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
 				{
-					"id": 28
+					"id": 29
 				}
 			},
 			{
@@ -63,7 +63,7 @@
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
 				{
-					"id": 27
+					"id": 28
 				}
 			},
 			{
@@ -112,6 +112,14 @@
 				"rootProjection":
 				{
 					"id": 19
+				}
+			},
+			{
+				"name": "LiteralListElementProjection",
+				"packageName": "klass.model.meta.domain",
+				"rootProjection":
+				{
+					"id": 27
 				}
 			},
 			{

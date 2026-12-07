@@ -77,6 +77,8 @@ import klass.model.meta.domain.FloatingPointLiteralList;
 import klass.model.meta.domain.IntegerLiteralList;
 import klass.model.meta.domain.InterfaceList;
 import klass.model.meta.domain.KlassList;
+import klass.model.meta.domain.LiteralListElementList;
+import klass.model.meta.domain.LiteralListList;
 import klass.model.meta.domain.MaxLengthPropertyValidation;
 import klass.model.meta.domain.MaxLengthPropertyValidationList;
 import klass.model.meta.domain.MaxPropertyValidation;
@@ -255,6 +257,8 @@ public class KlassBootstrapWriter
 		new IntegerLiteralList(expressionValueVisitor2.getBootstrappedIntegerLiterals()).insertAll();
 		new FloatingPointLiteralList(expressionValueVisitor2.getBootstrappedFloatingPointLiterals()).insertAll();
 		new StringLiteralList(expressionValueVisitor2.getBootstrappedStringLiterals()).insertAll();
+		new LiteralListList(expressionValueVisitor2.getBootstrappedLiteralLists()).insertAll();
+		new LiteralListElementList(expressionValueVisitor2.getBootstrappedLiteralListElements()).insertAll();
 
 		var criteriaVisitor3 = new BootstrapCriteriaVisitor1();
 		allCriteria.each((criteria) -> criteria.visit(criteriaVisitor3));
