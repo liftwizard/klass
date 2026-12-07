@@ -16,6 +16,7 @@
 
 package cool.klass.xample.coverage.dropwizard.test;
 
+import javax.ws.rs.HttpMethod;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.Entity;
 import javax.ws.rs.core.MediaType;
@@ -44,6 +45,12 @@ class CoverageExampleApplicationTest
 
 	private static final String UNOWNED_NATURAL_MANY_TO_ONE_SOURCE_URL =
 		"http://localhost:{port}/api/unownedNaturalManyToOneSource/UnownedNaturalManyToOneSource key 1 ☝";
+
+	private static final String NATURAL_MANY_TO_MANY_SOURCE_PATH = "naturalManyToManySource/source key 3";
+
+	private static final String SYNTHETIC_MANY_TO_MANY_SOURCE_PATH = "syntheticManyToManySource/1";
+
+	private static final String MANY_TO_MANY_SELF_PATH = "manyToManySelf/ManyToManySelf key 1 ☝";
 
 	@RegisterExtension
 	final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
@@ -79,6 +86,11 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("propertiesRequired.getFirst", "propertiesRequired/1");
 		this.assertUrlReturns("propertiesRequired.getSecond", "propertiesRequired/2");
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
+		this.assertUrlReturns("naturalManyToManySource.get", "naturalManyToManySource");
+		this.assertUrlReturns("naturalManyToManyTarget.get", "naturalManyToManyTarget");
+		this.assertUrlReturns("syntheticManyToManySource.get", "syntheticManyToManySource");
+		this.assertUrlReturns("syntheticManyToManyTarget.get", "syntheticManyToManyTarget");
+		this.assertUrlReturns("manyToManySelf.get", "manyToManySelf");
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -94,6 +106,174 @@ class CoverageExampleApplicationTest
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
 		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals");
 		this.assertUrlReturns("filteredSource.get", "filteredSource");
+
+		this.naturalManyToManySourcePost();
+		this.naturalManyToManySourcePut();
+		this.naturalManyToManySourcePutWithoutTargets();
+		this.naturalManyToManySourcePutNoTargets();
+		this.manyToManySelfPutWithManagers();
+		this.syntheticManyToManySourcePut();
+		this.syntheticManyToManySourcePostNoTargets();
+		this.syntheticManyToManySourcePutNoTargets();
+		this.syntheticManyToManySourcePatchNoTargets();
+		this.syntheticManyToManySourcePatch();
+		this.manyToManySelfPut();
+		this.manyToManyDelete();
+	}
+
+	private void manyToManyDelete()
+	{
+		// Deleting a non-temporal object deletes its links
+		Response naturalResponse = this.delete(
+			"naturalManyToManySource.delete",
+			"naturalManyToManySource/NaturalManyToManySource key 1 ☝"
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, naturalResponse);
+		this.assertUrlReturns("naturalManyToManyTarget.getAfterDelete", "naturalManyToManyTarget");
+
+		Response selfResponse = this.delete("manyToManySelf.delete", "manyToManySelf/ManyToManySelf key 2 ✌");
+		this.assertEmptyResponse(Status.NO_CONTENT, selfResponse);
+		this.assertUrlReturns("manyToManySelf.getAfterDelete", "manyToManySelf");
+
+		// Terminating a systemTemporal object terminates its links
+		Response syntheticResponse = this.delete("syntheticManyToManySource.delete", "syntheticManyToManySource/2");
+		this.assertEmptyResponse(Status.NO_CONTENT, syntheticResponse);
+		this.assertUrlReturns("syntheticManyToManyTarget.getAfterDelete", "syntheticManyToManyTarget");
+	}
+
+	private Response delete(String testName, String path)
+	{
+		return this.getClient(testName)
+			.target("http://localhost:{port}/api/" + path)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation User userId 1")
+			.delete();
+	}
+
+	private void naturalManyToManySourcePost()
+	{
+		var testName = "naturalManyToManySource.post";
+		Response response = this.write(testName, "naturalManyToManySource", HttpMethod.POST);
+		this.assertResponse(testName, Status.CREATED, response);
+
+		this.assertUrlReturns("naturalManyToManySource.getAfterPost", NATURAL_MANY_TO_MANY_SOURCE_PATH);
+	}
+
+	private void naturalManyToManySourcePut()
+	{
+		// Replaces the link to target 1 with a link to target 2
+		Response response = this.write("naturalManyToManySource.put", NATURAL_MANY_TO_MANY_SOURCE_PATH, HttpMethod.PUT);
+		this.assertEmptyResponse(Status.NO_CONTENT, response);
+
+		this.assertUrlReturns("naturalManyToManySource.getAfterPut", NATURAL_MANY_TO_MANY_SOURCE_PATH);
+		this.assertUrlReturns("naturalManyToManyTarget.getAfterPut", "naturalManyToManyTarget");
+	}
+
+	private void naturalManyToManySourcePutWithoutTargets()
+	{
+		// A replace must say what the links are, so a missing owned array is rejected
+		var testName = "naturalManyToManySource.putWithoutTargets";
+		Response response = this.write(testName, NATURAL_MANY_TO_MANY_SOURCE_PATH, HttpMethod.PUT);
+		this.assertResponse(testName, Status.BAD_REQUEST, response);
+
+		this.assertUrlReturns("naturalManyToManySource.getAfterPutWithoutTargets", NATURAL_MANY_TO_MANY_SOURCE_PATH);
+	}
+
+	private void naturalManyToManySourcePutNoTargets()
+	{
+		// An empty owned array removes every link
+		Response response = this.write(
+			"naturalManyToManySource.putNoTargets",
+			NATURAL_MANY_TO_MANY_SOURCE_PATH,
+			HttpMethod.PUT
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, response);
+
+		this.assertUrlReturns("naturalManyToManySource.getAfterPutNoTargets", NATURAL_MANY_TO_MANY_SOURCE_PATH);
+		this.assertUrlReturns("naturalManyToManyTarget.getAfterPutNoTargets", "naturalManyToManyTarget");
+	}
+
+	private void manyToManySelfPutWithManagers()
+	{
+		// Links are written only through the owned end, so the unowned end is rejected and nothing changes
+		var testName = "manyToManySelf.putWithManagers";
+		Response response = this.write(testName, MANY_TO_MANY_SELF_PATH, HttpMethod.PUT);
+		this.assertResponse(testName, Status.BAD_REQUEST, response);
+
+		this.assertUrlReturns("manyToManySelf.getAfterPutWithManagers", "manyToManySelf");
+	}
+
+	private void syntheticManyToManySourcePut()
+	{
+		// Removes the link to target 1, which bumps the version; the terminated link is hidden from target 1
+		Response response = this.write(
+			"syntheticManyToManySource.put",
+			SYNTHETIC_MANY_TO_MANY_SOURCE_PATH,
+			HttpMethod.PUT
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, response);
+
+		this.assertUrlReturns("syntheticManyToManySource.getAfterPut", SYNTHETIC_MANY_TO_MANY_SOURCE_PATH);
+		this.assertUrlReturns("syntheticManyToManyTarget.getAfterPut", "syntheticManyToManyTarget");
+	}
+
+	private void syntheticManyToManySourcePostNoTargets()
+	{
+		// The owned end is [1..*], so an empty array is rejected
+		var testName = "syntheticManyToManySource.postNoTargets";
+		Response response = this.write(testName, "syntheticManyToManySource", HttpMethod.POST);
+		this.assertResponse(testName, Status.BAD_REQUEST, response);
+	}
+
+	private void syntheticManyToManySourcePutNoTargets()
+	{
+		var testName = "syntheticManyToManySource.putNoTargets";
+		Response response = this.write(testName, SYNTHETIC_MANY_TO_MANY_SOURCE_PATH, HttpMethod.PUT);
+		this.assertResponse(testName, Status.BAD_REQUEST, response);
+
+		this.assertUrlReturns("syntheticManyToManySource.getAfterPutNoTargets", SYNTHETIC_MANY_TO_MANY_SOURCE_PATH);
+	}
+
+	private void syntheticManyToManySourcePatchNoTargets()
+	{
+		var testName = "syntheticManyToManySource.patchNoTargets";
+		Response response = this.write(testName, SYNTHETIC_MANY_TO_MANY_SOURCE_PATH, HttpMethod.PATCH);
+		this.assertResponse(testName, Status.BAD_REQUEST, response);
+
+		this.assertUrlReturns("syntheticManyToManySource.getAfterPatchNoTargets", SYNTHETIC_MANY_TO_MANY_SOURCE_PATH);
+	}
+
+	private void syntheticManyToManySourcePatch()
+	{
+		// A patch without the owned array leaves the links unchanged, even though the end is [1..*]
+		Response response = this.write(
+			"syntheticManyToManySource.patch",
+			SYNTHETIC_MANY_TO_MANY_SOURCE_PATH,
+			HttpMethod.PATCH
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, response);
+
+		this.assertUrlReturns("syntheticManyToManySource.getAfterPatch", SYNTHETIC_MANY_TO_MANY_SOURCE_PATH);
+	}
+
+	private void manyToManySelfPut()
+	{
+		// Removes the link from row 1 to row 2, so row 2 no longer lists row 1 as a manager
+		Response response = this.write("manyToManySelf.put", MANY_TO_MANY_SELF_PATH, HttpMethod.PUT);
+		this.assertEmptyResponse(Status.NO_CONTENT, response);
+
+		this.assertUrlReturns("manyToManySelf.getAfterPut", "manyToManySelf");
+	}
+
+	private Response write(String testName, String path, String method)
+	{
+		return this.getClient(testName)
+			.target("http://localhost:{port}/api/" + path)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation User userId 1")
+			.method(method, Entity.json(this.slurp(testName + ".json5")));
 	}
 
 	private void swaggerSpecIsServed()

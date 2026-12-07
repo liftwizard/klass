@@ -14,31 +14,24 @@
  * limitations under the License.
  */
 
-package com.stackoverflow;
+package cool.klass.xample.coverage;
 
-import java.util.Collection;
+import java.sql.Timestamp;
 
-import com.gs.fw.finder.Operation;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
-public class QuestionTagMappingList
-	extends QuestionTagMappingListAbstract
+public class SyntheticManyToManySourceVersion
+	extends SyntheticManyToManySourceVersionAbstract
 {
-	public QuestionTagMappingList()
+	public SyntheticManyToManySourceVersion(Timestamp system)
 	{
+		super(system);
+		// You must not modify this constructor. Mithra calls this internally.
+		// You can call this constructor. You can also add new constructors.
 	}
 
-	public QuestionTagMappingList(int initialSize)
+	public SyntheticManyToManySourceVersion()
 	{
-		super(initialSize);
-	}
-
-	public QuestionTagMappingList(Collection c)
-	{
-		super(c);
-	}
-
-	public QuestionTagMappingList(Operation operation)
-	{
-		super(operation);
+		this(UtcInfinityTimestamp.getDefaultInfinity());
 	}
 }

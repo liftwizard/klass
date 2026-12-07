@@ -479,9 +479,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_PK" />
             </column>
 
-            <column name="CRITERIA_ID" type="bigint">
-                <constraints nullable="false" />
-            </column>
+            <column name="CRITERIA_ID" type="bigint" />
         </createTable>
     </changeSet>
 

@@ -1,0 +1,18 @@
+{
+	"id": 4,
+	"value": "source value 4",
+	"version":
+	{
+		"number": 1
+	},
+	"targets": [
+		{
+			"id": 2,
+			"value": "target value 2"
+		},
+		{
+			"id": 1,
+			"value": "target value 1"
+		}
+	]
+}

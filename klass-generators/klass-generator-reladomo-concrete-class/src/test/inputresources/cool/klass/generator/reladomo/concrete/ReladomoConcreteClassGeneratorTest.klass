@@ -22,3 +22,42 @@ class ClassWithDerivedProperty
     derivedOptionalInstant     : Instant   ? derived;
     derivedOptionalLocalDate   : LocalDate ? derived;
 }
+
+class Question
+    systemTemporal
+{
+    id   : Long key id;
+    title: String;
+}
+
+class Tag
+    systemTemporal
+{
+    name: String key;
+}
+
+association QuestionTag
+{
+    questions: Question[0..*]
+        orderBy: this.id;
+    tags     : Tag[0..*] owned
+        orderBy: this.name;
+}
+
+class Source
+{
+    key: String key;
+}
+
+class Target
+{
+    key: String key;
+}
+
+association SourceTarget
+{
+    sources: Source[0..*]
+        orderBy: this.key;
+    targets: Target[0..*] owned
+        orderBy: this.key;
+}

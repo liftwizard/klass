@@ -104,3 +104,72 @@ association QuestionHasContentBlobs
 
     relationship this.id == ContentBlob.questionId
 }
+
+// Many-to-many between systemTemporal classes, so the mapping table is systemTemporal too
+class Article
+    systemTemporal
+{
+    id   : Long key id;
+    title: String;
+}
+
+class Topic
+    systemTemporal
+{
+    name: String key;
+}
+
+association ArticleTopic
+{
+    articles: Article[0..*]
+        orderBy: this.id;
+    topics  : Topic[0..*] owned
+        orderBy: this.name;
+}
+
+class TargetParent
+{
+    key: String key;
+}
+
+class Target
+{
+    parentKey: String key private;
+    name     : String key;
+}
+
+association TargetHasParent
+{
+    targets: Target[0..*];
+    parent : TargetParent[1..1];
+
+    relationship this.parentKey == TargetParent.key
+}
+
+class Source
+{
+    key: String key;
+}
+
+// Target has a composite key, so its end of the mapping table has two columns
+association SourceTarget
+{
+    sources: Source[0..*]
+        orderBy: this.key;
+    targets: Target[0..*] owned
+        orderBy: this.name;
+}
+
+class Employee
+{
+    id: Long key id;
+}
+
+// A self association has two distinct foreign keys to the same table
+association ManagersHaveReports
+{
+    managers: Employee[0..*]
+        orderBy: this.id;
+    reports : Employee[0..*] owned
+        orderBy: this.id;
+}

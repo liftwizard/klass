@@ -1,0 +1,10 @@
+{
+	"error": null,
+	"links": [
+		{
+			"sourceKey": "source 1",
+			"targetParentKey": "parent 1",
+			"targetName": "target 1"
+		}
+	]
+}

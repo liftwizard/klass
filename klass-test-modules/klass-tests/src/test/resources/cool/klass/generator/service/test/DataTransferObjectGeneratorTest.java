@@ -26,7 +26,7 @@ public class QuestionDTO
 
     private List<AnswerDTO> answers;
     private List<QuestionVoteDTO> votes;
-    private List<QuestionTagMappingDTO> tags;
+    private List<TagDTO> tags;
     private QuestionVersionDTO version;
     private UserDTO createdBy;
     private UserDTO lastUpdatedBy;
@@ -131,12 +131,12 @@ public class QuestionDTO
         this.votes = votes;
     }
 
-    public List<QuestionTagMappingDTO> getTags()
+    public List<TagDTO> getTags()
     {
         return this.tags;
     }
 
-    public void setTags(List<QuestionTagMappingDTO> tags)
+    public void setTags(List<TagDTO> tags)
     {
         this.tags = tags;
     }

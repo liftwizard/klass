@@ -16,6 +16,8 @@
 
 package cool.klass.model.meta.domain.api;
 
+import java.util.Optional;
+
 import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -29,11 +31,30 @@ public interface Association
 		visitor.visitAssociation(this);
 	}
 
-	Criteria getCriteria();
+	/**
+	 * Returns the criteria that join the two end classes, which is empty exactly for a many-to-many association.
+	 */
+	Optional<Criteria> getCriteria();
+
+	/**
+	 * Returns the hidden table that stores the links, which is present exactly for a many-to-many association.
+	 */
+	Optional<MappingTable> getMappingTable();
 
 	ImmutableList<AssociationEnd> getAssociationEnds();
 
 	AssociationEnd getSourceAssociationEnd();
 
 	AssociationEnd getTargetAssociationEnd();
+
+	/**
+	 * Returns whether both ends are to-many, which makes this a many-to-many association whose links are stored in a mapping table.
+	 */
+	default boolean isManyToMany()
+	{
+		return (
+			this.getSourceAssociationEnd().getMultiplicity().isToMany() &&
+			this.getTargetAssociationEnd().getMultiplicity().isToMany()
+		);
+	}
 }

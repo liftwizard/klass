@@ -1,0 +1,3 @@
+[
+	"Warning at ManyToManySelf. Didn't expect to receive value for unowned many-to-many association end 'ManyToManySelf.managers: ManyToManySelf[0..*]' but value was array: [{\"key\":\"ManyToManySelf key 2 ✌\"}]."
+]

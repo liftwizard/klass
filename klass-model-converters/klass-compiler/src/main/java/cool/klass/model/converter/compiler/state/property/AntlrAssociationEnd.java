@@ -174,12 +174,36 @@ public class AntlrAssociationEnd
 		this.orderBy.ifPresent((o) -> o.reportErrors(compilerAnnotationHolder));
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
-		this.reportVersionEndUnowned(compilerAnnotationHolder);
-		this.reportNonVersionEnd(compilerAnnotationHolder);
-		this.reportNonUserAuditEnd(compilerAnnotationHolder);
+		// Many-to-many ends report every modifier but 'owned' as ERR_MTM_MOD, so the modifier checks would report the same mistake twice
+		if (!this.owningAssociation.isManyToMany())
+		{
+			this.reportVersionEndUnowned(compilerAnnotationHolder);
+			this.reportNonVersionEnd(compilerAnnotationHolder);
+			this.reportNonUserAuditEnd(compilerAnnotationHolder);
+		}
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
+	}
+
+	@Override
+	protected void reportDuplicateAuditModifiers(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// Many-to-many ends report 'createdBy' and 'lastUpdatedBy' as ERR_MTM_MOD
+		if (!this.owningAssociation.isManyToMany())
+		{
+			super.reportDuplicateAuditModifiers(compilerAnnotationHolder);
+		}
+	}
+
+	@Override
+	protected void reportInvalidAuditProperties(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// Many-to-many ends report 'createdBy', 'lastUpdatedBy' and 'final' as ERR_MTM_MOD
+		if (!this.owningAssociation.isManyToMany())
+		{
+			super.reportInvalidAuditProperties(compilerAnnotationHolder);
+		}
 	}
 
 	private void reportVersionEndUnowned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -289,14 +313,7 @@ public class AntlrAssociationEnd
 	{
 		if (this.multiplicity.isToMany())
 		{
-			if (
-				this.classReference
-					.getElementContext()
-					.identifier()
-					.getText()
-					.toLowerCase(Locale.ROOT)
-					.endsWith(this.getName().toLowerCase(Locale.ROOT))
-			)
+			if (this.hasTypeNameSuffix())
 			{
 				String message =
 					"Expected to-many association end '%s.%s' to have a plural name, but name exactly matched type association end type '%s'.".formatted(
@@ -307,6 +324,19 @@ public class AntlrAssociationEnd
 				compilerAnnotationHolder.add("ERR_ASS_PLU", message, this, this.nameContext);
 			}
 		}
+	}
+
+	/**
+	 * Returns whether the referenced type name ends with this end's name, ignoring case, which makes a to-many end name look singular.
+	 */
+	public boolean hasTypeNameSuffix()
+	{
+		return this.classReference
+			.getElementContext()
+			.identifier()
+			.getText()
+			.toLowerCase(Locale.ROOT)
+			.endsWith(this.getName().toLowerCase(Locale.ROOT));
 	}
 
 	private void reportDeclarationOrderTypes(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -441,6 +471,24 @@ public class AntlrAssociationEnd
 	protected IdentifierContext getTypeIdentifier()
 	{
 		return this.getElementContext().classReference().identifier();
+	}
+
+	/**
+	 * Returns whether this end owns the objects it references.
+	 * The {@code owned} modifier on an end of a many-to-many association means the end writes the links instead, so this returns false for it.
+	 */
+	@Override
+	public boolean isOwned()
+	{
+		return super.isOwned() && !this.owningAssociation.isManyToMany();
+	}
+
+	/**
+	 * Returns whether this end writes the links of a many-to-many association, which is what the {@code owned} modifier means on such an end.
+	 */
+	public boolean ownsLinks()
+	{
+		return super.isOwned() && this.owningAssociation.isManyToMany();
 	}
 
 	public boolean isSourceEnd()

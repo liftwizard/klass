@@ -33,7 +33,9 @@ projection QuestionProjection on Question
     answers: {
         id: "Answer id",
     },
-    tags: QuestionTagMappingProjection,
+    tags: {
+        name: "Tag name",
+    },
     version: QuestionVersionProjection,
     createdBy: {
         userId: "User userId",
@@ -92,15 +94,6 @@ projection TagProjection on Tag
     },
     lastUpdatedBy: {
         userId: "User userId",
-    },
-}
-
-projection QuestionTagMappingProjection on QuestionTagMapping
-{
-    systemFrom: "QuestionTagMapping systemFrom",
-    systemTo: "QuestionTagMapping systemTo",
-    tag: {
-        name: "Tag name",
     },
 }
 

@@ -21,12 +21,14 @@ import java.io.StringWriter;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.gs.fw.common.mithra.MithraObject;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
@@ -43,9 +45,19 @@ import cool.klass.reladomo.persistent.writer.IncomingCreateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.MutationContext;
 import cool.klass.reladomo.persistent.writer.PersistentCreator;
+import cool.klass.reladomo.persistent.writer.PersistentDeleter;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
 import cool.klass.serialization.jackson.response.KlassResponseMetadata;
 import cool.klass.serialization.jackson.response.reladomo.ReladomoContextJsonSerializer;
+import cool.klass.xample.coverage.ManagersHaveReports;
+import cool.klass.xample.coverage.ManagersHaveReportsFinder;
+import cool.klass.xample.coverage.ManagersHaveReportsList;
+import cool.klass.xample.coverage.NaturalManyToMany;
+import cool.klass.xample.coverage.NaturalManyToManyFinder;
+import cool.klass.xample.coverage.NaturalManyToManyList;
+import cool.klass.xample.coverage.SyntheticManyToMany;
+import cool.klass.xample.coverage.SyntheticManyToManyFinder;
+import cool.klass.xample.coverage.SyntheticManyToManyList;
 import io.dropwizard.jackson.Jackson;
 import io.liftwizard.dropwizard.configuration.uuid.seed.SeedUUIDSupplier;
 import io.liftwizard.junit.extension.liquibase.migrations.LiquibaseTestExtension;
@@ -62,10 +74,12 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
+import org.eclipse.collections.api.map.MutableMap;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 class PersistentWriterValidatorTest
 {
@@ -117,7 +131,17 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
-		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv"
+		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToManySource.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToManyTargetParent.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.NaturalManyToMany.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToManySource.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToManySourceVersion.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToManyTarget.csv",
+		"test-data/cool.klass.xample.coverage.SyntheticManyToMany.csv",
+		"test-data/cool.klass.xample.coverage.ManyToManySelf.csv",
+		"test-data/cool.klass.xample.coverage.ManagersHaveReports.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -334,6 +358,95 @@ class PersistentWriterValidatorTest
 			"source 1"
 		);
 		this.validate(updateUnownedNaturalManyToOneSource, "validate_missing_target");
+
+		ValidationCase createNaturalManyToManySource = this.ownedCreateCase(
+			"Create_NaturalManyToManySource",
+			"NaturalManyToManySource"
+		);
+		this.validate(createNaturalManyToManySource, "create_with_links");
+		this.validate(createNaturalManyToManySource, "create_with_no_links");
+		this.validate(createNaturalManyToManySource, "create_without_links");
+		this.validate(createNaturalManyToManySource, "create_with_null_links");
+		this.validate(createNaturalManyToManySource, "create_with_duplicate_links");
+		this.validate(createNaturalManyToManySource, "create_with_keyless_link");
+		this.validate(createNaturalManyToManySource, "create_with_unknown_link");
+		this.validate(createNaturalManyToManySource, "create_with_link_extra_fields");
+
+		ValidationCase updateNaturalManyToManySource = this.updateCase(
+			"Update_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			"key",
+			"source 1"
+		);
+		this.validate(updateNaturalManyToManySource, "replace_adding_link");
+		this.validate(updateNaturalManyToManySource, "replace_removing_link");
+		this.validate(updateNaturalManyToManySource, "replace_with_no_links");
+		this.validate(updateNaturalManyToManySource, "replace_without_links");
+		this.validate(updateNaturalManyToManySource, "replace_with_null_links");
+		this.validate(updateNaturalManyToManySource, "replace_duplicate_links");
+		this.validate(updateNaturalManyToManySource, "replace_unknown_link");
+
+		ValidationCase patchNaturalManyToManySource = this.patchCase(
+			"Patch_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			"key",
+			"source 1"
+		);
+		this.validate(patchNaturalManyToManySource, "patch_without_links");
+		this.validate(patchNaturalManyToManySource, "patch_with_null_links");
+		this.validate(patchNaturalManyToManySource, "patch_with_no_links");
+
+		ValidationCase createSyntheticManyToManySource = this.createCase(
+			"Create_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id"
+		);
+		this.validate(createSyntheticManyToManySource, "create_with_links");
+		this.validate(createSyntheticManyToManySource, "create_with_no_links");
+		this.validate(createSyntheticManyToManySource, "create_without_links");
+		this.validate(createSyntheticManyToManySource, "create_with_keyless_link");
+
+		ValidationCase updateSyntheticManyToManySource = this.updateCase(
+			"Update_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id"
+		);
+		this.validate(updateSyntheticManyToManySource, "replace_adding_link");
+		this.validate(updateSyntheticManyToManySource, "replace_removing_link");
+		this.validate(updateSyntheticManyToManySource, "replace_keyless_link");
+		this.validate(updateSyntheticManyToManySource, "replace_with_no_links");
+		this.validate(updateSyntheticManyToManySource, "replace_without_links");
+
+		ValidationCase patchSyntheticManyToManySource = this.patchCase(
+			"Patch_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id",
+			1L
+		);
+		this.validate(patchSyntheticManyToManySource, "patch_without_links");
+		this.validate(patchSyntheticManyToManySource, "patch_with_null_links");
+		this.validate(patchSyntheticManyToManySource, "patch_with_no_links");
+
+		this.validate(
+			this.ownedCreateCase("Create_NaturalManyToManyTarget", "NaturalManyToManyTarget"),
+			"with_sources"
+		);
+
+		Klass naturalManyToManyTarget = this.domainModel.getClassByName("NaturalManyToManyTarget");
+		ImmutableMap<DataTypeProperty, Object> naturalManyToManyTargetKeys = Maps.immutable.with(
+			naturalManyToManyTarget.getDataTypePropertyByName("parentKey"),
+			"parent 1",
+			naturalManyToManyTarget.getDataTypePropertyByName("name"),
+			"target 1"
+		);
+		var updateNaturalManyToManyTarget = new ValidationCase(
+			"Update_NaturalManyToManyTarget",
+			naturalManyToManyTarget,
+			OperationMode.REPLACE,
+			naturalManyToManyTargetKeys,
+			this.reladomoDataStore.findByKey(naturalManyToManyTarget, naturalManyToManyTargetKeys)
+		);
+		this.validate(updateNaturalManyToManyTarget, "with_sources");
 	}
 
 	@Test
@@ -430,6 +543,56 @@ class PersistentWriterValidatorTest
 			"FinalReferenceKeySourceProjection",
 			true
 		);
+
+		// Each case starts from the links the previous case left behind, so the cases that change nothing come first.
+		ValidationCase updateNaturalManyToManySource = this.updateCase(
+			"Update_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			"key",
+			"source 1"
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_unchanged_links",
+			"NaturalManyToManySourceProjection",
+			false
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_without_links",
+			"NaturalManyToManySourceProjection",
+			false
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_null_links",
+			"NaturalManyToManySourceProjection",
+			false
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_adding_and_removing_links",
+			"NaturalManyToManySourceProjection",
+			true
+		);
+		this.synchronize(
+			updateNaturalManyToManySource,
+			"synchronize_no_links",
+			"NaturalManyToManySourceProjection",
+			true
+		);
+
+		ValidationCase updateSyntheticManyToManySource = this.updateCase(
+			"Update_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			"id"
+		);
+		this.synchronize(
+			updateSyntheticManyToManySource,
+			"synchronize_adding_and_removing_links",
+			"SyntheticManyToManySourceProjection",
+			true
+		);
 	}
 
 	@Test
@@ -467,6 +630,154 @@ class PersistentWriterValidatorTest
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
 		);
+		this.create(
+			this.ownedCreateCase("Create_NaturalManyToManySource", "NaturalManyToManySource"),
+			"create_with_key_and_links",
+			"NaturalManyToManySourceProjection"
+		);
+		this.create(
+			this.ownedCreateCase("Create_SyntheticManyToManySource", "SyntheticManyToManySource"),
+			"create_with_links",
+			"SyntheticManyToManySourceProjection"
+		);
+	}
+
+	@Test
+	void deleteAllCases()
+		throws JsonProcessingException
+	{
+		// Each case starts from the links the previous case on the same association left, so the unowned side goes first.
+		// Deleting an object deletes or terminates its links, which the foreign keys on non-temporal mapping tables require.
+		this.delete(
+			"Delete_NaturalManyToManyTarget",
+			"NaturalManyToManyTarget",
+			Maps.immutable.with("parentKey", "parent 1", "name", "target 2"),
+			PersistentWriterValidatorTest::getNaturalManyToManyLinks
+		);
+		this.delete(
+			"Delete_NaturalManyToManySource",
+			"NaturalManyToManySource",
+			Maps.immutable.with("key", "source 1"),
+			PersistentWriterValidatorTest::getNaturalManyToManyLinks
+		);
+		this.delete(
+			"Delete_SyntheticManyToManyTarget",
+			"SyntheticManyToManyTarget",
+			Maps.immutable.with("id", 2L),
+			PersistentWriterValidatorTest::getSyntheticManyToManyLinks
+		);
+		this.delete(
+			"Delete_SyntheticManyToManySource",
+			"SyntheticManyToManySource",
+			Maps.immutable.with("id", 1L),
+			PersistentWriterValidatorTest::getSyntheticManyToManyLinks
+		);
+		this.delete(
+			"Delete_ManyToManySelf",
+			"ManyToManySelf",
+			Maps.immutable.with("key", "self 1"),
+			PersistentWriterValidatorTest::getManagersHaveReportsLinks
+		);
+	}
+
+	private void delete(
+		String caseName,
+		String className,
+		ImmutableMap<String, Object> keyValuesByName,
+		Function<ObjectMapper, ArrayNode> linksFunction
+	)
+		throws JsonProcessingException
+	{
+		Klass klass = this.domainModel.getClassByName(className);
+		MutableMap<DataTypeProperty, Object> keys = Maps.mutable.empty();
+		keyValuesByName.forEachKeyValue((name, value) -> keys.put(klass.getDataTypePropertyByName(name), value));
+		Object persistentInstance = this.reladomoDataStore.findByKey(klass, keys);
+		assertThat(persistentInstance).as(caseName).isNotNull();
+
+		var mutationContext = new MutationContext(
+			Optional.of("test user 1"),
+			Instant.parse("1999-12-31T23:59:59.999Z"),
+			keys.toImmutable()
+		);
+		var persistentDeleter = new PersistentDeleter(mutationContext, this.reladomoDataStore);
+		Throwable throwable = catchThrowable(() ->
+			this.reladomoDataStore.runInTransaction(() ->
+				persistentDeleter.deleteOrTerminate(klass, persistentInstance)
+			)
+		);
+
+		ObjectNode result = this.objectMapper.createObjectNode();
+		result.put("error", throwable == null ? null : PersistentWriterValidatorTest.getRootCauseMessage(throwable));
+		result.set("links", linksFunction.apply(this.objectMapper));
+
+		String prefix = this.getClass().getSimpleName() + '.' + caseName;
+		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.objectMapper.writeValueAsString(result));
+	}
+
+	private static String getRootCauseMessage(Throwable throwable)
+	{
+		Throwable rootCause = throwable;
+		while (rootCause.getCause() != null)
+		{
+			rootCause = rootCause.getCause();
+		}
+		return rootCause.getClass().getSimpleName() + ": " + rootCause.getMessage();
+	}
+
+	private static ArrayNode getNaturalManyToManyLinks(ObjectMapper objectMapper)
+	{
+		NaturalManyToManyList links = NaturalManyToManyFinder.findMany(NaturalManyToManyFinder.all());
+		links.setBypassCache(true);
+		links.setOrderBy(
+			NaturalManyToManyFinder.sourceKey()
+				.ascendingOrderBy()
+				.and(NaturalManyToManyFinder.targetParentKey().ascendingOrderBy())
+				.and(NaturalManyToManyFinder.targetName().ascendingOrderBy())
+		);
+		ArrayNode result = objectMapper.createArrayNode();
+		for (NaturalManyToMany link : links)
+		{
+			result
+				.addObject()
+				.put("sourceKey", link.getSourceKey())
+				.put("targetParentKey", link.getTargetParentKey())
+				.put("targetName", link.getTargetName());
+		}
+		return result;
+	}
+
+	private static ArrayNode getSyntheticManyToManyLinks(ObjectMapper objectMapper)
+	{
+		SyntheticManyToManyList links = SyntheticManyToManyFinder.findMany(SyntheticManyToManyFinder.all());
+		links.setBypassCache(true);
+		links.setOrderBy(
+			SyntheticManyToManyFinder.sourceId()
+				.ascendingOrderBy()
+				.and(SyntheticManyToManyFinder.targetId().ascendingOrderBy())
+		);
+		ArrayNode result = objectMapper.createArrayNode();
+		for (SyntheticManyToMany link : links)
+		{
+			result.addObject().put("sourceId", link.getSourceId()).put("targetId", link.getTargetId());
+		}
+		return result;
+	}
+
+	private static ArrayNode getManagersHaveReportsLinks(ObjectMapper objectMapper)
+	{
+		ManagersHaveReportsList links = ManagersHaveReportsFinder.findMany(ManagersHaveReportsFinder.all());
+		links.setBypassCache(true);
+		links.setOrderBy(
+			ManagersHaveReportsFinder.managerKey()
+				.ascendingOrderBy()
+				.and(ManagersHaveReportsFinder.reportKey().ascendingOrderBy())
+		);
+		ArrayNode result = objectMapper.createArrayNode();
+		for (ManagersHaveReports link : links)
+		{
+			result.addObject().put("managerKey", link.getManagerKey()).put("reportKey", link.getReportKey());
+		}
+		return result;
 	}
 
 	@Nonnull

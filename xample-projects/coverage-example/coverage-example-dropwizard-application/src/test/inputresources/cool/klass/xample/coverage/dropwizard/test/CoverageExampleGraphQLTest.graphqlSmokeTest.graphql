@@ -55,4 +55,56 @@ query
 			number
 		}
 	}
+	naturalManyToManySources
+	{
+		key
+		targets
+		{
+			name
+			parent
+			{
+				key
+			}
+		}
+	}
+	naturalManyToManyTargets
+	{
+		name
+		parent
+		{
+			key
+		}
+		sources
+		{
+			key
+		}
+	}
+	syntheticManyToManySources
+	{
+		id
+		targets
+		{
+			id
+		}
+	}
+	syntheticManyToManyTargets
+	{
+		id
+		sources
+		{
+			id
+		}
+	}
+	manyToManySelves
+	{
+		key
+		managers
+		{
+			key
+		}
+		reports
+		{
+			key
+		}
+	}
 }

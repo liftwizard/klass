@@ -134,7 +134,6 @@ public class QuestionResource
         Operation queryOperation     = QuestionFinder.id().eq(id);
 
         QuestionList result = QuestionFinder.findMany(queryOperation);
-        result.deepFetch(QuestionFinder.tags());
         result.deepFetch(QuestionFinder.version());
 
         if (result.isEmpty())
@@ -193,7 +192,6 @@ public class QuestionResource
         Operation authorizeOperation = QuestionFinder.createdById().eq(userPrincipalName);
 
         QuestionList result = QuestionFinder.findMany(queryOperation);
-        result.deepFetch(QuestionFinder.tags());
         result.deepFetch(QuestionFinder.version());
 
         if (result.isEmpty())

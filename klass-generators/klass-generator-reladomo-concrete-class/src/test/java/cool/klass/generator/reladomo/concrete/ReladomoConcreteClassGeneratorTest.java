@@ -18,6 +18,7 @@ package cool.klass.generator.reladomo.concrete;
 
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.loader.compiler.DomainModelCompilerLoader;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
@@ -39,6 +40,46 @@ public class ReladomoConcreteClassGeneratorTest
 	@Test
 	void smokeTest()
 	{
+		DomainModelWithSourceCode domainModel = loadDomainModel();
+
+		var generator = new ReladomoConcreteClassGenerator(domainModel);
+
+		Klass klass = domainModel.getClassByName("ClassWithDerivedProperty");
+		String javaSourceCode = generator.getSourceCode(klass);
+		String resourceClassPathLocation = this.getClass().getSimpleName() + ".smokeTest.java";
+		this.fileMatchExtension.assertFileContents(resourceClassPathLocation, javaSourceCode);
+	}
+
+	@Test
+	void mappingTable()
+	{
+		DomainModelWithSourceCode domainModel = loadDomainModel();
+
+		var generator = new ReladomoConcreteClassGenerator(domainModel);
+
+		MappingTable systemTemporalMappingTable = getMappingTable(domainModel, "QuestionTag");
+		this.fileMatchExtension.assertFileContents(
+			this.getClass().getSimpleName() + ".mappingTable.java",
+			generator.getSourceCode(systemTemporalMappingTable)
+		);
+
+		MappingTable nonTemporalMappingTable = getMappingTable(domainModel, "SourceTarget");
+		this.fileMatchExtension.assertFileContents(
+			this.getClass().getSimpleName() + ".mappingTableNonTemporal.java",
+			generator.getSourceCode(nonTemporalMappingTable)
+		);
+	}
+
+	private static MappingTable getMappingTable(DomainModelWithSourceCode domainModel, String name)
+	{
+		return domainModel
+			.getMappingTables()
+			.detectOptional((mappingTable) -> mappingTable.getName().equals(name))
+			.orElseThrow();
+	}
+
+	private static DomainModelWithSourceCode loadDomainModel()
+	{
 		ImmutableList<String> klassSourcePackages = Lists.immutable.with(FULLY_QUALIFIED_PACKAGE);
 
 		var domainModelCompilerLoader = new DomainModelCompilerLoader(
@@ -49,13 +90,6 @@ public class ReladomoConcreteClassGeneratorTest
 			false
 		);
 
-		DomainModelWithSourceCode domainModel = domainModelCompilerLoader.load();
-
-		var generator = new ReladomoConcreteClassGenerator(domainModel);
-
-		Klass klass = domainModel.getClassByName("ClassWithDerivedProperty");
-		String javaSourceCode = generator.getSourceCode(klass);
-		String resourceClassPathLocation = this.getClass().getSimpleName() + ".smokeTest.java";
-		this.fileMatchExtension.assertFileContents(resourceClassPathLocation, javaSourceCode);
+		return domainModelCompilerLoader.load();
 	}
 }

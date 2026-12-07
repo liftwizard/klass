@@ -1,0 +1,8 @@
+{
+	value: "source value 3",
+	targets: [
+		{
+			name: "target 1",
+		},
+	],
+}

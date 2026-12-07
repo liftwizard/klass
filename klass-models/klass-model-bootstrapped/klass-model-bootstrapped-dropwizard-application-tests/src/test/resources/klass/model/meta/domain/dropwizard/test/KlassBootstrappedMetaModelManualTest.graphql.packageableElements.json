@@ -1538,7 +1538,7 @@
 					{
 						"__typename": "PrimitiveProperty",
 						"name": "criteriaId",
-						"optional": false,
+						"optional": true,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
 						"propertyModifiers": [
@@ -3659,7 +3659,7 @@
 					{
 						"name": "criteria",
 						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
+						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
 							"name": "Criteria"

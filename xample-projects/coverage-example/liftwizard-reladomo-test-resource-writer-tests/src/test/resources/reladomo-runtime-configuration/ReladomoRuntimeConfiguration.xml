@@ -24,6 +24,12 @@
         <MithraObjectConfiguration className="cool.klass.xample.coverage.EveryTypeKeyProperty" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.EveryTypeKeyPropertyVersion" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.FinalProperties" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.ManagersHaveReports" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.ManyToManySelf" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.NaturalManyToMany" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.NaturalManyToManySource" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.NaturalManyToManyTarget" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.NaturalManyToManyTargetParent" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.OwnedNaturalOneToManySelf" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.OwnedNaturalOneToManySource" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.OwnedNaturalOneToManyTarget" cacheType="partial" offHeapReplicationExport="false" />
@@ -50,6 +56,10 @@
         <MithraObjectConfiguration className="cool.klass.xample.coverage.SharedSyntheticOneToManyTarget" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.SharedSyntheticOneToOneSource" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.SharedSyntheticOneToOneTarget" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.SyntheticManyToMany" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.SyntheticManyToManySource" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.SyntheticManyToManySourceVersion" cacheType="partial" offHeapReplicationExport="false" />
+        <MithraObjectConfiguration className="cool.klass.xample.coverage.SyntheticManyToManyTarget" cacheType="partial" offHeapReplicationExport="false" />
         <MithraObjectConfiguration className="cool.klass.xample.coverage.User" cacheType="partial" offHeapReplicationExport="false" />
     </ConnectionManager>
     <PureObjects notificationIdentifier="cool.klass.xample.coverage" />

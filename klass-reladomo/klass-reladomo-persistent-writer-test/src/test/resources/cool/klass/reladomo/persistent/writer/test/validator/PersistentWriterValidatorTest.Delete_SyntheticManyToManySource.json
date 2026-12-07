@@ -1,0 +1,13 @@
+{
+	"error": null,
+	"links": [
+		{
+			"sourceId": 2,
+			"targetId": 1
+		},
+		{
+			"sourceId": 3,
+			"targetId": 1
+		}
+	]
+}

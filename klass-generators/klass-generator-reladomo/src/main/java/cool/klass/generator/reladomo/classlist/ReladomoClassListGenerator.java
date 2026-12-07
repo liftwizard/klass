@@ -29,6 +29,7 @@ import com.gs.fw.common.mithra.generator.metamodel.MithraPureObjectResourceType;
 import cool.klass.generator.reladomo.AbstractReladomoGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.NamedElement;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -62,6 +63,7 @@ public class ReladomoClassListGenerator
 			.getClasses()
 			.reject(Klass::isTransient)
 			.collect(NamedElement::getName)
+			.newWithAll(this.domainModel.getMappingTables().collect(MappingTable::getName))
 			.collect(this::getObjectResource);
 
 		ImmutableList<MithraPureObjectResourceType> pureObjectResources = this.domainModel

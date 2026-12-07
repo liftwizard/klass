@@ -14,9 +14,14 @@
  * limitations under the License.
  */
 
-package com.stackoverflow;
+package cool.klass.xample.coverage;
 
-public class QuestionTagMappingDatabaseObject
-	extends QuestionTagMappingDatabaseObjectAbstract
+public class NaturalManyToManySource
+	extends NaturalManyToManySourceAbstract
 {
+	public NaturalManyToManySource()
+	{
+		// You must not modify this constructor. Mithra calls this internally.
+		// You can call this constructor. You can also add new constructors.
+	}
 }

@@ -482,7 +482,7 @@ public class AntlrClass
 	)
 	{
 		MutableList<AntlrAssociationEnd> associationEnds = this.declaredAssociationEnds.select((associationEnd) ->
-			associationEnd.getOpposite().getModifiers().anySatisfyWith(AntlrModifier::is, modifier)
+			hasModifier(associationEnd.getOpposite(), modifier)
 		);
 		if (associationEnds.size() <= 1)
 		{
@@ -495,6 +495,18 @@ public class AntlrClass
 				.getOpposite()
 				.reportDuplicateOppositeWithModifier(compilerAnnotationHolder, this, modifier, severity);
 		}
+	}
+
+	/**
+	 * Uses {@link AntlrAssociationEnd#isOwned()} for {@code owned}, because the {@code owned} modifier on an end of a many-to-many association does not make the end own its type.
+	 */
+	private static boolean hasModifier(@Nonnull AntlrAssociationEnd associationEnd, @Nonnull String modifier)
+	{
+		if ("owned".equals(modifier))
+		{
+			return associationEnd.isOwned();
+		}
+		return associationEnd.getModifiers().anySatisfyWith(AntlrModifier::is, modifier);
 	}
 
 	private void reportVersionErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

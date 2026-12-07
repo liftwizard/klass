@@ -1263,3 +1263,298 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
             projection  : OwnedSyntheticOneToOneSourceProjection;
         }
 }
+
+class NaturalManyToManySource
+{
+    key: String key;
+    value: String;
+}
+
+class NaturalManyToManyTargetParent
+{
+    key: String key;
+}
+
+class NaturalManyToManyTarget
+{
+    parentKey: String key private;
+    name: String key;
+    value: String;
+}
+
+// The target's key includes a foreign key, so a link names its target by name and by its parent's key.
+association NaturalManyToManyTargetHasParent
+{
+    targets: NaturalManyToManyTarget[0..*];
+    parent: NaturalManyToManyTargetParent[1..1];
+
+    relationship this.parentKey == NaturalManyToManyTargetParent.key
+}
+
+// A non-temporal many-to-many association. The owned end writes the links.
+association NaturalManyToMany
+{
+    sources: NaturalManyToManySource[0..*]
+        orderBy: this.key descending;
+    targets: NaturalManyToManyTarget[0..*] owned
+        orderBy: this.name descending;
+}
+
+projection NaturalManyToManySourceProjection on NaturalManyToManySource
+{
+    key    : "NaturalManyToManySource key",
+    value  : "NaturalManyToManySource value",
+    targets:
+    {
+        name  : "NaturalManyToManyTarget name",
+        value : "NaturalManyToManyTarget value",
+        parent:
+        {
+            key: "NaturalManyToManyTargetParent key",
+        },
+    },
+}
+
+projection NaturalManyToManyTargetProjection on NaturalManyToManyTarget
+{
+    name   : "NaturalManyToManyTarget name",
+    value  : "NaturalManyToManyTarget value",
+    parent :
+    {
+        key: "NaturalManyToManyTargetParent key",
+    },
+    sources:
+    {
+        key  : "NaturalManyToManySource key",
+        value: "NaturalManyToManySource value",
+    },
+}
+
+service NaturalManyToManySourceResource on NaturalManyToManySource
+{
+    /naturalManyToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : NaturalManyToManySourceProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : NaturalManyToManySourceProjection;
+        }
+    /naturalManyToManySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : NaturalManyToManySourceProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+service NaturalManyToManyTargetResource on NaturalManyToManyTarget
+{
+    /naturalManyToManyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : NaturalManyToManyTargetProjection;
+        }
+    /naturalManyToManyTarget/{parentKey: String[1..1]}/{name: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.parentKey == parentKey && this.name == name;
+        }
+}
+
+class SyntheticManyToManySource
+    systemTemporal
+    versioned
+{
+    id: Long id key;
+    value: String;
+}
+
+class SyntheticManyToManyTarget
+    systemTemporal
+{
+    id: Long id key;
+    value: String;
+}
+
+// A systemTemporal many-to-many association. Writing the owned end bumps the source's version, and every source needs at least one target.
+association SyntheticManyToMany
+{
+    sources: SyntheticManyToManySource[0..*]
+        orderBy: this.id descending;
+    targets: SyntheticManyToManyTarget[1..*] owned
+        orderBy: this.id descending;
+}
+
+projection SyntheticManyToManySourceProjection on SyntheticManyToManySource
+{
+    id     : "SyntheticManyToManySource id",
+    value  : "SyntheticManyToManySource value",
+    version:
+    {
+        number: "SyntheticManyToManySourceVersion number",
+    },
+    targets:
+    {
+        id   : "SyntheticManyToManyTarget id",
+        value: "SyntheticManyToManyTarget value",
+    },
+}
+
+projection SyntheticManyToManyTargetProjection on SyntheticManyToManyTarget
+{
+    id     : "SyntheticManyToManyTarget id",
+    value  : "SyntheticManyToManyTarget value",
+    sources:
+    {
+        id   : "SyntheticManyToManySource id",
+        value: "SyntheticManyToManySource value",
+    },
+}
+
+service SyntheticManyToManySourceResource on SyntheticManyToManySource
+{
+    /syntheticManyToManySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+    /syntheticManyToManySource/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : SyntheticManyToManySourceProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+}
+
+service SyntheticManyToManyTargetResource on SyntheticManyToManyTarget
+{
+    /syntheticManyToManyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SyntheticManyToManyTargetProjection;
+        }
+    /syntheticManyToManyTarget/{id: Long[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+        }
+}
+
+class ManyToManySelf
+{
+    key: String key;
+    value: String;
+}
+
+// A many-to-many association from a class to itself. The end names keep the mapping table's columns apart.
+association ManagersHaveReports
+{
+    managers: ManyToManySelf[0..*]
+        orderBy: this.key descending;
+    reports: ManyToManySelf[0..*] owned
+        orderBy: this.key descending;
+}
+
+projection ManyToManySelfProjection on ManyToManySelf
+{
+    key     : "ManyToManySelf key",
+    value   : "ManyToManySelf value",
+    managers:
+    {
+        key  : "ManyToManySelf key",
+        value: "ManyToManySelf value",
+    },
+    reports :
+    {
+        key  : "ManyToManySelf key",
+        value: "ManyToManySelf value",
+    },
+}
+
+service ManyToManySelfResource on ManyToManySelf
+{
+    /manyToManySelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ManyToManySelfProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : ManyToManySelfProjection;
+        }
+    /manyToManySelf/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : ManyToManySelfProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}

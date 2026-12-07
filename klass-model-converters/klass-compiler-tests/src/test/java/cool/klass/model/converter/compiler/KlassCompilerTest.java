@@ -24,6 +24,9 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
+import cool.klass.model.meta.domain.api.Association;
+import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.Klass;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import org.eclipse.collections.api.factory.Lists;
@@ -66,7 +69,54 @@ class KlassCompilerTest
 		this.assertNoCompilerErrors("/cool/klass/xample/coverage/coverage-example.klass");
 	}
 
-	private void assertNoCompilerErrors(@Nonnull String sourceCodeName)
+	@Test
+	void manyToMany()
+	{
+		DomainModel domainModel = this.assertNoCompilerErrors("many-to-many.klass");
+
+		Association targetHasParent = domainModel.getAssociationByName("TargetHasParent");
+		ImmutableList<String> actual = domainModel
+			.getMappingTables()
+			.collect(
+				(mappingTable) ->
+					mappingTable.getFullyQualifiedName() +
+					(mappingTable.isSystemTemporal() ? " systemTemporal" : "") +
+					mappingTable
+						.getForeignKeys()
+						.collect(
+							(foreignKey) ->
+								" " +
+								foreignKey.getName() +
+								foreignKey
+									.getColumns()
+									.collect(
+										(column) ->
+											column.getName() +
+											"->" +
+											column.getKeyProperty().getOwningClassifier().getName() +
+											"." +
+											column.getKeyProperty().getName()
+									)
+									.makeString("(", ", ", ")")
+						)
+						.makeString("")
+			)
+			.newWith("TargetHasParent mappingTable=" + targetHasParent.getMappingTable())
+			.newWith("TargetHasParent criteria present=" + targetHasParent.getCriteria().isPresent())
+			.newWith("classes=" + domainModel.getClasses().collect(Klass::getName));
+		assertThat(actual).isEqualTo(
+			Lists.immutable.with(
+				"cool.klass.model.converter.compiler.manytomany.QuestionTag systemTemporal question(questionId->Question.id) tag(tagName->Tag.name)",
+				"cool.klass.model.converter.compiler.manytomany.SourceTarget source(sourceKey->Source.key) target(targetParentKey->Target.parentKey, targetName->Target.name)",
+				"cool.klass.model.converter.compiler.manytomany.ManagersHaveReports manager(managerId->Employee.id) report(reportId->Employee.id)",
+				"TargetHasParent mappingTable=Optional.empty",
+				"TargetHasParent criteria present=true",
+				"classes=[Question, Tag, TargetParent, Target, Source, Employee]"
+			)
+		);
+	}
+
+	private DomainModel assertNoCompilerErrors(@Nonnull String sourceCodeName)
 	{
 		String sourceCodeText = FileSlurper.slurp(sourceCodeName, this.getClass());
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
@@ -90,6 +140,6 @@ class KlassCompilerTest
 		String message = compilerAnnotations.collect(compilerAnnotationRenderer::render).makeString("\n");
 		assertThat(compilerAnnotations).as(message).isEqualTo(Lists.immutable.empty());
 
-		assertThat(compilationResult.domainModelWithSourceCode()).isPresent();
+		return compilationResult.domainModelWithSourceCode().orElseThrow();
 	}
 }

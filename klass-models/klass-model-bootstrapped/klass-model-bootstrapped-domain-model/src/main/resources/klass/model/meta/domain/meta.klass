@@ -393,7 +393,7 @@ enumeration AssociationEndDirection
 class Association
     extends PackageableElement
 {
-    criteriaId: Long private;
+    criteriaId: Long? private;
 
     source(): AssociationEnd[1..1]
     {
@@ -466,7 +466,9 @@ association AssociationEndHasModifiers
 association AssociationHasCriteria
 {
     association: Association[0..1];
-    criteria: Criteria[1..1] owned;
+    criteria   : Criteria[0..1] owned;
+
+    relationship this.criteriaId == Criteria.id
 }
 
 association OperatorCriteriaHasSourceExpressionValue

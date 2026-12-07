@@ -21,6 +21,7 @@ import java.util.List;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import cool.klass.dropwizard.configuration.domain.model.loader.compiler.DomainModelCompilerFactory;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.NamedElement;
 import io.liftwizard.junit.extension.liquibase.migrations.LiquibaseTestExtension;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
@@ -67,7 +68,8 @@ class ReladomoTestResourceWriterTest
 	void reladomoTestResourceWriter()
 	{
 		ImmutableList<String> classNames = this.domainModel.getClasses().collect(NamedElement::getName);
-		String actual = ReladomoTestResourceWriter.generate(classNames);
+		ImmutableList<String> mappingTableNames = this.domainModel.getMappingTables().collect(MappingTable::getName);
+		String actual = ReladomoTestResourceWriter.generate(classNames.newWithAll(mappingTableNames));
 
 		String resourceClassPathLocation = this.getClass().getSimpleName() + ".reladomoTestResourceWriter.txt";
 		this.fileMatchExtension.assertFileContents(resourceClassPathLocation, actual);

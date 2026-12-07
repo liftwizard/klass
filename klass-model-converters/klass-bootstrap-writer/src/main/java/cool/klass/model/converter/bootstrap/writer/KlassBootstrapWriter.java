@@ -216,7 +216,9 @@ public class KlassBootstrapWriter
 
 		ImmutableList<Criteria> associationCriteria = this.domainModel
 			.getAssociations()
-			.collect(Association::getCriteria);
+			.collect(Association::getCriteria)
+			.reject(Optional::isEmpty)
+			.collect(Optional::get);
 		ImmutableList<Criteria> allCriteria = associationCriteria.newWithAll(serviceCriteria);
 
 		ImmutableList<AssociationEnd> associationEnds = this.domainModel
@@ -625,10 +627,9 @@ public class KlassBootstrapWriter
 		@Nonnull ImmutableMap<Criteria, klass.model.meta.domain.Criteria> criteriaByCriteria
 	)
 	{
-		var bootstrappedCriteria = criteriaByCriteria.get(association.getCriteria());
 		var bootstrappedAssociation = new klass.model.meta.domain.Association();
 		bootstrappedAssociation.setName(association.getName());
-		bootstrappedAssociation.setCriteria(bootstrappedCriteria);
+		association.getCriteria().map(criteriaByCriteria::get).ifPresent(bootstrappedAssociation::setCriteria);
 		return bootstrappedAssociation;
 	}
 

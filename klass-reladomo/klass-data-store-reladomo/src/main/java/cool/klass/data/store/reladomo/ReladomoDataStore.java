@@ -55,6 +55,8 @@ import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Enumeration;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingColumn;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -64,6 +66,7 @@ import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.meta.domain.api.visitor.AssertObjectMatchesDataTypePropertyVisitor;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ConcurrentMutableMap;
 import org.eclipse.collections.api.map.MapIterable;
@@ -96,7 +99,7 @@ public class ReladomoDataStore
 	private final int retryCount;
 
 	// The data store is a shared singleton, so these caches are read and written by concurrent request threads.
-	private final ConcurrentMutableMap<Classifier, AbstractRelatedFinder> memoizedRelatedFinders =
+	private final ConcurrentMutableMap<String, AbstractRelatedFinder> memoizedRelatedFinders =
 		ConcurrentHashMap.newMap();
 	private final ConcurrentMutableMap<Pair<Class<?>, PrimitiveProperty>, Method> memoizedGenerateAndSetIdMethods =
 		ConcurrentHashMap.newMap();
@@ -606,7 +609,22 @@ public class ReladomoDataStore
 			}
 			attribute.setValueNull(persistentInstance);
 		}
-		else if (dataTypeProperty instanceof EnumerationProperty)
+		else
+		{
+			ReladomoDataStore.setAttributeValue(persistentInstance, attribute, dataTypeProperty, newValue);
+		}
+
+		return true;
+	}
+
+	private static void setAttributeValue(
+		@Nonnull Object persistentInstance,
+		@Nonnull Attribute attribute,
+		@Nonnull DataTypeProperty dataTypeProperty,
+		@Nonnull Object newValue
+	)
+	{
+		if (dataTypeProperty instanceof EnumerationProperty)
 		{
 			attribute.setValue(persistentInstance, ((EnumerationLiteral) newValue).getPrettyName());
 		}
@@ -624,8 +642,6 @@ public class ReladomoDataStore
 		{
 			attribute.setValue(persistentInstance, newValue);
 		}
-
-		return true;
 	}
 
 	@Override
@@ -754,6 +770,145 @@ public class ReladomoDataStore
 		}
 
 		return mutationOccurred;
+	}
+
+	@Override
+	public void link(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentTargetInstance
+	)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		Object link = ReladomoDataStore.instantiateNewInstance(mappingTable);
+		AbstractRelatedFinder mappingFinder = this.getRelatedFinder(mappingTable.getFullyQualifiedName());
+
+		ImmutableList<MappingColumn> sourceColumns = mappingTable
+			.getForeignKey(associationEnd.getOpposite())
+			.getColumns();
+		ImmutableList<MappingColumn> targetColumns = mappingTable.getForeignKey(associationEnd).getColumns();
+		this.setMappingColumns(link, mappingFinder, sourceColumns, persistentSourceInstance);
+		this.setMappingColumns(link, mappingFinder, targetColumns, persistentTargetInstance);
+
+		// Reladomo batches inserts by class and does not know that a link depends on the rows it references, so write those rows first.
+		MithraManagerProvider.getMithraManager().getCurrentTransaction().executeBufferedOperations();
+		this.insert(link);
+	}
+
+	@Override
+	public void unlink(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentTargetInstance
+	)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		AbstractRelatedFinder mappingFinder = this.getRelatedFinder(mappingTable.getFullyQualifiedName());
+
+		ImmutableList<Operation> operations = Lists.immutable
+			.withAll(this.getLinkOperations(mappingFinder, associationEnd.getOpposite(), persistentSourceInstance))
+			.newWithAll(this.getLinkOperations(mappingFinder, associationEnd, persistentTargetInstance));
+		Operation operation = operations.reduce(Operation::and).orElseThrow();
+
+		Object link = Objects.requireNonNull(
+			mappingFinder.findOne(operation),
+			() -> "Expected a link in " + mappingTable.getName() + " matching " + operation
+		);
+		this.deleteOrTerminate(link);
+	}
+
+	@Override
+	public void unlinkAll(@Nonnull Object persistentInstance, @Nonnull AssociationEnd associationEnd)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		AbstractRelatedFinder mappingFinder = this.getRelatedFinder(mappingTable.getFullyQualifiedName());
+
+		Operation operation = this.getLinkOperations(mappingFinder, associationEnd.getOpposite(), persistentInstance)
+			.reduce(Operation::and)
+			.orElseThrow();
+
+		MithraList<?> links = mappingFinder.findMany(operation);
+		for (Object link : links)
+		{
+			this.deleteOrTerminate(link);
+		}
+
+		// Reladomo batches deletes by class and does not know that the instance's own delete depends on these, so write them first.
+		MithraManagerProvider.getMithraManager().getCurrentTransaction().executeBufferedOperations();
+	}
+
+	/**
+	 * Matches the mapping columns that reference {@code associationEnd.getType()} against the keys of the instance.
+	 */
+	@Nonnull
+	private ImmutableList<Operation> getLinkOperations(
+		@Nonnull AbstractRelatedFinder mappingFinder,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentInstance
+	)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		ImmutableList<MappingColumn> columns = mappingTable.getForeignKey(associationEnd).getColumns();
+		return this.getMappingColumnOperations(mappingFinder, columns, persistentInstance);
+	}
+
+	@Nonnull
+	private ImmutableList<Operation> getMappingColumnOperations(
+		@Nonnull RelatedFinder<?> mappingFinder,
+		@Nonnull ImmutableList<MappingColumn> columns,
+		@Nonnull Object persistentInstance
+	)
+	{
+		return columns.collect((column) ->
+		{
+			DataTypeProperty keyProperty = column.getKeyProperty();
+			Object keyValue = Objects.requireNonNull(
+				this.getDataTypeProperty(persistentInstance, keyProperty),
+				() -> "Expected non-null key for property: " + keyProperty
+			);
+			Attribute attribute = mappingFinder.getAttributeByName(column.getName());
+			var visitor = new OperationVisitor(attribute, keyValue);
+			keyProperty.visit(visitor);
+			return visitor.getResult();
+		});
+	}
+
+	@Nonnull
+	private static Object instantiateNewInstance(@Nonnull MappingTable mappingTable)
+	{
+		try
+		{
+			Class<?> aClass = Class.forName(mappingTable.getFullyQualifiedName());
+			if (mappingTable.isSystemTemporal())
+			{
+				Constructor<?> constructor = aClass.getConstructor(Timestamp.class);
+				return constructor.newInstance(UtcInfinityTimestamp.getDefaultInfinity());
+			}
+			return aClass.getConstructor().newInstance();
+		}
+		catch (ReflectiveOperationException e)
+		{
+			throw new RuntimeException(e);
+		}
+	}
+
+	private void setMappingColumns(
+		@Nonnull Object link,
+		@Nonnull RelatedFinder<?> mappingFinder,
+		@Nonnull ImmutableList<MappingColumn> columns,
+		@Nonnull Object persistentInstance
+	)
+	{
+		for (MappingColumn column : columns)
+		{
+			DataTypeProperty keyProperty = column.getKeyProperty();
+			Object keyValue = Objects.requireNonNull(
+				this.getDataTypeProperty(persistentInstance, keyProperty),
+				() -> "Expected non-null key for property: " + keyProperty
+			);
+			Attribute attribute = mappingFinder.getAttributeByName(column.getName());
+			ReladomoDataStore.setAttributeValue(link, attribute, keyProperty, keyValue);
+		}
 	}
 
 	@Override
@@ -958,18 +1113,24 @@ public class ReladomoDataStore
 	@Nonnull
 	public AbstractRelatedFinder getRelatedFinder(@Nonnull Classifier classifier)
 	{
-		if (this.memoizedRelatedFinders.containsKey(classifier))
+		return this.getRelatedFinder(classifier.getFullyQualifiedName());
+	}
+
+	@Nonnull
+	private AbstractRelatedFinder getRelatedFinder(@Nonnull String fullyQualifiedName)
+	{
+		if (this.memoizedRelatedFinders.containsKey(fullyQualifiedName))
 		{
-			return this.memoizedRelatedFinders.get(classifier);
+			return this.memoizedRelatedFinders.get(fullyQualifiedName);
 		}
 
 		try
 		{
-			String finderName = classifier.getFullyQualifiedName() + "Finder";
+			String finderName = fullyQualifiedName + "Finder";
 			Class<?> finderClass = Class.forName(finderName);
 			Method getFinderMethod = finderClass.getMethod("getFinderInstance");
 			var result = (AbstractRelatedFinder) getFinderMethod.invoke(null);
-			this.memoizedRelatedFinders.put(classifier, result);
+			this.memoizedRelatedFinders.put(fullyQualifiedName, result);
 			return result;
 		}
 		catch (@Nonnull ReflectiveOperationException | IllegalArgumentException | SecurityException e)

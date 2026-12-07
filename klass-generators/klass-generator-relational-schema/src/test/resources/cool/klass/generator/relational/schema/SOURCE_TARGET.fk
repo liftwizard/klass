@@ -1,0 +1,13 @@
+alter table SOURCE_TARGET add constraint SOURCE_TARGET_FK_SOURCE foreign key (
+    source_key
+)
+references SOURCE(
+    key
+);
+
+alter table SOURCE_TARGET add constraint SOURCE_TARGET_FK_TARGET foreign key (
+    target_parent_key, target_name
+)
+references TARGET(
+    parent_key, name
+);

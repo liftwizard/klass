@@ -112,6 +112,166 @@
 					"number": 1
 				}
 			}
+		],
+		"naturalManyToManySources": [
+			{
+				"key": "NaturalManyToManySource key 1 ☝",
+				"targets": [
+					{
+						"name": "NaturalManyToManyTarget name 2 ✌",
+						"parent":
+						{
+							"key": "NaturalManyToManyTargetParent key 2 ✌"
+						}
+					},
+					{
+						"name": "NaturalManyToManyTarget name 1 ☝",
+						"parent":
+						{
+							"key": "NaturalManyToManyTargetParent key 1 ☝"
+						}
+					}
+				]
+			},
+			{
+				"key": "NaturalManyToManySource key 2 ✌",
+				"targets": [
+					{
+						"name": "NaturalManyToManyTarget name 2 ✌",
+						"parent":
+						{
+							"key": "NaturalManyToManyTargetParent key 2 ✌"
+						}
+					},
+					{
+						"name": "NaturalManyToManyTarget name 1 ☝",
+						"parent":
+						{
+							"key": "NaturalManyToManyTargetParent key 1 ☝"
+						}
+					}
+				]
+			}
+		],
+		"naturalManyToManyTargets": [
+			{
+				"name": "NaturalManyToManyTarget name 1 ☝",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 1 ☝"
+				},
+				"sources": [
+					{
+						"key": "NaturalManyToManySource key 2 ✌"
+					},
+					{
+						"key": "NaturalManyToManySource key 1 ☝"
+					}
+				]
+			},
+			{
+				"name": "NaturalManyToManyTarget name 2 ✌",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 2 ✌"
+				},
+				"sources": [
+					{
+						"key": "NaturalManyToManySource key 2 ✌"
+					},
+					{
+						"key": "NaturalManyToManySource key 1 ☝"
+					}
+				]
+			}
+		],
+		"syntheticManyToManySources": [
+			{
+				"id": 1,
+				"targets": [
+					{
+						"id": 2
+					},
+					{
+						"id": 1
+					}
+				]
+			},
+			{
+				"id": 2,
+				"targets": [
+					{
+						"id": 2
+					},
+					{
+						"id": 1
+					}
+				]
+			}
+		],
+		"syntheticManyToManyTargets": [
+			{
+				"id": 1,
+				"sources": [
+					{
+						"id": 2
+					},
+					{
+						"id": 1
+					}
+				]
+			},
+			{
+				"id": 2,
+				"sources": [
+					{
+						"id": 2
+					},
+					{
+						"id": 1
+					}
+				]
+			}
+		],
+		"manyToManySelves": [
+			{
+				"key": "ManyToManySelf key 1 ☝",
+				"managers": [
+					{
+						"key": "ManyToManySelf key 2 ✌"
+					},
+					{
+						"key": "ManyToManySelf key 1 ☝"
+					}
+				],
+				"reports": [
+					{
+						"key": "ManyToManySelf key 2 ✌"
+					},
+					{
+						"key": "ManyToManySelf key 1 ☝"
+					}
+				]
+			},
+			{
+				"key": "ManyToManySelf key 2 ✌",
+				"managers": [
+					{
+						"key": "ManyToManySelf key 2 ✌"
+					},
+					{
+						"key": "ManyToManySelf key 1 ☝"
+					}
+				],
+				"reports": [
+					{
+						"key": "ManyToManySelf key 2 ✌"
+					},
+					{
+						"key": "ManyToManySelf key 1 ☝"
+					}
+				]
+			}
 		]
 	}
 }

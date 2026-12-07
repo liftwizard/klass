@@ -1,0 +1,13 @@
+{
+	id: 1,
+	value: "source value 1",
+	version:
+	{
+		number: 1,
+	},
+	targets: [
+		{
+			id: 1,
+		},
+	],
+}

@@ -1,0 +1,1 @@
+alter table SOURCE add constraint SOURCE_PK primary key (key);

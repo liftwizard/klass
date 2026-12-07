@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.data.store.DataStore;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 
 public class PersistentDeleter
 {
@@ -38,6 +39,12 @@ public class PersistentDeleter
 
 	public void deleteOrTerminate(Klass klass, @Nonnull Object persistentInstance)
 	{
+		// Callers pass the declared type, so resolve the runtime type to find a subclass's own many-to-many ends.
+		Klass mostSpecificClass = this.dataStore.getMostSpecificSubclass(persistentInstance, klass);
+		mostSpecificClass
+			.getAssociationEnds()
+			.select(AssociationEnd::isManyToMany)
+			.each((associationEnd) -> this.dataStore.unlinkAll(persistentInstance, associationEnd));
 		this.dataStore.deleteOrTerminate(persistentInstance);
 	}
 }

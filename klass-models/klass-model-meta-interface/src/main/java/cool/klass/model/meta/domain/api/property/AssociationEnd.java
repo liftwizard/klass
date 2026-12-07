@@ -69,6 +69,31 @@ public interface AssociationEnd
 			);
 	}
 
+	default boolean isManyToMany()
+	{
+		return this.getOwningAssociation().isManyToMany();
+	}
+
+	/**
+	 * Returns whether this end owns the referenced objects.
+	 * Projections nest owned objects, writes create and delete them, and persistence makes them dependent.
+	 * The end of a many-to-many association that is marked owned does not own the referenced objects, only the links, so this returns false for it; see {@link #ownsLinks()}.
+	 * {@link #getModifiers()} still contains the owned modifier.
+	 */
+	@Override
+	default boolean isOwned()
+	{
+		return !this.isManyToMany() && ReferenceProperty.super.isOwned();
+	}
+
+	/**
+	 * Returns whether this end writes the links of a many-to-many association, which is true for the end marked owned.
+	 */
+	default boolean ownsLinks()
+	{
+		return this.isManyToMany() && ReferenceProperty.super.isOwned();
+	}
+
 	default boolean isVersioned()
 	{
 		return this.getOpposite().isVersion();

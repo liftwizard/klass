@@ -1,0 +1,46 @@
+[
+	{
+		"key": "NaturalManyToManySource key 1 ☝",
+		"value": "NaturalManyToManySource value 1 ☝",
+		"targets": [
+			{
+				"name": "NaturalManyToManyTarget name 2 ✌",
+				"value": "NaturalManyToManyTarget value 2 ✌",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 2 ✌"
+				}
+			},
+			{
+				"name": "NaturalManyToManyTarget name 1 ☝",
+				"value": "NaturalManyToManyTarget value 1 ☝",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 1 ☝"
+				}
+			}
+		]
+	},
+	{
+		"key": "NaturalManyToManySource key 2 ✌",
+		"value": "NaturalManyToManySource value 2 ✌",
+		"targets": [
+			{
+				"name": "NaturalManyToManyTarget name 2 ✌",
+				"value": "NaturalManyToManyTarget value 2 ✌",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 2 ✌"
+				}
+			},
+			{
+				"name": "NaturalManyToManyTarget name 1 ☝",
+				"value": "NaturalManyToManyTarget value 1 ☝",
+				"parent":
+				{
+					"key": "NaturalManyToManyTargetParent key 1 ☝"
+				}
+			}
+		]
+	}
+]

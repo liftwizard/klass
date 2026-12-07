@@ -125,7 +125,7 @@ public class QuestionResourceManual
 		QuestionList result = QuestionFinder.findMany(operation);
 		// Deep fetch using projection QuestionReadProjection
 		result.deepFetch(QuestionFinder.answers());
-		result.deepFetch(QuestionFinder.tags().tag());
+		result.deepFetch(QuestionFinder.tags());
 		result.deepFetch(QuestionFinder.version());
 
 		if (result.isEmpty())
@@ -175,7 +175,7 @@ public class QuestionResourceManual
 		// this.id == id
 		Operation queryOperation = QuestionFinder.id().eq(id);
 		QuestionList result = QuestionFinder.findMany(queryOperation);
-		result.deepFetch(QuestionFinder.tags().tag());
+		result.deepFetch(QuestionFinder.tags());
 		result.deepFetch(QuestionFinder.version());
 
 		if (result.isEmpty())

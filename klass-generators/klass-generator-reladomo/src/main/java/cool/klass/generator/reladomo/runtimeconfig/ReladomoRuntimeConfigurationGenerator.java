@@ -35,6 +35,7 @@ import com.gs.fw.common.mithra.mithraruntime.PureObjectsType;
 import cool.klass.generator.reladomo.AbstractReladomoGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.MappingTable;
 import cool.klass.model.meta.domain.api.PackageableElement;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -188,6 +189,7 @@ public class ReladomoRuntimeConfigurationGenerator
 			// TODO: Can a class be transient and abstract? Is that redundant?
 			.reject(Klass::isTransient)
 			.collect(PackageableElement::getFullyQualifiedName)
+			.newWithAll(this.domainModel.getMappingTables().collect(MappingTable::getFullyQualifiedName))
 			.collectWith(ReladomoRuntimeConfigurationGenerator::createMithraObjectConfigurationType, this.cacheType);
 	}
 

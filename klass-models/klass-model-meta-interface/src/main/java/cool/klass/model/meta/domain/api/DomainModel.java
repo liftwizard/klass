@@ -46,6 +46,15 @@ public interface DomainModel
 	@Nonnull
 	ImmutableList<Association> getAssociations();
 
+	/**
+	 * Returns the mapping tables of the many-to-many associations, in association order.
+	 */
+	@Nonnull
+	default ImmutableList<MappingTable> getMappingTables()
+	{
+		return this.getAssociations().flatCollect((association) -> association.getMappingTable().stream().toList());
+	}
+
 	@Nonnull
 	ImmutableList<Projection> getProjections();
 

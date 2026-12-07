@@ -70,6 +70,29 @@ public interface DataStore
 
 	boolean setToOne(Object persistentSourceInstance, AssociationEnd associationEnd, Object persistentTargetInstance);
 
+	/**
+	 * Adds a link of the many-to-many association of {@code associationEnd} from the source to the target.
+	 * The source is an instance of {@code associationEnd.getOwningClassifier()} and the target is an instance of {@code associationEnd.getType()}.
+	 * Runs in the caller's transaction.
+	 */
+	void link(Object persistentSourceInstance, AssociationEnd associationEnd, Object persistentTargetInstance);
+
+	/**
+	 * Removes the link of the many-to-many association of {@code associationEnd} from the source to the target.
+	 * The source is an instance of {@code associationEnd.getOwningClassifier()} and the target is an instance of {@code associationEnd.getType()}.
+	 * Deletes the link, or terminates it when the association is system temporal.
+	 * Runs in the caller's transaction.
+	 */
+	void unlink(Object persistentSourceInstance, AssociationEnd associationEnd, Object persistentTargetInstance);
+
+	/**
+	 * Removes every link of the many-to-many association of {@code associationEnd} from the instance.
+	 * The instance is an instance of {@code associationEnd.getOwningClassifier()}.
+	 * Deletes the links, or terminates them when the association is system temporal.
+	 * Runs in the caller's transaction.
+	 */
+	void unlinkAll(Object persistentInstance, AssociationEnd associationEnd);
+
 	void deleteOrTerminate(@Nonnull Object persistentInstance);
 
 	void purgeAll(@Nonnull Klass klass);

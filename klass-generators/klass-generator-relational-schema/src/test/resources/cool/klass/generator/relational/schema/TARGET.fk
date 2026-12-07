@@ -1,0 +1,6 @@
+alter table TARGET add constraint TARGET_FK_PARENT foreign key (
+    parent_key
+)
+references TARGET_PARENT(
+    key
+);
