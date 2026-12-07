@@ -253,3 +253,20 @@ association GaugeMeter
     systems: Gauge[0..*];
     meters : Meter[0..*] owned;
 }
+
+class Sponsor
+{
+    id: Long id key;
+}
+
+class Grant
+{
+    id: Long id key;
+}
+
+// Only 'owned' is allowed on a many-to-many association end
+association SponsorGrant
+{
+    sponsors: Sponsor[0..*] createdBy;
+    grants  : Grant[0..*] owned version lastUpdatedBy;
+}

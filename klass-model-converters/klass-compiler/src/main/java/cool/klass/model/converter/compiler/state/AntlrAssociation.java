@@ -334,6 +334,8 @@ public class AntlrAssociation
 	{
 		this.reportManyToManyOwnershipErrors(compilerAnnotationHolder);
 		this.reportManyToManyMultiplicityErrors(compilerAnnotationHolder);
+		this.reportManyToManyModifierErrors(compilerAnnotationHolder, this.getSourceEnd());
+		this.reportManyToManyModifierErrors(compilerAnnotationHolder, this.getTargetEnd());
 
 		if (this.reportEndTypeErrors(compilerAnnotationHolder))
 		{
@@ -408,6 +410,32 @@ public class AntlrAssociation
 			ownedEnd.getName()
 		);
 		compilerAnnotationHolder.add("ERR_MTM_MUL", message, unownedEnd.getMultiplicity());
+	}
+
+	/**
+	 * Reports every modifier but 'owned' on a many-to-many association end, because links have no audit, version, final or private behavior.
+	 */
+	private void reportManyToManyModifierErrors(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrAssociationEnd associationEnd
+	)
+	{
+		for (AntlrModifier modifier : associationEnd.getModifiers())
+		{
+			if (modifier.isOwned())
+			{
+				continue;
+			}
+
+			String message = String.format(
+				"Modifier '%s' is not allowed on association end '%s.%s' of many-to-many association '%s'. Only 'owned' is allowed.",
+				modifier.getKeyword(),
+				associationEnd.getOwningClassifier().getName(),
+				associationEnd.getName(),
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_MTM_MOD", message, modifier);
+		}
 	}
 
 	private void reportBothEndsOwned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
