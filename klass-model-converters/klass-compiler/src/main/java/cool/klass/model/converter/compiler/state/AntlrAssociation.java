@@ -24,9 +24,11 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import cool.klass.model.converter.compiler.AssociationEndSingularizer;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaVisitor;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
 import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
@@ -332,34 +334,144 @@ public class AntlrAssociation
 
 	private void reportManyToManyErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.reportManyToManyOwnershipErrors(compilerAnnotationHolder);
-		this.reportManyToManyMultiplicityErrors(compilerAnnotationHolder);
-		this.reportManyToManyModifierErrors(compilerAnnotationHolder, this.getSourceEnd());
-		this.reportManyToManyModifierErrors(compilerAnnotationHolder, this.getTargetEnd());
+		boolean hasOwnershipErrors = this.reportManyToManyOwnershipErrors(compilerAnnotationHolder);
+		boolean hasMultiplicityErrors = this.reportManyToManyMultiplicityErrors(compilerAnnotationHolder);
+		boolean hasSourceModifierErrors = this.reportManyToManyModifierErrors(
+			compilerAnnotationHolder,
+			this.getSourceEnd()
+		);
+		boolean hasTargetModifierErrors = this.reportManyToManyModifierErrors(
+			compilerAnnotationHolder,
+			this.getTargetEnd()
+		);
 
 		if (this.reportEndTypeErrors(compilerAnnotationHolder))
 		{
 			return;
 		}
 
-		this.reportManyToManyTemporalityErrors(compilerAnnotationHolder);
-		this.reportManyToManyTransientErrors(compilerAnnotationHolder);
+		boolean hasTemporalityErrors = this.reportManyToManyTemporalityErrors(compilerAnnotationHolder);
+		boolean hasTransientErrors = this.reportManyToManyTransientErrors(compilerAnnotationHolder);
 
-		if (this.relationship == null)
-		{
-			this.reportMissingRelationship(compilerAnnotationHolder);
-		}
-		else
+		if (this.relationship != null)
 		{
 			String message = String.format(
 				"Association '%s' has two to-many ends, so it is a many-to-many association and must not declare a relationship. Its mapping table and foreign keys are inferred from the association name and the association end names.",
 				this.getName()
 			);
 			compilerAnnotationHolder.add("ERR_MTM_REL", message, this.relationship);
+			return;
 		}
+
+		this.reportMissingRelationship(compilerAnnotationHolder);
+
+		if (
+			hasOwnershipErrors ||
+			hasMultiplicityErrors ||
+			hasSourceModifierErrors ||
+			hasTargetModifierErrors ||
+			hasTemporalityErrors ||
+			hasTransientErrors
+		)
+		{
+			return;
+		}
+
+		this.reportManyToManyColumnNameErrors(compilerAnnotationHolder);
 	}
 
-	private void reportManyToManyOwnershipErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	/**
+	 * Reports end names whose singular cannot be inferred, then duplicate column names in the mapping table.
+	 */
+	private void reportManyToManyColumnNameErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		Optional<MappingForeignKeyNames> sourceNames = this.getMappingForeignKeyNames(this.getSourceEnd());
+		Optional<MappingForeignKeyNames> targetNames = this.getMappingForeignKeyNames(this.getTargetEnd());
+
+		if (sourceNames.isEmpty())
+		{
+			this.reportUnknownSingular(compilerAnnotationHolder, this.getSourceEnd());
+		}
+		if (targetNames.isEmpty())
+		{
+			this.reportUnknownSingular(compilerAnnotationHolder, this.getTargetEnd());
+		}
+
+		sourceNames
+			.flatMap((source) -> targetNames.map((target) -> source.columnNames().newWithAll(target.columnNames())))
+			.ifPresent((columnNames) -> this.reportDuplicateColumnNames(compilerAnnotationHolder, columnNames));
+	}
+
+	private void reportUnknownSingular(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrAssociationEnd associationEnd
+	)
+	{
+		// ERR_ASS_PLU already reports an end name that looks singular
+		if (associationEnd.hasTypeNameSuffix())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Could not infer the singular of association end name '%s.%s' in many-to-many association '%s'. The singular names the mapping table's foreign key columns, so the name must be the plural of its type's name, like 'tags' for 'Tag', or an English plural ending in 's'.",
+			associationEnd.getOwningClassifier().getName(),
+			associationEnd.getName(),
+			this.getName()
+		);
+		compilerAnnotationHolder.add("ERR_MTM_SNG", message, associationEnd, associationEnd.getNameContext());
+	}
+
+	/**
+	 * Reports column names that appear more than once among both ends' foreign key columns and the temporal columns.
+	 * Both end types have the same temporality, so the source end type's system properties name the temporal columns.
+	 */
+	private void reportDuplicateColumnNames(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull ImmutableList<String> foreignKeyColumnNames
+	)
+	{
+		ImmutableList<String> temporalColumnNames = this.getSourceEnd()
+			.getType()
+			.getAllDataTypeProperties()
+			.select(AntlrDataTypeProperty::isSystem)
+			.collect(AntlrDataTypeProperty::getName);
+		MutableList<String> duplicateColumnNames = foreignKeyColumnNames
+			.newWithAll(temporalColumnNames)
+			.toBag()
+			.selectDuplicates()
+			.toSet()
+			.toSortedList();
+		if (duplicateColumnNames.isEmpty())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Many-to-many association '%s' would give its mapping table the duplicate column names %s. Rename an association end.",
+			this.getName(),
+			duplicateColumnNames
+		);
+		compilerAnnotationHolder.add("ERR_MTM_COL", message, this);
+	}
+
+	/**
+	 * The foreign key stem and column names that an association end contributes to the mapping table, like {@code question} and {@code [questionId]} for {@code questions: Question[0..*]}.
+	 */
+	private Optional<MappingForeignKeyNames> getMappingForeignKeyNames(@Nonnull AntlrAssociationEnd associationEnd)
+	{
+		AntlrClass type = associationEnd.getType();
+		return AssociationEndSingularizer.singularize(associationEnd.getName(), type.getName()).map((stem) ->
+			new MappingForeignKeyNames(
+				stem,
+				type
+					.getAllKeyProperties()
+					.collect((keyProperty) -> stem + LOWER_CAMEL_TO_UPPER_CAMEL.convert(keyProperty.getName()))
+			)
+		);
+	}
+
+	private boolean reportManyToManyOwnershipErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		boolean sourceOwnsLinks = this.getSourceEnd().ownsLinks();
 		boolean targetOwnsLinks = this.getTargetEnd().ownsLinks();
@@ -370,8 +482,9 @@ public class AntlrAssociation
 				this.getName()
 			);
 			this.reportBothEndsOwned(compilerAnnotationHolder, "ERR_MTM_OWN", message);
+			return true;
 		}
-		else if (!sourceOwnsLinks && !targetOwnsLinks)
+		if (!sourceOwnsLinks && !targetOwnsLinks)
 		{
 			String message = String.format(
 				"Many-to-many association '%s' must have exactly one owned end, the end whose JSON adds and removes links. Neither '%s.%s' nor '%s.%s' is owned.",
@@ -382,26 +495,28 @@ public class AntlrAssociation
 				this.getTargetEnd().getName()
 			);
 			compilerAnnotationHolder.add("ERR_MTM_OWN", message, this);
+			return true;
 		}
+		return false;
 	}
 
 	/**
 	 * Reports a required multiplicity on the unowned end, because links are written only through the owned end.
 	 */
-	private void reportManyToManyMultiplicityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private boolean reportManyToManyMultiplicityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		AntlrAssociationEnd sourceEnd = this.getSourceEnd();
 		AntlrAssociationEnd targetEnd = this.getTargetEnd();
 		if (sourceEnd.ownsLinks() == targetEnd.ownsLinks())
 		{
-			return;
+			return false;
 		}
 
 		AntlrAssociationEnd ownedEnd = sourceEnd.ownsLinks() ? sourceEnd : targetEnd;
 		AntlrAssociationEnd unownedEnd = sourceEnd.ownsLinks() ? targetEnd : sourceEnd;
 		if (!unownedEnd.getMultiplicity().getMultiplicity().isRequired())
 		{
-			return;
+			return false;
 		}
 
 		String message = String.format(
@@ -413,23 +528,23 @@ public class AntlrAssociation
 			ownedEnd.getName()
 		);
 		compilerAnnotationHolder.add("ERR_MTM_MUL", message, unownedEnd.getMultiplicity());
+		return true;
 	}
 
 	/**
 	 * Reports every modifier but 'owned' on a many-to-many association end, because links have no audit, version, final or private behavior.
 	 */
-	private void reportManyToManyModifierErrors(
+	private boolean reportManyToManyModifierErrors(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull AntlrAssociationEnd associationEnd
 	)
 	{
-		for (AntlrModifier modifier : associationEnd.getModifiers())
+		ImmutableList<AntlrModifier> invalidModifiers = associationEnd
+			.getModifiers()
+			.reject(AntlrModifier::isOwned)
+			.toImmutable();
+		for (AntlrModifier modifier : invalidModifiers)
 		{
-			if (modifier.isOwned())
-			{
-				continue;
-			}
-
 			String message = String.format(
 				"Modifier '%s' is not allowed on association end '%s.%s' of many-to-many association '%s'. Only 'owned' is allowed.",
 				modifier.getKeyword(),
@@ -439,13 +554,14 @@ public class AntlrAssociation
 			);
 			compilerAnnotationHolder.add("ERR_MTM_MOD", message, modifier);
 		}
+		return invalidModifiers.notEmpty();
 	}
 
 	/**
 	 * Reports end classes whose temporality the mapping table cannot share.
 	 * Both classes must be systemTemporal or both must be non-temporal, and valid time is not supported yet.
 	 */
-	private void reportManyToManyTemporalityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private boolean reportManyToManyTemporalityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		ImmutableList<AntlrAssociationEnd> validTemporalEnds = this.getEndsWithDistinctTypes().select(
 			(associationEnd) -> associationEnd.getType().isValidTemporal()
@@ -469,14 +585,14 @@ public class AntlrAssociation
 
 		if (validTemporalEnds.notEmpty())
 		{
-			return;
+			return true;
 		}
 
 		AntlrClass sourceType = this.getSourceEnd().getType();
 		AntlrClass targetType = this.getTargetEnd().getType();
 		if (sourceType.isSystemTemporal() == targetType.isSystemTemporal())
 		{
-			return;
+			return false;
 		}
 
 		String message = String.format(
@@ -488,6 +604,7 @@ public class AntlrAssociation
 			AntlrAssociation.getTemporalityDescription(targetType)
 		);
 		compilerAnnotationHolder.add("ERR_MTM_TMP", message, this);
+		return true;
 	}
 
 	private static String getTemporalityDescription(@Nonnull AntlrClass type)
@@ -498,7 +615,7 @@ public class AntlrAssociation
 	/**
 	 * Reports transient end classes, because links are stored in a mapping table.
 	 */
-	private void reportManyToManyTransientErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private boolean reportManyToManyTransientErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		ImmutableList<AntlrAssociationEnd> transientEnds = this.getEndsWithDistinctTypes().select((associationEnd) ->
 			associationEnd.getType().isTransient()
@@ -517,6 +634,7 @@ public class AntlrAssociation
 				associationEnd.getElementContext().classReference()
 			);
 		}
+		return transientEnds.notEmpty();
 	}
 
 	/**
@@ -685,5 +803,9 @@ public class AntlrAssociation
 			})
 			.makeString(" && ");
 		return Optional.of(text);
+	}
+
+	private record MappingForeignKeyNames(@Nonnull String stem, @Nonnull ImmutableList<String> columnNames)
+	{
 	}
 }
