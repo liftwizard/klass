@@ -725,6 +725,7 @@ class ProjectionDataTypeProperty
     // parentId                      : Long private;
     propertyClassifierName        : String private maximumLength(256);
     propertyName: String private maximumLength(256);
+    headerText: String maximumLength(8192);
 }
 
 association ProjectionElementHasChildren
@@ -1025,6 +1026,7 @@ projection ProjectionElementProjection on ProjectionElement
     ProjectionProjectionReference.projection: {
         name: "NamedElement name",
     },
+    ProjectionDataTypeProperty.headerText: "ProjectionDataTypeProperty headerText",
     ProjectionDataTypeProperty.dataTypeProperty: {
         owningClassifier: {
             name: "NamedElement name",

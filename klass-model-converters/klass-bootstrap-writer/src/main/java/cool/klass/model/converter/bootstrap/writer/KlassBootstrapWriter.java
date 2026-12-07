@@ -819,6 +819,7 @@ public class KlassBootstrapWriter
 					bootstrappedProjectionDataTypeProperty.setPropertyName(
 						projectionDataTypeProperty.getProperty().getName()
 					);
+					bootstrappedProjectionDataTypeProperty.setHeaderText(projectionDataTypeProperty.getHeaderText());
 					bootstrappedProjectionDataTypeProperty.insert();
 				}
 			}

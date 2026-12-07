@@ -441,6 +441,7 @@ projection ProjectionElementProjection on ProjectionElement
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
     },
+    ProjectionDataTypeProperty.headerText: "ProjectionDataTypeProperty headerText",
     ProjectionDataTypeProperty.dataTypeProperty: {
         NamedElement.name: "NamedElement name",
     },
@@ -515,6 +516,7 @@ projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
 {
     id: "ProjectionElement id",
     name: "ProjectionElement name",
+    headerText: "ProjectionDataTypeProperty headerText",
     children: ProjectionElementProjection,
     parent: {
         id: "ProjectionElement id",
