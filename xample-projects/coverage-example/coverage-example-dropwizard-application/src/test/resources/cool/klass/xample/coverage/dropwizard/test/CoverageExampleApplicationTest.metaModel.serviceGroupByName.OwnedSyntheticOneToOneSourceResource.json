@@ -29,7 +29,7 @@
 		},
 		{
 			"url": "/ownedSyntheticOneToOneSource/{id}",
-			"ordinal": 0,
+			"ordinal": 1,
 			"parameters": [
 				{
 					"type": "path",
@@ -91,7 +91,7 @@
 		},
 		{
 			"url": "/ownedSyntheticOneToOneSource/search-by-target-value",
-			"ordinal": 0,
+			"ordinal": 2,
 			"parameters": [
 				{
 					"type": "query",
