@@ -212,12 +212,4 @@ public interface DataTypeProperty
 	{
 		return this.isForeignKey() && !this.isForeignKeyToSelf();
 	}
-
-	/**
-	 * Returns whether this property is a foreign key to the type that the association end points at.
-	 */
-	default boolean isForeignKeyThrough(@Nonnull AssociationEnd associationEnd)
-	{
-		return this.getKeysMatchingThisForeignKey().containsKey(associationEnd);
-	}
 }
