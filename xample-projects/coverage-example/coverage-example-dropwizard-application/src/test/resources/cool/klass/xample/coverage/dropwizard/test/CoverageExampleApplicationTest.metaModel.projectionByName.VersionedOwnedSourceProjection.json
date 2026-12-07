@@ -5,11 +5,14 @@
 	{
 		"__typename": "klass.model.meta.domain.RootProjection",
 		"name": "VersionedOwnedSourceProjection",
+		"qualifyingClassifier": null,
 		"children": [
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "key",
+				"qualifyingClassifier": null,
 				"children": [],
+				"headerText": "key",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -22,7 +25,9 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "value",
+				"qualifyingClassifier": null,
 				"children": [],
+				"headerText": "value",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -35,6 +40,7 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "version",
+				"qualifyingClassifier": null,
 				"children": [],
 				"associationEnd":
 				{
@@ -52,6 +58,7 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "detail",
+				"qualifyingClassifier": null,
 				"children": [],
 				"associationEnd":
 				{
@@ -69,6 +76,7 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "items",
+				"qualifyingClassifier": null,
 				"children": [],
 				"associationEnd":
 				{

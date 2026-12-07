@@ -847,6 +847,38 @@
 				}
 			},
 			{
+				"__typename": "ProjectionReferenceProperty",
+				"name": "qualifyingClassifier",
+				"parent":
+				{
+					"name": "ProjectionElementProjection"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "ProjectionElement"
+					},
+					"name": "qualifyingClassifier"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "name",
+				"parent":
+				{
+					"name": "qualifyingClassifier"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
 				"__typename": "ProjectionProjectionReference",
 				"name": "children",
 				"parent":
@@ -988,6 +1020,22 @@
 						"name": "NamedElement"
 					},
 					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "headerText",
+				"parent":
+				{
+					"name": "ProjectionElementProjection"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ProjectionDataTypeProperty"
+					},
+					"name": "headerText"
 				}
 			},
 			{
