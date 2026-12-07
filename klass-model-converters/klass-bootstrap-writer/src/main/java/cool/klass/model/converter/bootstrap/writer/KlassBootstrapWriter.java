@@ -936,18 +936,38 @@ public class KlassBootstrapWriter
 			.map(NamedElement::getName)
 			.ifPresent(bootstrappedService::setProjectionName);
 
-		service.getQueryCriteria().ifPresent((criteria) ->
-		{
-			klass.model.meta.domain.Criteria queryCriteria = criteriaByCriteria.get(criteria);
-			Objects.requireNonNull(queryCriteria, "queryCriteria");
-			bootstrappedService.setQueryCriteriaId(queryCriteria.getId());
-		});
+		service
+			.getQueryCriteria()
+			.map((criteria) -> getBootstrappedCriteriaId(criteria, criteriaByCriteria))
+			.ifPresent(bootstrappedService::setQueryCriteriaId);
+		service
+			.getAuthorizeCriteria()
+			.map((criteria) -> getBootstrappedCriteriaId(criteria, criteriaByCriteria))
+			.ifPresent(bootstrappedService::setAuthorizeCriteriaId);
+		service
+			.getValidateCriteria()
+			.map((criteria) -> getBootstrappedCriteriaId(criteria, criteriaByCriteria))
+			.ifPresent(bootstrappedService::setValidateCriteriaId);
+		service
+			.getConflictCriteria()
+			.map((criteria) -> getBootstrappedCriteriaId(criteria, criteriaByCriteria))
+			.ifPresent(bootstrappedService::setConflictCriteriaId);
 
 		// TODO: Bootstrap service orderBy
 		// Optional<OrderBy> orderBy = service.getOrderBy();
 		// bootstrappedService.insert();
 
 		return bootstrappedService;
+	}
+
+	private static long getBootstrappedCriteriaId(
+		@Nonnull Criteria criteria,
+		@Nonnull ImmutableMap<Criteria, klass.model.meta.domain.Criteria> criteriaByCriteria
+	)
+	{
+		klass.model.meta.domain.Criteria bootstrappedCriteria = criteriaByCriteria.get(criteria);
+		Objects.requireNonNull(bootstrappedCriteria, criteria::toString);
+		return bootstrappedCriteria.getId();
 	}
 
 	public static void handleNamedElement(
