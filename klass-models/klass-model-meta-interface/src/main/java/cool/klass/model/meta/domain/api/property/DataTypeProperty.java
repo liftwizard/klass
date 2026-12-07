@@ -167,13 +167,6 @@ public interface DataTypeProperty
 
 	boolean isTemporal();
 
-	boolean isForeignKey();
-
-	/**
-	 * Returns whether this property is a foreign key only to its own class, like the parent id of a tree node.
-	 */
-	boolean isForeignKeyToSelf();
-
 	boolean isVersion();
 
 	@Override
@@ -186,6 +179,13 @@ public interface DataTypeProperty
 	{
 		return this.getModifiers().anySatisfy(Modifier::isUserId);
 	}
+
+	boolean isForeignKey();
+
+	/**
+	 * Returns whether this property is a foreign key only to its own class, like the parent id of a tree node.
+	 */
+	boolean isForeignKeyToSelf();
 
 	default boolean isForeignKeyWithOpposite()
 	{
