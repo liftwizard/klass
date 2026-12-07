@@ -10,10 +10,6 @@
 			{
 				"key": "NaturalManyToManySource key 2 ✌",
 				"value": "NaturalManyToManySource value 2 ✌"
-			},
-			{
-				"key": "NaturalManyToManySource key 1 ☝",
-				"value": "NaturalManyToManySource value 1 ☝"
 			}
 		]
 	},
@@ -28,10 +24,6 @@
 			{
 				"key": "NaturalManyToManySource key 2 ✌",
 				"value": "NaturalManyToManySource value 2 ✌"
-			},
-			{
-				"key": "NaturalManyToManySource key 1 ☝",
-				"value": "NaturalManyToManySource value 1 ☝"
 			}
 		]
 	}

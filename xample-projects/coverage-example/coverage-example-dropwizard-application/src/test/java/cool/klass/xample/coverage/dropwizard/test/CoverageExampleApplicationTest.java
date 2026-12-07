@@ -123,19 +123,19 @@ class CoverageExampleApplicationTest
 
 	private void manyToManyDelete()
 	{
-		// Deleting a non-temporal object that still has links fails on the mapping table's foreign key
+		// Deleting a non-temporal object deletes its links
 		Response naturalResponse = this.delete(
 			"naturalManyToManySource.delete",
 			"naturalManyToManySource/NaturalManyToManySource key 1 ☝"
 		);
-		this.assertResponseStatus(naturalResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertEmptyResponse(Status.NO_CONTENT, naturalResponse);
 		this.assertUrlReturns("naturalManyToManyTarget.getAfterDelete", "naturalManyToManyTarget");
 
 		Response selfResponse = this.delete("manyToManySelf.delete", "manyToManySelf/ManyToManySelf key 2 ✌");
-		this.assertResponseStatus(selfResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertEmptyResponse(Status.NO_CONTENT, selfResponse);
 		this.assertUrlReturns("manyToManySelf.getAfterDelete", "manyToManySelf");
 
-		// Terminating a systemTemporal object succeeds, but its links stay current
+		// Terminating a systemTemporal object terminates its links
 		Response syntheticResponse = this.delete("syntheticManyToManySource.delete", "syntheticManyToManySource/2");
 		this.assertEmptyResponse(Status.NO_CONTENT, syntheticResponse);
 		this.assertUrlReturns("syntheticManyToManyTarget.getAfterDelete", "syntheticManyToManyTarget");

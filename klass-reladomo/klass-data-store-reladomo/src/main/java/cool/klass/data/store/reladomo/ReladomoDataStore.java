@@ -805,13 +805,9 @@ public class ReladomoDataStore
 		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
 		AbstractRelatedFinder mappingFinder = this.getRelatedFinder(mappingTable.getFullyQualifiedName());
 
-		ImmutableList<MappingColumn> sourceColumns = mappingTable
-			.getForeignKey(associationEnd.getOpposite())
-			.getColumns();
-		ImmutableList<MappingColumn> targetColumns = mappingTable.getForeignKey(associationEnd).getColumns();
 		ImmutableList<Operation> operations = Lists.immutable
-			.withAll(this.getMappingColumnOperations(mappingFinder, sourceColumns, persistentSourceInstance))
-			.newWithAll(this.getMappingColumnOperations(mappingFinder, targetColumns, persistentTargetInstance));
+			.withAll(this.getLinkOperations(mappingFinder, associationEnd.getOpposite(), persistentSourceInstance))
+			.newWithAll(this.getLinkOperations(mappingFinder, associationEnd, persistentTargetInstance));
 		Operation operation = operations.reduce(Operation::and).orElseThrow();
 
 		Object link = Objects.requireNonNull(
@@ -819,6 +815,41 @@ public class ReladomoDataStore
 			() -> "Expected a link in " + mappingTable.getName() + " matching " + operation
 		);
 		this.deleteOrTerminate(link);
+	}
+
+	@Override
+	public void unlinkAll(@Nonnull Object persistentInstance, @Nonnull AssociationEnd associationEnd)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		AbstractRelatedFinder mappingFinder = this.getRelatedFinder(mappingTable.getFullyQualifiedName());
+
+		Operation operation = this.getLinkOperations(mappingFinder, associationEnd.getOpposite(), persistentInstance)
+			.reduce(Operation::and)
+			.orElseThrow();
+
+		MithraList<?> links = mappingFinder.findMany(operation);
+		for (Object link : links)
+		{
+			this.deleteOrTerminate(link);
+		}
+
+		// Reladomo batches deletes by class and does not know that the instance's own delete depends on these, so write them first.
+		MithraManagerProvider.getMithraManager().getCurrentTransaction().executeBufferedOperations();
+	}
+
+	/**
+	 * Matches the mapping columns that reference {@code associationEnd.getType()} against the keys of the instance.
+	 */
+	@Nonnull
+	private ImmutableList<Operation> getLinkOperations(
+		@Nonnull AbstractRelatedFinder mappingFinder,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentInstance
+	)
+	{
+		MappingTable mappingTable = associationEnd.getOwningAssociation().getMappingTable().orElseThrow();
+		ImmutableList<MappingColumn> columns = mappingTable.getForeignKey(associationEnd).getColumns();
+		return this.getMappingColumnOperations(mappingFinder, columns, persistentInstance);
 	}
 
 	@Nonnull

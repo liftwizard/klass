@@ -2,14 +2,6 @@
 	"error": null,
 	"links": [
 		{
-			"sourceId": 1,
-			"targetId": 1
-		},
-		{
-			"sourceId": 1,
-			"targetId": 2
-		},
-		{
 			"sourceId": 2,
 			"targetId": 1
 		},

@@ -647,7 +647,7 @@ class PersistentWriterValidatorTest
 		throws JsonProcessingException
 	{
 		// Each case starts from the links the previous case on the same association left, so the unowned side goes first.
-		// The schema has foreign keys on non-temporal mapping tables, so deleting a linked non-temporal object fails.
+		// Deleting an object deletes or terminates its links, which the foreign keys on non-temporal mapping tables require.
 		this.delete(
 			"Delete_NaturalManyToManyTarget",
 			"NaturalManyToManyTarget",

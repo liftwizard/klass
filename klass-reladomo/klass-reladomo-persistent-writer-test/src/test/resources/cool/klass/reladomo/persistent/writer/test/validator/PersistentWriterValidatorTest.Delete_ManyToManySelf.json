@@ -1,17 +1,4 @@
 {
-	"error": "JdbcSQLIntegrityConstraintViolationException: Referential integrity constraint violation: \"MANAGERS_HAVE_REPORTS_FK_MANAGER: PUBLIC.MANAGERS_HAVE_REPORTS FOREIGN KEY(MANAGER_KEY) REFERENCES PUBLIC.MANY_TO_MANY_SELF(\"\"KEY\"\") ('self 1')\"; SQL statement:\ndelete from \"MANY_TO_MANY_SELF\" where \"KEY\" = ? [23503-252]",
-	"links": [
-		{
-			"managerKey": "self 1",
-			"reportKey": "self 1"
-		},
-		{
-			"managerKey": "self 1",
-			"reportKey": "self 2"
-		},
-		{
-			"managerKey": "self 2",
-			"reportKey": "self 1"
-		}
-	]
+	"error": null,
+	"links": []
 }
