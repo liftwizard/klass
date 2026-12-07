@@ -5230,7 +5230,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
-				"name": "MemberReferencePathProjection",
+				"name": "CriteriaProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
 				{
@@ -5239,20 +5239,11 @@
 			},
 			{
 				"__typename": "NamedProjection",
-				"name": "CriteriaProjection",
-				"packageName": "klass.model.meta.domain",
-				"rootProjection":
-				{
-					"id": 28
-				}
-			},
-			{
-				"__typename": "NamedProjection",
 				"name": "AssociationProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
 				{
-					"id": 29
+					"id": 28
 				}
 			},
 			{
