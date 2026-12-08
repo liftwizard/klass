@@ -8,7 +8,7 @@ At (AmbiguousTypesErrorTest.klass:22:19)
 [39m20║ [36m{
 [39m22║     [39mgoodProperty[36m: [39mAmbiguousEnumeration[36m;
 [39m  ║ [33m                  ^^^^^^^^^^^^^^^^^^^^
-[39m39║ [36m}
+[39m41║ [36m}
 [m
 [36mLocation:  [mAmbiguousTypesErrorTest.klass:22:19[m
 [36mFile:      [mAmbiguousTypesErrorTest.klass[m
