@@ -1,17 +1,17 @@
 ════════════════════════════════════════ [35mERR_DUP_PRP[m ════════════════════════════════════════
-[31mError: Duplicate member: 'GoodClass.ambiguousDataProperty'.[m
+[31mError: Duplicate member: 'ClassWithAmbiguousExtends.ambiguousDataProperty'.[m
 
-At (AmbiguousTypesErrorTest.klass:25:5)
+At (AmbiguousTypesErrorTest.klass:55:5)
 
 [39m 1║ [35mpackage [39mdummy
-[39m19║ [35mclass [39mGoodClass
-[39m20║ [36m{
-[39m25║     [39mambiguousDataProperty[36m: [39mGoodEnum[36m;
+[39m51║ [35mclass [39mClassWithAmbiguousExtends [35mextends [39mAmbiguousClass [35mimplements [39mAmbiguousInterface
+[39m52║ [36m{
+[39m55║     [39mambiguousDataProperty[36m: [39mGoodEnum[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^
-[39m39║ [36m}
+[39m69║ [36m}
 [m
-[36mLocation:  [mAmbiguousTypesErrorTest.klass:25:5[m
+[36mLocation:  [mAmbiguousTypesErrorTest.klass:55:5[m
 [36mFile:      [mAmbiguousTypesErrorTest.klass[m
-[36mLine:      [m25[m
+[36mLine:      [m55[m
 [36mCharacter: [m5
 ═════════════════════════════════════════════════════════════════════════════════════════════
