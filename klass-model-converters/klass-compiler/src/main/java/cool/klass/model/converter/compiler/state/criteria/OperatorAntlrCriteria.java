@@ -71,6 +71,12 @@ public class OperatorAntlrCriteria
 		return (CriteriaOperatorContext) super.getElementContext();
 	}
 
+	@Nonnull
+	public AntlrOperator getOperator()
+	{
+		return this.operator;
+	}
+
 	@Nullable
 	public AntlrExpressionValue getSourceValue()
 	{

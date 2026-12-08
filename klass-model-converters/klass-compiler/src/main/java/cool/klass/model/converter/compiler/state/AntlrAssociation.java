@@ -26,6 +26,7 @@ import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaVisitor;
+import cool.klass.model.converter.compiler.state.criteria.CriteriaEquivalenceKey;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
@@ -355,6 +356,63 @@ public class AntlrAssociation
 		}
 	}
 
+	/**
+	 * Reports that this association joins the same classes with the same relationship as the other associations, so their ends always hold the same objects.
+	 */
+	public void reportDuplicateRelationship(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull ImmutableList<AntlrAssociation> duplicateAssociations
+	)
+	{
+		AntlrClass sourceType = this.getSourceEnd().getType();
+		AntlrClass targetType = this.getTargetEnd().getType();
+		String joinedClasses =
+			sourceType == targetType ?
+				"'%s' to itself".formatted(sourceType.getName()) :
+				"'%s' and '%s'".formatted(sourceType.getName(), targetType.getName());
+		String message = String.format(
+			"Association '%s' joins %s with the same relationship as %s.",
+			this.getName(),
+			joinedClasses,
+			duplicateAssociations
+				.collect((duplicateAssociation) -> "association '%s'".formatted(duplicateAssociation.getName()))
+				.makeString(" and ")
+		);
+		compilerAnnotationHolder.add(
+			"ERR_ASO_DUP",
+			message,
+			this.relationship,
+			this.relationship.getElementContext().criteriaExpression()
+		);
+	}
+
+	/**
+	 * The classes this association joins and the structure of its relationship, or empty when the association is missing an end, a class, a relationship, or a property its relationship refers to.
+	 */
+	public Optional<DuplicateRelationshipKey> getDuplicateRelationshipKey()
+	{
+		if (this.associationEnds.size() != 2 || this.relationship == null)
+		{
+			return Optional.empty();
+		}
+
+		AntlrClass sourceType = this.getSourceEnd().getType();
+		AntlrClass targetType = this.getTargetEnd().getType();
+		if (
+			sourceType == AntlrClass.NOT_FOUND ||
+			sourceType == AntlrClass.AMBIGUOUS ||
+			targetType == AntlrClass.NOT_FOUND ||
+			targetType == AntlrClass.AMBIGUOUS
+		)
+		{
+			return Optional.empty();
+		}
+
+		return CriteriaEquivalenceKey.of(this.relationship.getCriteria(), sourceType, targetType).map((criteriaKey) ->
+			new DuplicateRelationshipKey(sourceType, targetType, criteriaKey)
+		);
+	}
+
 	public AntlrRelationship getRelationship()
 	{
 		return Objects.requireNonNull(this.relationship);
@@ -456,5 +514,16 @@ public class AntlrAssociation
 			})
 			.makeString(" && ");
 		return Optional.of(text);
+	}
+
+	/**
+	 * Associations with equal keys join the same classes with the same relationship.
+	 */
+	public record DuplicateRelationshipKey(
+		AntlrClass sourceType,
+		AntlrClass targetType,
+		CriteriaEquivalenceKey criteriaKey
+	)
+	{
 	}
 }

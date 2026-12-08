@@ -22,6 +22,8 @@ public interface AntlrCriteriaVisitor
 {
 	void visitAll(@Nonnull AllAntlrCriteria allCriteria);
 
+	void visitNative(@Nonnull NativeAntlrCriteria nativeCriteria);
+
 	void visitAnd(@Nonnull AntlrAndCriteria andCriteria);
 
 	void visitOr(@Nonnull AntlrOrCriteria orCriteria);

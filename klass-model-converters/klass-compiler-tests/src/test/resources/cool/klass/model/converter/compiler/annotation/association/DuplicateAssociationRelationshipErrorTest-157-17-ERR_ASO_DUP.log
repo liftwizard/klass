@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
+[31mError: Association 'TripleSourceHasRegroupedTarget' joins 'TripleSource' and 'TripleTarget' with the same relationship as association 'TripleSourceHasTarget' and association 'TripleSourceHasReorderedTarget'.[m
+
+At (DuplicateAssociationRelationshipErrorTest.klass:157:18)
+
+[39m  1║ [35mpackage [39mdummy
+[39m152║ [35massociation [39mTripleSourceHasRegroupedTarget
+[39m153║ [36m{
+[39m157║     [35mrelationship [32mthis[36m.[39mfirstTargetId [35m== [39mTripleTarget[36m.[39mfirstId [35m&& [36m([32mthis[36m.[39msecondTargetId [35m== [39mTripleTarget[36m.[39msecondId [35m&& [32mthis[36m.[39mthirdTargetId [35m== [39mTripleTarget[36m.[39mthirdId[36m)
+[39m   ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m158║ [36m}
+[m
+[36mLocation:  [mDuplicateAssociationRelationshipErrorTest.klass:157:18[m
+[36mFile:      [mDuplicateAssociationRelationshipErrorTest.klass[m
+[36mLine:      [m157[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════
