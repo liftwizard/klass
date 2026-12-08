@@ -1,0 +1,20 @@
+════════════════════════════════════════ [35mERR_DTP_ORD[m ════════════════════════════════════════
+[31mError: The properties of class 'DuplicateTopLevelElement' are not declared in the correct order. Expected '[duplicateMember, otherMember, duplicateMember]' but found '[duplicateMember, duplicateMember, otherMember]'.
+keys:                      [duplicateMember].
+foreign keys but not keys: [otherMember].
+Other:                     [duplicateMember].
+[m
+
+At (DuplicateNamesErrorTest.klass:15:7)
+
+[39m 1║ [35mpackage [39mdummy
+[39m15║ [35mclass [39mDuplicateTopLevelElement
+[39m  ║ [31m      ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m16║ [36m{
+[39m25║ [36m}
+[m
+[36mLocation:  [mDuplicateNamesErrorTest.klass:15:7[m
+[36mFile:      [mDuplicateNamesErrorTest.klass[m
+[36mLine:      [m15[m
+[36mCharacter: [m7
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,14 +1,16 @@
 ════════════════════════════════════════ [35mERR_DUP_TOP[m ════════════════════════════════════════
-[31mError: Duplicate top level item name: 'AmbiguousProjection'.[m
+[31mError: Duplicate top level item name: 'DuplicateTopLevelElement'.[m
 
-At (AmbiguousTypesErrorTest.klass:41:12)
+At (DuplicateNamesErrorTest.klass:43:12)
 
 [39m 1║ [35mpackage [39mdummy
-[39m41║ [35mprojection [39mAmbiguousProjection [35mon [39mGoodClass [36m{[36m}
-[39m  ║ [31m           ^^^^^^^^^^^^^^^^^^^
+[39m43║ [35mprojection [39mDuplicateTopLevelElement [35mon [39mDuplicateTopLevelElement
+[39m  ║ [31m           ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m44║ [36m{
+[39m52║ [36m}
 [m
-[36mLocation:  [mAmbiguousTypesErrorTest.klass:41:12[m
-[36mFile:      [mAmbiguousTypesErrorTest.klass[m
-[36mLine:      [m41[m
+[36mLocation:  [mDuplicateNamesErrorTest.klass:43:12[m
+[36mFile:      [mDuplicateNamesErrorTest.klass[m
+[36mLine:      [m43[m
 [36mCharacter: [m12
 ═════════════════════════════════════════════════════════════════════════════════════════════

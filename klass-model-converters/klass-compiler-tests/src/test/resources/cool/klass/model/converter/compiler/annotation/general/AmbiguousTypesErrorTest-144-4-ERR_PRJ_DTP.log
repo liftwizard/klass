@@ -1,14 +1,14 @@
 ════════════════════════════════════════ [35mERR_PRJ_DTP[m ════════════════════════════════════════
-[31mError: Cannot find member 'GoodClass.goodParameterizedProperty3'.[m
+[31mError: Cannot find member 'GoodClass.goodParameterizedProperty1'.[m
 
 At (AmbiguousTypesErrorTest.klass:144:5)
 
 [39m  1║ [35mpackage [39mdummy
-[39m138║ [35mprojection [39mProjectionWithGoodClass [35mon [39mGoodClass
-[39m139║ [36m{
-[39m144║     [39mgoodParameterizedProperty3[36m: [34m"Header"[36m,
+[39m140║ [35mprojection [39mProjectionWithGoodClass [35mon [39mGoodClass
+[39m141║ [36m{
+[39m144║     [39mgoodParameterizedProperty1[36m: [34m"Header"[36m,
 [39m   ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-[39m170║ [36m}
+[39m172║ [36m}
 [m
 [36mLocation:  [mAmbiguousTypesErrorTest.klass:144:5[m
 [36mFile:      [mAmbiguousTypesErrorTest.klass[m

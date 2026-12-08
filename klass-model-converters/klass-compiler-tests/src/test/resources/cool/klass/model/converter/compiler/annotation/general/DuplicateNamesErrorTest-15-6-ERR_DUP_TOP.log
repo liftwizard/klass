@@ -7,7 +7,7 @@ At (DuplicateNamesErrorTest.klass:15:7)
 [39m15║ [35mclass [39mDuplicateTopLevelElement
 [39m  ║ [31m      ^^^^^^^^^^^^^^^^^^^^^^^^
 [39m16║ [36m{
-[39m24║ [36m}
+[39m25║ [36m}
 [m
 [36mLocation:  [mDuplicateNamesErrorTest.klass:15:7[m
 [36mFile:      [mDuplicateNamesErrorTest.klass[m
