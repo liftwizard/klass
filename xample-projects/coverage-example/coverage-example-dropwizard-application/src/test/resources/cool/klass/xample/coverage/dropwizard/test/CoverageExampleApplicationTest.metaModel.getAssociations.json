@@ -5044,6 +5044,148 @@
 		}
 	},
 	{
+		"name": "PrivateKeyOnlyOneToOne",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "PrivateKeyOnlySource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "PrivateKeyOnlyTarget"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "PrivateKeyOnlySource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "PrivateKeyOnlySource"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "PrivateKeyOnlyTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "PrivateKeyOnlyTarget"
+					},
+					"name": "sourceKey"
+				}
+			}
+		}
+	},
+	{
+		"name": "PrivateKeyOnlySourceHasPrivateIdOnlyTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "PrivateKeyOnlySource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "privateIdOnlyTargets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "PrivateIdOnlyTarget"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "PrivateKeyOnlySource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "PrivateKeyOnlySource"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "PrivateIdOnlyTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "PrivateIdOnlyTarget"
+					},
+					"name": "sourceKey"
+				}
+			}
+		}
+	},
+	{
 		"name": "OwnedNaturalSelfOneToMany",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
