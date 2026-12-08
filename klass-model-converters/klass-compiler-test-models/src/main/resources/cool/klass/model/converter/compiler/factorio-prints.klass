@@ -335,7 +335,7 @@ association BlueprintHasAuthoredBy
     // createdById is used for two relationships, and we expect it to be set only as an audit property
     // Alternately, we could change the validators and synchronizers to not allow writing to a relationship with an audit property
     // Then this could become required again
-    author: FirebaseUser[0..1] final;
+    author: FirebaseUser[0..1] createdBy final;
 
     relationship this.createdById == FirebaseUser.userId
 }

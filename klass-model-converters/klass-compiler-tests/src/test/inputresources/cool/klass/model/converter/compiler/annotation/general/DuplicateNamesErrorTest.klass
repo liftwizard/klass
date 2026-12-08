@@ -16,6 +16,7 @@ class DuplicateTopLevelElement
 {
     duplicateMember: String key;
     duplicateMember: DuplicateTopLevelElement;
+    otherMember: String;
 
     duplicateMember(duplicateParameter: String[1..1], duplicateParameter: String[1..1]): DuplicateTopLevelElement[1..1]
     {
@@ -36,7 +37,7 @@ association DuplicateAssociationEnd
     duplicateAssociationEnd: DuplicateTopLevelElement[1..1];
     duplicateAssociationEnd: DuplicateTopLevelElement[0..1];
 
-    relationship this.duplicateMember == DuplicateTopLevelElement.duplicateMember
+    relationship this.otherMember == DuplicateTopLevelElement.otherMember
 }
 
 projection DuplicateTopLevelElement on DuplicateTopLevelElement

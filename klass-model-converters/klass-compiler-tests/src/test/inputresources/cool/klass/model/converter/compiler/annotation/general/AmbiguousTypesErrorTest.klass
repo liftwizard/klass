@@ -21,6 +21,8 @@ class GoodClass
     key: String key;
     goodProperty: AmbiguousEnumeration;
     parentKey: String? private;
+    irrelevantParentKey1: String? private;
+    irrelevantParentKey2: String? private;
     ambiguousDataProperty: GoodEnum;
     ambiguousDataProperty: GoodEnum;
 
@@ -103,7 +105,7 @@ association IrrelevantGoodAssociation1
     parent4: GoodClass[0..1];
     ambiguousAssociationEnd: GoodClass[0..*];
 
-    relationship this.key == GoodClass.parentKey
+    relationship this.key == GoodClass.irrelevantParentKey1
 }
 
 association IrrelevantGoodAssociation2
@@ -111,7 +113,7 @@ association IrrelevantGoodAssociation2
     parent5: GoodClass[0..1];
     ambiguousAssociationEnd: GoodClass[0..*];
 
-    relationship this.key == GoodClass.parentKey
+    relationship this.key == GoodClass.irrelevantParentKey2
 }
 
 association IrrelevantGoodAssociation3
