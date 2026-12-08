@@ -946,9 +946,7 @@ public class IncomingUpdateDataModelValidator
 		OrderedMap<AssociationEnd, DataTypeProperty> keyMatchingThisForeignKey =
 			keyProperty.getKeysMatchingThisForeignKey();
 
-		AssociationEnd opposite = associationEnd.getOpposite();
-
-		if (keyMatchingThisForeignKey.containsKey(opposite))
+		if (associationEnd.hasForeignKey(keyProperty))
 		{
 			return false;
 		}
