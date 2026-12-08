@@ -78,3 +78,89 @@ association NodeHasDuplicateChildren
 
     relationship this.id == Node.parentId
 }
+
+class CompoundSource
+{
+    id                 : Long key;
+    firstTargetId      : Long?;
+    secondTargetId     : Long?;
+    otherSecondTargetId: Long?;
+}
+
+class CompoundTarget
+{
+    firstId : Long key;
+    secondId: Long key;
+}
+
+association CompoundSourceHasTarget
+{
+    compoundSources: CompoundSource[0..*];
+    compoundTarget : CompoundTarget[0..1];
+
+    relationship this.firstTargetId == CompoundTarget.firstId && this.secondTargetId == CompoundTarget.secondId
+}
+
+association CompoundSourceHasReorderedTarget
+{
+    reorderedCompoundSources: CompoundSource[0..*];
+    reorderedCompoundTarget : CompoundTarget[0..1];
+
+    relationship CompoundTarget.secondId == this.secondTargetId && this.firstTargetId == CompoundTarget.firstId
+}
+
+association CompoundSourceHasOtherTarget
+{
+    otherCompoundSources: CompoundSource[0..*];
+    otherCompoundTarget : CompoundTarget[0..1];
+
+    relationship this.firstTargetId == CompoundTarget.firstId && this.otherSecondTargetId == CompoundTarget.secondId
+}
+
+class TripleSource
+{
+    id                : Long key;
+    firstTargetId     : Long?;
+    secondTargetId    : Long?;
+    thirdTargetId     : Long?;
+    otherThirdTargetId: Long?;
+}
+
+class TripleTarget
+{
+    firstId : Long key;
+    secondId: Long key;
+    thirdId : Long key;
+}
+
+association TripleSourceHasTarget
+{
+    tripleSources: TripleSource[0..*];
+    tripleTarget : TripleTarget[0..1];
+
+    relationship this.firstTargetId == TripleTarget.firstId && this.secondTargetId == TripleTarget.secondId && this.thirdTargetId == TripleTarget.thirdId
+}
+
+association TripleSourceHasReorderedTarget
+{
+    reorderedTripleSources: TripleSource[0..*];
+    reorderedTripleTarget : TripleTarget[0..1];
+
+    relationship this.thirdTargetId == TripleTarget.thirdId && this.firstTargetId == TripleTarget.firstId && this.secondTargetId == TripleTarget.secondId
+}
+
+association TripleSourceHasRegroupedTarget
+{
+    regroupedTripleSources: TripleSource[0..*];
+    regroupedTripleTarget : TripleTarget[0..1];
+
+    relationship this.firstTargetId == TripleTarget.firstId && (this.secondTargetId == TripleTarget.secondId && this.thirdTargetId == TripleTarget.thirdId)
+}
+
+association TripleSourceHasOtherTarget
+{
+    otherTripleSources: TripleSource[0..*];
+    otherTripleTarget : TripleTarget[0..1];
+
+    relationship this.firstTargetId == TripleTarget.firstId && this.secondTargetId == TripleTarget.secondId && this.otherThirdTargetId == TripleTarget.thirdId
+}

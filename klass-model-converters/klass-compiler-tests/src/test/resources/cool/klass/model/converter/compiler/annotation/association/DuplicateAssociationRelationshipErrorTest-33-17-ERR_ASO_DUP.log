@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
+[31mError: Association 'SourceHasDuplicateTarget' joins 'Source' and 'Target' with the same relationship as association 'SourceHasTarget' and association 'SourceHasReversedDuplicateTarget'.[m
+
+At (DuplicateAssociationRelationshipErrorTest.klass:33:18)
+
+[39m 1║ [35mpackage [39mdummy
+[39m28║ [35massociation [39mSourceHasDuplicateTarget
+[39m29║ [36m{
+[39m33║     [35mrelationship [32mthis[36m.[39mprimaryTargetId [35m== [39mTarget[36m.[39mid
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m34║ [36m}
+[m
+[36mLocation:  [mDuplicateAssociationRelationshipErrorTest.klass:33:18[m
+[36mFile:      [mDuplicateAssociationRelationshipErrorTest.klass[m
+[36mLine:      [m33[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════

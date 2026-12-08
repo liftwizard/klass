@@ -87,6 +87,6 @@ public class NativeAntlrCriteria
 	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
-		// Intentionally blank
+		visitor.visitNative(this);
 	}
 }

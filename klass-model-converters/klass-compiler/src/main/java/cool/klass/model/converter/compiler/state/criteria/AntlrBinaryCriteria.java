@@ -52,6 +52,16 @@ public abstract class AntlrBinaryCriteria
 	@Override
 	public abstract AbstractBinaryCriteriaBuilder<?> getElementBuilder();
 
+	public AntlrCriteria getLeft()
+	{
+		return this.left;
+	}
+
+	public AntlrCriteria getRight()
+	{
+		return this.right;
+	}
+
 	public void setLeft(@Nonnull AntlrCriteria left)
 	{
 		if (this.left != null)
