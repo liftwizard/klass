@@ -78,11 +78,6 @@ systemFrom             , systemTo, key                       , sourceKey        
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "OrFilteredTarget status 1 ☝"
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 2 ✌", "FilteredSource key 2 ✌", null
 
-class cool.klass.xample.coverage.OwnedNaturalOneToManySelf
-key                                , sourceKey, value
-"OwnedNaturalOneToManySelf key 1 ☝", null     , "OwnedNaturalOneToManySelf value 1 ☝"
-"OwnedNaturalOneToManySelf key 2 ✌", null     , "OwnedNaturalOneToManySelf value 2 ✌"
-
 class cool.klass.xample.coverage.OwnedNaturalOneToManySource
 key                                  , value
 "OwnedNaturalOneToManySource key 1 ☝", "OwnedNaturalOneToManySource value 1 ☝"
@@ -103,10 +98,10 @@ key                                 , sourceKey                           , valu
 "OwnedNaturalOneToOneTarget key 1 ☝", "OwnedNaturalOneToOneSource key 1 ☝", "OwnedNaturalOneToOneTarget value 1 ☝"
 "OwnedNaturalOneToOneTarget key 2 ✌", "OwnedNaturalOneToOneSource key 2 ✌", "OwnedNaturalOneToOneTarget value 2 ✌"
 
-class cool.klass.xample.coverage.OwnedSyntheticOneToManySelf
-id, sourceId, value
- 1,     null, "OwnedSyntheticOneToManySelf value 1 ☝"
- 2,     null, "OwnedSyntheticOneToManySelf value 2 ✌"
+class cool.klass.xample.coverage.OwnedNaturalSelfOneToManyNode
+key                                    , sourceKey, value
+"OwnedNaturalSelfOneToManyNode key 1 ☝", null     , "OwnedNaturalSelfOneToManyNode value 1 ☝"
+"OwnedNaturalSelfOneToManyNode key 2 ✌", null     , "OwnedNaturalSelfOneToManyNode value 2 ✌"
 
 class cool.klass.xample.coverage.OwnedSyntheticOneToManySource
 id, value
@@ -128,6 +123,11 @@ id, sourceId, value
  1,        1, "OwnedSyntheticOneToOneTarget value 1 ☝"
  2,        2, "OwnedSyntheticOneToOneTarget value 2 ✌"
 
+class cool.klass.xample.coverage.OwnedSyntheticSelfOneToManyNode
+id, sourceId, value
+ 1,     null, "OwnedSyntheticSelfOneToManyNode value 1 ☝"
+ 2,     null, "OwnedSyntheticSelfOneToManyNode value 2 ✌"
+
 class cool.klass.xample.coverage.PropertiesOptional
 systemFrom             , systemTo, propertiesOptionalId, createdById    , createdOn              , lastUpdatedById, optionalString                         , optionalInteger, optionalLong, optionalDouble, optionalFloat, optionalBoolean, optionalInstant        , optionalLocalDate
 "1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1", "PropertiesOptional optionalString 1 ☝",               1, 100000000000,   1.0123456789,     1.0123457,            true, "1999-12-31 23:59:00.0", "1999-12-31"
@@ -148,75 +148,60 @@ systemFrom             , systemTo, propertiesRequiredId, createdById    , create
 "1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
 "1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
 
-class cool.klass.xample.coverage.SharedNaturalManyToOneSource
-key                                   , targetKey                             , value
-"SharedNaturalManyToOneSource key 1 ☝", "SharedNaturalManyToOneTarget key 1 ☝", "SharedNaturalManyToOneSource value 1 ☝"
-"SharedNaturalManyToOneSource key 2 ✌", "SharedNaturalManyToOneTarget key 2 ✌", "SharedNaturalManyToOneSource value 2 ✌"
-
-class cool.klass.xample.coverage.SharedNaturalManyToOneTarget
-key                                   , value
-"SharedNaturalManyToOneTarget key 1 ☝", "SharedNaturalManyToOneTarget value 1 ☝"
-"SharedNaturalManyToOneTarget key 2 ✌", "SharedNaturalManyToOneTarget value 2 ✌"
-
-class cool.klass.xample.coverage.SharedNaturalOneToManySelf
-key                                 , sourceKey, value
-"SharedNaturalOneToManySelf key 1 ☝", null     , "SharedNaturalOneToManySelf value 1 ☝"
-"SharedNaturalOneToManySelf key 2 ✌", null     , "SharedNaturalOneToManySelf value 2 ✌"
-
-class cool.klass.xample.coverage.SharedNaturalOneToManySource
-key                                   , value
-"SharedNaturalOneToManySource key 1 ☝", "SharedNaturalOneToManySource value 1 ☝"
-"SharedNaturalOneToManySource key 2 ✌", "SharedNaturalOneToManySource value 2 ✌"
-
-class cool.klass.xample.coverage.SharedNaturalOneToManyTarget
-key                                   , sourceKey                             , value
-"SharedNaturalOneToManyTarget key 1 ☝", "SharedNaturalOneToManySource key 1 ☝", "SharedNaturalOneToManyTarget value 1 ☝"
-"SharedNaturalOneToManyTarget key 2 ✌", "SharedNaturalOneToManySource key 2 ✌", "SharedNaturalOneToManyTarget value 2 ✌"
-
-class cool.klass.xample.coverage.SharedNaturalOneToOneSource
-key                                  , value
-"SharedNaturalOneToOneSource key 1 ☝", "SharedNaturalOneToOneSource value 1 ☝"
-"SharedNaturalOneToOneSource key 2 ✌", "SharedNaturalOneToOneSource value 2 ✌"
-
-class cool.klass.xample.coverage.SharedNaturalOneToOneTarget
-key                                  , sourceKey                            , value
-"SharedNaturalOneToOneTarget key 1 ☝", "SharedNaturalOneToOneSource key 1 ☝", "SharedNaturalOneToOneTarget value 1 ☝"
-"SharedNaturalOneToOneTarget key 2 ✌", "SharedNaturalOneToOneSource key 2 ✌", "SharedNaturalOneToOneTarget value 2 ✌"
-
-class cool.klass.xample.coverage.SharedSyntheticOneToManySelf
-id, sourceId, value
- 1,     null, "SharedSyntheticOneToManySelf value 1 ☝"
- 2,     null, "SharedSyntheticOneToManySelf value 2 ✌"
-
-class cool.klass.xample.coverage.SharedSyntheticOneToManySource
-id, value
- 1, "SharedSyntheticOneToManySource value 1 ☝"
- 2, "SharedSyntheticOneToManySource value 2 ✌"
-
-class cool.klass.xample.coverage.SharedSyntheticOneToManyTarget
-id, sourceId, value
- 1,        1, "SharedSyntheticOneToManyTarget value 1 ☝"
- 2,        2, "SharedSyntheticOneToManyTarget value 2 ✌"
-
-class cool.klass.xample.coverage.SharedSyntheticOneToOneSource
-id, value
- 1, "SharedSyntheticOneToOneSource value 1 ☝"
- 2, "SharedSyntheticOneToOneSource value 2 ✌"
-
-class cool.klass.xample.coverage.SharedSyntheticOneToOneTarget
-id, sourceId, value
- 1,        1, "SharedSyntheticOneToOneTarget value 1 ☝"
- 2,        2, "SharedSyntheticOneToOneTarget value 2 ✌"
-
 class cool.klass.xample.coverage.UnownedNaturalManyToOneSource
 key                                    , targetKey                              , value
 "UnownedNaturalManyToOneSource key 1 ☝", "UnownedNaturalManyToOneTarget key 1 ☝", "UnownedNaturalManyToOneSource value 1 ☝"
-"UnownedNaturalManyToOneSource key 2 ✌", null                                   , "UnownedNaturalManyToOneSource value 2 ✌"
+"UnownedNaturalManyToOneSource key 2 ✌", "UnownedNaturalManyToOneTarget key 2 ✌", "UnownedNaturalManyToOneSource value 2 ✌"
 
 class cool.klass.xample.coverage.UnownedNaturalManyToOneTarget
 key                                    , value
 "UnownedNaturalManyToOneTarget key 1 ☝", "UnownedNaturalManyToOneTarget value 1 ☝"
 "UnownedNaturalManyToOneTarget key 2 ✌", "UnownedNaturalManyToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToManySource
+key                                    , value
+"UnownedNaturalOneToManySource key 1 ☝", "UnownedNaturalOneToManySource value 1 ☝"
+"UnownedNaturalOneToManySource key 2 ✌", "UnownedNaturalOneToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToManyTarget
+key                                    , sourceKey                              , value
+"UnownedNaturalOneToManyTarget key 1 ☝", "UnownedNaturalOneToManySource key 1 ☝", "UnownedNaturalOneToManyTarget value 1 ☝"
+"UnownedNaturalOneToManyTarget key 2 ✌", "UnownedNaturalOneToManySource key 2 ✌", "UnownedNaturalOneToManyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToOneSource
+key                                   , value
+"UnownedNaturalOneToOneSource key 1 ☝", "UnownedNaturalOneToOneSource value 1 ☝"
+"UnownedNaturalOneToOneSource key 2 ✌", "UnownedNaturalOneToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToOneTarget
+key                                   , sourceKey                             , value
+"UnownedNaturalOneToOneTarget key 1 ☝", "UnownedNaturalOneToOneSource key 1 ☝", "UnownedNaturalOneToOneTarget value 1 ☝"
+"UnownedNaturalOneToOneTarget key 2 ✌", "UnownedNaturalOneToOneSource key 2 ✌", "UnownedNaturalOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOptionalManyToOneSource
+key                                            , targetKey                                      , value
+"UnownedNaturalOptionalManyToOneSource key 1 ☝", "UnownedNaturalOptionalManyToOneTarget key 1 ☝", "UnownedNaturalOptionalManyToOneSource value 1 ☝"
+"UnownedNaturalOptionalManyToOneSource key 2 ✌", null                                           , "UnownedNaturalOptionalManyToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOptionalManyToOneTarget
+key                                            , value
+"UnownedNaturalOptionalManyToOneTarget key 1 ☝", "UnownedNaturalOptionalManyToOneTarget value 1 ☝"
+"UnownedNaturalOptionalManyToOneTarget key 2 ✌", "UnownedNaturalOptionalManyToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalSelfOneToManyNode
+key                                      , sourceKey, value
+"UnownedNaturalSelfOneToManyNode key 1 ☝", null     , "UnownedNaturalSelfOneToManyNode value 1 ☝"
+"UnownedNaturalSelfOneToManyNode key 2 ✌", null     , "UnownedNaturalSelfOneToManyNode value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOneToManySource
+id, value
+ 1, "UnownedSyntheticOneToManySource value 1 ☝"
+ 2, "UnownedSyntheticOneToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOneToManyTarget
+id, sourceId, value
+ 1,        1, "UnownedSyntheticOneToManyTarget value 1 ☝"
+ 2,        2, "UnownedSyntheticOneToManyTarget value 2 ✌"
 
 class cool.klass.xample.coverage.UnownedSyntheticOneToOneSource
 id, value
@@ -226,7 +211,22 @@ id, value
 class cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget
 id, sourceId, value
  1,        1, "UnownedSyntheticOneToOneTarget value 1 ☝"
- 2,     null, "UnownedSyntheticOneToOneTarget value 2 ✌"
+ 2,        2, "UnownedSyntheticOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOptionalOneToOneSource
+id, value
+ 1, "UnownedSyntheticOptionalOneToOneSource value 1 ☝"
+ 2, "UnownedSyntheticOptionalOneToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOptionalOneToOneTarget
+id, sourceId, value
+ 1,        1, "UnownedSyntheticOptionalOneToOneTarget value 1 ☝"
+ 2,     null, "UnownedSyntheticOptionalOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticSelfOneToManyNode
+id, sourceId, value
+ 1,     null, "UnownedSyntheticSelfOneToManyNode value 1 ☝"
+ 2,     null, "UnownedSyntheticSelfOneToManyNode value 2 ✌"
 
 class cool.klass.xample.coverage.User
 systemFrom             , systemTo, userId         , firstName           , lastName           , email
