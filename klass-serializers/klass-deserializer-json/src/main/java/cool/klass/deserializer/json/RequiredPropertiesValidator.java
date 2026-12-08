@@ -248,7 +248,7 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		if (this.pathHere.isPresent() && dataTypeProperty.isForeignKeyMatchingKeyOnPath(this.pathHere.get()))
+		if (this.isForeignKeyMatchingKeyOnPath(dataTypeProperty))
 		{
 			this.handleIfPresent(this.pathHere.get(), dataTypeProperty.getName());
 			return;
@@ -311,7 +311,7 @@ public class RequiredPropertiesValidator
 
 	protected boolean isForeignKeyMatchingKeyOnPath(DataTypeProperty dataTypeProperty)
 	{
-		return this.pathHere.map(dataTypeProperty::isForeignKeyMatchingKeyOnPath).orElse(false);
+		return this.pathHere.map((associationEnd) -> associationEnd.hasForeignKey(dataTypeProperty)).orElse(false);
 	}
 
 	private enum Severity
