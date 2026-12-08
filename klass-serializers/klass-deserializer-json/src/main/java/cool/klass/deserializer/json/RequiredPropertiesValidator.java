@@ -336,7 +336,7 @@ public class RequiredPropertiesValidator
 
 	protected boolean isForeignKeyMatchingKeyOnPath(DataTypeProperty dataTypeProperty)
 	{
-		return this.pathHere.map(dataTypeProperty::isForeignKeyMatchingKeyOnPath).orElse(false);
+		return this.pathHere.map((associationEnd) -> associationEnd.hasForeignKey(dataTypeProperty)).orElse(false);
 	}
 
 	private enum Severity
