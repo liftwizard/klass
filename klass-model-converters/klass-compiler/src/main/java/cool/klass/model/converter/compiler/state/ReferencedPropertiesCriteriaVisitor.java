@@ -23,6 +23,7 @@ import cool.klass.model.converter.compiler.state.criteria.AntlrAndCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaVisitor;
 import cool.klass.model.converter.compiler.state.criteria.AntlrOrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.EdgePointAntlrCriteria;
+import cool.klass.model.converter.compiler.state.criteria.NativeAntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -67,12 +68,21 @@ public class ReferencedPropertiesCriteriaVisitor
 	}
 
 	@Override
+	public void visitNative(NativeAntlrCriteria nativeCriteria)
+	{
+	}
+
+	@Override
 	public void visitAnd(AntlrAndCriteria andCriteria)
 	{
+		andCriteria.getLeft().visit(this);
+		andCriteria.getRight().visit(this);
 	}
 
 	@Override
 	public void visitOr(AntlrOrCriteria orCriteria)
 	{
+		orCriteria.getLeft().visit(this);
+		orCriteria.getRight().visit(this);
 	}
 }

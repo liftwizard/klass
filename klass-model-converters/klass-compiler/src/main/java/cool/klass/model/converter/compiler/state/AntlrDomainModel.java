@@ -66,7 +66,9 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.factory.Sets;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
@@ -479,9 +481,37 @@ public class AntlrDomainModel
 			}
 		}
 
+		this.reportDuplicateAssociationRelationships(compilerAnnotationHolder);
+
 		this.reportCascadeOrphanWarnings(compilerAnnotationHolder);
 
 		this.reportUnreferencedPrivateProperties(compilerAnnotationHolder);
+	}
+
+	private void reportDuplicateAssociationRelationships(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		MutableListMultimap<AntlrAssociation.DuplicateRelationshipKey, AntlrAssociation> associationsByKey =
+			Multimaps.mutable.list.empty();
+		for (AntlrAssociation association : this.associations)
+		{
+			association.getDuplicateRelationshipKey().ifPresent((key) -> associationsByKey.put(key, association));
+		}
+
+		associationsByKey.forEachKeyMultiValues((key, associationsWithKey) ->
+		{
+			ImmutableList<AntlrAssociation> duplicateAssociations = Lists.immutable.withAll(associationsWithKey);
+			if (duplicateAssociations.size() < 2)
+			{
+				return;
+			}
+			for (AntlrAssociation association : duplicateAssociations)
+			{
+				association.reportDuplicateRelationship(
+					compilerAnnotationHolder,
+					duplicateAssociations.reject(association::equals)
+				);
+			}
+		});
 	}
 
 	private void reportCascadeOrphanWarnings(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

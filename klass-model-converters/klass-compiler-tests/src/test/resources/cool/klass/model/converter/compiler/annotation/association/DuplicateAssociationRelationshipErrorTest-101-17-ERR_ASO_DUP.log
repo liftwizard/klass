@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
+[31mError: Association 'CompoundSourceHasTarget' joins 'CompoundSource' and 'CompoundTarget' with the same relationship as association 'CompoundSourceHasReorderedTarget'.[m
+
+At (DuplicateAssociationRelationshipErrorTest.klass:101:18)
+
+[39m  1║ [35mpackage [39mdummy
+[39m 96║ [35massociation [39mCompoundSourceHasTarget
+[39m 97║ [36m{
+[39m101║     [35mrelationship [32mthis[36m.[39mfirstTargetId [35m== [39mCompoundTarget[36m.[39mfirstId [35m&& [32mthis[36m.[39msecondTargetId [35m== [39mCompoundTarget[36m.[39msecondId
+[39m   ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m102║ [36m}
+[m
+[36mLocation:  [mDuplicateAssociationRelationshipErrorTest.klass:101:18[m
+[36mFile:      [mDuplicateAssociationRelationshipErrorTest.klass[m
+[36mLine:      [m101[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════

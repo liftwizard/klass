@@ -119,10 +119,10 @@ public abstract class AbstractKlassCompilerErrorTestCase
 	private ImmutableList<Object> getAnnotationKey(CompilerAnnotation compilerAnnotation)
 	{
 		String filenameWithoutDirectory = compilerAnnotation.getCompilationUnit().getFilenameWithoutDirectory();
-		int line = compilerAnnotation.getLine();
+		ImmutableList<Integer> lines = compilerAnnotation.getLines();
 		int charPositionInLine = compilerAnnotation.getCharPositionInLine();
 		String annotationCode = compilerAnnotation.getAnnotationCode();
-		return Lists.immutable.with(filenameWithoutDirectory, line, charPositionInLine, annotationCode);
+		return Lists.immutable.with(filenameWithoutDirectory, lines, charPositionInLine, annotationCode);
 	}
 
 	private ImmutableList<String> findCompilerAnnotationFiles()

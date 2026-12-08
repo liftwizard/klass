@@ -93,7 +93,5 @@ public class AntlrAndCriteria
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitAnd(this);
-		this.left.visit(visitor);
-		this.right.visit(visitor);
 	}
 }
