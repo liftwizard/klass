@@ -769,7 +769,7 @@ public class IncomingCreateDataModelValidator
 		{
 			OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
 				keyProperty.getKeysMatchingThisForeignKey();
-			if (keysMatchingThisForeignKey.containsKey(associationEnd.getOpposite()))
+			if (associationEnd.hasForeignKey(keyProperty))
 			{
 				// The foreign key back to the parent is the same for every child
 				continue;

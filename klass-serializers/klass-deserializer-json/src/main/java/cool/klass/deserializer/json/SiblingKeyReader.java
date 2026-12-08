@@ -52,7 +52,7 @@ final class SiblingKeyReader
 		ImmutableList<DataTypeProperty> siblingKeyProperties = associationEnd
 			.getType()
 			.getKeyProperties()
-			.rejectWith(DataTypeProperty::isForeignKeyThrough, associationEnd.getOpposite());
+			.reject(associationEnd::hasForeignKey);
 
 		MutableList<Object> keyValues = Lists.mutable.empty();
 		for (DataTypeProperty keyProperty : siblingKeyProperties)
