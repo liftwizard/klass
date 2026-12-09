@@ -64,7 +64,7 @@ class BootstrapExpressionValueVisitor2Test
 		criteria.visit(new BootstrapExpressionValueCriteriaVisitor(expressionValueVisitor1));
 		// Stands in for the ids that the database assigns when KlassBootstrapWriter inserts the expression values.
 		ExpressionValueList expressionValues = expressionValueVisitor1.getBootstrappedExpressionValues();
-		for (int index = 0; index < expressionValues.size(); index++)
+		for (var index = 0; index < expressionValues.size(); index++)
 		{
 			expressionValues.get(index).setId(index + 1L);
 		}
