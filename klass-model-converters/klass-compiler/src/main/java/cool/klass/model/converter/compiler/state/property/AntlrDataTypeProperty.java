@@ -568,7 +568,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				PrimitiveType.STRING,
 				this.getType().getName()
 			);
-			ObjectStorageModifierContext objectStorageContext = (ObjectStorageModifierContext) modifier
+			var objectStorageContext = (ObjectStorageModifierContext) modifier
 				.getElementContext()
 				.getChild(0);
 			compilerAnnotationHolder.add(
