@@ -363,6 +363,7 @@ projection AssociationEndModifierProjection on AssociationEndModifier
 
 projection MemberReferencePathAssociationEndMappingProjection on MemberReferencePathAssociationEndMapping
 {
+    id: "MemberReferencePathAssociationEndMapping id",
     associationEnd: {
         name: "NamedElement name",
     },

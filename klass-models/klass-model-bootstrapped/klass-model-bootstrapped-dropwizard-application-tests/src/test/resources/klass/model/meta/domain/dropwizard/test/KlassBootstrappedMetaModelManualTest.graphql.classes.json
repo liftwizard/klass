@@ -1395,7 +1395,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "memberReferencePathId",
+						"name": "id",
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
@@ -1404,7 +1404,7 @@
 								"keyword": "key"
 							},
 							{
-								"keyword": "private"
+								"keyword": "id"
 							}
 						],
 						"primitiveType": "LONG",
@@ -1413,19 +1413,16 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "ordinal",
+						"name": "memberReferencePathId",
 						"optional": false,
 						"minLengthValidation": null,
 						"maxLengthValidation": null,
 						"propertyModifiers": [
 							{
-								"keyword": "key"
-							},
-							{
 								"keyword": "private"
 							}
 						],
-						"primitiveType": "INTEGER",
+						"primitiveType": "LONG",
 						"minValidation": null,
 						"maxValidation": null
 					},
@@ -1462,6 +1459,21 @@
 							}
 						],
 						"primitiveType": "STRING",
+						"minValidation": null,
+						"maxValidation": null
+					},
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "ordinal",
+						"optional": false,
+						"minLengthValidation": null,
+						"maxLengthValidation": null,
+						"propertyModifiers": [
+							{
+								"keyword": "private"
+							}
+						],
+						"primitiveType": "INTEGER",
 						"minValidation": null,
 						"maxValidation": null
 					}

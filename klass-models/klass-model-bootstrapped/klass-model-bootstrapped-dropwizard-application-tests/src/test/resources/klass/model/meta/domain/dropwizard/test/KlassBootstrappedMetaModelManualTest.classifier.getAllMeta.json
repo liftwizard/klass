@@ -1813,7 +1813,7 @@
 		"dataTypeProperties": [
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "memberReferencePathId",
+				"name": "id",
 				"optional": false,
 				"minLengthValidation": null,
 				"maxLengthValidation": null,
@@ -1822,7 +1822,7 @@
 						"keyword": "key"
 					},
 					{
-						"keyword": "private"
+						"keyword": "id"
 					}
 				],
 				"primitiveType": "Long",
@@ -1831,19 +1831,16 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "ordinal",
+				"name": "memberReferencePathId",
 				"optional": false,
 				"minLengthValidation": null,
 				"maxLengthValidation": null,
 				"propertyModifiers": [
 					{
-						"keyword": "key"
-					},
-					{
 						"keyword": "private"
 					}
 				],
-				"primitiveType": "Integer",
+				"primitiveType": "Long",
 				"minValidation": null,
 				"maxValidation": null
 			},
@@ -1880,6 +1877,21 @@
 					}
 				],
 				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "ordinal",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "Integer",
 				"minValidation": null,
 				"maxValidation": null
 			}
