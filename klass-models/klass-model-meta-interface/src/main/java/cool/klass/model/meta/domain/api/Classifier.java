@@ -29,6 +29,7 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
@@ -95,6 +96,67 @@ public interface Classifier
 	ImmutableList<ReferenceProperty> getDeclaredReferenceProperties();
 
 	ImmutableList<ReferenceProperty> getReferenceProperties();
+
+	/**
+	 * Returns whether part of this classifier's key is a foreign key through the reference.
+	 */
+	default boolean isKeyReference(@Nonnull ReferenceProperty referenceProperty)
+	{
+		return (
+			referenceProperty instanceof AssociationEnd associationEnd &&
+			this.getKeyProperties().anySatisfy(
+				(keyProperty) ->
+					keyProperty.isForeignKeyToAnotherClass() && keyProperty.isForeignKeyThrough(associationEnd)
+			)
+		);
+	}
+
+	/**
+	 * Returns the references that a generated projection of this classifier follows.
+	 * In sub class mode, only the references that this classifier declares are considered, and key references are left to the superclass.
+	 */
+	@Nonnull
+	default ImmutableList<ReferenceProperty> getGeneratedProjectionReferenceProperties(boolean subClassMode)
+	{
+		ImmutableList<ReferenceProperty> properties = subClassMode ?
+			this.getDeclaredReferenceProperties() :
+			this.getReferenceProperties();
+
+		return properties
+			.select(
+				(referenceProperty) ->
+					referenceProperty.isIncludedInGeneratedProjection() ||
+					(!subClassMode && this.isKeyReference(referenceProperty))
+			)
+			.reject(ReferenceProperty::isPrivate);
+	}
+
+	/**
+	 * Returns the forms of this classifier's generated projection, each identified by the reference it leaves out.
+	 * The first form leaves nothing out.
+	 */
+	@Nonnull
+	default ImmutableList<Optional<AssociationEnd>> getGeneratedProjectionForms()
+	{
+		return Lists.immutable
+			.with(Optional.<AssociationEnd>empty())
+			.newWithAll(this.getEndsExcludedByParents().collect(Optional::of));
+	}
+
+	/**
+	 * Returns the references of this classifier that lead back to a parent that names this classifier's generated projection.
+	 */
+	@Nonnull
+	default ImmutableList<AssociationEnd> getEndsExcludedByParents()
+	{
+		return this.getGeneratedProjectionReferenceProperties(false)
+			.selectInstancesOf(AssociationEnd.class)
+			.select(
+				(associationEnd) ->
+					associationEnd.getOpposite().getType() == this &&
+					associationEnd.getOpposite().isNamedInGeneratedProjection()
+			);
+	}
 
 	boolean isUniquelyOwned();
 

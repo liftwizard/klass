@@ -16,6 +16,8 @@
 
 package cool.klass.model.meta.domain.api.property;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Association;
@@ -67,6 +69,33 @@ public interface AssociationEnd
 				(keyProperty) ->
 					!keyProperty.isForeignKeyWithOpposite() && !keyProperty.isForeignKeyMatchingKeyOnPath(this)
 			);
+	}
+
+	@Nonnull
+	@Override
+	default Optional<AssociationEnd> getWayBack()
+	{
+		return Optional.of(this.getOpposite());
+	}
+
+	@Override
+	default boolean isOneRequiredToOneOptional()
+	{
+		return (
+			this.getMultiplicity().isToOne() &&
+			!this.getMultiplicity().isRequired() &&
+			this.getOpposite().getMultiplicity().isToOne() &&
+			this.getOpposite().getMultiplicity().isRequired()
+		);
+	}
+
+	@Override
+	default boolean isIncludedInGeneratedProjection()
+	{
+		return (
+			this.getOwningAssociation().getTargetAssociationEnd() == this ||
+			(this.isToSelf() && this.getMultiplicity().isToOne())
+		);
 	}
 
 	default boolean isVersioned()
