@@ -3,7 +3,7 @@
 	{
 		"multiplicity": "1..1",
 		"projection": "cool.klass.xample.coverage.CompositeKeyReferenceSourceProjection",
-		"transactionTimestamp": "2001-04-24T23:59:59Z"
+		"transactionTimestamp": "2001-04-26T23:59:59Z"
 	},
 	"_data":
 	{
