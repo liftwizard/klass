@@ -609,17 +609,12 @@ public class ReladomoDataStore
 
 	/**
 	 * Returns whether the Reladomo object of the class stores the property, rather than the object of a superclass.
-	 * Each class in a hierarchy is stored as its own Reladomo object, which holds the keys and the properties that its superclass does not have.
 	 */
 	private static boolean isStoredWith(@Nonnull Klass klass, @Nonnull DataTypeProperty dataTypeProperty)
 	{
-		return (
-			dataTypeProperty.isKey() ||
-			klass
-				.getSuperClass()
-				.flatMap((superClass) -> superClass.findDataTypePropertyByName(dataTypeProperty.getName()))
-				.isEmpty()
-		);
+		return klass
+			.getStoredDataTypeProperties()
+			.anySatisfy((each) -> each.getName().equals(dataTypeProperty.getName()));
 	}
 
 	private boolean setAttribute(
