@@ -1,0 +1,23 @@
+[
+	{
+		"key": "AbstractInheritedProperties key 2 ✌",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
+		"inheritedOptionalString": null,
+		"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 2 ✌",
+		"firstOptionalString": null
+	},
+	{
+		"key": "AbstractInheritedProperties key 1 ☝",
+		"inheritedRequiredString": "put inherited required",
+		"inheritedOptionalString": null,
+		"firstRequiredString": "put first required",
+		"firstOptionalString": null
+	},
+	{
+		"key": "posted key",
+		"inheritedRequiredString": "posted inherited required",
+		"inheritedOptionalString": "posted inherited optional",
+		"firstRequiredString": "posted first required",
+		"firstOptionalString": "posted first optional"
+	}
+]

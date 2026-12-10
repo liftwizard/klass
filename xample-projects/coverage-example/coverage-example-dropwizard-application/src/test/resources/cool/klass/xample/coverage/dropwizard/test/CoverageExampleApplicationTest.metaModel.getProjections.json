@@ -5004,6 +5004,59 @@
 		}
 	},
 	{
+		"name": "AbstractInheritedPropertiesProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"name": "AbstractInheritedPropertiesProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "key",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "AbstractInheritedProperties"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "inheritedRequiredString",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "AbstractInheritedProperties"
+						},
+						"name": "inheritedRequiredString"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "inheritedOptionalString",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "AbstractInheritedProperties"
+						},
+						"name": "inheritedOptionalString"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "AbstractInheritedProperties"
+			}
+		}
+	},
+	{
 		"name": "InheritedPropertiesFirstSubclassProjection",
 		"packageName": "cool.klass.xample.coverage",
 		"rootProjection":
