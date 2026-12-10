@@ -4,6 +4,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "EnumerationLiteralProjection",
 			"children": [
 				{
@@ -44,6 +45,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "EnumerationProjection",
 			"children": [
 				{
@@ -101,6 +103,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "PackageableElementProjection",
 			"children": [
 				{
@@ -398,6 +401,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ClassifierModifierProjection",
 			"children": [
 				{
@@ -425,6 +429,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ClassifierInterfaceMappingProjection",
 			"children": [
 				{
@@ -466,6 +471,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ParameterizedPropertyProjection",
 			"children": [
 				{
@@ -577,6 +583,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ParameterizedPropertyOrderingProjection",
 			"children": [
 				{
@@ -604,6 +611,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ProjectionElementProjection",
 			"children": [
 				{
@@ -810,6 +818,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "NamedProjectionProjection",
 			"children": [
 				{
@@ -867,6 +876,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ServiceGroupProjection",
 			"children": [
 				{
@@ -951,6 +961,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "UrlProjection",
 			"children": [
 				{
@@ -1012,6 +1023,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ParameterProjection",
 			"children": [
 				{
@@ -1092,6 +1104,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "UrlParameterProjection",
 			"children": [
 				{
@@ -1136,6 +1149,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ServiceProjection",
 			"children": [
 				{
@@ -1288,6 +1302,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ServiceOrderByProjection",
 			"children": [
 				{
@@ -1356,6 +1371,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "InterfaceProjection",
 			"children": [
 				{
@@ -1447,6 +1463,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "NumericPropertyValidationProjection",
 			"children": [
 				{
@@ -1474,6 +1491,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "DataTypePropertyProjection",
 			"children": [
 				{
@@ -1649,6 +1667,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "KlassProjection",
 			"children": [
 				{
@@ -1824,6 +1843,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ClassifierProjection",
 			"children": [
 				{
@@ -1999,6 +2019,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ThisMemberReferencePathProjection",
 			"children": [
 				{
@@ -2111,6 +2132,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "AssociationEndModifierProjection",
 			"children": [
 				{
@@ -2138,6 +2160,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "AssociationEndOrderByProjection",
 			"children": [
 				{
@@ -2206,6 +2229,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "AssociationEndProjection",
 			"children": [
 				{
@@ -2320,6 +2344,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "MemberReferencePathAssociationEndMappingProjection",
 			"children": [
 				{
@@ -2388,6 +2413,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "ExpressionValueProjection",
 			"children": [
 				{
@@ -2579,6 +2605,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "CriteriaProjection",
 			"children": [
 				{
@@ -2691,6 +2718,7 @@
 		"packageName": "klass.model.meta.domain",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "AssociationProjection",
 			"children": [
 				{

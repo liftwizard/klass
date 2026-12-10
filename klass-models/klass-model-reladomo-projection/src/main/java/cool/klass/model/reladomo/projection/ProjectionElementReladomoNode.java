@@ -100,7 +100,11 @@ public interface ProjectionElementReladomoNode
 
 	default boolean hasPolymorphicChildren()
 	{
-		return this.getChildren().anySatisfy(SubClassReladomoNode.class::isInstance);
+		return this.getChildren().anySatisfy(
+			(child) ->
+				child instanceof SubClassReladomoNode ||
+				(child instanceof SuperClassReladomoNode && child.hasPolymorphicChildren())
+		);
 	}
 
 	default String toString(String indent)

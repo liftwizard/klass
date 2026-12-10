@@ -3,6 +3,7 @@
 	"packageName": "klass.model.meta.domain",
 	"rootProjection":
 	{
+		"__typename": "klass.model.meta.domain.RootProjection",
 		"name": "AssociationProjection",
 		"children": [
 			{
