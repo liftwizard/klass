@@ -721,10 +721,34 @@ public class ReladomoDataStore
 		@Nonnull ReferenceProperty referenceProperty
 	)
 	{
-		RelatedFinder<?> finder = this.getRelatedFinder(referenceProperty.getOwningClassifier());
-		String referencePropertyName = referenceProperty.getName();
-		var relationshipFinder = (AbstractRelatedFinder) finder.getRelationshipFinderByName(referencePropertyName);
+		// A reference property is a relationship on the object of the class that declares it
+		if (klass.equals(referenceProperty.getOwningClassifier()))
+		{
+			return this.getRelationship(persistentSourceInstance, klass, referenceProperty);
+		}
 
+		// The declaring class is a superclass of the instance's class, reached one level at a time
+		Klass superClass = klass
+			.getSuperClass()
+			.orElseThrow(() ->
+				new AssertionError(
+					"Expected %s to be declared on %s or one of its superclasses".formatted(referenceProperty, klass)
+				)
+			);
+		Object superClassInstance = this.getSuperClass(persistentSourceInstance, klass);
+		return this.get(superClassInstance, superClass, referenceProperty);
+	}
+
+	private Object getRelationship(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull ReferenceProperty referenceProperty
+	)
+	{
+		RelatedFinder<?> finder = this.getRelatedFinder(klass);
+		var relationshipFinder = (AbstractRelatedFinder) finder.getRelationshipFinderByName(
+			referenceProperty.getName()
+		);
 		if (relationshipFinder == null)
 		{
 			String detailMessage =
