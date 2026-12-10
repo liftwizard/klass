@@ -1,0 +1,12 @@
+[
+	{
+		"key": "AbstractInheritedTemporal key 2 ✌",
+		"value": "AbstractInheritedTemporal value 2 ✌",
+		"subclassValue": "InheritedTemporalSubclass subclassValue 2 ✌"
+	},
+	{
+		"key": "posted key",
+		"value": "posted value",
+		"subclassValue": "posted subclass value"
+	}
+]

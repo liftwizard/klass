@@ -48,6 +48,9 @@ class CoverageExampleApplicationTest
 	private static final String INHERITED_PROPERTIES_FIRST_SUBCLASS_URL =
 		"http://localhost:{port}/api/inheritedPropertiesFirstSubclass/AbstractInheritedProperties key 1 ☝";
 
+	private static final String INHERITED_TEMPORAL_SUBCLASS_URL =
+		"http://localhost:{port}/api/inheritedTemporalSubclass/AbstractInheritedTemporal key 1 ☝";
+
 	@RegisterExtension
 	final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
 
@@ -84,6 +87,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass");
 		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties");
+		this.assertUrlReturns("inheritedTemporalSubclass.get", "inheritedTemporalSubclass");
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -117,6 +121,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
 		this.inheritedPropertiesFirstSubclassWrites();
+		this.inheritedTemporalSubclassWrites();
 	}
 
 	private void swaggerSpecIsServed()
@@ -449,6 +454,37 @@ class CoverageExampleApplicationTest
 		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass");
 		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties");
+	}
+
+	private void inheritedTemporalSubclassWrites()
+	{
+		var postTestName = "inheritedTemporalSubclass.post";
+		Client client = this.getClient(postTestName);
+		Response postResponse = client
+			.target("http://localhost:{port}/api/inheritedTemporalSubclass")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.post(Entity.json(this.slurp(postTestName + ".json5")));
+		this.assertResponse(postTestName, Status.CREATED, postResponse);
+
+		Response putResponse = client
+			.target(INHERITED_TEMPORAL_SUBCLASS_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.put(Entity.json(this.slurp("inheritedTemporalSubclass.put.json5")));
+		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertUrlReturns("inheritedTemporalSubclass.getAfterPut", "inheritedTemporalSubclass");
+
+		Response deleteResponse = client
+			.target(INHERITED_TEMPORAL_SUBCLASS_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.delete();
+		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
+		this.assertUrlReturns("inheritedTemporalSubclass.getAfterDelete", "inheritedTemporalSubclass");
 	}
 
 	private String slurp(String suffix)
