@@ -1423,3 +1423,106 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             criteria    : this.key == key;
         }
 }
+
+// An association on a subclass, whose foreign key is declared on the abstract superclass.
+class InheritedForeignKeyTarget
+{
+    key: String key;
+    value: String;
+}
+
+class AbstractInheritedForeignKeySource
+    abstract
+{
+    key: String key;
+    targetKey: String private;
+    value: String;
+}
+
+class InheritedForeignKeySource
+    extends AbstractInheritedForeignKeySource
+{
+    subclassValue: String;
+}
+
+association InheritedForeignKeySourceHasTarget
+{
+    sources: InheritedForeignKeySource[0..*];
+    target: InheritedForeignKeyTarget[1..1];
+
+    relationship this.targetKey == InheritedForeignKeyTarget.key
+}
+
+projection InheritedForeignKeySourceProjection on InheritedForeignKeySource
+{
+    key          : "InheritedForeignKeySource key",
+    value        : "InheritedForeignKeySource value",
+    subclassValue: "InheritedForeignKeySource subclassValue",
+    target       :
+    {
+        key  : "InheritedForeignKeyTarget key",
+        value: "InheritedForeignKeyTarget value",
+    },
+}
+
+service InheritedForeignKeySourceResource on InheritedForeignKeySource
+{
+    /inheritedForeignKeySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedForeignKeySourceProjection;
+        }
+}
+
+// A self association on a subclass, whose foreign key and generated id are declared on the abstract superclass.
+// TODO: Sample data makes the first record its own source, because the foreign key is owned by the superclass and the association points at the subclass.
+class AbstractInheritedForeignKeySelf
+    abstract
+{
+    id: Long id key;
+    sourceId: Long? private;
+    value: String;
+}
+
+class InheritedForeignKeySelf
+    extends AbstractInheritedForeignKeySelf
+{
+    subclassValue: String;
+}
+
+association InheritedForeignKeySelfHasTargets
+{
+    source: InheritedForeignKeySelf[0..1];
+    targets: InheritedForeignKeySelf[0..*];
+
+    relationship this.id == InheritedForeignKeySelf.sourceId
+}
+
+projection InheritedForeignKeySelfProjection on InheritedForeignKeySelf
+{
+    id           : "InheritedForeignKeySelf id",
+    value        : "InheritedForeignKeySelf value",
+    subclassValue: "InheritedForeignKeySelf subclassValue",
+    source       :
+    {
+        id: "InheritedForeignKeySelf id",
+    },
+    targets      :
+    {
+        id   : "InheritedForeignKeySelf id",
+        value: "InheritedForeignKeySelf value",
+    },
+}
+
+service InheritedForeignKeySelfResource on InheritedForeignKeySelf
+{
+    /inheritedForeignKeySelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedForeignKeySelfProjection;
+        }
+}

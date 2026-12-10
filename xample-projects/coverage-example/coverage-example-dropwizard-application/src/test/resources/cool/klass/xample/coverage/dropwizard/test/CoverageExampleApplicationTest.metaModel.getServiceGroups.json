@@ -5120,5 +5120,69 @@
 				]
 			}
 		]
+	},
+	{
+		"name": "InheritedForeignKeySourceResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "InheritedForeignKeySource"
+		},
+		"urls": [
+			{
+				"url": "/inheritedForeignKeySource",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "InheritedForeignKeySourceProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "InheritedForeignKeySelfResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "InheritedForeignKeySelf"
+		},
+		"urls": [
+			{
+				"url": "/inheritedForeignKeySelf",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "InheritedForeignKeySelfProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
 	}
 ]

@@ -376,17 +376,23 @@ public class ReladomoDataStore
 
 		if (idProperty.getType().isNumeric())
 		{
+			// The id is generated on the object of the class that declares it, and repeated on the object of each subclass
+			Klass rootKlass = ReladomoDataStore.getRootKlass(klass);
+			Object rootInstance = this.getRootInstance(persistentInstance, klass);
 			try
 			{
-				Method generateAndSetIdMethod = this.getGenerateAndSetIdMethod(
-					persistentInstance.getClass(),
-					idProperty
-				);
-				generateAndSetIdMethod.invoke(persistentInstance);
+				Method generateAndSetIdMethod = this.getGenerateAndSetIdMethod(rootInstance.getClass(), idProperty);
+				generateAndSetIdMethod.invoke(rootInstance);
 			}
 			catch (ReflectiveOperationException e)
 			{
 				throw new RuntimeException(e);
+			}
+
+			if (rootInstance != persistentInstance)
+			{
+				Object id = this.getDataTypeProperty(rootInstance, rootKlass, idProperty);
+				this.setDataTypeProperty(persistentInstance, klass, idProperty, id);
 			}
 		}
 		else if (idProperty.getType() == PrimitiveType.STRING)
@@ -674,6 +680,12 @@ public class ReladomoDataStore
 		}
 
 		return true;
+	}
+
+	@Nonnull
+	private static Klass getRootKlass(@Nonnull Klass klass)
+	{
+		return klass.getSuperClass().map(ReladomoDataStore::getRootKlass).orElse(klass);
 	}
 
 	@Nonnull
