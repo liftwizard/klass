@@ -88,7 +88,7 @@ public abstract class PersistentSynchronizer
 
 	/**
 	 * Synchronizes one row and the rows it owns, in foreign key order.
-	 * A new row is inserted by {@link #insertIfNew(Object)} once its own properties and the foreign keys it holds are written, after the rows it references and before the rows that reference it.
+	 * A new row is inserted by {@link #insertIfNew(Object, Klass)} once its own properties and the foreign keys it holds are written, after the rows it references and before the rows that reference it.
 	 */
 	protected boolean synchronizeInTransaction(
 		@Nonnull Klass klass,
@@ -113,16 +113,18 @@ public abstract class PersistentSynchronizer
 		boolean associatedMutationOccurred = this.synchronizeAssociationEnds(
 			associationEndsByForeignKeySide.getSelected(),
 			persistentInstance,
+			klass,
 			incomingJson
 		);
 
 		this.synchronizeLastUpdatedByProperty(klass, persistentInstance, propertyMutationOccurred);
 
-		this.insertIfNew(persistentInstance);
+		this.insertIfNew(persistentInstance, klass);
 
 		associatedMutationOccurred |= this.synchronizeAssociationEnds(
 			associationEndsByForeignKeySide.getRejected(),
 			persistentInstance,
+			klass,
 			incomingJson
 		);
 		boolean mutationOccurred = propertyMutationOccurred || associatedMutationOccurred;
@@ -132,7 +134,7 @@ public abstract class PersistentSynchronizer
 			// TODO: Bump version number and version audit properties
 			klass
 				.getVersionProperty()
-				.ifPresent((associationEnd) -> this.handleVersion(associationEnd, persistentInstance));
+				.ifPresent((associationEnd) -> this.handleVersion(associationEnd, persistentInstance, klass));
 		}
 
 		return mutationOccurred;
@@ -151,14 +153,14 @@ public abstract class PersistentSynchronizer
 		{
 			Optional<String> optionalUserId = this.mutationContext.getUserId();
 			String userId = optionalUserId.orElseThrow(() -> new AssertionError(primitiveProperty));
-			this.dataStore.setDataTypeProperty(persistentInstance, primitiveProperty, userId);
+			this.dataStore.setDataTypeProperty(persistentInstance, klass, primitiveProperty, userId);
 		});
 	}
 
 	/**
 	 * Inserts the row when this synchronizer creates rows, and does nothing when it updates existing rows.
 	 */
-	protected abstract void insertIfNew(Object persistentInstance);
+	protected abstract void insertIfNew(Object persistentInstance, @Nonnull Klass klass);
 
 	// region DataTypeProperties
 	private boolean isRestrictedFromWriting(@Nonnull Klass klass)
@@ -182,7 +184,12 @@ public abstract class PersistentSynchronizer
 		var mutationOccurred = false;
 		for (DataTypeProperty dataTypeProperty : simpleDataTypeProperties)
 		{
-			mutationOccurred |= this.synchronizeDataTypeProperty(dataTypeProperty, persistentInstance, incomingJson);
+			mutationOccurred |= this.synchronizeDataTypeProperty(
+				dataTypeProperty,
+				persistentInstance,
+				klass,
+				incomingJson
+			);
 		}
 
 		this.synchronizeCreatedDataTypeProperties(klass, persistentInstance);
@@ -197,6 +204,7 @@ public abstract class PersistentSynchronizer
 	protected boolean synchronizeDataTypeProperty(
 		@Nonnull DataTypeProperty dataTypeProperty,
 		Object persistentInstance,
+		@Nonnull Klass klass,
 		@Nonnull ObjectNode incomingJson
 	)
 	{
@@ -205,7 +213,7 @@ public abstract class PersistentSynchronizer
 			.getIfAbsent(dataTypeProperty, () ->
 				JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(dataTypeProperty, incomingJson)
 			);
-		return this.dataStore.setDataTypeProperty(persistentInstance, dataTypeProperty, newValue);
+		return this.dataStore.setDataTypeProperty(persistentInstance, klass, dataTypeProperty, newValue);
 	}
 
 	private boolean shouldSkipDataTypeProperty(@Nonnull DataTypeProperty dataTypeProperty)
@@ -226,6 +234,7 @@ public abstract class PersistentSynchronizer
 	private boolean synchronizeAssociationEnds(
 		@Nonnull ImmutableList<AssociationEnd> associationEnds,
 		Object persistentInstance,
+		@Nonnull Klass klass,
 		@Nonnull ObjectNode incomingObjectNode
 	)
 	{
@@ -241,11 +250,11 @@ public abstract class PersistentSynchronizer
 			JsonNode jsonNode = incomingObjectNode.path(associationEnd.getName());
 			if (multiplicity.isToOne())
 			{
-				mutationOccurred |= this.handleToOne(associationEnd, persistentInstance, jsonNode);
+				mutationOccurred |= this.handleToOne(associationEnd, persistentInstance, klass, jsonNode);
 			}
 			else
 			{
-				mutationOccurred |= this.handleToMany(associationEnd, persistentInstance, jsonNode);
+				mutationOccurred |= this.handleToMany(associationEnd, persistentInstance, klass, jsonNode);
 			}
 		}
 
@@ -259,6 +268,7 @@ public abstract class PersistentSynchronizer
 				mutationOccurred |= this.handleToOneOutsideProjection(
 					associationEnd,
 					persistentInstance,
+					klass,
 					incomingObjectNode,
 					jsonNode
 				);
@@ -268,6 +278,7 @@ public abstract class PersistentSynchronizer
 				mutationOccurred |= this.handleToManyOutsideProjection(
 					associationEnd,
 					persistentInstance,
+					klass,
 					incomingObjectNode,
 					jsonNode
 				);
@@ -276,25 +287,35 @@ public abstract class PersistentSynchronizer
 		return mutationOccurred;
 	}
 
-	protected void handleVersion(@Nonnull AssociationEnd associationEnd, Object persistentInstance)
+	protected void handleVersion(
+		@Nonnull AssociationEnd associationEnd,
+		Object persistentInstance,
+		@Nonnull Klass klass
+	)
 	{
-		Object versionPersistentInstance = this.dataStore.getToOne(persistentInstance, associationEnd);
+		Object versionPersistentInstance = this.dataStore.getToOne(persistentInstance, klass, associationEnd);
 		DataTypeProperty versionProperty = associationEnd
 			.getType()
 			.getDataTypeProperties()
 			.select(DataTypeProperty::isVersion)
 			.getOnly();
-		var versionNumber = (Integer) this.dataStore.getDataTypeProperty(versionPersistentInstance, versionProperty);
-		this.dataStore.setDataTypeProperty(versionPersistentInstance, versionProperty, versionNumber + 1);
+		Klass versionType = associationEnd.getType();
+		var versionNumber = (Integer) this.dataStore.getDataTypeProperty(
+			versionPersistentInstance,
+			versionType,
+			versionProperty
+		);
+		this.dataStore.setDataTypeProperty(versionPersistentInstance, versionType, versionProperty, versionNumber + 1);
 	}
 
 	private boolean handleToOne(
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull JsonNode incomingChildInstance
 	)
 	{
-		Object persistentChildInstance = this.dataStore.getToOne(persistentParentInstance, associationEnd);
+		Object persistentChildInstance = this.dataStore.getToOne(persistentParentInstance, parentKlass, associationEnd);
 		boolean incomingIsAbsent = incomingChildInstance.isMissingNode() || incomingChildInstance.isNull();
 
 		if (persistentChildInstance == null)
@@ -307,7 +328,8 @@ public abstract class PersistentSynchronizer
 			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 				incomingChildInstance,
 				associationEnd,
-				persistentParentInstance
+				persistentParentInstance,
+				parentKlass
 			);
 			this.insert(associationEnd, persistentParentInstance, incomingChildInstance, keys);
 			return true;
@@ -347,12 +369,14 @@ public abstract class PersistentSynchronizer
 	protected abstract boolean handleToOneOutsideProjection(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull ObjectNode incomingParentNode,
 		@Nonnull JsonNode incomingChildInstance
 	);
 
 	protected Object findExistingChildPersistentInstance(
 		@Nonnull Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull JsonNode incomingChildInstance,
 		@Nonnull AssociationEnd associationEnd
 	)
@@ -360,7 +384,8 @@ public abstract class PersistentSynchronizer
 		MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 			incomingChildInstance,
 			associationEnd,
-			persistentParentInstance
+			persistentParentInstance,
+			parentKlass
 		);
 		return this.dataStore.findByKey(associationEnd.getType(), keys);
 	}
@@ -375,7 +400,7 @@ public abstract class PersistentSynchronizer
 		Klass resultType = associationEnd.getType();
 		Object newInstance = this.dataStore.instantiate(resultType, keys);
 		// Navigates from the child, whose end is always to-one, and sets the foreign key on whichever side holds it.
-		this.dataStore.setToOne(newInstance, associationEnd.getOpposite(), persistentParentInstance);
+		this.dataStore.setToOne(newInstance, resultType, associationEnd.getOpposite(), persistentParentInstance);
 		PersistentSynchronizer synchronizer = this.determineNextMode(OperationMode.CREATE);
 		// TODO: Assert that a mutation occurred, using the boolean returned by synchronizeInTransaction.
 		// The assertion is disabled as a workaround for a bug and should be revisited to see if it still applies in the happy path. The bug started with an association between Owner[1..1] and Details[1..1] owned. The database wound up corrupted with no row or Details. The incoming Details object is {}, because the key matches and no other properties are being patched.
@@ -397,6 +422,7 @@ public abstract class PersistentSynchronizer
 	protected boolean handleToMany(
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull JsonNode incomingChildInstances
 	)
 	{
@@ -408,9 +434,18 @@ public abstract class PersistentSynchronizer
 			.rejectWith(this::jsonNodeNeedsIdInferredOnInsert, associationEnd);
 
 		MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> incomingChildInstancesByKey =
-			this.indexIncomingJsonInstances(incomingInstancesForUpdate, associationEnd, persistentParentInstance);
+			this.indexIncomingJsonInstances(
+				incomingInstancesForUpdate,
+				associationEnd,
+				persistentParentInstance,
+				parentKlass
+			);
 
-		List<Object> persistentChildInstances = this.dataStore.getToMany(persistentParentInstance, associationEnd);
+		List<Object> persistentChildInstances = this.dataStore.getToMany(
+			persistentParentInstance,
+			parentKlass,
+			associationEnd
+		);
 		for (Object persistentChildInstance : persistentChildInstances)
 		{
 			ImmutableMap<DataTypeProperty, Object> keys = this.getKeysFromPersistentInstance(
@@ -428,6 +463,7 @@ public abstract class PersistentSynchronizer
 		// Do a second query for the same list, but without the instances we just terminated
 		List<Object> nonTerminatedPersistentChildInstances = this.dataStore.getToMany(
 			persistentParentInstance,
+			parentKlass,
 			associationEnd
 		);
 
@@ -439,6 +475,7 @@ public abstract class PersistentSynchronizer
 			Object persistentChildInstance = this.getPersistentChildInstance(
 				associationEnd,
 				persistentParentInstance,
+				parentKlass,
 				persistentChildInstancesByKey,
 				incomingChildInstance
 			);
@@ -452,7 +489,8 @@ public abstract class PersistentSynchronizer
 				MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 					incomingChildInstance,
 					associationEnd,
-					persistentParentInstance
+					persistentParentInstance,
+					parentKlass
 				);
 				this.insert(associationEnd, persistentParentInstance, incomingChildInstance, keys);
 				mutationOccurred = true;
@@ -476,6 +514,7 @@ public abstract class PersistentSynchronizer
 	private Object getPersistentChildInstance(
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentChildInstancesByKey,
 		@Nonnull JsonNode incomingChildInstance
 	)
@@ -488,7 +527,8 @@ public abstract class PersistentSynchronizer
 		MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 			incomingChildInstance,
 			associationEnd,
-			persistentParentInstance
+			persistentParentInstance,
+			parentKlass
 		);
 
 		return persistentChildInstancesByKey.get(keys);
@@ -497,6 +537,7 @@ public abstract class PersistentSynchronizer
 	private boolean handleToManyOutsideProjection(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull ObjectNode incomingParentNode,
 		@Nonnull JsonNode incomingChildInstances
 	)
@@ -512,9 +553,18 @@ public abstract class PersistentSynchronizer
 		// TODO: Test null where an array goes
 
 		MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> incomingChildInstancesByKey =
-			this.indexIncomingJsonInstances(incomingChildInstances, associationEnd, persistentParentInstance);
+			this.indexIncomingJsonInstances(
+				incomingChildInstances,
+				associationEnd,
+				persistentParentInstance,
+				parentKlass
+			);
 
-		List<Object> persistentChildInstances = this.dataStore.getToMany(persistentParentInstance, associationEnd);
+		List<Object> persistentChildInstances = this.dataStore.getToMany(
+			persistentParentInstance,
+			parentKlass,
+			associationEnd
+		);
 		for (Object persistentChildInstance : persistentChildInstances)
 		{
 			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromPersistentInstance(
@@ -537,7 +587,8 @@ public abstract class PersistentSynchronizer
 			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 				incomingChildInstance,
 				associationEnd,
-				persistentParentInstance
+				persistentParentInstance,
+				parentKlass
 			);
 
 			Object persistentChildInstance = persistentChildInstancesByKey.get(keys);
@@ -583,7 +634,8 @@ public abstract class PersistentSynchronizer
 	private MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> indexIncomingJsonInstances(
 		@Nonnull Iterable<JsonNode> incomingInstances,
 		@Nonnull AssociationEnd associationEnd,
-		Object persistentParentInstance
+		Object persistentParentInstance,
+		@Nonnull Klass parentKlass
 	)
 	{
 		MutableOrderedMap<MapIterable<DataTypeProperty, Object>, JsonNode> result = OrderedMapAdapter.adapt(
@@ -594,7 +646,8 @@ public abstract class PersistentSynchronizer
 			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 				incomingInstance,
 				associationEnd,
-				persistentParentInstance
+				persistentParentInstance,
+				parentKlass
 			);
 			result.put(keys, incomingInstance);
 		}
@@ -610,7 +663,7 @@ public abstract class PersistentSynchronizer
 			.getKeyProperties()
 			.toImmutableMap(
 				(keyProperty) -> keyProperty,
-				(keyProperty) -> this.dataStore.getDataTypeProperty(persistentInstance, keyProperty)
+				(keyProperty) -> this.dataStore.getDataTypeProperty(persistentInstance, klass, keyProperty)
 			);
 	}
 
@@ -623,7 +676,8 @@ public abstract class PersistentSynchronizer
 		@Nonnull DataTypeProperty keyProperty,
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
-		Object persistentParentInstance
+		Object persistentParentInstance,
+		@Nonnull Klass parentKlass
 	)
 	{
 		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
@@ -638,7 +692,7 @@ public abstract class PersistentSynchronizer
 			Object result = this.mutationContext
 				.getPropertyDataFromUrl()
 				.getIfAbsent(oppositeForeignKey, () ->
-					this.dataStore.getDataTypeProperty(persistentParentInstance, oppositeForeignKey)
+					this.dataStore.getDataTypeProperty(persistentParentInstance, parentKlass, oppositeForeignKey)
 				);
 
 			return Objects.requireNonNull(result);
@@ -741,7 +795,8 @@ public abstract class PersistentSynchronizer
 	protected MapIterable<DataTypeProperty, Object> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
-		Object persistentParentInstance
+		Object persistentParentInstance,
+		@Nonnull Klass parentKlass
 	)
 	{
 		MutableMap<DataTypeProperty, Object> result = MapAdapter.adapt(new LinkedHashMap<>());
@@ -756,7 +811,13 @@ public abstract class PersistentSynchronizer
 				continue;
 			}
 
-			Object key = this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, persistentParentInstance);
+			Object key = this.getKeyFromJsonNode(
+				keyProperty,
+				jsonNode,
+				associationEnd,
+				persistentParentInstance,
+				parentKlass
+			);
 			result.put(keyProperty, key);
 		}
 

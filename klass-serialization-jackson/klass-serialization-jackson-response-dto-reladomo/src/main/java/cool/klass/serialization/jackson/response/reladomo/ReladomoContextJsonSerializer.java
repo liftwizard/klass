@@ -32,6 +32,7 @@ import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Enumeration;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.projection.Projection;
@@ -88,11 +89,13 @@ public class ReladomoContextJsonSerializer
 
 		// This would work if we consistently used the same DomainModel everywhere (instead of sometimes compiled and sometimes code generated).
 		// Projection projection = this.domainModel.getProjections().selectInstancesOf(activeView).getOnly();
-		this.serialize(mithraObject, jsonGenerator, projection);
+		// The data is of the service's class, even when the projection is on an interface or a superclass of it
+		this.serialize(mithraObject, this.metadata.getKlass(), jsonGenerator, projection);
 	}
 
 	private void serialize(
 		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
 		@Nonnull JsonGenerator jsonGenerator,
 		@Nonnull ProjectionParent projectionParent
 	)
@@ -106,7 +109,7 @@ public class ReladomoContextJsonSerializer
 				jsonGenerator.writeStringField("__typename", mithraObject.getClass().getCanonicalName());
 			}
 
-			this.handleObjectMembers(mithraObject, jsonGenerator, projectionParent);
+			this.handleObjectMembers(mithraObject, klass, jsonGenerator, projectionParent);
 		}
 		finally
 		{
@@ -116,6 +119,7 @@ public class ReladomoContextJsonSerializer
 
 	private void handleObjectMembers(
 		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
 		@Nonnull JsonGenerator jsonGenerator,
 		@Nonnull ProjectionParent projectionParent
 	)
@@ -128,11 +132,11 @@ public class ReladomoContextJsonSerializer
 		{
 			if (projectionElement instanceof ProjectionDataTypeProperty dataTypeProperty)
 			{
-				this.handleProjectionPrimitiveMember(jsonGenerator, mithraObject, dataTypeProperty);
+				this.handleProjectionPrimitiveMember(jsonGenerator, mithraObject, klass, dataTypeProperty);
 			}
 			else if (projectionElement instanceof ProjectionWithReferenceProperty referenceProperty)
 			{
-				this.handleProjectionWithReferenceProperty(jsonGenerator, mithraObject, referenceProperty);
+				this.handleProjectionWithReferenceProperty(jsonGenerator, mithraObject, klass, referenceProperty);
 			}
 			else
 			{
@@ -144,6 +148,7 @@ public class ReladomoContextJsonSerializer
 	private void handleProjectionPrimitiveMember(
 		@Nonnull JsonGenerator jsonGenerator,
 		MithraObject mithraObject,
+		@Nonnull Klass klass,
 		@Nonnull ProjectionDataTypeProperty projectionPrimitiveMember
 	)
 		throws IOException
@@ -163,7 +168,7 @@ public class ReladomoContextJsonSerializer
 		String propertyName = property.getName();
 		DataType dataType = property.getType();
 
-		Object dataTypeValue = this.dataStore.getDataTypeProperty(mithraObject, property);
+		Object dataTypeValue = this.dataStore.getDataTypeProperty(mithraObject, klass, property);
 		if (dataTypeValue == null)
 		{
 			// TODO: Make this configurable
@@ -195,6 +200,7 @@ public class ReladomoContextJsonSerializer
 	public void handleProjectionWithReferenceProperty(
 		@Nonnull JsonGenerator jsonGenerator,
 		MithraObject mithraObject,
+		@Nonnull Klass klass,
 		@Nonnull ProjectionWithReferenceProperty projectionWithAssociationEnd
 	)
 		throws IOException
@@ -211,10 +217,12 @@ public class ReladomoContextJsonSerializer
 		ReferenceProperty referenceProperty = projectionWithAssociationEnd.getProperty();
 		Multiplicity multiplicity = referenceProperty.getMultiplicity();
 		String associationEndName = referenceProperty.getName();
+		// The children are of the reference property's type, even when the projection they are serialized with is on an interface
+		var childKlass = (Klass) referenceProperty.getType();
 
 		if (multiplicity.isToMany())
 		{
-			Object value = this.dataStore.getToMany(mithraObject, referenceProperty);
+			Object value = this.dataStore.getToMany(mithraObject, klass, referenceProperty);
 			var mithraList = (MithraList<MithraObject>) Objects.requireNonNull(value);
 
 			// TODO: Add configuration to disable serialization of empty lists
@@ -222,7 +230,7 @@ public class ReladomoContextJsonSerializer
 			try
 			{
 				mithraList.forEachWithCursor((eachChildValue) ->
-					this.recurse((MithraObject) eachChildValue, jsonGenerator, projectionWithAssociationEnd)
+					this.recurse((MithraObject) eachChildValue, childKlass, jsonGenerator, projectionWithAssociationEnd)
 				);
 			}
 			finally
@@ -232,7 +240,7 @@ public class ReladomoContextJsonSerializer
 		}
 		else
 		{
-			Object value = this.dataStore.getToOne(mithraObject, referenceProperty);
+			Object value = this.dataStore.getToOne(mithraObject, klass, referenceProperty);
 			// TODO: Add configuration to disable serialization of null values
 			if (value == null)
 			{
@@ -242,19 +250,20 @@ public class ReladomoContextJsonSerializer
 			}
 
 			jsonGenerator.writeFieldName(associationEndName);
-			this.recurse((MithraObject) value, jsonGenerator, projectionWithAssociationEnd);
+			this.recurse((MithraObject) value, childKlass, jsonGenerator, projectionWithAssociationEnd);
 		}
 	}
 
 	public boolean recurse(
 		@Nonnull MithraObject eachChildValue,
+		@Nonnull Klass klass,
 		@Nonnull JsonGenerator jsonGenerator,
 		@Nonnull ProjectionParent projectionParent
 	)
 	{
 		try
 		{
-			this.serialize(eachChildValue, jsonGenerator, projectionParent);
+			this.serialize(eachChildValue, klass, jsonGenerator, projectionParent);
 		}
 		catch (IOException e)
 		{

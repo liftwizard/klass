@@ -272,7 +272,7 @@ public class IncomingUpdateDataModelValidator
 			return;
 		}
 
-		Object persistentValue = this.dataStore.getDataTypeProperty(this.persistentInstance, property);
+		Object persistentValue = this.dataStore.getDataTypeProperty(this.persistentInstance, this.klass, property);
 		PropertyVisitor visitor = new AssertValuesMatchPropertyVisitor(
 			jsonDataTypeValue,
 			persistentValue,
@@ -467,7 +467,11 @@ public class IncomingUpdateDataModelValidator
 				return;
 			}
 
-			Object childPersistentInstance = this.dataStore.getToOne(this.persistentInstance, associationEnd);
+			Object childPersistentInstance = this.dataStore.getToOne(
+				this.persistentInstance,
+				this.klass,
+				associationEnd
+			);
 			if (!(jsonNode instanceof ObjectNode objectNode))
 			{
 				return;
@@ -540,7 +544,11 @@ public class IncomingUpdateDataModelValidator
 		{
 			if (childJsonNode instanceof ObjectNode childObjectNode)
 			{
-				Object childPersistentInstance = this.dataStore.getToOne(this.persistentInstance, associationEnd);
+				Object childPersistentInstance = this.dataStore.getToOne(
+					this.persistentInstance,
+					this.klass,
+					associationEnd
+				);
 				if (childPersistentInstance == null)
 				{
 					// TODO: This is a workaround for a bug and should be revisited to see if it still applies in the happy path. The bug started with an association between Owner[1..1] and Details[1..1] owned. The database wound up corrupted with no row or Details. Here we're trying to validate the incoming Details json against the childPersistentInstance which is null. It's possible that this situation comes up with a nullable Details object as well.
@@ -786,7 +794,11 @@ public class IncomingUpdateDataModelValidator
 		@Nonnull AssociationEnd associationEnd
 	)
 	{
-		List<Object> persistentChildInstances = this.dataStore.getToMany(this.persistentInstance, associationEnd);
+		List<Object> persistentChildInstances = this.dataStore.getToMany(
+			this.persistentInstance,
+			this.klass,
+			associationEnd
+		);
 		MutableList<Object> nonTerminatedPersistentChildInstances = ListAdapter.adapt(persistentChildInstances).reject(
 			(persistentChildInstance) ->
 				this.needsTermination(persistentChildInstance, associationEnd.getType(), incomingChildInstancesByKey)
@@ -826,7 +838,7 @@ public class IncomingUpdateDataModelValidator
 	{
 		return klass
 			.getKeyProperties()
-			.collect((keyProperty) -> this.dataStore.getDataTypeProperty(persistentInstance, keyProperty));
+			.collect((keyProperty) -> this.dataStore.getDataTypeProperty(persistentInstance, klass, keyProperty));
 	}
 
 	@Nonnull
@@ -937,7 +949,11 @@ public class IncomingUpdateDataModelValidator
 	)
 	{
 		// PersistentSynchronizer only updates the existing children of an unowned association end
-		List<Object> persistentChildInstances = this.dataStore.getToMany(this.persistentInstance, associationEnd);
+		List<Object> persistentChildInstances = this.dataStore.getToMany(
+			this.persistentInstance,
+			this.klass,
+			associationEnd
+		);
 		for (Object persistentChildInstance : persistentChildInstances)
 		{
 			ImmutableList<Object> keys = this.getKeysFromPersistentInstance(
@@ -1001,7 +1017,11 @@ public class IncomingUpdateDataModelValidator
 
 		if (oppositeForeignKeys != null)
 		{
-			Object result = this.dataStore.getDataTypeProperty(this.persistentInstance, oppositeForeignKeys);
+			Object result = this.dataStore.getDataTypeProperty(
+				this.persistentInstance,
+				this.klass,
+				oppositeForeignKeys
+			);
 			return Objects.requireNonNull(result);
 		}
 
