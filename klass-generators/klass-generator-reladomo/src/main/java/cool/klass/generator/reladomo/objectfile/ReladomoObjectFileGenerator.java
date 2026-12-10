@@ -38,7 +38,6 @@ import com.gs.fw.common.mithra.generator.metamodel.RelationshipType;
 import com.gs.fw.common.mithra.generator.metamodel.TimezoneConversionType;
 import cool.klass.generator.reladomo.AbstractReladomoGenerator;
 import cool.klass.generator.reladomo.CriteriaToRelationshipVisitor;
-import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Interface;
 import cool.klass.model.meta.domain.api.Klass;
@@ -132,9 +131,9 @@ public class ReladomoObjectFileGenerator
 			.select(DataTypeProperty::isTemporalRange)
 			.collect(this::convertToAsOfAttributePureType);
 
-		ImmutableList<AttributePureType> attributeTypes = this.getDataTypeProperties(klass).collect(
-			(dataTypeProperty) -> this.convertToAttributePureType(klass, dataTypeProperty)
-		);
+		ImmutableList<AttributePureType> attributeTypes = klass
+			.getStoredDataTypeProperties()
+			.collect((dataTypeProperty) -> this.convertToAttributePureType(klass, dataTypeProperty));
 
 		// TODO: Test that private properties are not included in Projections
 		// TODO: Add foreign keys
@@ -163,9 +162,9 @@ public class ReladomoObjectFileGenerator
 			.select(DataTypeProperty::isTemporalRange)
 			.collect(this::convertToAsOfAttributeType);
 
-		ImmutableList<AttributeType> attributeTypes = this.getDataTypeProperties(klass)
+		ImmutableList<AttributeType> attributeTypes = klass
+			.getStoredDataTypeProperties()
 			.reject(DataTypeProperty::isTemporal)
-			.reject(DataTypeProperty::isDerived)
 			.collect((dataTypeProperty) -> this.convertToAttributeType(klass, dataTypeProperty));
 
 		mithraObject.setAsOfAttributes(asOfAttributeTypes.castToList());
@@ -174,19 +173,6 @@ public class ReladomoObjectFileGenerator
 		mithraObject.setRelationships(this.convertRelationships(klass));
 
 		return mithraObject;
-	}
-
-	private ImmutableList<DataTypeProperty> getDataTypeProperties(@Nonnull Klass klass)
-	{
-		ImmutableList<String> superClassPropertyNames = klass
-			.getSuperClass()
-			.map(Classifier::getDataTypeProperties)
-			.orElseGet(Lists.immutable::empty)
-			.collect(NamedElement::getName);
-
-		return klass
-			.getDataTypeProperties()
-			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()));
 	}
 
 	private void convertCommonObject(@Nonnull Klass klass, @Nonnull MithraCommonObjectType mithraCommonObject)
