@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASO_ORD[m ════════════════════════════════════════
+[31mError: Association 'ToManyHopDigestHasTargets' establishes that type 'ToManyHopTarget' requires type 'ToManyHopDigest', so it ought to be declared later in the source file. 'ToManyHopTarget' is declared on line 210 and 'ToManyHopDigest' is declared on line 217 in source file 'ObjectStorageErrorTest.klass'.[m
+
+At (ObjectStorageErrorTest.klass:225:23)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m223║ [35massociation [39mToManyHopDigestHasTargets
+[39m224║ [36m{
+[39m225║     [39mtoManyHopDigest [36m: [39mToManyHopDigest[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m                      ^^^^^^^^^^^^^^^
+[39m227║ [36m}
+[m
+[36mLocation:  [mObjectStorageErrorTest.klass:225:23[m
+[36mFile:      [mObjectStorageErrorTest.klass[m
+[36mLine:      [m225[m
+[36mCharacter: [m23
+═════════════════════════════════════════════════════════════════════════════════════════════
