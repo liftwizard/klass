@@ -27,6 +27,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.OperationMode;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -57,8 +58,9 @@ public class PersistentCreator
 	{
 		return this.runInTransaction(() ->
 		{
-			Object persistentInstance = this.dataStore.instantiate(klass, keys);
-			this.synchronizeInTransaction(klass, Optional.empty(), persistentInstance, incomingJson);
+			Klass concreteClass = IncomingTypeResolver.resolve(klass, incomingJson);
+			Object persistentInstance = this.dataStore.instantiate(concreteClass, keys);
+			this.synchronizeInTransaction(concreteClass, Optional.empty(), persistentInstance, incomingJson);
 			return persistentInstance;
 		});
 	}

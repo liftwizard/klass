@@ -84,7 +84,14 @@ public interface DataStore
 
 	void purgeAll(@Nonnull Klass klass);
 
-	boolean isInstanceOf(Object persistentInstance, Classifier classifier);
+	boolean isInstanceOf(Object persistentInstance, Klass klass, Classifier classifier);
+
+	/**
+	 * Returns the object that stores the given class's part of the instance, which may be any class in the instance's hierarchy.
+	 * Returns null when the instance is not an instance of the class.
+	 */
+	@Nullable
+	Object getInstanceAs(@Nonnull Object persistentInstance, @Nonnull Klass klass, @Nonnull Klass targetClass);
 
 	Klass getMostSpecificSubclass(Object persistentInstance, Klass klass);
 
