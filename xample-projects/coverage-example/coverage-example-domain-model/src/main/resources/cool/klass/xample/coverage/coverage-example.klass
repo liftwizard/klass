@@ -1364,6 +1364,24 @@ class InheritedPropertiesSecondSubclass
     secondRequiredString: String;
 }
 
+projection AbstractInheritedPropertiesProjection on AbstractInheritedProperties
+{
+    key                    : "AbstractInheritedProperties key",
+    inheritedRequiredString: "AbstractInheritedProperties inheritedRequiredString",
+    inheritedOptionalString: "AbstractInheritedProperties inheritedOptionalString",
+}
+
+service AbstractInheritedPropertiesResource on AbstractInheritedProperties
+{
+    /abstractInheritedProperties
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedPropertiesProjection;
+        }
+}
+
 projection InheritedPropertiesFirstSubclassProjection on InheritedPropertiesFirstSubclass
 {
     key                    : "InheritedPropertiesFirstSubclass key",
@@ -1381,5 +1399,27 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             multiplicity: many;
             criteria    : all;
             projection  : InheritedPropertiesFirstSubclassProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : InheritedPropertiesFirstSubclassProjection;
+        }
+    /inheritedPropertiesFirstSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedPropertiesFirstSubclassProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
         }
 }
