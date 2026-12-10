@@ -1,6 +1,7 @@
 fragment ProjectionElementFragment on ProjectionElement
 {
 	__typename
+	_klassTypeName
 	name
 	parent
 	{

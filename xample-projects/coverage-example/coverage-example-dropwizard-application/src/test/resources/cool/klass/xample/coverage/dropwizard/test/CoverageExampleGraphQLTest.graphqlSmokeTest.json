@@ -112,6 +112,50 @@
 					"number": 1
 				}
 			}
+		],
+		"polymorphicOwners": [
+			{
+				"_klassTypeName": "cool.klass.xample.coverage.PolymorphicOwner",
+				"key": "PolymorphicOwner key 1 ☝",
+				"value": "PolymorphicOwner value 1 ☝",
+				"children": [
+					{
+						"__typename": "PolymorphicFirstChild",
+						"_klassTypeName": "cool.klass.xample.coverage.PolymorphicFirstChild",
+						"key": "AbstractPolymorphicChild key 1 ☝",
+						"value": "AbstractPolymorphicChild value 1 ☝",
+						"firstValue": "PolymorphicFirstChild firstValue 1 ☝"
+					},
+					{
+						"__typename": "PolymorphicSecondChild",
+						"_klassTypeName": "cool.klass.xample.coverage.PolymorphicSecondChild",
+						"key": "AbstractPolymorphicChild key 3 ☝",
+						"value": "AbstractPolymorphicChild value 3 ☝",
+						"secondValue": "PolymorphicSecondChild secondValue 1 ☝"
+					}
+				]
+			},
+			{
+				"_klassTypeName": "cool.klass.xample.coverage.PolymorphicOwner",
+				"key": "PolymorphicOwner key 2 ✌",
+				"value": "PolymorphicOwner value 2 ✌",
+				"children": [
+					{
+						"__typename": "PolymorphicFirstChild",
+						"_klassTypeName": "cool.klass.xample.coverage.PolymorphicFirstChild",
+						"key": "AbstractPolymorphicChild key 2 ✌",
+						"value": "AbstractPolymorphicChild value 2 ✌",
+						"firstValue": "PolymorphicFirstChild firstValue 2 ✌"
+					},
+					{
+						"__typename": "PolymorphicSecondChild",
+						"_klassTypeName": "cool.klass.xample.coverage.PolymorphicSecondChild",
+						"key": "AbstractPolymorphicChild key 4 ✌",
+						"value": "AbstractPolymorphicChild value 4 ✌",
+						"secondValue": "PolymorphicSecondChild secondValue 2 ✌"
+					}
+				]
+			}
 		]
 	}
 }

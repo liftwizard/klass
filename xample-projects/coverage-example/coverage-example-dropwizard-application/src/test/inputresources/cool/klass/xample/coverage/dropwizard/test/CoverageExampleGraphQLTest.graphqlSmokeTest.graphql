@@ -55,4 +55,25 @@ query
 			number
 		}
 	}
+	polymorphicOwners
+	{
+		_klassTypeName
+		key
+		value
+		children
+		{
+			__typename
+			_klassTypeName
+			key
+			value
+			... on PolymorphicFirstChild
+			{
+				firstValue
+			}
+			... on PolymorphicSecondChild
+			{
+				secondValue
+			}
+		}
+	}
 }
