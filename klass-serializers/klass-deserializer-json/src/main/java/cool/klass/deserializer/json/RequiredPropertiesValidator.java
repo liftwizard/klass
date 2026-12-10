@@ -27,6 +27,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -80,7 +81,7 @@ public class RequiredPropertiesValidator
 	)
 	{
 		this.contextStack = Objects.requireNonNull(contextStack);
-		this.klass = Objects.requireNonNull(klass);
+		this.klass = IncomingTypeResolver.resolve(klass, objectNode);
 		this.objectNode = Objects.requireNonNull(objectNode);
 		this.operationMode = Objects.requireNonNull(operationMode);
 		this.pathHere = Objects.requireNonNull(pathHere);
@@ -118,12 +119,14 @@ public class RequiredPropertiesValidator
 			var contextNode = new ContextNode(this.klass);
 			this.contextStack.runWithContext(contextNode, () ->
 			{
+				this.handleTypeName();
 				this.handleDataTypeProperties();
 				this.handleAssociationEnds();
 			});
 		}
 		else
 		{
+			this.handleTypeName();
 			this.handleDataTypeProperties();
 			this.handleAssociationEnds();
 		}
@@ -143,6 +146,25 @@ public class RequiredPropertiesValidator
 		{
 			this.hasErrors = true;
 		}
+	}
+
+	private void handleTypeName()
+	{
+		// A type name that is present and wrong is reported by ObjectNodeTypeCheckingValidator
+		if (
+			!this.klass.isAbstract() || !this.isInComposite || this.objectNode.has(IncomingTypeResolver.TYPE_NAME_FIELD)
+		)
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected value for '%s' because %s is abstract. Expected one of: %s.",
+			IncomingTypeResolver.TYPE_NAME_FIELD,
+			this.klass,
+			this.klass.getSubClassChain().reject(Klass::isAbstract).collect(Klass::getFullyQualifiedName).makeString()
+		);
+		this.addError(error);
 	}
 
 	// region DataTypeProperties

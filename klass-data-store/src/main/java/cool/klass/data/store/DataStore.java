@@ -84,7 +84,10 @@ public interface DataStore
 
 	void purgeAll(@Nonnull Klass klass);
 
-	boolean isInstanceOf(Object persistentInstance, Classifier classifier);
+	boolean isInstanceOf(Object persistentInstance, Klass klass, Classifier classifier);
+
+	@Nullable
+	Object getInstanceAs(@Nonnull Object persistentInstance, @Nonnull Klass klass, @Nonnull Klass targetClass);
 
 	Klass getMostSpecificSubclass(Object persistentInstance, Klass klass);
 

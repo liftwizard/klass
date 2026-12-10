@@ -1,0 +1,6 @@
+[
+	"Error at PolymorphicOwner.children[1]. Expected '__typename' to name a subclass of AbstractPolymorphicChild but got \"cool.klass.xample.coverage.AbstractPolymorphicChild\". Expected one of: cool.klass.xample.coverage.PolymorphicFirstChild, cool.klass.xample.coverage.PolymorphicSecondChild.",
+	"Error at PolymorphicOwner.children[2]. Expected '__typename' to name a subclass of AbstractPolymorphicChild but got \"cool.klass.xample.coverage.PolymorphicOwner\". Expected one of: cool.klass.xample.coverage.PolymorphicFirstChild, cool.klass.xample.coverage.PolymorphicSecondChild.",
+	"Error at PolymorphicOwner.children[3]. Expected '__typename' to name a subclass of AbstractPolymorphicChild but got 1. Expected one of: cool.klass.xample.coverage.PolymorphicFirstChild, cool.klass.xample.coverage.PolymorphicSecondChild.",
+	"Error at PolymorphicOwner.children[0]. Expected value for '__typename' because AbstractPolymorphicChild is abstract. Expected one of: cool.klass.xample.coverage.PolymorphicFirstChild, cool.klass.xample.coverage.PolymorphicSecondChild."
+]
