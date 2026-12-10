@@ -313,6 +313,14 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updateOwnedNaturalOneToManySource, "validate_duplicate_keys");
 
+		ValidationCase updateVersionedOwnedSource = this.updateCase(
+			"Update_VersionedOwnedSource",
+			"VersionedOwnedSource",
+			"key",
+			"source 1"
+		);
+		this.validate(updateVersionedOwnedSource, "validate_new_children_with_temporal_property");
+
 		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
 			"Update_UnownedNaturalOptionalManyToOneSource",
 			"UnownedNaturalOptionalManyToOneSource",
@@ -391,6 +399,18 @@ class PersistentWriterValidatorTest
 			1L
 		);
 		this.validate(patchOwnedSyntheticOneToManySource, "validate_new_target_without_value");
+
+		ValidationCase patchVersionedOwnedSource = this.patchCase(
+			"Patch_VersionedOwnedSource",
+			"VersionedOwnedSource",
+			"key",
+			"source 1"
+		);
+		this.validate(
+			patchVersionedOwnedSource,
+			"validate_new_children_with_temporal_property",
+			"Update_VersionedOwnedSource"
+		);
 
 		ValidationCase patchPropertiesOptional = this.patchCase(
 			"Patch_PropertiesOptional",
