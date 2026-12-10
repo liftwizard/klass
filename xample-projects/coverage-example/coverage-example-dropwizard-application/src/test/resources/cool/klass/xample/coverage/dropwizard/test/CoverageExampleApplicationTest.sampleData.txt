@@ -5,6 +5,11 @@ key                                  , inheritedRequiredString                  
 "AbstractInheritedProperties key 3 ☝", "AbstractInheritedProperties inheritedRequiredString 3 ☝", "AbstractInheritedProperties inheritedOptionalString 3 ☝"
 "AbstractInheritedProperties key 4 ✌", "AbstractInheritedProperties inheritedRequiredString 4 ✌", null
 
+class cool.klass.xample.coverage.AbstractInheritedTemporal
+systemFrom             , systemTo, key                                , value
+"1999-12-31 23:59:00.0", null    , "AbstractInheritedTemporal key 1 ☝", "AbstractInheritedTemporal value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "AbstractInheritedTemporal key 2 ✌", "AbstractInheritedTemporal value 2 ✌"
+
 class cool.klass.xample.coverage.ClassOwningClassWithDerivedProperty
 key
 "ClassOwningClassWithDerivedProperty key 1 ☝"
@@ -89,6 +94,11 @@ class cool.klass.xample.coverage.InheritedPropertiesSecondSubclass
 key                                  , secondRequiredString
 "AbstractInheritedProperties key 3 ☝", "InheritedPropertiesSecondSubclass secondRequiredString 1 ☝"
 "AbstractInheritedProperties key 4 ✌", "InheritedPropertiesSecondSubclass secondRequiredString 2 ✌"
+
+class cool.klass.xample.coverage.InheritedTemporalSubclass
+systemFrom             , systemTo, key                                , subclassValue
+"1999-12-31 23:59:00.0", null    , "AbstractInheritedTemporal key 1 ☝", "InheritedTemporalSubclass subclassValue 1 ☝"
+"1999-12-31 23:59:00.0", null    , "AbstractInheritedTemporal key 2 ✌", "InheritedTemporalSubclass subclassValue 2 ✌"
 
 class cool.klass.xample.coverage.OrFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , status
