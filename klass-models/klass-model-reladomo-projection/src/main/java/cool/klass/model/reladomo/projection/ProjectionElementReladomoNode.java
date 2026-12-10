@@ -17,6 +17,7 @@
 package cool.klass.model.reladomo.projection;
 
 import cool.klass.model.meta.domain.api.Classifier;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Type;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
@@ -100,7 +101,19 @@ public interface ProjectionElementReladomoNode
 
 	default boolean hasPolymorphicChildren()
 	{
-		return this.getChildren().anySatisfy(SubClassReladomoNode.class::isInstance);
+		if (this.getChildren().anySatisfy(SubClassReladomoNode.class::isInstance))
+		{
+			return true;
+		}
+
+		// An object of a class with no subclasses can only be of that class, whatever the projection on its superclass reads
+		return (
+			this.getType() instanceof Klass klass &&
+			klass.getSubClasses().notEmpty() &&
+			this.getChildren().anySatisfy(
+				(child) -> child instanceof SuperClassReladomoNode && child.hasPolymorphicChildren()
+			)
+		);
 	}
 
 	default String toString(String indent)
