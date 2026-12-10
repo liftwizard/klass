@@ -325,7 +325,7 @@ public class ReladomoDataStore
 		{
 			Object key = keys.get(keyProperty);
 			Objects.requireNonNull(key, () -> "Expected non-null key for property: " + keyProperty);
-			this.setDataTypeProperty(newInstance, keyProperty, key);
+			this.setDataTypeProperty(newInstance, klass, keyProperty, key);
 		}
 	}
 
@@ -359,7 +359,7 @@ public class ReladomoDataStore
 			Objects.requireNonNull(this.uuidSupplier);
 			UUID uuid = this.uuidSupplier.get();
 			String uuidString = uuid.toString();
-			this.setDataTypeProperty(persistentInstance, idProperty, uuidString);
+			this.setDataTypeProperty(persistentInstance, klass, idProperty, uuidString);
 		}
 		else
 		{
@@ -384,7 +384,11 @@ public class ReladomoDataStore
 
 	@Nullable
 	@Override
-	public Object getDataTypeProperty(@Nonnull Object persistentInstance, @Nonnull DataTypeProperty dataTypeProperty)
+	public Object getDataTypeProperty(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty dataTypeProperty
+	)
 	{
 		Objects.requireNonNull(persistentInstance);
 
@@ -574,6 +578,7 @@ public class ReladomoDataStore
 	@Override
 	public boolean setDataTypeProperty(
 		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
 		@Nonnull DataTypeProperty dataTypeProperty,
 		@Nullable Object newValue
 	)
@@ -629,7 +634,11 @@ public class ReladomoDataStore
 	}
 
 	@Override
-	public Object getToOne(Object persistentSourceInstance, @Nonnull ReferenceProperty referenceProperty)
+	public Object getToOne(
+		Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull ReferenceProperty referenceProperty
+	)
 	{
 		if (!referenceProperty.getMultiplicity().isToOne())
 		{
@@ -637,7 +646,7 @@ public class ReladomoDataStore
 			throw new AssertionError(detailMessage);
 		}
 
-		Object result = this.get(persistentSourceInstance, referenceProperty);
+		Object result = this.get(persistentSourceInstance, klass, referenceProperty);
 		if (result instanceof List<?> list)
 		{
 			String detailMessage = "Expected single object but got " + list.size();
@@ -646,7 +655,11 @@ public class ReladomoDataStore
 		return result;
 	}
 
-	public Object get(Object persistentSourceInstance, @Nonnull ReferenceProperty referenceProperty)
+	public Object get(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull ReferenceProperty referenceProperty
+	)
 	{
 		RelatedFinder<?> finder = this.getRelatedFinder(referenceProperty.getOwningClassifier());
 		String referencePropertyName = referenceProperty.getName();
@@ -665,7 +678,11 @@ public class ReladomoDataStore
 
 	@Nonnull
 	@Override
-	public List<Object> getToMany(Object persistentSourceInstance, @Nonnull ReferenceProperty referenceProperty)
+	public List<Object> getToMany(
+		Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull ReferenceProperty referenceProperty
+	)
 	{
 		if (!referenceProperty.getMultiplicity().isToMany())
 		{
@@ -673,7 +690,7 @@ public class ReladomoDataStore
 			throw new AssertionError(detailMessage);
 		}
 
-		Object result = this.get(persistentSourceInstance, referenceProperty);
+		Object result = this.get(persistentSourceInstance, klass, referenceProperty);
 		if (!(result instanceof List))
 		{
 			String detailMessage = "Expected list but got " + result.getClass().getCanonicalName();
@@ -686,6 +703,7 @@ public class ReladomoDataStore
 	@Override
 	public boolean setToOne(
 		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
 		@Nonnull AssociationEnd associationEnd,
 		@Nullable Object persistentTargetInstance
 	)
@@ -714,9 +732,9 @@ public class ReladomoDataStore
 			Object keyValue =
 				persistentTargetInstance == null ?
 					null :
-					this.getDataTypeProperty(persistentTargetInstance, keyInRelatedObject);
+					this.getDataTypeProperty(persistentTargetInstance, associationEnd.getType(), keyInRelatedObject);
 
-			mutationOccurred |= this.setDataTypeProperty(persistentSourceInstance, foreignKey, keyValue);
+			mutationOccurred |= this.setDataTypeProperty(persistentSourceInstance, klass, foreignKey, keyValue);
 		}
 
 		// The foreign key may instead live on the target side, like an owned child's non-key ownerId.
@@ -731,13 +749,18 @@ public class ReladomoDataStore
 		}
 
 		// Read the old target before writing the new one, so a one-to-one never resolves to two targets.
-		Object oldPersistentTargetInstance = this.getToOne(persistentSourceInstance, associationEnd);
+		Object oldPersistentTargetInstance = this.getToOne(persistentSourceInstance, klass, associationEnd);
 		if (oldPersistentTargetInstance != null && oldPersistentTargetInstance != persistentTargetInstance)
 		{
 			// Detach the old target. A required foreign key makes setDataTypeProperty reject the orphan.
 			for (DataTypeProperty foreignKey : targetForeignKeys)
 			{
-				mutationOccurred |= this.setDataTypeProperty(oldPersistentTargetInstance, foreignKey, null);
+				mutationOccurred |= this.setDataTypeProperty(
+					oldPersistentTargetInstance,
+					associationEnd.getType(),
+					foreignKey,
+					null
+				);
 			}
 		}
 
@@ -749,15 +772,20 @@ public class ReladomoDataStore
 		for (DataTypeProperty foreignKey : targetForeignKeys)
 		{
 			DataTypeProperty keyInSourceObject = foreignKey.getKeysMatchingThisForeignKey().get(oppositeAssociationEnd);
-			Object keyValue = this.getDataTypeProperty(persistentSourceInstance, keyInSourceObject);
-			mutationOccurred |= this.setDataTypeProperty(persistentTargetInstance, foreignKey, keyValue);
+			Object keyValue = this.getDataTypeProperty(persistentSourceInstance, klass, keyInSourceObject);
+			mutationOccurred |= this.setDataTypeProperty(
+				persistentTargetInstance,
+				associationEnd.getType(),
+				foreignKey,
+				keyValue
+			);
 		}
 
 		return mutationOccurred;
 	}
 
 	@Override
-	public void insert(Object persistentInstance)
+	public void insert(Object persistentInstance, @Nonnull Klass klass)
 	{
 		if (!(persistentInstance instanceof MithraTransactionalObject))
 		{
@@ -770,7 +798,7 @@ public class ReladomoDataStore
 	}
 
 	@Override
-	public void deleteOrTerminate(@Nonnull Object persistentInstance)
+	public void deleteOrTerminate(@Nonnull Object persistentInstance, @Nonnull Klass klass)
 	{
 		if (persistentInstance instanceof MithraDatedTransactionalObject transactionalObject)
 		{
