@@ -1,3 +1,1 @@
-[
-	"Warning at FinalReferenceKeySource.targets[0].categoryKey. Didn't expect to receive value for foreign key matching key of required nested object property 'FinalReferenceKeyTarget.categoryKey: String' but value was string: \"category 1\"."
-]
+[]
