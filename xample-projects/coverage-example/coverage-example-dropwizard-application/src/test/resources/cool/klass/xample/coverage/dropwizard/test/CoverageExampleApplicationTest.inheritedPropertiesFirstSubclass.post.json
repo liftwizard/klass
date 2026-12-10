@@ -1,0 +1,16 @@
+{
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclassProjection",
+		"transactionTimestamp": "2001-05-17T23:59:59Z"
+	},
+	"_data":
+	{
+		"key": "posted key",
+		"inheritedRequiredString": "posted inherited required",
+		"inheritedOptionalString": "posted inherited optional",
+		"firstRequiredString": "posted first required",
+		"firstOptionalString": "posted first optional"
+	}
+}

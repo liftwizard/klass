@@ -429,8 +429,7 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation test-user")
 			.post(Entity.json(this.slurp(postTestName + ".json5")));
-		// TODO: Creating a subclass inserts it and then fails to read it back, because the key property is declared on the superclass
-		this.assertResponseStatus(postResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertResponse(postTestName, Status.CREATED, postResponse);
 
 		Response putResponse = client
 			.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
@@ -449,7 +448,6 @@ class CoverageExampleApplicationTest
 			.delete();
 		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass");
-		// TODO: Deleting a subclass leaves its superclass row behind
 		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties");
 	}
 
