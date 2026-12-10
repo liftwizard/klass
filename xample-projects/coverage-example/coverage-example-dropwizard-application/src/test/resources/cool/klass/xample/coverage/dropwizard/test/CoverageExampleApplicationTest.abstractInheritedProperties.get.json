@@ -1,0 +1,22 @@
+[
+	{
+		"key": "AbstractInheritedProperties key 2 ✌",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
+		"inheritedOptionalString": null
+	},
+	{
+		"key": "AbstractInheritedProperties key 1 ☝",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 1 ☝",
+		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 1 ☝"
+	},
+	{
+		"key": "AbstractInheritedProperties key 4 ✌",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
+		"inheritedOptionalString": null
+	},
+	{
+		"key": "AbstractInheritedProperties key 3 ☝",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝",
+		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 3 ☝"
+	}
+]
