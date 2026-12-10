@@ -1,1 +1,16 @@
-[]
+[
+	{
+		"key": "AbstractInheritedProperties key 2 ✌",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
+		"inheritedOptionalString": null,
+		"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 2 ✌",
+		"firstOptionalString": null
+	},
+	{
+		"key": "AbstractInheritedProperties key 1 ☝",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 1 ☝",
+		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 1 ☝",
+		"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 1 ☝",
+		"firstOptionalString": "InheritedPropertiesFirstSubclass firstOptionalString 1 ☝"
+	}
+]
