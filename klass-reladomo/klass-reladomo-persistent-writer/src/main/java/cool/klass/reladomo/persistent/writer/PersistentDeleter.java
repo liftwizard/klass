@@ -38,6 +38,6 @@ public class PersistentDeleter
 
 	public void deleteOrTerminate(Klass klass, @Nonnull Object persistentInstance)
 	{
-		this.dataStore.deleteOrTerminate(persistentInstance);
+		this.dataStore.deleteOrTerminate(persistentInstance, klass);
 	}
 }

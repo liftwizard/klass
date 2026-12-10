@@ -63,6 +63,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 	private final MutableStack<Object> contextStack = new ArrayStack<>();
 	private final MutableStack<AbstractRelatedFinder> finderStack = new ArrayStack<>();
 	private final MutableStack<Object> persistentInstanceStack = new ArrayStack<>();
+	private final MutableStack<Klass> klassStack = new ArrayStack<>();
 	private final MutableStack<Object> resultNodeStack = new ArrayStack<>();
 
 	private final ReladomoDataStore dataStore;
@@ -140,6 +141,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.contextStack.push(rootReladomoTreeNode.getOwningClassifier());
 		this.finderStack.push(relatedFinder);
 		this.persistentInstanceStack.push(this.domainList);
+		this.klassStack.push(this.klass);
 		this.resultNodeStack.push(this.result);
 
 		return Optional.of(this.domainList.size());
@@ -151,6 +153,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.contextStack.pop();
 		this.finderStack.pop();
 		this.persistentInstanceStack.pop();
+		this.klassStack.pop();
 		this.resultNodeStack.pop();
 	}
 
@@ -168,7 +171,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 
 		Object resultNode = this.resultNodeStack.peek();
 
-		Object data = this.dataStore.getDataTypeProperty(persistentInstance, dataTypeProperty);
+		Object data = this.dataStore.getDataTypeProperty(persistentInstance, this.klassStack.peek(), dataTypeProperty);
 		if (data == null)
 		{
 			return;
@@ -203,6 +206,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.contextStack.push(superClass);
 		this.finderStack.push(nextFinder);
 		this.persistentInstanceStack.push(superClassPersistentInstance);
+		this.klassStack.push(superClass);
 	}
 
 	@Override
@@ -211,6 +215,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.contextStack.pop();
 		this.finderStack.pop();
 		this.persistentInstanceStack.pop();
+		this.klassStack.pop();
 	}
 
 	@Override
@@ -232,6 +237,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.contextStack.push(subClass);
 		this.finderStack.push(nextFinder);
 		this.persistentInstanceStack.push(subClassPersistentInstance);
+		this.klassStack.push(subClass);
 	}
 
 	@Override
@@ -240,6 +246,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.contextStack.pop();
 		this.finderStack.pop();
 		this.persistentInstanceStack.pop();
+		this.klassStack.pop();
 	}
 
 	@Override
@@ -254,8 +261,13 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.finderStack.push(nextFinder);
 		Object persistentInstance = this.persistentInstanceStack.peek();
 		Object resultNode = this.resultNodeStack.peek();
-		Object nextPersistentInstance = this.dataStore.get(persistentInstance, referenceProperty);
+		Object nextPersistentInstance = this.dataStore.get(
+			persistentInstance,
+			this.klassStack.peek(),
+			referenceProperty
+		);
 		this.persistentInstanceStack.push(nextPersistentInstance);
+		this.klassStack.push((Klass) referenceProperty.getType());
 
 		if (nextPersistentInstance == null)
 		{
@@ -293,6 +305,7 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.contextStack.pop();
 		this.finderStack.pop();
 		this.persistentInstanceStack.pop();
+		this.klassStack.pop();
 		this.resultNodeStack.pop();
 	}
 

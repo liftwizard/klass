@@ -61,7 +61,7 @@ public class PersistentReplacer
 	}
 
 	@Override
-	protected void insertIfNew(Object persistentInstance)
+	protected void insertIfNew(Object persistentInstance, @Nonnull Klass klass)
 	{
 		// Deliberately empty for update operation
 	}
@@ -82,6 +82,7 @@ public class PersistentReplacer
 	protected boolean handleToOneOutsideProjection(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull ObjectNode incomingParentNode,
 		@Nonnull JsonNode incomingChildInstance
 	)
@@ -95,13 +96,18 @@ public class PersistentReplacer
 
 		if (incomingChildInstance.isMissingNode() || incomingChildInstance.isNull())
 		{
-			return this.dataStore.setToOne(persistentParentInstance, associationEnd, null);
+			return this.dataStore.setToOne(persistentParentInstance, parentKlass, associationEnd, null);
 		}
 
-		Object childPersistentInstanceAssociated = this.dataStore.getToOne(persistentParentInstance, associationEnd);
+		Object childPersistentInstanceAssociated = this.dataStore.getToOne(
+			persistentParentInstance,
+			parentKlass,
+			associationEnd
+		);
 
 		Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(
 			persistentParentInstance,
+			parentKlass,
 			incomingChildInstance,
 			associationEnd
 		);
@@ -110,7 +116,8 @@ public class PersistentReplacer
 			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 				incomingChildInstance,
 				associationEnd,
-				persistentParentInstance
+				persistentParentInstance,
+				parentKlass
 			);
 			String error = String.format("Could not find existing %s with key %s", associationEnd.getType(), keys);
 			// TODO: Error message including full path here. Error message earlier, during validation.
@@ -128,7 +135,12 @@ public class PersistentReplacer
 			throw new AssertionError();
 		}
 
-		return this.dataStore.setToOne(persistentParentInstance, associationEnd, childPersistentInstanceWithKey);
+		return this.dataStore.setToOne(
+			persistentParentInstance,
+			parentKlass,
+			associationEnd,
+			childPersistentInstanceWithKey
+		);
 	}
 
 	@Nonnull

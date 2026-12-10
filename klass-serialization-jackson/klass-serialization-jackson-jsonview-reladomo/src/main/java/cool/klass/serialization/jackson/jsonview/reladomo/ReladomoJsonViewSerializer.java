@@ -155,6 +155,8 @@ public class ReladomoJsonViewSerializer
 	{
 		Objects.requireNonNull(mithraObject);
 
+		var klass = (Klass) projectionReladomoNode.getType();
+
 		// TODO: Use listener?
 		MutableMap<String, ProjectionElementReladomoNode> children = projectionReladomoNode.getChildren();
 		for (ProjectionElementReladomoNode projectionElementReladomoNode : children)
@@ -167,6 +169,7 @@ public class ReladomoJsonViewSerializer
 				this.handleProjectionPrimitiveMember(
 					jsonGenerator,
 					mithraObject,
+					klass,
 					projectionDataTypePropertyReladomoNode
 				);
 			}
@@ -178,6 +181,7 @@ public class ReladomoJsonViewSerializer
 				this.handleProjectionWithReferenceProperty(
 					jsonGenerator,
 					mithraObject,
+					klass,
 					projectionWithReferencePropertyReladomoNode
 				);
 			}
@@ -231,6 +235,7 @@ public class ReladomoJsonViewSerializer
 	private void handleProjectionPrimitiveMember(
 		@Nonnull JsonGenerator jsonGenerator,
 		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
 		@Nonnull ProjectionDataTypePropertyReladomoNode projectionDataTypePropertyReladomoNode
 	)
 		throws IOException
@@ -241,7 +246,7 @@ public class ReladomoJsonViewSerializer
 		String propertyName = projectionDataTypePropertyReladomoNode.getName();
 		DataType dataType = projectionDataTypePropertyReladomoNode.getType();
 
-		Object dataTypeValue = this.dataStore.getDataTypeProperty(mithraObject, property);
+		Object dataTypeValue = this.dataStore.getDataTypeProperty(mithraObject, klass, property);
 		if (dataTypeValue == null)
 		{
 			// TODO: Make this configurable
@@ -273,6 +278,7 @@ public class ReladomoJsonViewSerializer
 	public void handleProjectionWithReferenceProperty(
 		@Nonnull JsonGenerator jsonGenerator,
 		MithraObject mithraObject,
+		@Nonnull Klass klass,
 		@Nonnull ProjectionWithReferencePropertyReladomoNode projectionWithReferencePropertyReladomoNode
 	)
 		throws IOException
@@ -283,7 +289,7 @@ public class ReladomoJsonViewSerializer
 
 		if (multiplicity.isToMany())
 		{
-			Object value = this.dataStore.getToMany(mithraObject, referenceProperty);
+			Object value = this.dataStore.getToMany(mithraObject, klass, referenceProperty);
 			var mithraList = (MithraList<MithraObject>) Objects.requireNonNull(value);
 
 			// TODO: Add configuration to disable serialization of empty lists
@@ -305,7 +311,7 @@ public class ReladomoJsonViewSerializer
 		}
 		else
 		{
-			Object value = this.dataStore.getToOne(mithraObject, referenceProperty);
+			Object value = this.dataStore.getToOne(mithraObject, klass, referenceProperty);
 			// TODO: Add configuration to disable serialization of null values
 			if (value == null)
 			{
