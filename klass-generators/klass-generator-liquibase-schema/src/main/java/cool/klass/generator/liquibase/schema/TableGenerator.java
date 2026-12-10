@@ -22,12 +22,8 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
-import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.list.ImmutableList;
 
 public final class TableGenerator
 {
@@ -69,24 +65,12 @@ public final class TableGenerator
 	@Nonnull
 	private static String getPropertiesSourceCode(@Nonnull Klass klass, String tableName)
 	{
-		return getDataTypeProperties(klass)
+		return klass
+			.getStoredDataTypeProperties()
 			.reject(DataTypeProperty::isDerived)
 			.reject(DataTypeProperty::isTemporalRange)
 			.collect((dataTypeProperty) -> getPropertySourceCode(dataTypeProperty, tableName))
 			.makeString("\n");
-	}
-
-	private static ImmutableList<DataTypeProperty> getDataTypeProperties(@Nonnull Klass klass)
-	{
-		ImmutableList<String> superClassPropertyNames = klass
-			.getSuperClass()
-			.map(Classifier::getDataTypeProperties)
-			.orElseGet(Lists.immutable::empty)
-			.collect(NamedElement::getName);
-
-		return klass
-			.getDataTypeProperties()
-			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()));
 	}
 
 	private static String getPropertySourceCode(DataTypeProperty dataTypeProperty, String tableName)
