@@ -777,3 +777,39 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : InheritedPropertiesSecondSubclassProjection;
         }
 }
+
+service AbstractInheritedTemporalResource on AbstractInheritedTemporal
+{
+    /abstractInheritedTemporal/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractInheritedTemporalProjection;
+        }
+    /abstractInheritedTemporal
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedTemporalProjection;
+        }
+}
+
+service InheritedTemporalSubclassResource on InheritedTemporalSubclass
+{
+    /inheritedTemporalSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedTemporalSubclassProjection;
+        }
+    /inheritedTemporalSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedTemporalSubclassProjection;
+        }
+}
