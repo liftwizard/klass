@@ -72,6 +72,16 @@ public class SampleDataGenerator
 		{
 			return;
 		}
+		if (klass.isAbstract())
+		{
+			// An abstract class gets its rows with each subclass's rows, never on its own
+			return;
+		}
+		if (klass.getSuperClass().isPresent())
+		{
+			// TODO: Generate sample data for a class with a superclass, which the data store cannot write yet
+			return;
+		}
 		this.requiredDataGenerator.generateIfRequired(klass);
 		this.optionalDataGenerator.generateIfRequired(klass);
 	}
