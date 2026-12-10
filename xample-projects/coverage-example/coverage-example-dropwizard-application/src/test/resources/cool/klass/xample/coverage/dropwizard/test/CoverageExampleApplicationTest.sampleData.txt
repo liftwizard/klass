@@ -1,3 +1,13 @@
+class cool.klass.xample.coverage.AbstractInheritedForeignKeySelf
+id, sourceId, value
+ 1,        1, "AbstractInheritedForeignKeySelf value 1 ☝"
+ 2,     null, "AbstractInheritedForeignKeySelf value 2 ✌"
+
+class cool.klass.xample.coverage.AbstractInheritedForeignKeySource
+key                                        , targetKey                          , value
+"AbstractInheritedForeignKeySource key 1 ☝", "InheritedForeignKeyTarget key 1 ☝", "AbstractInheritedForeignKeySource value 1 ☝"
+"AbstractInheritedForeignKeySource key 2 ✌", "InheritedForeignKeyTarget key 2 ✌", "AbstractInheritedForeignKeySource value 2 ✌"
+
 class cool.klass.xample.coverage.AbstractInheritedProperties
 key                                  , inheritedRequiredString                                  , inheritedOptionalString
 "AbstractInheritedProperties key 1 ☝", "AbstractInheritedProperties inheritedRequiredString 1 ☝", "AbstractInheritedProperties inheritedOptionalString 1 ☝"
@@ -79,6 +89,21 @@ class cool.klass.xample.coverage.FinalReferenceKeyTarget
 sourceKey                        , categoryKey                        , value
 "FinalReferenceKeySource key 1 ☝", "FinalReferenceKeyCategory key 1 ☝", "FinalReferenceKeyTarget value 1 ☝"
 "FinalReferenceKeySource key 2 ✌", "FinalReferenceKeyCategory key 2 ✌", "FinalReferenceKeyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.InheritedForeignKeySelf
+id, sourceId, subclassValue
+ 1,        1, "InheritedForeignKeySelf subclassValue 1 ☝"
+ 2,     null, "InheritedForeignKeySelf subclassValue 2 ✌"
+
+class cool.klass.xample.coverage.InheritedForeignKeySource
+key                                        , targetKey                          , subclassValue
+"AbstractInheritedForeignKeySource key 1 ☝", "InheritedForeignKeyTarget key 1 ☝", "InheritedForeignKeySource subclassValue 1 ☝"
+"AbstractInheritedForeignKeySource key 2 ✌", "InheritedForeignKeyTarget key 2 ✌", "InheritedForeignKeySource subclassValue 2 ✌"
+
+class cool.klass.xample.coverage.InheritedForeignKeyTarget
+key                                , value
+"InheritedForeignKeyTarget key 1 ☝", "InheritedForeignKeyTarget value 1 ☝"
+"InheritedForeignKeyTarget key 2 ✌", "InheritedForeignKeyTarget value 2 ✌"
 
 class cool.klass.xample.coverage.InheritedPropertiesFirstSubclass
 key                                  , firstRequiredString                                       , firstOptionalString

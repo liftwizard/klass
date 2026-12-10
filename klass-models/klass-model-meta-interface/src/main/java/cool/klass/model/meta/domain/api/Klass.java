@@ -297,7 +297,15 @@ public interface Klass
 		return this.getDataTypeProperties()
 			.reject(DataTypeProperty::isComputed)
 			.reject(DataTypeProperty::isTemporalRange)
-			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()));
+			.select(
+				(each) ->
+					each.isKey() ||
+					!superClassPropertyNames.contains(each.getName()) ||
+					each
+						.getKeysMatchingThisForeignKey()
+						.keysView()
+						.anySatisfy((end) -> end.getOwningClassifier() == this)
+			);
 	}
 
 	default ImmutableList<Klass> getSuperClassChain()
