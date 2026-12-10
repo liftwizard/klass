@@ -133,12 +133,14 @@ public class QuestionResourceManual
 			throw new ClientErrorException("Url valid, data not found.", Status.GONE);
 		}
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 		Object persistentInstance = Iterate.getOnly(result);
 
 		var responseBuilder = new KlassResponseBuilder(
 			persistentInstance,
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -226,6 +228,7 @@ public class QuestionResourceManual
 
 		var responseBuilder = new KlassResponseBuilder(
 			persistentInstance,
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -276,11 +279,13 @@ public class QuestionResourceManual
 
 		Question persistentInstance = Iterate.getOnly(result);
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			persistentInstance,
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -309,11 +314,13 @@ public class QuestionResourceManual
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.version());
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			result,
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -340,11 +347,13 @@ public class QuestionResourceManual
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.version());
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			result,
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -386,11 +395,13 @@ public class QuestionResourceManual
 			throw new ClientErrorException("Url valid, data not found.", Status.GONE);
 		}
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			Iterate.getOnly(result),
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -434,11 +445,13 @@ public class QuestionResourceManual
 			throw new ClientErrorException("Url valid, data not found.", Status.GONE);
 		}
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			Iterate.getOnly(result),
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -508,6 +521,7 @@ public class QuestionResourceManual
 
 		var responseBuilder = new KlassResponseBuilder(
 			persistentInstance,
+			klass,
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
@@ -533,11 +547,13 @@ public class QuestionResourceManual
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.version());
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			result,
+			klass,
 			projection,
 			Multiplicity.ZERO_TO_MANY,
 			transactionInstant
@@ -560,11 +576,13 @@ public class QuestionResourceManual
 
 		QuestionList result = QuestionFinder.findMany(queryOperation);
 
+		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			result,
+			klass,
 			projection,
 			Multiplicity.ZERO_TO_MANY,
 			transactionInstant

@@ -610,6 +610,7 @@ public class ServiceResourceGenerator
 			+ "\n"
 			+ "        var responseBuilder = new KlassResponseBuilder(\n"
 			+ "                Iterate.getOnly(result),\n"
+			+ "                klass,\n"
 			+ "                projection,\n"
 			+ "                Multiplicity.ONE_TO_ONE,\n"
 			+ "                transactionInstant);\n"
@@ -861,6 +862,7 @@ public class ServiceResourceGenerator
 			"\n" +
 			"        var responseBuilder = new KlassResponseBuilder(\n" +
 			"                persistentInstances,\n" +
+			"                klass,\n" +
 			"                projection,\n" +
 			"                Multiplicity.ONE_TO_MANY,\n" +
 			"                transactionInstant);\n" +

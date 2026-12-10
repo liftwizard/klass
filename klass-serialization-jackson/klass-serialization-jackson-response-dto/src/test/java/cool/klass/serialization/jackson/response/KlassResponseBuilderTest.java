@@ -20,6 +20,7 @@ import java.lang.reflect.Proxy;
 import java.sql.Timestamp;
 import java.time.Instant;
 
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import org.junit.jupiter.api.Test;
@@ -42,6 +43,17 @@ class KlassResponseBuilderTest
 		(proxy, method, args) -> "QuestionReadProjection"
 	);
 
+	private static final Class<?>[] KLASS_INTERFACES =
+	{
+		Klass.class,
+	};
+
+	private static final Klass KLASS = (Klass) Proxy.newProxyInstance(
+		Klass.class.getClassLoader(),
+		KLASS_INTERFACES,
+		(proxy, method, args) -> "Question"
+	);
+
 	@Test
 	void criteriaTimestampsAreUtc()
 	{
@@ -58,6 +70,7 @@ class KlassResponseBuilderTest
 
 		KlassResponse response = new KlassResponseBuilder(
 			null,
+			KLASS,
 			PROJECTION,
 			Multiplicity.ONE_TO_ONE,
 			transactionTimestamp

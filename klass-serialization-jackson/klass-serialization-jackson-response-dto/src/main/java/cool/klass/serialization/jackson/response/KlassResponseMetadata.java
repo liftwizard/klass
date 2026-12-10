@@ -23,7 +23,9 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import io.liftwizard.logging.slf4j.mdc.MultiMDCCloseable;
@@ -38,6 +40,9 @@ public class KlassResponseMetadata
 
 	@Nonnull
 	private final Multiplicity multiplicity;
+
+	@Nonnull
+	private final Klass klass;
 
 	@Nonnull
 	private final Projection projection;
@@ -55,12 +60,14 @@ public class KlassResponseMetadata
 		@Nonnull Optional<String> criteria,
 		@Nonnull Optional<String> orderBy,
 		@Nonnull Multiplicity multiplicity,
+		@Nonnull Klass klass,
 		@Nonnull Projection projection,
 		@Nonnull Instant transactionTimestamp,
 		@Nonnull Optional<KlassResponsePagination> pagination,
 		@Nonnull Optional<? extends Principal> principal
 	)
 	{
+		this.klass = Objects.requireNonNull(klass);
 		this.projection = Objects.requireNonNull(projection);
 		this.multiplicity = Objects.requireNonNull(multiplicity);
 		this.pagination = Objects.requireNonNull(pagination);
@@ -89,6 +96,16 @@ public class KlassResponseMetadata
 	public Multiplicity getMultiplicity()
 	{
 		return this.multiplicity;
+	}
+
+	/**
+	 * Returns the class of the data, which is the projection's classifier or a subtype of it.
+	 */
+	@JsonIgnore
+	@Nonnull
+	public Klass getKlass()
+	{
+		return this.klass;
 	}
 
 	@JsonProperty

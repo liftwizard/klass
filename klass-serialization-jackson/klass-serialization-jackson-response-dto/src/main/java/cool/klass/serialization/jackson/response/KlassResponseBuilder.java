@@ -32,6 +32,7 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.projection.Projection;
 
@@ -51,6 +52,9 @@ public class KlassResponseBuilder
 
 	@Nullable
 	private final Object data;
+
+	@Nonnull
+	private final Klass klass;
 
 	@Nonnull
 	private final Projection projection;
@@ -75,12 +79,14 @@ public class KlassResponseBuilder
 
 	public KlassResponseBuilder(
 		@Nullable Object data,
+		@Nonnull Klass klass,
 		@Nonnull Projection projection,
 		@Nonnull Multiplicity multiplicity,
 		@Nonnull Instant transactionTimestamp
 	)
 	{
 		this.data = data;
+		this.klass = Objects.requireNonNull(klass);
 		this.projection = Objects.requireNonNull(projection);
 		this.multiplicity = Objects.requireNonNull(multiplicity);
 		this.transactionTimestamp = Objects.requireNonNull(transactionTimestamp);
@@ -143,6 +149,7 @@ public class KlassResponseBuilder
 			this.criteria,
 			this.orderBy,
 			this.multiplicity,
+			this.klass,
 			this.projection,
 			this.transactionTimestamp,
 			this.pagination,
