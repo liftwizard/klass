@@ -259,6 +259,7 @@ public class QuestionVoteResource
 
         var responseBuilder = new KlassResponseBuilder(
                 Iterate.getOnly(result),
+                klass,
                 projection,
                 Multiplicity.ONE_TO_ONE,
                 transactionInstant);
