@@ -31,7 +31,6 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
-import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
@@ -655,9 +654,9 @@ public class IncomingUpdateDataModelValidator
 	}
 
 	/**
-	 * Reports what the json of a child that does not exist yet lacks to be created, and returns whether it reported anything.
+	 * Reports what the json of a child that does not exist yet lacks to be created, and returns whether it reported an error.
 	 * RequiredPropertiesValidator validated the child as part of an update, which a patch lets leave out required values, because only the data store shows that the child is new.
-	 * It runs here a second time, as a creation, and only its errors are kept, because it already reported the warnings.
+	 * It runs here a second time, as a creation, and adds the errors of a creation and the warnings that only a creation reports.
 	 */
 	private boolean reportsErrorsForNewChild(
 		@Nonnull AssociationEnd associationEnd,
@@ -666,16 +665,7 @@ public class IncomingUpdateDataModelValidator
 	{
 		int errorCountBefore = this.errors.size();
 
-		var validator = new RequiredPropertiesValidator(
-			this.contextStack.withoutWarnings(),
-			associationEnd.getType(),
-			childObjectNode,
-			OperationMode.CREATE,
-			Optional.of(associationEnd),
-			false,
-			true
-		);
-		validator.validate();
+		RequiredPropertiesValidator.validateNewChild(this.contextStack, associationEnd, childObjectNode);
 
 		return this.errors.size() > errorCountBefore;
 	}

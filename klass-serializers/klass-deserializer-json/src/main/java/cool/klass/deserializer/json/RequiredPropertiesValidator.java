@@ -57,6 +57,12 @@ public class RequiredPropertiesValidator
 	protected final boolean isRoot;
 	protected final boolean isInProjection;
 
+	/**
+	 * Whether this validator runs a second time, as a creation, over json that was already validated as part of a replace or a patch.
+	 * The first run reported every warning that does not depend on the mode, so this run reports only the warnings that a creation adds.
+	 */
+	private final boolean revalidatesAsCreation;
+
 	public RequiredPropertiesValidator(
 		@Nonnull ContextStack contextStack,
 		@Nonnull Klass klass,
@@ -67,6 +73,20 @@ public class RequiredPropertiesValidator
 		boolean isInProjection
 	)
 	{
+		this(contextStack, klass, objectNode, operationMode, pathHere, isRoot, isInProjection, false);
+	}
+
+	private RequiredPropertiesValidator(
+		@Nonnull ContextStack contextStack,
+		@Nonnull Klass klass,
+		@Nonnull ObjectNode objectNode,
+		@Nonnull OperationMode operationMode,
+		@Nonnull Optional<AssociationEnd> pathHere,
+		boolean isRoot,
+		boolean isInProjection,
+		boolean revalidatesAsCreation
+	)
+	{
 		this.contextStack = Objects.requireNonNull(contextStack);
 		this.klass = Objects.requireNonNull(klass);
 		this.objectNode = Objects.requireNonNull(objectNode);
@@ -74,6 +94,7 @@ public class RequiredPropertiesValidator
 		this.pathHere = Objects.requireNonNull(pathHere);
 		this.isRoot = isRoot;
 		this.isInProjection = isInProjection;
+		this.revalidatesAsCreation = revalidatesAsCreation;
 	}
 
 	public static void validate(
@@ -90,6 +111,30 @@ public class RequiredPropertiesValidator
 			objectNode,
 			operationMode,
 			Optional.empty(),
+			true,
+			true
+		);
+		validator.validate();
+	}
+
+	/**
+	 * Validates, as a creation, the json of an owned child that a replace or a patch has to create.
+	 * The child was already validated as part of the replace or the patch, because only the data store shows that it is new.
+	 * This second run reports the errors of a creation and the warnings that only a creation reports, so that no warning is reported twice.
+	 */
+	public static void validateNewChild(
+		@Nonnull ContextStack contextStack,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ObjectNode objectNode
+	)
+	{
+		var validator = new RequiredPropertiesValidator(
+			contextStack,
+			associationEnd.getType(),
+			objectNode,
+			OperationMode.CREATE,
+			Optional.of(associationEnd),
+			false,
 			true,
 			true
 		);
@@ -161,7 +206,7 @@ public class RequiredPropertiesValidator
 		{
 			if (this.operationMode == OperationMode.CREATE && this.isInProjection)
 			{
-				this.handleIfPresent(dataTypeProperty, "temporal", Severity.WARNING);
+				this.handleIfPresent(dataTypeProperty, "temporal", Severity.CREATION_WARNING);
 			}
 		}
 		else if (dataTypeProperty.isPrivate())
@@ -284,7 +329,7 @@ public class RequiredPropertiesValidator
 	{
 		if (this.isInProjection && this.operationMode == OperationMode.CREATE)
 		{
-			this.handleIfPresent(dataTypeProperty, "audit", Severity.WARNING);
+			this.handleIfPresent(dataTypeProperty, "audit", Severity.CREATION_WARNING);
 		}
 		else if (
 			this.isInProjection &&
@@ -318,6 +363,21 @@ public class RequiredPropertiesValidator
 	{
 		ERROR,
 		WARNING,
+		/**
+		 * A warning that only a creation reports.
+		 */
+		CREATION_WARNING,
+	}
+
+	private void addWarning(@Nonnull String warning)
+	{
+		if (this.revalidatesAsCreation)
+		{
+			// The first run already reported the warnings that do not depend on the mode
+			return;
+		}
+
+		this.contextStack.addWarning(warning);
 	}
 
 	protected void handleIfPresent(@Nonnull DataTypeProperty property, String propertyKind, Severity severity)
@@ -342,7 +402,8 @@ public class RequiredPropertiesValidator
 		switch (severity)
 		{
 			case ERROR -> this.contextStack.addError(annotation);
-			case WARNING -> this.contextStack.addWarning(annotation);
+			case WARNING -> this.addWarning(annotation);
+			case CREATION_WARNING -> this.contextStack.addWarning(annotation);
 			default -> throw new AssertionError("Unexpected value: " + severity);
 		}
 	}
@@ -366,7 +427,7 @@ public class RequiredPropertiesValidator
 			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT),
 			jsonNodeString
 		);
-		this.contextStack.addWarning(warning);
+		this.addWarning(warning);
 	}
 
 	protected void handlePlainProperty(@Nonnull DataTypeProperty property)
@@ -522,7 +583,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addWarning(warning);
+				this.addWarning(warning);
 				return;
 			}
 
@@ -536,7 +597,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addWarning(warning);
+				this.addWarning(warning);
 				return;
 			}
 
@@ -604,7 +665,7 @@ public class RequiredPropertiesValidator
 				associationEnd.getType(),
 				associationEnd.getMultiplicity().getPrettyName()
 			);
-			this.contextStack.addWarning(warning);
+			this.addWarning(warning);
 		}
 
 		var contextNode = new ContextNode(associationEnd);
@@ -623,7 +684,8 @@ public class RequiredPropertiesValidator
 				nextMode,
 				Optional.of(associationEnd),
 				false,
-				false
+				false,
+				this.revalidatesAsCreation
 			);
 			validator.validate();
 		});
@@ -664,7 +726,7 @@ public class RequiredPropertiesValidator
 				associationEnd.getType(),
 				associationEnd.getMultiplicity().getPrettyName()
 			);
-			this.contextStack.addWarning(warning);
+			this.addWarning(warning);
 		}
 
 		if (!(jsonNode instanceof ArrayNode))
@@ -693,7 +755,8 @@ public class RequiredPropertiesValidator
 					nextMode,
 					Optional.of(associationEnd),
 					false,
-					false
+					false,
+					this.revalidatesAsCreation
 				);
 				validator.validate();
 			});
@@ -732,6 +795,11 @@ public class RequiredPropertiesValidator
 			return false;
 		}
 
+		return this.isToManyChildWithoutKeys(associationEnd, objectNode);
+	}
+
+	private boolean isToManyChildWithoutKeys(@Nonnull AssociationEnd associationEnd, @Nonnull ObjectNode objectNode)
+	{
 		if (!associationEnd.getMultiplicity().isToMany())
 		{
 			return false;
@@ -749,6 +817,12 @@ public class RequiredPropertiesValidator
 
 	protected void handleOwnedAssociationEnd(@Nonnull AssociationEnd associationEnd, @Nonnull ObjectNode objectNode)
 	{
+		if (this.revalidatesAsCreation && this.isToManyChildWithoutKeys(associationEnd, objectNode))
+		{
+			// The first run already validated this child as a creation, because a child without keys is always new
+			return;
+		}
+
 		OperationMode nextMode = this.isNewOwnedChild(associationEnd, objectNode) ?
 			OperationMode.CREATE :
 			this.getNextMode(this.operationMode, associationEnd);
@@ -786,7 +860,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addWarning(warning);
+				this.addWarning(warning);
 				return;
 			}
 
@@ -800,7 +874,7 @@ public class RequiredPropertiesValidator
 					associationEnd.getMultiplicity().getPrettyName(),
 					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 				);
-				this.contextStack.addWarning(warning);
+				this.addWarning(warning);
 				return;
 			}
 
@@ -849,6 +923,7 @@ public class RequiredPropertiesValidator
 				if (jsonNode instanceof ObjectNode objectNode)
 				{
 					OperationMode nextMode = this.getNextMode(this.operationMode, associationEnd);
+					// A replace and a patch do not validate the json of the version, so a second run is the first to see it
 					var validator = new RequiredPropertiesValidator(
 						this.contextStack,
 						associationEnd.getType(),
@@ -908,7 +983,8 @@ public class RequiredPropertiesValidator
 			nextMode,
 			Optional.of(associationEnd),
 			false,
-			this.isInProjection && associationEnd.isOwned()
+			this.isInProjection && associationEnd.isOwned(),
+			this.revalidatesAsCreation
 		);
 		validator.validate();
 	}
