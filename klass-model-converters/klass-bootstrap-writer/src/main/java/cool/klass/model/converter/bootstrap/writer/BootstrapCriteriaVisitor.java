@@ -38,7 +38,7 @@ import klass.model.meta.domain.OperatorCriteriaList;
 import klass.model.meta.domain.OrCriteriaList;
 import org.eclipse.collections.api.map.ImmutableMap;
 
-public class BootstrapCriteriaVisitor2
+public class BootstrapCriteriaVisitor
 	implements CriteriaVisitor
 {
 	private final ImmutableMap<Criteria, klass.model.meta.domain.Criteria> criteriaByCriteria;
@@ -54,7 +54,7 @@ public class BootstrapCriteriaVisitor2
 	private final AndCriteriaList andCriteria = new AndCriteriaList();
 	private final OrCriteriaList orCriteria = new OrCriteriaList();
 
-	public BootstrapCriteriaVisitor2(
+	public BootstrapCriteriaVisitor(
 		ImmutableMap<Criteria, klass.model.meta.domain.Criteria> criteriaByCriteria,
 		ImmutableMap<ExpressionValue, klass.model.meta.domain.ExpressionValue> expressionValuesByExpressionValue
 	)
