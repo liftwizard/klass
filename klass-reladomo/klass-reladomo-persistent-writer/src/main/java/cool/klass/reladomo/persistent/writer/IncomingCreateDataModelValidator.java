@@ -30,6 +30,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.context.ContextNode;
+import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
@@ -39,14 +41,12 @@ import cool.klass.model.meta.domain.api.property.PropertyVisitor;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
-import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.api.stack.MutableStack;
 import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 
@@ -76,7 +76,7 @@ public class IncomingCreateDataModelValidator
 	protected final MutableList<String> warnings;
 
 	@Nonnull
-	protected final MutableStack<String> contextStack;
+	protected final ContextStack contextStack;
 
 	@Nonnull
 	protected final Optional<AssociationEnd> pathHere;
@@ -91,7 +91,7 @@ public class IncomingCreateDataModelValidator
 		@Nonnull ObjectNode objectNode,
 		@Nonnull MutableList<String> errors,
 		@Nonnull MutableList<String> warnings,
-		@Nonnull MutableStack<String> contextStack,
+		@Nonnull ContextStack contextStack,
 		@Nonnull Optional<AssociationEnd> pathHere,
 		boolean isRoot
 	)
@@ -126,7 +126,7 @@ public class IncomingCreateDataModelValidator
 			objectNode,
 			errors,
 			warnings,
-			Stacks.mutable.empty(),
+			new ContextStack(errors, warnings),
 			Optional.empty(),
 			true
 		);
@@ -137,7 +137,7 @@ public class IncomingCreateDataModelValidator
 	{
 		if (this.isRoot)
 		{
-			this.contextStack.push(this.klass.getName());
+			this.contextStack.push(new ContextNode(this.klass));
 		}
 		try
 		{
@@ -207,7 +207,7 @@ public class IncomingCreateDataModelValidator
 
 	private void handleKeyProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		this.contextStack.push(dataTypeProperty.getName());
+		this.contextStack.push(new ContextNode(dataTypeProperty));
 
 		try
 		{
@@ -243,7 +243,7 @@ public class IncomingCreateDataModelValidator
 
 	private void handleAuditProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		this.contextStack.push(dataTypeProperty.getName());
+		this.contextStack.push(new ContextNode(dataTypeProperty));
 
 		try
 		{
@@ -281,7 +281,7 @@ public class IncomingCreateDataModelValidator
 
 	private void handleVersionProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		this.contextStack.push(dataTypeProperty.getName());
+		this.contextStack.push(new ContextNode(dataTypeProperty));
 
 		try
 		{
@@ -316,7 +316,7 @@ public class IncomingCreateDataModelValidator
 
 	public String getContextString()
 	{
-		return this.contextStack.toList().asReversed().makeString(".");
+		return this.contextStack.toString();
 	}
 
 	// endregion
@@ -367,8 +367,7 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
-		String associationEndName = associationEnd.getName();
-		this.contextStack.push(associationEndName);
+		this.contextStack.push(new ContextNode(associationEnd));
 
 		/*
         MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
@@ -417,8 +416,7 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
-		String associationEndName = associationEnd.getName();
-		this.contextStack.push(associationEndName);
+		this.contextStack.push(new ContextNode(associationEnd));
 
 		try
 		{
@@ -503,14 +501,14 @@ public class IncomingCreateDataModelValidator
 		@Nonnull ObjectNode parentJsonNode
 	)
 	{
-		this.handleReferenceOutsideProjection(associationEnd, childJsonNode, parentJsonNode, associationEnd.getName());
+		this.handleReferenceOutsideProjection(associationEnd, childJsonNode, parentJsonNode, Optional.empty());
 	}
 
 	private void handleReferenceOutsideProjection(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode childJsonNode,
 		@Nonnull ObjectNode parentJsonNode,
-		@Nonnull String contextString
+		@Nonnull Optional<Integer> index
 	)
 	{
 		if (associationEnd.isOwned())
@@ -530,7 +528,7 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
-		this.contextStack.push(contextString);
+		this.contextStack.push(new ContextNode(associationEnd, index));
 
 		try
 		{
@@ -618,7 +616,7 @@ public class IncomingCreateDataModelValidator
 
 		if (!(childrenJsonNodes instanceof ArrayNode childrenArrayNode))
 		{
-			this.contextStack.push(associationEnd.getName());
+			this.contextStack.push(new ContextNode(associationEnd));
 			throw new AssertionError(this.getJsonTypeError("array", childrenJsonNodes));
 		}
 
@@ -628,7 +626,7 @@ public class IncomingCreateDataModelValidator
 				associationEnd,
 				childrenArrayNode.path(index),
 				parentJsonNode,
-				String.format("%s[%d]", associationEnd.getName(), index)
+				Optional.of(index)
 			);
 		}
 	}
@@ -643,8 +641,7 @@ public class IncomingCreateDataModelValidator
 			return;
 		}
 
-		String associationEndName = associationEnd.getName();
-		this.contextStack.push(associationEndName);
+		this.contextStack.push(new ContextNode(associationEnd));
 
 		try
 		{
@@ -693,9 +690,7 @@ public class IncomingCreateDataModelValidator
 
 		for (var index = 0; index < incomingChildInstances.size(); index++)
 		{
-			String contextString = String.format("%s[%d]", associationEnd.getName(), index);
-
-			this.contextStack.push(contextString);
+			this.contextStack.push(new ContextNode(associationEnd, index));
 
 			try
 			{

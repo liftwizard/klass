@@ -24,10 +24,10 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.visitor.PrimitiveTypeVisitor;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.stack.MutableStack;
 
 public class AssertValuesMatchPrimitiveTypeVisitor
 	implements PrimitiveTypeVisitor
@@ -44,7 +44,7 @@ public class AssertValuesMatchPrimitiveTypeVisitor
 	private final String propertyKind;
 
 	@Nonnull
-	private final MutableStack<String> contextStack;
+	private final ContextStack contextStack;
 
 	@Nonnull
 	private final String severity;
@@ -57,7 +57,7 @@ public class AssertValuesMatchPrimitiveTypeVisitor
 		@Nonnull JsonNode jsonDataTypeValue,
 		Object persistentValue,
 		@Nonnull String propertyKind,
-		@Nonnull MutableStack<String> contextStack,
+		@Nonnull ContextStack contextStack,
 		String severity,
 		@Nonnull MutableList<String> annotations
 	)
@@ -257,6 +257,6 @@ public class AssertValuesMatchPrimitiveTypeVisitor
 
 	private String getContextString()
 	{
-		return this.contextStack.toList().asReversed().makeString(".");
+		return this.contextStack.toString();
 	}
 }
