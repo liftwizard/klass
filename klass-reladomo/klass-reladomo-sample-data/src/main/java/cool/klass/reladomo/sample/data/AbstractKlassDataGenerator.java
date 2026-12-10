@@ -38,7 +38,11 @@ public abstract class AbstractKlassDataGenerator
 
 	protected abstract Object getNonNullValue(@Nonnull DataTypeProperty dataTypeProperty);
 
-	protected abstract void generateIfRequired(Object persistentInstance, @Nonnull DataTypeProperty dataTypeProperty);
+	protected abstract void generateIfRequired(
+		Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty dataTypeProperty
+	);
 
 	public void generateIfRequired(@Nonnull Klass klass)
 	{
@@ -49,9 +53,9 @@ public abstract class AbstractKlassDataGenerator
 			.reject(DataTypeProperty::isKey)
 			.reject(DataTypeProperty::isSystem)
 			.reject(DataTypeProperty::isDerived)
-			.each((dataTypeProperty) -> this.generateIfRequired(persistentInstance, dataTypeProperty));
+			.each((dataTypeProperty) -> this.generateIfRequired(persistentInstance, klass, dataTypeProperty));
 
-		this.dataStore.insert(persistentInstance);
+		this.dataStore.insert(persistentInstance, klass);
 	}
 
 	@Nonnull
@@ -70,11 +74,15 @@ public abstract class AbstractKlassDataGenerator
 		return this.dataStore.instantiate(klass, keyValues);
 	}
 
-	protected final void generate(Object persistentInstance, @Nonnull DataTypeProperty dataTypeProperty)
+	protected final void generate(
+		Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty dataTypeProperty
+	)
 	{
 		if (dataTypeProperty.isVersion())
 		{
-			this.dataStore.setDataTypeProperty(persistentInstance, dataTypeProperty, 1);
+			this.dataStore.setDataTypeProperty(persistentInstance, klass, dataTypeProperty, 1);
 			return;
 		}
 
@@ -84,6 +92,6 @@ public abstract class AbstractKlassDataGenerator
 		{
 			return;
 		}
-		this.dataStore.setDataTypeProperty(persistentInstance, dataTypeProperty, value);
+		this.dataStore.setDataTypeProperty(persistentInstance, klass, dataTypeProperty, value);
 	}
 }

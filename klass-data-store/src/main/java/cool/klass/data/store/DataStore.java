@@ -40,37 +40,47 @@ public interface DataStore
 
 	List<Object> findByKeyReturningList(Klass klass, MapIterable<DataTypeProperty, Object> keys);
 
-	default Object getReferenceProperty(Object persistentInstance, ReferenceProperty referenceProperty)
+	default Object getReferenceProperty(Object persistentInstance, Klass klass, ReferenceProperty referenceProperty)
 	{
 		if (referenceProperty.getMultiplicity().isToOne())
 		{
-			return this.getToOne(persistentInstance, referenceProperty);
+			return this.getToOne(persistentInstance, klass, referenceProperty);
 		}
 		if (referenceProperty.getMultiplicity().isToMany())
 		{
-			return this.getToMany(persistentInstance, referenceProperty);
+			return this.getToMany(persistentInstance, klass, referenceProperty);
 		}
 		throw new IllegalStateException("Unknown multiplicity: " + referenceProperty.getMultiplicity());
 	}
 
-	Object getToOne(Object persistentSourceInstance, @Nonnull ReferenceProperty referenceProperty);
+	Object getToOne(Object persistentSourceInstance, Klass klass, @Nonnull ReferenceProperty referenceProperty);
 
 	@Nonnull
-	List<Object> getToMany(Object persistentSourceInstance, ReferenceProperty referenceProperty);
+	List<Object> getToMany(Object persistentSourceInstance, Klass klass, ReferenceProperty referenceProperty);
 
 	@Nullable
-	Object getDataTypeProperty(Object persistentInstance, DataTypeProperty dataTypeProperty);
+	Object getDataTypeProperty(Object persistentInstance, Klass klass, DataTypeProperty dataTypeProperty);
 
-	boolean setDataTypeProperty(Object persistentInstance, DataTypeProperty dataTypeProperty, Object newValue);
+	boolean setDataTypeProperty(
+		Object persistentInstance,
+		Klass klass,
+		DataTypeProperty dataTypeProperty,
+		Object newValue
+	);
 
 	@Nonnull
 	Object instantiate(Klass klass, MapIterable<DataTypeProperty, Object> keys);
 
-	void insert(Object persistentInstance);
+	void insert(Object persistentInstance, Klass klass);
 
-	boolean setToOne(Object persistentSourceInstance, AssociationEnd associationEnd, Object persistentTargetInstance);
+	boolean setToOne(
+		Object persistentSourceInstance,
+		Klass klass,
+		AssociationEnd associationEnd,
+		Object persistentTargetInstance
+	);
 
-	void deleteOrTerminate(@Nonnull Object persistentInstance);
+	void deleteOrTerminate(@Nonnull Object persistentInstance, @Nonnull Klass klass);
 
 	void purgeAll(@Nonnull Klass klass);
 

@@ -95,7 +95,7 @@ public class PersistentCreator
 
 		for (DataTypeProperty keyProperty : klass.getKeyProperties())
 		{
-			Object keyValue = this.resolveKeyValue(keyProperty, resolvedKeys, persistentInstance);
+			Object keyValue = this.resolveKeyValue(keyProperty, resolvedKeys, persistentInstance, klass);
 			Objects.requireNonNull(keyValue, () -> "Expected non-null key for property: " + keyProperty);
 			allKeys.put(keyProperty, keyValue);
 		}
@@ -106,7 +106,8 @@ public class PersistentCreator
 	private Object resolveKeyValue(
 		@Nonnull DataTypeProperty keyProperty,
 		@Nonnull MapIterable<DataTypeProperty, Object> resolvedKeys,
-		@Nonnull Object persistentInstance
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass
 	)
 	{
 		if (resolvedKeys.containsKey(keyProperty))
@@ -119,7 +120,7 @@ public class PersistentCreator
 		}
 		if (keyProperty.isID())
 		{
-			return this.dataStore.getDataTypeProperty(persistentInstance, keyProperty);
+			return this.dataStore.getDataTypeProperty(persistentInstance, klass, keyProperty);
 		}
 		throw new AssertionError("Unhandled key property: " + keyProperty);
 	}
@@ -147,9 +148,9 @@ public class PersistentCreator
 	}
 
 	@Override
-	protected void insertIfNew(Object persistentInstance)
+	protected void insertIfNew(Object persistentInstance, @Nonnull Klass klass)
 	{
-		this.dataStore.insert(persistentInstance);
+		this.dataStore.insert(persistentInstance, klass);
 	}
 
 	@Override
@@ -158,7 +159,7 @@ public class PersistentCreator
 		ImmutableList<DataTypeProperty> idProperties = klass.getDataTypeProperties().select(DataTypeProperty::isID);
 		for (DataTypeProperty idProperty : idProperties)
 		{
-			Object id = this.dataStore.getDataTypeProperty(persistentInstance, idProperty);
+			Object id = this.dataStore.getDataTypeProperty(persistentInstance, klass, idProperty);
 			if (id.equals(0L) || id.equals(0))
 			{
 				throw new IllegalStateException();
@@ -176,7 +177,7 @@ public class PersistentCreator
 		{
 			Optional<String> optionalUserId = this.mutationContext.getUserId();
 			String userId = optionalUserId.orElseThrow(() -> this.expectAuditProperty(primitiveProperty));
-			if (!this.dataStore.setDataTypeProperty(persistentInstance, primitiveProperty, userId))
+			if (!this.dataStore.setDataTypeProperty(persistentInstance, klass, primitiveProperty, userId))
 			{
 				String detailMessage = "Expected to set createdBy property: %s on %s to %s".formatted(
 					primitiveProperty,
@@ -190,7 +191,7 @@ public class PersistentCreator
 		createdOnProperty.ifPresent((primitiveProperty) ->
 		{
 			Instant transactionTime = this.mutationContext.getTransactionTime();
-			if (!this.dataStore.setDataTypeProperty(persistentInstance, primitiveProperty, transactionTime))
+			if (!this.dataStore.setDataTypeProperty(persistentInstance, klass, primitiveProperty, transactionTime))
 			{
 				String detailMessage = "Expected to set createdOn property: %s on %s to %s".formatted(
 					primitiveProperty,
@@ -209,22 +210,23 @@ public class PersistentCreator
 	}
 
 	@Override
-	protected void handleVersion(@Nonnull AssociationEnd associationEnd, Object persistentInstance)
+	protected void handleVersion(
+		@Nonnull AssociationEnd associationEnd,
+		Object persistentInstance,
+		@Nonnull Klass klass
+	)
 	{
-		Object persistentChildInstance = this.dataStore.getToOne(persistentInstance, associationEnd);
+		Object persistentChildInstance = this.dataStore.getToOne(persistentInstance, klass, associationEnd);
 		if (persistentChildInstance != null)
 		{
 			throw new AssertionError();
 		}
 
-		ImmutableMap<DataTypeProperty, Object> keys = this.getKeysFromPersistentInstance(
-			persistentInstance,
-			associationEnd.getOwningClassifier()
-		);
+		ImmutableMap<DataTypeProperty, Object> keys = this.getKeysFromPersistentInstance(persistentInstance, klass);
 
 		MutableMap<DataTypeProperty, Object> versionKeys = getVersionKeys(associationEnd, keys);
 
-		this.insertVersion(persistentInstance, associationEnd, versionKeys);
+		this.insertVersion(persistentInstance, klass, associationEnd, versionKeys);
 	}
 
 	@Nonnull
@@ -270,6 +272,7 @@ public class PersistentCreator
 	protected boolean handleToOneOutsideProjection(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull ObjectNode incomingParentNode,
 		@Nonnull JsonNode incomingChildInstance
 	)
@@ -288,6 +291,7 @@ public class PersistentCreator
 
 		Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(
 			persistentParentInstance,
+			parentKlass,
 			incomingChildInstance,
 			associationEnd
 		);
@@ -298,13 +302,14 @@ public class PersistentCreator
 			return false;
 		}
 
-		this.dataStore.setToOne(persistentParentInstance, associationEnd, childPersistentInstanceWithKey);
+		this.dataStore.setToOne(persistentParentInstance, parentKlass, associationEnd, childPersistentInstanceWithKey);
 		// TODO: Return a flag indicating a mutation happened
 		return true;
 	}
 
 	private void insertVersion(
 		Object persistentInstance,
+		@Nonnull Klass klass,
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull MapIterable<DataTypeProperty, Object> keys
 	)
@@ -316,14 +321,14 @@ public class PersistentCreator
 
 		// Set version: 1
 		DataTypeProperty versionProperty = versionType.getVersionNumberProperty().get();
-		this.dataStore.setDataTypeProperty(versionInstance, versionProperty, 1);
+		this.dataStore.setDataTypeProperty(versionInstance, versionType, versionProperty, 1);
 
 		this.synchronizeCreatedDataTypeProperties(versionType, versionInstance);
 		this.synchronizeLastUpdatedByProperty(versionType, versionInstance);
 
 		// TODO: This is the backwards order from how I used to do it
-		this.dataStore.setToOne(persistentInstance, associationEnd, versionInstance);
-		this.dataStore.insert(versionInstance);
+		this.dataStore.setToOne(persistentInstance, klass, associationEnd, versionInstance);
+		this.dataStore.insert(versionInstance, versionType);
 	}
 
 	@Nonnull

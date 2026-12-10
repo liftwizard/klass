@@ -19,6 +19,7 @@ package cool.klass.reladomo.sample.data;
 import javax.annotation.Nonnull;
 
 import cool.klass.data.store.DataStore;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 
 public class KlassOptionalDataGenerator
@@ -39,13 +40,17 @@ public class KlassOptionalDataGenerator
 	}
 
 	@Override
-	protected void generateIfRequired(Object persistentInstance, @Nonnull DataTypeProperty dataTypeProperty)
+	protected void generateIfRequired(
+		Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty dataTypeProperty
+	)
 	{
 		if (!dataTypeProperty.isRequired())
 		{
 			return;
 		}
 
-		this.generate(persistentInstance, dataTypeProperty);
+		this.generate(persistentInstance, klass, dataTypeProperty);
 	}
 }

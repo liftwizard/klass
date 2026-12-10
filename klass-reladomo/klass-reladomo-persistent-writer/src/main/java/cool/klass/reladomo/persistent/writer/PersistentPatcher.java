@@ -61,7 +61,7 @@ public class PersistentPatcher
 	}
 
 	@Override
-	protected void insertIfNew(Object persistentInstance)
+	protected void insertIfNew(Object persistentInstance, @Nonnull Klass klass)
 	{
 		// Deliberately empty for update operation
 	}
@@ -82,13 +82,14 @@ public class PersistentPatcher
 	protected boolean synchronizeDataTypeProperty(
 		@Nonnull DataTypeProperty dataTypeProperty,
 		Object persistentInstance,
+		@Nonnull Klass klass,
 		@Nonnull ObjectNode incomingJson
 	)
 	{
 		Object newValue = this.mutationContext.getPropertyDataFromUrl().get(dataTypeProperty);
 		if (newValue != null)
 		{
-			return this.dataStore.setDataTypeProperty(persistentInstance, dataTypeProperty, newValue);
+			return this.dataStore.setDataTypeProperty(persistentInstance, klass, dataTypeProperty, newValue);
 		}
 
 		JsonNode jsonDataTypeValue = incomingJson.path(dataTypeProperty.getName());
@@ -97,7 +98,7 @@ public class PersistentPatcher
 			return false;
 		}
 
-		return super.synchronizeDataTypeProperty(dataTypeProperty, persistentInstance, incomingJson);
+		return super.synchronizeDataTypeProperty(dataTypeProperty, persistentInstance, klass, incomingJson);
 	}
 
 	@Override
@@ -110,6 +111,7 @@ public class PersistentPatcher
 	protected boolean handleToMany(
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull JsonNode incomingChildInstances
 	)
 	{
@@ -117,13 +119,14 @@ public class PersistentPatcher
 		{
 			return false;
 		}
-		return super.handleToMany(associationEnd, persistentParentInstance, incomingChildInstances);
+		return super.handleToMany(associationEnd, persistentParentInstance, parentKlass, incomingChildInstances);
 	}
 
 	@Override
 	protected boolean handleToOneOutsideProjection(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
+		@Nonnull Klass parentKlass,
 		@Nonnull ObjectNode incomingParentNode,
 		@Nonnull JsonNode incomingChildInstance
 	)
@@ -142,10 +145,15 @@ public class PersistentPatcher
 			// return this.dataStore.setToOne(persistentParentInstance, associationEnd, null);
 		}
 
-		Object childPersistentInstanceAssociated = this.dataStore.getToOne(persistentParentInstance, associationEnd);
+		Object childPersistentInstanceAssociated = this.dataStore.getToOne(
+			persistentParentInstance,
+			parentKlass,
+			associationEnd
+		);
 
 		Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(
 			persistentParentInstance,
+			parentKlass,
 			incomingChildInstance,
 			associationEnd
 		);
@@ -154,7 +162,8 @@ public class PersistentPatcher
 			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
 				incomingChildInstance,
 				associationEnd,
-				persistentParentInstance
+				persistentParentInstance,
+				parentKlass
 			);
 			String error = String.format("Could not find existing %s with key %s", associationEnd.getType(), keys);
 			// TODO: Error message including full path here. Error message earlier, during validation.
@@ -172,7 +181,12 @@ public class PersistentPatcher
 			throw new AssertionError();
 		}
 
-		return this.dataStore.setToOne(persistentParentInstance, associationEnd, childPersistentInstanceWithKey);
+		return this.dataStore.setToOne(
+			persistentParentInstance,
+			parentKlass,
+			associationEnd,
+			childPersistentInstanceWithKey
+		);
 	}
 
 	@Nonnull
