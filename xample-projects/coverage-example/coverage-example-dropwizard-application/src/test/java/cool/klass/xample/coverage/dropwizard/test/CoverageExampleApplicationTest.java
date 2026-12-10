@@ -437,8 +437,7 @@ class CoverageExampleApplicationTest
 			.resolveTemplate("port", this.appExtension.getLocalPort())
 			.request()
 			.get();
-		// TODO: Reading a subclass through a projection on its superclass fails with a ClassCastException, because the subclass's Reladomo object is serialized as an object of the projection's class.
-		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.BAD_REQUEST, getResponse);
+		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, getResponse);
 	}
 
 	private void inheritedPropertiesFirstSubclassWrites()

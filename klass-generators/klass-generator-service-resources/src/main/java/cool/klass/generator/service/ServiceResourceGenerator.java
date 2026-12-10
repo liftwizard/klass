@@ -323,9 +323,6 @@ public class ServiceResourceGenerator
 
 		Klass klass = serviceGroup.getKlass();
 		String klassName = this.getKlassName(klass);
-		String returnType =
-			service.getServiceMultiplicity() == ServiceMultiplicity.ONE ? klassName : "List<" + klassName + ">";
-		String returnStatement = this.getReturnStatement(service.getServiceMultiplicity());
 
 		String queryParametersString = queryParameters.isEmpty() ?
 			"" :
@@ -388,6 +385,16 @@ public class ServiceResourceGenerator
 			.getProjectionDispatch()
 			.orElseThrow(() -> new AssertionError("GET service missing projection: " + url.getUrlString()));
 		Projection projection = serviceProjectionDispatch.getProjection();
+
+		// A projection on a superclass of the service's class is serialized from the superclass's object, so each result is adapted to it
+		Classifier projectionClassifier = projection.getClassifier();
+		String superClassGetters = getSuperClassGetters(klass, projectionClassifier);
+		String returnKlassName = superClassGetters.isEmpty() ? klassName : projectionClassifier.getFullyQualifiedName();
+		String returnType =
+			service.getServiceMultiplicity() == ServiceMultiplicity.ONE ?
+				returnKlassName :
+				"List<" + returnKlassName + ">";
+		String returnStatement = this.getReturnStatement(service.getServiceMultiplicity(), superClassGetters);
 
 		var reladomoProjectionConverter = new ReladomoProjectionConverter();
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
@@ -1213,12 +1220,28 @@ public class ServiceResourceGenerator
 		// @formatter:on
 	}
 
+	/**
+	 * Returns the getters that walk from an object of the service's class up its superclass chain to its object of the projection's class.
+	 * Returns an empty string when the projection is on the service's own class or on an interface, where there is nothing to walk.
+	 */
 	@Nonnull
-	private String getReturnStatement(ServiceMultiplicity serviceMultiplicity)
+	private static String getSuperClassGetters(@Nonnull Klass klass, @Nonnull Classifier projectionClassifier)
+	{
+		ImmutableList<Klass> superClassChain = klass.getSuperClassChain();
+		return superClassChain
+			.take(superClassChain.indexOf(projectionClassifier) + 1)
+			.collect((each) -> ".get" + each.getName() + "SuperClass()")
+			.makeString("");
+	}
+
+	@Nonnull
+	private String getReturnStatement(ServiceMultiplicity serviceMultiplicity, String superClassGetters)
 	{
 		if (serviceMultiplicity == ServiceMultiplicity.MANY)
 		{
-			return "        return result;\n";
+			return superClassGetters.isEmpty() ?
+				"        return result;\n" :
+				"        return result.asEcList().collect((each) -> each" + superClassGetters + ");\n";
 		}
 
 		// TODO: throw a better error than 500 for getOnly
@@ -1229,7 +1252,7 @@ public class ServiceResourceGenerator
 				+ "        {\n"
 				+ "            throw new ClientErrorException(\"Url valid, data not found.\", Status.GONE);\n"
 				+ "        }\n"
-				+ "        return Iterate.getOnly(result);\n";
+				+ "        return Iterate.getOnly(result)" + superClassGetters + ";\n";
 		// @formatter:on
 	}
 
