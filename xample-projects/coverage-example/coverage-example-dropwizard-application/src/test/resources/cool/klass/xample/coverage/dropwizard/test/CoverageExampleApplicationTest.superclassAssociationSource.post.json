@@ -1,5 +1,19 @@
 {
-	"code": 400,
-	"message": "Unable to process JSON",
-	"details": "class cool.klass.xample.coverage.SuperclassAssociationSource cannot be cast to class cool.klass.xample.coverage.AbstractSuperclassAssociationSource (cool.klass.xample.coverage.SuperclassAssociationSource and cool.klass.xample.coverage.AbstractSuperclassAssociationSource are in unnamed module of loader 'app')"
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.SuperclassAssociationSourceProjection",
+		"transactionTimestamp": "2001-06-03T23:59:59Z"
+	},
+	"_data":
+	{
+		"key": "posted key",
+		"value": "posted value",
+		"subclassValue": "posted subclass value",
+		"target":
+		{
+			"key": "SuperclassAssociationTarget key 1 ☝",
+			"value": "SuperclassAssociationTarget value 1 ☝"
+		}
+	}
 }
