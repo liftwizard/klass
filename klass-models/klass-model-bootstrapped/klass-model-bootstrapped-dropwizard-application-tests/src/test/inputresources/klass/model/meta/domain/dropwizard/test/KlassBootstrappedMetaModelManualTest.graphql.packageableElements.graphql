@@ -1,6 +1,7 @@
 fragment PackageableElementFragment on PackageableElement
 {
 	__typename
+	_klassTypeName
 	name
 	packageName
 	... on Enumeration
@@ -46,6 +47,7 @@ fragment PackageableElementFragment on PackageableElement
 		criteria
 		{
 			__typename
+			_klassTypeName
 			id
 		}
 	}
@@ -86,6 +88,7 @@ fragment ClassifierInterfaceMappingFragment on ClassifierInterfaceMapping
 fragment DataTypePropertyFragment on DataTypeProperty
 {
 	__typename
+	_klassTypeName
 	name
 	optional
 	minLengthValidation
@@ -217,6 +220,7 @@ fragment UrlParameterFragment on UrlParameter
 fragment ParameterFragment on Parameter
 {
 	__typename
+	_klassTypeName
 	id
 	name
 	multiplicity

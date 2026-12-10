@@ -18,6 +18,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 1,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -136,6 +137,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 2,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -254,6 +256,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 3,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -372,6 +375,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 4,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -490,6 +494,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 5,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -608,6 +613,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 6,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -726,6 +732,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 7,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -844,6 +851,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 8,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",

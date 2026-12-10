@@ -4,6 +4,7 @@
 		"projectionElements": [
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "EnumerationLiteralProjection",
 				"parent": null,
 				"classifier":
@@ -13,6 +14,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "EnumerationProjection",
 				"parent": null,
 				"classifier":
@@ -22,6 +24,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "PackageableElementProjection",
 				"parent": null,
 				"classifier":
@@ -31,6 +34,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ClassifierModifierProjection",
 				"parent": null,
 				"classifier":
@@ -40,6 +44,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ClassifierInterfaceMappingProjection",
 				"parent": null,
 				"classifier":
@@ -49,6 +54,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ParameterizedPropertyProjection",
 				"parent": null,
 				"classifier":
@@ -58,6 +64,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ParameterizedPropertyOrderingProjection",
 				"parent": null,
 				"classifier":
@@ -67,6 +74,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ProjectionElementProjection",
 				"parent": null,
 				"classifier":
@@ -76,6 +84,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "NamedProjectionProjection",
 				"parent": null,
 				"classifier":
@@ -85,6 +94,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ServiceGroupProjection",
 				"parent": null,
 				"classifier":
@@ -94,6 +104,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "UrlProjection",
 				"parent": null,
 				"classifier":
@@ -103,6 +114,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ParameterProjection",
 				"parent": null,
 				"classifier":
@@ -112,6 +124,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "UrlParameterProjection",
 				"parent": null,
 				"classifier":
@@ -121,6 +134,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ServiceProjection",
 				"parent": null,
 				"classifier":
@@ -130,6 +144,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ServiceOrderByProjection",
 				"parent": null,
 				"classifier":
@@ -139,6 +154,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "InterfaceProjection",
 				"parent": null,
 				"classifier":
@@ -148,6 +164,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "NumericPropertyValidationProjection",
 				"parent": null,
 				"classifier":
@@ -157,6 +174,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "DataTypePropertyProjection",
 				"parent": null,
 				"classifier":
@@ -166,6 +184,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "KlassProjection",
 				"parent": null,
 				"classifier":
@@ -175,6 +194,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ClassifierProjection",
 				"parent": null,
 				"classifier":
@@ -184,6 +204,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ThisMemberReferencePathProjection",
 				"parent": null,
 				"classifier":
@@ -193,6 +214,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "AssociationEndModifierProjection",
 				"parent": null,
 				"classifier":
@@ -202,6 +224,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "AssociationEndOrderByProjection",
 				"parent": null,
 				"classifier":
@@ -211,6 +234,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "AssociationEndProjection",
 				"parent": null,
 				"classifier":
@@ -220,6 +244,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "MemberReferencePathAssociationEndMappingProjection",
 				"parent": null,
 				"classifier":
@@ -229,6 +254,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "ExpressionValueProjection",
 				"parent": null,
 				"classifier":
@@ -238,6 +264,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "MemberReferencePathProjection",
 				"parent": null,
 				"classifier":
@@ -247,6 +274,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "CriteriaProjection",
 				"parent": null,
 				"classifier":
@@ -256,6 +284,7 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"_klassTypeName": "klass.model.meta.domain.RootProjection",
 				"name": "AssociationProjection",
 				"parent": null,
 				"classifier":
@@ -265,6 +294,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -281,6 +311,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "prettyName",
 				"parent":
 				{
@@ -297,6 +328,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -313,6 +345,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -329,6 +362,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "enumerationLiterals",
 				"parent":
 				{
@@ -345,6 +379,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -361,6 +396,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -377,6 +413,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "enumerationLiterals",
 				"parent":
 				{
@@ -393,6 +430,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "superInterfaces",
 				"parent":
 				{
@@ -409,6 +447,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "classifierModifiers",
 				"parent":
 				{
@@ -425,6 +464,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "dataTypeProperties",
 				"parent":
 				{
@@ -441,6 +481,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "abstractClass",
 				"parent":
 				{
@@ -457,6 +498,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "superClass",
 				"parent":
 				{
@@ -473,6 +515,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -489,6 +532,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -505,6 +549,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -521,6 +566,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "parameterizedProperties",
 				"parent":
 				{
@@ -537,6 +583,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -553,6 +600,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "criteria",
 				"parent":
 				{
@@ -569,6 +617,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "rootProjection",
 				"parent":
 				{
@@ -585,6 +634,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -601,6 +651,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClass",
 				"parent":
 				{
@@ -617,6 +668,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -633,6 +685,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "urls",
 				"parent":
 				{
@@ -649,6 +702,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "keyword",
 				"parent":
 				{
@@ -665,6 +719,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "superInterface",
 				"parent":
 				{
@@ -681,6 +736,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -697,6 +753,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -713,6 +770,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "multiplicity",
 				"parent":
 				{
@@ -729,6 +787,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "resultType",
 				"parent":
 				{
@@ -745,6 +804,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -761,6 +821,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "parameterizedPropertyOrderings",
 				"parent":
 				{
@@ -777,6 +838,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "parameters",
 				"parent":
 				{
@@ -793,6 +855,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -809,6 +872,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "ordinal",
 				"parent":
 				{
@@ -825,6 +889,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -841,6 +906,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "children",
 				"parent":
 				{
@@ -857,6 +923,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "classifier",
 				"parent":
 				{
@@ -873,6 +940,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -889,6 +957,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "associationEnd",
 				"parent":
 				{
@@ -905,6 +974,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClass",
 				"parent":
 				{
@@ -921,6 +991,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -937,6 +1008,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -953,6 +1025,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "projection",
 				"parent":
 				{
@@ -969,6 +1042,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -985,6 +1059,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -1001,6 +1076,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClassifier",
 				"parent":
 				{
@@ -1017,6 +1093,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1033,6 +1110,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1049,6 +1127,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1065,6 +1144,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -1081,6 +1161,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "rootProjection",
 				"parent":
 				{
@@ -1097,6 +1178,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1113,6 +1195,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -1129,6 +1212,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClass",
 				"parent":
 				{
@@ -1145,6 +1229,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1161,6 +1246,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "urls",
 				"parent":
 				{
@@ -1177,6 +1263,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "url",
 				"parent":
 				{
@@ -1193,6 +1280,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "parameters",
 				"parent":
 				{
@@ -1209,6 +1297,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "services",
 				"parent":
 				{
@@ -1225,6 +1314,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1241,6 +1331,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "multiplicity",
 				"parent":
 				{
@@ -1257,6 +1348,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "enumeration",
 				"parent":
 				{
@@ -1273,6 +1365,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1289,6 +1382,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "primitiveType",
 				"parent":
 				{
@@ -1305,6 +1399,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "type",
 				"parent":
 				{
@@ -1321,6 +1416,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "parameter",
 				"parent":
 				{
@@ -1337,6 +1433,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "verb",
 				"parent":
 				{
@@ -1353,6 +1450,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "serviceMultiplicity",
 				"parent":
 				{
@@ -1369,6 +1467,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "projection",
 				"parent":
 				{
@@ -1385,6 +1484,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1401,6 +1501,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "queryCriteria",
 				"parent":
 				{
@@ -1417,6 +1518,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "authorizeCriteria",
 				"parent":
 				{
@@ -1433,6 +1535,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "validateCriteria",
 				"parent":
 				{
@@ -1449,6 +1552,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "conflictCriteria",
 				"parent":
 				{
@@ -1465,6 +1569,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "orderBys",
 				"parent":
 				{
@@ -1481,6 +1586,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "orderByDirection",
 				"parent":
 				{
@@ -1497,6 +1603,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "thisMemberReferencePath",
 				"parent":
 				{
@@ -1513,6 +1620,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -1529,6 +1637,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1545,6 +1654,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1561,6 +1671,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -1577,6 +1688,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "superInterfaces",
 				"parent":
 				{
@@ -1593,6 +1705,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "classifierModifiers",
 				"parent":
 				{
@@ -1609,6 +1722,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "dataTypeProperties",
 				"parent":
 				{
@@ -1625,6 +1739,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "number",
 				"parent":
 				{
@@ -1641,6 +1756,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1657,6 +1773,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "optional",
 				"parent":
 				{
@@ -1673,6 +1790,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "minLengthValidation",
 				"parent":
 				{
@@ -1689,6 +1807,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "maxLengthValidation",
 				"parent":
 				{
@@ -1705,6 +1824,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "propertyModifiers",
 				"parent":
 				{
@@ -1721,6 +1841,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "keyword",
 				"parent":
 				{
@@ -1737,6 +1858,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "primitiveType",
 				"parent":
 				{
@@ -1753,6 +1875,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "minValidation",
 				"parent":
 				{
@@ -1769,6 +1892,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "maxValidation",
 				"parent":
 				{
@@ -1785,6 +1909,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "enumeration",
 				"parent":
 				{
@@ -1801,6 +1926,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1817,6 +1943,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1833,6 +1960,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -1849,6 +1977,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "abstractClass",
 				"parent":
 				{
@@ -1865,6 +1994,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "superInterfaces",
 				"parent":
 				{
@@ -1881,6 +2011,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "classifierModifiers",
 				"parent":
 				{
@@ -1897,6 +2028,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "dataTypeProperties",
 				"parent":
 				{
@@ -1913,6 +2045,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "superClass",
 				"parent":
 				{
@@ -1929,6 +2062,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1945,6 +2079,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -1961,6 +2096,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -1977,6 +2113,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "parameterizedProperties",
 				"parent":
 				{
@@ -1993,6 +2130,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2009,6 +2147,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -2025,6 +2164,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "superInterfaces",
 				"parent":
 				{
@@ -2041,6 +2181,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "classifierModifiers",
 				"parent":
 				{
@@ -2057,6 +2198,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "dataTypeProperties",
 				"parent":
 				{
@@ -2073,6 +2215,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "abstractClass",
 				"parent":
 				{
@@ -2089,6 +2232,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "superClass",
 				"parent":
 				{
@@ -2105,6 +2249,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2121,6 +2266,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -2137,6 +2283,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2153,6 +2300,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "parameterizedProperties",
 				"parent":
 				{
@@ -2169,6 +2317,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "klass",
 				"parent":
 				{
@@ -2185,6 +2334,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2201,6 +2351,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -2217,6 +2368,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -2233,6 +2385,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClassifier",
 				"parent":
 				{
@@ -2249,6 +2402,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2265,6 +2419,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2281,6 +2436,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "keyword",
 				"parent":
 				{
@@ -2297,6 +2453,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "orderByDirection",
 				"parent":
 				{
@@ -2313,6 +2470,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "thisMemberReferencePath",
 				"parent":
 				{
@@ -2329,6 +2487,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -2345,6 +2504,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2361,6 +2521,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2377,6 +2538,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "direction",
 				"parent":
 				{
@@ -2393,6 +2555,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "multiplicity",
 				"parent":
 				{
@@ -2409,6 +2572,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "resultType",
 				"parent":
 				{
@@ -2425,6 +2589,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2441,6 +2606,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "associationEndModifiers",
 				"parent":
 				{
@@ -2457,6 +2623,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "orderBys",
 				"parent":
 				{
@@ -2473,6 +2640,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "associationEnd",
 				"parent":
 				{
@@ -2489,6 +2657,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClass",
 				"parent":
 				{
@@ -2505,6 +2674,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2521,6 +2691,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2537,6 +2708,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "value",
 				"parent":
 				{
@@ -2553,6 +2725,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "value",
 				"parent":
 				{
@@ -2569,6 +2742,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "value",
 				"parent":
 				{
@@ -2585,6 +2759,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "value",
 				"parent":
 				{
@@ -2601,6 +2776,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "parameter",
 				"parent":
 				{
@@ -2617,6 +2793,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2633,6 +2810,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "klass",
 				"parent":
 				{
@@ -2649,6 +2827,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2665,6 +2844,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -2681,6 +2861,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -2697,6 +2878,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClassifier",
 				"parent":
 				{
@@ -2713,6 +2895,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2729,6 +2912,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2745,6 +2929,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "klass",
 				"parent":
 				{
@@ -2761,6 +2946,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2777,6 +2963,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -2793,6 +2980,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -2809,6 +2997,7 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "owningClassifier",
 				"parent":
 				{
@@ -2825,6 +3014,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2841,6 +3031,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2857,6 +3048,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "left",
 				"parent":
 				{
@@ -2873,6 +3065,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "right",
 				"parent":
 				{
@@ -2889,6 +3082,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "operator",
 				"parent":
 				{
@@ -2905,6 +3099,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "sourceExpressionValue",
 				"parent":
 				{
@@ -2921,6 +3116,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "targetExpressionValue",
 				"parent":
 				{
@@ -2937,6 +3133,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "memberReferencePath",
 				"parent":
 				{
@@ -2953,6 +3150,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"parent":
 				{
@@ -2969,6 +3167,7 @@
 			},
 			{
 				"__typename": "ProjectionDataTypeProperty",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "packageName",
 				"parent":
 				{
@@ -2985,6 +3184,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "associationEnds",
 				"parent":
 				{
@@ -3001,6 +3201,7 @@
 			},
 			{
 				"__typename": "ProjectionProjectionReference",
+				"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "criteria",
 				"parent":
 				{

@@ -21,6 +21,7 @@ fragment MaxPropertyValidationFragment on MaxPropertyValidation
 fragment DataTypePropertyFragment on DataTypeProperty
 {
 	__typename
+	_klassTypeName
 	name
 	optional
 	minLengthValidation

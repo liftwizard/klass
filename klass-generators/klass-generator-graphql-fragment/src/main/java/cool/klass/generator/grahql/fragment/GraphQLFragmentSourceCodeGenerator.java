@@ -75,7 +75,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 			return "";
 		}
 
-		String typeNameSourceCode = classifier.isAbstract() ? "\t__typename\n" : "";
+		String typeNameSourceCode = classifier.isAbstract() ? "\t__typename\n\t_klassTypeName\n" : "";
 
 		return (
 			"fragment " +
@@ -171,7 +171,9 @@ public final class GraphQLFragmentSourceCodeGenerator
 			return indentation + "\t\t..." + referenceProperty.getType().getName() + "Fragment\n";
 		}
 
-		String typeNameString = referenceProperty.getType().isAbstract() ? indentation + "\t\t__typename\n" : "";
+		String typeNameString = referenceProperty.getType().isAbstract() ?
+			indentation + "\t\t__typename\n" + indentation + "\t\t_klassTypeName\n" :
+			"";
 
 		return typeNameString + getKeysSourceCode(referenceProperty.getType(), indentation + "\t\t");
 	}

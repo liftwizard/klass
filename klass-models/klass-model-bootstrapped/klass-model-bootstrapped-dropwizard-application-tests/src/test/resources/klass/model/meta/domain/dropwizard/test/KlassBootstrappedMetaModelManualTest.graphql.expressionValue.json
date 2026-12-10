@@ -4,6 +4,7 @@
 		"expressionValues": [
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 1,
 				"klass":
 				{
@@ -13,11 +14,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 2,
 				"klass":
 				{
@@ -27,11 +30,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "enumerationName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 3,
 				"klass":
 				{
@@ -41,11 +46,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 4,
 				"klass":
 				{
@@ -55,11 +62,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 5,
 				"klass":
 				{
@@ -69,11 +78,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "interfaceName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 6,
 				"klass":
 				{
@@ -83,11 +94,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 7,
 				"klass":
 				{
@@ -97,11 +110,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 8,
 				"klass":
 				{
@@ -111,11 +126,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 9,
 				"klass":
 				{
@@ -125,11 +142,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "superClassName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 10,
 				"klass":
 				{
@@ -139,11 +158,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 11,
 				"klass":
 				{
@@ -153,11 +174,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "enumerationName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 12,
 				"klass":
 				{
@@ -167,11 +190,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 13,
 				"klass":
 				{
@@ -181,11 +206,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 14,
 				"klass":
 				{
@@ -195,11 +222,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 15,
 				"klass":
 				{
@@ -209,11 +238,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 16,
 				"klass":
 				{
@@ -223,11 +254,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 17,
 				"klass":
 				{
@@ -237,11 +270,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 18,
 				"klass":
 				{
@@ -251,11 +286,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 19,
 				"klass":
 				{
@@ -265,11 +302,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 20,
 				"klass":
 				{
@@ -279,11 +318,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 21,
 				"klass":
 				{
@@ -293,11 +334,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 22,
 				"klass":
 				{
@@ -307,11 +350,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 23,
 				"klass":
 				{
@@ -321,11 +366,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 24,
 				"klass":
 				{
@@ -335,11 +382,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 25,
 				"klass":
 				{
@@ -349,11 +398,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 26,
 				"klass":
 				{
@@ -363,11 +414,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 27,
 				"klass":
 				{
@@ -377,11 +430,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 28,
 				"klass":
 				{
@@ -391,11 +446,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 29,
 				"klass":
 				{
@@ -405,11 +462,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 30,
 				"klass":
 				{
@@ -419,11 +478,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 31,
 				"klass":
 				{
@@ -433,11 +494,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 32,
 				"klass":
 				{
@@ -447,11 +510,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 33,
 				"klass":
 				{
@@ -461,11 +526,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 34,
 				"klass":
 				{
@@ -475,11 +542,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 35,
 				"klass":
 				{
@@ -489,11 +558,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "parameterId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 36,
 				"klass":
 				{
@@ -503,11 +574,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 37,
 				"klass":
 				{
@@ -517,11 +590,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 38,
 				"klass":
 				{
@@ -531,11 +606,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 39,
 				"klass":
 				{
@@ -545,11 +622,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 40,
 				"klass":
 				{
@@ -559,11 +638,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 41,
 				"klass":
 				{
@@ -573,11 +654,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "resultTypeName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 42,
 				"klass":
 				{
@@ -587,11 +670,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 43,
 				"klass":
 				{
@@ -601,11 +686,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 44,
 				"klass":
 				{
@@ -615,11 +702,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 45,
 				"klass":
 				{
@@ -629,11 +718,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 46,
 				"klass":
 				{
@@ -643,11 +734,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationEndName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 47,
 				"klass":
 				{
@@ -657,11 +750,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "criteriaId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 48,
 				"klass":
 				{
@@ -671,11 +766,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 49,
 				"klass":
 				{
@@ -685,11 +782,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "sourceExpressionId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 50,
 				"klass":
 				{
@@ -699,11 +798,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 51,
 				"klass":
 				{
@@ -713,11 +814,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "targetExpressionId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 52,
 				"klass":
 				{
@@ -727,11 +830,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 53,
 				"klass":
 				{
@@ -741,11 +846,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "memberReferencePathId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 54,
 				"klass":
 				{
@@ -755,11 +862,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 55,
 				"klass":
 				{
@@ -769,11 +878,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "enumerationName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 56,
 				"klass":
 				{
@@ -783,11 +894,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 57,
 				"klass":
 				{
@@ -797,11 +910,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "className"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 58,
 				"klass":
 				{
@@ -811,11 +926,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 59,
 				"klass":
 				{
@@ -825,11 +942,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 60,
 				"klass":
 				{
@@ -839,11 +958,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "memberReferencePathId"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 61,
 				"klass":
 				{
@@ -853,11 +974,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationOwningClassName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 62,
 				"klass":
 				{
@@ -867,11 +990,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 63,
 				"klass":
 				{
@@ -881,11 +1006,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationEndName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 64,
 				"klass":
 				{
@@ -895,11 +1022,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 65,
 				"klass":
 				{
@@ -909,11 +1038,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyClassName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 66,
 				"klass":
 				{
@@ -923,11 +1054,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 67,
 				"klass":
 				{
@@ -937,11 +1070,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 68,
 				"klass":
 				{
@@ -951,11 +1086,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 69,
 				"klass":
 				{
@@ -965,11 +1102,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "leftId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 70,
 				"klass":
 				{
@@ -979,11 +1118,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 71,
 				"klass":
 				{
@@ -993,11 +1134,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "rightId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 72,
 				"klass":
 				{
@@ -1007,11 +1150,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 73,
 				"klass":
 				{
@@ -1021,11 +1166,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 74,
 				"klass":
 				{
@@ -1035,11 +1182,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 75,
 				"klass":
 				{
@@ -1049,11 +1198,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 76,
 				"klass":
 				{
@@ -1063,11 +1214,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationEndClassName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 77,
 				"klass":
 				{
@@ -1077,11 +1230,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 78,
 				"klass":
 				{
@@ -1091,11 +1246,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationEndName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 79,
 				"klass":
 				{
@@ -1105,11 +1262,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "thisMemberReferencePathId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 80,
 				"klass":
 				{
@@ -1119,11 +1278,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 81,
 				"klass":
 				{
@@ -1133,11 +1294,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "resultTypeName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 82,
 				"klass":
 				{
@@ -1147,11 +1310,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 83,
 				"klass":
 				{
@@ -1161,11 +1326,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 84,
 				"klass":
 				{
@@ -1175,11 +1342,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 85,
 				"klass":
 				{
@@ -1189,11 +1358,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 86,
 				"klass":
 				{
@@ -1203,11 +1374,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 87,
 				"klass":
 				{
@@ -1217,11 +1390,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 88,
 				"klass":
 				{
@@ -1231,11 +1406,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 89,
 				"klass":
 				{
@@ -1245,11 +1422,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 90,
 				"klass":
 				{
@@ -1259,11 +1438,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "parameterizedPropertyName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 91,
 				"klass":
 				{
@@ -1273,11 +1454,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 92,
 				"klass":
 				{
@@ -1287,11 +1470,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "namedProjectionName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 93,
 				"klass":
 				{
@@ -1301,11 +1486,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 94,
 				"klass":
 				{
@@ -1315,11 +1502,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "parentId"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 95,
 				"klass":
 				{
@@ -1329,11 +1518,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationEndClass"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 96,
 				"klass":
 				{
@@ -1343,11 +1534,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "owningClassName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 97,
 				"klass":
 				{
@@ -1357,11 +1550,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "associationEndName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 98,
 				"klass":
 				{
@@ -1371,11 +1566,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 99,
 				"klass":
 				{
@@ -1385,11 +1582,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyClassifierName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 100,
 				"klass":
 				{
@@ -1399,11 +1598,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 101,
 				"klass":
 				{
@@ -1413,11 +1614,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 102,
 				"klass":
 				{
@@ -1427,11 +1630,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 103,
 				"klass":
 				{
@@ -1441,11 +1646,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 104,
 				"klass":
 				{
@@ -1455,11 +1662,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 105,
 				"klass":
 				{
@@ -1469,11 +1678,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "projectionName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 106,
 				"klass":
 				{
@@ -1483,11 +1694,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 107,
 				"klass":
 				{
@@ -1497,11 +1710,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "className"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 108,
 				"klass":
 				{
@@ -1511,11 +1726,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 109,
 				"klass":
 				{
@@ -1525,11 +1742,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 110,
 				"klass":
 				{
@@ -1539,11 +1758,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 111,
 				"klass":
 				{
@@ -1553,11 +1774,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "url"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 112,
 				"klass":
 				{
@@ -1567,11 +1790,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "urlString"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 113,
 				"klass":
 				{
@@ -1581,11 +1806,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "parameterId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 114,
 				"klass":
 				{
@@ -1595,11 +1822,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 115,
 				"klass":
 				{
@@ -1609,11 +1838,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 116,
 				"klass":
 				{
@@ -1623,11 +1854,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 117,
 				"klass":
 				{
@@ -1637,11 +1870,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 118,
 				"klass":
 				{
@@ -1651,11 +1886,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 119,
 				"klass":
 				{
@@ -1665,11 +1902,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "url"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 120,
 				"klass":
 				{
@@ -1679,11 +1918,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "urlString"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 121,
 				"klass":
 				{
@@ -1693,11 +1934,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "projectionName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 122,
 				"klass":
 				{
@@ -1707,11 +1950,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 123,
 				"klass":
 				{
@@ -1721,11 +1966,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "queryCriteriaId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 124,
 				"klass":
 				{
@@ -1735,11 +1982,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 125,
 				"klass":
 				{
@@ -1749,11 +1998,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "authorizeCriteriaId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 126,
 				"klass":
 				{
@@ -1763,11 +2014,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 127,
 				"klass":
 				{
@@ -1777,11 +2030,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "validateCriteriaId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 128,
 				"klass":
 				{
@@ -1791,11 +2046,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 129,
 				"klass":
 				{
@@ -1805,11 +2062,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "conflictCriteriaId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 130,
 				"klass":
 				{
@@ -1819,11 +2078,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 131,
 				"klass":
 				{
@@ -1833,11 +2094,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 132,
 				"klass":
 				{
@@ -1847,11 +2110,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 133,
 				"klass":
 				{
@@ -1861,11 +2126,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "urlString"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 134,
 				"klass":
 				{
@@ -1875,11 +2142,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceUrlString"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 135,
 				"klass":
 				{
@@ -1889,11 +2158,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "EnumerationProperty",
+					"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 					"name": "verb"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 136,
 				"klass":
 				{
@@ -1903,11 +2174,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "EnumerationProperty",
+					"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 					"name": "serviceVerb"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 137,
 				"klass":
 				{
@@ -1917,11 +2190,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "thisMemberReferencePathId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 				"id": 138,
 				"klass":
 				{
@@ -1931,11 +2206,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "id"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 139,
 				"klass":
 				{
@@ -1945,20 +2222,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 140,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 1
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 141,
 				"klass":
 				{
@@ -1968,20 +2249,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 142,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 1
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 143,
 				"klass":
 				{
@@ -1991,20 +2276,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 144,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 1
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 145,
 				"klass":
 				{
@@ -2014,20 +2303,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 146,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 2
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 147,
 				"klass":
 				{
@@ -2037,20 +2330,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 148,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 2
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 149,
 				"klass":
 				{
@@ -2060,20 +2357,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 150,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 2
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 151,
 				"klass":
 				{
@@ -2083,20 +2384,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 152,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 3
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 153,
 				"klass":
 				{
@@ -2106,20 +2411,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 154,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 3
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 155,
 				"klass":
 				{
@@ -2129,20 +2438,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 156,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 3
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 157,
 				"klass":
 				{
@@ -2152,20 +2465,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 158,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 4
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 159,
 				"klass":
 				{
@@ -2175,20 +2492,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 160,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 4
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 161,
 				"klass":
 				{
@@ -2198,20 +2519,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 162,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 4
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 163,
 				"klass":
 				{
@@ -2221,20 +2546,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 164,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 5
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 165,
 				"klass":
 				{
@@ -2244,20 +2573,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 166,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 5
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 167,
 				"klass":
 				{
@@ -2267,20 +2600,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 168,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 5
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 169,
 				"klass":
 				{
@@ -2290,20 +2627,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 170,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 6
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 171,
 				"klass":
 				{
@@ -2313,20 +2654,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 172,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 6
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 173,
 				"klass":
 				{
@@ -2336,20 +2681,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 174,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 6
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 175,
 				"klass":
 				{
@@ -2359,20 +2708,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 176,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 7
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 177,
 				"klass":
 				{
@@ -2382,20 +2735,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 178,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 7
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 179,
 				"klass":
 				{
@@ -2405,20 +2762,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 180,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 7
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 181,
 				"klass":
 				{
@@ -2428,20 +2789,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 182,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 8
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 183,
 				"klass":
 				{
@@ -2451,20 +2816,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 184,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 8
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 185,
 				"klass":
 				{
@@ -2474,20 +2843,24 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name"
 				}
 			},
 			{
 				"__typename": "ParameterReference",
+				"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 				"id": 186,
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 					"id": 8
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 187,
 				"klass":
 				{
@@ -2497,11 +2870,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 188,
 				"klass":
 				{
@@ -2511,11 +2886,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 189,
 				"klass":
 				{
@@ -2525,11 +2902,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 190,
 				"klass":
 				{
@@ -2539,11 +2918,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 191,
 				"klass":
 				{
@@ -2553,11 +2934,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 192,
 				"klass":
 				{
@@ -2567,11 +2950,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "EnumerationProperty",
+					"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 					"name": "direction"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 193,
 				"klass":
 				{
@@ -2581,11 +2966,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 194,
 				"klass":
 				{
@@ -2595,11 +2982,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 195,
 				"klass":
 				{
@@ -2609,11 +2998,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 196,
 				"klass":
 				{
@@ -2623,11 +3014,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 197,
 				"klass":
 				{
@@ -2637,11 +3030,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 198,
 				"klass":
 				{
@@ -2651,11 +3046,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 199,
 				"klass":
 				{
@@ -2665,11 +3062,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 200,
 				"klass":
 				{
@@ -2679,11 +3078,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 201,
 				"klass":
 				{
@@ -2693,11 +3094,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 202,
 				"klass":
 				{
@@ -2707,11 +3110,13 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
+				"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 				"id": 203,
 				"klass":
 				{
@@ -2721,6 +3126,7 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal"
 				}
 			}
