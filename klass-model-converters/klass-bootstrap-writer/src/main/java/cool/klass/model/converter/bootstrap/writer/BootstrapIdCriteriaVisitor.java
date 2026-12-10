@@ -32,7 +32,7 @@ import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 
-public class BootstrapCriteriaVisitor1
+public class BootstrapIdCriteriaVisitor
 	implements CriteriaVisitor
 {
 	private final MutableMap<Criteria, klass.model.meta.domain.Criteria> criteriaByCriteria = MapAdapter.adapt(

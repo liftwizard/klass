@@ -16,12 +16,10 @@
 
 package cool.klass.model.converter.bootstrap.writer;
 
-import java.util.Objects;
+import java.util.LinkedHashMap;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.meta.domain.api.parameter.Parameter;
-import cool.klass.model.meta.domain.api.value.ExpressionValue;
 import cool.klass.model.meta.domain.api.value.ExpressionValueVisitor;
 import cool.klass.model.meta.domain.api.value.ParameterReference;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
@@ -33,94 +31,100 @@ import cool.klass.model.meta.domain.api.value.literal.LiteralListValue;
 import cool.klass.model.meta.domain.api.value.literal.NullLiteral;
 import cool.klass.model.meta.domain.api.value.literal.StringLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.UserLiteral;
+import klass.model.meta.domain.ExpressionValue;
+import klass.model.meta.domain.ExpressionValueList;
 import org.eclipse.collections.api.map.ImmutableMap;
+import org.eclipse.collections.api.map.MutableMap;
+import org.eclipse.collections.impl.map.mutable.MapAdapter;
 
-public class BootstrapExpressionValueVisitor3
+public class BootstrapIdExpressionValueVisitor
 	implements ExpressionValueVisitor
 {
-	private final ImmutableMap<
-		ExpressionValue,
-		klass.model.meta.domain.ExpressionValue
-	> expressionValuesByExpressionValue;
-	private final ImmutableMap<Parameter, klass.model.meta.domain.Parameter> bootstrappedParametersByParameter;
+	private final MutableMap<
+		cool.klass.model.meta.domain.api.value.ExpressionValue,
+		ExpressionValue
+	> expressionValuesByExpressionValue = MapAdapter.adapt(new LinkedHashMap<>());
 
-	public BootstrapExpressionValueVisitor3(
-		ImmutableMap<ExpressionValue, klass.model.meta.domain.ExpressionValue> expressionValuesByExpressionValue,
-		ImmutableMap<Parameter, klass.model.meta.domain.Parameter> bootstrappedParametersByParameter
-	)
+	private final ExpressionValueList bootstrappedExpressionValues = new ExpressionValueList();
+
+	public ImmutableMap<
+		cool.klass.model.meta.domain.api.value.ExpressionValue,
+		ExpressionValue
+	> getExpressionValuesByExpressionValue()
 	{
-		this.expressionValuesByExpressionValue = Objects.requireNonNull(expressionValuesByExpressionValue);
-		this.bootstrappedParametersByParameter = bootstrappedParametersByParameter;
+		return this.expressionValuesByExpressionValue.toImmutable();
+	}
+
+	public ExpressionValueList getBootstrappedExpressionValues()
+	{
+		return this.bootstrappedExpressionValues;
+	}
+
+	private void addExpressionValue(@Nonnull cool.klass.model.meta.domain.api.value.ExpressionValue expressionValue)
+	{
+		var bootstrappedExpressionValue = new ExpressionValue();
+		this.bootstrappedExpressionValues.add(bootstrappedExpressionValue);
+		this.expressionValuesByExpressionValue.put(expressionValue, bootstrappedExpressionValue);
 	}
 
 	@Override
 	public void visitTypeMember(@Nonnull TypeMemberReferencePath typeMemberExpressionValue)
 	{
+		this.addExpressionValue(typeMemberExpressionValue);
 	}
 
 	@Override
 	public void visitThisMember(@Nonnull ThisMemberReferencePath thisMemberExpressionValue)
 	{
+		this.addExpressionValue(thisMemberExpressionValue);
 	}
 
 	@Override
 	public void visitParameterReference(@Nonnull ParameterReference parameterReference)
 	{
-		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(parameterReference);
-
-		var bootstrappedParameterReference = new klass.model.meta.domain.ParameterReference();
-		bootstrappedParameterReference.setId(bootstrappedExpressionValue.getId());
-		bootstrappedParameterReference.insert();
-
-		klass.model.meta.domain.Parameter parameter = this.bootstrappedParametersByParameter.get(
-			parameterReference.getParameter()
-		);
-		bootstrappedParameterReference.setParameterId(parameter.getId());
+		this.addExpressionValue(parameterReference);
 	}
 
 	@Override
 	public void visitBooleanLiteral(@Nonnull BooleanLiteralValue booleanLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
+		this.addExpressionValue(booleanLiteralValue);
 	}
 
 	@Override
 	public void visitIntegerLiteral(@Nonnull IntegerLiteralValue integerLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
+		this.addExpressionValue(integerLiteralValue);
 	}
 
 	@Override
 	public void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
+		this.addExpressionValue(floatingPointLiteralValue);
 	}
 
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
+		this.addExpressionValue(stringLiteralValue);
 	}
 
 	@Override
 	public void visitLiteralList(@Nonnull LiteralListValue literalListValue)
 	{
+		this.addExpressionValue(literalListValue);
 		literalListValue.getLiteralValues().each((literalValue) -> literalValue.visit(this));
 	}
 
 	@Override
 	public void visitUserLiteral(@Nonnull UserLiteral userLiteral)
 	{
-		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(userLiteral);
-
-		var bootstrappedUserLiteral = new klass.model.meta.domain.UserLiteral();
-		bootstrappedUserLiteral.setId(bootstrappedExpressionValue.getId());
-		bootstrappedUserLiteral.insert();
+		this.addExpressionValue(userLiteral);
 	}
 
 	@Override
 	public void visitNullLiteral(@Nonnull NullLiteral nullLiteral)
 	{
-		// Inserted by BootstrapExpressionValueVisitor2, because a literal does not refer to a parameter
+		this.addExpressionValue(nullLiteral);
 	}
 }
