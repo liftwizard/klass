@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_OVR_END[m ════════════════════════════════════════
+[31mError: Association end 'ConcreteSource.target' has the same name as inherited association end 'AbstractSource.target'. Expected a different name.[m
+
+At (InvalidOverridesErrorTest.klass:46:5)
+
+[39m 1║ [35mpackage [39mexample
+[39m43║ [35massociation [39mConcreteSourceHasTarget
+[39m44║ [36m{
+[39m46║     [39mtarget[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m  ║ [31m    ^^^^^^
+[39m49║ [36m}
+[m
+[36mLocation:  [mInvalidOverridesErrorTest.klass:46:5[m
+[36mFile:      [mInvalidOverridesErrorTest.klass[m
+[36mLine:      [m46[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
