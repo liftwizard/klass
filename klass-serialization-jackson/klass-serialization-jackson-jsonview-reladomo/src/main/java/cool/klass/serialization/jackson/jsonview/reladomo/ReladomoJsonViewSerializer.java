@@ -102,20 +102,15 @@ public class ReladomoJsonViewSerializer
 				)
 			);
 
-		String className = mithraObject.getClass().getSimpleName();
-		Klass klass = this.domainModel
-			.findClassByName(className)
-			.orElseThrow(() ->
-				new IllegalStateException(
-					String.format(
-						"Could not find class '%s' in the DomainModel at runtime. " +
-							"Code generation produced a MithraObject of type %s but the runtime DomainModel does not contain this class. " +
-							"Ensure the runtime DomainModel's sourcePackages include all packages used during code generation.",
-						className,
-						mithraObject.getClass().getCanonicalName()
-					)
-				)
+		// A generated JsonView names one projection, and the objects it serializes are of that projection's class
+		if (!(projection.getClassifier() instanceof Klass klass))
+		{
+			String detailMessage = "Expected projection %s to be on a class but it is on %s".formatted(
+				projectionName,
+				projection.getClassifier().getFullyQualifiedName()
 			);
+			throw new AssertionError(detailMessage);
+		}
 
 		var reladomoProjectionConverter = new ReladomoProjectionConverter();
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
