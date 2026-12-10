@@ -185,12 +185,14 @@ public class ReladomoDataStore
 	@Nonnull
 	private Operation getFindByKeyOperation(@Nonnull Klass klass, @Nonnull MapIterable<DataTypeProperty, Object> keys)
 	{
-		keys.forEachKeyValue((keyProperty, keyValue) ->
+		ImmutableList<DataTypeProperty> keyProperties = klass.getKeyProperties();
+		keys.forEachKey((keyProperty) ->
 		{
-			if (keyProperty.getOwningClassifier() != klass)
+			// A subclass inherits its key properties, so the owner of a key property can be a superclass
+			if (!keyProperties.contains(keyProperty))
 			{
 				String message =
-					"Expected key property '%s' to be owned by the given class: '%s' but got '%s'.".formatted(
+					"Expected key property '%s' to be a key of the given class: '%s' but it is owned by '%s'.".formatted(
 						keyProperty,
 						klass,
 						keyProperty.getOwningClassifier()
@@ -198,7 +200,6 @@ public class ReladomoDataStore
 				throw new AssertionError(message);
 			}
 		});
-		ImmutableList<DataTypeProperty> keyProperties = klass.getKeyProperties();
 		if (keyProperties.size() != keys.size())
 		{
 			String error = String.format(
@@ -438,20 +439,15 @@ public class ReladomoDataStore
 			return this.getPropertyReflectively(persistentInstance, dataTypeProperty);
 		}
 
-		Classifier owningClassifier = dataTypeProperty.getOwningClassifier();
-		if (
-			owningClassifier instanceof Klass &&
-			!Objects.equals(owningClassifier.getName(), persistentInstance.getClass().getSimpleName())
-		)
+		// An inherited property is stored on the object of the superclass that has it
+		if (!ReladomoDataStore.isStoredWith(klass, dataTypeProperty))
 		{
-			String detailMessage = "Expected %s but got %s".formatted(
-				owningClassifier.getName(),
-				persistentInstance.getClass().getSimpleName()
-			);
-			throw new AssertionError(detailMessage);
+			Klass superClass = klass.getSuperClass().orElseThrow();
+			Object superClassInstance = this.getSuperClass(persistentInstance, klass);
+			return this.getDataTypeProperty(superClassInstance, superClass, dataTypeProperty);
 		}
 
-		RelatedFinder<?> finder = this.getRelatedFinder((MithraObject) persistentInstance);
+		RelatedFinder<?> finder = this.getRelatedFinder(klass);
 		String attributeName = dataTypeProperty.getName();
 		Attribute attribute = finder.getAttributeByName(attributeName);
 		if (attribute == null)
@@ -871,6 +867,13 @@ public class ReladomoDataStore
 	@Override
 	public void deleteOrTerminate(@Nonnull Object persistentInstance, @Nonnull Klass klass)
 	{
+		if (klass.getSuperClass().isPresent())
+		{
+			// The object of a subclass is a dependent of the object of its superclass, so the hierarchy goes with the root
+			this.deleteOrTerminateHierarchy(this.getRootInstance(persistentInstance, klass));
+			return;
+		}
+
 		if (persistentInstance instanceof MithraDatedTransactionalObject transactionalObject)
 		{
 			transactionalObject.terminate();
@@ -884,6 +887,18 @@ public class ReladomoDataStore
 			String detailMessage =
 				"Unexpected persistent instance type: " + persistentInstance.getClass().getCanonicalName();
 			throw new AssertionError(detailMessage);
+		}
+	}
+
+	private void deleteOrTerminateHierarchy(@Nonnull Object rootInstance)
+	{
+		if (rootInstance instanceof MithraDatedTransactionalObject transactionalObject)
+		{
+			transactionalObject.cascadeTerminate();
+		}
+		else
+		{
+			((MithraTransactionalObject) rootInstance).cascadeDelete();
 		}
 	}
 
