@@ -4906,5 +4906,37 @@
 				]
 			}
 		]
+	},
+	{
+		"name": "InheritedPropertiesFirstSubclassResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "InheritedPropertiesFirstSubclass"
+		},
+		"urls": [
+			{
+				"url": "/inheritedPropertiesFirstSubclass",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "InheritedPropertiesFirstSubclassProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
 	}
 ]
