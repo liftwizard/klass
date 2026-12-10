@@ -1,0 +1,38 @@
+[
+	{
+		"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+		"key": "AbstractPolymorphicChild key 2 ✌",
+		"value": "AbstractPolymorphicChild value 2 ✌",
+		"firstValue": "PolymorphicFirstChild firstValue 2 ✌"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+		"key": "AbstractPolymorphicChild key 1 ☝",
+		"value": "put first child value",
+		"firstValue": "put first value"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+		"key": "AbstractPolymorphicChild key 4 ✌",
+		"value": "AbstractPolymorphicChild value 4 ✌",
+		"secondValue": "PolymorphicSecondChild secondValue 2 ✌"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+		"key": "posted second child key",
+		"value": "posted second child value",
+		"secondValue": "posted second value"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+		"key": "posted first child key",
+		"value": "posted first child value",
+		"firstValue": "posted first value"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+		"key": "put second child key",
+		"value": "put second child value",
+		"secondValue": "put second value"
+	}
+]

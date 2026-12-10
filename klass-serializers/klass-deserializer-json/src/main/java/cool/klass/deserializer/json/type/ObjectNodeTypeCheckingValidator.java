@@ -30,6 +30,7 @@ import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 
 public final class ObjectNodeTypeCheckingValidator
@@ -84,15 +85,23 @@ public final class ObjectNodeTypeCheckingValidator
 
 	private void validateObjectNode(@Nonnull ObjectNode objectNode)
 	{
+		this.validateTypeName(objectNode);
+		Klass concreteClass = IncomingTypeResolver.resolve(this.klass, objectNode);
+
 		objectNode.fields().forEachRemaining((entry) ->
 		{
 			String childFieldName = entry.getKey();
 			JsonNode childJsonNode = entry.getValue();
-			Optional<Property> optionalProperty = this.klass.findPropertyByName(childFieldName);
+			if (childFieldName.equals(IncomingTypeResolver.TYPE_NAME_FIELD))
+			{
+				return;
+			}
+
+			Optional<Property> optionalProperty = concreteClass.findPropertyByName(childFieldName);
 
 			if (optionalProperty.isEmpty())
 			{
-				this.handleMissingProperty(childFieldName, childJsonNode);
+				this.handleMissingProperty(concreteClass, childFieldName, childJsonNode);
 				return;
 			}
 
@@ -107,14 +116,40 @@ public final class ObjectNodeTypeCheckingValidator
 		});
 	}
 
-	private void handleMissingProperty(String childFieldName, JsonNode childJsonNode)
+	private void validateTypeName(@Nonnull ObjectNode objectNode)
+	{
+		JsonNode typeNameNode = objectNode.get(IncomingTypeResolver.TYPE_NAME_FIELD);
+		if (typeNameNode == null)
+		{
+			return;
+		}
+
+		ImmutableList<String> concreteClassNames = this.klass
+			.getSubClassChainWithThis()
+			.reject(Klass::isAbstract)
+			.collect(Klass::getFullyQualifiedName);
+
+		if (!typeNameNode.isTextual() || !concreteClassNames.contains(typeNameNode.asText()))
+		{
+			String error = String.format(
+				"Expected '%s' to name %s but got %s. Expected one of: %s.",
+				IncomingTypeResolver.TYPE_NAME_FIELD,
+				this.klass.isAbstract() ? "a subclass of " + this.klass : this.klass + " or one of its subclasses",
+				typeNameNode,
+				concreteClassNames.makeString()
+			);
+			this.contextStack.addError(error);
+		}
+	}
+
+	private void handleMissingProperty(@Nonnull Klass concreteClass, String childFieldName, JsonNode childJsonNode)
 	{
 		String error = String.format(
 			"No such property '%s.%s' but got %s. Expected properties: %s.",
-			this.klass,
+			concreteClass,
 			childFieldName,
 			childJsonNode,
-			this.klass.getProperties().reject(Property::isPrivate).collect(NamedElement::getName).makeString()
+			concreteClass.getProperties().reject(Property::isPrivate).collect(NamedElement::getName).makeString()
 		);
 		this.contextStack.addError(error);
 	}
