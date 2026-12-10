@@ -1423,3 +1423,20 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             criteria    : this.key == key;
         }
 }
+
+// A service on a subclass that reads and writes it through a projection on its abstract superclass.
+service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSubclass
+{
+    /inheritedPropertiesSecondSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedPropertiesProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : AbstractInheritedPropertiesProjection;
+        }
+}
