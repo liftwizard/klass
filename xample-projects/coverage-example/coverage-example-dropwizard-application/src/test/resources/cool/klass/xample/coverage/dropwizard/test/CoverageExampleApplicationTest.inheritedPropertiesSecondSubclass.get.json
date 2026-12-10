@@ -1,0 +1,5 @@
+{
+	"code": 400,
+	"message": "Unable to process JSON",
+	"details": "class cool.klass.xample.coverage.InheritedPropertiesSecondSubclass cannot be cast to class cool.klass.xample.coverage.AbstractInheritedProperties (cool.klass.xample.coverage.InheritedPropertiesSecondSubclass and cool.klass.xample.coverage.AbstractInheritedProperties are in unnamed module of loader 'app')"
+}
