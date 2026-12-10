@@ -577,6 +577,7 @@ fragment SharedKeySourceMoreDetailFragment on SharedKeySourceMoreDetail
 fragment AbstractInheritedPropertiesFragment on AbstractInheritedProperties
 {
 	__typename
+	_klassTypeName
 	key
 	inheritedRequiredString
 	inheritedOptionalString
@@ -617,6 +618,7 @@ fragment SuperclassAssociationTargetFragment on SuperclassAssociationTarget
 fragment AbstractSuperclassAssociationSourceFragment on AbstractSuperclassAssociationSource
 {
 	__typename
+	_klassTypeName
 	key
 	value
 	target
@@ -653,6 +655,7 @@ fragment PolymorphicOwnerFragment on PolymorphicOwner
 fragment AbstractPolymorphicChildFragment on AbstractPolymorphicChild
 {
 	__typename
+	_klassTypeName
 	key
 	value
 	... on PolymorphicFirstChild

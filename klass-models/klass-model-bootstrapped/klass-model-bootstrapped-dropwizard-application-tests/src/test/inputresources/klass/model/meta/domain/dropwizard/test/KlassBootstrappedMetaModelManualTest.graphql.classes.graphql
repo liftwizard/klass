@@ -9,6 +9,7 @@ fragment ClassifierInterfaceMappingFragment on ClassifierInterfaceMapping
 fragment DataTypePropertyFragment on DataTypeProperty
 {
 	__typename
+	_klassTypeName
 	name
 	optional
 	minLengthValidation
