@@ -28,14 +28,18 @@ public class ContextNode
 
 	public ContextNode(NamedElement namedElement)
 	{
-		this.namedElement = Objects.requireNonNull(namedElement);
-		this.index = Optional.empty();
+		this(namedElement, Optional.empty());
 	}
 
 	public ContextNode(NamedElement namedElement, int index)
 	{
-		this.namedElement = namedElement;
-		this.index = Optional.of(index);
+		this(namedElement, Optional.of(index));
+	}
+
+	public ContextNode(NamedElement namedElement, Optional<Integer> index)
+	{
+		this.namedElement = Objects.requireNonNull(namedElement);
+		this.index = Objects.requireNonNull(index);
 	}
 
 	@Override

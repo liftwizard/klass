@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.AssociationEndSignature;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
@@ -29,7 +30,6 @@ import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
 import cool.klass.model.meta.domain.api.visitor.PrimitiveTypeVisitor;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.stack.MutableStack;
 
 public class AssertValuesMatchPropertyVisitor
 	implements PropertyVisitor
@@ -43,7 +43,7 @@ public class AssertValuesMatchPropertyVisitor
 	private final String propertyKind;
 
 	@Nonnull
-	private final MutableStack<String> contextStack;
+	private final ContextStack contextStack;
 
 	@Nonnull
 	private final String severity;
@@ -55,7 +55,7 @@ public class AssertValuesMatchPropertyVisitor
 		@Nonnull JsonNode jsonDataTypeValue,
 		Object value,
 		@Nonnull String propertyKind,
-		@Nonnull MutableStack<String> contextStack,
+		@Nonnull ContextStack contextStack,
 		@Nonnull String severity,
 		@Nonnull MutableList<String> annotations
 	)
