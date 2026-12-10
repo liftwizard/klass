@@ -1,0 +1,20 @@
+[
+	{
+		"key": "PolymorphicOwner key 1 ☝",
+		"value": "PolymorphicOwner value 1 ☝",
+		"children": [
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+				"key": "AbstractPolymorphicChild key 1 ☝",
+				"value": "AbstractPolymorphicChild value 1 ☝",
+				"firstValue": "PolymorphicFirstChild firstValue 1 ☝"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+				"key": "AbstractPolymorphicChild key 3 ☝",
+				"value": "AbstractPolymorphicChild value 3 ☝",
+				"secondValue": "PolymorphicSecondChild secondValue 1 ☝"
+			}
+		]
+	}
+]
