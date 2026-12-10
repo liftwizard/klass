@@ -5134,5 +5134,58 @@
 				"name": "InheritedPropertiesFirstSubclass"
 			}
 		}
+	},
+	{
+		"name": "InheritedTemporalSubclassProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"name": "InheritedTemporalSubclassProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "key",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "AbstractInheritedTemporal"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "value",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "AbstractInheritedTemporal"
+						},
+						"name": "value"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "subclassValue",
+					"children": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "InheritedTemporalSubclass"
+						},
+						"name": "subclassValue"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "InheritedTemporalSubclass"
+			}
+		}
 	}
 ]
