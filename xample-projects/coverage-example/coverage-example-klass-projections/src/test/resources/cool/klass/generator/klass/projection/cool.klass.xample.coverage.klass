@@ -12,7 +12,7 @@ projection UserProjection on User
     firstName: "User firstName",
     lastName: "User lastName",
     email: "User email",
-    version: UserVersionProjection,
+    version: UserVersionWithoutUserProjection,
 }
 
 projection PropertiesRequiredProjection on PropertiesRequired
@@ -30,7 +30,7 @@ projection PropertiesRequiredProjection on PropertiesRequired
     requiredInstant: "PropertiesRequired requiredInstant",
     requiredLocalDate: "PropertiesRequired requiredLocalDate",
     requiredDerived: "PropertiesRequired requiredDerived",
-    version: PropertiesRequiredVersionProjection,
+    version: PropertiesRequiredVersionWithoutPropertiesRequiredProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -54,7 +54,7 @@ projection PropertiesOptionalProjection on PropertiesOptional
     optionalInstant: "PropertiesOptional optionalInstant",
     optionalLocalDate: "PropertiesOptional optionalLocalDate",
     optionalDerived: "PropertiesOptional optionalDerived",
-    version: PropertiesOptionalVersionProjection,
+    version: PropertiesOptionalVersionWithoutPropertiesOptionalProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -77,7 +77,7 @@ projection EveryTypeKeyPropertyProjection on EveryTypeKeyProperty
     systemTo: "EveryTypeKeyProperty systemTo",
     createdOn: "EveryTypeKeyProperty createdOn",
     everyTypeForeignKeyProperties: EveryTypeForeignKeyPropertyProjection,
-    version: EveryTypeKeyPropertyVersionProjection,
+    version: EveryTypeKeyPropertyVersionWithoutEveryTypeKeyPropertyProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -130,10 +130,17 @@ projection OwnedNaturalSelfOneToManyNodeProjection on OwnedNaturalSelfOneToManyN
 {
     key: "OwnedNaturalSelfOneToManyNode key",
     value: "OwnedNaturalSelfOneToManyNode value",
-    targets: OwnedNaturalSelfOneToManyNodeProjection,
+    targets: OwnedNaturalSelfOneToManyNodeWithoutSourceProjection,
     source: {
         key: "OwnedNaturalSelfOneToManyNode key",
     },
+}
+
+projection OwnedNaturalSelfOneToManyNodeWithoutSourceProjection on OwnedNaturalSelfOneToManyNode
+{
+    key: "OwnedNaturalSelfOneToManyNode key",
+    value: "OwnedNaturalSelfOneToManyNode value",
+    targets: OwnedNaturalSelfOneToManyNodeWithoutSourceProjection,
 }
 
 projection OwnedSyntheticOneToManySourceProjection on OwnedSyntheticOneToManySource
@@ -166,10 +173,17 @@ projection OwnedSyntheticSelfOneToManyNodeProjection on OwnedSyntheticSelfOneToM
 {
     id: "OwnedSyntheticSelfOneToManyNode id",
     value: "OwnedSyntheticSelfOneToManyNode value",
-    targets: OwnedSyntheticSelfOneToManyNodeProjection,
+    targets: OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
     source: {
         id: "OwnedSyntheticSelfOneToManyNode id",
     },
+}
+
+projection OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection on OwnedSyntheticSelfOneToManyNode
+{
+    id: "OwnedSyntheticSelfOneToManyNode id",
+    value: "OwnedSyntheticSelfOneToManyNode value",
+    targets: OwnedSyntheticSelfOneToManyNodeWithoutSourceProjection,
 }
 
 projection VersionedOwnedSourceProjection on VersionedOwnedSource
@@ -179,9 +193,9 @@ projection VersionedOwnedSourceProjection on VersionedOwnedSource
     systemTo: "VersionedOwnedSource systemTo",
     createdOn: "VersionedOwnedSource createdOn",
     value: "VersionedOwnedSource value",
-    detail: VersionedOwnedOneToOneTargetProjection,
-    items: VersionedOwnedOneToManyTargetProjection,
-    version: VersionedOwnedSourceVersionProjection,
+    detail: VersionedOwnedOneToOneTargetWithoutSourceProjection,
+    items: VersionedOwnedOneToManyTargetWithoutSourceProjection,
+    version: VersionedOwnedSourceVersionWithoutVersionedOwnedSourceProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -195,6 +209,16 @@ projection VersionedOwnedOneToOneTargetProjection on VersionedOwnedOneToOneTarge
     systemFrom: "VersionedOwnedOneToOneTarget systemFrom",
     systemTo: "VersionedOwnedOneToOneTarget systemTo",
     value: "VersionedOwnedOneToOneTarget value",
+    source: {
+        key: "VersionedOwnedSource key",
+    },
+}
+
+projection VersionedOwnedOneToOneTargetWithoutSourceProjection on VersionedOwnedOneToOneTarget
+{
+    systemFrom: "VersionedOwnedOneToOneTarget systemFrom",
+    systemTo: "VersionedOwnedOneToOneTarget systemTo",
+    value: "VersionedOwnedOneToOneTarget value",
 }
 
 projection VersionedOwnedOneToManyTargetProjection on VersionedOwnedOneToManyTarget
@@ -203,8 +227,21 @@ projection VersionedOwnedOneToManyTargetProjection on VersionedOwnedOneToManyTar
     systemFrom: "VersionedOwnedOneToManyTarget systemFrom",
     systemTo: "VersionedOwnedOneToManyTarget systemTo",
     value: "VersionedOwnedOneToManyTarget value",
-    grandchild: VersionedOwnedOneToOneGrandchildProjection,
-    grandchildren: VersionedOwnedOneToManyGrandchildProjection,
+    source: {
+        key: "VersionedOwnedSource key",
+    },
+    grandchild: VersionedOwnedOneToOneGrandchildWithoutItemProjection,
+    grandchildren: VersionedOwnedOneToManyGrandchildWithoutItemProjection,
+}
+
+projection VersionedOwnedOneToManyTargetWithoutSourceProjection on VersionedOwnedOneToManyTarget
+{
+    name: "VersionedOwnedOneToManyTarget name",
+    systemFrom: "VersionedOwnedOneToManyTarget systemFrom",
+    systemTo: "VersionedOwnedOneToManyTarget systemTo",
+    value: "VersionedOwnedOneToManyTarget value",
+    grandchild: VersionedOwnedOneToOneGrandchildWithoutItemProjection,
+    grandchildren: VersionedOwnedOneToManyGrandchildWithoutItemProjection,
 }
 
 projection VersionedOwnedOneToOneGrandchildProjection on VersionedOwnedOneToOneGrandchild
@@ -212,9 +249,36 @@ projection VersionedOwnedOneToOneGrandchildProjection on VersionedOwnedOneToOneG
     systemFrom: "VersionedOwnedOneToOneGrandchild systemFrom",
     systemTo: "VersionedOwnedOneToOneGrandchild systemTo",
     value: "VersionedOwnedOneToOneGrandchild value",
+    item: {
+        name: "VersionedOwnedOneToManyTarget name",
+        source: {
+            key: "VersionedOwnedSource key",
+        },
+    },
+}
+
+projection VersionedOwnedOneToOneGrandchildWithoutItemProjection on VersionedOwnedOneToOneGrandchild
+{
+    systemFrom: "VersionedOwnedOneToOneGrandchild systemFrom",
+    systemTo: "VersionedOwnedOneToOneGrandchild systemTo",
+    value: "VersionedOwnedOneToOneGrandchild value",
 }
 
 projection VersionedOwnedOneToManyGrandchildProjection on VersionedOwnedOneToManyGrandchild
+{
+    name: "VersionedOwnedOneToManyGrandchild name",
+    systemFrom: "VersionedOwnedOneToManyGrandchild systemFrom",
+    systemTo: "VersionedOwnedOneToManyGrandchild systemTo",
+    value: "VersionedOwnedOneToManyGrandchild value",
+    item: {
+        name: "VersionedOwnedOneToManyTarget name",
+        source: {
+            key: "VersionedOwnedSource key",
+        },
+    },
+}
+
+projection VersionedOwnedOneToManyGrandchildWithoutItemProjection on VersionedOwnedOneToManyGrandchild
 {
     name: "VersionedOwnedOneToManyGrandchild name",
     systemFrom: "VersionedOwnedOneToManyGrandchild systemFrom",
@@ -235,6 +299,11 @@ projection CompositeKeyReferenceTargetProjection on CompositeKeyReferenceTarget
     parent: {
         key: "CompositeKeyReferenceTargetParent key",
     },
+    mappings: {
+        source: {
+            key: "CompositeKeyReferenceSource key",
+        },
+    },
 }
 
 projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
@@ -243,14 +312,34 @@ projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
     value: "CompositeKeyReferenceSource value",
     target: {
         name: "CompositeKeyReferenceTarget name",
+        parent: {
+            key: "CompositeKeyReferenceTargetParent key",
+        },
     },
-    mappings: CompositeKeyReferenceMappingProjection,
+    mappings: CompositeKeyReferenceMappingWithoutSourceProjection,
 }
 
 projection CompositeKeyReferenceMappingProjection on CompositeKeyReferenceMapping
 {
-    systemFrom: "CompositeKeyReferenceMapping systemFrom",
-    systemTo: "CompositeKeyReferenceMapping systemTo",
+    source: {
+        key: "CompositeKeyReferenceSource key",
+    },
+    target: {
+        name: "CompositeKeyReferenceTarget name",
+        parent: {
+            key: "CompositeKeyReferenceTargetParent key",
+        },
+    },
+}
+
+projection CompositeKeyReferenceMappingWithoutSourceProjection on CompositeKeyReferenceMapping
+{
+    target: {
+        name: "CompositeKeyReferenceTarget name",
+        parent: {
+            key: "CompositeKeyReferenceTargetParent key",
+        },
+    },
 }
 
 projection FinalReferenceKeyCategoryProjection on FinalReferenceKeyCategory
@@ -263,10 +352,21 @@ projection FinalReferenceKeySourceProjection on FinalReferenceKeySource
 {
     key: "FinalReferenceKeySource key",
     value: "FinalReferenceKeySource value",
-    targets: FinalReferenceKeyTargetProjection,
+    targets: FinalReferenceKeyTargetWithoutSourceProjection,
 }
 
 projection FinalReferenceKeyTargetProjection on FinalReferenceKeyTarget
+{
+    value: "FinalReferenceKeyTarget value",
+    source: {
+        key: "FinalReferenceKeySource key",
+    },
+    category: {
+        key: "FinalReferenceKeyCategory key",
+    },
+}
+
+projection FinalReferenceKeyTargetWithoutSourceProjection on FinalReferenceKeyTarget
 {
     value: "FinalReferenceKeyTarget value",
     category: {
@@ -479,9 +579,36 @@ projection UserVersionProjection on UserVersion
     systemFrom: "UserVersion systemFrom",
     systemTo: "UserVersion systemTo",
     number: "UserVersion number",
+    user: {
+        userId: "User userId",
+    },
+}
+
+projection UserVersionWithoutUserProjection on UserVersion
+{
+    systemFrom: "UserVersion systemFrom",
+    systemTo: "UserVersion systemTo",
+    number: "UserVersion number",
 }
 
 projection PropertiesRequiredVersionProjection on PropertiesRequiredVersion
+{
+    systemFrom: "PropertiesRequiredVersion systemFrom",
+    systemTo: "PropertiesRequiredVersion systemTo",
+    createdOn: "PropertiesRequiredVersion createdOn",
+    number: "PropertiesRequiredVersion number",
+    propertiesRequired: {
+        propertiesRequiredId: "PropertiesRequired propertiesRequiredId",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection PropertiesRequiredVersionWithoutPropertiesRequiredProjection on PropertiesRequiredVersion
 {
     systemFrom: "PropertiesRequiredVersion systemFrom",
     systemTo: "PropertiesRequiredVersion systemTo",
@@ -501,6 +628,23 @@ projection PropertiesOptionalVersionProjection on PropertiesOptionalVersion
     systemTo: "PropertiesOptionalVersion systemTo",
     createdOn: "PropertiesOptionalVersion createdOn",
     number: "PropertiesOptionalVersion number",
+    propertiesOptional: {
+        propertiesOptionalId: "PropertiesOptional propertiesOptionalId",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection PropertiesOptionalVersionWithoutPropertiesOptionalProjection on PropertiesOptionalVersion
+{
+    systemFrom: "PropertiesOptionalVersion systemFrom",
+    systemTo: "PropertiesOptionalVersion systemTo",
+    createdOn: "PropertiesOptionalVersion createdOn",
+    number: "PropertiesOptionalVersion number",
     createdBy: {
         userId: "User userId",
     },
@@ -515,6 +659,30 @@ projection EveryTypeKeyPropertyVersionProjection on EveryTypeKeyPropertyVersion
     systemTo: "EveryTypeKeyPropertyVersion systemTo",
     createdOn: "EveryTypeKeyPropertyVersion createdOn",
     number: "EveryTypeKeyPropertyVersion number",
+    everyTypeKeyProperty: {
+        keyString: "EveryTypeKeyProperty keyString",
+        keyInteger: "EveryTypeKeyProperty keyInteger",
+        keyLong: "EveryTypeKeyProperty keyLong",
+        keyDouble: "EveryTypeKeyProperty keyDouble",
+        keyFloat: "EveryTypeKeyProperty keyFloat",
+        keyBoolean: "EveryTypeKeyProperty keyBoolean",
+        keyInstant: "EveryTypeKeyProperty keyInstant",
+        keyLocalDate: "EveryTypeKeyProperty keyLocalDate",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection EveryTypeKeyPropertyVersionWithoutEveryTypeKeyPropertyProjection on EveryTypeKeyPropertyVersion
+{
+    systemFrom: "EveryTypeKeyPropertyVersion systemFrom",
+    systemTo: "EveryTypeKeyPropertyVersion systemTo",
+    createdOn: "EveryTypeKeyPropertyVersion createdOn",
+    number: "EveryTypeKeyPropertyVersion number",
     createdBy: {
         userId: "User userId",
     },
@@ -524,6 +692,23 @@ projection EveryTypeKeyPropertyVersionProjection on EveryTypeKeyPropertyVersion
 }
 
 projection VersionedOwnedSourceVersionProjection on VersionedOwnedSourceVersion
+{
+    systemFrom: "VersionedOwnedSourceVersion systemFrom",
+    systemTo: "VersionedOwnedSourceVersion systemTo",
+    createdOn: "VersionedOwnedSourceVersion createdOn",
+    number: "VersionedOwnedSourceVersion number",
+    versionedOwnedSource: {
+        key: "VersionedOwnedSource key",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection VersionedOwnedSourceVersionWithoutVersionedOwnedSourceProjection on VersionedOwnedSourceVersion
 {
     systemFrom: "VersionedOwnedSourceVersion systemFrom",
     systemTo: "VersionedOwnedSourceVersion systemTo",
