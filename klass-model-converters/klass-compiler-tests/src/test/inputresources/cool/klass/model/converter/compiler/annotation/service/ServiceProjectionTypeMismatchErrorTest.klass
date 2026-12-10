@@ -23,3 +23,30 @@ service Class2Resource on Class2
             projection  : ExampleProjection;
         }
 }
+
+// A service on a superclass may not use a projection on one of its subclasses
+class AbstractSuperclass
+    abstract
+{
+    key: String key;
+}
+
+class ConcreteSubclass
+    extends AbstractSuperclass
+{
+    subclassString: String;
+}
+
+projection ConcreteSubclassProjection on ConcreteSubclass
+{
+}
+
+service AbstractSuperclassResource on AbstractSuperclass
+{
+    /superclass
+        GET
+        {
+            multiplicity: one;
+            projection  : ConcreteSubclassProjection;
+        }
+}
