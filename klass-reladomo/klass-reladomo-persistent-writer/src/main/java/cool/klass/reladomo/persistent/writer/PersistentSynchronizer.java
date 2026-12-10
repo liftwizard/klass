@@ -31,6 +31,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
 import cool.klass.deserializer.json.OperationMode;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -91,12 +92,26 @@ public abstract class PersistentSynchronizer
 	 * A new row is inserted by {@link #insertIfNew(Object, Klass)} once its own properties and the foreign keys it holds are written, after the rows it references and before the rows that reference it.
 	 */
 	protected boolean synchronizeInTransaction(
-		@Nonnull Klass klass,
+		@Nonnull Klass declaredClass,
 		@Nonnull Optional<AssociationEnd> pathHere,
-		Object persistentInstance,
+		Object declaredInstance,
 		@Nonnull ObjectNode incomingJson
 	)
 	{
+		// The json may name a subclass of the declared class, whose properties are stored with that subclass's object.
+		Klass klass = IncomingTypeResolver.resolve(declaredClass, incomingJson);
+		Object persistentInstance = this.dataStore.getInstanceAs(declaredInstance, declaredClass, klass);
+		if (persistentInstance == null)
+		{
+			String detailMessage = String.format(
+				"Expected %s to be an instance of %s. Should have been reported by %s.",
+				declaredInstance,
+				klass,
+				IncomingUpdateDataModelValidator.class.getCanonicalName()
+			);
+			throw new AssertionError(detailMessage);
+		}
+
 		var propertyMutationOccurred = false;
 		if (!this.isRestrictedFromWriting(klass))
 		{
@@ -397,7 +412,7 @@ public abstract class PersistentSynchronizer
 		MapIterable<DataTypeProperty, Object> keys
 	)
 	{
-		Klass resultType = associationEnd.getType();
+		Klass resultType = IncomingTypeResolver.resolve(associationEnd.getType(), incomingChildInstance);
 		Object newInstance = this.dataStore.instantiate(resultType, keys);
 		// Navigates from the child, whose end is always to-one, and sets the foreign key on whichever side holds it.
 		this.dataStore.setToOne(newInstance, resultType, associationEnd.getOpposite(), persistentParentInstance);

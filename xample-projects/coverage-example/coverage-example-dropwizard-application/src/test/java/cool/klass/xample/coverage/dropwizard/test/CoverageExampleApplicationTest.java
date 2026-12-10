@@ -490,8 +490,8 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation test-user")
 			.post(Entity.json(this.slurp(postTestName + ".json5")));
-		// TODO: A child of an abstract type cannot name its subclass, so the type and the subclass's properties are reported as unknown.
-		this.assertResponse(postTestName, Status.BAD_REQUEST, postResponse);
+		this.assertResponse(postTestName, Status.CREATED, postResponse);
+		this.assertUrlReturns("abstractPolymorphicChild.getAfterPost", "abstractPolymorphicChild");
 
 		var putTestName = "polymorphicOwner.put";
 		Response putResponse = client
@@ -500,8 +500,26 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation test-user")
 			.put(Entity.json(this.slurp(putTestName + ".json5")));
-		// TODO: Replacing fails the same way.
-		this.assertResponse(putTestName, Status.BAD_REQUEST, putResponse);
+		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertUrlReturns("abstractPolymorphicChild.getAfterPut", "abstractPolymorphicChild");
+
+		var postInvalidTypesTestName = "polymorphicOwner.postInvalidTypes";
+		Response postInvalidTypesResponse = client
+			.target("http://localhost:{port}/api/polymorphicOwner")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.post(Entity.json(this.slurp(postInvalidTypesTestName + ".json5")));
+		this.assertResponse(postInvalidTypesTestName, Status.BAD_REQUEST, postInvalidTypesResponse);
+
+		var putChangedTypeTestName = "polymorphicOwner.putChangedType";
+		Response putChangedTypeResponse = client
+			.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.put(Entity.json(this.slurp(putChangedTypeTestName + ".json5")));
+		this.assertResponse(putChangedTypeTestName, Status.BAD_REQUEST, putChangedTypeResponse);
 
 		Response deleteResponse = client
 			.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 2 ✌")
