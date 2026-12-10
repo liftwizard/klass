@@ -5,11 +5,6 @@
 		"inheritedOptionalString": null
 	},
 	{
-		"key": "AbstractInheritedProperties key 1 ☝",
-		"inheritedRequiredString": "put inherited required",
-		"inheritedOptionalString": null
-	},
-	{
 		"key": "AbstractInheritedProperties key 4 ✌",
 		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
 		"inheritedOptionalString": null
