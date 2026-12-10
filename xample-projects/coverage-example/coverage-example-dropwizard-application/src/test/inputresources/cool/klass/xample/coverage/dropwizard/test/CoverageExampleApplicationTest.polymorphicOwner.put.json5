@@ -1,0 +1,17 @@
+{
+	value: "put value",
+	children: [
+		{
+			__typename: "cool.klass.xample.coverage.PolymorphicFirstChild",
+			key: "AbstractPolymorphicChild key 1 ☝",
+			value: "put first child value",
+			firstValue: "put first value",
+		},
+		{
+			__typename: "cool.klass.xample.coverage.PolymorphicSecondChild",
+			key: "put second child key",
+			value: "put second child value",
+			secondValue: "put second value",
+		},
+	],
+}
