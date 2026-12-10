@@ -44,7 +44,7 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 
-public class BootstrapExpressionValueVisitor2
+public class BootstrapExpressionValueVisitor
 	implements ExpressionValueVisitor
 {
 	private final ImmutableMap<
@@ -66,7 +66,7 @@ public class BootstrapExpressionValueVisitor2
 	private final MutableList<FloatingPointLiteral> bootstrappedFloatingPointLiterals = Lists.mutable.empty();
 	private final MutableList<StringLiteral> bootstrappedStringLiterals = Lists.mutable.empty();
 
-	public BootstrapExpressionValueVisitor2(
+	public BootstrapExpressionValueVisitor(
 		ImmutableMap<ExpressionValue, klass.model.meta.domain.ExpressionValue> expressionValuesByExpressionValue
 	)
 	{
@@ -170,7 +170,7 @@ public class BootstrapExpressionValueVisitor2
 	@Override
 	public void visitParameterReference(@Nonnull ParameterReference parameterReference)
 	{
-		// Inserted by BootstrapExpressionValueVisitor3, after the parameters it refers to
+		// Inserted by BootstrapParameterExpressionValueVisitor, after the parameters it refers to
 	}
 
 	@Override
