@@ -731,7 +731,10 @@ class PersistentWriterValidatorTest
 		Object persistentInstance = persistentCreator.create(klass, keys, incomingInstance);
 
 		Projection projection = this.domainModel.getProjectionByName(projectionName);
-		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.serialize(persistentInstance, projection));
+		this.jsonMatchExtension.assertFileContents(
+			prefix + ".json",
+			this.serialize(persistentInstance, klass, projection)
+		);
 	}
 
 	@Nonnull
@@ -833,16 +836,20 @@ class PersistentWriterValidatorTest
 		assertThat(mutationOccurred).as(prefix).isEqualTo(expectedMutationOccurred);
 
 		Projection projection = this.domainModel.getProjectionByName(projectionName);
-		this.jsonMatchExtension.assertFileContents(prefix + ".json", this.serialize(persistentInstance, projection));
+		this.jsonMatchExtension.assertFileContents(
+			prefix + ".json",
+			this.serialize(persistentInstance, klass, projection)
+		);
 	}
 
-	private String serialize(Object persistentInstance, Projection projection)
+	private String serialize(Object persistentInstance, Klass klass, Projection projection)
 		throws IOException
 	{
 		var metadata = new KlassResponseMetadata(
 			Optional.empty(),
 			Optional.empty(),
 			Multiplicity.ONE_TO_ONE,
+			klass,
 			projection,
 			Instant.parse("1999-12-31T23:59:59.999Z"),
 			Optional.empty(),
