@@ -61,6 +61,9 @@ class CoverageExampleApplicationTest
 	private static final String INHERITED_PROPERTIES_FIRST_SUBCLASS_URL =
 		"http://localhost:{port}/api/inheritedPropertiesFirstSubclass/AbstractInheritedProperties key 1 ☝";
 
+	private static final String SUPERCLASS_ASSOCIATION_SOURCE_URL =
+		"http://localhost:{port}/api/superclassAssociationSource/AbstractSuperclassAssociationSource key 1 ☝";
+
 	private static final String SAMPLE_DATA_PACKAGE = "cool.klass.xample.coverage.";
 
 	@RegisterExtension
@@ -94,6 +97,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass");
 		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties");
+		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource");
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -167,6 +171,7 @@ class CoverageExampleApplicationTest
 			"temporalTargetUnownedNaturalManyToOneSource"
 		);
 		this.inheritedPropertiesFirstSubclassWrites();
+		this.superclassAssociationSourceWrites();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
@@ -602,6 +607,30 @@ class CoverageExampleApplicationTest
 		this.assertResponse("inheritedPropertiesFirstSubclass.delete", Status.OK, deleteResponse);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass");
 		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties");
+	}
+
+	private void superclassAssociationSourceWrites()
+	{
+		var postTestName = "superclassAssociationSource.post";
+		Client client = this.getClient(postTestName);
+		Response postResponse = client
+			.target("http://localhost:{port}/api/superclassAssociationSource")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.post(Entity.json(this.slurp(postTestName + ".json5")));
+		// TODO: Creating a subclass fails, because the association end its superclass declares is read from the subclass's Reladomo object.
+		this.assertResponse(postTestName, Status.BAD_REQUEST, postResponse);
+
+		Response putResponse = client
+			.target(SUPERCLASS_ASSOCIATION_SOURCE_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.put(Entity.json(this.slurp("superclassAssociationSource.put.json5")));
+		// TODO: Replacing a subclass fails for the same reason.
+		this.assertResponseStatus(putResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertUrlReturns("superclassAssociationSource.getAfterPut", "superclassAssociationSource");
 	}
 
 	private void patch(String testName, String path)

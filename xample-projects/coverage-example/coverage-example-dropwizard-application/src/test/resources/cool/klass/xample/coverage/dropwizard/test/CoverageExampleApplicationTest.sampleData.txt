@@ -5,6 +5,11 @@ key                                  , inheritedRequiredString                  
 "AbstractInheritedProperties key 3 ☝", "AbstractInheritedProperties inheritedRequiredString 3 ☝", "AbstractInheritedProperties inheritedOptionalString 3 ☝"
 "AbstractInheritedProperties key 4 ✌", "AbstractInheritedProperties inheritedRequiredString 4 ✌", null
 
+class cool.klass.xample.coverage.AbstractSuperclassAssociationSource
+key                                          , targetKey                            , value
+"AbstractSuperclassAssociationSource key 1 ☝", "SuperclassAssociationTarget key 1 ☝", "AbstractSuperclassAssociationSource value 1 ☝"
+"AbstractSuperclassAssociationSource key 2 ✌", "SuperclassAssociationTarget key 2 ✌", "AbstractSuperclassAssociationSource value 2 ✌"
+
 class cool.klass.xample.coverage.ClassOwningClassWithDerivedProperty
 key
 "ClassOwningClassWithDerivedProperty key 1 ☝"
@@ -214,6 +219,16 @@ class cool.klass.xample.coverage.SharedNaturalForeignKeyTwoSelf
 key                                     , sourceKey                               , status                                     , value
 "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                    , "SharedNaturalForeignKeyTwoSelf status 1 ☝", "SharedNaturalForeignKeyTwoSelf value 1 ☝"
 "SharedNaturalForeignKeyTwoSelf key 2 ✌", "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                       , "SharedNaturalForeignKeyTwoSelf value 2 ✌"
+
+class cool.klass.xample.coverage.SuperclassAssociationSource
+key                                          , subclassValue
+"AbstractSuperclassAssociationSource key 1 ☝", "SuperclassAssociationSource subclassValue 1 ☝"
+"AbstractSuperclassAssociationSource key 2 ✌", "SuperclassAssociationSource subclassValue 2 ✌"
+
+class cool.klass.xample.coverage.SuperclassAssociationTarget
+key                                  , value
+"SuperclassAssociationTarget key 1 ☝", "SuperclassAssociationTarget value 1 ☝"
+"SuperclassAssociationTarget key 2 ✌", "SuperclassAssociationTarget value 2 ✌"
 
 class cool.klass.xample.coverage.TemporalOwnedNaturalSelfOneToOneNode
 systemFrom             , systemTo, key                                           , sourceKey                                     , value
