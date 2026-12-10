@@ -501,6 +501,32 @@ projection InheritedPropertiesSecondSubclassProjection on InheritedPropertiesSec
     secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
 }
 
+projection SuperclassAssociationTargetProjection on SuperclassAssociationTarget
+{
+    key: "SuperclassAssociationTarget key",
+    value: "SuperclassAssociationTarget value",
+}
+
+projection AbstractSuperclassAssociationSourceProjection on AbstractSuperclassAssociationSource
+{
+    key: "AbstractSuperclassAssociationSource key",
+    value: "AbstractSuperclassAssociationSource value",
+    target: {
+        key: "SuperclassAssociationTarget key",
+    },
+    SuperclassAssociationSource.subclassValue: "SuperclassAssociationSource subclassValue",
+}
+
+projection SuperclassAssociationSourceProjection on SuperclassAssociationSource
+{
+    key: "AbstractSuperclassAssociationSource key",
+    value: "AbstractSuperclassAssociationSource value",
+    subclassValue: "SuperclassAssociationSource subclassValue",
+    target: {
+        key: "SuperclassAssociationTarget key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

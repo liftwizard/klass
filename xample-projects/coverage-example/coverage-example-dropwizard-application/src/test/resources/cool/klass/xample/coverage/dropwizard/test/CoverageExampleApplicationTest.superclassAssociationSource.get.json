@@ -1,0 +1,22 @@
+[
+	{
+		"key": "AbstractSuperclassAssociationSource key 2 ✌",
+		"value": "AbstractSuperclassAssociationSource value 2 ✌",
+		"target":
+		{
+			"key": "SuperclassAssociationTarget key 2 ✌",
+			"value": "SuperclassAssociationTarget value 2 ✌"
+		},
+		"subclassValue": "SuperclassAssociationSource subclassValue 2 ✌"
+	},
+	{
+		"key": "AbstractSuperclassAssociationSource key 1 ☝",
+		"value": "AbstractSuperclassAssociationSource value 1 ☝",
+		"target":
+		{
+			"key": "SuperclassAssociationTarget key 1 ☝",
+			"value": "SuperclassAssociationTarget value 1 ☝"
+		},
+		"subclassValue": "SuperclassAssociationSource subclassValue 1 ☝"
+	}
+]
