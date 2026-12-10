@@ -466,8 +466,7 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation test-user")
 			.post(Entity.json(this.slurp(postTestName + ".json5")));
-		// TODO: Creating a subclass fails, because the association end its superclass declares is read from the subclass's Reladomo object.
-		this.assertResponse(postTestName, Status.BAD_REQUEST, postResponse);
+		this.assertResponse(postTestName, Status.CREATED, postResponse);
 
 		Response putResponse = client
 			.target(SUPERCLASS_ASSOCIATION_SOURCE_URL)
@@ -475,8 +474,7 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation test-user")
 			.put(Entity.json(this.slurp("superclassAssociationSource.put.json5")));
-		// TODO: Replacing a subclass fails for the same reason.
-		this.assertResponseStatus(putResponse, Status.INTERNAL_SERVER_ERROR);
+		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
 		this.assertUrlReturns("superclassAssociationSource.getAfterPut", "superclassAssociationSource");
 	}
 
