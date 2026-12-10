@@ -1,0 +1,22 @@
+[
+	{
+		"key": "AbstractInheritedForeignKeySource key 2 ✌",
+		"value": "AbstractInheritedForeignKeySource value 2 ✌",
+		"subclassValue": "InheritedForeignKeySource subclassValue 2 ✌",
+		"target":
+		{
+			"key": "InheritedForeignKeyTarget key 2 ✌",
+			"value": "InheritedForeignKeyTarget value 2 ✌"
+		}
+	},
+	{
+		"key": "AbstractInheritedForeignKeySource key 1 ☝",
+		"value": "AbstractInheritedForeignKeySource value 1 ☝",
+		"subclassValue": "InheritedForeignKeySource subclassValue 1 ☝",
+		"target":
+		{
+			"key": "InheritedForeignKeyTarget key 1 ☝",
+			"value": "InheritedForeignKeyTarget value 1 ☝"
+		}
+	}
+]
