@@ -831,3 +831,21 @@ service SuperclassAssociationSourceResource on SuperclassAssociationSource
             projection  : SuperclassAssociationSourceProjection;
         }
 }
+
+service PolymorphicOwnerResource on PolymorphicOwner
+{
+    /polymorphicOwner/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : PolymorphicOwnerProjection;
+        }
+    /polymorphicOwner
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : PolymorphicOwnerProjection;
+        }
+}

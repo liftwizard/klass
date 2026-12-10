@@ -1492,3 +1492,97 @@ service SuperclassAssociationSourceResource on SuperclassAssociationSource
             criteria    : this.key == key;
         }
 }
+
+// An owned to-many association end whose type is an abstract class, so each child is one of its subclasses.
+class PolymorphicOwner
+{
+    key: String key;
+    value: String;
+}
+
+class AbstractPolymorphicChild
+    abstract
+{
+    key: String key;
+    ownerKey: String private;
+    value: String;
+}
+
+class PolymorphicFirstChild
+    extends AbstractPolymorphicChild
+{
+    firstValue: String;
+}
+
+class PolymorphicSecondChild
+    extends AbstractPolymorphicChild
+{
+    secondValue: String;
+}
+
+association PolymorphicOwnerHasChildren
+{
+    owner: PolymorphicOwner[1..1];
+    children: AbstractPolymorphicChild[0..*] owned;
+
+    relationship this.key == AbstractPolymorphicChild.ownerKey
+}
+
+projection PolymorphicOwnerProjection on PolymorphicOwner
+{
+    key     : "PolymorphicOwner key",
+    value   : "PolymorphicOwner value",
+    children:
+    {
+        key                               : "AbstractPolymorphicChild key",
+        value                             : "AbstractPolymorphicChild value",
+        PolymorphicFirstChild.firstValue  : "PolymorphicFirstChild firstValue",
+        PolymorphicSecondChild.secondValue: "PolymorphicSecondChild secondValue",
+    },
+}
+
+service PolymorphicOwnerResource on PolymorphicOwner
+{
+    /polymorphicOwner
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : PolymorphicOwnerProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : PolymorphicOwnerProjection;
+        }
+    /polymorphicOwner/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+projection AbstractPolymorphicChildProjection on AbstractPolymorphicChild
+{
+    key                               : "AbstractPolymorphicChild key",
+    value                             : "AbstractPolymorphicChild value",
+    PolymorphicFirstChild.firstValue  : "PolymorphicFirstChild firstValue",
+    PolymorphicSecondChild.secondValue: "PolymorphicSecondChild secondValue",
+}
+
+service AbstractPolymorphicChildResource on AbstractPolymorphicChild
+{
+    /abstractPolymorphicChild
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractPolymorphicChildProjection;
+        }
+}
