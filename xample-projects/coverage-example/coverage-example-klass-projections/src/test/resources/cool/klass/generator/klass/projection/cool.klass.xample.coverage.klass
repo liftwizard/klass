@@ -474,6 +474,33 @@ projection SharedKeySourceMoreDetailProjection on SharedKeySourceMoreDetail
     moreDetail: "SharedKeySourceMoreDetail moreDetail",
 }
 
+projection AbstractInheritedPropertiesProjection on AbstractInheritedProperties
+{
+    key: "AbstractInheritedProperties key",
+    inheritedRequiredString: "AbstractInheritedProperties inheritedRequiredString",
+    inheritedOptionalString: "AbstractInheritedProperties inheritedOptionalString",
+    InheritedPropertiesFirstSubclass.firstRequiredString: "InheritedPropertiesFirstSubclass firstRequiredString",
+    InheritedPropertiesFirstSubclass.firstOptionalString: "InheritedPropertiesFirstSubclass firstOptionalString",
+    InheritedPropertiesSecondSubclass.secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
+}
+
+projection InheritedPropertiesFirstSubclassProjection on InheritedPropertiesFirstSubclass
+{
+    key: "AbstractInheritedProperties key",
+    inheritedRequiredString: "AbstractInheritedProperties inheritedRequiredString",
+    inheritedOptionalString: "AbstractInheritedProperties inheritedOptionalString",
+    firstRequiredString: "InheritedPropertiesFirstSubclass firstRequiredString",
+    firstOptionalString: "InheritedPropertiesFirstSubclass firstOptionalString",
+}
+
+projection InheritedPropertiesSecondSubclassProjection on InheritedPropertiesSecondSubclass
+{
+    key: "AbstractInheritedProperties key",
+    inheritedRequiredString: "AbstractInheritedProperties inheritedRequiredString",
+    inheritedOptionalString: "AbstractInheritedProperties inheritedOptionalString",
+    secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

@@ -537,6 +537,13 @@ public class GraphQLQueryToOperationConverterTest
 					new FakeReladomoFinderDataFetcher<>(OwnedNaturalOneToManySourceFinder.getFinderInstance())
 				)
 		);
+		// The schema needs a type resolver for the abstract class's interface, but these queries never resolve one
+		builder.type("AbstractInheritedProperties", (typeWiring) ->
+			typeWiring.typeResolver((environment) ->
+			{
+				throw new AssertionError(environment.getField().getName());
+			})
+		);
 
 		return builder.build();
 	}

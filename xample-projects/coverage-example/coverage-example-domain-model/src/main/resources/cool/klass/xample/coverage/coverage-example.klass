@@ -1328,3 +1328,45 @@ service SharedKeySourceResource on SharedKeySource
             projection  : SharedKeySourceProjection;
         }
 }
+
+// An abstract class with two subclasses, where each subclass is stored as its own row joined to the superclass row.
+class AbstractInheritedProperties
+    abstract
+{
+    key: String key;
+    inheritedRequiredString: String;
+    inheritedOptionalString: String?;
+}
+
+class InheritedPropertiesFirstSubclass
+    extends AbstractInheritedProperties
+{
+    firstRequiredString: String;
+    firstOptionalString: String?;
+}
+
+class InheritedPropertiesSecondSubclass
+    extends AbstractInheritedProperties
+{
+    secondRequiredString: String;
+}
+
+projection InheritedPropertiesFirstSubclassProjection on InheritedPropertiesFirstSubclass
+{
+    key                    : "InheritedPropertiesFirstSubclass key",
+    inheritedRequiredString: "InheritedPropertiesFirstSubclass inheritedRequiredString",
+    inheritedOptionalString: "InheritedPropertiesFirstSubclass inheritedOptionalString",
+    firstRequiredString    : "InheritedPropertiesFirstSubclass firstRequiredString",
+    firstOptionalString    : "InheritedPropertiesFirstSubclass firstOptionalString",
+}
+
+service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubclass
+{
+    /inheritedPropertiesFirstSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedPropertiesFirstSubclassProjection;
+        }
+}

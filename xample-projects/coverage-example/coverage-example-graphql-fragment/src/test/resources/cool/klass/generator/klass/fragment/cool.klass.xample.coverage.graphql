@@ -574,6 +574,40 @@ fragment SharedKeySourceMoreDetailFragment on SharedKeySourceMoreDetail
 	moreDetail
 }
 
+fragment AbstractInheritedPropertiesFragment on AbstractInheritedProperties
+{
+	__typename
+	key
+	inheritedRequiredString
+	inheritedOptionalString
+	... on InheritedPropertiesFirstSubclass
+	{
+		firstRequiredString
+		firstOptionalString
+	}
+	... on InheritedPropertiesSecondSubclass
+	{
+		secondRequiredString
+	}
+}
+
+fragment InheritedPropertiesFirstSubclassFragment on InheritedPropertiesFirstSubclass
+{
+	key
+	inheritedRequiredString
+	inheritedOptionalString
+	firstRequiredString
+	firstOptionalString
+}
+
+fragment InheritedPropertiesSecondSubclassFragment on InheritedPropertiesSecondSubclass
+{
+	key
+	inheritedRequiredString
+	inheritedOptionalString
+	secondRequiredString
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
