@@ -190,6 +190,7 @@ public class AntlrParameterizedProperty
 		}
 
 		this.reportTypeNotFound(compilerAnnotationHolder);
+		// TODO: Report a parameterized property with the name of a property or association end declared on a superclass.
 	}
 
 	@Override
