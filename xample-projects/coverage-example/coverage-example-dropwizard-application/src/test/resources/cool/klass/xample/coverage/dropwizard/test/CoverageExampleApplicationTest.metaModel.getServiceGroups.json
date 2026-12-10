@@ -5120,5 +5120,50 @@
 				]
 			}
 		]
+	},
+	{
+		"name": "InheritedPropertiesSecondSubclassResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
+		{
+			"name": "InheritedPropertiesSecondSubclass"
+		},
+		"urls": [
+			{
+				"url": "/inheritedPropertiesSecondSubclass",
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "AbstractInheritedPropertiesProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "POST",
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "AbstractInheritedPropertiesProjection"
+						},
+						"queryCriteria": null,
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
 	}
 ]
