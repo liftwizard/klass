@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASS_COL[m ════════════════════════════════════════
+[31mError: Association ends 'Crate.boxs' and 'Crate.box' collide, because Reladomo generates the method 'getBoxs()' on 'CrateList' for both.[m
+
+At (PluralAssociationTest.klass:67:5)
+
+[39m 1║ [35mpackage [39mdummy
+[39m64║ [35massociation [39mCrateHasBoxs
+[39m65║ [36m{
+[39m67║     [39mboxs[36m: [39mBox[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m    ^^^^
+[39m68║ [36m}
+[m
+[36mLocation:  [mPluralAssociationTest.klass:67:5[m
+[36mFile:      [mPluralAssociationTest.klass[m
+[36mLine:      [m67[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

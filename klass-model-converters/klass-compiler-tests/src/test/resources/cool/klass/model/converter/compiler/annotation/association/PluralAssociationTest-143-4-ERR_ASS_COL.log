@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASS_COL[m ════════════════════════════════════════
+[31mError: Association ends 'Truck.mechanics' and 'Vehicle.mechanic' collide, because Reladomo generates the method 'getMechanics()' on 'TruckList' for both.[m
+
+At (PluralAssociationTest.klass:143:5)
+
+[39m  1║ [35mpackage [39mdummy
+[39m140║ [35massociation [39mTruckHasMechanics
+[39m141║ [36m{
+[39m143║     [39mmechanics[36m: [39mMechanic[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m    ^^^^^^^^^
+[39m144║ [36m}
+[m
+[36mLocation:  [mPluralAssociationTest.klass:143:5[m
+[36mFile:      [mPluralAssociationTest.klass[m
+[36mLine:      [m143[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
