@@ -452,6 +452,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		// TODO: ☑ Check for nullable key properties
+		// TODO: Report a data type property that overrides an inherited property with a different type.
+		// TODO: Report a data type property with the name of an association end or parameterized property declared on a superclass.
 	}
 
 	private void reportDuplicateValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

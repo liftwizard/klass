@@ -9,7 +9,7 @@ class AbstractSuperClass
 class ConcreteSubClass
     extends AbstractSuperClass
 {
-    // TODO: Reject bad overrides with a compiler error
+    // TODO: Reject an override that changes the type of an inherited property with a compiler error
     key: String key;
 }
 
@@ -39,7 +39,7 @@ association AbstractSourceHasTarget
     relationship this.superClassTargetKey == Target.key
 }
 
-// TODO: Reject an association end with the name of one declared on a superclass with a compiler error
+// An association end may not have the name of one declared on a superclass
 association ConcreteSourceHasTarget
 {
     concreteSources: ConcreteSource[0..*];

@@ -177,6 +177,7 @@ public class AntlrAssociationEnd
 		this.reportVersionEndUnowned(compilerAnnotationHolder);
 		this.reportNonVersionEnd(compilerAnnotationHolder);
 		this.reportNonUserAuditEnd(compilerAnnotationHolder);
+		this.reportInheritedName(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
@@ -283,6 +284,26 @@ public class AntlrAssociationEnd
 			classifier.getName()
 		);
 		compilerAnnotationHolder.add("ERR_DUP_END", message, modifier, severity);
+	}
+
+	private void reportInheritedName(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// TODO: Report an association end with the name of a data type property or parameterized property declared on a superclass.
+		this.getOwningClassifier()
+			.getSuperClass()
+			.map((superClass) -> superClass.getAssociationEndByName(this.getName()))
+			.filter((inheritedEnd) -> inheritedEnd != NOT_FOUND && inheritedEnd != AMBIGUOUS)
+			.ifPresent((inheritedEnd) ->
+			{
+				String message = String.format(
+					"Association end '%s.%s' has the same name as inherited association end '%s.%s'. Expected a different name.",
+					this.getOwningClassifier().getName(),
+					this.getName(),
+					inheritedEnd.getOwningClassifier().getName(),
+					inheritedEnd.getName()
+				);
+				compilerAnnotationHolder.add("ERR_OVR_END", message, this, this.nameContext);
+			});
 	}
 
 	private void reportPluralName(CompilerAnnotationHolder compilerAnnotationHolder)

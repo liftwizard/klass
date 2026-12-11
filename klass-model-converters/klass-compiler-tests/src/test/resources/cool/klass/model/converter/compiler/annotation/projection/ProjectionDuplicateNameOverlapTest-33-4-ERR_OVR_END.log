@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_OVR_END[m ════════════════════════════════════════
+[31mError: Association end 'Sub.children' has the same name as inherited association end 'Base.children'. Expected a different name.[m
+
+At (ProjectionDuplicateNameOverlapTest.klass:33:5)
+
+[39m 1║ [35mpackage [39mdummy
+[39m30║ [35massociation [39mSubHasChildren
+[39m31║ [36m{
+[39m33║     [39mchildren[36m: [39mTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m    ^^^^^^^^
+[39m36║ [36m}
+[m
+[36mLocation:  [mProjectionDuplicateNameOverlapTest.klass:33:5[m
+[36mFile:      [mProjectionDuplicateNameOverlapTest.klass[m
+[36mLine:      [m33[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
