@@ -1,0 +1,5 @@
+{
+	"code": 400,
+	"message": "Unable to process JSON",
+	"details": "class cool.klass.xample.coverage.SuperclassAssociationSource cannot be cast to class cool.klass.xample.coverage.AbstractSuperclassAssociationSource (cool.klass.xample.coverage.SuperclassAssociationSource and cool.klass.xample.coverage.AbstractSuperclassAssociationSource are in unnamed module of loader 'app')"
+}

@@ -608,6 +608,38 @@ fragment InheritedPropertiesSecondSubclassFragment on InheritedPropertiesSecondS
 	secondRequiredString
 }
 
+fragment SuperclassAssociationTargetFragment on SuperclassAssociationTarget
+{
+	key
+	value
+}
+
+fragment AbstractSuperclassAssociationSourceFragment on AbstractSuperclassAssociationSource
+{
+	__typename
+	key
+	value
+	target
+	{
+		key
+	}
+	... on SuperclassAssociationSource
+	{
+		subclassValue
+	}
+}
+
+fragment SuperclassAssociationSourceFragment on SuperclassAssociationSource
+{
+	key
+	value
+	subclassValue
+	target
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
