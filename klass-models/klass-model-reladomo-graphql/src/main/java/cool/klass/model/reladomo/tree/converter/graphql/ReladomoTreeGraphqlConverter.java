@@ -80,7 +80,8 @@ public final class ReladomoTreeGraphqlConverter
 
 		if (childrenFields.isEmpty())
 		{
-			if (name.equals("__typename"))
+			// Both type names are answered by GraphQL from the resolved type, without reading the data store
+			if (name.equals("__typename") || name.equals("_klassTypeName"))
 			{
 				return;
 			}

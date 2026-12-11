@@ -1,12 +1,14 @@
 fragment ExpressionValueFragment on ExpressionValue
 {
 	__typename
+	_klassTypeName
 	id
 	... on ParameterReference
 	{
 		parameter
 		{
 			__typename
+			_klassTypeName
 			id
 		}
 	}
@@ -23,6 +25,7 @@ fragment ExpressionValueFragment on ExpressionValue
 		dataTypeProperty
 		{
 			__typename
+			_klassTypeName
 			name
 		}
 	}
