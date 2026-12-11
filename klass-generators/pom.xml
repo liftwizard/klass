@@ -39,6 +39,7 @@
         <module>klass-generator-klass-html</module>
         <module>klass-generator-klass-projection</module>
         <module>klass-generator-klass-service</module>
+        <module>klass-generator-legend-pure</module>
         <module>klass-generator-liquibase-schema</module>
         <module>klass-generator-meta-constants</module>
         <module>klass-generator-package-abstract</module>
