@@ -1,5 +1,17 @@
-{
-	"code": 400,
-	"message": "Unable to process JSON",
-	"details": "class cool.klass.xample.coverage.InheritedPropertiesSecondSubclass cannot be cast to class cool.klass.xample.coverage.AbstractInheritedProperties (cool.klass.xample.coverage.InheritedPropertiesSecondSubclass and cool.klass.xample.coverage.AbstractInheritedProperties are in unnamed module of loader 'app')"
-}
+[
+	{
+		"key": "AbstractInheritedProperties key 4 ✌",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
+		"inheritedOptionalString": null
+	},
+	{
+		"key": "AbstractInheritedProperties key 3 ☝",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝",
+		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 3 ☝"
+	},
+	{
+		"key": "posted second key",
+		"inheritedRequiredString": "posted inherited required",
+		"inheritedOptionalString": "posted inherited optional"
+	}
+]

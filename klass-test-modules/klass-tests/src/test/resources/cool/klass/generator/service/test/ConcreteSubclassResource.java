@@ -62,7 +62,7 @@ public class ConcreteSubclassResource
     @Path("/concreteSubclass")
     @Produces(MediaType.APPLICATION_JSON)
     @JsonView(AbstractSuperclassProjection_JsonView.class)
-    public List<ConcreteSubclass> method0()
+    public List<cool.klass.generator.service.test.superclass.AbstractSuperclass> method0()
     {
         // ConcreteSubclass
 
@@ -72,7 +72,7 @@ public class ConcreteSubclassResource
         // Deep fetch using projection AbstractSuperclassProjection
         result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass());
 
-        return result;
+        return result.asEcList().collect((each) -> each.getAbstractSuperclassSuperClass());
     }
 
     @Timed
@@ -81,7 +81,7 @@ public class ConcreteSubclassResource
     @Path("/concreteSubclass/{key}")
     @Produces(MediaType.APPLICATION_JSON)
     @JsonView(AbstractSuperclassProjection_JsonView.class)
-    public ConcreteSubclass method1(@PathParam("key") String key)
+    public cool.klass.generator.service.test.superclass.AbstractSuperclass method1(@PathParam("key") String key)
     {
         // ConcreteSubclass
 
@@ -95,6 +95,6 @@ public class ConcreteSubclassResource
         {
             throw new ClientErrorException("Url valid, data not found.", Status.GONE);
         }
-        return Iterate.getOnly(result);
+        return Iterate.getOnly(result).getAbstractSuperclassSuperClass();
     }
 }
