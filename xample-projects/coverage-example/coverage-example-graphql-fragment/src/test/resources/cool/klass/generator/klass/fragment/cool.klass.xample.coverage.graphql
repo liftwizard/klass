@@ -608,6 +608,28 @@ fragment InheritedPropertiesSecondSubclassFragment on InheritedPropertiesSecondS
 	secondRequiredString
 }
 
+fragment AbstractInheritedTemporalFragment on AbstractInheritedTemporal
+{
+	__typename
+	key
+	systemFrom
+	systemTo
+	value
+	... on InheritedTemporalSubclass
+	{
+		subclassValue
+	}
+}
+
+fragment InheritedTemporalSubclassFragment on InheritedTemporalSubclass
+{
+	key
+	systemFrom
+	systemTo
+	value
+	subclassValue
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

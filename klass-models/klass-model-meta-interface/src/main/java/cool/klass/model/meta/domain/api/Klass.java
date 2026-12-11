@@ -201,6 +201,7 @@ public interface Klass
 	/**
 	 * Returns the properties that are stored with this class, rather than with its superclass.
 	 * Each class in a hierarchy is stored separately and joined on its keys, so a subclass stores the keys and the properties it declares.
+	 * It also stores the inherited temporal properties, because each class in a temporal hierarchy is milestoned separately.
 	 * A derived property is computed and a temporal range is synthetic, so neither is stored.
 	 */
 	@Nonnull
@@ -214,7 +215,7 @@ public interface Klass
 		return this.getDataTypeProperties()
 			.reject(DataTypeProperty::isDerived)
 			.reject(DataTypeProperty::isTemporalRange)
-			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()));
+			.select((each) -> each.isKey() || each.isTemporal() || !superClassPropertyNames.contains(each.getName()));
 	}
 
 	boolean isUser();
