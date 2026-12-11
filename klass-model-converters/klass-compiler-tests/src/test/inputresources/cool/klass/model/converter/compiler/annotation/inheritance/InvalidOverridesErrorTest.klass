@@ -12,3 +12,38 @@ class ConcreteSubClass
     // TODO: Reject bad overrides with a compiler error
     key: String key;
 }
+
+class Target
+{
+    key: Long key;
+}
+
+class AbstractSource
+    abstract
+{
+    key: Long key;
+    superClassTargetKey: Long private;
+}
+
+class ConcreteSource
+    extends AbstractSource
+{
+    subClassTargetKey: Long private;
+}
+
+association AbstractSourceHasTarget
+{
+    abstractSources: AbstractSource[0..*];
+    target: Target[1..1];
+
+    relationship this.superClassTargetKey == Target.key
+}
+
+// TODO: Reject an association end with the name of one declared on a superclass with a compiler error
+association ConcreteSourceHasTarget
+{
+    concreteSources: ConcreteSource[0..*];
+    target: Target[1..1];
+
+    relationship this.subClassTargetKey == Target.key
+}
