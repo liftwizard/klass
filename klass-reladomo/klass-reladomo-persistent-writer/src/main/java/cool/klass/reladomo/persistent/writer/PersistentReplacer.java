@@ -79,7 +79,7 @@ public class PersistentReplacer
 	}
 
 	@Override
-	protected boolean handleToOneOutsideProjection(
+	protected boolean handleToOneOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
 		@Nonnull ObjectNode incomingParentNode,

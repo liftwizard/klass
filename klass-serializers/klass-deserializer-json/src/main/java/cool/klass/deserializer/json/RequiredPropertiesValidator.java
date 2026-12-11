@@ -43,8 +43,6 @@ import org.eclipse.collections.api.list.MutableList;
  * Neither validator needs the other to run first.
  * A caller runs both into the same list of errors, so that one response has the complete list.
  */
-// TODO 2024-10-20: Rename "*OutsideProjection()" methods to "*OutsideComposite"
-// TODO 2024-10-20: Rename isInProjection to isInComposite
 public class RequiredPropertiesValidator
 {
 	@Nonnull
@@ -63,7 +61,7 @@ public class RequiredPropertiesValidator
 	protected final Optional<AssociationEnd> pathHere;
 
 	protected final boolean isRoot;
-	protected final boolean isInProjection;
+	protected final boolean isInComposite;
 
 	public RequiredPropertiesValidator(
 		@Nonnull ContextStack contextStack,
@@ -72,7 +70,7 @@ public class RequiredPropertiesValidator
 		@Nonnull OperationMode operationMode,
 		@Nonnull Optional<AssociationEnd> pathHere,
 		boolean isRoot,
-		boolean isInProjection
+		boolean isInComposite
 	)
 	{
 		this.contextStack = Objects.requireNonNull(contextStack);
@@ -81,7 +79,7 @@ public class RequiredPropertiesValidator
 		this.operationMode = Objects.requireNonNull(operationMode);
 		this.pathHere = Objects.requireNonNull(pathHere);
 		this.isRoot = isRoot;
-		this.isInProjection = isInProjection;
+		this.isInComposite = isInComposite;
 	}
 
 	public static void validate(
@@ -165,9 +163,9 @@ public class RequiredPropertiesValidator
 		{
 			this.handleIfPresent(dataTypeProperty, "temporal range", Severity.ERROR);
 		}
-		else if (dataTypeProperty.getType() == PrimitiveType.TEMPORAL_INSTANT && this.isInProjection)
+		else if (dataTypeProperty.getType() == PrimitiveType.TEMPORAL_INSTANT && this.isInComposite)
 		{
-			if (this.operationMode == OperationMode.CREATE && this.isInProjection)
+			if (this.operationMode == OperationMode.CREATE && this.isInComposite)
 			{
 				this.handleIfPresent(dataTypeProperty, "temporal", Severity.WARNING);
 			}
@@ -290,18 +288,18 @@ public class RequiredPropertiesValidator
 
 	private void handleCreatedOnProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		if (this.isInProjection && this.operationMode == OperationMode.CREATE)
+		if (this.isInComposite && this.operationMode == OperationMode.CREATE)
 		{
 			this.handleIfPresent(dataTypeProperty, "audit", Severity.WARNING);
 		}
 		else if (
-			this.isInProjection &&
+			this.isInComposite &&
 			(this.operationMode == OperationMode.REPLACE || this.operationMode == OperationMode.PATCH)
 		)
 		{
 			// Validate in Incoming(Create|Update)DataModelValidator
 		}
-		else if (!this.isInProjection)
+		else if (!this.isInComposite)
 		{
 			// Validate in Incoming(Create|Update)DataModelValidator
 		}
@@ -384,7 +382,7 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		if (!this.isInProjection)
+		if (!this.isInComposite)
 		{
 			this.handleIfPresent(property, "outside projection", Severity.WARNING);
 			return;
@@ -469,7 +467,7 @@ public class RequiredPropertiesValidator
 		}
 		else
 		{
-			this.handleAssociationEndOutsideProjection(associationEnd);
+			this.handleAssociationEndOutsideComposite(associationEnd);
 		}
 	}
 
@@ -507,7 +505,7 @@ public class RequiredPropertiesValidator
 		}
 	}
 
-	protected void handleAssociationEndOutsideProjection(AssociationEnd associationEnd)
+	protected void handleAssociationEndOutsideComposite(AssociationEnd associationEnd)
 	{
 		Multiplicity multiplicity = associationEnd.getMultiplicity();
 
@@ -569,15 +567,15 @@ public class RequiredPropertiesValidator
 
 		if (multiplicity.isToOne())
 		{
-			this.handleToOneOutsideProjection(associationEnd, jsonNode);
+			this.handleToOneOutsideComposite(associationEnd, jsonNode);
 		}
 		else
 		{
-			this.handleToManyOutsideProjection(associationEnd, jsonNode);
+			this.handleToManyOutsideComposite(associationEnd, jsonNode);
 		}
 	}
 
-	protected void handleToOneOutsideProjection(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
+	protected void handleToOneOutsideComposite(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
 	{
 		if (associationEnd.isOwned())
 		{
@@ -637,7 +635,7 @@ public class RequiredPropertiesValidator
 		});
 	}
 
-	protected void handleToManyOutsideProjection(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
+	protected void handleToManyOutsideComposite(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
 	{
 		if (associationEnd.isOwned())
 		{
@@ -835,7 +833,7 @@ public class RequiredPropertiesValidator
 						nextMode,
 						Optional.of(associationEnd),
 						false,
-						this.isInProjection && associationEnd.isOwned()
+						this.isInComposite && associationEnd.isOwned()
 					);
 					validator.validate();
 				}
@@ -871,7 +869,7 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		this.handleAssociationEndOutsideProjection(associationEnd);
+		this.handleAssociationEndOutsideComposite(associationEnd);
 	}
 
 	protected void handlePlainAssociationEnd(
@@ -887,7 +885,7 @@ public class RequiredPropertiesValidator
 			nextMode,
 			Optional.of(associationEnd),
 			false,
-			this.isInProjection && associationEnd.isOwned()
+			this.isInComposite && associationEnd.isOwned()
 		);
 		validator.validate();
 	}

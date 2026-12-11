@@ -354,7 +354,7 @@ public class IncomingCreateDataModelValidator
 		}
 		else
 		{
-			this.handleOutsideProjectionReferenceProperty(associationEnd);
+			this.handleOutsideCompositeReferenceProperty(associationEnd);
 		}
 	}
 
@@ -461,18 +461,18 @@ public class IncomingCreateDataModelValidator
 		}
 	}
 
-	private void handleOutsideProjectionReferenceProperty(@Nonnull AssociationEnd associationEnd)
+	private void handleOutsideCompositeReferenceProperty(@Nonnull AssociationEnd associationEnd)
 	{
 		Multiplicity multiplicity = associationEnd.getMultiplicity();
 		JsonNode childJsonNode = this.objectNode.path(associationEnd.getName());
 
 		if (multiplicity.isToOne())
 		{
-			this.handleToOneOutsideProjection(associationEnd, childJsonNode, this.objectNode);
+			this.handleToOneOutsideComposite(associationEnd, childJsonNode, this.objectNode);
 		}
 		else
 		{
-			this.handleToManyOutsideProjection(associationEnd, childJsonNode, this.objectNode);
+			this.handleToManyOutsideComposite(associationEnd, childJsonNode, this.objectNode);
 		}
 	}
 
@@ -495,16 +495,16 @@ public class IncomingCreateDataModelValidator
 		return this.pathHere.equals(Optional.of(associationEnd.getOpposite()));
 	}
 
-	protected void handleToOneOutsideProjection(
+	protected void handleToOneOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode childJsonNode,
 		@Nonnull ObjectNode parentJsonNode
 	)
 	{
-		this.handleReferenceOutsideProjection(associationEnd, childJsonNode, parentJsonNode, Optional.empty());
+		this.handleReferenceOutsideComposite(associationEnd, childJsonNode, parentJsonNode, Optional.empty());
 	}
 
-	private void handleReferenceOutsideProjection(
+	private void handleReferenceOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode childJsonNode,
 		@Nonnull ObjectNode parentJsonNode,
@@ -603,7 +603,7 @@ public class IncomingCreateDataModelValidator
 		return this.dataStore.findByKey(associationEnd.getType(), keys);
 	}
 
-	private void handleToManyOutsideProjection(
+	private void handleToManyOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode childrenJsonNodes,
 		@Nonnull ObjectNode parentJsonNode
@@ -622,7 +622,7 @@ public class IncomingCreateDataModelValidator
 
 		for (var index = 0; index < childrenArrayNode.size(); index++)
 		{
-			this.handleReferenceOutsideProjection(
+			this.handleReferenceOutsideComposite(
 				associationEnd,
 				childrenArrayNode.path(index),
 				parentJsonNode,
