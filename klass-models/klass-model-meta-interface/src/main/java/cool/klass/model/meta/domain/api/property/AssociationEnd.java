@@ -63,10 +63,15 @@ public interface AssociationEnd
 	{
 		return this.getType()
 			.getKeyProperties()
-			.anySatisfy(
-				(keyProperty) ->
-					!keyProperty.isForeignKeyWithOpposite() && !keyProperty.isForeignKeyMatchingKeyOnPath(this)
-			);
+			.anySatisfy((keyProperty) -> !keyProperty.isForeignKeyWithOpposite() && !this.hasForeignKey(keyProperty));
+	}
+
+	/**
+	 * Returns whether the given property of this end's type is a foreign key back to the class that owns this end.
+	 */
+	default boolean hasForeignKey(@Nonnull DataTypeProperty dataTypeProperty)
+	{
+		return dataTypeProperty.getKeysMatchingThisForeignKey().containsKey(this.getOpposite());
 	}
 
 	default boolean isVersioned()

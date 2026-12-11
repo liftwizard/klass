@@ -802,7 +802,7 @@ public class ReladomoDataStore
 		ImmutableList<DataTypeProperty> targetForeignKeys = associationEnd
 			.getType()
 			.getDataTypeProperties()
-			.selectWith(DataTypeProperty::isForeignKeyThrough, oppositeAssociationEnd);
+			.select(associationEnd::hasForeignKey);
 		if (targetForeignKeys.isEmpty())
 		{
 			return mutationOccurred;
