@@ -1,0 +1,39 @@
+package cool.klass.generator.service.test.superclass
+
+// A service on a subclass whose projection is on its abstract superclass
+class AbstractSuperclass
+    abstract
+{
+    key: String key;
+    superclassString: String;
+}
+
+class ConcreteSubclass
+    extends AbstractSuperclass
+{
+    subclassString: String;
+}
+
+projection AbstractSuperclassProjection on AbstractSuperclass
+{
+    key             : "AbstractSuperclass key",
+    superclassString: "AbstractSuperclass superclassString",
+}
+
+service ConcreteSubclassResource on ConcreteSubclass
+{
+    /concreteSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSuperclassProjection;
+        }
+    /concreteSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractSuperclassProjection;
+        }
+}
