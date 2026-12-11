@@ -1,0 +1,269 @@
+class cool.klass.xample.coverage.ClassOwningClassWithDerivedProperty
+key
+"ClassOwningClassWithDerivedProperty key 1 ☝"
+"ClassOwningClassWithDerivedProperty key 2 ✌"
+
+class cool.klass.xample.coverage.ClassWithDerivedProperty
+key                               , classOwningClassWithDerivedPropertyKey
+"ClassWithDerivedProperty key 1 ☝", "ClassOwningClassWithDerivedProperty key 1 ☝"
+"ClassWithDerivedProperty key 2 ✌", "ClassOwningClassWithDerivedProperty key 2 ✌"
+
+class cool.klass.xample.coverage.CompositeKeyReferenceMapping
+systemFrom             , systemTo, sourceKey                            , targetParentKey                            , targetName
+"1999-12-31 23:59:00.0", null    , "CompositeKeyReferenceSource key 1 ☝", "CompositeKeyReferenceTargetParent key 1 ☝", "CompositeKeyReferenceTarget name 1 ☝"
+"1999-12-31 23:59:00.0", null    , "CompositeKeyReferenceSource key 2 ✌", "CompositeKeyReferenceTargetParent key 2 ✌", "CompositeKeyReferenceTarget name 2 ✌"
+
+class cool.klass.xample.coverage.CompositeKeyReferenceSource
+key                                  , targetParentKey                            , targetName                            , value
+"CompositeKeyReferenceSource key 1 ☝", "CompositeKeyReferenceTargetParent key 1 ☝", "CompositeKeyReferenceTarget name 1 ☝", "CompositeKeyReferenceSource value 1 ☝"
+"CompositeKeyReferenceSource key 2 ✌", null                                       , null                                  , "CompositeKeyReferenceSource value 2 ✌"
+
+class cool.klass.xample.coverage.CompositeKeyReferenceTarget
+parentKey                                  , name                                  , value
+"CompositeKeyReferenceTargetParent key 1 ☝", "CompositeKeyReferenceTarget name 1 ☝", "CompositeKeyReferenceTarget value 1 ☝"
+"CompositeKeyReferenceTargetParent key 2 ✌", "CompositeKeyReferenceTarget name 2 ✌", "CompositeKeyReferenceTarget value 2 ✌"
+
+class cool.klass.xample.coverage.CompositeKeyReferenceTargetParent
+key                                        , value
+"CompositeKeyReferenceTargetParent key 1 ☝", "CompositeKeyReferenceTargetParent value 1 ☝"
+"CompositeKeyReferenceTargetParent key 2 ✌", "CompositeKeyReferenceTargetParent value 2 ✌"
+
+class cool.klass.xample.coverage.EdgePointFilteredTarget
+systemFrom             , systemTo, key                              , sourceKey               , value
+"1999-12-31 23:59:00.0", null    , "EdgePointFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "EdgePointFilteredTarget value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "EdgePointFilteredTarget key 2 ✌", "FilteredSource key 2 ✌", "EdgePointFilteredTarget value 2 ✌"
+
+class cool.klass.xample.coverage.EveryTypeForeignKeyProperty
+systemFrom             , systemTo, id, foreignKeyString                    , foreignKeyInteger, foreignKeyLong, foreignKeyDouble, foreignKeyFloat, foreignKeyBoolean, foreignKeyInstant      , foreignKeyLocalDate, data
+"1999-12-31 23:59:00.0", null    ,  1, "EveryTypeKeyProperty keyString 1 ☝",                 1,              1,     1.0123456789,       1.0123457,              true, "1999-12-31 23:59:00.0", "1999-12-31"       , "EveryTypeForeignKeyProperty data 1 ☝"
+"1999-12-31 23:59:00.0", null    ,  2, "EveryTypeKeyProperty keyString 2 ✌",                 2,              2,     2.0123456789,       2.0123456,             false, "2000-01-01 00:00:00.0", "2000-01-01"       , "EveryTypeForeignKeyProperty data 2 ✌"
+
+class cool.klass.xample.coverage.EveryTypeKeyProperty
+systemFrom             , systemTo, keyString                           , keyInteger, keyLong, keyDouble   , keyFloat , keyBoolean, keyInstant             , keyLocalDate, createdById    , createdOn              , lastUpdatedById
+"1999-12-31 23:59:00.0", null    , "EveryTypeKeyProperty keyString 1 ☝",          1,       1, 1.0123456789, 1.0123457,       true, "1999-12-31 23:59:00.0", "1999-12-31", "User userId 1", "1999-12-31 23:59:00.0", "User userId 1"
+"1999-12-31 23:59:00.0", null    , "EveryTypeKeyProperty keyString 2 ✌",          2,       2, 2.0123456789, 2.0123456,      false, "2000-01-01 00:00:00.0", "2000-01-01", "User userId 2", "2000-01-01 00:00:00.0", "User userId 2"
+
+class cool.klass.xample.coverage.EveryTypeKeyPropertyVersion
+systemFrom             , systemTo, keyString                           , keyInteger, keyLong, keyDouble   , keyFloat , keyBoolean, keyInstant             , keyLocalDate, createdById    , createdOn              , lastUpdatedById, number
+"1999-12-31 23:59:00.0", null    , "EveryTypeKeyProperty keyString 1 ☝",          1,       1, 1.0123456789, 1.0123457,       true, "1999-12-31 23:59:00.0", "1999-12-31", "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
+"1999-12-31 23:59:00.0", null    , "EveryTypeKeyProperty keyString 2 ✌",          2,       2, 2.0123456789, 2.0123456,      false, "2000-01-01 00:00:00.0", "2000-01-01", "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
+
+class cool.klass.xample.coverage.FilteredSource
+systemFrom             , systemTo, key                     , value
+"1999-12-31 23:59:00.0", null    , "FilteredSource key 1 ☝", "FilteredSource value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "FilteredSource key 2 ✌", "FilteredSource value 2 ✌"
+
+class cool.klass.xample.coverage.FinalProperties
+id, data
+ 1, "FinalProperties data 1 ☝"
+ 2, "FinalProperties data 2 ✌"
+
+class cool.klass.xample.coverage.FinalReferenceKeyCategory
+key                                , value
+"FinalReferenceKeyCategory key 1 ☝", "FinalReferenceKeyCategory value 1 ☝"
+"FinalReferenceKeyCategory key 2 ✌", "FinalReferenceKeyCategory value 2 ✌"
+
+class cool.klass.xample.coverage.FinalReferenceKeySource
+key                              , value
+"FinalReferenceKeySource key 1 ☝", "FinalReferenceKeySource value 1 ☝"
+"FinalReferenceKeySource key 2 ✌", "FinalReferenceKeySource value 2 ✌"
+
+class cool.klass.xample.coverage.FinalReferenceKeyTarget
+sourceKey                        , categoryKey                        , value
+"FinalReferenceKeySource key 1 ☝", "FinalReferenceKeyCategory key 1 ☝", "FinalReferenceKeyTarget value 1 ☝"
+"FinalReferenceKeySource key 2 ✌", "FinalReferenceKeyCategory key 2 ✌", "FinalReferenceKeyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.OrFilteredTarget
+systemFrom             , systemTo, key                       , sourceKey               , status
+"1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "OrFilteredTarget status 1 ☝"
+"1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 2 ✌", "FilteredSource key 2 ✌", null
+
+class cool.klass.xample.coverage.OwnedNaturalOneToManySource
+key                                  , value
+"OwnedNaturalOneToManySource key 1 ☝", "OwnedNaturalOneToManySource value 1 ☝"
+"OwnedNaturalOneToManySource key 2 ✌", "OwnedNaturalOneToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedNaturalOneToManyTarget
+key                                  , sourceKey                            , value
+"OwnedNaturalOneToManyTarget key 1 ☝", "OwnedNaturalOneToManySource key 1 ☝", "OwnedNaturalOneToManyTarget value 1 ☝"
+"OwnedNaturalOneToManyTarget key 2 ✌", "OwnedNaturalOneToManySource key 2 ✌", "OwnedNaturalOneToManyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedNaturalOneToOneSource
+key                                 , value
+"OwnedNaturalOneToOneSource key 1 ☝", "OwnedNaturalOneToOneSource value 1 ☝"
+"OwnedNaturalOneToOneSource key 2 ✌", "OwnedNaturalOneToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedNaturalOneToOneTarget
+key                                 , sourceKey                           , value
+"OwnedNaturalOneToOneTarget key 1 ☝", "OwnedNaturalOneToOneSource key 1 ☝", "OwnedNaturalOneToOneTarget value 1 ☝"
+"OwnedNaturalOneToOneTarget key 2 ✌", "OwnedNaturalOneToOneSource key 2 ✌", "OwnedNaturalOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedNaturalSelfOneToManyNode
+key                                    , sourceKey, value
+"OwnedNaturalSelfOneToManyNode key 1 ☝", null     , "OwnedNaturalSelfOneToManyNode value 1 ☝"
+"OwnedNaturalSelfOneToManyNode key 2 ✌", null     , "OwnedNaturalSelfOneToManyNode value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedSyntheticOneToManySource
+id, value
+ 1, "OwnedSyntheticOneToManySource value 1 ☝"
+ 2, "OwnedSyntheticOneToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedSyntheticOneToManyTarget
+id, sourceId, value
+ 1,        1, "OwnedSyntheticOneToManyTarget value 1 ☝"
+ 2,        2, "OwnedSyntheticOneToManyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedSyntheticOneToOneSource
+id, value
+ 1, "OwnedSyntheticOneToOneSource value 1 ☝"
+ 2, "OwnedSyntheticOneToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedSyntheticOneToOneTarget
+id, sourceId, value
+ 1,        1, "OwnedSyntheticOneToOneTarget value 1 ☝"
+ 2,        2, "OwnedSyntheticOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.OwnedSyntheticSelfOneToManyNode
+id, sourceId, value
+ 1,     null, "OwnedSyntheticSelfOneToManyNode value 1 ☝"
+ 2,     null, "OwnedSyntheticSelfOneToManyNode value 2 ✌"
+
+class cool.klass.xample.coverage.PropertiesOptional
+systemFrom             , systemTo, propertiesOptionalId, createdById    , createdOn              , lastUpdatedById, optionalString                         , optionalInteger, optionalLong, optionalDouble, optionalFloat, optionalBoolean, optionalInstant        , optionalLocalDate
+"1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1", "PropertiesOptional optionalString 1 ☝",               1, 100000000000,   1.0123456789,     1.0123457,            true, "1999-12-31 23:59:00.0", "1999-12-31"
+"1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2", null                                   ,            null,         null,           null,          null,            null, null                   , null
+
+class cool.klass.xample.coverage.PropertiesOptionalVersion
+systemFrom             , systemTo, propertiesOptionalId, createdById    , createdOn              , lastUpdatedById, number
+"1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
+"1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
+
+class cool.klass.xample.coverage.PropertiesRequired
+systemFrom             , systemTo, propertiesRequiredId, createdById    , createdOn              , lastUpdatedById, requiredString                         , requiredInteger, requiredLong, requiredDouble, requiredFloat, requiredBoolean, requiredInstant        , requiredLocalDate
+"1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1", "PropertiesRequired requiredString 1 ☝",               1, 100000000000,   1.0123456789,     1.0123457,            true, "1999-12-31 23:59:00.0", "1999-12-31"
+"1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2", "PropertiesRequired requiredString 2 ✌",               2, 200000000000,   2.0123456789,     2.0123456,           false, "2000-01-01 00:00:00.0", "2000-01-01"
+
+class cool.klass.xample.coverage.PropertiesRequiredVersion
+systemFrom             , systemTo, propertiesRequiredId, createdById    , createdOn              , lastUpdatedById, number
+"1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
+"1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
+
+class cool.klass.xample.coverage.UnownedNaturalManyToOneSource
+key                                    , targetKey                              , value
+"UnownedNaturalManyToOneSource key 1 ☝", "UnownedNaturalManyToOneTarget key 1 ☝", "UnownedNaturalManyToOneSource value 1 ☝"
+"UnownedNaturalManyToOneSource key 2 ✌", "UnownedNaturalManyToOneTarget key 2 ✌", "UnownedNaturalManyToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalManyToOneTarget
+key                                    , value
+"UnownedNaturalManyToOneTarget key 1 ☝", "UnownedNaturalManyToOneTarget value 1 ☝"
+"UnownedNaturalManyToOneTarget key 2 ✌", "UnownedNaturalManyToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToManySource
+key                                    , value
+"UnownedNaturalOneToManySource key 1 ☝", "UnownedNaturalOneToManySource value 1 ☝"
+"UnownedNaturalOneToManySource key 2 ✌", "UnownedNaturalOneToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToManyTarget
+key                                    , sourceKey                              , value
+"UnownedNaturalOneToManyTarget key 1 ☝", "UnownedNaturalOneToManySource key 1 ☝", "UnownedNaturalOneToManyTarget value 1 ☝"
+"UnownedNaturalOneToManyTarget key 2 ✌", "UnownedNaturalOneToManySource key 2 ✌", "UnownedNaturalOneToManyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToOneSource
+key                                   , value
+"UnownedNaturalOneToOneSource key 1 ☝", "UnownedNaturalOneToOneSource value 1 ☝"
+"UnownedNaturalOneToOneSource key 2 ✌", "UnownedNaturalOneToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOneToOneTarget
+key                                   , sourceKey                             , value
+"UnownedNaturalOneToOneTarget key 1 ☝", "UnownedNaturalOneToOneSource key 1 ☝", "UnownedNaturalOneToOneTarget value 1 ☝"
+"UnownedNaturalOneToOneTarget key 2 ✌", "UnownedNaturalOneToOneSource key 2 ✌", "UnownedNaturalOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOptionalManyToOneSource
+key                                            , targetKey                                      , value
+"UnownedNaturalOptionalManyToOneSource key 1 ☝", "UnownedNaturalOptionalManyToOneTarget key 1 ☝", "UnownedNaturalOptionalManyToOneSource value 1 ☝"
+"UnownedNaturalOptionalManyToOneSource key 2 ✌", null                                           , "UnownedNaturalOptionalManyToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalOptionalManyToOneTarget
+key                                            , value
+"UnownedNaturalOptionalManyToOneTarget key 1 ☝", "UnownedNaturalOptionalManyToOneTarget value 1 ☝"
+"UnownedNaturalOptionalManyToOneTarget key 2 ✌", "UnownedNaturalOptionalManyToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedNaturalSelfOneToManyNode
+key                                      , sourceKey, value
+"UnownedNaturalSelfOneToManyNode key 1 ☝", null     , "UnownedNaturalSelfOneToManyNode value 1 ☝"
+"UnownedNaturalSelfOneToManyNode key 2 ✌", null     , "UnownedNaturalSelfOneToManyNode value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOneToManySource
+id, value
+ 1, "UnownedSyntheticOneToManySource value 1 ☝"
+ 2, "UnownedSyntheticOneToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOneToManyTarget
+id, sourceId, value
+ 1,        1, "UnownedSyntheticOneToManyTarget value 1 ☝"
+ 2,        2, "UnownedSyntheticOneToManyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOneToOneSource
+id, value
+ 1, "UnownedSyntheticOneToOneSource value 1 ☝"
+ 2, "UnownedSyntheticOneToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOneToOneTarget
+id, sourceId, value
+ 1,        1, "UnownedSyntheticOneToOneTarget value 1 ☝"
+ 2,        2, "UnownedSyntheticOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOptionalOneToOneSource
+id, value
+ 1, "UnownedSyntheticOptionalOneToOneSource value 1 ☝"
+ 2, "UnownedSyntheticOptionalOneToOneSource value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticOptionalOneToOneTarget
+id, sourceId, value
+ 1,        1, "UnownedSyntheticOptionalOneToOneTarget value 1 ☝"
+ 2,     null, "UnownedSyntheticOptionalOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.UnownedSyntheticSelfOneToManyNode
+id, sourceId, value
+ 1,     null, "UnownedSyntheticSelfOneToManyNode value 1 ☝"
+ 2,     null, "UnownedSyntheticSelfOneToManyNode value 2 ✌"
+
+class cool.klass.xample.coverage.User
+systemFrom             , systemTo, userId         , firstName           , lastName           , email
+"1999-12-31 23:59:00.0", null    , "User userId 1", "User firstName 1 ☝", "User lastName 1 ☝", "User email 1 ☝"
+"1999-12-31 23:59:00.0", null    , "User userId 2", null                , null               , null
+
+class cool.klass.xample.coverage.UserVersion
+systemFrom             , systemTo, userId         , number
+"1999-12-31 23:59:00.0", null    , "User userId 1",      1
+"1999-12-31 23:59:00.0", null    , "User userId 2",      1
+
+class cool.klass.xample.coverage.VersionedOwnedOneToManyGrandchild
+systemFrom             , systemTo, sourceKey                     , itemName                                , name                                        , value
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 1 ☝", "VersionedOwnedOneToManyTarget name 1 ☝", "VersionedOwnedOneToManyGrandchild name 1 ☝", "VersionedOwnedOneToManyGrandchild value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 2 ✌", "VersionedOwnedOneToManyTarget name 2 ✌", "VersionedOwnedOneToManyGrandchild name 2 ✌", "VersionedOwnedOneToManyGrandchild value 2 ✌"
+
+class cool.klass.xample.coverage.VersionedOwnedOneToManyTarget
+systemFrom             , systemTo, sourceKey                     , name                                    , value
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 1 ☝", "VersionedOwnedOneToManyTarget name 1 ☝", "VersionedOwnedOneToManyTarget value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 2 ✌", "VersionedOwnedOneToManyTarget name 2 ✌", "VersionedOwnedOneToManyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.VersionedOwnedOneToOneGrandchild
+systemFrom             , systemTo, sourceKey                     , itemName                                , value
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 1 ☝", "VersionedOwnedOneToManyTarget name 1 ☝", "VersionedOwnedOneToOneGrandchild value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 2 ✌", "VersionedOwnedOneToManyTarget name 2 ✌", "VersionedOwnedOneToOneGrandchild value 2 ✌"
+
+class cool.klass.xample.coverage.VersionedOwnedOneToOneTarget
+systemFrom             , systemTo, key                           , value
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 1 ☝", "VersionedOwnedOneToOneTarget value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 2 ✌", "VersionedOwnedOneToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.VersionedOwnedSource
+systemFrom             , systemTo, key                           , createdById    , createdOn              , lastUpdatedById, value
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 1 ☝", "User userId 1", "1999-12-31 23:59:00.0", "User userId 1", "VersionedOwnedSource value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 2 ✌", "User userId 2", "2000-01-01 00:00:00.0", "User userId 2", "VersionedOwnedSource value 2 ✌"
+
+class cool.klass.xample.coverage.VersionedOwnedSourceVersion
+systemFrom             , systemTo, key                           , createdById    , createdOn              , lastUpdatedById, number
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 1 ☝", "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
+"1999-12-31 23:59:00.0", null    , "VersionedOwnedSource key 2 ✌", "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
