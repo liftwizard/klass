@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
+import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.OperationMode;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
@@ -44,7 +45,6 @@ import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.partition.list.PartitionImmutableList;
-import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.utility.ListIterate;
@@ -698,42 +698,7 @@ public abstract class PersistentSynchronizer
 			return Objects.requireNonNull(result);
 		}
 
-		return extractKeyFromJson(keyProperty, jsonNode);
-	}
-
-	@Nonnull
-	protected static Object extractKeyFromJson(@Nonnull DataTypeProperty keyProperty, @Nonnull JsonNode jsonNode)
-	{
-		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
-			keyProperty.getKeysMatchingThisForeignKey();
-
-		if (keysMatchingThisForeignKey.notEmpty())
-		{
-			if (keysMatchingThisForeignKey.size() != 1)
-			{
-				throw new AssertionError();
-			}
-
-			Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
-
-			DataTypeProperty referencedKey = pair.getTwo();
-			JsonNode childNode = jsonNode.path(pair.getOne().getName());
-			if (childNode instanceof ObjectNode objectNode)
-			{
-				if (referencedKey == keyProperty)
-				{
-					// A foreign key to its own class
-					return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(referencedKey, objectNode);
-				}
-
-				// The referenced key can itself be a foreign key, so follow nested references to any depth
-				return extractKeyFromJson(referencedKey, objectNode);
-			}
-
-			throw new AssertionError("Could not resolve FK key property: " + keyProperty);
-		}
-
-		return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, (ObjectNode) jsonNode);
+		return JsonKeyReader.readKey(keyProperty, jsonNode).orElse(null);
 	}
 
 	@Nonnull
