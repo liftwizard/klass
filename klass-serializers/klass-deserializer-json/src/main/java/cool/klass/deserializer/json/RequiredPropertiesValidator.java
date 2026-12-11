@@ -113,7 +113,7 @@ public class RequiredPropertiesValidator
 		}
 		else
 		{
-			this.handleReferenceWithoutId();
+			this.handleReferenceWithoutKey();
 			this.handleDataTypeProperties();
 			this.handleAssociationEnds();
 		}
@@ -121,10 +121,10 @@ public class RequiredPropertiesValidator
 
 	// region DataTypeProperties
 	/**
-	 * Reports a reference outside the projection that has no id.
-	 * Such a reference always points at an existing instance, so without its id it identifies nothing.
+	 * Reports a reference outside the projection that has no key.
+	 * Such a reference always points at an existing instance, so without its key it identifies nothing.
 	 */
-	private void handleReferenceWithoutId()
+	private void handleReferenceWithoutKey()
 	{
 		if (this.operationMode != OperationMode.REFERENCE_OUTSIDE_PROJECTION)
 		{
@@ -134,14 +134,17 @@ public class RequiredPropertiesValidator
 		this.pathHere.ifPresent((associationEnd) ->
 			this.klass
 				.getKeyProperties()
-				.select(DataTypeProperty::isID)
-				.each((idProperty) -> this.handleReferenceWithoutId(associationEnd, idProperty))
+				.select(this::isKeyReadFromReference)
+				.each((keyProperty) -> this.handleReferenceWithoutKey(associationEnd, keyProperty))
 		);
 	}
 
-	private void handleReferenceWithoutId(@Nonnull AssociationEnd associationEnd, @Nonnull DataTypeProperty idProperty)
+	private void handleReferenceWithoutKey(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull DataTypeProperty keyProperty
+	)
 	{
-		JsonNode jsonNode = this.objectNode.path(idProperty.getName());
+		JsonNode jsonNode = this.objectNode.path(keyProperty.getName());
 		if (!jsonNode.isMissingNode() && !jsonNode.isNull())
 		{
 			return;
@@ -151,10 +154,24 @@ public class RequiredPropertiesValidator
 			"Expected a reference to an existing '%s' for unowned association end '%s' but its key property '%s' was %s.",
 			this.klass.getName(),
 			associationEnd,
-			idProperty.getName(),
+			keyProperty.getName(),
 			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 		);
 		this.contextStack.addError(error);
+	}
+
+	/**
+	 * Returns whether a reference has to give this key property itself.
+	 * A key that is also a foreign key is given by the nested reference it matches, or by the object the reference is in.
+	 */
+	private boolean isKeyReadFromReference(@Nonnull DataTypeProperty keyProperty)
+	{
+		return (
+			keyProperty.isID() ||
+			(!this.isForeignKeyMatchingKeyOnPath(keyProperty) &&
+				!this.isForeignKeyMatchingRequiredNested(keyProperty) &&
+				!keyProperty.isForeignKeyWithOpposite())
+		);
 	}
 
 	protected void handleDataTypeProperties()
@@ -293,6 +310,12 @@ public class RequiredPropertiesValidator
 		if (dataTypeProperty.isForeignKeyWithOpposite())
 		{
 			this.handleIfPresent(dataTypeProperty, "foreign key", Severity.WARNING);
+			return;
+		}
+
+		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION)
+		{
+			// Reported for the reference as a whole
 			return;
 		}
 

@@ -1,5 +1,5 @@
 [
 	"Error at UnownedNaturalOneToManySource.value. Expected value for required property 'UnownedNaturalOneToManySource.value: String' but value was null.",
-	"Error at UnownedNaturalOneToManySource.targets[0].key. Expected value for key property 'UnownedNaturalOneToManyTarget.key: String' but value was null.",
+	"Error at UnownedNaturalOneToManySource.targets[0]. Expected a reference to an existing 'UnownedNaturalOneToManyTarget' for unowned association end 'UnownedNaturalOneToManySource.targets: UnownedNaturalOneToManyTarget[1..*]' but its key property 'key' was null.",
 	"Error at UnownedNaturalOneToManySource.targets[0].sourceKey. Didn't expect to receive value for foreign key property 'UnownedNaturalOneToManyTarget.sourceKey: String' but value was null."
 ]
