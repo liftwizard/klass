@@ -1,0 +1,3 @@
+[
+	"Error at PolymorphicOwner.children[0]. Expected '__typename' to be cool.klass.xample.coverage.PolymorphicFirstChild, the type of the existing object, but got \"cool.klass.xample.coverage.PolymorphicSecondChild\". An object cannot change its type."
+]

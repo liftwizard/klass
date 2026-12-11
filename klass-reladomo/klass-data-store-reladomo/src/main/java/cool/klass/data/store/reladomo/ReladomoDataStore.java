@@ -959,8 +959,17 @@ public class ReladomoDataStore
 	}
 
 	@Override
-	public boolean isInstanceOf(@Nonnull Object persistentInstance, @Nonnull Classifier classifier)
+	public boolean isInstanceOf(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull Classifier classifier
+	)
 	{
+		if (classifier instanceof Klass targetClass)
+		{
+			return this.getInstanceAs(persistentInstance, klass, targetClass) != null;
+		}
+
 		try
 		{
 			Class<?> persistentInstanceClass = persistentInstance.getClass();
@@ -971,6 +980,39 @@ public class ReladomoDataStore
 		{
 			throw new RuntimeException(e);
 		}
+	}
+
+	@Nullable
+	@Override
+	public Object getInstanceAs(@Nonnull Object persistentInstance, @Nonnull Klass klass, @Nonnull Klass targetClass)
+	{
+		if (klass == targetClass)
+		{
+			return persistentInstance;
+		}
+
+		// The target may be a superclass of the instance's class, reached one level at a time
+		if (klass.isStrictSubTypeOf(targetClass))
+		{
+			Klass superClass = klass.getSuperClass().orElseThrow();
+			return this.getInstanceAs(this.getSuperClass(persistentInstance, klass), superClass, targetClass);
+		}
+
+		// Or one of its subclasses, which the instance is an instance of only when that subclass's object exists
+		if (targetClass.isStrictSubTypeOf(klass))
+		{
+			Klass subClass = targetClass
+				.getSuperClassChainWithThis()
+				.detect((each) -> each.getSuperClass().equals(Optional.of(klass)));
+			MithraObject subClassInstance = this.getSubClassPersistentInstance(
+				klass,
+				subClass,
+				(MithraObject) persistentInstance
+			);
+			return subClassInstance == null ? null : this.getInstanceAs(subClassInstance, subClass, targetClass);
+		}
+
+		return null;
 	}
 
 	@Override
