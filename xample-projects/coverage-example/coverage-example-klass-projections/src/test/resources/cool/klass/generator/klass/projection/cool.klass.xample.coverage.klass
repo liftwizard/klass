@@ -527,6 +527,35 @@ projection SuperclassAssociationSourceProjection on SuperclassAssociationSource
     },
 }
 
+projection PolymorphicOwnerProjection on PolymorphicOwner
+{
+    key: "PolymorphicOwner key",
+    value: "PolymorphicOwner value",
+    children: AbstractPolymorphicChildProjection,
+}
+
+projection AbstractPolymorphicChildProjection on AbstractPolymorphicChild
+{
+    key: "AbstractPolymorphicChild key",
+    value: "AbstractPolymorphicChild value",
+    PolymorphicFirstChild.firstValue: "PolymorphicFirstChild firstValue",
+    PolymorphicSecondChild.secondValue: "PolymorphicSecondChild secondValue",
+}
+
+projection PolymorphicFirstChildProjection on PolymorphicFirstChild
+{
+    key: "AbstractPolymorphicChild key",
+    value: "AbstractPolymorphicChild value",
+    firstValue: "PolymorphicFirstChild firstValue",
+}
+
+projection PolymorphicSecondChildProjection on PolymorphicSecondChild
+{
+    key: "AbstractPolymorphicChild key",
+    value: "AbstractPolymorphicChild value",
+    secondValue: "PolymorphicSecondChild secondValue",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
