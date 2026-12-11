@@ -35,6 +35,14 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 
+/**
+ * Validates that the json of an incoming instance has the values that its class requires for the operation, and none that the operation forbids.
+ * It reads only the json and the domain model, never the data store.
+ * It recurses through the domain model: for each property of the class it asks whether a value belongs in the json, and it follows only the association ends that the operation validates.
+ * It does not report values of the wrong type or properties the class does not have, which {@link cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator} reports.
+ * Neither validator needs the other to run first.
+ * A caller runs both into the same list of errors, so that one response has the complete list.
+ */
 // TODO 2024-10-20: Rename "*OutsideProjection()" methods to "*OutsideComposite"
 // TODO 2024-10-20: Rename isInProjection to isInComposite
 public class RequiredPropertiesValidator
