@@ -3,7 +3,7 @@
 	{
 		"multiplicity": "1..1",
 		"projection": "cool.klass.xample.coverage.PolymorphicOwnerProjection",
-		"transactionTimestamp": "2001-06-13T23:59:59Z"
+		"transactionTimestamp": "2001-06-17T23:59:59Z"
 	},
 	"_data":
 	{
