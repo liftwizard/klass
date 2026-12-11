@@ -1,1 +1,4 @@
-[]
+[
+	"Error at UnownedNaturalOneToManySource.targets[0]. Expected unique keys for the children of association end 'UnownedNaturalOneToManySource.targets: UnownedNaturalOneToManyTarget[1..*]' but got duplicate key [key 1].",
+	"Error at UnownedNaturalOneToManySource.targets[1]. Expected unique keys for the children of association end 'UnownedNaturalOneToManySource.targets: UnownedNaturalOneToManyTarget[1..*]' but got duplicate key [key 1]."
+]
