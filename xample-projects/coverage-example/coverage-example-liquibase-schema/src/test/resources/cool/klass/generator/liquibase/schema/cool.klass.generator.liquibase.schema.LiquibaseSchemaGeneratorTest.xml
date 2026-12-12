@@ -1009,7 +1009,79 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-56-USER_VERSION">
+    <changeSet author="Klass" id="initial-table-56-INHERITED_FOREIGN_KEY_TARGET">
+        <createTable tableName="INHERITED_FOREIGN_KEY_TARGET">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="INHERITED_FOREIGN_KEY_TARGET_PK" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-57-ABSTRACT_INHERITED_FOREIGN_KEY_SOURCE">
+        <createTable tableName="ABSTRACT_INHERITED_FOREIGN_KEY_SOURCE">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ABSTRACT_INHERITED_FOREIGN_KEY_SOURCE_PK" />
+            </column>
+
+            <column name="TARGET_KEY" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-58-INHERITED_FOREIGN_KEY_SOURCE">
+        <createTable tableName="INHERITED_FOREIGN_KEY_SOURCE">
+            <column name="KEY" type="varchar(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="INHERITED_FOREIGN_KEY_SOURCE_PK" />
+            </column>
+
+            <column name="TARGET_KEY" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="SUBCLASS_VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-59-ABSTRACT_INHERITED_FOREIGN_KEY_SELF">
+        <createTable tableName="ABSTRACT_INHERITED_FOREIGN_KEY_SELF">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ABSTRACT_INHERITED_FOREIGN_KEY_SELF_PK" />
+            </column>
+
+            <column name="SOURCE_ID" type="bigint" />
+
+            <column name="VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-60-INHERITED_FOREIGN_KEY_SELF">
+        <createTable tableName="INHERITED_FOREIGN_KEY_SELF">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="INHERITED_FOREIGN_KEY_SELF_PK" />
+            </column>
+
+            <column name="SOURCE_ID" type="bigint" />
+
+            <column name="SUBCLASS_VALUE" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-61-USER_VERSION">
         <createTable tableName="USER_VERSION">
             <column name="USER_ID" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="USER_VERSION_PK" />
@@ -1029,7 +1101,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-57-PROPERTIES_REQUIRED_VERSION">
+    <changeSet author="Klass" id="initial-table-62-PROPERTIES_REQUIRED_VERSION">
         <createTable tableName="PROPERTIES_REQUIRED_VERSION">
             <column name="PROPERTIES_REQUIRED_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_REQUIRED_VERSION_PK" />
@@ -1061,7 +1133,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-58-PROPERTIES_OPTIONAL_VERSION">
+    <changeSet author="Klass" id="initial-table-63-PROPERTIES_OPTIONAL_VERSION">
         <createTable tableName="PROPERTIES_OPTIONAL_VERSION">
             <column name="PROPERTIES_OPTIONAL_ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTIES_OPTIONAL_VERSION_PK" />
@@ -1093,7 +1165,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-59-EVERY_TYPE_KEY_PROPERTY_VERSION">
+    <changeSet author="Klass" id="initial-table-64-EVERY_TYPE_KEY_PROPERTY_VERSION">
         <createTable tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
             <column name="KEY_STRING" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="EVERY_TYPE_KEY_PROPERTY_VERSION_PK" />
@@ -1153,7 +1225,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-60-VERSIONED_OWNED_SOURCE_VERSION">
+    <changeSet author="Klass" id="initial-table-65-VERSIONED_OWNED_SOURCE_VERSION">
         <createTable tableName="VERSIONED_OWNED_SOURCE_VERSION">
             <column name="KEY" type="varchar(255)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="VERSIONED_OWNED_SOURCE_VERSION_PK" />
@@ -1362,6 +1434,16 @@
                 baseColumnNames="SOURCE_ID"
                 referencedTableName="SHARED_KEY_SOURCE"
                 referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-57-INHERITED_FOREIGN_KEY_SOURCE_FK_TARGET">
+        <addForeignKeyConstraint
+                constraintName="INHERITED_FOREIGN_KEY_SOURCE_FK_TARGET"
+                baseTableName="INHERITED_FOREIGN_KEY_SOURCE"
+                baseColumnNames="TARGET_KEY"
+                referencedTableName="INHERITED_FOREIGN_KEY_TARGET"
+                referencedColumnNames="KEY"
         />
     </changeSet>
 
@@ -1654,7 +1736,23 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-57-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-57-ABSTRACT_INHERITED_FOREIGN_KEY_SOURCE_IDX_TARGET">
+        <createIndex
+                indexName="ABSTRACT_INHERITED_FOREIGN_KEY_SOURCE_IDX_TARGET"
+                tableName="ABSTRACT_INHERITED_FOREIGN_KEY_SOURCE">
+            <column name="TARGET_KEY" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-59-ABSTRACT_INHERITED_FOREIGN_KEY_SELF_IDX_SOURCE">
+        <createIndex
+                indexName="ABSTRACT_INHERITED_FOREIGN_KEY_SELF_IDX_SOURCE"
+                tableName="ABSTRACT_INHERITED_FOREIGN_KEY_SELF">
+            <column name="SOURCE_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-62-PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1663,7 +1761,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-57-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-62-PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_REQUIRED_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_REQUIRED_VERSION">
@@ -1672,7 +1770,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-58-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-63-PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_CREATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1681,7 +1779,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-58-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-63-PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="PROPERTIES_OPTIONAL_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="PROPERTIES_OPTIONAL_VERSION">
@@ -1690,7 +1788,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-59-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-64-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_CREATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1699,7 +1797,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-59-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-64-EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="EVERY_TYPE_KEY_PROPERTY_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="EVERY_TYPE_KEY_PROPERTY_VERSION">
@@ -1708,7 +1806,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-60-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
+    <changeSet author="Klass" id="initial-indices-65-VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_CREATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">
@@ -1717,7 +1815,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-60-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
+    <changeSet author="Klass" id="initial-indices-65-VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY">
         <createIndex
                 indexName="VERSIONED_OWNED_SOURCE_VERSION_IDX_LAST_UPDATED_BY"
                 tableName="VERSIONED_OWNED_SOURCE_VERSION">
