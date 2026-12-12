@@ -291,12 +291,12 @@ public class ServiceResourceGenerator
 
 		if (service.getVerb() == Verb.PUT)
 		{
-			return this.getWriteSourceCode(service, index, "OperationMode.REPLACE");
+			return this.getWriteSourceCode(service, index, "OperationMode.REPLACE", "PersistentReplacer");
 		}
 
 		if (service.getVerb() == Verb.PATCH)
 		{
-			return this.getWriteSourceCode(service, index, "OperationMode.PATCH");
+			return this.getWriteSourceCode(service, index, "OperationMode.PATCH", "PersistentPatcher");
 		}
 
 		if (service.getVerb() == Verb.DELETE)
@@ -1013,7 +1013,12 @@ public class ServiceResourceGenerator
 	}
 
 	@Nonnull
-	private String getWriteSourceCode(@Nonnull Service service, int index, String operationMode)
+	private String getWriteSourceCode(
+		@Nonnull Service service,
+		int index,
+		String operationMode,
+		String synchronizerClassName
+	)
 	{
 		Url url = service.getUrl();
 
@@ -1207,8 +1212,8 @@ public class ServiceResourceGenerator
 				+ "            throw new BadRequestException(\"Incoming data failed validation.\", response);\n"
 				+ "        }\n"
 				+ "\n"
-				+ "        PersistentReplacer replacer           = new PersistentReplacer(mutationContext, this.dataStore);\n"
-				+ "        replacer.synchronize(klass, persistentInstance, " + incomingInstanceParameterName + ");\n"
+				+ "        PersistentSynchronizer synchronizer   = new " + synchronizerClassName + "(mutationContext, this.dataStore);\n"
+				+ "        synchronizer.synchronize(klass, persistentInstance, " + incomingInstanceParameterName + ");\n"
 				+ "    }\n";
 		// @formatter:on
 	}
