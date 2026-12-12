@@ -107,7 +107,7 @@ public class AntlrServiceProjectionDispatch
 			return;
 		}
 
-		AntlrClass serviceGroupKlass = this.service.getUrl().getServiceGroup().getKlass();
+		AntlrClass serviceGroupKlass = this.service.getKlass();
 		if (serviceGroupKlass == AntlrClass.AMBIGUOUS || serviceGroupKlass == AntlrClass.NOT_FOUND)
 		{
 			return;

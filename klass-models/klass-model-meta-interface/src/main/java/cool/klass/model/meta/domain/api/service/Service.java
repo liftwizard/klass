@@ -21,6 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Element;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.order.OrderBy;
 import cool.klass.model.meta.domain.api.service.url.Url;
@@ -30,6 +31,12 @@ public interface Service
 {
 	@Nonnull
 	Url getUrl();
+
+	@Nonnull
+	default Klass getKlass()
+	{
+		return this.getUrl().getServiceGroup().getKlass();
+	}
 
 	@Nonnull
 	Verb getVerb();
@@ -66,8 +73,7 @@ public interface Service
 	default boolean isVersionClauseRequired()
 	{
 		return (
-			this.getServiceMultiplicity() == ServiceMultiplicity.ONE &&
-			this.getUrl().getServiceGroup().getKlass().getVersionProperty().isPresent()
+			this.getServiceMultiplicity() == ServiceMultiplicity.ONE && this.getKlass().getVersionProperty().isPresent()
 		);
 	}
 

@@ -142,7 +142,7 @@ public class ServiceGroupToSwaggerSpecVisitor
 	{
 		var operation = new Operation();
 
-		Klass klass = service.getUrl().getServiceGroup().getKlass();
+		Klass klass = service.getKlass();
 		String klassName = klass.getName();
 
 		operation.summary(this.generateOperationSummary(service));
@@ -190,7 +190,7 @@ public class ServiceGroupToSwaggerSpecVisitor
 
 	private String generateOperationSummary(Service service)
 	{
-		Klass klass = service.getUrl().getServiceGroup().getKlass();
+		Klass klass = service.getKlass();
 		String verbName = service.getVerb().name();
 		boolean isMany = service.getServiceMultiplicity() == ServiceMultiplicity.MANY;
 
@@ -212,7 +212,7 @@ public class ServiceGroupToSwaggerSpecVisitor
 
 	private String generateOperationId(Service service)
 	{
-		Klass klass = service.getUrl().getServiceGroup().getKlass();
+		Klass klass = service.getKlass();
 		String verbName = service.getVerb().name().toLowerCase(Locale.ROOT);
 		String klassName = klass.getName();
 		boolean isMany = service.getServiceMultiplicity() == ServiceMultiplicity.MANY;

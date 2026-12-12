@@ -26,6 +26,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.ReferencedPropertiesCriteriaVisitor;
@@ -143,6 +144,12 @@ public class AntlrService
 	public AntlrUrl getUrl()
 	{
 		return this.url;
+	}
+
+	@Nonnull
+	public AntlrClass getKlass()
+	{
+		return this.url.getServiceGroup().getKlass();
 	}
 
 	@Nullable

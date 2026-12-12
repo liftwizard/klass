@@ -24,7 +24,9 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.KlassCompiler;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
+import cool.klass.model.meta.domain.api.service.Service;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
+import cool.klass.model.meta.domain.api.service.url.Url;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
@@ -88,6 +90,10 @@ class ServiceResourceGeneratorTest
 				String resourceName = serviceGroup.getKlass().getName() + "Resource.java";
 
 				this.fileMatchExtension.assertFileContents(resourceName, serviceGroupSourceCode);
+
+				assertThat(
+					serviceGroup.getUrls().flatCollect(Url::getServices).collect(Service::getKlass).distinct()
+				).containsExactly(serviceGroup.getKlass());
 			}
 		}
 	}
