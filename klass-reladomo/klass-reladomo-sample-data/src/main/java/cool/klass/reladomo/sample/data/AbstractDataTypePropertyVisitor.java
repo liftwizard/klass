@@ -30,6 +30,7 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.visitor.DataTypePropertyVisitor;
+import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.bag.sorted.MutableSortedBag;
 import org.eclipse.collections.api.factory.SortedBags;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -68,18 +69,9 @@ public abstract class AbstractDataTypePropertyVisitor
 	@Override
 	public void visitString(@Nonnull PrimitiveProperty primitiveProperty)
 	{
-		// TODO: Something more reliable, or ban shared foreign keys
-		if (primitiveProperty.getKeysMatchingThisForeignKey().size() > 1)
+		if (primitiveProperty.isForeignKey())
 		{
-			throw new AssertionError(primitiveProperty);
-		}
-		if (primitiveProperty.getKeysMatchingThisForeignKey().size() == 1)
-		{
-			Pair<AssociationEnd, DataTypeProperty> pair = primitiveProperty
-				.getKeysMatchingThisForeignKey()
-				.keyValuesView()
-				.getOnly();
-
+			Pair<AssociationEnd, DataTypeProperty> pair = this.getForeignKeyToMatch(primitiveProperty);
 			AssociationEnd associationEnd = pair.getOne();
 			DataTypeProperty keyProperty = pair.getTwo();
 
@@ -137,6 +129,29 @@ public abstract class AbstractDataTypePropertyVisitor
 				emoji
 			);
 		}
+	}
+
+	/**
+	 * Returns the association end and key whose value the foreign key copies.
+	 * A String value starts with the name of one class, so a foreign key shared by associations to several classes cannot match them all.
+	 */
+	private Pair<AssociationEnd, DataTypeProperty> getForeignKeyToMatch(@Nonnull PrimitiveProperty primitiveProperty)
+	{
+		RichIterable<Pair<AssociationEnd, DataTypeProperty>> pairs = primitiveProperty
+			.getKeysMatchingThisForeignKey()
+			.keyValuesView();
+		RichIterable<String> typeNames = pairs.collect((pair) -> pair.getOne().getType().getName()).toSet();
+		if (typeNames.size() > 1)
+		{
+			// TODO: Generate the same key values for classes that are targets of one shared foreign key
+			String message = String.format(
+				"Cannot generate sample data for String foreign key '%s', because it is shared by associations to several classes: %s.",
+				primitiveProperty,
+				typeNames.toSortedList().makeString()
+			);
+			throw new UnsupportedOperationException(message);
+		}
+		return pairs.getFirst();
 	}
 
 	@Override

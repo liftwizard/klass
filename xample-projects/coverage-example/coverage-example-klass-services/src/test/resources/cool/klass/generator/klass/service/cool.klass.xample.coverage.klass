@@ -976,6 +976,60 @@ service SharedForeignKeySelfAndOtherResource on SharedForeignKeySelfAndOther
         }
 }
 
+service SharedNaturalForeignKeyTargetResource on SharedNaturalForeignKeyTarget
+{
+    /sharedNaturalForeignKeyTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTargetProjection;
+        }
+    /sharedNaturalForeignKeyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTargetProjection;
+        }
+}
+
+service SharedNaturalForeignKeySameClassSourceResource on SharedNaturalForeignKeySameClassSource
+{
+    /sharedNaturalForeignKeySameClassSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeySameClassSourceProjection;
+        }
+    /sharedNaturalForeignKeySameClassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeySameClassSourceProjection;
+        }
+}
+
+service SharedNaturalForeignKeyTwoSelfResource on SharedNaturalForeignKeyTwoSelf
+{
+    /sharedNaturalForeignKeyTwoSelf/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoSelfProjection;
+        }
+    /sharedNaturalForeignKeyTwoSelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoSelfProjection;
+        }
+}
+
 service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDerivedProperty
 {
     /classOwningClassWithDerivedProperty/{key: String[1..1]}
