@@ -108,14 +108,10 @@ public class PropTypeSourceCodeProjectionVisitor
 			.makeString("");
 
 		String indent = getIndent(this.indentLevel);
-		ReferenceProperty referenceProperty = projectionReferenceProperty.getProperty();
-		Multiplicity multiplicity = referenceProperty.getMultiplicity();
-		String isRequiredSuffix = multiplicity.isRequired() || multiplicity.isToMany() ? ".isRequired" : "";
-		String toOnePropType =
-			"PropTypes.shape(forbidExtraProps({\n" + childrenSourceCode + indent + "}))" + isRequiredSuffix;
-		String propType = multiplicity.isToMany() ?
-			"PropTypes.arrayOf(" + toOnePropType + ").isRequired" :
-			toOnePropType;
+		String propType = getReferencePropType(
+			projectionReferenceProperty.getProperty(),
+			"PropTypes.shape(forbidExtraProps({\n" + childrenSourceCode + indent + "}))"
+		);
 
 		this.result = String.format("%s%s: %s,%n", indent, projectionReferenceProperty.getName(), propType);
 	}
@@ -130,13 +126,10 @@ public class PropTypeSourceCodeProjectionVisitor
 		}
 
 		String indent = getIndent(this.indentLevel);
-		ReferenceProperty referenceProperty = projectionProjectionReference.getProperty();
-		Multiplicity multiplicity = referenceProperty.getMultiplicity();
-		String isRequiredSuffix = multiplicity.isRequired() || multiplicity.isToMany() ? ".isRequired" : "";
-		String toOnePropType = projectionProjectionReference.getProjection().getName() + isRequiredSuffix;
-		String propType = multiplicity.isToMany() ?
-			"PropTypes.arrayOf(" + toOnePropType + ").isRequired" :
-			toOnePropType;
+		String propType = getReferencePropType(
+			projectionProjectionReference.getProperty(),
+			projectionProjectionReference.getProjection().getName()
+		);
 
 		this.result = String.format("%s%s: %s,%n", indent, projectionProjectionReference.getName(), propType);
 	}
@@ -161,6 +154,22 @@ public class PropTypeSourceCodeProjectionVisitor
 			visitor.getResult(),
 			isRequiredSuffix
 		);
+	}
+
+	/**
+	 * Returns the prop type of a reference property, given the prop type of the one object it refers to.
+	 * A to-many reference is a required array of required objects.
+	 */
+	@Nonnull
+	public static String getReferencePropType(
+		@Nonnull ReferenceProperty referenceProperty,
+		@Nonnull String objectPropType
+	)
+	{
+		Multiplicity multiplicity = referenceProperty.getMultiplicity();
+		String isRequiredSuffix = multiplicity.isRequired() || multiplicity.isToMany() ? ".isRequired" : "";
+		String toOnePropType = objectPropType + isRequiredSuffix;
+		return multiplicity.isToMany() ? "PropTypes.arrayOf(" + toOnePropType + ").isRequired" : toOnePropType;
 	}
 
 	@Nonnull
