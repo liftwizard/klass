@@ -118,6 +118,18 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
 		this.assertUrlReturns("sharedForeignKeyTwoClassesSource.get", "sharedForeignKeyTwoClassesSource");
 		this.assertUrlReturns("sharedForeignKeySelfAndOther.get", "sharedForeignKeySelfAndOther");
+		this.assertUrlReturns("ownedNaturalOneToOneSource.get", "ownedNaturalOneToOneSource");
+		this.assertUrlReturns("ownedNaturalSelfOneToManyNode.get", "ownedNaturalSelfOneToManyNode");
+		this.assertUrlReturns("ownedSyntheticOneToManySource.get", "ownedSyntheticOneToManySource");
+		this.assertUrlReturns("ownedSyntheticSelfOneToManyNode.get", "ownedSyntheticSelfOneToManyNode");
+		this.assertUrlReturns("unownedNaturalManyToOneSource.get", "unownedNaturalManyToOneSource");
+		this.assertUrlReturns("unownedNaturalOneToManySource.get", "unownedNaturalOneToManySource");
+		this.assertUrlReturns("unownedNaturalOneToOneSource.get", "unownedNaturalOneToOneSource");
+		this.assertUrlReturns("unownedNaturalSelfOneToManyNode.get", "unownedNaturalSelfOneToManyNode");
+		this.assertUrlReturns("unownedSyntheticOneToManySource.get", "unownedSyntheticOneToManySource");
+		this.assertUrlReturns("unownedSyntheticOneToOneSource.get", "unownedSyntheticOneToOneSource");
+		this.assertUrlReturns("unownedSyntheticOptionalOneToOneSource.get", "unownedSyntheticOptionalOneToOneSource");
+		this.assertUrlReturns("unownedSyntheticSelfOneToManyNode.get", "unownedSyntheticSelfOneToManyNode");
 		this.inheritedPropertiesFirstSubclassWrites();
 	}
 
