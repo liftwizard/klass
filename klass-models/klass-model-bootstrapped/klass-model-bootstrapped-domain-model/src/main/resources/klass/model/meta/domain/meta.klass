@@ -661,6 +661,8 @@ class ProjectionElement
 {
     id  : Long key id;
     parentId: Long? private;
+    // Set when a member names the subclass that declares its property, as in Subclass.member
+    qualifyingClassifierName: String? private maximumLength(256);
     // TODO: Write a test that fails if name is a key
     // name isn't key
     name: String maximumLength(256);
@@ -725,6 +727,7 @@ class ProjectionDataTypeProperty
     // parentId                      : Long private;
     propertyClassifierName        : String private maximumLength(256);
     propertyName: String private maximumLength(256);
+    headerText: String maximumLength(8192);
 }
 
 association ProjectionElementHasChildren
@@ -752,6 +755,14 @@ association ProjectionDataTypePropertyHasDataTypeProperty
 
     relationship this.propertyClassifierName == DataTypeProperty.classifierName
             && this.propertyName == DataTypeProperty.name
+}
+
+association ProjectionElementHasQualifyingClassifier
+{
+    qualifiedProjectionElements: ProjectionElement[0..*];
+    qualifyingClassifier: Classifier[0..1];
+
+    relationship this.qualifyingClassifierName == Classifier.name
 }
 
 association RootProjectionHasClassifier
@@ -1012,6 +1023,9 @@ projection ParameterizedPropertyOrderingProjection on ParameterizedPropertyOrder
 projection ProjectionElementProjection on ProjectionElement
 {
     name: "ProjectionElement name",
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     children: ProjectionElementProjection,
     RootProjection.classifier: {
         name: "NamedElement name",
@@ -1025,6 +1039,7 @@ projection ProjectionElementProjection on ProjectionElement
     ProjectionProjectionReference.projection: {
         name: "NamedElement name",
     },
+    ProjectionDataTypeProperty.headerText: "ProjectionDataTypeProperty headerText",
     ProjectionDataTypeProperty.dataTypeProperty: {
         owningClassifier: {
             name: "NamedElement name",
