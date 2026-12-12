@@ -178,15 +178,7 @@ public class AssertValuesMatchPrimitiveTypeVisitor
 		}
 
 		String text = this.jsonDataTypeValue.textValue();
-		if (text.equals("now"))
-		{
-			throw new RuntimeException("TODO: Support now as a value for dates.");
-		}
-		if (text.equals("infinity"))
-		{
-			throw new RuntimeException("TODO: Support infinity as a value for dates.");
-		}
-
+		// TODO: Read "now" and "infinity" here once type checking accepts them.
 		LocalDate incomingValue = LocalDate.parse(text);
 		this.assertValuesMatch(incomingValue);
 	}
@@ -213,15 +205,7 @@ public class AssertValuesMatchPrimitiveTypeVisitor
 		}
 
 		String text = this.jsonDataTypeValue.textValue();
-		if (text.equals("now"))
-		{
-			throw new RuntimeException("TODO: Support now as a value for dates.");
-		}
-		if (text.equals("infinity"))
-		{
-			throw new RuntimeException("TODO: Support infinity as a value for dates.");
-		}
-
+		// TODO: Read "now" and "infinity" here once type checking accepts them.
 		try
 		{
 			Instant incomingValue = Instant.parse(text);
