@@ -173,6 +173,7 @@ class CoverageExampleApplicationTest
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
 		this.propertiesRequiredDeleteFirst();
+		this.propertiesOptionalPutNowAndInfinity();
 	}
 
 	/**
@@ -331,6 +332,18 @@ class CoverageExampleApplicationTest
 
 		Response getNullResponse = this.getPropertiesById(client, "propertiesOptional");
 		this.assertResponse("propertiesOptional.putFirstNull2", Status.OK, getNullResponse);
+	}
+
+	private void propertiesOptionalPutNowAndInfinity()
+	{
+		var testName = "propertiesOptional.putNowAndInfinity";
+		Response response = this.putPropertiesById(
+			this.getClient(testName),
+			"propertiesOptional",
+			this.slurp(testName + ".json5")
+		);
+		// TODO: Type checking accepts "now" and "infinity" as dates, and then the write throws on them.
+		assertEquals(Status.INTERNAL_SERVER_ERROR.getStatusCode(), response.getStatus());
 	}
 
 	private void propertiesRequiredPutFirst()
