@@ -1,6 +1,6 @@
 {
 	propertiesOptionalId: 1,
-	optionalString: "PropertiesOptional optionalString 1 ☝",
+	optionalString: 'quote " backslash \\ unicode ☝',
 	optionalInteger: 1,
 	optionalLong: 100000000000,
 	optionalDouble: 1.0123456789,
