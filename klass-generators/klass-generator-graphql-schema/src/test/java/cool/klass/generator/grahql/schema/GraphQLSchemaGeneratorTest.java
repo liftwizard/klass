@@ -32,7 +32,7 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(LogMarkerTestExtension.class)
-public class GraphQLSchemaGeneratorTest
+class GraphQLSchemaGeneratorTest
 {
 	private static final String CATALOG_PACKAGE = "cool.klass.generator.grahql.schema.catalog";
 	private static final String PEOPLE_PACKAGE = "cool.klass.generator.grahql.schema.people";
