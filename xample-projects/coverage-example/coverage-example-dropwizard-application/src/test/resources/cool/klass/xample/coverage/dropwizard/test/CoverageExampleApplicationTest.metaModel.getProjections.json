@@ -5153,6 +5153,7 @@
 		"packageName": "cool.klass.xample.coverage",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "AbstractInheritedPropertiesProjection",
 			"children": [
 				{
