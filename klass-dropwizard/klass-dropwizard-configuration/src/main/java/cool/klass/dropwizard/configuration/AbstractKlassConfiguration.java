@@ -81,7 +81,7 @@ public abstract class AbstractKlassConfiguration
 		ConnectionManagerProvider,
 		LiquibaseMigrationFactoryProvider
 {
-	private @Valid KlassFactory klassFactory;
+	private @Valid @NotNull KlassFactory klassFactory;
 
 	// Data
 	private @Valid H2Factory h2Factory;
@@ -245,6 +245,6 @@ public abstract class AbstractKlassConfiguration
 	@Nullable
 	public String getColorScheme()
 	{
-		return this.klassFactory == null ? null : this.klassFactory.getColorScheme();
+		return this.klassFactory.getColorScheme();
 	}
 }
