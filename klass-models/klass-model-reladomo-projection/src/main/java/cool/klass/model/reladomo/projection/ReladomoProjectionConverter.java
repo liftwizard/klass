@@ -31,9 +31,7 @@ import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.projection.ProjectionProjectionReference;
 import cool.klass.model.meta.domain.api.projection.ProjectionReferenceProperty;
 import cool.klass.model.meta.domain.api.property.Property;
-import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Stacks;
-import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.stack.MutableStack;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -50,11 +48,10 @@ public final class ReladomoProjectionConverter
 		new LinkedHashMap<>()
 	);
 
-	// TODO: MutableOrderedMap once it implements toImmutable()
-	private final MutableMap<
+	private final MutableOrderedMap<
 		ProjectionProjectionReference,
 		ProjectionElementReladomoNode
-	> projectionHoldersByProjectionReference = Maps.mutable.empty();
+	> projectionHoldersByProjectionReference = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	private final int maxDepth;
 
