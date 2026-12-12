@@ -1,0 +1,9 @@
+{
+	key: "posted key",
+	value: "posted value",
+	subclassValue: "posted subclass value",
+	target:
+	{
+		key: "SuperclassAssociationTarget key 1 ☝",
+	},
+}

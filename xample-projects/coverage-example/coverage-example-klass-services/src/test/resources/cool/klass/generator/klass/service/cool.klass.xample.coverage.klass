@@ -777,3 +777,57 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : InheritedPropertiesSecondSubclassProjection;
         }
 }
+
+service SuperclassAssociationTargetResource on SuperclassAssociationTarget
+{
+    /superclassAssociationTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SuperclassAssociationTargetProjection;
+        }
+    /superclassAssociationTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SuperclassAssociationTargetProjection;
+        }
+}
+
+service AbstractSuperclassAssociationSourceResource on AbstractSuperclassAssociationSource
+{
+    /abstractSuperclassAssociationSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractSuperclassAssociationSourceProjection;
+        }
+    /abstractSuperclassAssociationSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSuperclassAssociationSourceProjection;
+        }
+}
+
+service SuperclassAssociationSourceResource on SuperclassAssociationSource
+{
+    /superclassAssociationSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SuperclassAssociationSourceProjection;
+        }
+    /superclassAssociationSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SuperclassAssociationSourceProjection;
+        }
+}

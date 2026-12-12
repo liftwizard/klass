@@ -1423,3 +1423,72 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             criteria    : this.key == key;
         }
 }
+
+// An association declared on an abstract superclass, read and written through its subclass.
+class SuperclassAssociationTarget
+{
+    key: String key;
+    value: String;
+}
+
+class AbstractSuperclassAssociationSource
+    abstract
+{
+    key: String key;
+    targetKey: String private;
+    value: String;
+}
+
+class SuperclassAssociationSource
+    extends AbstractSuperclassAssociationSource
+{
+    subclassValue: String;
+}
+
+association AbstractSuperclassAssociationSourceHasTarget
+{
+    sources: AbstractSuperclassAssociationSource[0..*];
+    target: SuperclassAssociationTarget[1..1];
+
+    relationship this.targetKey == SuperclassAssociationTarget.key
+}
+
+projection SuperclassAssociationSourceProjection on SuperclassAssociationSource
+{
+    key          : "SuperclassAssociationSource key",
+    value        : "SuperclassAssociationSource value",
+    subclassValue: "SuperclassAssociationSource subclassValue",
+    target       :
+    {
+        key  : "SuperclassAssociationTarget key",
+        value: "SuperclassAssociationTarget value",
+    },
+}
+
+service SuperclassAssociationSourceResource on SuperclassAssociationSource
+{
+    /superclassAssociationSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SuperclassAssociationSourceProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : SuperclassAssociationSourceProjection;
+        }
+    /superclassAssociationSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SuperclassAssociationSourceProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
