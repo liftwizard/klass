@@ -261,11 +261,11 @@ public class ReladomoTreeObjectToDTOSerializerListener
 		this.finderStack.push(nextFinder);
 		Object persistentInstance = this.persistentInstanceStack.peek();
 		Object resultNode = this.resultNodeStack.peek();
-		Object nextPersistentInstance = this.dataStore.get(
-			persistentInstance,
-			this.klassStack.peek(),
-			referenceProperty
-		);
+		// The instance is null under a subclass node that the object is not an instance of.
+		Object nextPersistentInstance =
+			persistentInstance == null ?
+				null :
+				this.dataStore.get(persistentInstance, this.klassStack.peek(), referenceProperty);
 		this.persistentInstanceStack.push(nextPersistentInstance);
 		this.klassStack.push((Klass) referenceProperty.getType());
 

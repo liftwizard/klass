@@ -11,13 +11,13 @@
 	},
 	{
 		"key": "AbstractSuperclassAssociationSource key 1 ☝",
-		"value": "AbstractSuperclassAssociationSource value 1 ☝",
+		"value": "put value",
 		"target":
 		{
-			"key": "SuperclassAssociationTarget key 1 ☝",
-			"value": "SuperclassAssociationTarget value 1 ☝"
+			"key": "SuperclassAssociationTarget key 2 ✌",
+			"value": "SuperclassAssociationTarget value 2 ✌"
 		},
-		"subclassValue": "SuperclassAssociationSource subclassValue 1 ☝"
+		"subclassValue": "put subclass value"
 	},
 	{
 		"key": "posted key",
