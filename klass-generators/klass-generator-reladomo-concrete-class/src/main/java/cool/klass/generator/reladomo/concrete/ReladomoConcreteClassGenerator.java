@@ -16,18 +16,13 @@
 
 package cool.klass.generator.reladomo.concrete;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -39,45 +34,26 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 
 public class ReladomoConcreteClassGenerator
+	extends AbstractFileGenerator
 {
-	private final DomainModel domainModel;
-
 	public ReladomoConcreteClassGenerator(DomainModel domainModel)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 	}
 
 	public void writeConcreteClasses(@Nonnull Path path)
 	{
 		for (Klass klass : this.domainModel.getClasses())
 		{
-			String packageName = klass.getPackageName();
-			String relativePath = packageName.replaceAll("\\.", "/");
-			Path parentPath = path.resolve(relativePath);
-			createDirectories(parentPath);
-
-			String fileName = klass.getName() + ".java";
-			Path outputPath = parentPath.resolve(fileName);
+			Path parentPath = this.getPackageDirectory(path, klass.getPackageName());
+			Path outputPath = parentPath.resolve(klass.getName() + ".java");
 
 			if (outputPath.toFile().exists())
 			{
 				continue;
 			}
 
-			String sourceCode = this.getSourceCode(klass);
-			this.printStringToFile(outputPath, sourceCode);
-		}
-	}
-
-	private static void createDirectories(Path dir)
-	{
-		try
-		{
-			Files.createDirectories(dir);
-		}
-		catch (IOException e)
-		{
-			throw new RuntimeException(e);
+			this.writeFile(outputPath, this.getSourceCode(klass));
 		}
 	}
 
@@ -222,17 +198,5 @@ public class ReladomoConcreteClassGenerator
 			+ "        // TODO implement derived property: " + derivedProperty.getName() + "\n"
 			+ "        return " + valueSourceCode + ";\n"
 			+ "    }\n";
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
-		catch (FileNotFoundException e)
-		{
-			throw new RuntimeException(e);
-		}
 	}
 }

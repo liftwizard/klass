@@ -52,7 +52,7 @@ public class ReladomoClassListGenerator
 		mithraGeneratorMarshaller.marshall(stringBuilder, mithra);
 		String xmlString = this.sanitizeXmlString(stringBuilder);
 
-		this.printStringToFile(path, xmlString);
+		this.writeFile(path, xmlString);
 	}
 
 	@Nonnull

@@ -16,18 +16,13 @@
 
 package cool.klass.generator.reladomo.readable;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -37,40 +32,23 @@ import cool.klass.reladomo.primitive.visitor.PrimitiveToReladomoTypeVisitor;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class ReladomoReadableInterfaceGenerator
+	extends AbstractFileGenerator
 {
-	private final DomainModel domainModel;
-
 	public ReladomoReadableInterfaceGenerator(DomainModel domainModel)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 	}
 
 	public void writeReadableInterfaces(@Nonnull Path path)
 	{
 		for (Klass klass : this.domainModel.getClasses())
 		{
-			String sourceCode = this.getSourceCode(klass);
-			String packageName = klass.getPackageName() + ".reladomo.readable";
-			String relativePath = packageName.replaceAll("\\.", "/");
-			Path parentPath = path.resolve(relativePath);
-			createDirectories(parentPath);
-
-			String fileName = "ReladomoReadable" + klass.getName() + ".java";
-			Path outputPath = parentPath.resolve(fileName);
-
-			this.printStringToFile(outputPath, sourceCode);
-		}
-	}
-
-	private static void createDirectories(Path dir)
-	{
-		try
-		{
-			Files.createDirectories(dir);
-		}
-		catch (IOException e)
-		{
-			throw new RuntimeException(e);
+			this.writeFile(
+				path,
+				klass.getPackageName() + ".reladomo.readable",
+				"ReladomoReadable" + klass.getName() + ".java",
+				this.getSourceCode(klass)
+			);
 		}
 	}
 
@@ -131,17 +109,5 @@ public class ReladomoReadableInterfaceGenerator
 		String prefix = primitiveType == PrimitiveType.BOOLEAN ? "is" : "get";
 
 		return String.format("%s%s    %s %s%s();%n", comment, nonNull, javaReturnType, prefix, propertyName);
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
-		catch (FileNotFoundException e)
-		{
-			throw new RuntimeException(e);
-		}
 	}
 }

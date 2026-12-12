@@ -16,10 +16,6 @@
 
 package cool.klass.generator.swagger;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Objects;
 
@@ -27,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.TopLevelElement;
 import io.swagger.models.Info;
@@ -37,12 +34,10 @@ import io.swagger.models.Swagger;
  * for all service groups in the domain model.
  */
 public class SwaggerSpecGenerator
+	extends AbstractFileGenerator
 {
 	@Nonnull
 	private final ObjectMapper objectMapper;
-
-	@Nonnull
-	private final DomainModel domainModel;
 
 	@Nonnull
 	private final String applicationName;
@@ -53,19 +48,15 @@ public class SwaggerSpecGenerator
 		@Nonnull String applicationName
 	)
 	{
+		super(domainModel);
 		this.objectMapper = Objects.requireNonNull(objectMapper);
-		this.domainModel = Objects.requireNonNull(domainModel);
 		this.applicationName = Objects.requireNonNull(applicationName);
 	}
 
 	public void writeFiles(@Nonnull Path outputPath)
 	{
-		Path swaggerPath = outputPath.resolve("swagger");
-		swaggerPath.toFile().mkdirs();
-
-		Path filePath = swaggerPath.resolve("swagger.json");
-		String content = this.generateSwaggerSpec();
-		this.printStringToFile(filePath, content);
+		Path filePath = outputPath.resolve("swagger").resolve("swagger.json");
+		this.writeFile(filePath, this.generateSwaggerSpec());
 	}
 
 	@Nonnull
@@ -93,18 +84,6 @@ public class SwaggerSpecGenerator
 			return this.objectMapper.writeValueAsString(swagger);
 		}
 		catch (JsonProcessingException e)
-		{
-			throw new RuntimeException(e);
-		}
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
-		catch (FileNotFoundException e)
 		{
 			throw new RuntimeException(e);
 		}

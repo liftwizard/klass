@@ -17,7 +17,6 @@
 package cool.klass.generator.service.plugin;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Path;
 
 import cool.klass.generator.plugin.AbstractGenerateMojo;
@@ -67,19 +66,12 @@ public class GenerateServiceResourcesMojo
 
 		DomainModel domainModel = this.getDomainModel();
 		Path outputPath = this.outputDirectory.toPath();
-		try
-		{
-			var serviceResourceGenerator = new ServiceResourceGenerator(
-				domainModel,
-				this.applicationName,
-				this.rootPackageName
-			);
-			serviceResourceGenerator.writeServiceResourceFiles(outputPath);
-		}
-		catch (IOException e)
-		{
-			throw new MojoExecutionException(e.getMessage(), e);
-		}
+		var serviceResourceGenerator = new ServiceResourceGenerator(
+			domainModel,
+			this.applicationName,
+			this.rootPackageName
+		);
+		serviceResourceGenerator.writeServiceResourceFiles(outputPath);
 
 		this.mavenProject.addCompileSourceRoot(this.outputDirectory.getPath());
 	}
