@@ -73,3 +73,25 @@ service StringKeyClassResource on StringKeyClass
             projection  : StringKeyProjection;
         }
 }
+
+class DuplicateCriteriaClass
+{
+    id: Long id key;
+}
+
+projection DuplicateCriteriaProjection on DuplicateCriteriaClass
+{
+    id: "Duplicate Criteria ID",
+}
+
+service DuplicateCriteriaClassResource on DuplicateCriteriaClass
+{
+    /duplicateCriteria/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            criteria    : this.id == id;
+            projection  : DuplicateCriteriaProjection;
+        }
+}
