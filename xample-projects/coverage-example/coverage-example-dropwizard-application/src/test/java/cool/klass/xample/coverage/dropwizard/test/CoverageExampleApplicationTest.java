@@ -220,6 +220,7 @@ class CoverageExampleApplicationTest
 
 		Response getResponse = this.getPropertiesById(client, "propertiesOptional");
 		this.assertResponse("propertiesOptional.putFirst2", Status.OK, getResponse);
+		this.assertUrlReturns("propertiesOptional.getEscapedLiterals", "propertiesOptional/escapedLiterals");
 
 		// Now PUT with all optional primitives set to null
 		Response putNullResponse = this.putPropertiesById(
