@@ -49,6 +49,7 @@ import cool.klass.model.meta.domain.property.validation.MinLengthPropertyValidat
 import cool.klass.model.meta.domain.property.validation.MinPropertyValidationImpl.MinPropertyValidationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -451,7 +452,29 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidUserIdProperties(compilerAnnotationHolder);
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
-		// TODO: ☑ Check for nullable key properties
+		this.reportOptionalKeyProperty(compilerAnnotationHolder);
+	}
+
+	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (!this.isOptional || !this.isKey())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Key property '%s.%s' may not be optional.",
+			this.owningClassifier.getName(),
+			this.getName()
+		);
+		ParserRuleContext optionalMarker = this.getElementContext().getRuleContext(OptionalMarkerContext.class, 0);
+		AntlrModifier keyModifier = this.getModifiers().detect(AntlrModifier::isKey);
+		compilerAnnotationHolder.add(
+			"ERR_OPT_KEY",
+			message,
+			this,
+			Lists.immutable.with(optionalMarker, keyModifier.getElementContext())
+		);
 	}
 
 	private void reportDuplicateValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
