@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_OPR_EQL[m ════════════════════════════════════════
+[31mError: Incompatible types: 'String' and 'String'.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:140:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m134║ [35massociation [39mSourceHasLeftNullTargets
+[39m135║ [36m{
+[39m139║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m140║             [35m&& [35mnull [35m== [39mFilterTarget[36m.[39mstatus
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m141║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:140:16[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m140[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════

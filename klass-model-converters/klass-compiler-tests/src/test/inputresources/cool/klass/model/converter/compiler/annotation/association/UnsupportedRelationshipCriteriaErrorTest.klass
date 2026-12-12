@@ -60,3 +60,131 @@ association SourceHasNativeTargets
 
     relationship native(sourceKeyMatches)
 }
+
+class FilterTarget
+{
+    key: String key;
+    sourceKey: String;
+    status: String?;
+}
+
+class TwoHopTarget
+{
+    key: String key;
+    filterTargetKey: String;
+}
+
+// A filter on 'this' and a filter on the target class inside the same '||'.
+// TODO: Report a compiler error.
+association SourceHasMixedSideOrTargets
+{
+    mixedSideOrSource: Source[1..1];
+    mixedSideOrTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && (this.key == "a" || FilterTarget.status == "b")
+}
+
+// Filters on two different classes inside the same '||'.
+// TODO: Report a compiler error.
+association SourceHasOtherClassOrTargets
+{
+    otherClassOrSource: Source[1..1];
+    otherClassOrTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && (FilterTarget.status == "a" || AllTarget.key == "b")
+}
+
+// A filter on a class that is not in the association.
+// TODO: Report a compiler error.
+association SourceHasOtherClassFilterTargets
+{
+    otherClassFilterSource: Source[1..1];
+    otherClassFilterTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && AllTarget.key == "a"
+}
+
+// A filter with 'in'.
+// TODO: Report a compiler error.
+association SourceHasInTargets
+{
+    inSource: Source[1..1];
+    inTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status in ("a", "b")
+}
+
+// A filter with a string operator.
+// TODO: Report a compiler error.
+association SourceHasStartsWithTargets
+{
+    startsWithSource: Source[1..1];
+    startsWithTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status startsWith "a"
+}
+
+// A filter with null on the left.
+// TODO: Report that null must be on the right, instead of incompatible types that are the same type.
+association SourceHasLeftNullTargets
+{
+    leftNullSource: Source[1..1];
+    leftNullTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && null == FilterTarget.status
+}
+
+// A filter that compares a property with null using '<'.
+// TODO: Report a compiler error.
+association SourceHasLessThanNullTargets
+{
+    lessThanNullSource: Source[1..1];
+    lessThanNullTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status < null
+}
+
+// A filter that compares a property with 'user'.
+// TODO: Report a compiler error.
+association SourceHasUserTargets
+{
+    userSource: Source[1..1];
+    userTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status == user
+}
+
+// A filter whose string literal has a character above U+00FF.
+// TODO: Report a compiler error.
+association SourceHasWideCharacterTargets
+{
+    wideCharacterSource: Source[1..1];
+    wideCharacterTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status == "☝"
+}
+
+// A join through a class that is not in the association.
+// TODO: Report a compiler error.
+association SourceHasTwoHopTargets
+{
+    twoHopSource: Source[1..1];
+    twoHopTargets: TwoHopTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.key == TwoHopTarget.filterTargetKey
+}
+
+user User
+{
+    userId: String key userId maximumLength(256);
+}

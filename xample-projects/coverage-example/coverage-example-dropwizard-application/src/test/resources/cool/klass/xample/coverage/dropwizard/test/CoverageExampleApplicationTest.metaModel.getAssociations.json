@@ -7448,6 +7448,330 @@
 		}
 	},
 	{
+		"name": "OperatorFilteredSourceHasNotEqualFilteredTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "OperatorFilteredSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "notEqualFilteredTargets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "NotEqualFilteredTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.AndCriteria",
+			"left":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "==",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+					"klass":
+					{
+						"name": "OperatorFilteredSource"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "OperatorFilteredSource"
+						},
+						"name": "key"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "NotEqualFilteredTarget"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NotEqualFilteredTarget"
+						},
+						"name": "sourceKey"
+					}
+				}
+			},
+			"right":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "!=",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "NotEqualFilteredTarget"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NotEqualFilteredTarget"
+						},
+						"name": "rank"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.IntegerLiteral",
+					"value": 1
+				}
+			}
+		}
+	},
+	{
+		"name": "OperatorFilteredSourceHasRangeFilteredTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "OperatorFilteredSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "rangeFilteredTargets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "RangeFilteredTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.AndCriteria",
+			"left":
+			{
+				"__typename": "klass.model.meta.domain.AndCriteria",
+				"left":
+				{
+					"__typename": "klass.model.meta.domain.OperatorCriteria",
+					"operator": "==",
+					"sourceExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+						"klass":
+						{
+							"name": "OperatorFilteredSource"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "OperatorFilteredSource"
+							},
+							"name": "key"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "RangeFilteredTarget"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "RangeFilteredTarget"
+							},
+							"name": "sourceKey"
+						}
+					}
+				},
+				"right":
+				{
+					"__typename": "klass.model.meta.domain.OperatorCriteria",
+					"operator": ">",
+					"sourceExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "RangeFilteredTarget"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "RangeFilteredTarget"
+							},
+							"name": "rank"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.IntegerLiteral",
+						"value": 1
+					}
+				}
+			},
+			"right":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": ">=",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "RangeFilteredTarget"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "RangeFilteredTarget"
+						},
+						"name": "rank"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.IntegerLiteral",
+					"value": 2
+				}
+			}
+		}
+	},
+	{
+		"name": "OperatorFilteredSourceHasNotNullFilteredTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "OperatorFilteredSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "notNullFilteredTargets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "NotNullFilteredTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.AndCriteria",
+			"left":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "==",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+					"klass":
+					{
+						"name": "OperatorFilteredSource"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "OperatorFilteredSource"
+						},
+						"name": "key"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "NotNullFilteredTarget"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NotNullFilteredTarget"
+						},
+						"name": "sourceKey"
+					}
+				}
+			},
+			"right":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "!=",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "NotNullFilteredTarget"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NotNullFilteredTarget"
+						},
+						"name": "optionalRank"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.NullLiteral"
+				}
+			}
+		}
+	},
+	{
 		"name": "UserHasVersion",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
