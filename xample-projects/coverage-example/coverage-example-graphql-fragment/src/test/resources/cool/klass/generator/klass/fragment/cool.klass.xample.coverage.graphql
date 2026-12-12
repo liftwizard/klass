@@ -163,6 +163,20 @@ fragment OwnedNaturalSelfOneToManyNodeFragment on OwnedNaturalSelfOneToManyNode
 	}
 }
 
+fragment OwnedNaturalSelfOneToOneNodeFragment on OwnedNaturalSelfOneToOneNode
+{
+	key
+	value
+	target
+	{
+		...OwnedNaturalSelfOneToOneNodeFragment
+	}
+	source
+	{
+		key
+	}
+}
+
 fragment OwnedSyntheticOneToManySourceFragment on OwnedSyntheticOneToManySource
 {
 	id
@@ -202,6 +216,20 @@ fragment OwnedSyntheticSelfOneToManyNodeFragment on OwnedSyntheticSelfOneToManyN
 	targets
 	{
 		...OwnedSyntheticSelfOneToManyNodeFragment
+	}
+	source
+	{
+		id
+	}
+}
+
+fragment OwnedSyntheticSelfOneToOneNodeFragment on OwnedSyntheticSelfOneToOneNode
+{
+	id
+	value
+	target
+	{
+		...OwnedSyntheticSelfOneToOneNodeFragment
 	}
 	source
 	{
@@ -274,6 +302,146 @@ fragment VersionedOwnedOneToManyGrandchildFragment on VersionedOwnedOneToManyGra
 	systemFrom
 	systemTo
 	value
+}
+
+fragment TemporalUnownedNaturalManyToOneTargetFragment on TemporalUnownedNaturalManyToOneTarget
+{
+	key
+	systemFrom
+	systemTo
+	value
+}
+
+fragment TemporalUnownedNaturalManyToOneSourceFragment on TemporalUnownedNaturalManyToOneSource
+{
+	key
+	systemFrom
+	systemTo
+	value
+	target
+	{
+		key
+	}
+}
+
+fragment TemporalUnownedNaturalOptionalManyToOneTargetFragment on TemporalUnownedNaturalOptionalManyToOneTarget
+{
+	key
+	systemFrom
+	systemTo
+	value
+}
+
+fragment TemporalUnownedNaturalOptionalManyToOneSourceFragment on TemporalUnownedNaturalOptionalManyToOneSource
+{
+	key
+	systemFrom
+	systemTo
+	value
+	target
+	{
+		key
+	}
+}
+
+fragment TemporalSourceUnownedNaturalManyToOneTargetFragment on TemporalSourceUnownedNaturalManyToOneTarget
+{
+	key
+	value
+}
+
+fragment TemporalSourceUnownedNaturalManyToOneSourceFragment on TemporalSourceUnownedNaturalManyToOneSource
+{
+	key
+	systemFrom
+	systemTo
+	value
+	target
+	{
+		key
+	}
+}
+
+fragment TemporalTargetUnownedNaturalManyToOneTargetFragment on TemporalTargetUnownedNaturalManyToOneTarget
+{
+	key
+	systemFrom
+	systemTo
+	value
+}
+
+fragment TemporalTargetUnownedNaturalManyToOneSourceFragment on TemporalTargetUnownedNaturalManyToOneSource
+{
+	key
+	value
+	target
+	{
+		key
+	}
+}
+
+fragment TemporalOwnedSyntheticSelfOneToManyNodeFragment on TemporalOwnedSyntheticSelfOneToManyNode
+{
+	id
+	systemFrom
+	systemTo
+	value
+	targets
+	{
+		...TemporalOwnedSyntheticSelfOneToManyNodeFragment
+	}
+	source
+	{
+		id
+	}
+}
+
+fragment TemporalUnownedNaturalSelfOneToManyNodeFragment on TemporalUnownedNaturalSelfOneToManyNode
+{
+	key
+	systemFrom
+	systemTo
+	value
+	targets
+	{
+		key
+	}
+	source
+	{
+		key
+	}
+}
+
+fragment TemporalOwnedNaturalSelfOneToOneNodeFragment on TemporalOwnedNaturalSelfOneToOneNode
+{
+	key
+	systemFrom
+	systemTo
+	value
+	target
+	{
+		...TemporalOwnedNaturalSelfOneToOneNodeFragment
+	}
+	source
+	{
+		key
+	}
+}
+
+fragment TemporalUnownedSyntheticSelfOneToManyNodeFragment on TemporalUnownedSyntheticSelfOneToManyNode
+{
+	id
+	systemFrom
+	systemTo
+	value
+	targets
+	{
+		id
+	}
+	source
+	{
+		id
+	}
 }
 
 fragment CompositeKeyReferenceTargetParentFragment on CompositeKeyReferenceTargetParent
