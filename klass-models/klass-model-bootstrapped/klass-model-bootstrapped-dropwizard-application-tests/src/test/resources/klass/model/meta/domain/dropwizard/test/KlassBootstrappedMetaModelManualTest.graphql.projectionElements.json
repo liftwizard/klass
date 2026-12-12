@@ -1568,6 +1568,54 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"name": "klass",
+				"parent":
+				{
+					"name": "thisMemberReferencePath"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "MemberReferencePath"
+					},
+					"name": "klass"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "name",
+				"parent":
+				{
+					"name": "klass"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionProjectionReference",
+				"name": "associationEnds",
+				"parent":
+				{
+					"name": "thisMemberReferencePath"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "MemberReferencePath"
+					},
+					"name": "associationEnds"
+				}
+			},
+			{
+				"__typename": "ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -1580,6 +1628,38 @@
 						"name": "MemberReferencePath"
 					},
 					"name": "dataTypeProperty"
+				}
+			},
+			{
+				"__typename": "ProjectionReferenceProperty",
+				"name": "owningClassifier",
+				"parent":
+				{
+					"name": "dataTypeProperty"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "DataTypeProperty"
+					},
+					"name": "owningClassifier"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "name",
+				"parent":
+				{
+					"name": "owningClassifier"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
 				}
 			},
 			{
@@ -2400,6 +2480,54 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"name": "klass",
+				"parent":
+				{
+					"name": "thisMemberReferencePath"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "MemberReferencePath"
+					},
+					"name": "klass"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "name",
+				"parent":
+				{
+					"name": "klass"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionProjectionReference",
+				"name": "associationEnds",
+				"parent":
+				{
+					"name": "thisMemberReferencePath"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "MemberReferencePath"
+					},
+					"name": "associationEnds"
+				}
+			},
+			{
+				"__typename": "ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
 				"parent":
 				{
@@ -2412,6 +2540,38 @@
 						"name": "MemberReferencePath"
 					},
 					"name": "dataTypeProperty"
+				}
+			},
+			{
+				"__typename": "ProjectionReferenceProperty",
+				"name": "owningClassifier",
+				"parent":
+				{
+					"name": "dataTypeProperty"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "DataTypeProperty"
+					},
+					"name": "owningClassifier"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "name",
+				"parent":
+				{
+					"name": "owningClassifier"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
 				}
 			},
 			{

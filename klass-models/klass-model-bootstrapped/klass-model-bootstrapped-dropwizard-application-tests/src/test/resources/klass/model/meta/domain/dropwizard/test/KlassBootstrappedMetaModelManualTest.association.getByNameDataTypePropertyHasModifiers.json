@@ -32,8 +32,17 @@
 					"ordinal": 0,
 					"thisMemberReferencePath":
 					{
+						"klass":
+						{
+							"name": "PropertyModifier"
+						},
+						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"owningClassifier":
+							{
+								"name": "PropertyModifier"
+							},
 							"name": "ordinal"
 						}
 					}
