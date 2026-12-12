@@ -28,7 +28,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @ExtendWith(LogMarkerTestExtension.class)
 class AbstractKlassConfigurationTest
@@ -42,13 +41,7 @@ class AbstractKlassConfigurationTest
 
 		Set<ConstraintViolation<TestConfiguration>> violations = this.validator.validate(configuration);
 
-		assertThat(ConstraintViolations.format(violations)).isEmpty();
-		assertThatThrownBy(configuration::getDomainModelFactory)
-			.isExactlyInstanceOf(NullPointerException.class)
-			.hasMessage(
-				"Cannot invoke \"cool.klass.dropwizard.configuration.KlassFactory.getDomainModelFactory()\"" +
-					" because \"this.klassFactory\" is null"
-			);
+		assertThat(ConstraintViolations.format(violations)).containsExactly("klassFactory must not be null");
 	}
 
 	private static final class TestConfiguration
