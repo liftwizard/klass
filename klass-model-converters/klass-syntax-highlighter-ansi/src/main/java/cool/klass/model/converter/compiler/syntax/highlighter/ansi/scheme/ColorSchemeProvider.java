@@ -21,12 +21,14 @@ import java.io.InputStream;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 import javax.validation.ConstraintViolation;
 import javax.validation.Validator;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.common.base.Suppliers;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.ColorSchemeDefinition;
 import io.dropwizard.jersey.validation.Validators;
 import io.liftwizard.serialization.jackson.config.ObjectMapperConfig;
@@ -40,7 +42,7 @@ public final class ColorSchemeProvider
 {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ColorSchemeProvider.class);
 	private static final String COLOR_SCHEME_PATH = "klass/color-scheme/";
-	private static final Validator VALIDATOR = Validators.newValidator();
+	private static final Supplier<Validator> VALIDATOR = Suppliers.memoize(Validators::newValidator);
 
 	private ColorSchemeProvider()
 	{
@@ -49,6 +51,8 @@ public final class ColorSchemeProvider
 
 	/**
 	 * Get a color scheme by name, loading from JSONC if available. Looks in the classpath. If the {@code schemeName} is "dark" then the classpath is searched for a file named "klass/color-scheme/dark.jsonc".
+	 * A missing {@code schemeName}, or one with no file, fails here.
+	 * The file is read and validated later, when the color scheme first applies a rule, because that is slow and a compile that renders no compiler annotation never applies one.
 	 *
 	 * @param schemeName The name of the color scheme to load, like "dark", "light", or "dark-rgb".
 	 */
@@ -63,7 +67,11 @@ public final class ColorSchemeProvider
 		);
 
 		String jsonPath = COLOR_SCHEME_PATH + schemeName.toLowerCase(Locale.ROOT) + ".jsonc";
-		return getByClasspath(jsonPath);
+		if (!existsByName(schemeName))
+		{
+			throw new IllegalArgumentException("No color scheme found for path " + jsonPath);
+		}
+		return new JsonAnsiColorScheme(() -> getDefinitionByClasspath(jsonPath));
 	}
 
 	/**
@@ -92,25 +100,22 @@ public final class ColorSchemeProvider
 	}
 
 	/**
-	 * Attempt to load a color scheme from a JSON file.
+	 * Read and validate a color scheme from a JSON file.
 	 */
 	@Nonnull
-	private static AnsiColorScheme getByClasspath(String path)
+	private static ColorSchemeDefinition getDefinitionByClasspath(String path)
 	{
 		try (InputStream inputStream = ColorSchemeProvider.class.getClassLoader().getResourceAsStream(path))
 		{
-			if (inputStream == null)
-			{
-				throw new IllegalArgumentException("No color scheme found for path " + path);
-			}
-
 			ObjectMapper objectMapper = ObjectMapperConfig.configure(new ObjectMapper());
 			var colorSchemeDefinition = objectMapper.readValue(inputStream, ColorSchemeDefinition.class);
 
-			Set<ConstraintViolation<ColorSchemeDefinition>> violations = VALIDATOR.validate(colorSchemeDefinition);
+			Set<ConstraintViolation<ColorSchemeDefinition>> violations = VALIDATOR.get().validate(
+				colorSchemeDefinition
+			);
 			if (violations.isEmpty())
 			{
-				return new JsonAnsiColorScheme(colorSchemeDefinition);
+				return colorSchemeDefinition;
 			}
 
 			var errorMessage = new StringBuilder("Color scheme validation errors:");
