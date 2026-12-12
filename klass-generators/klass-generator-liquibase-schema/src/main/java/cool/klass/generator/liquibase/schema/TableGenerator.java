@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import cool.klass.generator.relational.mapping.RelationalSchemaGeneratorDataTypePropertyVisitor;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
@@ -117,7 +118,7 @@ public final class TableGenerator
 
 	private static String getDataType(DataTypeProperty dataTypeProperty)
 	{
-		var visitor = new LiquibaseSchemaGeneratorDataTypePropertyVisitor();
+		var visitor = new RelationalSchemaGeneratorDataTypePropertyVisitor();
 		dataTypeProperty.visit(visitor);
 		return visitor.getDataTypeSourceCode();
 	}
