@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.JsonAnsiColorScheme;
 import io.dropwizard.validation.ValidationMethod;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.MapIterable;
+import org.eclipse.collections.api.map.ImmutableOrderedMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -74,10 +74,9 @@ public record ColorSchemeDefinition(
 		return true;
 	}
 
-	public MapIterable<String, ColorSchemeRule> toRuleMap()
+	public ImmutableOrderedMap<String, ColorSchemeRule> toRuleMap()
 	{
-		// TODO 2025-03-16: Change the return type to be immutable, once Eclipse Collections supports it.
 		MutableOrderedMap<String, ColorSchemeRule> result = OrderedMapAdapter.adapt(new LinkedHashMap<>());
-		return this.rules.groupByUniqueKey(ColorSchemeRule::name, result).asUnmodifiable();
+		return this.rules.groupByUniqueKey(ColorSchemeRule::name, result).toImmutable();
 	}
 }

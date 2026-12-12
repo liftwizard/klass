@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.Co
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.ColorSchemeRule;
 import io.dropwizard.jersey.validation.Validators;
 import io.liftwizard.serialization.jackson.config.ObjectMapperConfig;
+import org.eclipse.collections.api.map.ImmutableOrderedMap;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -71,6 +72,10 @@ class ColorSchemeValidationTest
 			.toList();
 
 		assertThat(actualViolationMessages).as("There should be no validation violations for a valid scheme").isEmpty();
+
+		ImmutableOrderedMap<String, ColorSchemeRule> ruleMap = definition.toRuleMap();
+		assertThat(ruleMap.keysView()).as("Rules keep their declared order").containsExactly("background", "keyword");
+		assertThat(ruleMap.valuesView()).containsExactlyElementsOf(definition.rules());
 	}
 
 	@Test
