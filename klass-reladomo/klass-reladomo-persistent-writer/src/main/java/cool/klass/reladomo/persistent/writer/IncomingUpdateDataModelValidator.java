@@ -35,6 +35,7 @@ import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
@@ -95,6 +96,11 @@ public class IncomingUpdateDataModelValidator
 	protected final boolean isRoot;
 	protected final boolean isInProjection;
 
+	@Nonnull
+	private final Klass declaredClass;
+
+	private final boolean isTypeChanged;
+
 	public IncomingUpdateDataModelValidator(
 		@Nonnull DataStore dataStore,
 		@Nullable Klass userKlass,
@@ -113,10 +119,17 @@ public class IncomingUpdateDataModelValidator
 	{
 		this.dataStore = Objects.requireNonNull(dataStore);
 		this.userKlass = userKlass;
-		this.klass = Objects.requireNonNull(klass);
+		this.declaredClass = Objects.requireNonNull(klass);
 		this.operationMode = Objects.requireNonNull(operationMode);
 		this.mutationContext = Objects.requireNonNull(mutationContext);
-		this.persistentInstance = Objects.requireNonNull(persistentInstance);
+		// The json may name a subclass of the declared class, whose properties are stored with that subclass's object.
+		Klass concreteClass = IncomingTypeResolver.resolve(klass, objectNode);
+		Optional<Object> concreteInstance = Optional.ofNullable(
+			dataStore.getInstanceAs(persistentInstance, klass, concreteClass)
+		);
+		this.isTypeChanged = concreteInstance.isEmpty();
+		this.klass = concreteInstance.map((ignored) -> concreteClass).orElse(klass);
+		this.persistentInstance = concreteInstance.orElse(persistentInstance);
 		this.objectNode = Objects.requireNonNull(objectNode);
 		this.errors = Objects.requireNonNull(errors);
 		this.warnings = Objects.requireNonNull(warnings);
@@ -164,6 +177,12 @@ public class IncomingUpdateDataModelValidator
 		}
 		try
 		{
+			if (this.isTypeChanged)
+			{
+				this.handleTypeChanged();
+				return;
+			}
+
 			this.handleDataTypePropertiesInsideProjection();
 			this.handleAssociationEnds();
 		}
@@ -174,6 +193,18 @@ public class IncomingUpdateDataModelValidator
 				this.contextStack.pop();
 			}
 		}
+	}
+
+	private void handleTypeChanged()
+	{
+		String error = String.format(
+			"Error at %s. Expected '%s' to be %s, the type of the existing object, but got %s. An object cannot change its type.",
+			this.getContextString(),
+			IncomingTypeResolver.TYPE_NAME_FIELD,
+			this.dataStore.getMostSpecificSubclass(this.persistentInstance, this.declaredClass).getFullyQualifiedName(),
+			this.objectNode.path(IncomingTypeResolver.TYPE_NAME_FIELD)
+		);
+		this.errors.add(error);
 	}
 
 	// region DataTypeProperties

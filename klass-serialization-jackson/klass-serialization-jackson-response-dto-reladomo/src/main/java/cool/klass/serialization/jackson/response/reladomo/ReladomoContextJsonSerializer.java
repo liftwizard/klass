@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
@@ -106,7 +107,10 @@ public class ReladomoContextJsonSerializer
 		{
 			if (projectionParent.hasPolymorphicChildren())
 			{
-				jsonGenerator.writeStringField("__typename", mithraObject.getClass().getCanonicalName());
+				var type = (Klass) projectionParent.getClassifier();
+				Object typeInstance = this.dataStore.getInstanceAs(mithraObject, klass, type);
+				Klass mostSpecificSubclass = this.dataStore.getMostSpecificSubclass(typeInstance, type);
+				jsonGenerator.writeStringField("__typename", mostSpecificSubclass.getFullyQualifiedName());
 			}
 
 			this.handleObjectMembers(mithraObject, klass, jsonGenerator, projectionParent);
@@ -158,12 +162,56 @@ public class ReladomoContextJsonSerializer
 		if (projectionPrimitiveMember.isPolymorphic())
 		{
 			Classifier classifier = projectionPrimitiveMember.getProperty().getOwningClassifier();
-			if (!this.dataStore.isInstanceOf(mithraObject, classifier))
+			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, classifier);
+			if (declaringInstance != null)
 			{
-				return;
+				this.writeProjectionPrimitiveMember(
+					jsonGenerator,
+					declaringInstance,
+					ReladomoContextJsonSerializer.getDeclaringKlass(klass, classifier),
+					projectionPrimitiveMember
+				);
 			}
+			return;
 		}
 
+		this.writeProjectionPrimitiveMember(jsonGenerator, mithraObject, klass, projectionPrimitiveMember);
+	}
+
+	/**
+	 * Returns the object in the instance's hierarchy that stores the members that the classifier declares, or null when the instance is not an instance of the classifier.
+	 */
+	@Nullable
+	private MithraObject getInstanceDeclaring(
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull Classifier classifier
+	)
+	{
+		if (classifier instanceof Klass declaringClass)
+		{
+			return (MithraObject) this.dataStore.getInstanceAs(mithraObject, klass, declaringClass);
+		}
+		return this.dataStore.isInstanceOf(mithraObject, klass, classifier) ? mithraObject : null;
+	}
+
+	/**
+	 * Returns the class of the object that {@link #getInstanceDeclaring} returns.
+	 */
+	@Nonnull
+	private static Klass getDeclaringKlass(@Nonnull Klass klass, @Nonnull Classifier classifier)
+	{
+		return classifier instanceof Klass declaringClass ? declaringClass : klass;
+	}
+
+	private void writeProjectionPrimitiveMember(
+		@Nonnull JsonGenerator jsonGenerator,
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull ProjectionDataTypeProperty projectionPrimitiveMember
+	)
+		throws IOException
+	{
 		DataTypeProperty property = projectionPrimitiveMember.getProperty();
 		String propertyName = property.getName();
 		DataType dataType = property.getType();
@@ -208,12 +256,30 @@ public class ReladomoContextJsonSerializer
 		if (projectionWithAssociationEnd.isPolymorphic())
 		{
 			Classifier classifier = projectionWithAssociationEnd.getProperty().getOwningClassifier();
-			if (!this.dataStore.isInstanceOf(mithraObject, classifier))
+			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, classifier);
+			if (declaringInstance != null)
 			{
-				return;
+				this.writeProjectionWithReferenceProperty(
+					jsonGenerator,
+					declaringInstance,
+					ReladomoContextJsonSerializer.getDeclaringKlass(klass, classifier),
+					projectionWithAssociationEnd
+				);
 			}
+			return;
 		}
 
+		this.writeProjectionWithReferenceProperty(jsonGenerator, mithraObject, klass, projectionWithAssociationEnd);
+	}
+
+	private void writeProjectionWithReferenceProperty(
+		@Nonnull JsonGenerator jsonGenerator,
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull ProjectionWithReferenceProperty projectionWithAssociationEnd
+	)
+		throws IOException
+	{
 		ReferenceProperty referenceProperty = projectionWithAssociationEnd.getProperty();
 		Multiplicity multiplicity = referenceProperty.getMultiplicity();
 		String associationEndName = referenceProperty.getName();

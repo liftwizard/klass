@@ -1,0 +1,11 @@
+{
+	value: "put changed type value",
+	children: [
+		{
+			__typename: "cool.klass.xample.coverage.PolymorphicSecondChild",
+			key: "AbstractPolymorphicChild key 1 ☝",
+			value: "put changed type child value",
+			secondValue: "put changed type second value",
+		},
+	],
+}
