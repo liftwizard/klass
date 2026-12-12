@@ -14,3 +14,18 @@ class LongId
 {
     longId: Long id;
 }
+
+class OptionalKey
+{
+    optionalKey: String? key;
+}
+
+enumeration ExampleEnumeration
+{
+    DUMMY,
+}
+
+class OptionalEnumerationKey
+{
+    optionalEnumerationKey: ExampleEnumeration? key;
+}
