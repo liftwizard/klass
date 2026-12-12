@@ -88,6 +88,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass");
 		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties");
 		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource");
+		this.assertUrlReturns("polymorphicOwner.get", "polymorphicOwner");
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -122,6 +123,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.superclassAssociationSourceWrites();
+		this.polymorphicOwnerWrites();
 	}
 
 	private void swaggerSpecIsServed()
@@ -476,6 +478,40 @@ class CoverageExampleApplicationTest
 			.put(Entity.json(this.slurp("superclassAssociationSource.put.json5")));
 		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
 		this.assertUrlReturns("superclassAssociationSource.getAfterPut", "superclassAssociationSource");
+	}
+
+	private void polymorphicOwnerWrites()
+	{
+		var postTestName = "polymorphicOwner.post";
+		Client client = this.getClient(postTestName);
+		Response postResponse = client
+			.target("http://localhost:{port}/api/polymorphicOwner")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.post(Entity.json(this.slurp(postTestName + ".json5")));
+		// TODO: A child of an abstract type cannot name its subclass, so the type and the subclass's properties are reported as unknown.
+		this.assertResponse(postTestName, Status.BAD_REQUEST, postResponse);
+
+		var putTestName = "polymorphicOwner.put";
+		Response putResponse = client
+			.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.put(Entity.json(this.slurp(putTestName + ".json5")));
+		// TODO: Replacing fails the same way.
+		this.assertResponse(putTestName, Status.BAD_REQUEST, putResponse);
+
+		Response deleteResponse = client
+			.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 2 ✌")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.delete();
+		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
+		this.assertUrlReturns("polymorphicOwner.getAfterDelete", "polymorphicOwner");
+		this.assertUrlReturns("abstractPolymorphicChild.getAfterDelete", "abstractPolymorphicChild");
 	}
 
 	private String slurp(String suffix)

@@ -640,6 +640,45 @@ fragment SuperclassAssociationSourceFragment on SuperclassAssociationSource
 	}
 }
 
+fragment PolymorphicOwnerFragment on PolymorphicOwner
+{
+	key
+	value
+	children
+	{
+		...AbstractPolymorphicChildFragment
+	}
+}
+
+fragment AbstractPolymorphicChildFragment on AbstractPolymorphicChild
+{
+	__typename
+	key
+	value
+	... on PolymorphicFirstChild
+	{
+		firstValue
+	}
+	... on PolymorphicSecondChild
+	{
+		secondValue
+	}
+}
+
+fragment PolymorphicFirstChildFragment on PolymorphicFirstChild
+{
+	key
+	value
+	firstValue
+}
+
+fragment PolymorphicSecondChildFragment on PolymorphicSecondChild
+{
+	key
+	value
+	secondValue
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
