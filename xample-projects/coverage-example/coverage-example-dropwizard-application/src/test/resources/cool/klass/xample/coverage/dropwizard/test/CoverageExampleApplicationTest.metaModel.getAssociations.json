@@ -6877,29 +6877,60 @@
 					"__typename": "klass.model.meta.domain.OrCriteria",
 					"left":
 					{
-						"__typename": "klass.model.meta.domain.OperatorCriteria",
-						"operator": "==",
-						"sourceExpressionValue":
+						"__typename": "klass.model.meta.domain.OrCriteria",
+						"left":
 						{
-							"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-							"klass":
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
 							{
-								"name": "OrFilteredTarget"
-							},
-							"associationEnds": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
+								"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+								"klass":
 								{
 									"name": "OrFilteredTarget"
 								},
-								"name": "status"
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "OrFilteredTarget"
+									},
+									"name": "status"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.StringLiteral",
+								"value": "active"
 							}
 						},
-						"targetExpressionValue":
+						"right":
 						{
-							"__typename": "klass.model.meta.domain.StringLiteral",
-							"value": "active"
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+								"klass":
+								{
+									"name": "OrFilteredTarget"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "OrFilteredTarget"
+									},
+									"name": "status"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.StringLiteral",
+								"value": "quote \" backslash \\"
+							}
 						}
 					},
 					"right":
@@ -6926,7 +6957,7 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.StringLiteral",
-							"value": "quote \\\" backslash \\\\"
+							"value": "café"
 						}
 					}
 				},

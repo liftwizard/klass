@@ -107,9 +107,8 @@ class ExpressionValueToRelationshipVisitor
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		// The value is the source text between the quotes, with its escape sequences as written
-		// TODO: Support unicode escapes, which Reladomo's relationship grammar rejects
-		this.stringBuilder.append('"').append(stringLiteralValue.getValue()).append('"');
+		// TODO: Support characters above U+00FF, which Reladomo's relationship lexer rejects whether they are escaped or not
+		this.stringBuilder.append(stringLiteralValue.getQuotedValue());
 	}
 
 	@Override
