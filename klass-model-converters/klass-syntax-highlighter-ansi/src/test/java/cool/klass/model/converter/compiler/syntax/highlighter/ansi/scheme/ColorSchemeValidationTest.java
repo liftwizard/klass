@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -29,6 +28,8 @@ import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.Co
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.ColorSchemeRule;
 import io.dropwizard.jersey.validation.Validators;
 import io.liftwizard.serialization.jackson.config.ObjectMapperConfig;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.MutableList;
 import org.fusesource.jansi.Ansi;
 import org.junit.jupiter.api.Test;
 
@@ -74,7 +75,7 @@ class ColorSchemeValidationTest
 
 		assertThat(actualViolationMessages).as("There should be no validation violations for a valid scheme").isEmpty();
 
-		List<String> loads = new ArrayList<>();
+		MutableList<String> loads = Lists.mutable.empty();
 		var colorScheme = new JsonAnsiColorScheme(() ->
 		{
 			loads.add("load");
