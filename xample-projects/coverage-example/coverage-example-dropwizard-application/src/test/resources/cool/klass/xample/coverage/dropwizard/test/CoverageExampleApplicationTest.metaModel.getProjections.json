@@ -5889,12 +5889,16 @@
 		"packageName": "cool.klass.xample.coverage",
 		"rootProjection":
 		{
+			"__typename": "klass.model.meta.domain.RootProjection",
 			"name": "AbstractInheritedPropertiesProjection",
+			"qualifyingClassifier": null,
 			"children": [
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
+					"qualifyingClassifier": null,
 					"children": [],
+					"headerText": "AbstractInheritedProperties key",
 					"dataTypeProperty":
 					{
 						"owningClassifier":
@@ -5907,7 +5911,9 @@
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "inheritedRequiredString",
+					"qualifyingClassifier": null,
 					"children": [],
+					"headerText": "AbstractInheritedProperties inheritedRequiredString",
 					"dataTypeProperty":
 					{
 						"owningClassifier":
@@ -5920,7 +5926,9 @@
 				{
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "inheritedOptionalString",
+					"qualifyingClassifier": null,
 					"children": [],
+					"headerText": "AbstractInheritedProperties inheritedOptionalString",
 					"dataTypeProperty":
 					{
 						"owningClassifier":
