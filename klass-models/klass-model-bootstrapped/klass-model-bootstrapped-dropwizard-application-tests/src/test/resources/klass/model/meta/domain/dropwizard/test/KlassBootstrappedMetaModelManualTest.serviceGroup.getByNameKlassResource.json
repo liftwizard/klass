@@ -68,7 +68,7 @@
 				},
 				{
 					"verb": "PUT",
-					"ordinal": 0,
+					"ordinal": 1,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -108,7 +108,7 @@
 				},
 				{
 					"verb": "DELETE",
-					"ordinal": 0,
+					"ordinal": 2,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -150,7 +150,7 @@
 		},
 		{
 			"url": "/meta/class",
-			"ordinal": 0,
+			"ordinal": 1,
 			"parameters": [],
 			"services": [
 				{
@@ -172,7 +172,7 @@
 				},
 				{
 					"verb": "PUT",
-					"ordinal": 0,
+					"ordinal": 1,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -186,7 +186,7 @@
 				},
 				{
 					"verb": "DELETE",
-					"ordinal": 0,
+					"ordinal": 2,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
