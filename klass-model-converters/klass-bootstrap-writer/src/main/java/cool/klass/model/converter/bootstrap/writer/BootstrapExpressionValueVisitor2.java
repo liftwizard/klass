@@ -37,6 +37,8 @@ import cool.klass.model.meta.domain.api.value.literal.UserLiteral;
 import klass.model.meta.domain.BooleanLiteral;
 import klass.model.meta.domain.FloatingPointLiteral;
 import klass.model.meta.domain.IntegerLiteral;
+import klass.model.meta.domain.LiteralList;
+import klass.model.meta.domain.LiteralListElement;
 import klass.model.meta.domain.MemberReferencePath;
 import klass.model.meta.domain.MemberReferencePathAssociationEndMapping;
 import klass.model.meta.domain.StringLiteral;
@@ -65,6 +67,8 @@ public class BootstrapExpressionValueVisitor2
 	private final MutableList<IntegerLiteral> bootstrappedIntegerLiterals = Lists.mutable.empty();
 	private final MutableList<FloatingPointLiteral> bootstrappedFloatingPointLiterals = Lists.mutable.empty();
 	private final MutableList<StringLiteral> bootstrappedStringLiterals = Lists.mutable.empty();
+	private final MutableList<LiteralList> bootstrappedLiteralLists = Lists.mutable.empty();
+	private final MutableList<LiteralListElement> bootstrappedLiteralListElements = Lists.mutable.empty();
 
 	public BootstrapExpressionValueVisitor2(
 		ImmutableMap<ExpressionValue, klass.model.meta.domain.ExpressionValue> expressionValuesByExpressionValue
@@ -116,6 +120,16 @@ public class BootstrapExpressionValueVisitor2
 	public MutableList<StringLiteral> getBootstrappedStringLiterals()
 	{
 		return this.bootstrappedStringLiterals;
+	}
+
+	public MutableList<LiteralList> getBootstrappedLiteralLists()
+	{
+		return this.bootstrappedLiteralLists;
+	}
+
+	public MutableList<LiteralListElement> getBootstrappedLiteralListElements()
+	{
+		return this.bootstrappedLiteralListElements;
 	}
 
 	@Override
@@ -216,9 +230,22 @@ public class BootstrapExpressionValueVisitor2
 	@Override
 	public void visitLiteralList(@Nonnull LiteralListValue literalListValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitLiteralList() not implemented yet"
-		);
+		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(literalListValue);
+		var bootstrappedLiteralList = new LiteralList();
+		this.bootstrappedLiteralLists.add(bootstrappedLiteralList);
+		bootstrappedLiteralList.setId(bootstrappedExpressionValue.getId());
+
+		literalListValue.getLiteralValues().forEachWithIndex((literalValue, ordinal) ->
+		{
+			literalValue.visit(this);
+
+			var bootstrappedLiteral = this.expressionValuesByExpressionValue.get(literalValue);
+			var bootstrappedLiteralListElement = new LiteralListElement();
+			this.bootstrappedLiteralListElements.add(bootstrappedLiteralListElement);
+			bootstrappedLiteralListElement.setLiteralListId(bootstrappedExpressionValue.getId());
+			bootstrappedLiteralListElement.setLiteralId(bootstrappedLiteral.getId());
+			bootstrappedLiteralListElement.setOrdinal(ordinal);
+		});
 	}
 
 	@Override

@@ -105,9 +105,7 @@ public class BootstrapExpressionValueVisitor3
 	@Override
 	public void visitLiteralList(@Nonnull LiteralListValue literalListValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitLiteralList() not implemented yet"
-		);
+		literalListValue.getLiteralValues().each((literalValue) -> literalValue.visit(this));
 	}
 
 	@Override

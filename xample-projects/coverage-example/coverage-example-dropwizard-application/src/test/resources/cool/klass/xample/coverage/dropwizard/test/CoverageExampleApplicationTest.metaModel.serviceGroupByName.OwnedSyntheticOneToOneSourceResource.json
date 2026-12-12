@@ -161,6 +161,68 @@
 					"orderBys": []
 				}
 			]
+		},
+		{
+			"url": "/ownedSyntheticOneToOneSource/literalList",
+			"ordinal": 3,
+			"parameters": [],
+			"services": [
+				{
+					"verb": "GET",
+					"ordinal": 0,
+					"serviceMultiplicity": "many",
+					"projection":
+					{
+						"name": "OwnedSyntheticOneToOneSourceProjection"
+					},
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.OperatorCriteria",
+						"operator": "in",
+						"sourceExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+							"klass":
+							{
+								"name": "OwnedSyntheticOneToOneSource"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "OwnedSyntheticOneToOneSource"
+								},
+								"name": "id"
+							}
+						},
+						"targetExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.LiteralList",
+							"elements": [
+								{
+									"literal":
+									{
+										"__typename": "klass.model.meta.domain.IntegerLiteral",
+										"value": 1
+									}
+								},
+								{
+									"literal":
+									{
+										"__typename": "klass.model.meta.domain.IntegerLiteral",
+										"value": 3
+									}
+								}
+							]
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
 		}
 	]
 }

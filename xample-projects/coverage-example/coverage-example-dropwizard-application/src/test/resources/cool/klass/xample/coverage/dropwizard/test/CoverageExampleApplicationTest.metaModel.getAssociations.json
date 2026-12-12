@@ -1160,6 +1160,169 @@
 		}
 	},
 	{
+		"name": "LiteralListHasElements",
+		"packageName": "klass.model.meta.domain",
+		"associationEnds": [
+			{
+				"name": "literalList",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "LiteralList"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "elements",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "LiteralListElement"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": [
+					{
+						"orderByDirection": "ascending",
+						"ordinal": 0,
+						"thisMemberReferencePath":
+						{
+							"klass":
+							{
+								"name": "LiteralListElement"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "LiteralListElement"
+								},
+								"name": "ordinal"
+							}
+						}
+					}
+				]
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "LiteralList"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ExpressionValue"
+					},
+					"name": "id"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "LiteralListElement"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "LiteralListElement"
+					},
+					"name": "literalListId"
+				}
+			}
+		}
+	},
+	{
+		"name": "LiteralListElementHasLiteral",
+		"packageName": "klass.model.meta.domain",
+		"associationEnds": [
+			{
+				"name": "literalListElement",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "LiteralListElement"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "literal",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "ExpressionValue"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "LiteralListElement"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "LiteralListElement"
+					},
+					"name": "literalId"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "ExpressionValue"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ExpressionValue"
+					},
+					"name": "id"
+				}
+			}
+		}
+	},
+	{
 		"name": "ParameterReferenceHasParameter",
 		"packageName": "klass.model.meta.domain",
 		"associationEnds": [
