@@ -209,7 +209,7 @@
 						"targetExpressionValue":
 						{
 							"__typename": "klass.model.meta.domain.StringLiteral",
-							"value": "quote \\\" backslash \\\\ unicode \\u261D"
+							"value": "quote \" backslash \\ unicode ☝"
 						}
 					},
 					"authorizeCriteria": null,
