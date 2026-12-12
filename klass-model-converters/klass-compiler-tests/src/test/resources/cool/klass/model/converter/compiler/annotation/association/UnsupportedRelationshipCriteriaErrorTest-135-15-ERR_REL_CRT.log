@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasLeftNullTargets' compares null with 'FilterTarget.status', and null has to be on the right.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:135:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m129║ [35massociation [39mSourceHasLeftNullTargets
+[39m130║ [36m{
+[39m134║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m135║             [35m&& [35mnull [35m== [39mFilterTarget[36m.[39mstatus
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m136║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:135:16[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m135[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════

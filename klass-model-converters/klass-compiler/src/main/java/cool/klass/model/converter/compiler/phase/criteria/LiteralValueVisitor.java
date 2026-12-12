@@ -130,7 +130,7 @@ public class LiteralValueVisitor
 	 * The lexer only accepts Java's escape sequences and unicode escapes, so every backslash here starts one of them.
 	 */
 	@Nonnull
-	private static String replaceEscapeSequences(@Nonnull String text)
+	public static String replaceEscapeSequences(@Nonnull String text)
 	{
 		var result = new StringBuilder(text.length());
 		var index = 0;

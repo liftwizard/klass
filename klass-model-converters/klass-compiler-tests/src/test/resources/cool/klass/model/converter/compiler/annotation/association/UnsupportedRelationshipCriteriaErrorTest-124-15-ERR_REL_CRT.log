@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'SourceHasStartsWithTargets' cannot use the operator 'startsWith'.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:124:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m118║ [35massociation [39mSourceHasStartsWithTargets
+[39m119║ [36m{
+[39m123║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m124║             [35m&& [39mFilterTarget[36m.[39mstatus [35mstartsWith [34m"a"
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m125║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:124:16[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m124[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════

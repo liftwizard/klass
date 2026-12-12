@@ -41,7 +41,7 @@ class OperatorToRelationshipVisitor
 	@Override
 	public void visitEquality(@Nonnull EqualityOperator equalityOperator)
 	{
-		this.stringBuilder.append(" = ");
+		this.stringBuilder.append(equalityOperator.getOperatorText().equals("!=") ? " != " : " = ");
 	}
 
 	@Override
