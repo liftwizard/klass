@@ -16,20 +16,15 @@
 
 package cool.klass.generator.reladomo.mergehook;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.PackageableElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -40,17 +35,15 @@ import org.eclipse.collections.api.set.ImmutableSet;
 
 // TODO: Consider moving this into its own module.
 public class ReladomoMergeHookGenerator
+	extends AbstractFileGenerator
 {
 	private static final Converter<String, String> LOWER_CAMEL_TO_UPPER_CAMEL = CaseFormat.LOWER_CAMEL.converterTo(
 		CaseFormat.UPPER_CAMEL
 	);
 
-	@Nonnull
-	private final DomainModel domainModel;
-
 	public ReladomoMergeHookGenerator(@Nonnull DomainModel domainModel)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 	}
 
 	public void writeMergeHookFiles(@Nonnull Path outputPath)
@@ -64,35 +57,12 @@ public class ReladomoMergeHookGenerator
 
 	private void writeMergeHookFile(@Nonnull Klass klass, @Nonnull Path outputPath)
 	{
-		Path mergeHookOutputPath = this.getMergeHookOutputPath(outputPath, klass);
-		String classSourceCode = this.getSourceCode(klass);
-		this.printStringToFile(mergeHookOutputPath, classSourceCode);
-	}
-
-	@Nonnull
-	private Path getMergeHookOutputPath(@Nonnull Path outputPath, @Nonnull PackageableElement packageableElement)
-	{
-		String packageRelativePath = packageableElement.getPackageName().replaceAll("\\.", "/");
-		Path mergeHookDirectory = outputPath
-			.resolve(packageRelativePath)
-			.resolve("reladomo")
-			.resolve("merge")
-			.resolve("hook");
-		mergeHookDirectory.toFile().mkdirs();
-		String fileName = packageableElement.getName() + "MergeHook.java";
-		return mergeHookDirectory.resolve(fileName);
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
-		catch (FileNotFoundException e)
-		{
-			throw new RuntimeException(e);
-		}
+		this.writeFile(
+			outputPath,
+			klass.getPackageName() + ".reladomo.merge.hook",
+			klass.getName() + "MergeHook.java",
+			this.getSourceCode(klass)
+		);
 	}
 
 	@Nonnull

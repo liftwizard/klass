@@ -16,15 +16,12 @@
 
 package cool.klass.generator.uml.nomnoml;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
@@ -42,10 +39,8 @@ import cool.klass.model.meta.domain.api.service.ServiceGroup;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class UmlNomnomlGenerator
+	extends AbstractFileGenerator
 {
-	@Nonnull
-	private final DomainModel domainModel;
-
 	@Nonnull
 	private final String rootPackageName;
 
@@ -58,7 +53,7 @@ public class UmlNomnomlGenerator
 		@Nonnull String applicationName
 	)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 		this.rootPackageName = Objects.requireNonNull(rootPackageName);
 		this.applicationName = Objects.requireNonNull(applicationName);
 	}
@@ -76,8 +71,7 @@ public class UmlNomnomlGenerator
 			"\n" +
 			topLevelElementsSourceCode;
 
-		Path schemaOutputPath = this.getOutputPath(outputPath);
-		this.printStringToFile(schemaOutputPath, sourceCode);
+		this.writeFile(outputPath, this.rootPackageName + ".uml.nomnoml", this.applicationName + ".noml", sourceCode);
 	}
 
 	private String getSourceCode(TopLevelElement packageableElement)
@@ -85,28 +79,6 @@ public class UmlNomnomlGenerator
 		var visitor = new TopLevelElementSourceCodeVisitor();
 		packageableElement.visit(visitor);
 		return visitor.getSourceCode();
-	}
-
-	@Nonnull
-	private Path getOutputPath(@Nonnull Path outputPath)
-	{
-		String packageRelativePath = this.rootPackageName.replaceAll("\\.", "/");
-		Path outputDirectory = outputPath.resolve(packageRelativePath).resolve("uml").resolve("nomnoml");
-		outputDirectory.toFile().mkdirs();
-		String fileName = this.applicationName + ".noml";
-		return outputDirectory.resolve(fileName);
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
-		catch (FileNotFoundException e)
-		{
-			throw new RuntimeException(e);
-		}
 	}
 
 	private static final class TopLevelElementSourceCodeVisitor

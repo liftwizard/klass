@@ -17,7 +17,6 @@
 package cool.klass.generator.dropwizard.plugin;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Path;
 
 import cool.klass.generator.dropwizard.ApplicationSuperClassGenerator;
@@ -67,19 +66,12 @@ public class GenerateAbstractApplicationMojo
 
 		DomainModel domainModel = this.getDomainModel();
 		Path outputPath = this.outputDirectory.toPath();
-		try
-		{
-			var abstractApplicationGenerator = new ApplicationSuperClassGenerator(
-				domainModel,
-				this.rootPackageName,
-				this.applicationName
-			);
-			abstractApplicationGenerator.writeAbstractApplicationFile(outputPath);
-		}
-		catch (IOException e)
-		{
-			throw new MojoExecutionException(e.getMessage(), e);
-		}
+		var abstractApplicationGenerator = new ApplicationSuperClassGenerator(
+			domainModel,
+			this.rootPackageName,
+			this.applicationName
+		);
+		abstractApplicationGenerator.writeAbstractApplicationFile(outputPath);
 
 		this.mavenProject.addCompileSourceRoot(this.outputDirectory.getPath());
 	}

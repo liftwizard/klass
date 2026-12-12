@@ -16,11 +16,6 @@
 
 package cool.klass.generator.klass.html;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.text.MessageFormat;
 import java.util.Objects;
@@ -31,6 +26,7 @@ import javax.annotation.Nullable;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.NamedElement;
@@ -47,16 +43,18 @@ import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.impl.list.mutable.ListAdapter;
 
 public class KlassSourceCodeHtmlGenerator
+	extends AbstractFileGenerator
 {
 	public static final Converter<String, String> CONVERTER = CaseFormat.UPPER_UNDERSCORE.converterTo(
 		CaseFormat.LOWER_HYPHEN
 	);
 
-	private final DomainModelWithSourceCode domainModel;
+	private final DomainModelWithSourceCode domainModelWithSourceCode;
 
 	public KlassSourceCodeHtmlGenerator(DomainModelWithSourceCode domainModel)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
+		this.domainModelWithSourceCode = domainModel;
 	}
 
 	public static String getSourceCode(
@@ -217,56 +215,13 @@ public class KlassSourceCodeHtmlGenerator
 
 	private void writeHtmlFile(SourceCode sourceCode, Path outputPath)
 	{
-		Path htmlOutputPath = KlassSourceCodeHtmlGenerator.getOutputPath(outputPath, sourceCode);
-		String sourceCodeText = getSourceCode(this.domainModel, sourceCode);
-		KlassSourceCodeHtmlGenerator.printStringToFile(htmlOutputPath, sourceCodeText);
-	}
-
-	@Nonnull
-	private static Path getOutputPath(@Nonnull Path outputPath, @Nonnull SourceCode sourceCode)
-	{
-		Path parentPath = KlassSourceCodeHtmlGenerator.getParentPath(sourceCode);
-		Path absoluteParentPath = outputPath.resolve(parentPath);
-		Objects.requireNonNull(absoluteParentPath);
-		File absoluteParentFile = absoluteParentPath.toFile();
-		Objects.requireNonNull(absoluteParentFile);
-		absoluteParentFile.mkdirs();
-
-		String fileName = sourceCode.getSourceName() + ".html";
-
-		return outputPath.resolve(fileName);
-	}
-
-	private static Path getParentPath(SourceCode sourceCode)
-	{
-		return sourceCode
-			.getMacroSourceCode()
-			.map(KlassSourceCodeHtmlGenerator::getParentPath)
-			.orElseGet(() -> KlassSourceCodeHtmlGenerator.getRootParentPath(sourceCode));
-	}
-
-	private static Path getRootParentPath(SourceCode sourceCode)
-	{
-		String sourceName = sourceCode.getSourceName();
-		var sourceFile = new File(sourceName);
-		return sourceFile.toPath().getParent();
-	}
-
-	private static void printStringToFile(@Nonnull Path path, String contents)
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
-		catch (FileNotFoundException e)
-		{
-			throw new RuntimeException(e);
-		}
+		Path htmlOutputPath = outputPath.resolve(sourceCode.getSourceName() + ".html");
+		this.writeFile(htmlOutputPath, getSourceCode(this.domainModelWithSourceCode, sourceCode));
 	}
 
 	public void writeHtmlFiles(@Nonnull Path outputPath)
 	{
-		this.domainModel
+		this.domainModelWithSourceCode
 			.getSourceCodes()
 			// TODO: Graft in macros
 			.select((sourceCode) -> sourceCode.getMacroSourceCode().isEmpty())

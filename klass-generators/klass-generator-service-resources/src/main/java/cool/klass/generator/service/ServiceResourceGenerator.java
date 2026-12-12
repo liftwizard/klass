@@ -16,11 +16,6 @@
 
 package cool.klass.generator.service;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.text.MessageFormat;
 import java.util.Objects;
@@ -30,6 +25,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.DomainModel;
@@ -62,13 +58,11 @@ import org.eclipse.collections.api.tuple.primitive.ObjectBooleanPair;
 import org.eclipse.collections.impl.tuple.primitive.PrimitiveTuples;
 
 public class ServiceResourceGenerator
+	extends AbstractFileGenerator
 {
 	private static final Converter<String, String> UPPER_TO_LOWER_CAMEL = CaseFormat.UPPER_CAMEL.converterTo(
 		CaseFormat.LOWER_CAMEL
 	);
-
-	@Nonnull
-	private final DomainModel domainModel;
 
 	@Nonnull
 	private final String applicationName;
@@ -82,35 +76,24 @@ public class ServiceResourceGenerator
 		@Nonnull String rootPackageName
 	)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 		this.applicationName = Objects.requireNonNull(applicationName);
 		this.rootPackageName = Objects.requireNonNull(rootPackageName);
 	}
 
 	public void writeServiceResourceFiles(@Nonnull Path outputPath)
-		throws IOException
 	{
 		for (ServiceGroup serviceGroup : this.domainModel.getServiceGroups())
 		{
 			// TODO: Instead of inferring a resource name, change the DSL to include it in the declaration, like this:
 			// service QuestionResource on Question
 
-			String packageRelativePath = serviceGroup.getKlass().getPackageName().replaceAll("\\.", "/");
-			Path serviceGroupDirectory = outputPath.resolve(packageRelativePath).resolve("service").resolve("resource");
-			serviceGroupDirectory.toFile().mkdirs();
-			String fileName = serviceGroup.getKlass().getName() + "Resource.java";
-			Path serviceGroupOutputPath = serviceGroupDirectory.resolve(fileName);
-
-			this.printStringToFile(serviceGroupOutputPath, this.getServiceGroupSourceCode(serviceGroup));
-		}
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-		throws FileNotFoundException
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
+			this.writeFile(
+				outputPath,
+				serviceGroup.getKlass().getPackageName() + ".service.resource",
+				serviceGroup.getKlass().getName() + "Resource.java",
+				this.getServiceGroupSourceCode(serviceGroup)
+			);
 		}
 	}
 

@@ -17,7 +17,6 @@
 package cool.klass.generator.meta.constants.plugin;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Path;
 
 import cool.klass.generator.meta.constants.JavaConstantsMetaModelGenerator;
@@ -64,19 +63,12 @@ public class GenerateJavaConstantsMetaModelMojo
 		{
 			DomainModel domainModel = this.getDomainModel();
 			Path outputPath = this.outputDirectory.toPath();
-			try
-			{
-				var javaConstantsMetaModelGenerator = new JavaConstantsMetaModelGenerator(
-					domainModel,
-					this.applicationName,
-					this.rootPackageName
-				);
-				javaConstantsMetaModelGenerator.writeJavaConstantsMetaModelFiles(outputPath);
-			}
-			catch (IOException e)
-			{
-				throw new MojoExecutionException(e.getMessage(), e);
-			}
+			var javaConstantsMetaModelGenerator = new JavaConstantsMetaModelGenerator(
+				domainModel,
+				this.applicationName,
+				this.rootPackageName
+			);
+			javaConstantsMetaModelGenerator.writeJavaConstantsMetaModelFiles(outputPath);
 			return null;
 		});
 

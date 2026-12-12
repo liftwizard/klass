@@ -98,7 +98,7 @@ public class ReladomoObjectFileGenerator
 
 		// TODO: Arrange Reladomo xmls in relative paths
 		Path fullPath = outputPath.resolve(klass.getName() + ".xml");
-		this.printStringToFile(fullPath, xmlString);
+		this.writeFile(fullPath, xmlString);
 	}
 
 	private void convertAndMarshall(

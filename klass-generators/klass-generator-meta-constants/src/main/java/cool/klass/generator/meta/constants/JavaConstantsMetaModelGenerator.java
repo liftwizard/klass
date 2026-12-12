@@ -16,11 +16,6 @@
 
 package cool.klass.generator.meta.constants;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.text.MessageFormat;
 import java.util.Objects;
@@ -30,6 +25,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
@@ -61,13 +57,11 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.tuple.Pair;
 
 public class JavaConstantsMetaModelGenerator
+	extends AbstractFileGenerator
 {
 	private static final Converter<String, String> TO_CONSTANT_CASE = CaseFormat.LOWER_CAMEL.converterTo(
 		CaseFormat.UPPER_UNDERSCORE
 	);
-
-	@Nonnull
-	private final DomainModel domainModel;
 
 	@Nonnull
 	private final String applicationName;
@@ -81,51 +75,58 @@ public class JavaConstantsMetaModelGenerator
 		@Nonnull String rootPackageName
 	)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 		this.applicationName = Objects.requireNonNull(applicationName);
 		this.rootPackageName = Objects.requireNonNull(rootPackageName);
 	}
 
 	public void writeJavaConstantsMetaModelFiles(@Nonnull Path outputPath)
-		throws IOException
 	{
-		Path domainModelOutputPath = this.getOutputPath(outputPath);
-		this.printStringToFile(domainModelOutputPath, this.getDomainModelSourceCode());
+		this.writeFile(
+			outputPath,
+			this.rootPackageName + ".meta.constants",
+			this.applicationName + "DomainModel.java",
+			this.getDomainModelSourceCode()
+		);
 
 		for (Enumeration enumeration : this.domainModel.getEnumerations())
 		{
-			Path path = this.getOutputPath(outputPath, enumeration);
-			String enumerationSourceCode = this.getEnumerationSourceCode(enumeration);
-			this.printStringToFile(path, enumerationSourceCode);
+			this.writeFile(outputPath, enumeration, this.getEnumerationSourceCode(enumeration));
 		}
 
 		for (Interface eachInterface : this.domainModel.getInterfaces())
 		{
-			Path path = this.getOutputPath(outputPath, eachInterface);
-			String classSourceCode = this.getInterfaceSourceCode(eachInterface);
-			this.printStringToFile(path, classSourceCode);
+			this.writeFile(outputPath, eachInterface, this.getInterfaceSourceCode(eachInterface));
 		}
 
 		for (Klass klass : this.domainModel.getClasses())
 		{
-			Path path = this.getOutputPath(outputPath, klass);
-			String classSourceCode = this.getClassSourceCode(klass);
-			this.printStringToFile(path, classSourceCode);
+			this.writeFile(outputPath, klass, this.getClassSourceCode(klass));
 		}
 
 		for (Association association : this.domainModel.getAssociations())
 		{
-			Path path = this.getOutputPath(outputPath, association);
-			String associationSourceCode = this.getAssociationSourceCode(association);
-			this.printStringToFile(path, associationSourceCode);
+			this.writeFile(outputPath, association, this.getAssociationSourceCode(association));
 		}
 
 		for (Projection projection : this.domainModel.getProjections())
 		{
-			Path path = this.getOutputPath(outputPath, projection);
-			String projectionSourceCode = this.getProjectionSourceCode(projection);
-			this.printStringToFile(path, projectionSourceCode);
+			this.writeFile(outputPath, projection, this.getProjectionSourceCode(projection));
 		}
+	}
+
+	private void writeFile(
+		@Nonnull Path outputPath,
+		@Nonnull PackageableElement packageableElement,
+		@Nonnull String sourceCode
+	)
+	{
+		this.writeFile(
+			outputPath,
+			packageableElement.getPackageName() + ".meta.constants",
+			packageableElement.getName() + "_" + this.getTypeName(packageableElement) + ".java",
+			sourceCode
+		);
 	}
 
 	@Nonnull
@@ -407,45 +408,6 @@ public class JavaConstantsMetaModelGenerator
 		}
 
 		throw new AssertionError(element.getClass().getSimpleName());
-	}
-
-	@Nonnull
-	public Path getOutputPath(@Nonnull Path outputPath)
-	{
-		String rootPackageRelativePath = this.rootPackageName.replaceAll("\\.", "/");
-
-		Path directory = outputPath.resolve(rootPackageRelativePath).resolve("meta").resolve("constants");
-		directory.toFile().mkdirs();
-		return directory.resolve(this.applicationName + "DomainModel.java");
-	}
-
-	@Nonnull
-	public Path getOutputPath(@Nonnull Path outputPath, @Nonnull PackageableElement packageableElement)
-	{
-		String packageRelativePath = packageableElement.getPackageName().replaceAll("\\.", "/");
-		Path directory = outputPath.resolve(packageRelativePath).resolve("meta").resolve("constants");
-		directory.toFile().mkdirs();
-		String fileName = packageableElement.getName() + "_" + this.getTypeName(packageableElement) + ".java";
-		return directory.resolve(fileName);
-	}
-
-	@Nonnull
-	public Path getOutputPath(@Nonnull Path outputPath, @Nonnull Projection projection)
-	{
-		String packageRelativePath = projection.getPackageName().replaceAll("\\.", "/");
-		Path directory = outputPath.resolve(packageRelativePath).resolve("meta").resolve("constants");
-		directory.toFile().mkdirs();
-		String fileName = projection.getName() + "_" + this.getTypeName(projection) + ".java";
-		return directory.resolve(fileName);
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-		throws FileNotFoundException
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
 	}
 
 	@Nonnull

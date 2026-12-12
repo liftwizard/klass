@@ -16,24 +16,18 @@
 
 package cool.klass.generator.dropwizard;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
 
 public class ApplicationSuperClassGenerator
+	extends AbstractFileGenerator
 {
-	@Nonnull
-	private final DomainModel domainModel;
-
 	@Nonnull
 	private final String rootPackageName;
 
@@ -43,29 +37,20 @@ public class ApplicationSuperClassGenerator
 	@Nonnull
 	private final String packageName;
 
-	@Nonnull
-	private final String relativePath;
-
 	public ApplicationSuperClassGenerator(
 		@Nonnull DomainModel domainModel,
 		@Nonnull String rootPackageName,
 		@Nonnull String applicationName
 	)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 		this.rootPackageName = Objects.requireNonNull(rootPackageName);
 		this.applicationName = Objects.requireNonNull(applicationName);
 		this.packageName = rootPackageName + ".dropwizard.application";
-		this.relativePath = this.packageName.replaceAll("\\.", "/");
 	}
 
 	public void writeAbstractApplicationFile(@Nonnull Path outputPath)
-		throws IOException
 	{
-		Path path = outputPath.resolve(this.relativePath);
-		path.toFile().mkdirs();
-		Path javaPath = path.resolve("Abstract" + this.applicationName + "Application.java");
-
 		// @formatter:off
 		// language=JAVA
 		String sourceCode = ""
@@ -126,7 +111,8 @@ public class ApplicationSuperClassGenerator
 				+ "}\n";
 		// @formatter:on
 
-		this.printStringToFile(javaPath, sourceCode);
+		String fileName = "Abstract" + this.applicationName + "Application.java";
+		this.writeFile(outputPath, this.packageName, fileName, sourceCode);
 	}
 
 	private String getResourceImports()
@@ -150,14 +136,5 @@ public class ApplicationSuperClassGenerator
 			"        environment.jersey().register(new %s(domainModel, dataStore, clock));%n",
 			serviceGroup.getName()
 		);
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-		throws FileNotFoundException
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
 	}
 }

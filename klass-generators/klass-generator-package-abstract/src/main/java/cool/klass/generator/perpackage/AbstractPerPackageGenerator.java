@@ -16,27 +16,21 @@
 
 package cool.klass.generator.perpackage;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.PackageableElement;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public abstract class AbstractPerPackageGenerator
+	extends AbstractFileGenerator
 {
-	@Nonnull
-	protected final DomainModel domainModel;
-
 	protected AbstractPerPackageGenerator(@Nonnull DomainModel domainModel)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 	}
 
 	public void writeFiles(@Nonnull Path outputPath)
@@ -60,31 +54,10 @@ public abstract class AbstractPerPackageGenerator
 
 	protected void writeFile(String fullyQualifiedPackage, Path outputPath)
 	{
-		Path klassOutputPath = this.getOutputPath(outputPath, fullyQualifiedPackage);
-		String sourceCode = this.getPackageSourceCode(fullyQualifiedPackage);
+		Path packageDirectory = this.getPackageDirectory(outputPath, fullyQualifiedPackage);
+		Path klassOutputPath = this.getPluginRelativePath(packageDirectory).resolve(this.getFileName());
 
-		this.printStringToFile(klassOutputPath, sourceCode);
-	}
-
-	@Nonnull
-	private Path getOutputPath(@Nonnull Path outputPath, @Nonnull String fullyQualifiedPackage)
-	{
-		String packageRelativePathString = fullyQualifiedPackage.replaceAll("\\.", "/");
-		Path packageRelativePath = this.getPluginRelativePath(outputPath.resolve(packageRelativePathString));
-		packageRelativePath.toFile().mkdirs();
-		return packageRelativePath.resolve(this.getFileName());
-	}
-
-	protected void printStringToFile(@Nonnull Path path, String contents)
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
-		catch (FileNotFoundException e)
-		{
-			throw new RuntimeException(e);
-		}
+		this.writeFile(klassOutputPath, this.getPackageSourceCode(fullyQualifiedPackage));
 	}
 
 	@Nonnull

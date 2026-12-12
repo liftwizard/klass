@@ -16,25 +16,18 @@
 
 package cool.klass.generator.json.view;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.projection.Projection;
 
-// TODO: Refactor out the commonality between the several Generators
 public class JsonViewGenerator
+	extends AbstractFileGenerator
 {
-	@Nonnull
-	private final DomainModel domainModel;
-
 	@Nonnull
 	private final String rootPackageName;
 
@@ -47,37 +40,21 @@ public class JsonViewGenerator
 		@Nonnull String applicationName
 	)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 		this.rootPackageName = Objects.requireNonNull(rootPackageName);
 		this.applicationName = Objects.requireNonNull(applicationName);
 	}
 
 	public void writeJsonViews(@Nonnull Path outputPath)
-		throws IOException
 	{
 		for (Projection projection : this.domainModel.getProjections())
 		{
-			Path jsonViewOutputPath = this.getJsonViewOutputPath(outputPath, projection);
-			this.printStringToFile(jsonViewOutputPath, this.getJsonViewSourceCode(projection));
-		}
-	}
-
-	@Nonnull
-	private Path getJsonViewOutputPath(@Nonnull Path outputPath, @Nonnull Projection packageableElement)
-	{
-		String packageRelativePath = packageableElement.getPackageName().replaceAll("\\.", "/");
-		Path outputDirectory = outputPath.resolve(packageRelativePath).resolve("json").resolve("view");
-		outputDirectory.toFile().mkdirs();
-		String fileName = packageableElement.getName() + "_JsonView.java";
-		return outputDirectory.resolve(fileName);
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-		throws FileNotFoundException
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
+			this.writeFile(
+				outputPath,
+				projection.getPackageName() + ".json.view",
+				projection.getName() + "_JsonView.java",
+				this.getJsonViewSourceCode(projection)
+			);
 		}
 	}
 
