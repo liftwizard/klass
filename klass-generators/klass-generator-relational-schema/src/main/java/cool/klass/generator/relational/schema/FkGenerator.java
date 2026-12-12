@@ -57,7 +57,7 @@ public final class FkGenerator
 		MutableOrderedMap<DataTypeProperty, DataTypeProperty> dataTypeProperties
 	)
 	{
-		String tableName = DdlGenerator.TABLE_NAME_CONVERTER.convert(klass.getName());
+		String tableName = DdlGenerator.getTableName(klass);
 		String constraintName =
 			tableName + "_FK_" + DdlGenerator.TABLE_NAME_CONVERTER.convert(associationEnd.getName());
 
@@ -67,7 +67,7 @@ public final class FkGenerator
 			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
 			.makeString(", ");
 
-		String referencedTableName = DdlGenerator.TABLE_NAME_CONVERTER.convert(associationEnd.getType().getName());
+		String referencedTableName = DdlGenerator.getTableName(associationEnd.getType());
 
 		String referencedKeyColumnNames = dataTypeProperties
 			.valuesView()
