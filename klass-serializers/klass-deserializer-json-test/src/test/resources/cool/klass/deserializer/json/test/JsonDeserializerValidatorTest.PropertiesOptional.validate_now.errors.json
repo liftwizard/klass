@@ -1,3 +1,9 @@
 [
+	"Error at PropertiesOptional.optionalInstant. Expected property with type 'optionalInstant: Instant?' but got '\"now\"' which could not be parsed by java.time.format.DateTimeFormatter.ISO_INSTANT which expects a String like '1999-12-31T23:59:59Z'",
+	"Error at PropertiesOptional.optionalLocalDate. Expected property with type 'optionalLocalDate: LocalDate?' but got '\"now\"' which could not be parsed by LocalDate.parse() which expects a String like '1999-12-31.",
+	"Error at PropertiesOptional.system. Expected property with type 'system: TemporalRange? system private' but got '\"now\"' which could not be parsed by java.time.format.DateTimeFormatter.ISO_INSTANT which expects a String like '1999-12-31T23:59:59Z'",
+	"Error at PropertiesOptional.systemFrom. Expected property with type 'systemFrom: TemporalInstant? system from' but got '\"now\"' which could not be parsed by java.time.format.DateTimeFormatter.ISO_INSTANT which expects a String like '1999-12-31T23:59:59Z'",
+	"Error at PropertiesOptional.systemTo. Expected property with type 'systemTo: TemporalInstant? system to' but got '\"now\"' which could not be parsed by java.time.format.DateTimeFormatter.ISO_INSTANT which expects a String like '1999-12-31T23:59:59Z'",
+	"Error at PropertiesOptional.createdOn. Expected property with type 'createdOn: Instant createdOn final' but got '\"now\"' which could not be parsed by java.time.format.DateTimeFormatter.ISO_INSTANT which expects a String like '1999-12-31T23:59:59Z'",
 	"Error at PropertiesOptional.system. Didn't expect to receive value for temporal range property 'PropertiesOptional.system: TemporalRange?' but value was string: \"now\"."
 ]
