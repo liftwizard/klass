@@ -1,0 +1,35 @@
+════════════════════════════════════════ [35mERR_ENM_PRP[m ════════════════════════════════════════
+[31mError: Cannot find enumeration 'UnresolvedEnumeration1'.[m
+
+At (InvalidModel.klass:6:13)
+
+[39m1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mmeta[36m.[39mloader[36m.[39mcompiler[36m.[39minvalid
+[39m3║ [35mclass [39mInvalidClass
+[39m4║ [36m{
+[39m6║     [39mfirst [36m: [39mUnresolvedEnumeration1[36m;
+[39m ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^
+[39m8║ [36m}
+[m
+[36mLocation:  [mInvalidModel.klass:6:13[m
+[36mFile:      [mInvalidModel.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════
+
+════════════════════════════════════════ [35mERR_ENM_PRP[m ════════════════════════════════════════
+[31mError: Cannot find enumeration 'UnresolvedEnumeration2'.[m
+
+At (InvalidModel.klass:7:13)
+
+[39m1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mmeta[36m.[39mloader[36m.[39mcompiler[36m.[39minvalid
+[39m3║ [35mclass [39mInvalidClass
+[39m4║ [36m{
+[39m7║     [39msecond[36m: [39mUnresolvedEnumeration2[36m;
+[39m ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^
+[39m8║ [36m}
+[m
+[36mLocation:  [mInvalidModel.klass:7:13[m
+[36mFile:      [mInvalidModel.klass[m
+[36mLine:      [m7[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,8 @@
+package cool.klass.model.meta.loader.compiler.invalid
+
+class InvalidClass
+{
+    id    : Long id key;
+    first : UnresolvedEnumeration1;
+    second: UnresolvedEnumeration2;
+}

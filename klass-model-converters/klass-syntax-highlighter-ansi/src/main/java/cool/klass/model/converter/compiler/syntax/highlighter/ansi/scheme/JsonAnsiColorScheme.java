@@ -18,10 +18,12 @@ package cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme;
 
 import java.awt.Color;
 import java.util.Objects;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 
+import com.google.common.base.Suppliers;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.ColorSchemeDefinition;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.ColorSchemeRule;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.StyleSettings;
@@ -45,13 +47,18 @@ public class JsonAnsiColorScheme
 	private static final ImmutableMap<String, String> FALLBACK_RULES = getFallbacks();
 	private static final Pattern HEX_COLOR_PATTERN = Pattern.compile("#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?");
 
-	private final ColorSchemeDefinition definition;
-	private final MapIterable<String, ColorSchemeRule> ruleMap;
+	private final Supplier<ColorSchemeDefinition> definition;
+	private final Supplier<MapIterable<String, ColorSchemeRule>> ruleMap;
 
-	public JsonAnsiColorScheme(ColorSchemeDefinition definition)
+	/**
+	 * @param definitionSupplier Loads the color scheme.
+	 * It is called once, when a rule is first applied, because loading a color scheme is slow and a compile that renders no compiler annotation never applies a rule.
+	 */
+	public JsonAnsiColorScheme(Supplier<ColorSchemeDefinition> definitionSupplier)
 	{
-		this.definition = Objects.requireNonNull(definition);
-		this.ruleMap = definition.toRuleMap();
+		Objects.requireNonNull(definitionSupplier);
+		this.definition = Suppliers.memoize(definitionSupplier::get);
+		this.ruleMap = Suppliers.memoize(() -> this.definition.get().toRuleMap());
 	}
 
 	public static ImmutableSet<String> getValidRuleNames()
@@ -347,9 +354,11 @@ public class JsonAnsiColorScheme
 			visitedRules.add(eachRuleName);
 			if (eachRuleName == null)
 			{
-				throw new IllegalArgumentException("No rule found for: " + ruleName + " in " + this.definition.name());
+				throw new IllegalArgumentException(
+					"No rule found for: " + ruleName + " in " + this.definition.get().name()
+				);
 			}
-			ColorSchemeRule result = this.ruleMap.get(eachRuleName);
+			ColorSchemeRule result = this.ruleMap.get().get(eachRuleName);
 			if (result != null)
 			{
 				return result;

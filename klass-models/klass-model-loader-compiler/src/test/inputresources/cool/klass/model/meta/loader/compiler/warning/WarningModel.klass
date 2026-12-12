@@ -1,0 +1,8 @@
+package cool.klass.model.meta.loader.compiler.warning
+
+class WarningClass
+{
+    id      : Long id key;
+    // WRN_BOL_PFX: a Boolean property should not have the prefix "is"
+    isActive: Boolean;
+}

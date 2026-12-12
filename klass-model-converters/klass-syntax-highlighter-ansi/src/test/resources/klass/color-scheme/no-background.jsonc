@@ -1,0 +1,13 @@
+{
+	"name": "test-only-no-background",
+	"description": "An invalid color scheme for testing, which lacks the required background rule",
+	"rules": [
+		{
+			"name": "foreground",
+			"style":
+			{
+				"foreground": "WHITE",
+			},
+		},
+	],
+}

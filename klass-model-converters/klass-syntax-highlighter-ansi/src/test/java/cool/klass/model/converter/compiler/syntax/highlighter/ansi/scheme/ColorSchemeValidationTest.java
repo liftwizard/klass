@@ -16,6 +16,7 @@
 
 package cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -28,6 +29,7 @@ import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.Co
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.dto.ColorSchemeRule;
 import io.dropwizard.jersey.validation.Validators;
 import io.liftwizard.serialization.jackson.config.ObjectMapperConfig;
+import org.fusesource.jansi.Ansi;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -71,6 +73,44 @@ class ColorSchemeValidationTest
 			.toList();
 
 		assertThat(actualViolationMessages).as("There should be no validation violations for a valid scheme").isEmpty();
+
+		List<String> loads = new ArrayList<>();
+		var colorScheme = new JsonAnsiColorScheme(() ->
+		{
+			loads.add("load");
+			return definition;
+		});
+		assertThat(loads).as("A color scheme should not load before one of its rules is applied").isEmpty();
+
+		colorScheme.background(Ansi.ansi());
+		colorScheme.keyword(Ansi.ansi());
+		assertThat(loads).as("A color scheme should load once, however many rules are applied").containsExactly("load");
+	}
+
+	@Test
+	void getByName()
+	{
+		assertThatThrownBy(() -> ColorSchemeProvider.getByName(null))
+			.isExactlyInstanceOf(NullPointerException.class)
+			.hasMessage(
+				"colorScheme is required but was not configured. " +
+					"Add <colorScheme>dark</colorScheme> to the plugin configuration in your pom.xml. " +
+					"Available schemes: dark, light, dark-rgb, light-rgb, dark-cube"
+			);
+
+		assertThatThrownBy(() -> ColorSchemeProvider.getByName("missing"))
+			.isExactlyInstanceOf(IllegalArgumentException.class)
+			.hasMessage("No color scheme found for path klass/color-scheme/missing.jsonc");
+
+		// The file is read and validated when a rule is first applied, not when the color scheme is looked up by name
+		AnsiColorScheme colorScheme = ColorSchemeProvider.getByName("no-background");
+		assertThatThrownBy(() -> colorScheme.background(Ansi.ansi()))
+			.isExactlyInstanceOf(IllegalArgumentException.class)
+			.hasMessage(
+				"Color scheme validation errors:\n" +
+					"  - backgroundRule: Color scheme must define a 'background' rule" +
+					" for path klass/color-scheme/no-background.jsonc"
+			);
 	}
 
 	@Test
