@@ -17,7 +17,9 @@
 package cool.klass.dropwizard.configuration.domain.model.loader.constant;
 
 import java.util.List;
+import java.util.Set;
 
+import javax.validation.ConstraintViolation;
 import javax.validation.Validator;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -67,6 +69,18 @@ class DomainModelConstantFactoryTest
 		var expected = new DomainModelConstantFactory();
 		expected.setFullyQualifiedClassName("com.example.MyDomainModel");
 		assertThat(domainModelFactory).usingRecursiveComparison().withStrictTypeChecking().isEqualTo(expected);
+	}
+
+	@Test
+	void blankFullyQualifiedClassName()
+	{
+		var domainModelFactory = new DomainModelConstantFactory();
+		domainModelFactory.setFullyQualifiedClassName(" ");
+
+		Set<ConstraintViolation<DomainModelConstantFactory>> violations = this.validator.validate(domainModelFactory);
+		assertThat(violations)
+			.extracting((violation) -> violation.getPropertyPath() + " " + violation.getMessage())
+			.containsExactly("fullyQualifiedClassName must not be blank");
 	}
 
 	private static ObjectMapper getObjectMapper()
