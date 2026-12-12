@@ -23,7 +23,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
-import cool.klass.generator.relational.mapping.RelationalSchemaGeneratorDataTypePropertyVisitor;
+import cool.klass.generator.relational.mapping.SqlColumnTypeVisitor;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 
@@ -87,7 +87,7 @@ public final class DdlGenerator
 
 	private static String getDataType(DataTypeProperty dataTypeProperty)
 	{
-		var visitor = new RelationalSchemaGeneratorDataTypePropertyVisitor();
+		var visitor = new SqlColumnTypeVisitor();
 		dataTypeProperty.visit(visitor);
 		return visitor.getDataTypeSourceCode();
 	}

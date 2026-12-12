@@ -24,7 +24,11 @@ import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.validation.NumericPropertyValidation;
 import cool.klass.model.meta.domain.api.visitor.DataTypePropertyVisitor;
 
-public class RelationalSchemaGeneratorDataTypePropertyVisitor
+/**
+ * Finds the SQL column type of a data type property, such as {@code varchar(255)}, {@code bigint} or {@code timestamp}.
+ * The relational schema generator and the Liquibase schema generator both take the column type from here, so that the DDL files and the Liquibase changelog declare the same type for the same property.
+ */
+public class SqlColumnTypeVisitor
 	implements DataTypePropertyVisitor
 {
 	private String dataTypeSourceCode;
