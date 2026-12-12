@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cool.klass.generator.relational.schema;
+package cool.klass.generator.relational.mapping;
 
 import java.util.Objects;
 
