@@ -196,30 +196,6 @@ public final class ServiceImpl
 		this.orderBy = Objects.requireNonNull(orderBy);
 	}
 
-	@Override
-	public int getNumParameters()
-	{
-		int numUrlParameters = this.url.getParameters().size();
-		int numVersionParameters = this.isVersionClauseRequired() ? 1 : 0;
-		int numAuthorizeParameters = this.isAuthorizeClauseRequired() ? 1 : 0;
-		return numUrlParameters + numVersionParameters + numAuthorizeParameters;
-	}
-
-	@Override
-	public boolean isVersionClauseRequired()
-	{
-		return (
-			this.serviceMultiplicity == ServiceMultiplicity.ONE &&
-			this.url.getServiceGroup().getKlass().getVersionProperty().isPresent()
-		);
-	}
-
-	@Override
-	public boolean isAuthorizeClauseRequired()
-	{
-		return this.authorizeCriteria.isPresent();
-	}
-
 	public static final class ServiceBuilder
 		extends ElementBuilder<ServiceImpl>
 	{
