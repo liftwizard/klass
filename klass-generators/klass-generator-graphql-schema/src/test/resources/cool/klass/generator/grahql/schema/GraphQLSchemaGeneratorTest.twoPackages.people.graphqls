@@ -19,29 +19,11 @@ input _AuthorOrderBy
 	direction: _OrderByDirection
 }
 
-input _TitledOrderBy
-{
-	attribute: _TitledFinder
-	direction: _OrderByDirection
-}
-
-input _BookOrderBy
-{
-	attribute: _BookFinder
-	direction: _OrderByDirection
-}
-
 # Top Level Elements
 enum AuthorStatus
 {
 	ACTIVE
 	RETIRED
-}
-
-enum Genre
-{
-	FICTION
-	NONFICTION
 }
 
 interface Work
@@ -55,12 +37,4 @@ type Author
 	name: String!
 	status: String!
 	books: [Book!]!
-}
-
-type Book implements Work
-{
-	id: Long!
-	title: String!
-	genre: String!
-	author: Author!
 }
