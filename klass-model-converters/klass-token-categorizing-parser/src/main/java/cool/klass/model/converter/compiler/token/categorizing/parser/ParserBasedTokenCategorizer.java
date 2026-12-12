@@ -233,7 +233,6 @@ public class ParserBasedTokenCategorizer
 		this.put(ctx.identifier().getStart(), TokenCategory.PROPERTY_REFERENCE);
 	}
 
-	// TODO: Rename Variable to Parameter
 	@Override
 	public void enterParameterReference(ParameterReferenceContext ctx)
 	{
