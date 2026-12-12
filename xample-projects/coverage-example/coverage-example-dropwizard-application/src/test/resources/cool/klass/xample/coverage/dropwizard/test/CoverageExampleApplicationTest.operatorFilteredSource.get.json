@@ -2,12 +2,7 @@
 	{
 		"key": "OperatorFilteredSource key 1 ☝",
 		"value": "OperatorFilteredSource value 1 ☝",
-		"notEqualFilteredTargets": [
-			{
-				"key": "NotEqualFilteredTarget key 1 ☝",
-				"rank": 1
-			}
-		],
+		"notEqualFilteredTargets": [],
 		"rangeFilteredTargets": [],
 		"notNullFilteredTargets": [
 			{
@@ -19,7 +14,12 @@
 	{
 		"key": "OperatorFilteredSource key 2 ✌",
 		"value": "OperatorFilteredSource value 2 ✌",
-		"notEqualFilteredTargets": [],
+		"notEqualFilteredTargets": [
+			{
+				"key": "NotEqualFilteredTarget key 2 ✌",
+				"rank": 2
+			}
+		],
 		"rangeFilteredTargets": [
 			{
 				"key": "RangeFilteredTarget key 2 ✌",
