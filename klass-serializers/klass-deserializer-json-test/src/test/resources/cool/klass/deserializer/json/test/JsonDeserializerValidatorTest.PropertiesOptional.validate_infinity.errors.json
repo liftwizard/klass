@@ -1,0 +1,3 @@
+[
+	"Error at PropertiesOptional.system. Didn't expect to receive value for temporal range property 'PropertiesOptional.system: TemporalRange?' but value was string: \"infinity\"."
+]

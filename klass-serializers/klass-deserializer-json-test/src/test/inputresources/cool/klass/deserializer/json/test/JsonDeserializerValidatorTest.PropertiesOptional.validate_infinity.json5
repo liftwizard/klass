@@ -1,0 +1,9 @@
+{
+	propertiesOptionalId: 1,
+	optionalInstant: "infinity",
+	optionalLocalDate: "infinity",
+	system: "infinity",
+	systemFrom: "infinity",
+	systemTo: "infinity",
+	createdOn: "infinity",
+}
