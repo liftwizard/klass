@@ -366,8 +366,7 @@ class CoverageExampleApplicationTest
 			"propertiesOptional",
 			this.slurp(testName + ".json5")
 		);
-		// TODO: Type checking accepts "now" and "infinity" as dates, and then the write throws on them.
-		assertEquals(Status.INTERNAL_SERVER_ERROR.getStatusCode(), response.getStatus());
+		this.assertResponse(testName, Status.BAD_REQUEST, response);
 	}
 
 	private void propertiesRequiredPutFirst()

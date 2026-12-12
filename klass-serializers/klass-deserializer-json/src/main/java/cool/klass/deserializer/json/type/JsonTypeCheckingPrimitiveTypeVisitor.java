@@ -160,15 +160,14 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 			return;
 		}
 
-		String text = this.jsonDataTypeValue.textValue();
-		if (text.equals("now") || text.equals("infinity"))
+		if (this.handleDateKeyword())
 		{
 			return;
 		}
 
 		try
 		{
-			LocalDate.parse(text);
+			LocalDate.parse(this.jsonDataTypeValue.textValue());
 		}
 		catch (DateTimeParseException e)
 		{
@@ -179,6 +178,24 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 			);
 			this.contextStack.addError(error);
 		}
+	}
+
+	private boolean handleDateKeyword()
+	{
+		String text = this.jsonDataTypeValue.textValue();
+		if (!text.equals("now") && !text.equals("infinity"))
+		{
+			return false;
+		}
+
+		// TODO: Support "now" as the current time and "infinity" as the infinity date.
+		String error = String.format(
+			"Expected property with type '%s' but got '%s' which is not supported yet.",
+			this.primitiveProperty,
+			this.jsonDataTypeValue
+		);
+		this.contextStack.addError(error);
+		return true;
 	}
 
 	@Override
@@ -211,15 +228,14 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 			return;
 		}
 
-		String text = this.jsonDataTypeValue.textValue();
-		if (text.equals("now") || text.equals("infinity"))
+		if (this.handleDateKeyword())
 		{
 			return;
 		}
 
 		try
 		{
-			Instant.parse(text);
+			Instant.parse(this.jsonDataTypeValue.textValue());
 		}
 		catch (DateTimeParseException e)
 		{

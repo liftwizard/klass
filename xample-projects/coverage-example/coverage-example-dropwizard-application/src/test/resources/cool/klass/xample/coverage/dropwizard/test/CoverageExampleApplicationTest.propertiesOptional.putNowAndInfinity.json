@@ -1,0 +1,4 @@
+[
+	"Error at PropertiesOptional.optionalInstant. Expected property with type 'optionalInstant: Instant?' but got '\"now\"' which is not supported yet.",
+	"Error at PropertiesOptional.optionalLocalDate. Expected property with type 'optionalLocalDate: LocalDate?' but got '\"infinity\"' which is not supported yet."
+]

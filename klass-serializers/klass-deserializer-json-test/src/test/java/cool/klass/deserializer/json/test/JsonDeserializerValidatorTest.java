@@ -65,8 +65,6 @@ class JsonDeserializerValidatorTest
 			"PropertiesOptional",
 			this.domainModel.getClassByName("PropertiesOptional")
 		);
-		// TODO: Type checking accepts "now" and "infinity" as dates, then the code that reads the values throws, so the request fails with a 500.
-		// They should either be supported as date values or be reported as validation errors.
 		this.validate(propertiesOptional, "validate_now");
 		this.validate(propertiesOptional, "validate_infinity");
 
