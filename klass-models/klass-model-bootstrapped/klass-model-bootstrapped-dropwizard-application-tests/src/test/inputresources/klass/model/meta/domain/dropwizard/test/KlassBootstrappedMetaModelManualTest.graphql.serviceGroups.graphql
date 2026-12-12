@@ -37,6 +37,7 @@ fragment UrlParameterFragment on UrlParameter
 fragment ParameterFragment on Parameter
 {
 	__typename
+	_klassTypeName
 	id
 	name
 	multiplicity

@@ -42,6 +42,7 @@ fragment AssociationFragment on Association
 	criteria
 	{
 		__typename
+		_klassTypeName
 		id
 	}
 }

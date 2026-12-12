@@ -1,12 +1,14 @@
 fragment ExpressionValueFragment on ExpressionValue
 {
 	__typename
+	_klassTypeName
 	id
 	... on ParameterReference
 	{
 		parameter
 		{
 			__typename
+			_klassTypeName
 			id
 		}
 	}
@@ -23,6 +25,7 @@ fragment ExpressionValueFragment on ExpressionValue
 		dataTypeProperty
 		{
 			__typename
+			_klassTypeName
 			name
 		}
 	}
@@ -31,17 +34,20 @@ fragment ExpressionValueFragment on ExpressionValue
 fragment CriteriaFragment on Criteria
 {
 	__typename
+	_klassTypeName
 	id
 	... on BinaryCriteria
 	{
 		left
 		{
 			__typename
+			_klassTypeName
 			id
 		}
 		right
 		{
 			__typename
+			_klassTypeName
 			id
 		}
 	}
@@ -62,6 +68,7 @@ fragment CriteriaFragment on Criteria
 		memberReferencePath
 		{
 			__typename
+			_klassTypeName
 			id
 		}
 	}

@@ -4,6 +4,7 @@
 		"packageableElements": [
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "PrimitiveType",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -51,6 +52,7 @@
 			},
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "Multiplicity",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -74,6 +76,7 @@
 			},
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "Operator",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -121,6 +124,7 @@
 			},
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "AssociationEndDirection",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -136,6 +140,7 @@
 			},
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "OrderByDirection",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -151,6 +156,7 @@
 			},
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "UrlParameterType",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -166,6 +172,7 @@
 			},
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "ServiceMultiplicity",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -181,6 +188,7 @@
 			},
 			{
 				"__typename": "Enumeration",
+				"_klassTypeName": "klass.model.meta.domain.Enumeration",
 				"name": "Verb",
 				"packageName": "klass.model.meta.domain",
 				"enumerationLiterals": [
@@ -208,6 +216,7 @@
 			},
 			{
 				"__typename": "Interface",
+				"_klassTypeName": "klass.model.meta.domain.Interface",
 				"name": "Element",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -216,6 +225,7 @@
 			},
 			{
 				"__typename": "Interface",
+				"_klassTypeName": "klass.model.meta.domain.Interface",
 				"name": "NamedElement",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -230,6 +240,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "name",
 						"optional": false,
 						"minLengthValidation": null,
@@ -248,6 +259,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -265,6 +277,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "PackageableElement",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -279,6 +292,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "packageName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -298,6 +312,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Enumeration",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -312,6 +327,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "EnumerationLiteral",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -326,6 +342,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "enumerationName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -344,6 +361,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "prettyName",
 						"optional": true,
 						"minLengthValidation": null,
@@ -363,6 +381,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Classifier",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -377,6 +396,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Interface",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -391,6 +411,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ClassifierInterfaceMapping",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -398,6 +419,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "classifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -419,6 +441,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "interfaceName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -440,6 +463,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -460,6 +484,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ClassifierModifier",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -474,6 +499,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "classifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -492,6 +518,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "keyword",
 						"optional": false,
 						"minLengthValidation": null,
@@ -510,6 +537,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -530,6 +558,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Klass",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -537,6 +566,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "superClassName",
 						"optional": true,
 						"minLengthValidation": null,
@@ -555,6 +585,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "abstractClass",
 						"optional": false,
 						"minLengthValidation": null,
@@ -574,6 +605,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "DataTypeProperty",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -588,6 +620,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "classifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -606,6 +639,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "optional",
 						"optional": false,
 						"minLengthValidation": null,
@@ -622,6 +656,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "PrimitiveProperty",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -629,6 +664,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "primitiveType",
 						"optional": false,
 						"minLengthValidation": null,
@@ -652,6 +688,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "EnumerationProperty",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -659,6 +696,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "enumerationName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -685,6 +723,7 @@
 			},
 			{
 				"__typename": "Interface",
+				"_klassTypeName": "klass.model.meta.domain.Interface",
 				"name": "NumericPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -699,6 +738,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "classifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -717,6 +757,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "propertyName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -735,6 +776,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "number",
 						"optional": false,
 						"minLengthValidation": null,
@@ -748,6 +790,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "MinLengthPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -766,6 +809,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "MaxLengthPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -784,6 +828,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "MinPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -802,6 +847,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "MaxPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -820,6 +866,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "PropertyModifier",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -834,6 +881,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "classifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -852,6 +900,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "propertyName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -870,6 +919,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "keyword",
 						"optional": false,
 						"minLengthValidation": null,
@@ -888,6 +938,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -908,6 +959,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Parameter",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -922,6 +974,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "id",
 						"optional": false,
 						"minLengthValidation": null,
@@ -940,6 +993,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "name",
 						"optional": false,
 						"minLengthValidation": null,
@@ -954,6 +1008,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "multiplicity",
 						"optional": false,
 						"minLengthValidation": null,
@@ -974,6 +1029,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "EnumerationParameter",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -981,6 +1037,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "enumerationName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1007,6 +1064,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "PrimitiveParameter",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1014,6 +1072,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "primitiveType",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1037,6 +1096,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ExpressionValue",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1044,6 +1104,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "id",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1067,6 +1128,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "UserLiteral",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1081,6 +1143,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "NullLiteral",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1095,6 +1158,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "BooleanLiteral",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1102,6 +1166,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "value",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1121,6 +1186,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "IntegerLiteral",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1128,6 +1194,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "value",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1147,6 +1214,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "FloatingPointLiteral",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1154,6 +1222,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "value",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1173,6 +1242,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "StringLiteral",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1180,6 +1250,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "value",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1202,6 +1273,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ParameterReference",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1209,6 +1281,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "parameterId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1232,6 +1305,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "MemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1239,6 +1313,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "className",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1257,6 +1332,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "propertyClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1275,6 +1351,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "propertyName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1301,6 +1378,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Criteria",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -1315,6 +1393,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "id",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1333,6 +1412,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "string",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1353,6 +1433,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "AllCriteria",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1367,6 +1448,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "BinaryCriteria",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1374,6 +1456,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "leftId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1389,6 +1472,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "rightId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1412,6 +1496,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "AndCriteria",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1426,6 +1511,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "OrCriteria",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1440,6 +1526,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "OperatorCriteria",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1447,6 +1534,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "sourceExpressionId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1462,6 +1550,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "targetExpressionId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1477,6 +1566,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "operator",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1500,6 +1590,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "EdgePointCriteria",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1507,6 +1598,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "memberReferencePathId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1530,6 +1622,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Association",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1537,6 +1630,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "criteriaId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1560,6 +1654,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "AssociationEnd",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -1574,6 +1669,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "owningClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1595,6 +1691,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1609,6 +1706,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "resultTypeName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1627,6 +1725,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "direction",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1642,6 +1741,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "multiplicity",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1662,6 +1762,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "AssociationEndModifier",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -1676,6 +1777,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "owningClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1694,6 +1796,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationEndName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1712,6 +1815,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "keyword",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1730,6 +1834,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1750,6 +1855,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "MemberReferencePathAssociationEndMapping",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1757,6 +1863,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "id",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1775,6 +1882,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "memberReferencePathId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1790,6 +1898,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationOwningClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1808,6 +1917,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationEndName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1826,6 +1936,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1846,6 +1957,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ThisMemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1860,6 +1972,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "TypeMemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1874,6 +1987,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ParameterizedProperty",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -1888,6 +2002,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "owningClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1909,6 +2024,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "resultTypeName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1927,6 +2043,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "multiplicity",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1947,6 +2064,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "AssociationEndOrderBy",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -1954,6 +2072,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationEndClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1975,6 +2094,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationEndName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -1996,6 +2116,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "thisMemberReferencePathId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2014,6 +2135,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "orderByDirection",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2029,6 +2151,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2049,6 +2172,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ParameterizedPropertyOrdering",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2056,6 +2180,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "owningClassName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2077,6 +2202,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "name",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2095,6 +2221,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2111,6 +2238,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ParameterizedPropertyParameter",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -2125,6 +2253,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "classifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2146,6 +2275,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "parameterizedPropertyName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2164,6 +2294,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2184,6 +2315,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ProjectionElement",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -2198,6 +2330,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "id",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2216,6 +2349,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "parentId",
 						"optional": true,
 						"minLengthValidation": null,
@@ -2231,6 +2365,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "name",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2250,6 +2385,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "RootProjection",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2257,6 +2393,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "classifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2275,6 +2412,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "namedProjectionName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2301,6 +2439,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "NamedProjection",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2315,6 +2454,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ProjectionWithAssociationEnd",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2322,6 +2462,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationEndClass",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2340,6 +2481,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "associationEndName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2366,6 +2508,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ProjectionReferenceProperty",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2380,6 +2523,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ProjectionProjectionReference",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2387,6 +2531,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "projectionName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2413,6 +2558,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ProjectionDataTypeProperty",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2420,6 +2566,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "propertyClassifierName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2438,6 +2585,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "propertyName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2464,6 +2612,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ServiceGroup",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2471,6 +2620,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "className",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2497,6 +2647,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Url",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -2511,6 +2662,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "serviceGroupName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2529,6 +2681,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "url",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2547,6 +2700,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2567,6 +2721,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "UrlParameter",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -2581,6 +2736,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "serviceGroupName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2602,6 +2758,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "urlString",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2623,6 +2780,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "parameterId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2641,6 +2799,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "type",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2653,6 +2812,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2673,6 +2833,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "Service",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [
@@ -2687,6 +2848,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "serviceGroupName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2705,6 +2867,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "urlString",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2723,6 +2886,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "verb",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2742,6 +2906,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "projectionName",
 						"optional": true,
 						"minLengthValidation": null,
@@ -2760,6 +2925,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "queryCriteriaId",
 						"optional": true,
 						"minLengthValidation": null,
@@ -2775,6 +2941,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "authorizeCriteriaId",
 						"optional": true,
 						"minLengthValidation": null,
@@ -2790,6 +2957,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "validateCriteriaId",
 						"optional": true,
 						"minLengthValidation": null,
@@ -2805,6 +2973,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "conflictCriteriaId",
 						"optional": true,
 						"minLengthValidation": null,
@@ -2820,6 +2989,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "serviceMultiplicity",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2835,6 +3005,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2855,6 +3026,7 @@
 			},
 			{
 				"__typename": "Klass",
+				"_klassTypeName": "klass.model.meta.domain.Klass",
 				"name": "ServiceOrderBy",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2862,6 +3034,7 @@
 				"dataTypeProperties": [
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "serviceGroupName",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2883,6 +3056,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "serviceUrlString",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2904,6 +3078,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "serviceVerb",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2923,6 +3098,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "thisMemberReferencePathId",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2941,6 +3117,7 @@
 					},
 					{
 						"__typename": "EnumerationProperty",
+						"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 						"name": "orderByDirection",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2953,6 +3130,7 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
+						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 						"name": "ordinal",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2973,6 +3151,7 @@
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "EnumerationHasLiterals",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3014,11 +3193,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 1
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ClassifierHasClassifierInterfaceMapping",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3060,11 +3241,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 2
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ClassifierInterfaceMappingHasInterface",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3094,11 +3277,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 3
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ClassifierHasModifiers",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3140,11 +3325,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 4
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ClassHasSuperClass",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3174,11 +3361,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 5
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "EnumerationPropertyHasEnumeration",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3208,11 +3397,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 6
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ClassifierHasDataTypeTypeProperties",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3254,11 +3445,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 7
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "DataTypePropertyHasMinLengthPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3292,11 +3485,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 8
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "DataTypePropertyHasMaxLengthPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3330,11 +3525,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 11
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "PrimitivePropertyHasMinPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3368,11 +3565,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 14
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "PrimitivePropertyHasMaxPropertyValidation",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3406,11 +3605,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 17
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "DataTypePropertyHasModifiers",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3452,11 +3653,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 20
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ParameterReferenceHasParameter",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3486,11 +3689,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 23
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "AssociationHasEnds",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3532,11 +3737,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 24
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ClassHasAssociationEnds",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3566,11 +3773,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 25
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "AssociationEndHasResultType",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3600,11 +3809,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 26
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "AssociationEndHasModifiers",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3646,11 +3857,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 27
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "AssociationHasCriteria",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3684,11 +3897,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 30
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "OperatorCriteriaHasSourceExpressionValue",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3722,11 +3937,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 31
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "OperatorCriteriaHasTargetExpressionValue",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3760,11 +3977,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 32
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "EdgePointCriteriaHasMemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3794,11 +4013,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 33
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "EnumerationParameterHasEnumeration",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3828,11 +4049,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 34
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "MemberReferencePathHasClass",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3862,11 +4085,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 35
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "MemberReferencePathHasMemberReferencePathAssociationEndMapping",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3908,11 +4133,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 36
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "MemberReferencePathAssociationEndMappingHasAssociationEnd",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3942,11 +4169,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 37
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "DataTypePropertyHasMemberReferencePaths",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -3976,11 +4205,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 40
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "BinaryCriteriaHasLeft",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4014,11 +4245,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 43
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "BinaryCriteriaHasRight",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4052,11 +4285,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 44
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ClassHasParameterizedProperties",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4098,11 +4333,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 45
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "AssociationEndHasOrderBy",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4144,11 +4381,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 46
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "AssociationEndOrderByHasMemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4178,11 +4417,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 49
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ParameterizedPropertyHasResultType",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4212,11 +4453,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 50
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ParameterizedPropertyHasOrdering",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4258,11 +4501,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 51
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ParameterizedPropertyHasParameters",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4304,11 +4549,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 54
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "NamedProjectionHasRootProjection",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4342,11 +4589,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 57
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ProjectionElementHasChildren",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4388,11 +4637,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 58
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ProjectionWithAssociationEndHasAssociationEnd",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4422,11 +4673,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 59
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ProjectionDataTypePropertyHasDataTypeProperty",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4456,11 +4709,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 62
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "RootProjectionHasClassifier",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4490,11 +4745,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 65
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ProjectionProjectionReferenceHasProjection",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4524,11 +4781,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 66
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceGroupHasClass",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4558,11 +4817,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 67
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "UrlHasUrlParameters",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4604,11 +4865,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 68
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "UrlParameterHasParameter",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4642,11 +4905,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 71
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceGroupHasUrls",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4688,11 +4953,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 72
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "UrlHasServices",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4734,11 +5001,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 73
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceHasProjection",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4768,11 +5037,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 76
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceHasQueryCriteria",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4806,11 +5077,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 77
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceHasAuthorizeCriteria",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4844,11 +5117,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 78
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceHasValidateCriteria",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4882,11 +5157,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 79
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceHasConflictCriteria",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4920,11 +5197,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 80
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceHasOrderBy",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -4966,11 +5245,13 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"id": 81
 				}
 			},
 			{
 				"__typename": "Association",
+				"_klassTypeName": "klass.model.meta.domain.Association",
 				"name": "ServiceOrderByHasMemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -5000,11 +5281,13 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"id": 86
 				}
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "EnumerationLiteralProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5014,6 +5297,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "EnumerationProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5023,6 +5307,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "PackageableElementProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5032,6 +5317,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ClassifierModifierProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5041,6 +5327,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ClassifierInterfaceMappingProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5050,6 +5337,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ParameterizedPropertyProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5059,6 +5347,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ParameterizedPropertyOrderingProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5068,6 +5357,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ProjectionElementProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5077,6 +5367,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "NamedProjectionProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5086,6 +5377,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ServiceGroupProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5095,6 +5387,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "UrlProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5104,6 +5397,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ParameterProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5113,6 +5407,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "UrlParameterProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5122,6 +5417,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ServiceProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5131,6 +5427,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ServiceOrderByProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5140,6 +5437,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "InterfaceProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5149,6 +5447,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "NumericPropertyValidationProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5158,6 +5457,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "DataTypePropertyProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5167,6 +5467,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "KlassProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5176,6 +5477,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ClassifierProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5185,6 +5487,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ThisMemberReferencePathProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5194,6 +5497,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "AssociationEndModifierProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5203,6 +5507,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "AssociationEndOrderByProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5212,6 +5517,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "AssociationEndProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5221,6 +5527,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "MemberReferencePathAssociationEndMappingProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5230,6 +5537,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "ExpressionValueProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5239,6 +5547,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "MemberReferencePathProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5248,6 +5557,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "CriteriaProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5257,6 +5567,7 @@
 			},
 			{
 				"__typename": "NamedProjection",
+				"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 				"name": "AssociationProjection",
 				"packageName": "klass.model.meta.domain",
 				"rootProjection":
@@ -5266,6 +5577,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "PackageableElementResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -5281,6 +5593,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 1,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -5385,6 +5698,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "EnumerationResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -5400,6 +5714,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 2,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -5504,6 +5819,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "InterfaceResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -5519,6 +5835,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 3,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -5623,6 +5940,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "KlassResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -5638,6 +5956,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 4,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -5742,6 +6061,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "ClassifierResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -5757,6 +6077,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 5,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -5861,6 +6182,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "AssociationResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -5876,6 +6198,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 6,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -5980,6 +6303,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "NamedProjectionResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -5995,6 +6319,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 7,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
@@ -6099,6 +6424,7 @@
 			},
 			{
 				"__typename": "ServiceGroup",
+				"_klassTypeName": "klass.model.meta.domain.ServiceGroup",
 				"name": "ServiceGroupResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -6114,6 +6440,7 @@
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 									"id": 8,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
