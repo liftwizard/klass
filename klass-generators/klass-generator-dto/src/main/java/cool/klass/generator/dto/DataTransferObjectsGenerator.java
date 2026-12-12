@@ -16,17 +16,12 @@
 
 package cool.klass.generator.dto;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
+import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Enumeration;
@@ -42,48 +37,38 @@ import cool.klass.model.meta.domain.api.visitor.PrimitiveToJavaTypeVisitor;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class DataTransferObjectsGenerator
+	extends AbstractFileGenerator
 {
-	@Nonnull
-	private final DomainModel domainModel;
-
 	public DataTransferObjectsGenerator(@Nonnull DomainModel domainModel)
 	{
-		this.domainModel = Objects.requireNonNull(domainModel);
+		super(domainModel);
 	}
 
 	public void writeDataTransferObjectFiles(@Nonnull Path outputPath)
-		throws IOException
 	{
 		for (Enumeration enumeration : this.domainModel.getEnumerations())
 		{
-			Path dtoOutputPath = this.getDtoOutputPath(outputPath, enumeration);
-			this.printStringToFile(dtoOutputPath, this.getEnumerationSourceCode(enumeration));
+			this.writeFile(outputPath, enumeration, this.getEnumerationSourceCode(enumeration));
 		}
 
 		for (Klass klass : this.domainModel.getClasses())
 		{
-			Path dtoOutputPath = this.getDtoOutputPath(outputPath, klass);
-			this.printStringToFile(dtoOutputPath, this.getClassSourceCode(klass));
+			this.writeFile(outputPath, klass, this.getClassSourceCode(klass));
 		}
 	}
 
-	@Nonnull
-	public Path getDtoOutputPath(@Nonnull Path outputPath, @Nonnull PackageableElement packageableElement)
+	private void writeFile(
+		@Nonnull Path outputPath,
+		@Nonnull PackageableElement packageableElement,
+		@Nonnull String sourceCode
+	)
 	{
-		String packageRelativePath = packageableElement.getPackageName().replaceAll("\\.", "/");
-		Path dtoDirectory = outputPath.resolve(packageRelativePath).resolve("dto");
-		dtoDirectory.toFile().mkdirs();
-		String fileName = packageableElement.getName() + "DTO.java";
-		return dtoDirectory.resolve(fileName);
-	}
-
-	private void printStringToFile(@Nonnull Path path, String contents)
-		throws FileNotFoundException
-	{
-		try (var printStream = new PrintStream(new FileOutputStream(path.toFile()), true, StandardCharsets.UTF_8))
-		{
-			printStream.print(contents);
-		}
+		this.writeFile(
+			outputPath,
+			packageableElement.getPackageName() + ".dto",
+			packageableElement.getName() + "DTO.java",
+			sourceCode
+		);
 	}
 
 	@Nonnull

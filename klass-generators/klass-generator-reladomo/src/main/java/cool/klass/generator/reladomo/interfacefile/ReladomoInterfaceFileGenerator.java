@@ -72,7 +72,7 @@ public class ReladomoInterfaceFileGenerator
 
 		// TODO: Arrange Reladomo xmls in relative paths
 		Path fullPath = outputPath.resolve(anInterface.getName() + ".xml");
-		this.printStringToFile(fullPath, xmlString);
+		this.writeFile(fullPath, xmlString);
 	}
 
 	private void convertAndMarshall(

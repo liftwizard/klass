@@ -101,7 +101,7 @@ public class ReladomoRuntimeConfigurationGenerator
 		mithraRuntimeMarshaller.marshall(stringBuilder, mithraRuntime);
 		String xmlString = this.sanitizeXmlString(stringBuilder);
 
-		this.printStringToFile(path, xmlString);
+		this.writeFile(path, xmlString);
 	}
 
 	@Nonnull
