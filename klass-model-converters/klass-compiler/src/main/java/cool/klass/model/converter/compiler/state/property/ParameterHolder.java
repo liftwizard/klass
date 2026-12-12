@@ -76,8 +76,7 @@ public final class ParameterHolder
 	@Nonnull
 	public MutableOrderedMap<String, AntlrParameter> getParametersByName()
 	{
-		// TODO: Override MutableOrderedMap.asUnmodifiable
-		return this.parametersByName;
+		return this.parametersByName.asUnmodifiable();
 	}
 
 	public void reportNameErrors(CompilerAnnotationHolder compilerAnnotationHolder)
