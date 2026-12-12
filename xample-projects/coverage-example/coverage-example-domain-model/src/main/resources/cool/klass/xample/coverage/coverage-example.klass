@@ -1525,3 +1525,10 @@ service OperatorFilteredSourceResource on OperatorFilteredSource
             projection  : OperatorFilteredSourceProjection;
         }
 }
+
+// TODO: Replace the escape sequences in a pretty name, which keeps them as written.
+enumeration EscapedPrettyName
+{
+    QUOTE_AND_BACKSLASH("quote \" backslash \\"),
+    UNICODE_ESCAPE("unicode \u00E9"),
+}
