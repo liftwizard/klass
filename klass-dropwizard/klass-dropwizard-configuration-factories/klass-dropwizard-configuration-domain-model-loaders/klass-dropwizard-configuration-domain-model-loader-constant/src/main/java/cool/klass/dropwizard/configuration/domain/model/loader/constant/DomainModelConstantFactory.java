@@ -21,7 +21,7 @@ import java.util.Objects;
 
 import javax.annotation.Nonnull;
 import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import javax.validation.constraints.NotBlank;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -35,9 +35,7 @@ import cool.klass.model.meta.domain.api.DomainModel;
 public class DomainModelConstantFactory
 	implements DomainModelFactory
 {
-	// TODO: Add @NotBlank validation
-	// javax.validation.UnexpectedTypeException: HV000030: No validator could be found for constraint 'javax.validation.constraints.NotBlank' validating type 'java.lang.String'. Check configuration for 'fullyQualifiedClassName'
-	private @Valid @NotNull String fullyQualifiedClassName;
+	private @Valid @NotBlank String fullyQualifiedClassName;
 
 	@Nonnull
 	@Override
