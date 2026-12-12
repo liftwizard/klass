@@ -606,12 +606,12 @@ public class ReladomoDataStore
 	}
 
 	/**
-	 * Returns whether the Reladomo object of the class stores the property, rather than the object of a superclass.
-	 * Each class in a hierarchy is stored as its own Reladomo object, which holds the keys and the properties that its superclass does not have.
+	 * Returns whether the Reladomo object of the class has the property, rather than the object of a superclass.
+	 * A temporal range is not stored, and the object of every class in a hierarchy has it.
 	 */
 	private static boolean isStoredWith(@Nonnull Klass klass, @Nonnull DataTypeProperty dataTypeProperty)
 	{
-		return dataTypeProperty.isKey() || ReladomoDataStore.getSuperClassWith(klass, dataTypeProperty).isEmpty();
+		return dataTypeProperty.isTemporalRange() || klass.getStoredDataTypeProperties().contains(dataTypeProperty);
 	}
 
 	/**

@@ -198,6 +198,25 @@ public interface Klass
 
 	ImmutableList<Klass> getSubClasses();
 
+	/**
+	 * Returns the properties that are stored with this class, rather than with its superclass.
+	 * Each class in a hierarchy is stored separately and joined on its keys, so a subclass stores the keys and the properties it declares.
+	 * A derived property is computed and a temporal range is synthetic, so neither is stored.
+	 */
+	@Nonnull
+	default ImmutableList<DataTypeProperty> getStoredDataTypeProperties()
+	{
+		ImmutableList<String> superClassPropertyNames = this.getSuperClass()
+			.map(Classifier::getDataTypeProperties)
+			.orElseGet(Lists.immutable::empty)
+			.collect(NamedElement::getName);
+
+		return this.getDataTypeProperties()
+			.reject(DataTypeProperty::isDerived)
+			.reject(DataTypeProperty::isTemporalRange)
+			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()));
+	}
+
 	boolean isUser();
 
 	boolean isTransient();
