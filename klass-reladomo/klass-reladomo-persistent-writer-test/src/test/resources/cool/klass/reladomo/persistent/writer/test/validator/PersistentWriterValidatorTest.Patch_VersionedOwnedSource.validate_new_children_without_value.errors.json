@@ -1,0 +1,4 @@
+[
+	"Error at VersionedOwnedSource.items[0].grandchild.value. Expected value for required property 'VersionedOwnedOneToOneGrandchild.value: String' but value was missing.",
+	"Error at VersionedOwnedSource.items[1].value. Expected value for required property 'VersionedOwnedOneToManyTarget.value: String' but value was missing."
+]

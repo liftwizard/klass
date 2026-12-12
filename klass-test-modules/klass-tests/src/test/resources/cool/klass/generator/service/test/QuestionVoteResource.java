@@ -125,6 +125,7 @@ public class QuestionVoteResource
                 this.dataStore,
                 userKlass,
                 klass,
+                OperationMode.REPLACE,
                 mutationContext,
                 persistentInstance,
                 incomingInstance,
