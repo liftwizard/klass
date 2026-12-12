@@ -116,6 +116,7 @@ class CoverageExampleApplicationTest
 			"serviceGroup/UnownedNaturalSelfOneToManyNodeResource"
 		);
 		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
+		this.assertUrlReturns("operatorFilteredSource.get", "operatorFilteredSource");
 		this.inheritedPropertiesFirstSubclassWrites();
 	}
 
