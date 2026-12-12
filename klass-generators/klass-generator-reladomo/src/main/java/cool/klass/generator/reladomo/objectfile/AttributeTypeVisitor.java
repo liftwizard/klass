@@ -72,7 +72,6 @@ class AttributeTypeVisitor
 				this.owningClass.getSuperClass().isEmpty())
 		)
 		{
-			// TODO: Infer during compilation that ID properties are key properties, or add an error when they are not.
 			var primaryKeyGeneratorStrategyType = new PrimaryKeyGeneratorStrategyType();
 			primaryKeyGeneratorStrategyType.with("SimulatedSequence", this.attributeType);
 			this.attributeType.setPrimaryKeyGeneratorStrategy(primaryKeyGeneratorStrategyType);
