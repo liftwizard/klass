@@ -16,6 +16,7 @@
 
 package cool.klass.generator.swagger;
 
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -56,17 +57,11 @@ import io.swagger.models.parameters.AbstractSerializableParameter;
 import io.swagger.models.parameters.BodyParameter;
 import io.swagger.models.parameters.PathParameter;
 import io.swagger.models.parameters.QueryParameter;
-import io.swagger.models.properties.BooleanProperty;
-import io.swagger.models.properties.DateProperty;
-import io.swagger.models.properties.DateTimeProperty;
-import io.swagger.models.properties.DoubleProperty;
-import io.swagger.models.properties.FloatProperty;
-import io.swagger.models.properties.IntegerProperty;
-import io.swagger.models.properties.LongProperty;
 import io.swagger.models.properties.ObjectProperty;
 import io.swagger.models.properties.Property;
+import io.swagger.models.properties.PropertyBuilder;
+import io.swagger.models.properties.PropertyBuilder.PropertyId;
 import io.swagger.models.properties.RefProperty;
-import io.swagger.models.properties.StringProperty;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
 
@@ -181,10 +176,11 @@ public class ServiceGroupToSwaggerSpecVisitor
 		Parameter parameter
 	)
 	{
+		SwaggerDataType swaggerDataType = SwaggerDataType.of(parameter.getType());
 		swaggerParameter.setName(parameter.getName());
 		swaggerParameter.setRequired(parameter.getMultiplicity().isRequired());
-		swaggerParameter.setType(this.getSwaggerType(parameter.getType()));
-		swaggerParameter.setFormat(this.getSwaggerFormat(parameter.getType()));
+		swaggerParameter.setType(swaggerDataType.type());
+		swaggerParameter.setFormat(swaggerDataType.format());
 		return swaggerParameter;
 	}
 
@@ -394,64 +390,45 @@ public class ServiceGroupToSwaggerSpecVisitor
 
 	private Property createPropertyFromDataType(DataType dataType)
 	{
-		if (dataType instanceof PrimitiveType primitiveType)
-		{
-			return switch (primitiveType)
-			{
-				case INTEGER -> new IntegerProperty();
-				case LONG -> new LongProperty();
-				case DOUBLE -> new DoubleProperty();
-				case FLOAT -> new FloatProperty();
-				case BOOLEAN -> new BooleanProperty();
-				case STRING -> new StringProperty();
-				case INSTANT, TEMPORAL_INSTANT -> new DateTimeProperty();
-				case LOCAL_DATE -> new DateProperty();
-				// Temporal range as string for now
-				case TEMPORAL_RANGE -> new StringProperty();
-			};
-		}
-
+		Map<PropertyId, Object> arguments = new EnumMap<>(PropertyId.class);
 		if (dataType instanceof Enumeration enumeration)
 		{
-			var stringProperty = new StringProperty();
-			stringProperty._enum(enumeration.getEnumerationLiterals().collect(NamedElement::getName).castToList());
-			return stringProperty;
+			arguments.put(
+				PropertyId.ENUM,
+				enumeration.getEnumerationLiterals().collect(NamedElement::getName).castToList()
+			);
 		}
 
-		throw new UnsupportedOperationException("Unsupported data type: " + dataType.getClass().getSimpleName());
+		SwaggerDataType swaggerDataType = SwaggerDataType.of(dataType);
+		return PropertyBuilder.build(swaggerDataType.type(), swaggerDataType.format(), arguments);
 	}
 
-	private String getSwaggerType(DataType dataType)
+	private record SwaggerDataType(String type, String format)
 	{
-		if (dataType instanceof PrimitiveType primitiveType)
+		private static SwaggerDataType of(DataType dataType)
 		{
-			return switch (primitiveType)
+			if (dataType instanceof PrimitiveType primitiveType)
 			{
-				case INTEGER, LONG -> "integer";
-				case DOUBLE, FLOAT -> "number";
-				case BOOLEAN -> "boolean";
-				case STRING, TEMPORAL_RANGE -> "string";
-				case INSTANT, TEMPORAL_INSTANT, LOCAL_DATE -> "string";
-			};
-		}
-		return "string"; // Default for enums and other types
-	}
+				return switch (primitiveType)
+				{
+					case INTEGER -> new SwaggerDataType("integer", "int32");
+					case LONG -> new SwaggerDataType("integer", "int64");
+					case DOUBLE -> new SwaggerDataType("number", "double");
+					case FLOAT -> new SwaggerDataType("number", "float");
+					case BOOLEAN -> new SwaggerDataType("boolean", null);
+					// Temporal range as string for now
+					case STRING, TEMPORAL_RANGE -> new SwaggerDataType("string", null);
+					case INSTANT, TEMPORAL_INSTANT -> new SwaggerDataType("string", "date-time");
+					case LOCAL_DATE -> new SwaggerDataType("string", "date");
+				};
+			}
 
-	private String getSwaggerFormat(DataType dataType)
-	{
-		if (dataType instanceof PrimitiveType primitiveType)
-		{
-			return switch (primitiveType)
+			if (dataType instanceof Enumeration)
 			{
-				case INTEGER -> "int32";
-				case LONG -> "int64";
-				case DOUBLE -> "double";
-				case FLOAT -> "float";
-				case INSTANT, TEMPORAL_INSTANT -> "date-time";
-				case LOCAL_DATE -> "date";
-				default -> null;
-			};
+				return new SwaggerDataType("string", null);
+			}
+
+			throw new UnsupportedOperationException("Unsupported data type: " + dataType.getClass().getSimpleName());
 		}
-		return null;
 	}
 }
