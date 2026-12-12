@@ -501,6 +501,39 @@ projection InheritedPropertiesSecondSubclassProjection on InheritedPropertiesSec
     secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
 }
 
+projection OperatorFilteredSourceProjection on OperatorFilteredSource
+{
+    key: "OperatorFilteredSource key",
+    value: "OperatorFilteredSource value",
+    notEqualFilteredTargets: {
+        key: "NotEqualFilteredTarget key",
+    },
+    rangeFilteredTargets: {
+        key: "RangeFilteredTarget key",
+    },
+    notNullFilteredTargets: {
+        key: "NotNullFilteredTarget key",
+    },
+}
+
+projection NotEqualFilteredTargetProjection on NotEqualFilteredTarget
+{
+    key: "NotEqualFilteredTarget key",
+    rank: "NotEqualFilteredTarget rank",
+}
+
+projection RangeFilteredTargetProjection on RangeFilteredTarget
+{
+    key: "RangeFilteredTarget key",
+    rank: "RangeFilteredTarget rank",
+}
+
+projection NotNullFilteredTargetProjection on NotNullFilteredTarget
+{
+    key: "NotNullFilteredTarget key",
+    optionalRank: "NotNullFilteredTarget optionalRank",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
