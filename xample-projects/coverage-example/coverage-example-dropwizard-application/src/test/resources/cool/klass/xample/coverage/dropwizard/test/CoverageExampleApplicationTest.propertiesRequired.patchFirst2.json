@@ -1,6 +1,6 @@
 {
 	"propertiesRequiredId": 1,
-	"systemFrom": "2001-05-23T23:59:59Z",
+	"systemFrom": "2001-06-15T23:59:59Z",
 	"systemTo": null,
 	"createdOn": "1999-12-31T23:59:00Z",
 	"requiredString": "PropertiesRequired requiredString patched",
@@ -14,7 +14,7 @@
 	"requiredDerived": "cool.klass.xample.coverage.PropertiesRequired.getRequiredDerived",
 	"version":
 	{
-		"systemFrom": "2001-05-23T23:59:59Z",
+		"systemFrom": "2001-06-15T23:59:59Z",
 		"systemTo": null,
 		"createdOn": "1999-12-31T23:59:00Z",
 		"number": 2,
