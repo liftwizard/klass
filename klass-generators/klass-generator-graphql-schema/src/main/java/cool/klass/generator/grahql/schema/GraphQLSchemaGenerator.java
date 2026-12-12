@@ -51,10 +51,15 @@ public class GraphQLSchemaGenerator
 	@Override
 	protected String getPackageSourceCode(@Nonnull String fullyQualifiedPackage)
 	{
-		String orderBySourceCode = this.domainModel.getClassifiers().collect(this::getOrderBySourceCode).makeString("");
+		String orderBySourceCode = this.domainModel
+			.getClassifiers()
+			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage))
+			.collect(this::getOrderBySourceCode)
+			.makeString("");
 
 		String topLevelElementsCode = this.domainModel
 			.getTopLevelElements()
+			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage))
 			.collect(this::getSourceCode)
 			.makeString("");
 
