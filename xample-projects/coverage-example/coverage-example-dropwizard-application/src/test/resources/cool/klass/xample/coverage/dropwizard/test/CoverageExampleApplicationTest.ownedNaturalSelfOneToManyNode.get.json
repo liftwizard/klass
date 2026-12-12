@@ -2,13 +2,22 @@
 	{
 		"key": "OwnedNaturalSelfOneToManyNode key 1 ☝",
 		"value": "OwnedNaturalSelfOneToManyNode value 1 ☝",
-		"targets": [],
+		"targets": [
+			{
+				"key": "OwnedNaturalSelfOneToManyNode key 2 ✌",
+				"value": "OwnedNaturalSelfOneToManyNode value 2 ✌",
+				"targets": []
+			}
+		],
 		"source": null
 	},
 	{
 		"key": "OwnedNaturalSelfOneToManyNode key 2 ✌",
 		"value": "OwnedNaturalSelfOneToManyNode value 2 ✌",
 		"targets": [],
-		"source": null
+		"source":
+		{
+			"key": "OwnedNaturalSelfOneToManyNode key 1 ☝"
+		}
 	}
 ]

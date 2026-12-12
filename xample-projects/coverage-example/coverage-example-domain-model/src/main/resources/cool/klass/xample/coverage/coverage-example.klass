@@ -547,7 +547,6 @@ service OwnedNaturalOneToOneSourceResource on OwnedNaturalOneToOneSource
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class OwnedNaturalSelfOneToManyNode
 {
     key: String key;
@@ -592,7 +591,6 @@ service OwnedNaturalSelfOneToManyNodeResource on OwnedNaturalSelfOneToManyNode
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class OwnedNaturalSelfOneToOneNode
 {
     key: String key;
@@ -738,7 +736,6 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class OwnedSyntheticSelfOneToManyNode
 {
     id: Long id key;
@@ -783,7 +780,6 @@ service OwnedSyntheticSelfOneToManyNodeResource on OwnedSyntheticSelfOneToManyNo
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class OwnedSyntheticSelfOneToOneNode
 {
     id: Long id key;
@@ -1133,7 +1129,6 @@ service TemporalTargetUnownedNaturalManyToOneSourceResource on TemporalTargetUno
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class TemporalOwnedSyntheticSelfOneToManyNode
     systemTemporal
 {
@@ -1183,7 +1178,6 @@ service TemporalOwnedSyntheticSelfOneToManyNodeResource on TemporalOwnedSyntheti
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class TemporalUnownedNaturalSelfOneToManyNode
     systemTemporal
 {
@@ -1227,7 +1221,6 @@ service TemporalUnownedNaturalSelfOneToManyNodeResource on TemporalUnownedNatura
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class TemporalOwnedNaturalSelfOneToOneNode
     systemTemporal
 {
@@ -1277,7 +1270,6 @@ service TemporalOwnedNaturalSelfOneToOneNodeResource on TemporalOwnedNaturalSelf
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class TemporalUnownedSyntheticSelfOneToManyNode
     systemTemporal
 {
@@ -1656,7 +1648,6 @@ service UnownedNaturalOneToOneSourceResource on UnownedNaturalOneToOneSource
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class UnownedNaturalSelfOneToManyNode
 {
     key: String key;
@@ -1850,7 +1841,6 @@ service UnownedSyntheticOptionalOneToOneSourceResource on UnownedSyntheticOption
         }
 }
 
-// TODO: Sample data never links one node to another, so the self association is always read empty.
 class UnownedSyntheticSelfOneToManyNode
 {
     id: Long id key;
@@ -2006,7 +1996,6 @@ association SharedForeignKeyTwoClassesOtherTarget
 }
 
 // A foreign key used by a self association and by an association to another class.
-// TODO: Sample data makes the first record its own source, because AbstractDataTypePropertyVisitor only treats a foreign key as self-referential when exactly one association uses it.
 class SharedForeignKeySelfAndOther
 {
     id: Long id key;
