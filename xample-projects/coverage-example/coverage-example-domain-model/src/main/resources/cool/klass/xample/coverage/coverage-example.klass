@@ -1423,3 +1423,52 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             criteria    : this.key == key;
         }
 }
+
+// A system temporal abstract class and its subclass, where each is stored as its own milestoned row.
+class AbstractInheritedTemporal
+    abstract
+    systemTemporal
+{
+    key: String key;
+    value: String;
+}
+
+class InheritedTemporalSubclass
+    extends AbstractInheritedTemporal
+{
+    subclassValue: String;
+}
+
+projection InheritedTemporalSubclassProjection on InheritedTemporalSubclass
+{
+    key          : "InheritedTemporalSubclass key",
+    value        : "InheritedTemporalSubclass value",
+    subclassValue: "InheritedTemporalSubclass subclassValue",
+}
+
+service InheritedTemporalSubclassResource on InheritedTemporalSubclass
+{
+    /inheritedTemporalSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedTemporalSubclassProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : InheritedTemporalSubclassProjection;
+        }
+    /inheritedTemporalSubclass/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
