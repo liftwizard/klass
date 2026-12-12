@@ -5397,10 +5397,12 @@
 		"urls": [
 			{
 				"url": "/abstractInheritedProperties",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5451,6 +5453,7 @@
 					},
 					{
 						"verb": "POST",
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -5466,9 +5469,11 @@
 			},
 			{
 				"url": "/inheritedPropertiesFirstSubclass/{key}",
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -5481,6 +5486,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -5523,6 +5529,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -5562,6 +5569,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":

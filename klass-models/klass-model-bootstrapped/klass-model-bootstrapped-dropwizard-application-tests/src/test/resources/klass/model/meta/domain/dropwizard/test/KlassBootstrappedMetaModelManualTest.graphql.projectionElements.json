@@ -238,6 +238,15 @@
 			},
 			{
 				"__typename": "RootProjection",
+				"name": "LiteralListElementProjection",
+				"parent": null,
+				"classifier":
+				{
+					"name": "LiteralListElement"
+				}
+			},
+			{
+				"__typename": "RootProjection",
 				"name": "CriteriaProjection",
 				"parent": null,
 				"classifier":
@@ -2879,6 +2888,22 @@
 				}
 			},
 			{
+				"__typename": "ProjectionProjectionReference",
+				"name": "elements",
+				"parent":
+				{
+					"name": "ExpressionValueProjection"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "LiteralList"
+					},
+					"name": "elements"
+				}
+			},
+			{
 				"__typename": "ProjectionReferenceProperty",
 				"name": "parameter",
 				"parent":
@@ -3020,6 +3045,22 @@
 						"name": "NamedElement"
 					},
 					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionProjectionReference",
+				"name": "literal",
+				"parent":
+				{
+					"name": "LiteralListElementProjection"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "LiteralListElement"
+					},
+					"name": "literal"
 				}
 			},
 			{
