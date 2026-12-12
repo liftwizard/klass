@@ -31,17 +31,6 @@ class KlassBootstrappedMetaModelManualTest
 	@Test
 	void readsThenDelete()
 	{
-		this.assertGraphQL("graphql.packageableElements");
-		this.assertGraphQL("graphql.enumerations");
-		this.assertGraphQL("graphql.interfaces");
-		this.assertGraphQL("graphql.classes");
-		this.assertGraphQL("graphql.associations");
-		this.assertGraphQL("graphql.projectionElements");
-		this.assertGraphQL("graphql.namedProjections");
-		this.assertGraphQL("graphql.expressionValue");
-		this.assertGraphQL("graphql.criteria");
-		this.assertGraphQL("graphql.serviceGroups");
-
 		this.assertUrlReturns("packageableElement.getAllMeta", "/meta/packageableElement");
 		this.assertUrlReturns("packageableElement.getByName", "/meta/packageableElement/Association");
 		this.assertUrlReturns("packageableElement.getByNameEnumeration", "/meta/packageableElement/Enumeration");
@@ -82,6 +71,20 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertUrlReturns("serviceGroup.getAllMeta", "/meta/serviceGroup");
 		this.assertUrlReturns("serviceGroup.getByName", "/meta/serviceGroup/ServiceGroupResource");
 		this.assertUrlReturns("serviceGroup.getByNameKlassResource", "/meta/serviceGroup/KlassResource");
+
+		// The GraphQL queries run after the REST reads, because a list with no order used to change order once earlier reads had filled the Reladomo cache
+		this.assertGraphQL("graphql.packageableElements");
+		this.assertGraphQL("graphql.enumerations");
+		this.assertGraphQL("graphql.interfaces");
+		this.assertGraphQL("graphql.classes");
+		this.assertGraphQL("graphql.associations");
+		this.assertGraphQL("graphql.projectionElements");
+		this.assertGraphQL("graphql.namedProjections");
+		this.assertGraphQL("graphql.expressionValue");
+		this.assertGraphQL("graphql.criteria");
+		this.assertGraphQL("graphql.serviceGroups");
+		this.assertGraphQL("graphql.enumerationsByFinderAndOperation");
+
 		this.assertUrlDeletes("serviceGroup.deleteByName", "/meta/serviceGroup/KlassResource");
 		this.assertUrlReturnsGone("serviceGroup.getByNameAfterDelete", "/meta/serviceGroup/KlassResource");
 	}

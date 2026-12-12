@@ -3,22 +3,22 @@
 	{
 		"serviceGroups": [
 			{
-				"name": "PackageableElementResource",
+				"name": "AssociationResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
 				{
-					"name": "PackageableElement"
+					"name": "Association"
 				},
 				"urls": [
 					{
-						"url": "/meta/packageableElement/{name}",
+						"url": "/meta/association/{name}",
 						"parameters": [
 							{
 								"type": "PATH",
 								"parameter":
 								{
 									"__typename": "PrimitiveParameter",
-									"id": 1,
+									"id": 6,
 									"name": "name",
 									"multiplicity": "ONE_TO_ONE",
 									"primitiveType": "STRING"
@@ -31,11 +31,11 @@
 								"serviceMultiplicity": "ONE",
 								"projection":
 								{
-									"name": "PackageableElementProjection"
+									"name": "AssociationProjection"
 								},
 								"queryCriteria":
 								{
-									"id": 87
+									"id": 117
 								},
 								"authorizeCriteria": null,
 								"validateCriteria": null,
@@ -48,7 +48,7 @@
 								"projection": null,
 								"queryCriteria":
 								{
-									"id": 88
+									"id": 118
 								},
 								"authorizeCriteria": null,
 								"validateCriteria": null,
@@ -61,7 +61,7 @@
 								"projection": null,
 								"queryCriteria":
 								{
-									"id": 89
+									"id": 119
 								},
 								"authorizeCriteria": null,
 								"validateCriteria": null,
@@ -71,7 +71,7 @@
 						]
 					},
 					{
-						"url": "/meta/packageableElement",
+						"url": "/meta/association",
 						"parameters": [],
 						"services": [
 							{
@@ -79,11 +79,11 @@
 								"serviceMultiplicity": "MANY",
 								"projection":
 								{
-									"name": "PackageableElementProjection"
+									"name": "AssociationProjection"
 								},
 								"queryCriteria":
 								{
-									"id": 90
+									"id": 120
 								},
 								"authorizeCriteria": null,
 								"validateCriteria": null,
@@ -96,7 +96,7 @@
 								"projection": null,
 								"queryCriteria":
 								{
-									"id": 91
+									"id": 121
 								},
 								"authorizeCriteria": null,
 								"validateCriteria": null,
@@ -109,7 +109,125 @@
 								"projection": null,
 								"queryCriteria":
 								{
-									"id": 92
+									"id": 122
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "ClassifierResource",
+				"packageName": "klass.model.meta.domain",
+				"owningClass":
+				{
+					"name": "Classifier"
+				},
+				"urls": [
+					{
+						"url": "/meta/classifier/{name}",
+						"parameters": [
+							{
+								"type": "PATH",
+								"parameter":
+								{
+									"__typename": "PrimitiveParameter",
+									"id": 5,
+									"name": "name",
+									"multiplicity": "ONE_TO_ONE",
+									"primitiveType": "STRING"
+								}
+							}
+						],
+						"services": [
+							{
+								"verb": "GET",
+								"serviceMultiplicity": "ONE",
+								"projection":
+								{
+									"name": "ClassifierProjection"
+								},
+								"queryCriteria":
+								{
+									"id": 111
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "PUT",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 112
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "DELETE",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 113
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							}
+						]
+					},
+					{
+						"url": "/meta/classifier",
+						"parameters": [],
+						"services": [
+							{
+								"verb": "GET",
+								"serviceMultiplicity": "MANY",
+								"projection":
+								{
+									"name": "ClassifierProjection"
+								},
+								"queryCriteria":
+								{
+									"id": 114
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "PUT",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 115
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "DELETE",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 116
 								},
 								"authorizeCriteria": null,
 								"validateCriteria": null,
@@ -475,242 +593,6 @@
 				]
 			},
 			{
-				"name": "ClassifierResource",
-				"packageName": "klass.model.meta.domain",
-				"owningClass":
-				{
-					"name": "Classifier"
-				},
-				"urls": [
-					{
-						"url": "/meta/classifier/{name}",
-						"parameters": [
-							{
-								"type": "PATH",
-								"parameter":
-								{
-									"__typename": "PrimitiveParameter",
-									"id": 5,
-									"name": "name",
-									"multiplicity": "ONE_TO_ONE",
-									"primitiveType": "STRING"
-								}
-							}
-						],
-						"services": [
-							{
-								"verb": "GET",
-								"serviceMultiplicity": "ONE",
-								"projection":
-								{
-									"name": "ClassifierProjection"
-								},
-								"queryCriteria":
-								{
-									"id": 111
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "PUT",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 112
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "DELETE",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 113
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							}
-						]
-					},
-					{
-						"url": "/meta/classifier",
-						"parameters": [],
-						"services": [
-							{
-								"verb": "GET",
-								"serviceMultiplicity": "MANY",
-								"projection":
-								{
-									"name": "ClassifierProjection"
-								},
-								"queryCriteria":
-								{
-									"id": 114
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "PUT",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 115
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "DELETE",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 116
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							}
-						]
-					}
-				]
-			},
-			{
-				"name": "AssociationResource",
-				"packageName": "klass.model.meta.domain",
-				"owningClass":
-				{
-					"name": "Association"
-				},
-				"urls": [
-					{
-						"url": "/meta/association/{name}",
-						"parameters": [
-							{
-								"type": "PATH",
-								"parameter":
-								{
-									"__typename": "PrimitiveParameter",
-									"id": 6,
-									"name": "name",
-									"multiplicity": "ONE_TO_ONE",
-									"primitiveType": "STRING"
-								}
-							}
-						],
-						"services": [
-							{
-								"verb": "GET",
-								"serviceMultiplicity": "ONE",
-								"projection":
-								{
-									"name": "AssociationProjection"
-								},
-								"queryCriteria":
-								{
-									"id": 117
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "PUT",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 118
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "DELETE",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 119
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							}
-						]
-					},
-					{
-						"url": "/meta/association",
-						"parameters": [],
-						"services": [
-							{
-								"verb": "GET",
-								"serviceMultiplicity": "MANY",
-								"projection":
-								{
-									"name": "AssociationProjection"
-								},
-								"queryCriteria":
-								{
-									"id": 120
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "PUT",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 121
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							},
-							{
-								"verb": "DELETE",
-								"serviceMultiplicity": "ONE",
-								"projection": null,
-								"queryCriteria":
-								{
-									"id": 122
-								},
-								"authorizeCriteria": null,
-								"validateCriteria": null,
-								"conflictCriteria": null,
-								"orderBys": []
-							}
-						]
-					}
-				]
-			},
-			{
 				"name": "NamedProjectionResource",
 				"packageName": "klass.model.meta.domain",
 				"owningClass":
@@ -818,6 +700,124 @@
 								"queryCriteria":
 								{
 									"id": 128
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "PackageableElementResource",
+				"packageName": "klass.model.meta.domain",
+				"owningClass":
+				{
+					"name": "PackageableElement"
+				},
+				"urls": [
+					{
+						"url": "/meta/packageableElement/{name}",
+						"parameters": [
+							{
+								"type": "PATH",
+								"parameter":
+								{
+									"__typename": "PrimitiveParameter",
+									"id": 1,
+									"name": "name",
+									"multiplicity": "ONE_TO_ONE",
+									"primitiveType": "STRING"
+								}
+							}
+						],
+						"services": [
+							{
+								"verb": "GET",
+								"serviceMultiplicity": "ONE",
+								"projection":
+								{
+									"name": "PackageableElementProjection"
+								},
+								"queryCriteria":
+								{
+									"id": 87
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "PUT",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 88
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "DELETE",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 89
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							}
+						]
+					},
+					{
+						"url": "/meta/packageableElement",
+						"parameters": [],
+						"services": [
+							{
+								"verb": "GET",
+								"serviceMultiplicity": "MANY",
+								"projection":
+								{
+									"name": "PackageableElementProjection"
+								},
+								"queryCriteria":
+								{
+									"id": 90
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "PUT",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 91
+								},
+								"authorizeCriteria": null,
+								"validateCriteria": null,
+								"conflictCriteria": null,
+								"orderBys": []
+							},
+							{
+								"verb": "DELETE",
+								"serviceMultiplicity": "ONE",
+								"projection": null,
+								"queryCriteria":
+								{
+									"id": 92
 								},
 								"authorizeCriteria": null,
 								"validateCriteria": null,

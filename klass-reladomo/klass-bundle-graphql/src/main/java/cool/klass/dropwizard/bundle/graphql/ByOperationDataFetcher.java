@@ -65,6 +65,7 @@ public class ByOperationDataFetcher
 		var inputOperation = (String) arguments.get("operation");
 		Operation operation = this.compileOperation(this.finder, inputOperation);
 		MithraList<?> result = this.finder.findMany(operation);
+		result.setOrderBy(this.dataStore.getKeyOrderBy(this.klass));
 
 		DataFetchingFieldSelectionSet selectionSet = environment.getSelectionSet();
 		RootReladomoTreeNode rootReladomoTreeNode = this.reladomoTreeGraphqlConverter.convert(this.klass, selectionSet);

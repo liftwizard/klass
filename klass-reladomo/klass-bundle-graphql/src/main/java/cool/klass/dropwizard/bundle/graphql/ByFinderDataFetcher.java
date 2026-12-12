@@ -70,9 +70,11 @@ public class ByFinderDataFetcher
 		Object inputOperation = arguments.get("operation");
 		Operation operation = this.getOperation((Map<?, ?>) inputOperation);
 		Object inputOrderBy = arguments.get("orderBy");
-		Optional<OrderBy> orderBys = this.getOrderBys((List<Map<String, ?>>) inputOrderBy);
+		OrderBy orderBy = this.getOrderBys((List<Map<String, ?>>) inputOrderBy).orElseGet(() ->
+			this.dataStore.getKeyOrderBy(this.klass)
+		);
 		MithraList<?> result = this.finder.findMany(operation);
-		orderBys.ifPresent(result::setOrderBy);
+		result.setOrderBy(orderBy);
 
 		DataFetchingFieldSelectionSet selectionSet = environment.getSelectionSet();
 		RootReladomoTreeNode rootReladomoTreeNode = this.reladomoTreeGraphqlConverter.convert(this.klass, selectionSet);
