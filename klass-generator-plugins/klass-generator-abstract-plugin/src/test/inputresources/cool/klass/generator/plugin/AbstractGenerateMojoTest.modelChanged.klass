@@ -1,0 +1,5 @@
+package cool.klass.generator.plugin.fingerprint
+
+enumeration Changed
+{
+}

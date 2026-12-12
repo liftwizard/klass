@@ -43,6 +43,7 @@ import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiCo
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.loader.compiler.DomainModelCompilerLoader;
+import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.DependencyResolutionRequiredException;
 import org.apache.maven.model.Resource;
 import org.apache.maven.plugin.AbstractMojo;
@@ -88,6 +89,9 @@ public abstract class AbstractGenerateMojo
 
 	@Parameter(defaultValue = "${project}", required = true, readonly = true)
 	protected MavenProject mavenProject;
+
+	@Parameter(defaultValue = "${plugin.artifacts}", required = true, readonly = true)
+	protected List<Artifact> pluginArtifacts;
 
 	@Component
 	protected BuildContext buildContext;
@@ -412,11 +416,11 @@ public abstract class AbstractGenerateMojo
 
 			if (!currentInputHash.equals(previousInputHash))
 			{
-				this.getLog().info("Classpath inputs changed, regenerating outputs");
+				this.getLog().info("Classpath inputs or generator changed, regenerating outputs");
 				return false;
 			}
 
-			this.getLog().info("No input changes detected, skipping generation");
+			this.getLog().info("No input or generator changes detected, skipping generation");
 			return true;
 		}
 		catch (Exception e)
@@ -432,6 +436,10 @@ public abstract class AbstractGenerateMojo
 		try
 		{
 			MessageDigest digest = MessageDigest.getInstance("SHA-256");
+
+			// The plugin's own classpath holds the generator and the model API it reads, so changing either one regenerates.
+			ClasspathFingerprint.update(digest, ListAdapter.adapt(this.pluginArtifacts).collect(Artifact::getFile));
+
 			ClassLoader classLoader = this.getClassLoader();
 
 			ImmutableList<URL> urls = Lists.immutable
