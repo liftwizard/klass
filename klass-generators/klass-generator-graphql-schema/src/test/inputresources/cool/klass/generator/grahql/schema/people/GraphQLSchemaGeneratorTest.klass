@@ -1,0 +1,28 @@
+package cool.klass.generator.grahql.schema.people
+
+enumeration AuthorStatus
+{
+    ACTIVE("active"),
+    RETIRED("retired"),
+}
+
+interface Named
+{
+    name: String;
+}
+
+// The superclass of Book, which is declared in the catalog package
+class Work
+    abstract
+{
+    id: Long id key;
+}
+
+// Has an association end whose type is Book, which is declared in the catalog package
+class Author
+    implements Named
+{
+    id    : Long id key;
+    name  : String;
+    status: AuthorStatus;
+}

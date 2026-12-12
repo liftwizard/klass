@@ -1,0 +1,30 @@
+package cool.klass.generator.grahql.schema.catalog
+
+enumeration Genre
+{
+    FICTION("fiction"),
+    NONFICTION("nonfiction"),
+}
+
+interface Titled
+{
+    title: String;
+}
+
+// Extends a class and has an association end whose type is a class, both declared in the people package
+class Book
+    extends Work
+    implements Titled
+{
+    authorId: Long private;
+    title   : String;
+    genre   : Genre;
+}
+
+association AuthorHasBooks
+{
+    author: Author[1..1];
+    books : Book[0..*];
+
+    relationship this.id == Book.authorId
+}
