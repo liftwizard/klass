@@ -55,11 +55,13 @@ public class GraphQLSchemaGenerator
 	{
 		String orderBySourceCode = this.domainModel
 			.getClassifiers()
+			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage))
 			.collect(this::getOrderBySourceCode)
 			.makeString("\n");
 
 		String topLevelElementsCode = this.domainModel
 			.getTopLevelElements()
+			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage))
 			.stream()
 			.map(this::getSourceCode)
 			.flatMap(Optional::stream)
