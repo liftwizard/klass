@@ -135,11 +135,7 @@ public class DataTransferObjectsGenerator
 			.collect(this::getReferenceGetterSetter)
 			.makeString("");
 
-		boolean hasConstraints = dataTypeProperties
-			.asLazy()
-			.reject(DataTypeProperty::isKey)
-			.reject(DataTypeProperty::isTemporal)
-			.anySatisfy(DataTypeProperty::isRequired);
+		boolean hasConstraints = dataTypeProperties.anySatisfy(this::isNotNull);
 		String constraintImports = hasConstraints ? "import javax.validation.constraints.*;\n" : "";
 
 		String superClassDeclaration = klass.getSuperClass().isPresent() ?
@@ -276,12 +272,12 @@ public class DataTransferObjectsGenerator
 	@Nonnull
 	private String getAnnotation(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		return this.isNullable(dataTypeProperty) ? "" : "    @NotNull\n";
+		return this.isNotNull(dataTypeProperty) ? "    @NotNull\n" : "";
 	}
 
-	private boolean isNullable(@Nonnull DataTypeProperty dataTypeProperty)
+	private boolean isNotNull(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		return dataTypeProperty.isTemporal() || dataTypeProperty.isOptional() || dataTypeProperty.isKey();
+		return dataTypeProperty.isRequired() && !dataTypeProperty.isKey() && !dataTypeProperty.isTemporal();
 	}
 
 	private String getReferenceField(@Nonnull AssociationEnd associationEnd)
