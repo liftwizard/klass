@@ -47,6 +47,12 @@ public abstract class AntlrOperator
 		this.operatorText = Objects.requireNonNull(operatorText);
 	}
 
+	@Nonnull
+	public String getOperatorText()
+	{
+		return this.operatorText;
+	}
+
 	public void setOwningOperatorAntlrCriteria(OperatorAntlrCriteria operatorAntlrCriteria)
 	{
 		this.owningOperatorAntlrCriteria = Objects.requireNonNull(operatorAntlrCriteria);

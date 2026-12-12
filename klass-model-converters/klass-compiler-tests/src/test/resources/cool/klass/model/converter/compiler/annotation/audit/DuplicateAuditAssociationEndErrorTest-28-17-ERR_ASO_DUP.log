@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
+[31mError: Association 'LastUpdatedBy' joins 'DummyClass' and 'User' with the same relationship as association 'LastUpdatedByDuplicate'.[m
+
+At (DuplicateAuditAssociationEndErrorTest.klass:28:18)
+
+[39m 1║ [35mpackage [39mcom[36m.[39merrors
+[39m23║ [35massociation [39mLastUpdatedBy
+[39m24║ [36m{
+[39m28║     [35mrelationship [32mthis[36m.[39mlastUpdatedById [35m== [39mUser[36m.[39mid
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m29║ [36m}
+[m
+[36mLocation:  [mDuplicateAuditAssociationEndErrorTest.klass:28:18[m
+[36mFile:      [mDuplicateAuditAssociationEndErrorTest.klass[m
+[36mLine:      [m28[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
+[31mError: Association 'NodeHasDuplicateChildren' joins 'Node' to itself with the same relationship as association 'NodeHasChildren'.[m
+
+At (DuplicateAssociationRelationshipErrorTest.klass:79:18)
+
+[39m 1║ [35mpackage [39mdummy
+[39m74║ [35massociation [39mNodeHasDuplicateChildren
+[39m75║ [36m{
+[39m79║     [35mrelationship [32mthis[36m.[39mid [35m== [39mNode[36m.[39mparentId
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m80║ [36m}
+[m
+[36mLocation:  [mDuplicateAssociationRelationshipErrorTest.klass:79:18[m
+[36mFile:      [mDuplicateAssociationRelationshipErrorTest.klass[m
+[36mLine:      [m79[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════
