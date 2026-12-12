@@ -777,3 +777,75 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : InheritedPropertiesSecondSubclassProjection;
         }
 }
+
+service OperatorFilteredSourceResource on OperatorFilteredSource
+{
+    /operatorFilteredSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OperatorFilteredSourceProjection;
+        }
+    /operatorFilteredSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OperatorFilteredSourceProjection;
+        }
+}
+
+service NotEqualFilteredTargetResource on NotEqualFilteredTarget
+{
+    /notEqualFilteredTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : NotEqualFilteredTargetProjection;
+        }
+    /notEqualFilteredTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : NotEqualFilteredTargetProjection;
+        }
+}
+
+service RangeFilteredTargetResource on RangeFilteredTarget
+{
+    /rangeFilteredTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : RangeFilteredTargetProjection;
+        }
+    /rangeFilteredTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : RangeFilteredTargetProjection;
+        }
+}
+
+service NotNullFilteredTargetResource on NotNullFilteredTarget
+{
+    /notNullFilteredTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : NotNullFilteredTargetProjection;
+        }
+    /notNullFilteredTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : NotNullFilteredTargetProjection;
+        }
+}
