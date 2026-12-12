@@ -608,6 +608,42 @@ fragment InheritedPropertiesSecondSubclassFragment on InheritedPropertiesSecondS
 	secondRequiredString
 }
 
+fragment OperatorFilteredSourceFragment on OperatorFilteredSource
+{
+	key
+	value
+	notEqualFilteredTargets
+	{
+		key
+	}
+	rangeFilteredTargets
+	{
+		key
+	}
+	notNullFilteredTargets
+	{
+		key
+	}
+}
+
+fragment NotEqualFilteredTargetFragment on NotEqualFilteredTarget
+{
+	key
+	rank
+}
+
+fragment RangeFilteredTargetFragment on RangeFilteredTarget
+{
+	key
+	rank
+}
+
+fragment NotNullFilteredTargetFragment on NotNullFilteredTarget
+{
+	key
+	optionalRank
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
