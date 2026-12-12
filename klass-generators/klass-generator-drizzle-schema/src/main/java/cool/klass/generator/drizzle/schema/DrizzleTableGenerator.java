@@ -23,9 +23,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
-import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -74,7 +72,7 @@ public final class DrizzleTableGenerator
 		String tableName = TABLE_NAME_CONVERTER.convert(klass.getName());
 		String tableIdentifier = TABLE_IDENTIFIER_CONVERTER.convert(klass.getName());
 
-		ImmutableList<DataTypeProperty> properties = getColumnProperties(klass);
+		ImmutableList<DataTypeProperty> properties = klass.getStoredDataTypeProperties();
 
 		String columns = properties.collect((property) -> getColumn(property, sqliteCoreImports)).makeString("");
 		String generatedColumns = properties
@@ -102,21 +100,6 @@ public final class DrizzleTableGenerator
 			constraintsSourceCode +
 			");\n"
 		);
-	}
-
-	private static ImmutableList<DataTypeProperty> getColumnProperties(@Nonnull Klass klass)
-	{
-		ImmutableList<String> superClassPropertyNames = klass
-			.getSuperClass()
-			.map(Classifier::getDataTypeProperties)
-			.orElseGet(Lists.immutable::empty)
-			.collect(NamedElement::getName);
-
-		return klass
-			.getDataTypeProperties()
-			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()))
-			.reject(DataTypeProperty::isDerived)
-			.reject(DataTypeProperty::isTemporalRange);
 	}
 
 	private static String getColumn(DataTypeProperty property, MutableSortedSet<String> sqliteCoreImports)
