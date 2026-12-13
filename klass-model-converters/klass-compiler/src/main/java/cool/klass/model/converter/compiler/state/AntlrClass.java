@@ -464,6 +464,10 @@ public class AntlrClass
 				"userId"
 			);
 		}
+		this.declaredParameterizedProperties.forEachWith(
+			AntlrParameterizedProperty::reportErrors,
+			compilerAnnotationHolder
+		);
 		this.reportMissingKeyProperty(compilerAnnotationHolder);
 		this.reportSuperClassNotFound(compilerAnnotationHolder);
 		this.reportExtendsConcrete(compilerAnnotationHolder);
