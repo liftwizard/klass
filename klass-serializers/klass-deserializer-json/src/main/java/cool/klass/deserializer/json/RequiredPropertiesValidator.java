@@ -118,6 +118,7 @@ public class RequiredPropertiesValidator
 		}
 		else
 		{
+			this.handleReferenceWithoutId();
 			this.handleDataTypeProperties();
 			this.handleAssociationEnds();
 		}
@@ -140,6 +141,43 @@ public class RequiredPropertiesValidator
 	}
 
 	// region DataTypeProperties
+	/**
+	 * Reports a reference outside the projection that has no id.
+	 * Such a reference always points at an existing instance, so without its id it identifies nothing.
+	 */
+	private void handleReferenceWithoutId()
+	{
+		if (this.operationMode != OperationMode.REFERENCE_OUTSIDE_PROJECTION)
+		{
+			return;
+		}
+
+		this.pathHere.ifPresent((associationEnd) ->
+			this.klass
+				.getKeyProperties()
+				.select(DataTypeProperty::isID)
+				.each((idProperty) -> this.handleReferenceWithoutId(associationEnd, idProperty))
+		);
+	}
+
+	private void handleReferenceWithoutId(@Nonnull AssociationEnd associationEnd, @Nonnull DataTypeProperty idProperty)
+	{
+		JsonNode jsonNode = this.objectNode.path(idProperty.getName());
+		if (!jsonNode.isMissingNode() && !jsonNode.isNull())
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected a reference to an existing '%s' for unowned association end '%s' but its key property '%s' was %s.",
+			this.klass.getName(),
+			associationEnd,
+			idProperty.getName(),
+			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
+		);
+		this.addError(error);
+	}
+
 	protected void handleDataTypeProperties()
 	{
 		ImmutableList<DataTypeProperty> dataTypeProperties = this.klass.getDataTypeProperties();
@@ -223,6 +261,12 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
+		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION)
+		{
+			// Reported for the reference as a whole
+			return;
+		}
+
 		if (this.pathHere.map((path) -> path.getMultiplicity() == Multiplicity.ONE_TO_ONE).orElse(false))
 		{
 			JsonNode jsonNode = this.objectNode.path(dataTypeProperty.getName());
@@ -273,7 +317,8 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		if (this.operationMode == OperationMode.PATCH)
+		// A patch leaves out what it does not change, but a child of a to-many association end is only found by its key
+		if (this.operationMode == OperationMode.PATCH && !this.isChildOfToMany())
 		{
 			return;
 		}
@@ -585,7 +630,10 @@ public class RequiredPropertiesValidator
 				return;
 			}
 
-			if (this.operationMode == OperationMode.REPLACE && associationEnd.isFinal())
+			// A child of a to-many association end is only found by its key, so the reference that carries a key is always needed
+			boolean isKeyReference = this.isKeyReferenceOfToManyChild(associationEnd);
+
+			if (this.operationMode == OperationMode.REPLACE && associationEnd.isFinal() && !isKeyReference)
 			{
 				String warning = String.format(
 					"Expected value for required final property '%s.%s: %s[%s]' but value was %s.",
@@ -599,7 +647,7 @@ public class RequiredPropertiesValidator
 				return;
 			}
 
-			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate())
+			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate() && !isKeyReference)
 			{
 				String warning = String.format(
 					"Expected value for required private property '%s.%s: %s[%s]' but value was %s.",
@@ -616,7 +664,7 @@ public class RequiredPropertiesValidator
 			if (
 				this.operationMode == OperationMode.CREATE ||
 				this.operationMode == OperationMode.REPLACE ||
-				(this.operationMode == OperationMode.PATCH && jsonNode.isNull())
+				(this.operationMode == OperationMode.PATCH && (jsonNode.isNull() || isKeyReference))
 			)
 			{
 				String error = String.format(
@@ -640,6 +688,19 @@ public class RequiredPropertiesValidator
 		{
 			this.handleToManyOutsideProjection(associationEnd, jsonNode);
 		}
+	}
+
+	private boolean isKeyReferenceOfToManyChild(@Nonnull AssociationEnd associationEnd)
+	{
+		return (
+			this.isChildOfToMany() &&
+			this.klass.getKeyProperties().anySatisfyWith(DataTypeProperty::isForeignKeyThrough, associationEnd)
+		);
+	}
+
+	private boolean isChildOfToMany()
+	{
+		return this.pathHere.map((associationEnd) -> associationEnd.getMultiplicity().isToMany()).orElse(false);
 	}
 
 	protected void handleToOneOutsideProjection(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)

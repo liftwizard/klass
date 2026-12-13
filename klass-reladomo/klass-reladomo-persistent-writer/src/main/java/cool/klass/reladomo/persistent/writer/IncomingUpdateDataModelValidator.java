@@ -629,9 +629,11 @@ public class IncomingUpdateDataModelValidator
 				ImmutableList<Object> keysFromJsonNode = optionalKeysFromJsonNode.get();
 				if (keysFromJsonNode.contains(null))
 				{
-					// A child without all of its keys cannot be looked up, so it is validated in the mode of its parent
-					this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode);
-					this.reportMissingKeys(associationEnd, keysFromJsonNode);
+					// A child without all of its keys cannot be looked up, so it is validated in the mode of its parent, which can already report the missing key
+					if (this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode))
+					{
+						this.reportMissingKeys(associationEnd, keysFromJsonNode);
+					}
 					continue;
 				}
 
