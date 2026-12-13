@@ -73,3 +73,23 @@ service StringKeyClassResource on StringKeyClass
             projection  : StringKeyProjection;
         }
 }
+
+class PatchedClass
+{
+    key: String key;
+}
+
+projection PatchedProjection on PatchedClass
+{
+    key: "Key",
+}
+
+service PatchedClassResource on PatchedClass
+{
+    /patched
+        PATCH
+        {
+            multiplicity: one;
+            projection  : PatchedProjection;
+        }
+}
