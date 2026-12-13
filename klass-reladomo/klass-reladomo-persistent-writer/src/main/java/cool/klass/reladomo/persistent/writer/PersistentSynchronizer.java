@@ -265,7 +265,7 @@ public abstract class PersistentSynchronizer
 
 			if (multiplicity.isToOne())
 			{
-				mutationOccurred |= this.handleToOneOutsideProjection(
+				mutationOccurred |= this.handleToOneOutsideComposite(
 					associationEnd,
 					persistentInstance,
 					klass,
@@ -275,7 +275,7 @@ public abstract class PersistentSynchronizer
 			}
 			else
 			{
-				mutationOccurred |= this.handleToManyOutsideProjection(
+				mutationOccurred |= this.handleToManyOutsideComposite(
 					associationEnd,
 					persistentInstance,
 					klass,
@@ -366,7 +366,7 @@ public abstract class PersistentSynchronizer
 		return true;
 	}
 
-	protected abstract boolean handleToOneOutsideProjection(
+	protected abstract boolean handleToOneOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
 		@Nonnull Klass parentKlass,
@@ -534,7 +534,7 @@ public abstract class PersistentSynchronizer
 		return persistentChildInstancesByKey.get(keys);
 	}
 
-	private boolean handleToManyOutsideProjection(
+	private boolean handleToManyOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
 		@Nonnull Klass parentKlass,

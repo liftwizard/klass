@@ -93,7 +93,7 @@ public class IncomingUpdateDataModelValidator
 	protected final Optional<AssociationEnd> pathHere;
 
 	protected final boolean isRoot;
-	protected final boolean isInProjection;
+	protected final boolean isInComposite;
 
 	public IncomingUpdateDataModelValidator(
 		@Nonnull DataStore dataStore,
@@ -108,7 +108,7 @@ public class IncomingUpdateDataModelValidator
 		@Nonnull ContextStack contextStack,
 		@Nonnull Optional<AssociationEnd> pathHere,
 		boolean isRoot,
-		boolean isInProjection
+		boolean isInComposite
 	)
 	{
 		this.dataStore = Objects.requireNonNull(dataStore);
@@ -123,7 +123,7 @@ public class IncomingUpdateDataModelValidator
 		this.contextStack = Objects.requireNonNull(contextStack);
 		this.pathHere = Objects.requireNonNull(pathHere);
 		this.isRoot = isRoot;
-		this.isInProjection = isInProjection;
+		this.isInComposite = isInComposite;
 	}
 
 	public static void validate(
@@ -333,7 +333,7 @@ public class IncomingUpdateDataModelValidator
 		}
 		else
 		{
-			this.handleOutsideProjectionReferenceProperty(associationEnd);
+			this.handleOutsideCompositeReferenceProperty(associationEnd);
 		}
 	}
 
@@ -357,7 +357,7 @@ public class IncomingUpdateDataModelValidator
 			this.contextStack,
 			Optional.of(associationEnd),
 			false,
-			this.isInProjection && associationEnd.isOwned()
+			this.isInComposite && associationEnd.isOwned()
 		);
 		validator.validate();
 	}
@@ -435,7 +435,7 @@ public class IncomingUpdateDataModelValidator
 		}
 	}
 
-	private void handleOutsideProjectionReferenceProperty(@Nonnull AssociationEnd associationEnd)
+	private void handleOutsideCompositeReferenceProperty(@Nonnull AssociationEnd associationEnd)
 	{
 		Multiplicity multiplicity = associationEnd.getMultiplicity();
 		JsonNode childJsonNode = this.objectNode.path(associationEnd.getName());
@@ -447,11 +447,11 @@ public class IncomingUpdateDataModelValidator
 
 		if (multiplicity.isToOne())
 		{
-			this.handleToOneOutsideProjection(associationEnd, childJsonNode);
+			this.handleToOneOutsideComposite(associationEnd, childJsonNode);
 		}
 		else
 		{
-			this.handleToManyOutsideProjection(associationEnd, childJsonNode);
+			this.handleToManyOutsideComposite(associationEnd, childJsonNode);
 		}
 	}
 
@@ -470,7 +470,7 @@ public class IncomingUpdateDataModelValidator
 
 			if (jsonNode.isMissingNode() || jsonNode.isNull())
 			{
-				if (this.isInProjection && this.klass.getKeyProperties().noneSatisfy(DataTypeProperty::isID))
+				if (this.isInComposite && this.klass.getKeyProperties().noneSatisfy(DataTypeProperty::isID))
 				{
 					this.handleErrorIfAbsent(associationEnd, "version");
 				}
@@ -689,9 +689,9 @@ public class IncomingUpdateDataModelValidator
 		@Nonnull OperationMode childOperationMode
 	)
 	{
-		if (!this.isInProjection)
+		if (!this.isInComposite)
 		{
-			// RequiredPropertiesValidator already validated everything inside a reference to an object outside the projection
+			// RequiredPropertiesValidator already validated everything inside a reference to an object outside the composite
 			return true;
 		}
 
@@ -707,7 +707,7 @@ public class IncomingUpdateDataModelValidator
 		return validator.validate();
 	}
 
-	public void handleToOneOutsideProjection(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)
+	public void handleToOneOutsideComposite(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)
 	{
 		this.contextStack.push(new ContextNode(associationEnd));
 		try
@@ -751,7 +751,7 @@ public class IncomingUpdateDataModelValidator
 		}
 	}
 
-	public void handleToManyOutsideProjection(@Nonnull AssociationEnd associationEnd, JsonNode incomingChildInstances)
+	public void handleToManyOutsideComposite(@Nonnull AssociationEnd associationEnd, JsonNode incomingChildInstances)
 	{
 		if (!(incomingChildInstances instanceof ArrayNode))
 		{

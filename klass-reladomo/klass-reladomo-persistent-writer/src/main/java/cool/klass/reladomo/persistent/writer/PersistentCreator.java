@@ -269,7 +269,7 @@ public class PersistentCreator
 	}
 
 	@Override
-	protected boolean handleToOneOutsideProjection(
+	protected boolean handleToOneOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,
 		@Nonnull Klass parentKlass,
