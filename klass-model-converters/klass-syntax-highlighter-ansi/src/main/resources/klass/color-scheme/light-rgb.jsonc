@@ -60,7 +60,7 @@
 			"name": "verb",
 			"style":
 			{
-				"foreground": "#00627a",
+				"foreground": "#0033b3",
 			},
 		},
 		{
@@ -137,7 +137,7 @@
 			"name": "topLevelElementName",
 			"style":
 			{
-				"foreground": "#00aa00",
+				"foreground": "#aa0000",
 			},
 		},
 		{
@@ -165,7 +165,7 @@
 			"name": "urlConstant",
 			"style":
 			{
-				"foreground": "#006dcc",
+				"foreground": "#1750eb",
 			},
 		},
 		{
@@ -186,21 +186,21 @@
 			"name": "associationName",
 			"style":
 			{
-				"foreground": "#080808",
+				"foreground": "#aa0000",
 			},
 		},
 		{
 			"name": "projectionName",
 			"style":
 			{
-				"foreground": "#080808",
+				"foreground": "#aa0000",
 			},
 		},
 		{
 			"name": "serviceName",
 			"style":
 			{
-				"foreground": "#080808",
+				"foreground": "#aa0000",
 			},
 		},
 		{
@@ -214,7 +214,7 @@
 			"name": "interfaceName",
 			"style":
 			{
-				"foreground": "#0000aa",
+				"foreground": "#aa0000",
 			},
 		},
 		{
@@ -277,7 +277,7 @@
 			"name": "interfaceReference",
 			"style":
 			{
-				"foreground": "#0000aa",
+				"foreground": "#aa0000",
 			},
 		},
 		{
@@ -291,7 +291,7 @@
 			"name": "projectionReference",
 			"style":
 			{
-				"foreground": "#080808",
+				"foreground": "#aa0000",
 			},
 		},
 		{
@@ -326,7 +326,7 @@
 			"name": "parameterReference",
 			"style":
 			{
-				"foreground": "#ff8800",
+				"foreground": "#00aa00",
 			},
 		},
 		{
