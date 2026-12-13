@@ -1,5 +1,15 @@
 package example
 
+class KeyIdOK
+{
+    keyId: Long key id;
+}
+
+class IdKeyOK
+{
+    idKey: Long id key;
+}
+
 class StringId
 {
     stringId: String id;
@@ -13,6 +23,54 @@ class IntegerId
 class LongId
 {
     longId: Long id;
+}
+
+class IdWithOtherKey
+{
+    id      : Long id;
+    otherKey: String key;
+}
+
+class OptionalId
+{
+    optionalId: Long? id;
+}
+
+class AbstractIdSuperClass
+    abstract
+{
+    superClassId: Long id;
+}
+
+class IdSubClass
+    extends AbstractIdSuperClass
+{
+    name: String;
+}
+
+class VersionedId
+    versioned
+{
+    id: Long id;
+}
+
+class IdOwner
+{
+    idOwnerId: Long id;
+}
+
+class IdOwned
+{
+    idOwnedId: Long id;
+    idOwnerId: Long;
+}
+
+association IdOwnerHasIdOwned
+{
+    idOwner: IdOwner[1..1];
+    idOwneds: IdOwned[0..*];
+
+    relationship this.idOwnerId == IdOwned.idOwnerId
 }
 
 class OptionalKey

@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_KEY_IDS[m ════════════════════════════════════════
+[31mError: Class 'IdWithOtherKey' may have id properties or non-id key properties, but not both. Found non-id key property: IdWithOtherKey.otherKey: String key.[m
+
+At (IdWithoutKeyPropertyErrorTest.klass:31:5)
+
+[39m 1║ [35mpackage [39mexample
+[39m28║ [35mclass [39mIdWithOtherKey
+[39m29║ [36m{
+[39m31║     [39motherKey[36m: [35mString [32mkey[36m;
+[39m  ║ [31m    ^^^^^^^^
+[39m32║ [36m}
+[m
+[36mLocation:  [mIdWithoutKeyPropertyErrorTest.klass:31:5[m
+[36mFile:      [mIdWithoutKeyPropertyErrorTest.klass[m
+[36mLine:      [m31[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

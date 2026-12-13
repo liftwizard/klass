@@ -1,17 +1,17 @@
 ════════════════════════════════════════ [35mERR_NKY_IDP[m ════════════════════════════════════════
 [31mError: Properties with the 'id' modifier must also have the 'key' modifier.[m
 
-At (IdWithoutKeyPropertyErrorTest.klass:15:18)
+At (IdWithoutKeyPropertyErrorTest.klass:64:21)
 
 [39m 1║ [35mpackage [39mexample
-[39m13║ [35mclass [39mLongId
-[39m14║ [36m{
-[39m15║     [39mlongId[36m: [35mLong [32mid[36m;
-[39m  ║ [31m                 ^^
-[39m16║ [36m}
+[39m62║ [35mclass [39mIdOwned
+[39m63║ [36m{
+[39m64║     [39midOwnedId[36m: [35mLong [32mid[36m;
+[39m  ║ [31m                    ^^
+[39m66║ [36m}
 [m
-[36mLocation:  [mIdWithoutKeyPropertyErrorTest.klass:15:18[m
+[36mLocation:  [mIdWithoutKeyPropertyErrorTest.klass:64:21[m
 [36mFile:      [mIdWithoutKeyPropertyErrorTest.klass[m
-[36mLine:      [m15[m
-[36mCharacter: [m18
+[36mLine:      [m64[m
+[36mCharacter: [m21
 ═════════════════════════════════════════════════════════════════════════════════════════════
