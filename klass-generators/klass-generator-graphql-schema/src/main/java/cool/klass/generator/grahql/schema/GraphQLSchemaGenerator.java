@@ -17,6 +17,8 @@
 package cool.klass.generator.grahql.schema;
 
 import java.nio.file.Path;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.annotation.Nonnull;
 
@@ -51,12 +53,17 @@ public class GraphQLSchemaGenerator
 	@Override
 	protected String getPackageSourceCode(@Nonnull String fullyQualifiedPackage)
 	{
-		String orderBySourceCode = this.domainModel.getClassifiers().collect(this::getOrderBySourceCode).makeString("");
+		String orderBySourceCode = this.domainModel
+			.getClassifiers()
+			.collect(this::getOrderBySourceCode)
+			.makeString("\n");
 
 		String topLevelElementsCode = this.domainModel
 			.getTopLevelElements()
-			.collect(this::getSourceCode)
-			.makeString("");
+			.stream()
+			.map(this::getSourceCode)
+			.flatMap(Optional::stream)
+			.collect(Collectors.joining("\n"));
 
 		// language=GraphQL
 		String sourceCode =
@@ -78,16 +85,17 @@ public class GraphQLSchemaGenerator
 		return (
 			"input _" +
 			classifier.getName() +
-			"OrderBy {\n" +
-			"    attribute: _" +
+			"OrderBy\n" +
+			"{\n" +
+			"\tattribute: _" +
 			classifier.getName() +
 			"Finder\n" +
-			"    direction: _OrderByDirection\n" +
-			"}\n\n"
+			"\tdirection: _OrderByDirection\n" +
+			"}\n"
 		);
 	}
 
-	private String getSourceCode(@Nonnull TopLevelElement topLevelElement)
+	private Optional<String> getSourceCode(@Nonnull TopLevelElement topLevelElement)
 	{
 		var visitor = new GraphQLElementToSchemaSourceVisitor();
 		topLevelElement.visit(visitor);
