@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_KEY_INF[m ════════════════════════════════════════
+[33mWarning: Modifier 'key' on id property 'IdKeyOK.idKey' is inferred and can be removed.[m
+
+At (IdWithoutKeyPropertyErrorTest.klass:10:20)
+
+[39m 1║ [35mpackage [39mexample
+[39m 8║ [35mclass [39mIdKeyOK
+[39m 9║ [36m{
+[39m10║     [39midKey[36m: [35mLong [32mid [32mkey[36m;
+[39m  ║ [33m                   ^^^
+[39m11║ [36m}
+[m
+[36mLocation:  [mIdWithoutKeyPropertyErrorTest.klass:10:20[m
+[36mFile:      [mIdWithoutKeyPropertyErrorTest.klass[m
+[36mLine:      [m10[m
+[36mCharacter: [m20
+═════════════════════════════════════════════════════════════════════════════════════════════

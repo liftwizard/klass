@@ -37,6 +37,7 @@ import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
@@ -52,6 +53,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
@@ -60,12 +62,14 @@ import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageNameContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 
 public class CompilerWalkState
 {
@@ -106,6 +110,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrParameterizedProperty parameterizedProperty;
+
+	@Nullable
+	private AntlrDataTypeProperty<?> dataTypeProperty;
 
 	@Nullable
 	private AntlrParameter parameter;
@@ -257,6 +264,12 @@ public class CompilerWalkState
 	}
 
 	@Nullable
+	public AntlrDataTypeProperty<?> getDataTypeProperty()
+	{
+		return this.dataTypeProperty;
+	}
+
+	@Nullable
 	public AntlrModifier getClassifierModifier()
 	{
 		return this.classifierModifier;
@@ -356,6 +369,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.parameterizedProperty != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.dataTypeProperty != null)
 		{
 			throw new AssertionError();
 		}
@@ -460,6 +477,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.parameterizedProperty != other.parameterizedProperty)
+		{
+			throw new AssertionError();
+		}
+		if (this.dataTypeProperty != other.dataTypeProperty)
 		{
 			throw new AssertionError();
 		}
@@ -824,6 +845,43 @@ public class CompilerWalkState
 			CompilerWalkState.this.parameterizedProperty = null;
 			CompilerWalkState.this.orderByOwner = null;
 			CompilerWalkState.this.parameterOwner = null;
+		}
+
+		@Override
+		public void enterPrimitiveProperty(@Nonnull PrimitivePropertyContext ctx)
+		{
+			this.enterDataTypeProperty(ctx);
+		}
+
+		@Override
+		public void exitPrimitiveProperty(@Nonnull PrimitivePropertyContext ctx)
+		{
+			CompilerWalkState.this.dataTypeProperty = null;
+		}
+
+		@Override
+		public void enterEnumerationProperty(@Nonnull EnumerationPropertyContext ctx)
+		{
+			this.enterDataTypeProperty(ctx);
+		}
+
+		@Override
+		public void exitEnumerationProperty(@Nonnull EnumerationPropertyContext ctx)
+		{
+			CompilerWalkState.this.dataTypeProperty = null;
+		}
+
+		private void enterDataTypeProperty(@Nonnull ParserRuleContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.dataTypeProperty);
+
+			if (CompilerWalkState.this.classifier == null)
+			{
+				return;
+			}
+
+			CompilerWalkState.this.dataTypeProperty =
+				CompilerWalkState.this.classifier.getDeclaredDataTypePropertyByContext(ctx);
 		}
 
 		@Override

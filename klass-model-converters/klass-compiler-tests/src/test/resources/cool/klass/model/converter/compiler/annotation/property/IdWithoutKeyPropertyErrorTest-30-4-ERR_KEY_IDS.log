@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_KEY_IDS[m ════════════════════════════════════════
-[31mError: Class 'IdWithOtherKey' may have id properties or non-id key properties, but not both. Found id property: IdWithOtherKey.id: Long id.[m
+[31mError: Class 'IdWithOtherKey' may have id properties or non-id key properties, but not both. Found id property: IdWithOtherKey.id: Long id key.[m
 
 At (IdWithoutKeyPropertyErrorTest.klass:30:5)
 

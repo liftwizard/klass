@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_KEY_INF[m ════════════════════════════════════════
+[33mWarning: Modifier 'key' on id property 'DummyClass.id' is inferred and can be removed.[m
+
+At (DuplicateAuditDataPropertiesErrorTest.klass:14:31)
+
+[39m 1║ [35mpackage [39mcom[36m.[39merrors
+[39m10║ [35mclass [39mDummyClass
+[39m11║     [32msystemTemporal
+[39m12║     [32mversioned
+[39m13║ [36m{
+[39m14║     [39mid              [36m: [35mLong [32mid [32mkey[36m;
+[39m  ║ [33m                              ^^^
+[39m25║ [36m}
+[m
+[36mLocation:  [mDuplicateAuditDataPropertiesErrorTest.klass:14:31[m
+[36mFile:      [mDuplicateAuditDataPropertiesErrorTest.klass[m
+[36mLine:      [m14[m
+[36mCharacter: [m31
+═════════════════════════════════════════════════════════════════════════════════════════════

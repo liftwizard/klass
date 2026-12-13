@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_KEY_INF[m ════════════════════════════════════════
+[33mWarning: Modifier 'key' on id property 'Question1.id' is inferred and can be removed.[m
+
+At (InvalidModifierErrorTest.klass:7:14)
+
+[39m1║ [35mpackage [39mtest
+[39m3║ [35mclass [39mQuestion1
+[39m4║     [32msystemTemporal
+[39m5║     [32mversioned
+[39m6║ [36m{
+[39m7║     [39mid[36m: [35mLong [32mkey [32mid[36m;
+[39m ║ [33m             ^^^
+[39m9║ [36m}
+[m
+[36mLocation:  [mInvalidModifierErrorTest.klass:7:14[m
+[36mFile:      [mInvalidModifierErrorTest.klass[m
+[36mLine:      [m7[m
+[36mCharacter: [m14
+═════════════════════════════════════════════════════════════════════════════════════════════

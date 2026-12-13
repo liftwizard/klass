@@ -453,6 +453,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
+		this.reportInferredKeyModifier(compilerAnnotationHolder);
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -469,12 +470,35 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		);
 		ParserRuleContext optionalMarker = this.getElementContext().getRuleContext(OptionalMarkerContext.class, 0);
 		AntlrModifier keyModifier = this.getModifiers().detect(AntlrModifier::isKey);
+		// A key modifier inferred from the id modifier is not in the source, so underline the id modifier it came from.
+		AntlrElement declaredModifier = keyModifier.getMacroElement().orElse(keyModifier);
 		compilerAnnotationHolder.add(
 			"ERR_OPT_KEY",
 			message,
 			this,
-			Lists.immutable.with(optionalMarker, keyModifier.getElementContext())
+			Lists.immutable.with(optionalMarker, declaredModifier.getElementContext())
 		);
+	}
+
+	private void reportInferredKeyModifier(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (!this.isId())
+		{
+			return;
+		}
+
+		ImmutableList<AntlrModifier> declaredKeyModifiers = this.getModifiersByName("key").reject(
+			AntlrElement::hasMacro
+		);
+		for (AntlrModifier keyModifier : declaredKeyModifiers)
+		{
+			String message = String.format(
+				"Modifier 'key' on id property '%s.%s' is inferred and can be removed.",
+				this.owningClassifier.getName(),
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_KEY_INF", message, keyModifier, AnnotationSeverity.WARNING);
+		}
 	}
 
 	private void reportDuplicateValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

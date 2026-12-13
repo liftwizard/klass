@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_KEY_INF[m ════════════════════════════════════════
+[33mWarning: Modifier 'key' on id property 'User.id' is inferred and can be removed.[m
+
+At (DuplicateAuditModifierErrorTest.klass:5:19)
+
+[39m1║ [35mpackage [39mcom[36m.[39merrors
+[39m3║ [35muser [39mUser [32msystemTemporal [32mversioned
+[39m4║ [36m{
+[39m5║     [39mid[36m: [35mString [32mid [32mkey [32muserId [32mmaximumLength[36m([34m256[36m)[36m;
+[39m ║ [33m                  ^^^
+[39m6║ [36m}
+[m
+[36mLocation:  [mDuplicateAuditModifierErrorTest.klass:5:19[m
+[36mFile:      [mDuplicateAuditModifierErrorTest.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m19
+═════════════════════════════════════════════════════════════════════════════════════════════

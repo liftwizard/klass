@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_KEY_INF[m ════════════════════════════════════════
+[33mWarning: Modifier 'key' on id property 'FloatId.floatId' is inferred and can be removed.[m
+
+At (InvalidIdPropertyTypeErrorTest.klass:25:32)
+
+[39m 1║ [35mpackage [39mexample
+[39m23║ [35mclass [39mFloatId
+[39m24║ [36m{
+[39m25║     [39mfloatId         [36m: [35mFloat [32mid [32mkey[36m;
+[39m  ║ [33m                               ^^^
+[39m26║ [36m}
+[m
+[36mLocation:  [mInvalidIdPropertyTypeErrorTest.klass:25:32[m
+[36mFile:      [mInvalidIdPropertyTypeErrorTest.klass[m
+[36mLine:      [m25[m
+[36mCharacter: [m32
+═════════════════════════════════════════════════════════════════════════════════════════════
