@@ -45,7 +45,6 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationConte
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.eclipse.collections.api.bag.ImmutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -244,15 +243,29 @@ public class AntlrService
 
 	protected void reportDuplicateKeywords(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableBag<String> duplicateKeywords = this.serviceCriterias
+		ImmutableList<String> keywords = this.serviceCriterias
 			.collect(AntlrServiceCriteria::getServiceCriteriaKeyword)
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1)
+			.distinct()
 			.toImmutable();
 
-		this.serviceCriterias
-			.select((each) -> duplicateKeywords.contains(each.getServiceCriteriaKeyword()))
-			.forEachWith(AntlrServiceCriteria::reportDuplicateKeyword, compilerAnnotationHolder);
+		for (String keyword : keywords)
+		{
+			ImmutableList<AntlrServiceCriteria> duplicates = this.serviceCriterias
+				.select((each) -> each.getServiceCriteriaKeyword().equals(keyword))
+				.toImmutable();
+
+			if (duplicates.size() > 1)
+			{
+				String message = String.format("Duplicate service criteria: '%s'.", keyword);
+				compilerAnnotationHolder.add(
+					"ERR_DUP_CRI",
+					message,
+					this,
+					Lists.immutable.<IAntlrElement>withAll(duplicates).newWithAll(this.getSurroundingElements()),
+					duplicates.collect((each) -> each.getElementContext().serviceCriteriaKeyword())
+				);
+			}
+		}
 	}
 
 	private void reportInvalidProjection(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
