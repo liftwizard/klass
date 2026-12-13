@@ -95,3 +95,27 @@ service DuplicateCriteriaClassResource on DuplicateCriteriaClass
             projection  : DuplicateCriteriaProjection;
         }
 }
+
+class DifferentCriteriaClass
+{
+    id   : Long id key;
+    value: Long;
+}
+
+projection DifferentCriteriaProjection on DifferentCriteriaClass
+{
+    id   : "Different Criteria ID",
+    value: "Different Criteria Value",
+}
+
+service DifferentCriteriaClassResource on DifferentCriteriaClass
+{
+    /differentCriteria/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            criteria    : this.value == id;
+            projection  : DifferentCriteriaProjection;
+        }
+}
