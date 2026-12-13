@@ -1,0 +1,21 @@
+════════════════════════════════════════ [35mERR_PUT_PRJ[m ════════════════════════════════════════
+[31mError: PATCH services must not have a projection.[m
+
+At (ServiceErrorTest.klass:93:13)
+
+[39m 1║ [35mpackage [39mdummy
+[39m87║ [35mservice [39mPatchedClassResource [35mon [39mPatchedClass
+[39m88║ [36m{
+[39m89║     [36m/[39mpatched
+[39m90║         [32mPATCH
+[39m91║         [36m{
+[39m93║             [35mprojection  [36m: [39mPatchedProjection[36m;
+[39m  ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m94║         [36m}
+[39m95║ [36m}
+[m
+[36mLocation:  [mServiceErrorTest.klass:93:13[m
+[36mFile:      [mServiceErrorTest.klass[m
+[36mLine:      [m93[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════
