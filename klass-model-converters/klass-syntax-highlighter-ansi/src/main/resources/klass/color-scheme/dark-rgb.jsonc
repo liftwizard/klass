@@ -25,98 +25,98 @@
 			"name": "blockComment",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#808080",
 			},
 		},
 		{
 			"name": "lineComment",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#808080",
 			},
 		},
 		{
 			"name": "keyword",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "packageKeyword",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "primitiveType",
 			"style":
 			{
-				"foreground": "#44dddd",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "verb",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "modifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "classifierModifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "dataTypePropertyModifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "associationEndModifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "parameterizedPropertyModifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "parameterModifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "validationModifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
 			"name": "serviceCategoryModifier",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#cc7832",
 			},
 		},
 		{
@@ -137,7 +137,7 @@
 			"name": "topLevelElementName",
 			"style":
 			{
-				"foreground": "#00aa00",
+				"foreground": "#dd4488",
 			},
 		},
 		{
@@ -165,14 +165,14 @@
 			"name": "urlConstant",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#6897bb",
 			},
 		},
 		{
 			"name": "enumerationName",
 			"style":
 			{
-				"foreground": "#9876aa",
+				"foreground": "#dd4488",
 			},
 		},
 		{
@@ -186,21 +186,21 @@
 			"name": "associationName",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#dd4488",
 			},
 		},
 		{
 			"name": "projectionName",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#dd4488",
 			},
 		},
 		{
 			"name": "serviceName",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#dd4488",
 			},
 		},
 		{
@@ -214,7 +214,7 @@
 			"name": "interfaceName",
 			"style":
 			{
-				"foreground": "#44dddd",
+				"foreground": "#dd4488",
 			},
 		},
 		{
@@ -263,7 +263,7 @@
 			"name": "enumerationReference",
 			"style":
 			{
-				"foreground": "#9876aa",
+				"foreground": "#dd4488",
 			},
 		},
 		{
@@ -277,7 +277,7 @@
 			"name": "interfaceReference",
 			"style":
 			{
-				"foreground": "#44dddd",
+				"foreground": "#dd4488",
 			},
 		},
 		{
@@ -291,7 +291,7 @@
 			"name": "projectionReference",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#dd4488",
 			},
 		},
 		{
@@ -326,7 +326,7 @@
 			"name": "parameterReference",
 			"style":
 			{
-				"foreground": "#bb88ff",
+				"foreground": "#00aa00",
 			},
 		},
 		{
@@ -396,7 +396,7 @@
 			"name": "comma",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#cc7832",
 			},
 		},
 		{
@@ -417,7 +417,7 @@
 			"name": "semi",
 			"style":
 			{
-				"foreground": "#a9b7c6",
+				"foreground": "#cc7832",
 			},
 		},
 		{
