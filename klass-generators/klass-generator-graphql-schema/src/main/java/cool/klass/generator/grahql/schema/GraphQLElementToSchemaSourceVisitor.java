@@ -16,6 +16,8 @@
 
 package cool.klass.generator.grahql.schema;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Association;
@@ -35,42 +37,42 @@ import org.eclipse.collections.api.list.ImmutableList;
 public class GraphQLElementToSchemaSourceVisitor
 	implements TopLevelElementVisitor
 {
-	private String sourceCode;
+	private Optional<String> sourceCode = Optional.empty();
 
 	@Override
 	public void visitEnumeration(Enumeration enumeration)
 	{
-		this.sourceCode = this.getEnumerationSourceCode(enumeration);
+		this.sourceCode = Optional.of(this.getEnumerationSourceCode(enumeration));
 	}
 
 	@Override
 	public void visitInterface(Interface anInterface)
 	{
-		this.sourceCode = "";
+		this.sourceCode = Optional.empty();
 	}
 
 	@Override
 	public void visitKlass(Klass klass)
 	{
-		this.sourceCode = this.getClassSourceCode(klass);
+		this.sourceCode = Optional.of(this.getClassSourceCode(klass));
 	}
 
 	@Override
 	public void visitAssociation(Association association)
 	{
-		this.sourceCode = "";
+		this.sourceCode = Optional.empty();
 	}
 
 	@Override
 	public void visitProjection(Projection projection)
 	{
-		this.sourceCode = "";
+		this.sourceCode = Optional.empty();
 	}
 
 	@Override
 	public void visitServiceGroup(ServiceGroup serviceGroup)
 	{
-		this.sourceCode = "";
+		this.sourceCode = Optional.empty();
 	}
 
 	@Nonnull
@@ -79,10 +81,10 @@ public class GraphQLElementToSchemaSourceVisitor
 		String enumerationLiteralsSourceCode = enumeration
 			.getEnumerationLiterals()
 			.collect(NamedElement::getName)
-			.collect((name) -> String.format("    %s%n", name))
+			.collect((name) -> "\t" + name + "\n")
 			.makeString("");
 
-		return "" + "enum " + enumeration.getName() + " {\n" + enumerationLiteralsSourceCode + "}\n" + '\n';
+		return "" + "enum " + enumeration.getName() + "\n{\n" + enumerationLiteralsSourceCode + "}\n";
 	}
 
 	@Nonnull
@@ -91,10 +93,10 @@ public class GraphQLElementToSchemaSourceVisitor
 		String fieldsSourceCode = anInterface
 			.getProperties()
 			.collect(GraphQLElementToSchemaSourceVisitor::getPropertySourceCode)
-			.collect((name) -> String.format("    %s%n", name))
+			.collect((name) -> "\t" + name + "\n")
 			.makeString("");
 
-		return "" + "interface " + anInterface.getName() + " {\n" + fieldsSourceCode + "}\n" + '\n';
+		return "" + "interface " + anInterface.getName() + "\n{\n" + fieldsSourceCode + "}\n";
 	}
 
 	@Nonnull
@@ -112,10 +114,10 @@ public class GraphQLElementToSchemaSourceVisitor
 			.reject(Property::isDerived)
 			.reject(Property::isPrivate)
 			.collect(GraphQLElementToSchemaSourceVisitor::getPropertySourceCode)
-			.collect((name) -> String.format("    %s%n", name))
+			.collect((name) -> "\t" + name + "\n")
 			.makeString("");
 
-		return "" + keyword + " " + klass.getName() + implementsSourceCode + " {\n" + fieldsSourceCode + "}\n" + '\n';
+		return "" + keyword + " " + klass.getName() + implementsSourceCode + "\n{\n" + fieldsSourceCode + "}\n";
 	}
 
 	private static String getPropertySourceCode(@Nonnull Property property)
@@ -156,7 +158,7 @@ public class GraphQLElementToSchemaSourceVisitor
 		);
 	}
 
-	public String getSourceCode()
+	public Optional<String> getSourceCode()
 	{
 		return this.sourceCode;
 	}
