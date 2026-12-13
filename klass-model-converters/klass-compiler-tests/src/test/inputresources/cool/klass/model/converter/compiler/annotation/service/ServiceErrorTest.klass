@@ -73,3 +73,13 @@ service StringKeyClassResource on StringKeyClass
             projection  : StringKeyProjection;
         }
 }
+
+service StringKeyClassPatchResource on StringKeyClass
+{
+    /stringKeyPatch
+        PATCH
+        {
+            multiplicity: one;
+            projection  : StringKeyProjection;
+        }
+}
