@@ -4,7 +4,7 @@ package dummy
 
 class DummyClass
 {
-    id: Long id key;
+    id: Long id;
     parentId: Long? private;
 }
 

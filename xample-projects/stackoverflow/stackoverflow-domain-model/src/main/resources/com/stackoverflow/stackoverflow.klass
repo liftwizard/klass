@@ -34,7 +34,7 @@ enumeration Status
 
 interface Document
 {
-    id                     : Long key id;
+    id                     : Long id;
     body                   : String;
 
     // votes          : Vote[0..*];
@@ -53,7 +53,7 @@ class Question
     audited
 {
     // TODO: When copying id to QuestionVersion, id should be Long key but not id.
-    id                     : Long key id;
+    id                     : Long id;
 
     // This isn't a real property. It's referenced in criteria as a shorthand. For example Question.system == {time} is shorthand for Question.systemFrom <= {time} && Question.systemTo > {time}
     system                 : TemporalRange? system private;
@@ -146,7 +146,7 @@ class Answer
     versioned
     audited
 {
-    id                     : Long key id;
+    id                     : Long id;
     questionId             : Long private final;
     deleted                : Boolean;
 }

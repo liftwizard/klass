@@ -8,7 +8,7 @@ The Klass metamodel is part of every Klass model. When a Klass application start
 	"inferred": false,
 	"packageName": "com.stackoverflow",
 	"ordinal": 1,
-	"sourceCode": "class Question\n    systemTemporal\n    versioned\n    audited\n{\n    id                : Long key id;\n    title             : String;\n    body              : String;\n    system            : TemporalRange system;\n    systemFrom        : TemporalInstant system from;\n    systemTo          : TemporalInstant system to;\n    createdById       : String private createdBy;\n    createdOn         : Instant createdOn;\n    lastUpdatedById   : String private lastUpdatedBy;\n    answers: Answer[0..*]\n        orderBy: this.id ascending;\n    version: QuestionVersion[1..1] version;\n}\n",
+	"sourceCode": "class Question\n    systemTemporal\n    versioned\n    audited\n{\n    id                : Long id;\n    title             : String;\n    body              : String;\n    system            : TemporalRange system;\n    systemFrom        : TemporalInstant system from;\n    systemTo          : TemporalInstant system to;\n    createdById       : String private createdBy;\n    createdOn         : Instant createdOn;\n    lastUpdatedById   : String private lastUpdatedBy;\n    answers: Answer[0..*]\n        orderBy: this.id ascending;\n    version: QuestionVersion[1..1] version;\n}\n",
 	"classifierModifiers": [
 		{
 			"name": "systemTemporal",

@@ -7,7 +7,7 @@ enumeration DummyEnumeration
 
 class DummyClass
 {
-    id: Long id key;
+    id: Long id;
     number: Long minimum(1) min(1) maximum(10) max(10);
     string: String minimumLength(1) minLength(1) maximumLength(10) maxLength(10);
     enumeration: DummyEnumeration minimumLength(1) minLength(1) maximumLength(10) maxLength(10);

@@ -2,12 +2,12 @@ package com.errors
 
 user User systemTemporal versioned
 {
-    id: String id key userId maximumLength(256);
+    id: String id userId maximumLength(256);
 }
 
 class DummyClass systemTemporal versioned audited
 {
-    id             : Long id key;
+    id             : Long id;
     system         : TemporalRange?   system system private;
     range          : TemporalRange? system valid private;
     systemFromTo   : TemporalInstant? system from to;
@@ -22,7 +22,7 @@ class DummyClass systemTemporal versioned audited
 
 class DummyClass2 systemTemporal versioned audited
 {
-    id             : Long id key;
+    id             : Long id;
     createdById    : String createdBy lastUpdatedBy userId private maximumLength(256);
 }
 

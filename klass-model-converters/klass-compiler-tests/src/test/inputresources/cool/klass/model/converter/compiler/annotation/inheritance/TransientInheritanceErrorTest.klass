@@ -4,7 +4,7 @@ class TransientSuperClass
     abstract
     transient
 {
-    key: Long key id;
+    key: Long id;
 }
 
 class SubClass

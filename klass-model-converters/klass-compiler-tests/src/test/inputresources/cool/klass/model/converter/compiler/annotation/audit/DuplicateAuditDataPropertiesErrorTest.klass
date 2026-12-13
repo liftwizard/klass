@@ -4,14 +4,14 @@ user User
     systemTemporal
     versioned
 {
-    id              : String id key userId maximumLength(256);
+    id              : String id userId maximumLength(256);
 }
 
 class DummyClass
     systemTemporal
     versioned
 {
-    id              : Long id key;
+    id              : Long id;
     system1         : TemporalRange? system private;
     system2         : TemporalRange? system private;
     systemFrom1     : TemporalInstant? system from;

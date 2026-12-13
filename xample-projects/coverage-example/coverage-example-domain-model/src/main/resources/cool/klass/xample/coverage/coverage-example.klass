@@ -43,7 +43,7 @@ class PropertiesRequired
     versioned
     audited
 {
-    propertiesRequiredId: Long id key;
+    propertiesRequiredId: Long id;
     requiredString      : String;
     requiredInteger     : Integer;
     requiredLong        : Long;
@@ -155,7 +155,7 @@ class PropertiesOptional
     versioned
     audited
 {
-    propertiesOptionalId: Long id key;
+    propertiesOptionalId: Long id;
     optionalString      : String?;
     optionalInteger     : Integer?;
     optionalLong        : Long?;
@@ -265,7 +265,7 @@ class EveryTypeKeyProperty
 class EveryTypeForeignKeyProperty
     systemTemporal
 {
-    id                  : Long id key;
+    id                  : Long id;
     foreignKeyString    : String;
     foreignKeyInteger   : Integer;
     foreignKeyLong      : Long;
@@ -410,7 +410,7 @@ service EveryTypeKeyPropertyResource on EveryTypeKeyProperty
 
 class FinalProperties
 {
-    id  : Long key id;
+    id  : Long id;
     data: String final;
 }
 
@@ -637,13 +637,13 @@ service OwnedNaturalSelfOneToOneNodeResource on OwnedNaturalSelfOneToOneNode
 
 class OwnedSyntheticOneToManySource
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
 class OwnedSyntheticOneToManyTarget
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long private;
     value: String;
 }
@@ -682,13 +682,13 @@ service OwnedSyntheticOneToManySourceResource on OwnedSyntheticOneToManySource
 
 class OwnedSyntheticOneToOneSource
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
 class OwnedSyntheticOneToOneTarget
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long private;
     value: String;
 }
@@ -738,7 +738,7 @@ service OwnedSyntheticOneToOneSourceResource on OwnedSyntheticOneToOneSource
 
 class OwnedSyntheticSelfOneToManyNode
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long? private;
     value: String;
 }
@@ -782,7 +782,7 @@ service OwnedSyntheticSelfOneToManyNodeResource on OwnedSyntheticSelfOneToManyNo
 
 class OwnedSyntheticSelfOneToOneNode
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long? private;
     value: String;
 }
@@ -1132,7 +1132,7 @@ service TemporalTargetUnownedNaturalManyToOneSourceResource on TemporalTargetUno
 class TemporalOwnedSyntheticSelfOneToManyNode
     systemTemporal
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long? private;
     value: String;
 }
@@ -1273,7 +1273,7 @@ service TemporalOwnedNaturalSelfOneToOneNodeResource on TemporalOwnedNaturalSelf
 class TemporalUnownedSyntheticSelfOneToManyNode
     systemTemporal
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long? private;
     value: String;
 }
@@ -1703,13 +1703,13 @@ service UnownedNaturalSelfOneToManyNodeResource on UnownedNaturalSelfOneToManyNo
 
 class UnownedSyntheticOneToManySource
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
 class UnownedSyntheticOneToManyTarget
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long private;
     value: String;
 }
@@ -1755,13 +1755,13 @@ service UnownedSyntheticOneToManyTargetResource on UnownedSyntheticOneToManyTarg
 
 class UnownedSyntheticOneToOneSource
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
 class UnownedSyntheticOneToOneTarget
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long private;
     value: String;
 }
@@ -1800,13 +1800,13 @@ service UnownedSyntheticOneToOneSourceResource on UnownedSyntheticOneToOneSource
 
 class UnownedSyntheticOptionalOneToOneSource
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
 class UnownedSyntheticOptionalOneToOneTarget
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long? private;
     value: String;
 }
@@ -1843,7 +1843,7 @@ service UnownedSyntheticOptionalOneToOneSourceResource on UnownedSyntheticOption
 
 class UnownedSyntheticSelfOneToManyNode
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long? private;
     value: String;
 }
@@ -1961,20 +1961,20 @@ service FilteredSourceResource on FilteredSource
 
 class SharedForeignKeyTarget
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
 class SharedForeignKeyOtherTarget
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
 // A foreign key used by associations to two different classes.
 class SharedForeignKeyTwoClassesSource
 {
-    id: Long id key;
+    id: Long id;
     targetId: Long;
     value: String;
 }
@@ -1998,7 +1998,7 @@ association SharedForeignKeyTwoClassesOtherTarget
 // A foreign key used by a self association and by an association to another class.
 class SharedForeignKeySelfAndOther
 {
-    id: Long id key;
+    id: Long id;
     sourceId: Long? private;
     value: String;
 }
@@ -2131,7 +2131,7 @@ association ClassHasClassesWithDerivedProperty
 // A source with two one-to-one details, each keyed by the id of the source.
 class SharedKeySource
 {
-    id: Long id key;
+    id: Long id;
     value: String;
 }
 
