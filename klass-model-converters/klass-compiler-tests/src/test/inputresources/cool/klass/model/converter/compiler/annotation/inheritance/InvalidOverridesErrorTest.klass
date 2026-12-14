@@ -152,3 +152,37 @@ interface SubInterfaceWithDataTypeProperties
     // TODO: Report a property with the name of an inherited association end signature with a compiler error
     inheritedAssociationEndSignature: String;
 }
+
+class SuperClassWithUnrelatedName
+    abstract
+{
+    key: Long key;
+    unrelatedNameTargetKey: Long private;
+}
+
+association SuperClassWithUnrelatedNameHasTarget
+{
+    superClassesWithUnrelatedName: SuperClassWithUnrelatedName[0..*];
+    unrelatedName: Target[1..1];
+
+    relationship this.unrelatedNameTargetKey == Target.key
+}
+
+interface InterfaceWithUnrelatedName
+{
+    unrelatedName: String;
+}
+
+class SubClassInheritingUnrelatedName
+    extends SuperClassWithUnrelatedName
+    implements InterfaceWithUnrelatedName
+{
+    // TODO: Report a class that inherits an association end and a data type property with the same name with a compiler error
+}
+
+class SubClassRedeclaringUnrelatedName
+    extends SuperClassWithUnrelatedName
+    implements InterfaceWithUnrelatedName
+{
+    unrelatedName: String;
+}
