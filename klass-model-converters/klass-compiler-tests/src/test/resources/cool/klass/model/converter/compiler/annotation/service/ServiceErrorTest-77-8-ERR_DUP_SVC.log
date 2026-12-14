@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_DUP_SVC[m ════════════════════════════════════════
+[31mError: Multiple service groups for class: 'dummy.StringKeyClass'.[m
+
+At (ServiceErrorTest.klass:77:9)
+
+[39m 1║ [35mpackage [39mdummy
+[39m77║ [35mservice [39mStringKeyClassPatchResource [35mon [39mStringKeyClass
+[39m  ║ [31m        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m78║ [36m{
+[39m85║ [36m}
+[m
+[36mLocation:  [mServiceErrorTest.klass:77:9[m
+[36mFile:      [mServiceErrorTest.klass[m
+[36mLine:      [m77[m
+[36mCharacter: [m9
+═════════════════════════════════════════════════════════════════════════════════════════════
