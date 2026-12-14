@@ -67,7 +67,7 @@ projection StringKeyProjection on StringKeyClass
 service StringKeyClassResource on StringKeyClass
 {
     /stringKey
-        PUT
+        DELETE
         {
             multiplicity: one;
             projection  : StringKeyProjection;
