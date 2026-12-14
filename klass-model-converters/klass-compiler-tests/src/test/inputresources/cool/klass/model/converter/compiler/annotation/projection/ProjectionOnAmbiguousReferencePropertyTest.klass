@@ -57,3 +57,15 @@ projection OwnerProjection on Owner
 {
     items: ItemProjection,
 }
+
+class DuplicateDataTypeOwner
+{
+    key : String key;
+    name: String;
+    name: String;
+}
+
+projection DuplicateDataTypeOwnerProjection on DuplicateDataTypeOwner
+{
+    name: "Name",
+}
