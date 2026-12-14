@@ -93,3 +93,27 @@ service PatchedClassResource on PatchedClass
             projection  : PatchedProjection;
         }
 }
+
+class DuplicateCriteriaClass
+{
+    id   : Long id key;
+    value: Long;
+}
+
+projection DuplicateCriteriaProjection on DuplicateCriteriaClass
+{
+    id   : "Duplicate Criteria ID",
+    value: "Duplicate Criteria Value",
+}
+
+service DuplicateCriteriaClassResource on DuplicateCriteriaClass
+{
+    /duplicateCriteria/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            criteria    : this.value == id;
+            projection  : DuplicateCriteriaProjection;
+        }
+}
