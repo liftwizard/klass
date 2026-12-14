@@ -453,6 +453,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
+		this.reportInferredKeyModifier(compilerAnnotationHolder);
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -477,6 +478,27 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			this,
 			Lists.immutable.with(optionalMarker, declaredModifier.getElementContext())
 		);
+	}
+
+	private void reportInferredKeyModifier(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (!this.isId())
+		{
+			return;
+		}
+
+		ImmutableList<AntlrModifier> declaredKeyModifiers = this.getModifiersByName("key").reject(
+			AntlrElement::hasMacro
+		);
+		for (AntlrModifier keyModifier : declaredKeyModifiers)
+		{
+			String message = String.format(
+				"Modifier 'key' on id property '%s.%s' is inferred and can be removed.",
+				this.owningClassifier.getName(),
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_KEY_INF", message, keyModifier, AnnotationSeverity.WARNING);
+		}
 	}
 
 	private void reportDuplicateValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
