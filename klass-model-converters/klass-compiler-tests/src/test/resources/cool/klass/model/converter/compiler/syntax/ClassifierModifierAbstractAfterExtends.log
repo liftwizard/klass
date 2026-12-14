@@ -4,7 +4,7 @@
 At (ClassifierModifierAbstractAfterExtends.klass:5:5)
 
 [39m4║     [35mextends [39mParent
-[39m5║     [32mabstract
+[39m5║     [mabstract
 [39m ║ [31m    ^^^^^^^^
 [m
 [36mLocation:  [mClassifierModifierAbstractAfterExtends.klass:5:5[m

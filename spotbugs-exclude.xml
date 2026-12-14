@@ -22,4 +22,9 @@
     <Match>
         <Package name="~.*\.jmh_generated" />
     </Match>
+    <!-- Code that ANTLR generates from the Klass grammar, where a switch inside a loop reads as a fall through -->
+    <Match>
+        <Class name="cool.klass.model.meta.grammar.KlassParser" />
+        <Bug pattern="SF_SWITCH_FALLTHROUGH,SF_DEAD_STORE_DUE_TO_SWITCH_FALLTHROUGH" />
+    </Match>
 </FindBugsFilter>
