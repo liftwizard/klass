@@ -183,7 +183,21 @@ objectStorageModifier: objectStorageKeyword '(' thisMemberReferencePath ',' dige
 objectStorageKeyword: 'objectStorage';
 digestAlgorithm: StringLiteral;
 associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'final' | 'private'
-    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
+    | ( Identifier
+      | 'package'
+      | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
+      | 'abstract' | 'extends' | 'implements'
+      | 'native'
+      | 'relationship'
+      | 'multiplicity' | 'orderBy'
+      | aggregateFunction
+      | 'criteria' | 'authorize' | 'validate' | 'conflict'
+      | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
+      | 'key' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdOn' | 'derived' | 'objectStorage'
+      | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+      | serviceCategoryModifier
+      | inOperator | stringOperator
+      ) {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
     | ( Identifier
       | 'package'
