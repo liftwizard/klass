@@ -1,0 +1,3 @@
+(ClassImplementsStrayColon.klass:3) no viable alternative at input 'extends Parent implements :' ClassImplementsStrayColon.klass[3:40]
+
+class Example extends Parent implements : Named

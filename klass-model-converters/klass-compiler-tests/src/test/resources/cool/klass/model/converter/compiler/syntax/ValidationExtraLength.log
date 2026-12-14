@@ -1,0 +1,3 @@
+(ValidationExtraLength.klass:6) extraneous input '128' expecting ')' ValidationExtraLength.klass[6:34]
+    id: Long key;
+    name: String key maxLength(64 128);
