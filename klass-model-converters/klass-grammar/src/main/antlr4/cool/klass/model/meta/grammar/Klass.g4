@@ -53,7 +53,7 @@ enumerationPrettyName: StringLiteral;
 // association
 associationDeclaration: 'association' identifier associationBlock;
 associationBlock: '{' associationBody '}';
-associationBody: associationEnd? associationEnd? relationship? ;
+associationBody: (associationEnd associationEnd?)? relationship? ;
 associationEnd
     : identifier ':' classReference multiplicity associationEndModifier* orderByDeclaration? ';'
     | identifier ':' classReference multiplicity associationEndModifier* orderByDeclaration? {notifyErrorListeners("Missing semi-colon after association end declaration.");};
