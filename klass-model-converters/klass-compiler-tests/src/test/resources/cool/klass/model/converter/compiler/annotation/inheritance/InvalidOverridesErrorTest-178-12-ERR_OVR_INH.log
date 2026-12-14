@@ -1,0 +1,20 @@
+════════════════════════════════════════ [35mERR_OVR_INH[m ════════════════════════════════════════
+[31mError: Class 'SubClassInheritingUnrelatedName' inherits association end 'SuperClassWithUnrelatedName.unrelatedName' and data type property 'InterfaceWithUnrelatedName.unrelatedName' with the same name.[m
+
+At (InvalidOverridesErrorTest.klass:178:13)
+
+[39m  1║ [35mpackage [39mexample
+[39m176║ [35mclass [39mSubClassInheritingUnrelatedName
+[39m177║     [35mabstract
+[39m178║     [35mextends [39mSuperClassWithUnrelatedName
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m179║     [35mimplements [39mInterfaceWithUnrelatedName
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m180║ [36m{
+[39m181║ [36m}
+[m
+[36mLocation:  [mInvalidOverridesErrorTest.klass:178:13[m
+[36mFile:      [mInvalidOverridesErrorTest.klass[m
+[36mLine:      [m178[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════
