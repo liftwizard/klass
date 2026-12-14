@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_OVR_INH[m ════════════════════════════════════════
+[31mError: Class 'SubClassInheritingUnrelatedNameThreeTimes' inherits association end 'SuperClassWithUnrelatedName.unrelatedName', data type property 'InterfaceWithUnrelatedName.unrelatedName' and data type property 'OtherInterfaceWithUnrelatedName.unrelatedName' with the same name.[m
+
+At (InvalidOverridesErrorTest.klass:196:13)
+
+[39m  1║ [35mpackage [39mexample
+[39m195║ [35mclass [39mSubClassInheritingUnrelatedNameThreeTimes
+[39m196║     [35mextends [39mSuperClassWithUnrelatedName
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m197║     [35mimplements [39mInterfaceWithUnrelatedName[36m, [39mOtherInterfaceWithUnrelatedName
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m198║ [36m{
+[39m199║ [36m}
+[m
+[36mLocation:  [mInvalidOverridesErrorTest.klass:196:13[m
+[36mFile:      [mInvalidOverridesErrorTest.klass[m
+[36mLine:      [m196[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════

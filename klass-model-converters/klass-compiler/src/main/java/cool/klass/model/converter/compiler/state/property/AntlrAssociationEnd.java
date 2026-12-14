@@ -201,7 +201,7 @@ public class AntlrAssociationEnd
 	}
 
 	@Override
-	protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+	public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
 	{
 		return false;
 	}

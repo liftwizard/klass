@@ -216,7 +216,7 @@ public abstract class AntlrProperty
 	/**
 	 * Returns whether this property may have the name of the given property that its class inherits.
 	 */
-	protected abstract boolean mayShareNameWith(@Nonnull AntlrProperty inherited);
+	public abstract boolean mayShareNameWith(@Nonnull AntlrProperty inherited);
 
 	protected final void reportInheritedName(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
@@ -284,7 +284,7 @@ public abstract class AntlrProperty
 			.toImmutable();
 	}
 
-	private static String getPropertyKind(@Nonnull AntlrProperty property)
+	public static String getPropertyKind(@Nonnull AntlrProperty property)
 	{
 		return switch (property)
 		{
