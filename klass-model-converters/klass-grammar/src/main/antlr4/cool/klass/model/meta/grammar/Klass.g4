@@ -187,7 +187,22 @@ associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'f
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized ParameterizedProperty modifier: " + _input.LT(-1).getText(), null);};
 parameterModifier: 'id' | 'version' | 'userId'
-    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized Parameter modifier: " + _input.LT(-1).getText(), null);};
+    | ( Identifier
+      | 'package'
+      | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
+      | 'abstract' | 'extends' | 'implements'
+      | 'native'
+      | 'relationship'
+      | 'multiplicity' | 'orderBy'
+      | aggregateFunction
+      | 'criteria' | 'authorize' | 'validate' | 'conflict'
+      | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
+      | 'key' | 'private' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'derived' | 'objectStorage'
+      | 'owned' | 'final'
+      | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+      | serviceCategoryModifier
+      | inOperator | stringOperator
+      ) {notifyErrorListeners(_input.LT(-1), "Unrecognized Parameter modifier: " + _input.LT(-1).getText(), null);};
 
 // order by
 orderByDeclaration: 'orderBy' ':' orderByMemberReferencePath (',' orderByMemberReferencePath)*;
