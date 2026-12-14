@@ -335,19 +335,4 @@ public class AntlrInterface
 			this.getClass().getSimpleName() + ".getTypeBuilder() not implemented yet"
 		);
 	}
-
-	@Override
-	public AntlrDataTypeProperty<?> getDataTypePropertyByName(String name)
-	{
-		return this.declaredDataTypePropertiesByName.containsKey(name) ?
-			this.declaredDataTypePropertiesByName.get(name) :
-			this.getInterfaceDataTypePropertyByName(name);
-	}
-
-	public AntlrModifier getModifierByName(String name)
-	{
-		return this.declaredModifiersByName.containsKey(name) ?
-			this.declaredModifiersByName.get(name) :
-			this.getInterfaceClassifierModifierByName(name);
-	}
 }

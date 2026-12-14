@@ -744,55 +744,12 @@ public class AntlrClass
 		return this.getElementContext().classBlock();
 	}
 
-	@Override
-	public AntlrDataTypeProperty<?> getDataTypePropertyByName(String name)
-	{
-		if (this.declaredDataTypePropertiesByName.containsKey(name))
-		{
-			return this.declaredDataTypePropertiesByName.get(name);
-		}
-
-		if (this.superClass.isPresent())
-		{
-			AntlrDataTypeProperty<?> superClassProperty = this.superClass.get().getDataTypePropertyByName(name);
-			if (!superClassProperty.isNotFound())
-			{
-				return superClassProperty;
-			}
-		}
-
-		return this.getInterfaceDataTypePropertyByName(name);
-	}
-
 	public AntlrAssociationEnd getAssociationEndByName(String name)
 	{
-		if (this.declaredAssociationEndsByName.containsKey(name))
-		{
-			return this.declaredAssociationEndsByName.get(name);
-		}
-
-		return this.superClass
-			.map((superClass) -> superClass.getAssociationEndByName(name))
-			.orElse(AntlrAssociationEnd.NOT_FOUND);
-	}
-
-	public AntlrModifier getModifierByName(String name)
-	{
-		if (this.declaredModifiersByName.containsKey(name))
-		{
-			return this.declaredModifiersByName.get(name);
-		}
-
-		if (this.superClass.isPresent())
-		{
-			AntlrModifier superClassProperty = this.superClass.get().getModifierByName(name);
-			if (!superClassProperty.isNotFound())
-			{
-				return superClassProperty;
-			}
-		}
-
-		return this.getInterfaceClassifierModifierByName(name);
+		return this.getHierarchy()
+			.selectInstancesOf(AntlrClass.class)
+			.collect((each) -> each.declaredAssociationEndsByName.get(name))
+			.detectIfNone(Objects::nonNull, () -> AntlrAssociationEnd.NOT_FOUND);
 	}
 
 	@Nonnull
