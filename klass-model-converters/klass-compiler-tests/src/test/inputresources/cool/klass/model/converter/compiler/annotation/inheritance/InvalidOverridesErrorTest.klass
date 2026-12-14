@@ -177,7 +177,6 @@ class SubClassInheritingUnrelatedName
     extends SuperClassWithUnrelatedName
     implements InterfaceWithUnrelatedName
 {
-    // TODO: Report a class that inherits an association end and a data type property with the same name with a compiler error
 }
 
 class SubClassRedeclaringUnrelatedName
@@ -185,4 +184,15 @@ class SubClassRedeclaringUnrelatedName
     implements InterfaceWithUnrelatedName
 {
     unrelatedName: String;
+}
+
+interface OtherInterfaceWithUnrelatedName
+{
+    unrelatedName: String;
+}
+
+class SubClassInheritingUnrelatedNameThreeTimes
+    extends SuperClassWithUnrelatedName
+    implements InterfaceWithUnrelatedName, OtherInterfaceWithUnrelatedName
+{
 }
