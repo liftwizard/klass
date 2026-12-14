@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_VLD_TYP[m ════════════════════════════════════════
-[31mError: Invalid validation 'max' for type String.[m
+[31mError: Validation 'max' does not apply to properties of type String.[m
 
 At (InvalidValidationErrorTest.klass:7:27)
 

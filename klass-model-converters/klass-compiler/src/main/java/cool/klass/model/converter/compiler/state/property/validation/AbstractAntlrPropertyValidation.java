@@ -67,7 +67,7 @@ public abstract class AbstractAntlrPropertyValidation
 	{
 		ParserRuleContext offendingToken = this.getKeywordToken();
 		String message = String.format(
-			"Invalid validation '%s' for type %s.",
+			"Validation '%s' does not apply to properties of type %s.",
 			offendingToken.getText(),
 			primitiveType.getPrettyName()
 		);

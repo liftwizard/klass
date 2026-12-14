@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="330.2" viewBox="0 0 574 254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
 <title>Error ERR_VLD_TYP at InvalidValidationErrorTest.klass:6:31</title>
-<desc>Invalid validation 'maxLength' for type Long.</desc>
+<desc>Validation 'maxLength' does not apply to properties of type Long.</desc>
 <rect width="574" height="254" fill="#0d1117"/>
 <text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_VLD_TYP</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
-<text y="32"><tspan x="8" textLength="312" fill="#ff7b72">Error: Invalid validation 'maxLength' for type Long.</tspan></text>
+<text y="32"><tspan x="8" textLength="432" fill="#ff7b72">Error: Validation 'maxLength' does not apply to properties of type Long.</tspan></text>
 <text y="60"><tspan x="8" textLength="252">At (InvalidValidationErrorTest.klass:6:31)</tspan></text>
 <text y="88"><tspan x="8" textLength="12">1║</tspan><tspan x="26" textLength="42" fill="#bc8cff">package</tspan><tspan x="74" textLength="30">dummy</tspan></text>
 <text y="102"><tspan x="8" textLength="12">3║</tspan><tspan x="26" textLength="30" fill="#bc8cff">class</tspan><tspan x="62" textLength="30">Dummy</tspan></text>

@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_VLD_TYP[m ════════════════════════════════════════
-[31mError: Invalid validation 'maxLength' for type Long.[m
+[31mError: Validation 'maxLength' does not apply to properties of type Long.[m
 
 At (InvalidValidationErrorTest.klass:6:31)
 
