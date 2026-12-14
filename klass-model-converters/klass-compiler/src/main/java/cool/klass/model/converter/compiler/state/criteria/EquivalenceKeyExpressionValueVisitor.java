@@ -170,10 +170,7 @@ final class EquivalenceKeyExpressionValueVisitor
 	{
 		AntlrDataTypeProperty<?> property = memberReferencePath.getDataTypeProperty();
 		ImmutableList<AntlrAssociationEnd> associationEnds = memberReferencePath.getAssociationEnds();
-		boolean isUnresolved =
-			property == AntlrDataTypeProperty.NOT_FOUND ||
-			property == AntlrDataTypeProperty.AMBIGUOUS ||
-			associationEnds.anySatisfy(AntlrAssociationEnd::isError);
+		boolean isUnresolved = property.isError() || associationEnds.anySatisfy(AntlrAssociationEnd::isError);
 		if (isUnresolved)
 		{
 			return Optional.empty();
