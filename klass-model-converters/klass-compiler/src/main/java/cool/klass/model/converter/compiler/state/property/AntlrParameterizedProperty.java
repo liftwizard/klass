@@ -48,14 +48,6 @@ public class AntlrParameterizedProperty
 		AntlrClass.AMBIGUOUS
 	);
 
-	public static final AntlrParameterizedProperty NOT_FOUND = new AntlrParameterizedProperty(
-		new ParameterizedPropertyContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
-		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
-		AntlrClass.AMBIGUOUS
-	);
-
 	// @Nonnull
 	// private final ImmutableList<AntlrParameterizedPropertyModifier> parameterizedPropertyModifiers;
 	@Nonnull

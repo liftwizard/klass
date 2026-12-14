@@ -40,15 +40,6 @@ public class AntlrEnumerationLiteral
 		AntlrEnumeration.AMBIGUOUS
 	);
 
-	public static final AntlrEnumerationLiteral NOT_FOUND = new AntlrEnumerationLiteral(
-		new EnumerationLiteralContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
-		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
-		Optional.empty(),
-		AntlrEnumeration.NOT_FOUND
-	);
-
 	@Nonnull
 	private final Optional<String> prettyName;
 

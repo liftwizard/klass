@@ -22,26 +22,11 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 
 public class AntlrClassReference
 	extends AntlrElement
 {
-	public static final AntlrClassReference AMBIGUOUS = new AntlrClassReference(
-		new ClassReferenceContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
-		AntlrAssociationEnd.AMBIGUOUS,
-		AntlrClass.AMBIGUOUS
-	);
-
-	public static final AntlrClassReference NOT_FOUND = new AntlrClassReference(
-		new ClassReferenceContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
-		AntlrAssociationEnd.NOT_FOUND,
-		AntlrClass.NOT_FOUND
-	);
-
 	@Nonnull
 	private final AntlrClassReferenceOwner classReferenceOwner;
 

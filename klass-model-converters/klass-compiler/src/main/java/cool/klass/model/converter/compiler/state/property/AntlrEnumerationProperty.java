@@ -38,25 +38,6 @@ import org.eclipse.collections.api.list.ListIterable;
 public class AntlrEnumerationProperty
 	extends AntlrDataTypeProperty<EnumerationImpl>
 {
-	// <editor-fold desc="AMBIGUOUS">
-	public static final AntlrEnumerationProperty AMBIGUOUS = new AntlrEnumerationProperty(
-		new EnumerationPropertyContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
-		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
-		AntlrClassifier.AMBIGUOUS,
-		false,
-		AntlrEnumeration.AMBIGUOUS
-	)
-	{
-		@Override
-		public String toString()
-		{
-			return "AntlrEnumerationProperty.AMBIGUOUS";
-		}
-	};
-	// </editor-fold>
-
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrEnumerationProperty NOT_FOUND = new AntlrEnumerationProperty(
 		new EnumerationPropertyContext(NOT_FOUND_PARENT, -1),
