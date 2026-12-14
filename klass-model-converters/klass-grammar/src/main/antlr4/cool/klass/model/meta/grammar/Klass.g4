@@ -239,11 +239,7 @@ keywordValidAsIdentifier
     // dataTypePropertyModifier
     | 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'version' | 'derived'
     // associationEndModifier
-    | 'owned' | 'final' | 'version'
-    // parameterizedPropertyModifier
-    | 'createdBy' | 'lastUpdatedBy'
-    // parameterModifier
-    | 'version' | 'userId' | 'id'
+    | 'owned' | 'final'
     | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
     | serviceCategoryModifier
     | inOperator | stringOperator
