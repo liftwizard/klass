@@ -56,3 +56,39 @@ association ForeignKeyIsKeyOK
 
     relationship this.id == DummySharedKeyTarget.id
 }
+
+class DummyFilteredTarget
+{
+    id: Long key;
+    status: String?;
+}
+
+class DummyAndFilteredSource
+{
+    id: Long key;
+    targetId: Long private;
+}
+
+// The relationship joins on the foreign key and filters the target, so the end is optional even though the foreign key is required.
+association AndFilteredSourceHasActiveTarget
+{
+    andFilteredSources: DummyAndFilteredSource[0..*];
+    activeTarget: DummyFilteredTarget[0..1];
+
+    relationship this.targetId == DummyFilteredTarget.id && DummyFilteredTarget.status == "active"
+}
+
+class DummyOrFilteredSource
+{
+    id: Long key;
+    targetId: Long private;
+}
+
+association OrFilteredSourceHasActiveTarget
+{
+    orFilteredSources: DummyOrFilteredSource[0..*];
+    activeTarget: DummyFilteredTarget[0..1];
+
+    relationship this.targetId == DummyFilteredTarget.id
+            && (DummyFilteredTarget.status == "active" || DummyFilteredTarget.status == null)
+}
