@@ -244,18 +244,15 @@ public class AntlrClass
 			return declaredProperty;
 		}
 
-		Optional<AntlrReferenceProperty<?>> superClassProperty = this.superClass.map((superClass) ->
-			superClass.getReferencePropertyByName(name)
-		);
-		if (superClassProperty.isPresent())
-		{
-			return superClassProperty.get();
-		}
-
-		return this.declaredInterfaces
-			.asLazy()
-			.collectWith(AntlrInterface::getReferencePropertyByName, name)
-			.detectIfNone(Objects::nonNull, () -> AntlrReferenceProperty.NOT_FOUND);
+		return this.superClass
+			.<AntlrReferenceProperty<?>>map((superClass) -> superClass.getReferencePropertyByName(name))
+			.filter((superClassProperty) -> superClassProperty != AntlrReferenceProperty.NOT_FOUND)
+			.orElseGet(() ->
+				this.declaredInterfaces
+					.asLazy()
+					.collectWith(AntlrInterface::getReferencePropertyByName, name)
+					.detectIfNone(Objects::nonNull, () -> AntlrReferenceProperty.NOT_FOUND)
+			);
 	}
 
 	public void enterAssociationEnd(@Nonnull AntlrAssociationEnd antlrAssociationEnd)
