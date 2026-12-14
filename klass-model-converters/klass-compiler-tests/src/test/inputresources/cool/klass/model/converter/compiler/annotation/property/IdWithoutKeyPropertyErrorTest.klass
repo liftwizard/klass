@@ -34,3 +34,8 @@ class OptionalId
 {
     optionalId: Long? id;
 }
+
+class IdWithKey
+{
+    idWithKey: Long id key;
+}
