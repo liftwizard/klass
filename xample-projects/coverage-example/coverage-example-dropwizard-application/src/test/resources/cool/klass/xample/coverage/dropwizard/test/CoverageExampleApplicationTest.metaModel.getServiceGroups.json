@@ -1734,7 +1734,10 @@
 					{
 						"verb": "PUT",
 						"serviceMultiplicity": "one",
-						"projection": null,
+						"projection":
+						{
+							"name": "PropertiesRequiredProjection"
+						},
 						"queryCriteria":
 						{
 							"__typename": "klass.model.meta.domain.OperatorCriteria",

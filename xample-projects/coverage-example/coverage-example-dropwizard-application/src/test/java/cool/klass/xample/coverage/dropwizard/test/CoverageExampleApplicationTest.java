@@ -341,7 +341,7 @@ class CoverageExampleApplicationTest
 			"propertiesRequired",
 			this.slurp("propertiesRequired.putFirst.json5")
 		);
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertResponse("propertiesRequired.putFirst", Status.OK, putResponse);
 
 		Response getResponse = this.getPropertiesById(client, "propertiesRequired");
 		this.assertResponse("propertiesRequired.putFirst2", Status.OK, getResponse);
