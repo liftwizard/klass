@@ -1,0 +1,3 @@
+(DataTypePropertyModifierKeyword.klass:6) Unrecognized DataTypeProperty modifier: owned DataTypePropertyModifierKeyword.klass[6:22]
+    id: Long key;
+    name: String owned;

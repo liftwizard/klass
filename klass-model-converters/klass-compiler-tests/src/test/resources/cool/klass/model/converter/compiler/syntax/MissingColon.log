@@ -1,0 +1,3 @@
+(MissingColon.klass:6) no viable alternative at input 'name String' MissingColon.klass[6:9]
+    id: Long key;
+    name String;

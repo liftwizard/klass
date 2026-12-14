@@ -1,0 +1,3 @@
+(ExtraClosingBrace.klass:7) extraneous input '}' expecting {<EOF>, 'enumeration', 'interface', 'class', 'association', 'projection', 'service', 'user'} ExtraClosingBrace.klass[7:0]
+}
+}

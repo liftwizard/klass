@@ -1,0 +1,3 @@
+(UrlParameterModifierKeyword.klass:5) Unrecognized Parameter modifier: key UrlParameterModifierKeyword.klass[5:32]
+{
+    /example/{id: Long[1..1] key}

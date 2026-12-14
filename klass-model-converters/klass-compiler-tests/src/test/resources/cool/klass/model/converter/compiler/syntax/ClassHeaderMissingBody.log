@@ -1,0 +1,2 @@
+(ClassHeaderMissingBody.klass:6) no viable alternative at input 'abstract\n    extends Parent\n' ClassHeaderMissingBody.klass[6:0]
+    extends Parent

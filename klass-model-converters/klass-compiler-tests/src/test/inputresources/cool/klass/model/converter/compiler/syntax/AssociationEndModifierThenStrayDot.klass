@@ -1,0 +1,7 @@
+package test
+
+association ExampleHasOthers
+{
+    example: Example[1..1] owned.;
+    others: Other[0..*];
+}

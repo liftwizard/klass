@@ -1,0 +1,9 @@
+package test
+
+class Example
+    abstract
+    extends Parent
+    implements Named} Other
+{
+    id: Long key;
+}

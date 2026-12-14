@@ -1,0 +1,10 @@
+package test
+
+class Example
+{
+    id: Long key;
+    others(limit): Other[0..*]
+    {
+        this.id == Other.exampleId
+    }
+}

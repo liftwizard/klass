@@ -1,0 +1,10 @@
+package test
+
+service ExampleResource on Example
+{
+    /example/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one
+        }
+}
