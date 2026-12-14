@@ -177,7 +177,7 @@ public class AntlrProjectionProjectionReference
 			return;
 		}
 
-		if (this.referencedProjection.isAmbiguous())
+		if (this.referencedProjection.isAmbiguous() || this.referenceProperty.isAmbiguous())
 		{
 			return;
 		}
@@ -207,14 +207,6 @@ public class AntlrProjectionProjectionReference
 
 				compilerAnnotationHolder.add("ERR_PPR_TYP", message, this);
 			}
-		}
-		else if (
-			this.referenceProperty == AntlrReferenceProperty.AMBIGUOUS ||
-			this.referenceProperty == AntlrAssociationEnd.AMBIGUOUS
-		)
-		{
-			String message = String.format("Ambiguous: '%s'.", this);
-			compilerAnnotationHolder.add("ERR_PPR_AMB", message, this);
 		}
 		else if (this.referencedProjection.isNotFound())
 		{
