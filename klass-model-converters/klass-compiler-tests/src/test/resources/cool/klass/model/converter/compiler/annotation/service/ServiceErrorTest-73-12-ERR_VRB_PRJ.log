@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_VRB_PRJ[m ════════════════════════════════════════
-[31mError: PUT services must not have a projection.[m
+[31mError: DELETE services must not have a projection.[m
 
 At (ServiceErrorTest.klass:73:13)
 
@@ -7,7 +7,7 @@ At (ServiceErrorTest.klass:73:13)
 [39m67║ [35mservice [39mStringKeyClassResource [35mon [39mStringKeyClass
 [39m68║ [36m{
 [39m69║     [36m/[39mstringKey
-[39m70║         [32mPUT
+[39m70║         [32mDELETE
 [39m71║         [36m{
 [39m73║             [35mprojection  [36m: [39mStringKeyProjection[36m;
 [39m  ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
