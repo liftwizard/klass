@@ -59,9 +59,6 @@ public class PropertyPhase
 	extends AbstractCompilerPhase
 {
 	@Nullable
-	private AntlrDataTypeProperty<?> dataTypeProperty;
-
-	@Nullable
 	private AntlrAssociationEndSignature associationEndSignature;
 
 	@Nullable
@@ -119,20 +116,13 @@ public class PropertyPhase
 	@Override
 	public void enterPrimitiveProperty(@Nonnull PrimitivePropertyContext ctx)
 	{
-		super.enterPrimitiveProperty(ctx);
-
 		boolean isOptional = ctx.optionalMarker() != null;
 		String primitiveTypeName = ctx.primitiveType().getText();
 		PrimitiveType primitiveType = PrimitiveType.byPrettyName(primitiveTypeName);
 		AntlrPrimitiveType primitiveTypeState = AntlrPrimitiveType.valueOf(primitiveType);
 
-		if (this.dataTypeProperty != null)
-		{
-			throw new IllegalStateException();
-		}
-
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
-		this.dataTypeProperty = new AntlrPrimitiveProperty(
+		var primitiveProperty = new AntlrPrimitiveProperty(
 			ctx,
 			Optional.of(compilerWalk.getCurrentCompilationUnit()),
 			compilerWalk.getNumClassifierMembers(),
@@ -142,33 +132,21 @@ public class PropertyPhase
 			primitiveTypeState
 		);
 
-		this.getClassifier().enterDataTypeProperty(this.dataTypeProperty);
-	}
+		this.getClassifier().enterDataTypeProperty(primitiveProperty);
 
-	@Override
-	public void exitPrimitiveProperty(@Nonnull PrimitivePropertyContext ctx)
-	{
-		Objects.requireNonNull(this.dataTypeProperty);
-		this.dataTypeProperty = null;
-		super.exitPrimitiveProperty(ctx);
+		super.enterPrimitiveProperty(ctx);
 	}
 
 	@Override
 	public void enterEnumerationProperty(@Nonnull EnumerationPropertyContext ctx)
 	{
-		super.enterEnumerationProperty(ctx);
-
 		boolean isOptional = ctx.optionalMarker() != null;
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
 		String enumerationName = ctx.enumerationReference().getText();
 		AntlrEnumeration enumeration = domainModel.getEnumerationByName(enumerationName);
 
-		if (this.dataTypeProperty != null)
-		{
-			throw new IllegalStateException();
-		}
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
-		this.dataTypeProperty = new AntlrEnumerationProperty(
+		var enumerationProperty = new AntlrEnumerationProperty(
 			ctx,
 			Optional.of(compilerWalk.getCurrentCompilationUnit()),
 			compilerWalk.getNumClassifierMembers(),
@@ -178,16 +156,9 @@ public class PropertyPhase
 			enumeration
 		);
 
-		this.getClassifier().enterDataTypeProperty(this.dataTypeProperty);
-	}
+		this.getClassifier().enterDataTypeProperty(enumerationProperty);
 
-	@Override
-	public void exitEnumerationProperty(@Nonnull EnumerationPropertyContext ctx)
-	{
-		Objects.requireNonNull(this.dataTypeProperty);
-		this.dataTypeProperty = null;
-
-		super.exitEnumerationProperty(ctx);
+		super.enterEnumerationProperty(ctx);
 	}
 
 	@Override
@@ -197,13 +168,14 @@ public class PropertyPhase
 
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int length = this.getIntegerFromLiteral(integerLiteralContext);
+		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var minLengthValidation = new AntlrMinLengthPropertyValidation(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.dataTypeProperty,
+			dataTypeProperty,
 			length
 		);
-		this.dataTypeProperty.addMinLengthValidation(minLengthValidation);
+		dataTypeProperty.addMinLengthValidation(minLengthValidation);
 	}
 
 	@Override
@@ -213,13 +185,14 @@ public class PropertyPhase
 
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int length = this.getIntegerFromLiteral(integerLiteralContext);
+		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var maxLengthValidation = new AntlrMaxLengthPropertyValidation(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.dataTypeProperty,
+			dataTypeProperty,
 			length
 		);
-		this.dataTypeProperty.addMaxLengthValidation(maxLengthValidation);
+		dataTypeProperty.addMaxLengthValidation(maxLengthValidation);
 	}
 
 	@Override
@@ -229,13 +202,14 @@ public class PropertyPhase
 
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int minimum = this.getIntegerFromLiteral(integerLiteralContext);
+		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var minValidation = new AntlrMinPropertyValidation(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.dataTypeProperty,
+			dataTypeProperty,
 			minimum
 		);
-		this.dataTypeProperty.addMinValidation(minValidation);
+		dataTypeProperty.addMinValidation(minValidation);
 	}
 
 	@Override
@@ -245,13 +219,14 @@ public class PropertyPhase
 
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int maximum = this.getIntegerFromLiteral(integerLiteralContext);
+		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var maxValidation = new AntlrMaxPropertyValidation(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.dataTypeProperty,
+			dataTypeProperty,
 			maximum
 		);
-		this.dataTypeProperty.addMaxValidation(maxValidation);
+		dataTypeProperty.addMaxValidation(maxValidation);
 	}
 
 	@Override
@@ -277,13 +252,14 @@ public class PropertyPhase
 	public void enterDataTypePropertyModifier(DataTypePropertyModifierContext ctx)
 	{
 		super.enterDataTypePropertyModifier(ctx);
+		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var modifier = new AntlrModifier(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.dataTypeProperty.getNumModifiers() + 1,
-			this.dataTypeProperty
+			dataTypeProperty.getNumModifiers() + 1,
+			dataTypeProperty
 		);
-		this.dataTypeProperty.enterModifier(modifier);
+		dataTypeProperty.enterModifier(modifier);
 	}
 
 	@Override
