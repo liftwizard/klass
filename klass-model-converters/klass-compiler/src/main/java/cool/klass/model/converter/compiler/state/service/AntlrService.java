@@ -266,7 +266,7 @@ public class AntlrService
 				() -> this.reportMissingProjection(compilerAnnotationHolder)
 			);
 		}
-		else if (verb == Verb.POST)
+		else if (verb == Verb.POST || verb == Verb.PATCH)
 		{
 			this.serviceProjectionDispatch.ifPresent((projectionDispatch) ->
 				projectionDispatch.reportErrors(compilerAnnotationHolder)

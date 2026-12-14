@@ -171,7 +171,7 @@ class CoverageExampleApplicationTest
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
-		this.patch("propertiesRequired.patchFirst", "propertiesRequired/1");
+		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
 	}
 
 	/**
@@ -552,15 +552,26 @@ class CoverageExampleApplicationTest
 
 	private void patch(String testName, String path)
 	{
-		Response response = this.getClient(testName)
+		this.assertEmptyResponse(Status.NO_CONTENT, this.getPatchResponse(testName, path));
+
+		this.assertUrlReturns(testName + "2", path);
+	}
+
+	private void patchWithProjection(String testName, String path)
+	{
+		this.assertResponse(testName, Status.OK, this.getPatchResponse(testName, path));
+
+		this.assertUrlReturns(testName + "2", path);
+	}
+
+	private Response getPatchResponse(String testName, String path)
+	{
+		return this.getClient(testName)
 			.target("http://localhost:{port}/api/" + path)
 			.resolveTemplate("port", this.appExtension.getLocalPort())
 			.request()
 			.header("Authorization", "Impersonation User userId 1")
 			.method("PATCH", Entity.json(this.slurp(testName + ".json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, response);
-
-		this.assertUrlReturns(testName + "2", path);
 	}
 
 	private String slurp(String suffix)
