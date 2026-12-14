@@ -194,9 +194,16 @@ public class AntlrAssociationEnd
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
 		this.reportVersionEndUnowned(compilerAnnotationHolder);
 		this.reportNonVersionEnd(compilerAnnotationHolder);
+		this.reportInheritedName(compilerAnnotationHolder, "ERR_OVR_END", "Association end");
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
+	}
+
+	@Override
+	protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+	{
+		return false;
 	}
 
 	private void reportVersionEndUnowned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

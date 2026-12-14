@@ -46,8 +46,6 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.eclipse.collections.api.bag.Bag;
-import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -688,17 +686,6 @@ public class AntlrClass
 	protected InterfaceReferenceContext getOffendingInterfaceReference(int index)
 	{
 		return this.getElementContext().classHeader().implementsDeclaration().interfaceReference().get(index);
-	}
-
-	@Override
-	protected Bag<String> getDuplicatePropertyNames()
-	{
-		// An inherited property also counts, so a property with its name is reported as a duplicate
-		MutableBag<String> propertyNames = this.declaredPropertiesByName.keyBag().toBag();
-		this.getAllDataTypeProperties()
-			.reject((each) -> each.getOwningClassifier() == this)
-			.collect(AntlrNamedElement::getName, propertyNames);
-		return propertyNames.selectByOccurrences((occurrences) -> occurrences > 1);
 	}
 
 	public boolean isSubClassOf(AntlrClass klass)

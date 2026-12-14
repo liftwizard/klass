@@ -962,6 +962,14 @@ public abstract class AntlrClassifier
 	}
 
 	/**
+	 * Returns the properties that this classifier declares with the name.
+	 */
+	public ImmutableList<AntlrProperty> getDeclaredPropertiesNamed(String name)
+	{
+		return this.declaredPropertiesByName.get(name).toImmutable();
+	}
+
+	/**
 	 * Returns this classifier, then its superclass and everything that inherits, then each of its interfaces and everything they inherit, so that a lookup finds the nearest declaration first.
 	 * The walk is lazy, so a lookup stops at the first classifier that declares what it looks for.
 	 * Each classifier appears once, and a classifier whose hierarchy reaches a cycle walks only itself.
