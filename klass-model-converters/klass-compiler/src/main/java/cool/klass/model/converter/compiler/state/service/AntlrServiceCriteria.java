@@ -83,13 +83,6 @@ public class AntlrServiceCriteria
 		this.antlrCriteria = Objects.requireNonNull(antlrCriteria);
 	}
 
-	public void reportDuplicateKeyword(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		// TODO: Test coverage of duplicate service criteria
-		String message = String.format("Duplicate service criteria: '%s'.", this.serviceCriteriaKeyword);
-		compilerAnnotationHolder.add("ERR_DUP_CRI", message, this.antlrCriteria, this.getElementContext());
-	}
-
 	@Nonnull
 	@Override
 	public ServiceCriteriaDeclarationContext getElementContext()
