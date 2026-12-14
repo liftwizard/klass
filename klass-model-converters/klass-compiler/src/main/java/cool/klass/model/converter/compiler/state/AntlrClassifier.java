@@ -16,7 +16,9 @@
 
 package cool.klass.model.converter.compiler.state;
 
+import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -38,17 +40,21 @@ import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.LazyIterable;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
+import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.api.stack.MutableStack;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.eclipse.collections.impl.utility.LazyIterate;
 
 public abstract class AntlrClassifier
 	extends AntlrPackageableElement
@@ -154,7 +160,19 @@ public abstract class AntlrClassifier
 
 	public abstract AntlrReferenceProperty<?> getReferencePropertyByName(@Nonnull String name);
 
-	public abstract AntlrDataTypeProperty<?> getDataTypePropertyByName(String name);
+	public AntlrDataTypeProperty<?> getDataTypePropertyByName(String name)
+	{
+		return this.getHierarchy()
+			.<AntlrDataTypeProperty<?>>collect((each) -> each.declaredDataTypePropertiesByName.get(name))
+			.detectIfNone(Objects::nonNull, () -> AntlrEnumerationProperty.NOT_FOUND);
+	}
+
+	public AntlrModifier getModifierByName(String name)
+	{
+		return this.getHierarchy()
+			.collect((each) -> each.declaredModifiersByName.get(name))
+			.detectIfNone(Objects::nonNull, () -> AntlrModifier.NOT_FOUND);
+	}
 
 	@Nonnull
 	@Override
@@ -751,24 +769,6 @@ public abstract class AntlrClassifier
 		return this.declaredPropertiesByName.keyBag().selectByOccurrences((occurrences) -> occurrences > 1);
 	}
 
-	protected AntlrDataTypeProperty<?> getInterfaceDataTypePropertyByName(String name)
-	{
-		return this.declaredInterfaces
-			.asLazy()
-			.<String, AntlrDataTypeProperty<?>>collectWith(AntlrInterface::getDataTypePropertyByName, name)
-			.detectOptional((interfaceProperty) -> !interfaceProperty.isNotFound())
-			.orElse(AntlrEnumerationProperty.NOT_FOUND);
-	}
-
-	protected AntlrModifier getInterfaceClassifierModifierByName(String name)
-	{
-		return this.declaredInterfaces
-			.asLazy()
-			.collectWith(AntlrInterface::getModifierByName, name)
-			.detectOptional((interfaceModifier) -> !interfaceModifier.isNotFound())
-			.orElse(AntlrModifier.NOT_FOUND);
-	}
-
 	public boolean isSubTypeOf(AntlrClassifier classifier)
 	{
 		if (classifier instanceof AntlrInterface iface)
@@ -806,42 +806,67 @@ public abstract class AntlrClassifier
 
 	public ImmutableList<AntlrDataTypeProperty<?>> getOverriddenDataTypeProperties(String name)
 	{
-		MutableList<AntlrDataTypeProperty<?>> overriddenProperties = Lists.mutable.empty();
-		MutableSet<AntlrClassifier> visited = Sets.mutable.empty();
-		this.getOverriddenDataTypeProperties(name, overriddenProperties, visited);
-		return overriddenProperties.toImmutable();
-	}
-
-	protected void getOverriddenDataTypeProperties(
-		String name,
-		MutableList<AntlrDataTypeProperty<?>> overriddenProperties,
-		MutableSet<AntlrClassifier> visited
-	)
-	{
-		if (visited.contains(this))
-		{
-			return;
-		}
-		visited.add(this);
-
-		AntlrDataTypeProperty<?> antlrDataTypeProperty = this.declaredDataTypePropertiesByName.get(name);
-		if (antlrDataTypeProperty != null)
-		{
-			overriddenProperties.add(antlrDataTypeProperty);
-		}
-
-		this.getSuperClass().ifPresent((antlrClass) ->
-			antlrClass.getOverriddenDataTypeProperties(name, overriddenProperties, visited)
-		);
-
-		for (AntlrInterface iface : this.declaredInterfaces)
-		{
-			iface.getOverriddenDataTypeProperties(name, overriddenProperties, visited);
-		}
+		return this.getHierarchy()
+			.<AntlrDataTypeProperty<?>>collect((each) -> each.declaredDataTypePropertiesByName.get(name))
+			.select(Objects::nonNull)
+			.toList()
+			.toImmutable();
 	}
 
 	public Optional<AntlrClass> getSuperClass()
 	{
 		return Optional.empty();
+	}
+
+	/**
+	 * Returns this classifier, then its superclass and everything that inherits, then each of its interfaces and everything they inherit, so that a lookup finds the nearest declaration first.
+	 * The walk is lazy, so a lookup stops at the first classifier that declares what it looks for.
+	 * Each classifier appears once, which also ends the walk at circular inheritance.
+	 */
+	public LazyIterable<AntlrClassifier> getHierarchy()
+	{
+		return LazyIterate.adapt(() -> new HierarchyIterator(this));
+	}
+
+	private static final class HierarchyIterator
+		implements Iterator<AntlrClassifier>
+	{
+		private final MutableStack<AntlrClassifier> toVisit = Stacks.mutable.empty();
+		private final MutableSet<AntlrClassifier> visited = Sets.mutable.empty();
+
+		private HierarchyIterator(@Nonnull AntlrClassifier classifier)
+		{
+			this.toVisit.push(classifier);
+		}
+
+		@Override
+		public boolean hasNext()
+		{
+			return this.toVisit.notEmpty();
+		}
+
+		@Override
+		public AntlrClassifier next()
+		{
+			if (this.toVisit.isEmpty())
+			{
+				throw new NoSuchElementException();
+			}
+
+			AntlrClassifier classifier = this.toVisit.pop();
+			this.visited.add(classifier);
+			classifier.declaredInterfaces.asReversed().forEach(this.toVisit::push);
+			classifier.getSuperClass().ifPresent(this.toVisit::push);
+			this.skipVisited();
+			return classifier;
+		}
+
+		private void skipVisited()
+		{
+			while (this.toVisit.notEmpty() && this.visited.contains(this.toVisit.peek()))
+			{
+				this.toVisit.pop();
+			}
+		}
 	}
 }
