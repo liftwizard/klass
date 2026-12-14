@@ -411,7 +411,6 @@ public abstract class AntlrClassifier
 		this.reportRedundantInterface(compilerAnnotationHolder);
 		this.reportCircularInheritance(compilerAnnotationHolder);
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
-		this.reportDuplicateAssociationEndSignatureNames(compilerAnnotationHolder);
 		this.reportRedundantTemporalModifiers(compilerAnnotationHolder);
 	}
 
@@ -533,20 +532,6 @@ public abstract class AntlrClassifier
 			}
 
 			visitedInterfaces.add(iface);
-		}
-	}
-
-	private void reportDuplicateAssociationEndSignatureNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		Bag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
-
-		for (AntlrAssociationEndSignature associationEndSignature : this.declaredAssociationEndSignatures)
-		{
-			if (duplicatePropertyNames.contains(associationEndSignature.getName()))
-			{
-				associationEndSignature.reportDuplicatePropertyName(compilerAnnotationHolder);
-			}
-			associationEndSignature.reportErrors(compilerAnnotationHolder);
 		}
 	}
 
