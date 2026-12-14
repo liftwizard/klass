@@ -239,6 +239,13 @@ public class OperatorAntlrCriteria
 	}
 
 	@Override
+	public boolean filtersRows()
+	{
+		// A criteria that compares a property with a literal or null excludes the rows that do not match
+		return !this.isJoin();
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitOperator(this);

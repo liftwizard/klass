@@ -131,6 +131,13 @@ public class EdgePointAntlrCriteria
 	}
 
 	@Override
+	public boolean filtersRows()
+	{
+		// An equalsEdgePoint criteria matches every version of a row, so it excludes none
+		return false;
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitEdgePoint(this);

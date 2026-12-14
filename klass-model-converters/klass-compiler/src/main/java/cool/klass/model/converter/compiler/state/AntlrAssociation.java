@@ -402,6 +402,19 @@ public class AntlrAssociation
 		);
 	}
 
+	/**
+	 * Returns whether the relationship filters rows in addition to joining on keys.
+	 * A to-one end of such an association can be empty even when its foreign key is required.
+	 */
+	public boolean hasFilteredRelationship()
+	{
+		return (
+			this.relationship != null &&
+			this.relationship.getCriteria() != null &&
+			this.relationship.getCriteria().filtersRows()
+		);
+	}
+
 	public AntlrRelationship getRelationship()
 	{
 		return Objects.requireNonNull(this.relationship);

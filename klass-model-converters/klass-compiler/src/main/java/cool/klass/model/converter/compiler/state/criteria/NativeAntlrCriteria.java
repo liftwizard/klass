@@ -85,6 +85,13 @@ public class NativeAntlrCriteria
 	}
 
 	@Override
+	public boolean filtersRows()
+	{
+		// A native criteria can exclude any row
+		return true;
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitNative(this);

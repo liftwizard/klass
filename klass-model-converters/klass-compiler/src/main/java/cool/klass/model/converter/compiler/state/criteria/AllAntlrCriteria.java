@@ -92,6 +92,13 @@ public class AllAntlrCriteria
 	}
 
 	@Override
+	public boolean filtersRows()
+	{
+		// The all criteria matches every row
+		return false;
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitAll(this);

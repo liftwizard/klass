@@ -73,5 +73,11 @@ public abstract class AntlrCriteria
 		);
 	}
 
+	/**
+	 * Returns whether this criteria has a part that only filters rows, such as a comparison with a literal, instead of joining the two types.
+	 * A relationship that filters rows can match no row even when its foreign key has a value.
+	 */
+	public abstract boolean filtersRows();
+
 	public abstract void visit(AntlrCriteriaVisitor visitor);
 }
