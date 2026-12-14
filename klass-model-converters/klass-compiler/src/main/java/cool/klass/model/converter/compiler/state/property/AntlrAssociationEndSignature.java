@@ -136,6 +136,13 @@ public class AntlrAssociationEndSignature
 	}
 
 	@Override
+	protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+	{
+		// TODO: Report the same inherited-name compiler errors for association end signatures as for association ends.
+		return true;
+	}
+
+	@Override
 	@Nonnull
 	public AssociationEndSignatureBuilder getElementBuilder()
 	{

@@ -184,6 +184,7 @@ public class AntlrParameterizedProperty
 
 		this.reportTypeNotFound(compilerAnnotationHolder);
 		this.reportNonUserAuditProperty(compilerAnnotationHolder);
+		this.reportInheritedName(compilerAnnotationHolder, "ERR_OVR_PPR", "Parameterized property");
 	}
 
 	private void reportNonUserAuditProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -209,6 +210,12 @@ public class AntlrParameterizedProperty
 				Lists.immutable.with(this.getElementContext().classReference(), modifier.getElementContext())
 			);
 		}
+	}
+
+	@Override
+	protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+	{
+		return inherited instanceof AntlrParameterizedProperty;
 	}
 
 	@Override

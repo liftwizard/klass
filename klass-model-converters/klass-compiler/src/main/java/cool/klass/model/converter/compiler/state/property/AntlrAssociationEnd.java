@@ -193,10 +193,17 @@ public class AntlrAssociationEnd
 		this.reportVersionEndUnowned(compilerAnnotationHolder);
 		this.reportNonVersionEnd(compilerAnnotationHolder);
 		this.reportNonUserAuditEnd(compilerAnnotationHolder);
+		this.reportInheritedName(compilerAnnotationHolder, "ERR_OVR_END", "Association end");
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportInferredModifiers(compilerAnnotationHolder);
+	}
+
+	@Override
+	protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+	{
+		return false;
 	}
 
 	private void reportVersionEndUnowned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
