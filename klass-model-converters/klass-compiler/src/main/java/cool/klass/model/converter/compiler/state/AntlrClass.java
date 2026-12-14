@@ -251,7 +251,10 @@ public class AntlrClass
 				this.declaredInterfaces
 					.asLazy()
 					.collectWith(AntlrInterface::getReferencePropertyByName, name)
-					.detectIfNone(Objects::nonNull, () -> AntlrReferenceProperty.NOT_FOUND)
+					.detectIfNone(
+						(each) -> each != AntlrReferenceProperty.NOT_FOUND,
+						() -> AntlrReferenceProperty.NOT_FOUND
+					)
 			);
 	}
 
