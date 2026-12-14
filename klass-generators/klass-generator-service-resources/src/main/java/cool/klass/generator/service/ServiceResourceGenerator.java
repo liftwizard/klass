@@ -125,8 +125,8 @@ public class ServiceResourceGenerator
 
 		ImmutableList<Service> postServices = allServices.select((service) -> service.getVerb() == Verb.POST);
 
-		boolean hasPostWithProjection = postServices.anySatisfy((service) ->
-			service.getProjectionDispatch().isPresent()
+		boolean hasWriteWithProjection = allServices.anySatisfy(
+			(service) -> service.getVerb() != Verb.GET && service.getProjectionDispatch().isPresent()
 		);
 
 		boolean hasPostWithMany = postServices.anySatisfy(
@@ -151,7 +151,7 @@ public class ServiceResourceGenerator
 				""" :
 			"";
 
-		String projectionImports = hasPostWithProjection ?
+		String projectionImports = hasWriteWithProjection ?
 			"""
 				import cool.klass.model.meta.domain.api.projection.Projection;
 				import cool.klass.serialization.jackson.response.KlassResponseBuilder;
@@ -1096,6 +1096,15 @@ public class ServiceResourceGenerator
 
 		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
 
+		// A write with a projection responds with the written object, and a write without one responds with no content
+		Optional<Projection> responseProjection = service
+			.getProjectionDispatch()
+			.map(ServiceProjectionDispatch::getProjection);
+		String returnType = responseProjection.map((projection) -> "Response").orElse("void");
+		String responseSourceCode = responseProjection
+			.map(ServiceResourceGenerator::getWriteResponseSourceCode)
+			.orElse("");
+
 		// @formatter:off
 		// language=JAVA
 		return ""
@@ -1104,7 +1113,7 @@ public class ServiceResourceGenerator
 				+ "    @" + service.getVerb().name() + "\n"
 				+ "    @Path(\"" + url.getUrlString() + "\")" + queryParametersString + "\n"
 				+ "    @Produces(MediaType.APPLICATION_JSON)\n"
-				+ "    public void method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
+				+ "    public " + returnType + " method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
 				+ "    {\n"
 				+ "        Klass klass = this.domainModel.getClassByName(\"" + klassName + "\");\n"
 				+ "\n"
@@ -1189,7 +1198,28 @@ public class ServiceResourceGenerator
 				+ "\n"
 				+ "        PersistentSynchronizer synchronizer   = new " + synchronizerClassName + "(mutationContext, this.dataStore);\n"
 				+ "        synchronizer.synchronize(klass, persistentInstance, " + incomingInstanceParameterName + ");\n"
+				+ responseSourceCode
 				+ "    }\n";
+		// @formatter:on
+	}
+
+	private static String getWriteResponseSourceCode(@Nonnull Projection projection)
+	{
+		// @formatter:off
+		return (
+			""
+			+ "\n"
+			+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
+			+ "\n"
+			+ "        var responseBuilder = new KlassResponseBuilder(\n"
+			+ "                persistentInstance,\n"
+			+ "                klass,\n"
+			+ "                projection,\n"
+			+ "                Multiplicity.ONE_TO_ONE,\n"
+			+ "                transactionInstant);\n"
+			+ "\n"
+			+ "        return Response.ok(responseBuilder.build()).build();\n"
+		);
 		// @formatter:on
 	}
 

@@ -120,6 +120,7 @@ service PropertiesRequiredResource on PropertiesRequired
             multiplicity: one;
             criteria    : this.propertiesRequiredId == propertiesRequiredId;
             authorize   : this.createdById == user;
+            projection  : PropertiesRequiredProjection;
         }
         DELETE
         {
