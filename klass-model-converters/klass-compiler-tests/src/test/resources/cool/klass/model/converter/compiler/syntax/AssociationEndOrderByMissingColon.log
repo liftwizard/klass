@@ -1,14 +1,14 @@
 ════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
-[31mError: no viable alternative at input 'example: Example[1..1] orderBy this'[m
+[31mError: Unrecognized AssociationEnd modifier: orderBy[m
 
-At (AssociationEndOrderByMissingColon.klass:5:36)
+At (AssociationEndOrderByMissingColon.klass:5:28)
 
 [39m4║ [36m{
-[39m5║     [mexample[36m: [mExample[36m[[34m1[36m..[34m1[36m] [morderBy [mthis[36m.[mid [mascending[36m;
-[39m ║ [31m                                   ^^^^
+[39m5║     [39mexample[36m: [39mExample[36m[[34m1[36m..[34m1[36m] [32morderBy [mthis[36m.[mid [mascending[36m;
+[39m ║ [31m                           ^^^^^^^
 [m
-[36mLocation:  [mAssociationEndOrderByMissingColon.klass:5:36[m
+[36mLocation:  [mAssociationEndOrderByMissingColon.klass:5:28[m
 [36mFile:      [mAssociationEndOrderByMissingColon.klass[m
 [36mLine:      [m5[m
-[36mCharacter: [m36
+[36mCharacter: [m28
 ═════════════════════════════════════════════════════════════════════════════════════════════
