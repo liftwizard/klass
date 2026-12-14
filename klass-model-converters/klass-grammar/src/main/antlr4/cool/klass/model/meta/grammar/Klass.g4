@@ -160,15 +160,15 @@ primitiveType: 'Boolean' | 'Integer' | 'Long' | 'Double' | 'Float' | 'String' | 
 
 // modifiers
 classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
-    | identifier {notifyErrorListeners("Unrecognized Classifier modifier: " + _input.LT(-1).getText());};
+    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized Classifier modifier: " + _input.LT(-1).getText(), null);};
 dataTypePropertyModifier: 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'version' | 'derived' | 'final'
-    | identifier {notifyErrorListeners("Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText());};
+    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText(), null);};
 associationEndModifier: 'owned' | 'final' | 'version' | 'private' | 'createdBy' | 'lastUpdatedBy'
-    | identifier {notifyErrorListeners("Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText());};
+    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
-    | identifier {notifyErrorListeners("Unrecognized ParameterizedProperty modifier: " + _input.LT(-1).getText());};
+    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized ParameterizedProperty modifier: " + _input.LT(-1).getText(), null);};
 parameterModifier: 'version' | 'userId' | 'id'
-    | identifier {notifyErrorListeners("Unrecognized Parameter modifier: " + _input.LT(-1).getText());};
+    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized Parameter modifier: " + _input.LT(-1).getText(), null);};
 
 // order by
 orderByDeclaration: 'orderBy' ':' orderByMemberReferencePath (',' orderByMemberReferencePath)*;

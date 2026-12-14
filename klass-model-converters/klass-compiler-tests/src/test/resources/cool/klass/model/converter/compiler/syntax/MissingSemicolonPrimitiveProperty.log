@@ -1,3 +1,14 @@
-(MissingSemicolonPrimitiveProperty.klass:7) Missing semi-colon after primitive property declaration. MissingSemicolonPrimitiveProperty.klass[7:0]
-    name: String
-}
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Missing semi-colon after primitive property declaration.[m
+
+At (MissingSemicolonPrimitiveProperty.klass:7:1)
+
+[39m6║ [m    [mname[m[36m:[m [mString[m
+[39m7║ [m[36m}[m
+[39m ║ [31m^
+[m
+[36mLocation:  [mMissingSemicolonPrimitiveProperty.klass:7:1[m
+[36mFile:      [mMissingSemicolonPrimitiveProperty.klass[m
+[36mLine:      [m7[m
+[36mCharacter: [m1
+═════════════════════════════════════════════════════════════════════════════════════════════

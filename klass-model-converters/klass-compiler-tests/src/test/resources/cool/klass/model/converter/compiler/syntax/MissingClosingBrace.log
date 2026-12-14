@@ -1,2 +1,12 @@
-(MissingClosingBrace.klass:6) missing '}' at '<EOF>' MissingClosingBrace.klass[6:0]
-    id: Long key;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: missing '}' at '<EOF>'[m
+
+At (MissingClosingBrace.klass:6:1)
+
+[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[m
+[36mLocation:  [mMissingClosingBrace.klass:6:1[m
+[36mFile:      [mMissingClosingBrace.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m1
+═════════════════════════════════════════════════════════════════════════════════════════════

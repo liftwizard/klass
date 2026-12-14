@@ -1,3 +1,14 @@
-(ClassImplementsStrayColon.klass:3) no viable alternative at input 'extends Parent implements :' ClassImplementsStrayColon.klass[3:40]
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: no viable alternative at input 'extends Parent implements :'[m
 
-class Example extends Parent implements : Named
+At (ClassImplementsStrayColon.klass:3:41)
+
+[39m2║ [m
+[39m3║ [mclass[m [mExample[m [mextends[m [mParent[m [mimplements[m [m[36m:[m [mNamed[m
+[39m ║ [31m                                        ^
+[m
+[36mLocation:  [mClassImplementsStrayColon.klass:3:41[m
+[36mFile:      [mClassImplementsStrayColon.klass[m
+[36mLine:      [m3[m
+[36mCharacter: [m41
+═════════════════════════════════════════════════════════════════════════════════════════════

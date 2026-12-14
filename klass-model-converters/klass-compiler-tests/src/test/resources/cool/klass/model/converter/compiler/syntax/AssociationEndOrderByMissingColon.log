@@ -1,3 +1,14 @@
-(AssociationEndOrderByMissingColon.klass:5) no viable alternative at input 'example: Example[1..1] orderBy this' AssociationEndOrderByMissingColon.klass[5:35]
-{
-    example: Example[1..1] orderBy this.id ascending;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: no viable alternative at input 'example: Example[1..1] orderBy this'[m
+
+At (AssociationEndOrderByMissingColon.klass:5:36)
+
+[39m4║ [m[36m{[m
+[39m5║ [m    [mexample[m[36m:[m [mExample[m[36m[[m[34m1[m[36m..[m[34m1[m[36m][m [morderBy[m [mthis[m[36m.[mid[m [mascending[m[36m;[m
+[39m ║ [31m                                   ^^^^
+[m
+[36mLocation:  [mAssociationEndOrderByMissingColon.klass:5:36[m
+[36mFile:      [mAssociationEndOrderByMissingColon.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m36
+═════════════════════════════════════════════════════════════════════════════════════════════

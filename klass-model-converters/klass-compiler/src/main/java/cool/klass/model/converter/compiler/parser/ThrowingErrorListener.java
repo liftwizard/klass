@@ -16,13 +16,13 @@
 
 package cool.klass.model.converter.compiler.parser;
 
-import javax.annotation.Nonnull;
-
+import cool.klass.model.converter.compiler.parser.SyntaxErrorException.ContextLine;
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.RecognitionException;
 import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.Token;
-import org.antlr.v4.runtime.misc.ParseCancellationException;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class ThrowingErrorListener
 	extends BaseErrorListener
@@ -46,54 +46,86 @@ public class ThrowingErrorListener
 		RecognitionException e
 	)
 	{
-		String sourceLine = this.getSourceLine(offendingSymbol, line);
-		String error = String.format(
-			"(%s:%d) %s %s[%d:%d]%n%s",
-			this.getFilenameWithoutDirectory(),
-			line,
-			msg,
-			this.sourceName,
-			line,
-			charPositionInLine,
-			sourceLine
-		);
-		throw new ParseCancellationException(error);
-	}
-
-	@Nonnull
-	private String getFilenameWithoutDirectory()
-	{
-		return this.sourceName.substring(this.sourceName.lastIndexOf('/') + 1);
-	}
-
-	private String getSourceLine(Object offendingSymbol, int line)
-	{
-		// Find line boundaries with indexOf instead of splitting, since this only runs on a syntax error
 		int offendingLineStart = this.getOffendingLineStart(offendingSymbol, line);
 		int offendingLineEnd = this.getLineEnd(offendingLineStart);
 		if (this.sourceCodeText.substring(offendingLineStart, offendingLineEnd).isBlank())
 		{
 			// Errors at the end of the file land on the blank line after the last line of code
-			return this.getLastLineWithCode(offendingLineStart);
+			throw new SyntaxErrorException(
+				this.sourceName,
+				this.sourceCodeText,
+				line,
+				charPositionInLine,
+				msg,
+				Lists.immutable.with(this.getLastLineWithCode(offendingLineStart, line)),
+				0,
+				0
+			);
 		}
 
-		int sourceLineStart = offendingLineStart == 0 ? 0 : this.getLineStart(offendingLineStart - 1);
-		return this.sourceCodeText.substring(sourceLineStart, offendingLineEnd).replace("\r\n", "\n");
+		var offendingLine = new ContextLine(line, offendingLineStart, offendingLineEnd);
+		ImmutableList<ContextLine> contextLines =
+			offendingLineStart == 0 ?
+				Lists.immutable.with(offendingLine) :
+				Lists.immutable.with(this.getLine(line - 1, this.getLineStart(offendingLineStart - 1)), offendingLine);
+
+		int underlineStart = Math.min(
+			this.sourceCodeText.offsetByCodePoints(
+				offendingLineStart,
+				Math.min(charPositionInLine, this.sourceCodeText.codePointCount(offendingLineStart, offendingLineEnd))
+			),
+			offendingLineEnd
+		);
+		int underlineLength = Math.min(
+			ThrowingErrorListener.getOffendingLength(offendingSymbol),
+			offendingLineEnd - underlineStart
+		);
+		throw new SyntaxErrorException(
+			this.sourceName,
+			this.sourceCodeText,
+			line,
+			charPositionInLine,
+			msg,
+			contextLines,
+			underlineStart,
+			underlineLength
+		);
 	}
 
-	private String getLastLineWithCode(int blankLineStart)
+	private static int getOffendingLength(Object offendingSymbol)
+	{
+		if (!(offendingSymbol instanceof Token token))
+		{
+			// Lexer errors have no offending token, and report the char that no token can start with
+			return 1;
+		}
+		if (token.getType() == Token.EOF || token.getText() == null)
+		{
+			return 0;
+		}
+		return token.getText().length();
+	}
+
+	private ContextLine getLine(int lineNumber, int lineStart)
+	{
+		return new ContextLine(lineNumber, lineStart, this.getLineEnd(lineStart));
+	}
+
+	private ContextLine getLastLineWithCode(int blankLineStart, int blankLineNumber)
 	{
 		int lineStart = blankLineStart;
+		int lineNumber = blankLineNumber;
 		while (lineStart > 0)
 		{
 			lineStart = this.getLineStart(lineStart - 1);
-			String sourceLine = this.sourceCodeText.substring(lineStart, this.getLineEnd(lineStart));
-			if (!sourceLine.isBlank())
+			lineNumber--;
+			ContextLine contextLine = this.getLine(lineNumber, lineStart);
+			if (!this.sourceCodeText.substring(contextLine.start(), contextLine.end()).isBlank())
 			{
-				return sourceLine;
+				return contextLine;
 			}
 		}
-		return "";
+		return new ContextLine(blankLineNumber, blankLineStart, blankLineStart);
 	}
 
 	private int getOffendingLineStart(Object offendingSymbol, int line)

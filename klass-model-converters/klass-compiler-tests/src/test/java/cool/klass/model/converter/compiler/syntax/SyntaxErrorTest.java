@@ -26,6 +26,9 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.parser.SyntaxErrorException;
+import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
+import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import io.liftwizard.junit.extension.match.file.FileMatchExtension;
@@ -36,10 +39,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 /**
- * Parses every .klass file on the classpath in this test's package, each of which has a syntax error, and matches the parser's error message against a recorded .log file with the same name.
+ * Parses every .klass file on the classpath in this test's package, each of which has a syntax error, and matches the rendered syntax error against a recorded .log file with the same name.
  */
 @ExtendWith(LogMarkerTestExtension.class)
 class SyntaxErrorTest
@@ -51,19 +54,21 @@ class SyntaxErrorTest
 	void syntaxErrors()
 		throws IOException, URISyntaxException
 	{
+		AnsiColorScheme colorScheme = ColorSchemeProvider.getByName("dark");
 		ImmutableList<String> sourceNames = this.getSourceNames();
 		assertThat(sourceNames).isNotEmpty();
 
 		for (String sourceName : sourceNames)
 		{
 			String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
-			Throwable syntaxError = catchThrowable(() ->
-				CompilationUnit.createFromText(0, Optional.empty(), sourceName, sourceCodeText)
+			SyntaxErrorException syntaxError = catchThrowableOfType(
+				() -> CompilationUnit.createFromText(0, Optional.empty(), sourceName, sourceCodeText),
+				SyntaxErrorException.class
 			);
 			assertThat(syntaxError).as("Expected a syntax error in %s", sourceName).isNotNull();
 
 			String expectedFileName = sourceName.replace(".klass", ".log");
-			this.fileMatchExtension.assertFileContents(expectedFileName, syntaxError.getMessage() + "\n");
+			this.fileMatchExtension.assertFileContents(expectedFileName, syntaxError.render(colorScheme));
 		}
 	}
 

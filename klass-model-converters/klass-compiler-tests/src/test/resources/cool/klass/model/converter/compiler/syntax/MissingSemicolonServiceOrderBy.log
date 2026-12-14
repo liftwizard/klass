@@ -1,3 +1,14 @@
-(MissingSemicolonServiceOrderBy.klass:10) Missing semi-colon after service order-by declaration. MissingSemicolonServiceOrderBy.klass[10:8]
-            orderBy     : this.id ascending
-        }
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Missing semi-colon after service order-by declaration.[m
+
+At (MissingSemicolonServiceOrderBy.klass:10:9)
+
+[39m 9║ [m            [morderBy[m     [m[36m:[m [mthis[m[36m.[mid[m [mascending[m
+[39m10║ [m        [m[36m}[m
+[39m  ║ [31m        ^
+[m
+[36mLocation:  [mMissingSemicolonServiceOrderBy.klass:10:9[m
+[36mFile:      [mMissingSemicolonServiceOrderBy.klass[m
+[36mLine:      [m10[m
+[36mCharacter: [m9
+═════════════════════════════════════════════════════════════════════════════════════════════
