@@ -45,7 +45,15 @@ public class AntlrAssociationEndSignature
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrClassifier.AMBIGUOUS
-	);
+	)
+	{
+		@Nonnull
+		@Override
+		public AntlrClassifier getType()
+		{
+			return AntlrClassifier.AMBIGUOUS;
+		}
+	};
 
 	@Nonnull
 	private final AntlrClassifier owningClassifier;

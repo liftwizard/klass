@@ -35,3 +35,25 @@ projection ParentProject on Parent
         key: "key",
     },
 }
+
+interface Owner
+{
+    key: String key;
+    items: Item[0..*];
+    items: Item[0..*];
+}
+
+class Item
+{
+    key: String key;
+}
+
+projection ItemProjection on Item
+{
+    key: "key",
+}
+
+projection OwnerProjection on Owner
+{
+    items: ItemProjection,
+}
