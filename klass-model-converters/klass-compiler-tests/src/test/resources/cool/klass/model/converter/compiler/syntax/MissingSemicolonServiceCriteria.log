@@ -1,0 +1,3 @@
+(MissingSemicolonServiceCriteria.klass:10) Missing semi-colon after service criteria declaration. MissingSemicolonServiceCriteria.klass[10:8]
+            criteria    : this.id == id
+        }

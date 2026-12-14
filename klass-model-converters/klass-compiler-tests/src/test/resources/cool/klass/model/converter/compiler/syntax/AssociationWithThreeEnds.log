@@ -1,0 +1,3 @@
+(AssociationWithThreeEnds.klass:7) mismatched input 'more' expecting {'relationship', '}'} AssociationWithThreeEnds.klass[7:4]
+    others: Other[0..*];
+    more: More[0..*];

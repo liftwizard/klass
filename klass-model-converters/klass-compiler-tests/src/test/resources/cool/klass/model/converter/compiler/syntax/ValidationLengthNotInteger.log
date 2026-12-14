@@ -1,0 +1,3 @@
+(ValidationLengthNotInteger.klass:6) mismatched input 'long' expecting IntegerLiteral ValidationLengthNotInteger.klass[6:31]
+    id: Long key;
+    name: String key maxLength(long);

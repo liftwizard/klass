@@ -1,0 +1,3 @@
+(ClassifierModifierExtendsAfterImplements.klass:5) Unrecognized Classifier modifier: extends ClassifierModifierExtendsAfterImplements.klass[5:12]
+    implements Named
+    extends Parent

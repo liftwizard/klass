@@ -1,0 +1,3 @@
+(ValidationMissingClosingParenthesisNoModifier.klass:6) no viable alternative at input 'name: String maxLength(64 comment' ValidationMissingClosingParenthesisNoModifier.klass[6:30]
+    id: Long key;
+    name: String maxLength(64 comment;

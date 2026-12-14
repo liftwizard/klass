@@ -1,0 +1,3 @@
+(UnrecognizedCharacter.klass:6) token recognition error at: '#' UnrecognizedCharacter.klass[6:4]
+    id: Long key;
+    # name: String;

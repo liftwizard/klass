@@ -1,0 +1,3 @@
+(AssociationRelationshipBeforeEnd.klass:7) mismatched input 'others' expecting {'}', '&&', '||'} AssociationRelationshipBeforeEnd.klass[7:4]
+    relationship this.id == Other.exampleId
+    others: Other[0..*];

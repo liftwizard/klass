@@ -1,0 +1,3 @@
+(MissingSemicolonServiceProjection.klass:10) Missing semi-colon after service projection dispatch. MissingSemicolonServiceProjection.klass[10:8]
+            projection  : ExampleProjection
+        }
