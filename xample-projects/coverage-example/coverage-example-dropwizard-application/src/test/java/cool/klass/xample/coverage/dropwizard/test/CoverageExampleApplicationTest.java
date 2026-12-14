@@ -256,7 +256,7 @@ class CoverageExampleApplicationTest
 		Response response = client
 			.target("http://localhost:{port}/api/meta/code/element/{topLevelElementName}")
 			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.resolveTemplate("topLevelElementName", "User")
+			.resolveTemplate("topLevelElementName", "UserVersion")
 			.request(MediaType.TEXT_HTML_TYPE)
 			.header("Authorization", "Impersonation User ID")
 			.get();
