@@ -9,6 +9,146 @@ class AbstractSuperClass
 class ConcreteSubClass
     extends AbstractSuperClass
 {
-    // TODO: Reject bad overrides with a compiler error
+    // TODO: Reject an override that changes the type of an inherited property with a compiler error
     key: String key;
+}
+
+class Target
+{
+    key: Long key;
+}
+
+class SuperClassWithMembers
+    abstract
+{
+    key: Long key;
+    superClassTargetKey: Long private;
+    inheritedDataTypeProperty: String;
+
+    inheritedParameterizedProperty(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+}
+
+association SuperClassWithMembersHasInheritedAssociationEnd
+{
+    superClassesWithMembers: SuperClassWithMembers[0..*];
+    inheritedAssociationEnd: Target[1..1];
+
+    relationship this.superClassTargetKey == Target.key
+}
+
+class SubClassWithAssociationEnds
+    extends SuperClassWithMembers
+{
+    dataTypePropertyTargetKey: Long private;
+    associationEndTargetKey: Long private;
+    parameterizedPropertyTargetKey: Long private;
+}
+
+association SubClassWithAssociationEndsHasInheritedDataTypeProperty
+{
+    subClassesWithInheritedDataTypeProperty: SubClassWithAssociationEnds[0..*];
+    inheritedDataTypeProperty: Target[1..1];
+
+    relationship this.dataTypePropertyTargetKey == Target.key
+}
+
+association SubClassWithAssociationEndsHasInheritedAssociationEnd
+{
+    subClassesWithInheritedAssociationEnd: SubClassWithAssociationEnds[0..*];
+    inheritedAssociationEnd: Target[1..1];
+
+    relationship this.associationEndTargetKey == Target.key
+}
+
+association SubClassWithAssociationEndsHasInheritedParameterizedProperty
+{
+    subClassesWithInheritedParameterizedProperty: SubClassWithAssociationEnds[0..*];
+    inheritedParameterizedProperty: Target[1..1];
+
+    relationship this.parameterizedPropertyTargetKey == Target.key
+}
+
+class SubClassWithDataTypeProperties
+    extends SuperClassWithMembers
+{
+    inheritedAssociationEnd: String;
+    inheritedParameterizedProperty: String;
+}
+
+class SubClassWithParameterizedProperties
+    extends SuperClassWithMembers
+{
+    inheritedAssociationEnd(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+
+    inheritedDataTypeProperty(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+}
+
+class SuperClassWithChainedName
+    abstract
+{
+    key: Long key;
+    chainedName: String;
+}
+
+class SubClassWithChainedName
+    abstract
+    extends SuperClassWithChainedName
+{
+    chainedName(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+}
+
+class SubSubClassWithChainedName
+    extends SubClassWithChainedName
+{
+    chainedName: String;
+}
+
+interface InterfaceWithDataTypeProperty
+{
+    interfaceDataTypeProperty: String;
+}
+
+class ClassWithParameterizedProperty
+    implements InterfaceWithDataTypeProperty
+{
+    key: Long key;
+
+    interfaceDataTypeProperty(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+}
+
+interface SuperInterfaceWithMembers
+{
+    inheritedDataTypeProperty: String;
+    inheritedAssociationEndSignature: Target[0..*];
+}
+
+interface SubInterfaceWithAssociationEndSignatures
+    implements SuperInterfaceWithMembers
+{
+    // TODO: Report an association end signature with the name of an inherited property with a compiler error
+    inheritedDataTypeProperty: Target[0..*];
+    // TODO: Report an association end signature with the name of an inherited association end signature with a compiler error
+    inheritedAssociationEndSignature: Target[0..*];
+}
+
+interface SubInterfaceWithDataTypeProperties
+    implements SuperInterfaceWithMembers
+{
+    // TODO: Report a property with the name of an inherited association end signature with a compiler error
+    inheritedAssociationEndSignature: String;
 }
