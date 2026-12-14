@@ -75,7 +75,7 @@ class SyntaxErrorTest
 		{
 			return Lists.immutable
 				.fromStream(paths.map((path) -> path.getFileName().toString()))
-				.select((fileName) -> fileName.endsWith(".klass"))
+				.selectWith(String::endsWith, ".klass")
 				.toImmutableSortedList();
 		}
 	}
