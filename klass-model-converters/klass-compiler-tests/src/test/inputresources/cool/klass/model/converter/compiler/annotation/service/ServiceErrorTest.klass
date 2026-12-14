@@ -74,26 +74,6 @@ service StringKeyClassResource on StringKeyClass
         }
 }
 
-class PatchedClass
-{
-    key: String key;
-}
-
-projection PatchedProjection on PatchedClass
-{
-    key: "Key",
-}
-
-service PatchedClassResource on PatchedClass
-{
-    /patched
-        PATCH
-        {
-            multiplicity: one;
-            projection  : PatchedProjection;
-        }
-}
-
 class DuplicateCriteriaClass
 {
     id   : Long id;
