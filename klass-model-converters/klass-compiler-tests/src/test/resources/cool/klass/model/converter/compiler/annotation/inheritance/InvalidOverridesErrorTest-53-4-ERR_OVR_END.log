@@ -1,9 +1,15 @@
-════════════════════════════════════════ [35mERR_DUP_PRP[m ════════════════════════════════════════
-[31mError: Duplicate member: 'SubClassWithAssociationEnds.inheritedDataTypeProperty'.[m
+════════════════════════════════════════ [35mERR_OVR_END[m ════════════════════════════════════════
+[31mError: Association end 'SubClassWithAssociationEnds.inheritedDataTypeProperty' has the same name as inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'.[m
 
 At (InvalidOverridesErrorTest.klass:53:5)
 
 [39m 1║ [35mpackage [39mexample
+[39m21║ [35mclass [39mSuperClassWithMembers
+[39m22║     [35mabstract
+[39m23║ [36m{
+[39m26║     [39minheritedDataTypeProperty[36m: [35mString[36m;
+[39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m32║ [36m}
 [39m50║ [35massociation [39mSubClassWithAssociationEndsHasInheritedDataTypeProperty
 [39m51║ [36m{
 [39m53║     [39minheritedDataTypeProperty[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
