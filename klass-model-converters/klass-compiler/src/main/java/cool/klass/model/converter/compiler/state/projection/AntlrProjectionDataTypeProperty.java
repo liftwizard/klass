@@ -186,6 +186,11 @@ public class AntlrProjectionDataTypeProperty
 			return;
 		}
 
+		if (this.dataTypeProperty.isAmbiguous())
+		{
+			return;
+		}
+
 		if (this.dataTypeProperty.isNotFound())
 		{
 			AntlrReferenceProperty<?> referenceProperty = parentClassifier.getReferencePropertyByName(this.getName());
