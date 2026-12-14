@@ -2,13 +2,13 @@ package com.errors
 
 class ExampleClass systemTemporal versioned
 {
-    id: Long id key;
+    id: Long id;
 }
 
 class ExampleClass2
     systemTemporal
 {
-    id: Long id key;
+    id: Long id;
 }
 
 association ExampleClass2HasVersion

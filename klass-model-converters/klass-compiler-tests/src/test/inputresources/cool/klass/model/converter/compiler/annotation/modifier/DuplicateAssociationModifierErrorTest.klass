@@ -2,12 +2,12 @@ package dummy
 
 class DummyParent
 {
-    id: Long id key;
+    id: Long id;
 }
 
 class DummyChild
 {
-    id: Long id key;
+    id: Long id;
     parentId: Long private;
 }
 

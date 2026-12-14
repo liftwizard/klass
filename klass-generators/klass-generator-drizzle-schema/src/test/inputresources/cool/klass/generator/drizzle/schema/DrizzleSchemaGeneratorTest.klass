@@ -18,7 +18,7 @@ class Question
     versioned
     audited
 {
-    id         : Long id key;
+    id         : Long id;
     createdById: String createdBy userId final private;
     title      : String maxLength(256);
     body       : String?;

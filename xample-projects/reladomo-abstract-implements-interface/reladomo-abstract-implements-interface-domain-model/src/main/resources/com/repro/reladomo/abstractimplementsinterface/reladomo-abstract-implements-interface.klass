@@ -47,7 +47,7 @@ class MyAbstractClass
     abstract
     implements MyInterface
 {
-    id: Long key id;
+    id: Long id;
 }
 
 interface MySecondInterface

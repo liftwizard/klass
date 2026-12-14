@@ -4,7 +4,7 @@ class Question
     systemTemporal
     versioned
 {
-    id: Long key id;
+    id: Long id;
     title: String;
     createdById: String final;
 }

@@ -2,7 +2,7 @@ package dummy
 
 class ClassWithPrivateProperty
 {
-    id: Long id key;
+    id: Long id;
     privateString: String private;
 }
 
@@ -14,7 +14,7 @@ projection ProjectionOnPrivateProperty on ClassWithPrivateProperty
 
 class RelatedClass
 {
-    id: Long id key;
+    id: Long id;
     classWithPrivatePropertyId: Long private;
 }
 

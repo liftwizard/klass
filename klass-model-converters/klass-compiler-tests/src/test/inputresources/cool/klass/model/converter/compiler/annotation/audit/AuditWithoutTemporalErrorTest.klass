@@ -7,5 +7,5 @@ user User
 
 class DummyClass versioned audited
 {
-    id: Long id key;
+    id: Long id;
 }

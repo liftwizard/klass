@@ -15,14 +15,14 @@ interface Named
 class Work
     abstract
 {
-    id: Long id key;
+    id: Long id;
 }
 
 // Has an association end whose type is Book, which is declared in the catalog package
 class Author
     implements Named
 {
-    id    : Long id key;
+    id    : Long id;
     name  : String;
     status: AuthorStatus;
 }

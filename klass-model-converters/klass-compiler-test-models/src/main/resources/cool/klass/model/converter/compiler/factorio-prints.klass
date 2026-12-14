@@ -53,7 +53,7 @@ user FirebaseUser
     systemTemporal
     versioned
 {
-    userId: String id key userId maxLength(256);
+    userId: String id userId maxLength(256);
     displayName: String maxLength(256);
     providerDisplayName: String? maxLength(256);
     email: String? maxLength(1024);
@@ -275,7 +275,7 @@ class Blueprint
     versioned
     audited
 {
-    key                : String id key maxLength(256);
+    key                : String id maxLength(256);
     imgurImageId       : String private maxLength(256);
     blueprintStringSha : String private minLength(40) maxLength(40);
 
@@ -290,7 +290,7 @@ class Blueprint
 class BlueprintVoteSummary
     systemTemporal
 {
-    key                : String id key maxLength(256);
+    key                : String id maxLength(256);
     // TODO: Better support for derived properties
     numberOfUpvotes    : Integer;
 }
@@ -353,7 +353,7 @@ class Comment
     versioned
     audited
 {
-    id                  : Long id key;
+    id                  : Long id;
     replyToId           : Long? private;
     blueprintKey: String private maxLength(256);
     text                : String maxLength(32_768);
@@ -363,7 +363,7 @@ class Comment
 class DisqusComment
     systemTemporal
 {
-    id                  : Long id key;
+    id                  : Long id;
     replyToId           : Long? private;
     authorName          : String? private;
     blueprintKey        : String private maxLength(256);

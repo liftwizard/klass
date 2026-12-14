@@ -12,7 +12,7 @@ user User systemTemporal versioned
 
 class DummyClass systemTemporal versioned audited
 {
-    id             : Long id key;
+    id             : Long id;
     system         : DummyEnumeration system;
     systemFrom     : DummyEnumeration system from;
     systemTo       : DummyEnumeration system to;
@@ -23,7 +23,7 @@ class DummyClass systemTemporal versioned audited
 
 class DummyClass2
 {
-    id             : Long id key;
+    id             : Long id;
     createdById    : String createdBy;
     createdOn      : Instant createdOn;
     lastUpdatedById: String lastUpdatedBy final;
@@ -34,7 +34,7 @@ class DummyClass2
 
 class DummyClass3
 {
-    id             : Long id key;
+    id             : Long id;
     system         : TemporalRange system private;
     systemFrom     : TemporalInstant system from;
     systemTo       : TemporalInstant system to;
@@ -42,7 +42,7 @@ class DummyClass3
 
 class DummyClass4
 {
-    id: Long id key;
+    id: Long id;
     createdById    : String userId final;
     lastUpdatedById: String userId;
 }

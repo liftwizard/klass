@@ -2,52 +2,52 @@ package example
 
 class StringId
 {
-    stringId: String id key;
+    stringId: String id;
 }
 
 class IntegerId
 {
-    integerId: Integer id key;
+    integerId: Integer id;
 }
 
 class LongId
 {
-    longId          : Long id key;
+    longId          : Long id;
 }
 
 class DoubleId
 {
-    doubleId        : Double id key;
+    doubleId        : Double id;
 }
 
 class FloatId
 {
-    floatId         : Float id key;
+    floatId         : Float id;
 }
 
 class BooleanId
 {
-    booleanId       : Boolean id key;
+    booleanId       : Boolean id;
 }
 
 class InstantId
 {
-    instantId       : Instant id key;
+    instantId       : Instant id;
 }
 
 class LocalDateId
 {
-    localDateId: LocalDate id key;
+    localDateId: LocalDate id;
 }
 
 class TemporalInstantId
 {
-    temporalInstantId: TemporalInstant? id key;
+    temporalInstantId: TemporalInstant? id;
 }
 
 class TemporalRangeId
 {
-    temporalRangeId: TemporalRange? id key private;
+    temporalRangeId: TemporalRange? id private;
 }
 
 enumeration ExampleEnumeration
@@ -57,5 +57,5 @@ enumeration ExampleEnumeration
 
 class EnumerationId
 {
-    enumerationId: ExampleEnumeration id key;
+    enumerationId: ExampleEnumeration id;
 }

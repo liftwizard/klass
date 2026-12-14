@@ -2,13 +2,13 @@ package com.errors
 
 user User systemTemporal versioned
 {
-    userId: String id key userId maximumLength(256);
+    userId: String id userId maximumLength(256);
     otherProperty: String;
 }
 
 class DummyClass systemTemporal versioned audited
 {
-    id: Long id key;
+    id: Long id;
 }
 
 association CreatedBy

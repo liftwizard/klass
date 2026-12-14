@@ -4,7 +4,7 @@ package dummy
 
 class DummyClass
 {
-    id: Long id key;
+    id: Long id;
     parentId: Long? private;
 }
 
@@ -96,7 +96,7 @@ service PatchedClassResource on PatchedClass
 
 class DuplicateCriteriaClass
 {
-    id   : Long id key;
+    id   : Long id;
     value: Long;
 }
 

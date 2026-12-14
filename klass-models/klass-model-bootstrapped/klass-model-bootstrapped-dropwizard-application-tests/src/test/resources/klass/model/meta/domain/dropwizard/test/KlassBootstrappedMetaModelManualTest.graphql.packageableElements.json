@@ -928,10 +928,10 @@
 						"maxLengthValidation": null,
 						"propertyModifiers": [
 							{
-								"keyword": "key"
+								"keyword": "id"
 							},
 							{
-								"keyword": "id"
+								"keyword": "key"
 							}
 						],
 						"primitiveType": "LONG",
@@ -1050,10 +1050,10 @@
 						"maxLengthValidation": null,
 						"propertyModifiers": [
 							{
-								"keyword": "key"
+								"keyword": "id"
 							},
 							{
-								"keyword": "id"
+								"keyword": "key"
 							}
 						],
 						"primitiveType": "LONG",
@@ -1763,10 +1763,10 @@
 						"maxLengthValidation": null,
 						"propertyModifiers": [
 							{
-								"keyword": "key"
+								"keyword": "id"
 							},
 							{
-								"keyword": "id"
+								"keyword": "key"
 							}
 						],
 						"primitiveType": "LONG",
@@ -2204,10 +2204,10 @@
 						"maxLengthValidation": null,
 						"propertyModifiers": [
 							{
-								"keyword": "key"
+								"keyword": "id"
 							},
 							{
-								"keyword": "id"
+								"keyword": "key"
 							}
 						],
 						"primitiveType": "LONG",
