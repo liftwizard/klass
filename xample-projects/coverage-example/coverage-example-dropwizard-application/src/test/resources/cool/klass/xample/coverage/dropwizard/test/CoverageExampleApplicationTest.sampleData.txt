@@ -210,6 +210,21 @@ sourceId, moreDetail
        1, "SharedKeySourceMoreDetail moreDetail 1 ☝"
        2, "SharedKeySourceMoreDetail moreDetail 2 ✌"
 
+class cool.klass.xample.coverage.SharedNaturalForeignKeySameClassSource
+key                                             , targetKey                              , value
+"SharedNaturalForeignKeySameClassSource key 1 ☝", "SharedNaturalForeignKeyTarget key 1 ☝", "SharedNaturalForeignKeySameClassSource value 1 ☝"
+"SharedNaturalForeignKeySameClassSource key 2 ✌", null                                   , "SharedNaturalForeignKeySameClassSource value 2 ✌"
+
+class cool.klass.xample.coverage.SharedNaturalForeignKeyTarget
+key                                    , status                                    , value
+"SharedNaturalForeignKeyTarget key 1 ☝", "SharedNaturalForeignKeyTarget status 1 ☝", "SharedNaturalForeignKeyTarget value 1 ☝"
+"SharedNaturalForeignKeyTarget key 2 ✌", null                                      , "SharedNaturalForeignKeyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.SharedNaturalForeignKeyTwoSelf
+key                                     , sourceKey                               , status                                     , value
+"SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                    , "SharedNaturalForeignKeyTwoSelf status 1 ☝", "SharedNaturalForeignKeyTwoSelf value 1 ☝"
+"SharedNaturalForeignKeyTwoSelf key 2 ✌", "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                       , "SharedNaturalForeignKeyTwoSelf value 2 ✌"
+
 class cool.klass.xample.coverage.TemporalOwnedNaturalSelfOneToOneNode
 systemFrom             , systemTo, key                                           , sourceKey                                     , value
 "1999-12-31 23:59:00.0", null    , "TemporalOwnedNaturalSelfOneToOneNode key 1 ☝", null                                          , "TemporalOwnedNaturalSelfOneToOneNode value 1 ☝"
