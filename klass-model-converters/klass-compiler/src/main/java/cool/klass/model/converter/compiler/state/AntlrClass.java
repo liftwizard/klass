@@ -244,18 +244,10 @@ public class AntlrClass
 			return declaredProperty;
 		}
 
-		Optional<AntlrReferenceProperty<?>> superClassProperty = this.superClass.map((superClass) ->
-			superClass.getReferencePropertyByName(name)
-		);
-		if (superClassProperty.isPresent())
-		{
-			return superClassProperty.get();
-		}
-
-		return this.declaredInterfaces
-			.asLazy()
-			.collectWith(AntlrInterface::getReferencePropertyByName, name)
-			.detectIfNone(Objects::nonNull, () -> AntlrReferenceProperty.NOT_FOUND);
+		// TODO: Require a class that implements an interface to declare an association end for each of its association end signatures.
+		return this.superClass
+			.<AntlrReferenceProperty<?>>map((superClass) -> superClass.getReferencePropertyByName(name))
+			.orElse(AntlrReferenceProperty.NOT_FOUND);
 	}
 
 	public void enterAssociationEnd(@Nonnull AntlrAssociationEnd antlrAssociationEnd)
