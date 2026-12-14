@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
@@ -305,7 +304,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 
 	public void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.getType() != AntlrClass.NOT_FOUND)
+		if (!this.getType().isNotFound())
 		{
 			return;
 		}

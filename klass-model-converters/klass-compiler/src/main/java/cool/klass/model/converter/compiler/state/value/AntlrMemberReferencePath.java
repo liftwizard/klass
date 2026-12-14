@@ -94,7 +94,7 @@ public abstract class AntlrMemberReferencePath
 		for (var i = 0; i < this.associationEnd.size(); i++)
 		{
 			AntlrAssociationEnd associationEnd = this.associationEnd.get(i);
-			if (associationEnd == AntlrAssociationEnd.NOT_FOUND)
+			if (associationEnd.isNotFound())
 			{
 				IdentifierContext identifier = associationEndReferenceContexts.get(i).identifier();
 				String message = String.format(

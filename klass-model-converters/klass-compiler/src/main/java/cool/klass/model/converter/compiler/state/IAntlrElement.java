@@ -41,6 +41,21 @@ public interface IAntlrElement
 	@Nonnull
 	Optional<IAntlrElement> getSurroundingElement();
 
+	default boolean isAmbiguous()
+	{
+		return this.getElementContext().getParent() == AntlrElement.AMBIGUOUS_PARENT;
+	}
+
+	default boolean isNotFound()
+	{
+		return this.getElementContext().getParent() == AntlrElement.NOT_FOUND_PARENT;
+	}
+
+	default boolean isError()
+	{
+		return this.isAmbiguous() || this.isNotFound();
+	}
+
 	default <T extends IAntlrElement> Optional<T> getSurroundingElement(Class<T> elementClass)
 	{
 		if (elementClass.isInstance(this))

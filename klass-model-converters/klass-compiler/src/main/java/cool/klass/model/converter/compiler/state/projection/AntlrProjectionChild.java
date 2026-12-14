@@ -20,9 +20,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
-import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 
@@ -42,12 +40,7 @@ public interface AntlrProjectionChild
 	default boolean isClassifierQualifierNotFound()
 	{
 		AntlrClassifier declaringClassifier = this.getDeclaringClassifier();
-		return (
-			this.getClassifierReferenceContext() != null &&
-			(declaringClassifier == AntlrClassifier.NOT_FOUND ||
-				declaringClassifier == AntlrClass.NOT_FOUND ||
-				declaringClassifier == AntlrInterface.NOT_FOUND)
-		);
+		return this.getClassifierReferenceContext() != null && declaringClassifier.isNotFound();
 	}
 
 	default void reportClassifierQualifierNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

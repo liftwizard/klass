@@ -157,7 +157,7 @@ public class AntlrParameter
 
 	private void reportTypeErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.type != AntlrEnumeration.NOT_FOUND)
+		if (!this.type.isNotFound())
 		{
 			return;
 		}

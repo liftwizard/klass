@@ -24,7 +24,6 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -89,12 +88,12 @@ public class AntlrParameterReference
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.antlrParameter == AntlrParameter.AMBIGUOUS)
+		if (this.antlrParameter.isAmbiguous())
 		{
 			return;
 		}
 
-		if (this.antlrParameter == AntlrParameter.NOT_FOUND)
+		if (this.antlrParameter.isNotFound())
 		{
 			String message = String.format("Cannot find parameter '%s'.", this.elementContext.getText());
 			compilerAnnotationHolder.add("ERR_VAR_REF", message, this);
@@ -107,9 +106,7 @@ public class AntlrParameterReference
 	{
 		Objects.requireNonNull(this.antlrParameter);
 		AntlrType type = this.antlrParameter.getType();
-		return type == AntlrEnumeration.NOT_FOUND || type == AntlrEnumeration.AMBIGUOUS ?
-			Lists.immutable.empty() :
-			type.getPotentialWiderTypes();
+		return type.isError() ? Lists.immutable.empty() : type.getPotentialWiderTypes();
 	}
 
 	@Override

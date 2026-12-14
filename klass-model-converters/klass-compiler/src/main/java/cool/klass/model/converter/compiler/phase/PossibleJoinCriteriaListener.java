@@ -182,7 +182,7 @@ public class PossibleJoinCriteriaListener
 		{
 			this.allTypeMembersMatch = false;
 		}
-		else if (klass == AntlrClass.NOT_FOUND || klass == AntlrClass.AMBIGUOUS)
+		else if (klass.isError())
 		{
 			this.allReferencesResolve = false;
 		}

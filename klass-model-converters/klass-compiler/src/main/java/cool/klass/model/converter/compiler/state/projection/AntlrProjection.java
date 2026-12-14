@@ -24,10 +24,8 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
-import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
@@ -175,22 +173,14 @@ public class AntlrProjection
 		super.reportErrors(compilerAnnotationHolder);
 
 		// TODO: Move not-found and ambiguous error checking from compiler phase here for consistency
-		if (
-			this.classifier == AntlrClassifier.NOT_FOUND ||
-			this.classifier == AntlrClass.NOT_FOUND ||
-			this.classifier == AntlrInterface.NOT_FOUND
-		)
+		if (this.classifier.isNotFound())
 		{
 			String message = "Projection type not found " + this.getElementContext().classifierReference().getText();
 			compilerAnnotationHolder.add("ERR_PRJ_NFD", message, this, this.getElementContext().classifierReference());
 			return;
 		}
 
-		if (
-			this.classifier == AntlrClassifier.AMBIGUOUS ||
-			this.classifier == AntlrClass.AMBIGUOUS ||
-			this.classifier == AntlrInterface.AMBIGUOUS
-		)
+		if (this.classifier.isAmbiguous())
 		{
 			return;
 		}

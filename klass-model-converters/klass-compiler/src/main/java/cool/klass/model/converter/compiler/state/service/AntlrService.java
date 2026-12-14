@@ -227,7 +227,7 @@ public class AntlrService
 
 		for (AntlrParameter parameter : urlParameters)
 		{
-			if (parameter == AntlrParameter.AMBIGUOUS || parameter == AntlrParameter.NOT_FOUND)
+			if (parameter.isError())
 			{
 				continue;
 			}
