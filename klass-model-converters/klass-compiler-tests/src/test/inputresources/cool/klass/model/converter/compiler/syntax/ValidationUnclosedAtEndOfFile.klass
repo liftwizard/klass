@@ -1,0 +1,6 @@
+package test
+
+class Example
+{
+    id: Long key;
+    name: String key maxLength(64

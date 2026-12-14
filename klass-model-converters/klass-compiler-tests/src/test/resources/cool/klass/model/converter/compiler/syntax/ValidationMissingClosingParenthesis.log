@@ -1,0 +1,3 @@
+(ValidationMissingClosingParenthesis.klass:6) missing ')' at 'comment' ValidationMissingClosingParenthesis.klass[6:34]
+    id: Long key;
+    name: String key maxLength(64 comment;

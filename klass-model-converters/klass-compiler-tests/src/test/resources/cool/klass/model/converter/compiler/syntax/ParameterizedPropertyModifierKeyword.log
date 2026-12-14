@@ -1,0 +1,3 @@
+(ParameterizedPropertyModifierKeyword.klass:7) Unrecognized ParameterizedProperty modifier: key ParameterizedPropertyModifierKeyword.klass[7:4]
+    others(): Other[0..*] key
+    {

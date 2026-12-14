@@ -1,0 +1,3 @@
+(EnumerationValidationMissingLength.klass:6) missing IntegerLiteral at ')' EnumerationValidationMissingLength.klass[6:33]
+    id: Long key;
+    status: Status key maxLength();

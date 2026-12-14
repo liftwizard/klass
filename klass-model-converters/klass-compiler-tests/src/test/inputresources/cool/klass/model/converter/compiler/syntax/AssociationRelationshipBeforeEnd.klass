@@ -1,0 +1,8 @@
+package test
+
+association ExampleHasOthers
+{
+    example: Example[1..1];
+    relationship this.id == Other.exampleId
+    others: Other[0..*];
+}

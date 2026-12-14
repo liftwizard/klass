@@ -1,0 +1,8 @@
+package test
+
+interface Example
+    implements Named
+    implements Other
+{
+    id: Long key;
+}

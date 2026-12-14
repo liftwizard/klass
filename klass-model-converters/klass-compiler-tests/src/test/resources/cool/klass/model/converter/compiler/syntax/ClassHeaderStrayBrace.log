@@ -1,0 +1,3 @@
+(ClassHeaderStrayBrace.klass:6) no viable alternative at input 'abstract\n    extends Parent\n    implements Named}' ClassHeaderStrayBrace.klass[6:20]
+    extends Parent
+    implements Named} Other

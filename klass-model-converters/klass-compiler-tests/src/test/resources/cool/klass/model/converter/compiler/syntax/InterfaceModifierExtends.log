@@ -1,0 +1,3 @@
+(InterfaceModifierExtends.klass:4) Unrecognized Classifier modifier: extends InterfaceModifierExtends.klass[4:12]
+interface Example
+    extends Parent
