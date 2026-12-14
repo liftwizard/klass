@@ -2,7 +2,7 @@ package com.errors
 
 class DummyClass systemTemporal versioned audited
 {
-    id             : Long id key;
+    id             : Long id;
     system         : TemporalRange?   system private;
     systemFrom     : TemporalInstant? system from;
     systemTo       : TemporalInstant? system to;

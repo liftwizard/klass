@@ -4,7 +4,7 @@ class Question1
     systemTemporal
     versioned
 {
-    id: Long key id;
+    id: Long id;
     title: String;
 }
 
@@ -12,7 +12,7 @@ class Answer1
     systemTemporal
     versioned
 {
-    id: Long key id;
+    id: Long id;
     question1Id: Long private;
     title: String;
     body                   : String;
@@ -29,7 +29,7 @@ class Question2
     systemTemporal
     versioned
 {
-    id: Long key id;
+    id: Long id;
     title: String;
 }
 
@@ -37,7 +37,7 @@ class Answer2
     systemTemporal
     versioned
 {
-    id: Long key id;
+    id: Long id;
     question2Id: Long private final;
     title: String;
     body                   : String;

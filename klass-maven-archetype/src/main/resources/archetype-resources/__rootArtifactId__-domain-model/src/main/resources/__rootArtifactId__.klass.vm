@@ -49,14 +49,14 @@ class DeleteMeExampleType
     versioned
     audited
 {
-    id         : Long id key;
+    id         : Long id;
     name       : String maxLength(128);
 }
 
 class DeleteMeExampleOwnedType
     systemTemporal
 {
-    id                   : Long id key;
+    id                   : Long id;
     deleteMeExampleTypeId: Long private;
     name                 : String maxLength(128);
 }

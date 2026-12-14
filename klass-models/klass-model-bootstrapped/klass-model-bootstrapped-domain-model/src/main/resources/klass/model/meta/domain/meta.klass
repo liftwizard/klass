@@ -246,7 +246,7 @@ class Parameter
     abstract
     implements NamedElement
 {
-    id: Long key id;
+    id: Long id;
     // name isn't key
     name: String maximumLength(256);
     multiplicity: Multiplicity maximumLength(256);
@@ -267,7 +267,7 @@ class PrimitiveParameter
 class ExpressionValue
     abstract
 {
-    id      : Long key id;
+    id      : Long id;
 }
 
 class UserLiteral
@@ -329,7 +329,7 @@ class Criteria
     abstract
     implements Element
 {
-    id: Long id key;
+    id: Long id;
     string: String derived;
 }
 
@@ -507,7 +507,7 @@ association MemberReferencePathHasClass
 
 class MemberReferencePathAssociationEndMapping
 {
-    id: Long key id;
+    id: Long id;
     memberReferencePathId: Long private;
     associationOwningClassName: String private maximumLength(256);
     associationEndName: String private maximumLength(256);
@@ -659,7 +659,7 @@ class ProjectionElement
     abstract
     implements NamedElement
 {
-    id  : Long key id;
+    id  : Long id;
     parentId: Long? private;
     // TODO: Write a test that fails if name is a key
     // name isn't key

@@ -2,13 +2,13 @@ package dummy
 
 class ExampleType1
 {
-    id: Long id key;
+    id: Long id;
     parentId: Long? private;
 }
 
 class ExampleType2
 {
-    id: Long id key;
+    id: Long id;
     parentId: Long? private;
 }
 

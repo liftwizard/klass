@@ -73,7 +73,7 @@ enumeration Status
 
 interface Document
 {
-	id: Long key id;
+	id: Long id;
 	body: String;
 }
 
@@ -84,7 +84,7 @@ class Question
 	versioned
 	audited
 {
-	id: Long key id;
+	id: Long id;
 	title: String;
 	status: Status;
 	deleted: Boolean;
@@ -96,7 +96,7 @@ class Answer
 	versioned
 	audited
 {
-	id: Long key id;
+	id: Long id;
 	questionId: Long private final;
 	deleted: Boolean;
 }
