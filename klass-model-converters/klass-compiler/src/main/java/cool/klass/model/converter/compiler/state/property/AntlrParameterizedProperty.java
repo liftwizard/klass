@@ -192,7 +192,7 @@ public class AntlrParameterizedProperty
 	}
 
 	@Override
-	protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+	public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
 	{
 		return inherited instanceof AntlrParameterizedProperty;
 	}
