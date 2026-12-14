@@ -164,7 +164,23 @@ classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'version
 dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | 'final' | 'private'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText(), null);};
 associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'final' | 'private'
-    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
+    // Any other identifier is not an association end modifier.
+    // This alternative lists the keywords that are valid as identifiers instead of using the identifier rule, so that a modifier keyword matches only one alternative.
+    | ( Identifier
+      | 'package'
+      | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
+      | 'abstract' | 'extends' | 'implements'
+      | 'native'
+      | 'relationship'
+      | 'multiplicity' | 'orderBy'
+      | aggregateFunction
+      | 'criteria' | 'authorize' | 'validate' | 'conflict'
+      | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
+      | 'key' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdOn' | 'derived'
+      | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+      | serviceCategoryModifier
+      | inOperator | stringOperator
+      ) {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized ParameterizedProperty modifier: " + _input.LT(-1).getText(), null);};
 parameterModifier: 'id' | 'version' | 'userId'
