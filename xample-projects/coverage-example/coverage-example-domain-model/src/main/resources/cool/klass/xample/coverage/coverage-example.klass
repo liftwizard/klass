@@ -944,6 +944,7 @@ service VersionedOwnedSourceResource on VersionedOwnedSource
         {
             multiplicity: one;
             criteria    : this.key == key;
+            projection  : VersionedOwnedSourceProjection;
         }
 }
 

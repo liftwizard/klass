@@ -442,7 +442,7 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation User userId 1")
 			.put(Entity.json(this.slurp("versionedOwnedSource.putNullGrandchild.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertResponse("versionedOwnedSource.putNullGrandchild2", Status.OK, putResponse);
 
 		Response getAfterResponse = client
 			.target(VERSIONED_OWNED_SOURCE_URL)
@@ -458,7 +458,7 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation User userId 1")
 			.put(Entity.json(this.slurp("versionedOwnedSource.putNullGrandchildAgain.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putAgainResponse);
+		this.assertResponse("versionedOwnedSource.putNullGrandchild4", Status.OK, putAgainResponse);
 
 		Response getAfterAgainResponse = client
 			.target(VERSIONED_OWNED_SOURCE_URL)
