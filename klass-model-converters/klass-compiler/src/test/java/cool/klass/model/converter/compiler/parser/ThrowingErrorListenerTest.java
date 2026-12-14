@@ -18,7 +18,9 @@ package cool.klass.model.converter.compiler.parser;
 
 import org.antlr.v4.runtime.CommonToken;
 import org.antlr.v4.runtime.Token;
-import org.antlr.v4.runtime.misc.ParseCancellationException;
+import org.fusesource.jansi.Ansi;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -27,14 +29,45 @@ class ThrowingErrorListenerTest
 {
 	private static final String SOURCE_CODE_TEXT = "first\r\nsecond\nthird\n";
 
+	private boolean ansiEnabled;
+
+	@BeforeEach
+	void disableAnsi()
+	{
+		this.ansiEnabled = Ansi.isEnabled();
+		Ansi.setEnabled(false);
+	}
+
+	@AfterEach
+	void restoreAnsi()
+	{
+		Ansi.setEnabled(this.ansiEnabled);
+	}
+
 	@Test
 	void syntaxErrorOnFirstLine()
 	{
 		var listener = new ThrowingErrorListener("dir/example.klass", SOURCE_CODE_TEXT);
 
 		assertThatThrownBy(() -> listener.syntaxError(null, null, 1, 2, "bad token", null))
-			.isInstanceOf(ParseCancellationException.class)
-			.hasMessage("(example.klass:1) bad token dir/example.klass[1:2]" + System.lineSeparator() + "first");
+			.isInstanceOf(SyntaxErrorException.class)
+			.hasMessage(
+				"""
+					════════════════════════════════════════ ERR_SYNTAX ════════════════════════════════════════
+					Error: bad token
+
+					At (example.klass:1:3)
+
+					1║ first
+					 ║   ^
+
+					Location:  example.klass:1:3
+					File:      dir/example.klass
+					Line:      1
+					Character: 3
+					═════════════════════════════════════════════════════════════════════════════════════════════
+					"""
+			);
 	}
 
 	@Test
@@ -43,10 +76,8 @@ class ThrowingErrorListenerTest
 		var listener = new ThrowingErrorListener("dir/example.klass", SOURCE_CODE_TEXT);
 
 		assertThatThrownBy(() -> listener.syntaxError(null, null, 3, 0, "bad token", null))
-			.isInstanceOf(ParseCancellationException.class)
-			.hasMessage(
-				"(example.klass:3) bad token dir/example.klass[3:0]" + System.lineSeparator() + "second\nthird"
-			);
+			.isInstanceOf(SyntaxErrorException.class)
+			.hasMessageContaining("\n2║ second\n3║ third\n ║ ^\n\nLocation:  example.klass:3:1\n");
 	}
 
 	@Test
@@ -55,8 +86,8 @@ class ThrowingErrorListenerTest
 		var listener = new ThrowingErrorListener("dir/example.klass", SOURCE_CODE_TEXT);
 
 		assertThatThrownBy(() -> listener.syntaxError(null, null, 4, 0, "bad token", null))
-			.isInstanceOf(ParseCancellationException.class)
-			.hasMessage("(example.klass:4) bad token dir/example.klass[4:0]" + System.lineSeparator() + "third");
+			.isInstanceOf(SyntaxErrorException.class)
+			.hasMessageContaining("\n\n3║ third\n\nLocation:  example.klass:4:1\n");
 	}
 
 	@Test
@@ -65,8 +96,8 @@ class ThrowingErrorListenerTest
 		var listener = new ThrowingErrorListener("dir/example.klass", "a\rb\nc\n");
 
 		assertThatThrownBy(() -> listener.syntaxError(null, null, 2, 0, "bad token", null))
-			.isInstanceOf(ParseCancellationException.class)
-			.hasMessage("(example.klass:2) bad token dir/example.klass[2:0]" + System.lineSeparator() + "a\rb\nc");
+			.isInstanceOf(SyntaxErrorException.class)
+			.hasMessageContaining("\n1║ a\rb\n2║ c\n ║ ^\n\nLocation:  example.klass:2:1\n");
 	}
 
 	@Test
@@ -79,10 +110,8 @@ class ThrowingErrorListenerTest
 		((CommonToken) offendingToken).setStartIndex(9);
 
 		assertThatThrownBy(() -> listener.syntaxError(null, offendingToken, 3, 0, "bad token", null))
-			.isInstanceOf(ParseCancellationException.class)
-			.hasMessage(
-				"(example.klass:3) bad token dir/example.klass[3:0]" + System.lineSeparator() + "second\nthird"
-			);
+			.isInstanceOf(SyntaxErrorException.class)
+			.hasMessageContaining("\n2║ second\n3║ third\n ║ ^^^^^\n\nLocation:  example.klass:3:1\n");
 	}
 
 	@Test
@@ -91,7 +120,7 @@ class ThrowingErrorListenerTest
 		var listener = new ThrowingErrorListener("dir/example.klass", "first\nsecond\r\n\n  \r\n\n");
 
 		assertThatThrownBy(() -> listener.syntaxError(null, null, 6, 0, "bad token", null))
-			.isInstanceOf(ParseCancellationException.class)
-			.hasMessage("(example.klass:6) bad token dir/example.klass[6:0]" + System.lineSeparator() + "second");
+			.isInstanceOf(SyntaxErrorException.class)
+			.hasMessageContaining("\n\n2║ second\n\nLocation:  example.klass:6:1\n");
 	}
 }

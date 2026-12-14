@@ -1,3 +1,14 @@
-(ClassHeaderStrayBrace.klass:6) missing '{' at '}' ClassHeaderStrayBrace.klass[6:20]
-    extends Parent
-    implements Named} Other
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: missing '{' at '}'[m
+
+At (ClassHeaderStrayBrace.klass:6:21)
+
+[39m5║ [m    [mextends[m [mParent[m
+[39m6║ [m    [mimplements[m [mNamed[m[36m}[m [mOther[m
+[39m ║ [31m                    ^
+[m
+[36mLocation:  [mClassHeaderStrayBrace.klass:6:21[m
+[36mFile:      [mClassHeaderStrayBrace.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m21
+═════════════════════════════════════════════════════════════════════════════════════════════

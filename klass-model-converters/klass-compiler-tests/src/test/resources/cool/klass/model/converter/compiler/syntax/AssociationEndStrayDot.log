@@ -1,3 +1,14 @@
-(AssociationEndStrayDot.klass:5) no viable alternative at input 'example: Example[1..1].' AssociationEndStrayDot.klass[5:26]
-{
-    example: Example[1..1].;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: no viable alternative at input 'example: Example[1..1].'[m
+
+At (AssociationEndStrayDot.klass:5:27)
+
+[39m4║ [m[36m{[m
+[39m5║ [m    [mexample[m[36m:[m [mExample[m[36m[[m[34m1[m[36m..[m[34m1[m[36m][m[36m.[m[36m;[m
+[39m ║ [31m                          ^
+[m
+[36mLocation:  [mAssociationEndStrayDot.klass:5:27[m
+[36mFile:      [mAssociationEndStrayDot.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m27
+═════════════════════════════════════════════════════════════════════════════════════════════

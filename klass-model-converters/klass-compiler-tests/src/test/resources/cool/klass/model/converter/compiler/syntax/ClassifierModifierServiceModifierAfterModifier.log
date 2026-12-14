@@ -1,3 +1,14 @@
-(ClassifierModifierServiceModifierAfterModifier.klass:6) Unrecognized Classifier modifier: read ClassifierModifierServiceModifierAfterModifier.klass[6:0]
-    read
-{
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Classifier modifier: read[m
+
+At (ClassifierModifierServiceModifierAfterModifier.klass:5:5)
+
+[39m4║ [m    [msystemTemporal[m
+[39m5║ [m    [mread[m
+[39m ║ [31m    ^^^^
+[m
+[36mLocation:  [mClassifierModifierServiceModifierAfterModifier.klass:5:5[m
+[36mFile:      [mClassifierModifierServiceModifierAfterModifier.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

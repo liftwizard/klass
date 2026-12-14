@@ -1,2 +1,12 @@
-(ClassHeaderMissingBody.klass:6) mismatched input '<EOF>' expecting {'read', 'write', 'create', 'update', 'delete', 'authorize', 'validate', 'conflict', 'package', 'enumeration', 'interface', 'class', 'association', 'projection', 'service', 'user', 'native', 'relationship', 'multiplicity', 'orderBy', 'criteria', 'abstract', 'extends', 'implements', 'count', 'exists', 'notExists', 'sum', 'average', 'systemTemporal', 'validTemporal', 'bitemporal', 'versioned', 'audited', 'transient', 'key', 'private', 'valid', 'system', 'from', 'to', 'createdBy', 'createdOn', 'lastUpdatedBy', 'derived', 'owned', 'final', 'version', 'userId', 'id', 'min', 'max', '{', 'GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'in', 'contains', 'startsWith', 'endsWith', Identifier} ClassHeaderMissingBody.klass[6:0]
-    extends Parent
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: mismatched input '<EOF>' expecting {'read', 'write', 'create', 'update', 'delete', 'authorize', 'validate', 'conflict', 'package', 'enumeration', 'interface', 'class', 'association', 'projection', 'service', 'user', 'native', 'relationship', 'multiplicity', 'orderBy', 'criteria', 'abstract', 'extends', 'implements', 'count', 'exists', 'notExists', 'sum', 'average', 'systemTemporal', 'validTemporal', 'bitemporal', 'versioned', 'audited', 'transient', 'key', 'private', 'valid', 'system', 'from', 'to', 'createdBy', 'createdOn', 'lastUpdatedBy', 'derived', 'owned', 'final', 'version', 'userId', 'id', 'min', 'max', '{', 'GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'in', 'contains', 'startsWith', 'endsWith', Identifier}[m
+
+At (ClassHeaderMissingBody.klass:6:1)
+
+[39m5║ [m    [mextends[m [mParent[m
+[m
+[36mLocation:  [mClassHeaderMissingBody.klass:6:1[m
+[36mFile:      [mClassHeaderMissingBody.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m1
+═════════════════════════════════════════════════════════════════════════════════════════════

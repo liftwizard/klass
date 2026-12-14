@@ -1,3 +1,14 @@
-(MissingSemicolonAssociationEnd.klass:7) Missing semi-colon after association end declaration. MissingSemicolonAssociationEnd.klass[7:0]
-    others: Other[0..*]
-}
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Missing semi-colon after association end declaration.[m
+
+At (MissingSemicolonAssociationEnd.klass:7:1)
+
+[39m6║ [m    [mothers[m[36m:[m [mOther[m[36m[[m[34m0[m[36m..[m[34m*[m[36m][m
+[39m7║ [m[36m}[m
+[39m ║ [31m^
+[m
+[36mLocation:  [mMissingSemicolonAssociationEnd.klass:7:1[m
+[36mFile:      [mMissingSemicolonAssociationEnd.klass[m
+[36mLine:      [m7[m
+[36mCharacter: [m1
+═════════════════════════════════════════════════════════════════════════════════════════════

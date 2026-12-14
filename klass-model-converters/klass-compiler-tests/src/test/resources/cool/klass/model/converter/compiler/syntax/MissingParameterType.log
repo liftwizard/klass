@@ -1,3 +1,14 @@
-(MissingParameterType.klass:6) Missing type after parameter declaration. MissingParameterType.klass[6:16]
-    id: Long key;
-    others(limit): Other[0..*]
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Missing type after parameter declaration.[m
+
+At (MissingParameterType.klass:6:17)
+
+[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[39m6║ [m    [mothers[m[36m([mlimit[m[36m)[m[36m:[m [mOther[m[36m[[m[34m0[m[36m..[m[34m*[m[36m][m
+[39m ║ [31m                ^
+[m
+[36mLocation:  [mMissingParameterType.klass:6:17[m
+[36mFile:      [mMissingParameterType.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m17
+═════════════════════════════════════════════════════════════════════════════════════════════

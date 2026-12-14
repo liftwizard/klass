@@ -1,3 +1,14 @@
-(AssociationRelationshipBeforeEnd.klass:7) mismatched input 'others' expecting {'}', '&&', '||'} AssociationRelationshipBeforeEnd.klass[7:4]
-    relationship this.id == Other.exampleId
-    others: Other[0..*];
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: mismatched input 'others' expecting {'}', '&&', '||'}[m
+
+At (AssociationRelationshipBeforeEnd.klass:7:5)
+
+[39m6║ [m    [mrelationship[m [mthis[m[36m.[mid[m [m[35m==[m [mOther[m[36m.[mexampleId[m
+[39m7║ [m    [mothers[m[36m:[m [mOther[m[36m[[m[34m0[m[36m..[m[34m*[m[36m][m[36m;[m
+[39m ║ [31m    ^^^^^^
+[m
+[36mLocation:  [mAssociationRelationshipBeforeEnd.klass:7:5[m
+[36mFile:      [mAssociationRelationshipBeforeEnd.klass[m
+[36mLine:      [m7[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

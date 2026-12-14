@@ -1,3 +1,14 @@
-(EnumerationPropertyModifierKeyword.klass:6) Unrecognized DataTypeProperty modifier: owned EnumerationPropertyModifierKeyword.klass[6:24]
-    id: Long key;
-    status: Status owned;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized DataTypeProperty modifier: owned[m
+
+At (EnumerationPropertyModifierKeyword.klass:6:20)
+
+[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[39m6║ [m    [mstatus[m[36m:[m [mStatus[m [mowned[m[36m;[m
+[39m ║ [31m                   ^^^^^
+[m
+[36mLocation:  [mEnumerationPropertyModifierKeyword.klass:6:20[m
+[36mFile:      [mEnumerationPropertyModifierKeyword.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m20
+═════════════════════════════════════════════════════════════════════════════════════════════

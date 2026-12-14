@@ -1,3 +1,14 @@
-(DataTypePropertyModifierIdentifier.klass:6) Unrecognized DataTypeProperty modifier: unknown DataTypePropertyModifierIdentifier.klass[6:24]
-    id: Long key;
-    name: String unknown;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized DataTypeProperty modifier: unknown[m
+
+At (DataTypePropertyModifierIdentifier.klass:6:18)
+
+[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[39m6║ [m    [mname[m[36m:[m [mString[m [munknown[m[36m;[m
+[39m ║ [31m                 ^^^^^^^
+[m
+[36mLocation:  [mDataTypePropertyModifierIdentifier.klass:6:18[m
+[36mFile:      [mDataTypePropertyModifierIdentifier.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════

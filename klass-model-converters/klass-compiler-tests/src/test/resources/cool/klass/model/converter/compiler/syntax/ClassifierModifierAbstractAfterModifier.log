@@ -1,3 +1,14 @@
-(ClassifierModifierAbstractAfterModifier.klass:6) Unrecognized Classifier modifier: abstract ClassifierModifierAbstractAfterModifier.klass[6:0]
-    abstract
-{
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Classifier modifier: abstract[m
+
+At (ClassifierModifierAbstractAfterModifier.klass:5:5)
+
+[39m4║ [m    [msystemTemporal[m
+[39m5║ [m    [mabstract[m
+[39m ║ [31m    ^^^^^^^^
+[m
+[36mLocation:  [mClassifierModifierAbstractAfterModifier.klass:5:5[m
+[36mFile:      [mClassifierModifierAbstractAfterModifier.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

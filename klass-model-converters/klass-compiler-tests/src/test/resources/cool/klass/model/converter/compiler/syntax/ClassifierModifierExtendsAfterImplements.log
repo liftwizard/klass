@@ -1,3 +1,14 @@
-(ClassifierModifierExtendsAfterImplements.klass:5) Unrecognized Classifier modifier: extends ClassifierModifierExtendsAfterImplements.klass[5:12]
-    implements Named
-    extends Parent
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Classifier modifier: extends[m
+
+At (ClassifierModifierExtendsAfterImplements.klass:5:5)
+
+[39m4║ [m    [mimplements[m [mNamed[m
+[39m5║ [m    [mextends[m [mParent[m
+[39m ║ [31m    ^^^^^^^
+[m
+[36mLocation:  [mClassifierModifierExtendsAfterImplements.klass:5:5[m
+[36mFile:      [mClassifierModifierExtendsAfterImplements.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,3 +1,14 @@
-(ParameterizedPropertyModifierIdentifier.klass:7) Unrecognized ParameterizedProperty modifier: unknown ParameterizedPropertyModifierIdentifier.klass[7:4]
-    others(): Other[0..*] unknown
-    {
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized ParameterizedProperty modifier: unknown[m
+
+At (ParameterizedPropertyModifierIdentifier.klass:6:27)
+
+[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[39m6║ [m    [mothers[m[36m([m[36m)[m[36m:[m [mOther[m[36m[[m[34m0[m[36m..[m[34m*[m[36m][m [munknown[m
+[39m ║ [31m                          ^^^^^^^
+[m
+[36mLocation:  [mParameterizedPropertyModifierIdentifier.klass:6:27[m
+[36mFile:      [mParameterizedPropertyModifierIdentifier.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m27
+═════════════════════════════════════════════════════════════════════════════════════════════
