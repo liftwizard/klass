@@ -138,27 +138,11 @@ public class AntlrPrimitiveProperty
 		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
 		if (primitiveType.isId())
 		{
-			this.reportNonKeyIdProperty(compilerAnnotationHolder);
 			this.reportOverriddenIdProperty(compilerAnnotationHolder);
 		}
 		else
 		{
 			this.reportInvalidTypeIdProperty(compilerAnnotationHolder);
-		}
-	}
-
-	private void reportNonKeyIdProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (this.isKey())
-		{
-			return;
-		}
-
-		ListIterable<AntlrModifier> idModifiers = this.getModifiersByName("id");
-		for (AntlrModifier idModifier : idModifiers)
-		{
-			var message = "Properties with the 'id' modifier must also have the 'key' modifier.";
-			compilerAnnotationHolder.add("ERR_NKY_IDP", message, idModifier);
 		}
 	}
 

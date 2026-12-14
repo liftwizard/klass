@@ -29,3 +29,8 @@ class OptionalEnumerationKey
 {
     optionalEnumerationKey: ExampleEnumeration? key;
 }
+
+class OptionalId
+{
+    optionalId: Long? id;
+}
