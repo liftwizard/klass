@@ -1,10 +1,10 @@
 ════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
-[31mError: missing IntegerLiteral at ')'[m
+[31mError: no viable alternative at input 'name: String key maxLength()'[m
 
 At (ValidationMissingLength.klass:6:32)
 
 [39m5║     [39mid[36m: [35mLong [32mkey[36m;
-[39m6║     [39mname[36m: [35mString [32mkey [32mmaxLength[36m([36m)[36m;
+[39m6║     [mname[36m: [mString [mkey [mmaxLength[36m([36m)[36m;
 [39m ║ [31m                               ^
 [m
 [36mLocation:  [mValidationMissingLength.klass:6:32[m
