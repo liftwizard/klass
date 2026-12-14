@@ -1,3 +1,14 @@
-(InterfaceModifierExtends.klass:4) Unrecognized Classifier modifier: extends InterfaceModifierExtends.klass[4:12]
-interface Example
-    extends Parent
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Classifier modifier: extends[m
+
+At (InterfaceModifierExtends.klass:4:5)
+
+[39m3║ [minterface[m [mExample[m
+[39m4║ [m    [mextends[m [mParent[m
+[39m ║ [31m    ^^^^^^^
+[m
+[36mLocation:  [mInterfaceModifierExtends.klass:4:5[m
+[36mFile:      [mInterfaceModifierExtends.klass[m
+[36mLine:      [m4[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

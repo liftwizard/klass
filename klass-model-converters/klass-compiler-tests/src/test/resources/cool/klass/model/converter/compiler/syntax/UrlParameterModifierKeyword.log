@@ -1,3 +1,14 @@
-(UrlParameterModifierKeyword.klass:5) Unrecognized Parameter modifier: key UrlParameterModifierKeyword.klass[5:32]
-{
-    /example/{id: Long[1..1] key}
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Parameter modifier: key[m
+
+At (UrlParameterModifierKeyword.klass:5:30)
+
+[39m4║ [m[36m{[m
+[39m5║ [m    [m[36m/[mexample[m[36m/[m[36m{[mid[m[36m:[m [mLong[m[36m[[m[34m1[m[36m..[m[34m1[m[36m][m [mkey[m[36m}[m
+[39m ║ [31m                             ^^^
+[m
+[36mLocation:  [mUrlParameterModifierKeyword.klass:5:30[m
+[36mFile:      [mUrlParameterModifierKeyword.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m30
+═════════════════════════════════════════════════════════════════════════════════════════════

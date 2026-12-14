@@ -1,3 +1,14 @@
-(InterfaceModifierImplementsAfterImplements.klass:5) Unrecognized Classifier modifier: implements InterfaceModifierImplementsAfterImplements.klass[5:15]
-    implements Named
-    implements Other
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Classifier modifier: implements[m
+
+At (InterfaceModifierImplementsAfterImplements.klass:5:5)
+
+[39m4║ [m    [mimplements[m [mNamed[m
+[39m5║ [m    [mimplements[m [mOther[m
+[39m ║ [31m    ^^^^^^^^^^
+[m
+[36mLocation:  [mInterfaceModifierImplementsAfterImplements.klass:5:5[m
+[36mFile:      [mInterfaceModifierImplementsAfterImplements.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,3 +1,14 @@
-(UnrecognizedCharacter.klass:6) token recognition error at: '#' UnrecognizedCharacter.klass[6:4]
-    id: Long key;
-    # name: String;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: token recognition error at: '#'[m
+
+At (UnrecognizedCharacter.klass:6:5)
+
+[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[39m6║ [m    [m# [mname[m[36m:[m [mString[m[36m;[m
+[39m ║ [31m    ^
+[m
+[36mLocation:  [mUnrecognizedCharacter.klass:6:5[m
+[36mFile:      [mUnrecognizedCharacter.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

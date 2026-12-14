@@ -1,2 +1,12 @@
-(ClassHeaderMissingBody.klass:6) no viable alternative at input 'abstract\n    extends Parent\n' ClassHeaderMissingBody.klass[6:0]
-    extends Parent
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: no viable alternative at input 'abstract\n    extends Parent\n'[m
+
+At (ClassHeaderMissingBody.klass:6:1)
+
+[39m5║ [m    [mextends[m [mParent[m
+[m
+[36mLocation:  [mClassHeaderMissingBody.klass:6:1[m
+[36mFile:      [mClassHeaderMissingBody.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m1
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,3 +1,14 @@
-(UrlParameterModifierIdentifier.klass:5) Unrecognized Parameter modifier: unknown UrlParameterModifierIdentifier.klass[5:36]
-{
-    /example/{id: Long[1..1] unknown}
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Parameter modifier: unknown[m
+
+At (UrlParameterModifierIdentifier.klass:5:30)
+
+[39m4║ [m[36m{[m
+[39m5║ [m    [m[36m/[mexample[m[36m/[m[36m{[mid[m[36m:[m [mLong[m[36m[[m[34m1[m[36m..[m[34m1[m[36m][m [munknown[m[36m}[m
+[39m ║ [31m                             ^^^^^^^
+[m
+[36mLocation:  [mUrlParameterModifierIdentifier.klass:5:30[m
+[36mFile:      [mUrlParameterModifierIdentifier.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m30
+═════════════════════════════════════════════════════════════════════════════════════════════

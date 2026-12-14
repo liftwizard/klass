@@ -1,3 +1,14 @@
-(DataTypePropertyModifierKeyword.klass:6) Unrecognized DataTypeProperty modifier: owned DataTypePropertyModifierKeyword.klass[6:22]
-    id: Long key;
-    name: String owned;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized DataTypeProperty modifier: owned[m
+
+At (DataTypePropertyModifierKeyword.klass:6:18)
+
+[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[39m6║ [m    [mname[m[36m:[m [mString[m [mowned[m[36m;[m
+[39m ║ [31m                 ^^^^^
+[m
+[36mLocation:  [mDataTypePropertyModifierKeyword.klass:6:18[m
+[36mFile:      [mDataTypePropertyModifierKeyword.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════

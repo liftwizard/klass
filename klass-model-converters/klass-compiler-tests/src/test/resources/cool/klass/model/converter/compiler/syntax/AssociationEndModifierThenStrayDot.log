@@ -1,3 +1,14 @@
-(AssociationEndModifierThenStrayDot.klass:5) no viable alternative at input 'example: Example[1..1] owned.' AssociationEndModifierThenStrayDot.klass[5:32]
-{
-    example: Example[1..1] owned.;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: no viable alternative at input 'example: Example[1..1] owned.'[m
+
+At (AssociationEndModifierThenStrayDot.klass:5:33)
+
+[39m4║ [m[36m{[m
+[39m5║ [m    [mexample[m[36m:[m [mExample[m[36m[[m[34m1[m[36m..[m[34m1[m[36m][m [mowned[m[36m.[m[36m;[m
+[39m ║ [31m                                ^
+[m
+[36mLocation:  [mAssociationEndModifierThenStrayDot.klass:5:33[m
+[36mFile:      [mAssociationEndModifierThenStrayDot.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m33
+═════════════════════════════════════════════════════════════════════════════════════════════
