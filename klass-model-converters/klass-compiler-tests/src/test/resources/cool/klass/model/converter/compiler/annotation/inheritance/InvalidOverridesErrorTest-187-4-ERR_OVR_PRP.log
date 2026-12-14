@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_OVR_PRP[m ════════════════════════════════════════
+[31mError: Data type property 'SubClassRedeclaringUnrelatedName.unrelatedName' has the same name as inherited association end 'SuperClassWithUnrelatedName.unrelatedName'. Expected a different name.[m
+
+At (InvalidOverridesErrorTest.klass:187:5)
+
+[39m  1║ [35mpackage [39mexample
+[39m183║ [35mclass [39mSubClassRedeclaringUnrelatedName
+[39m184║     [35mextends [39mSuperClassWithUnrelatedName
+[39m185║     [35mimplements [39mInterfaceWithUnrelatedName
+[39m186║ [36m{
+[39m187║     [39munrelatedName[36m: [35mString[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^^
+[39m188║ [36m}
+[m
+[36mLocation:  [mInvalidOverridesErrorTest.klass:187:5[m
+[36mFile:      [mInvalidOverridesErrorTest.klass[m
+[36mLine:      [m187[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
