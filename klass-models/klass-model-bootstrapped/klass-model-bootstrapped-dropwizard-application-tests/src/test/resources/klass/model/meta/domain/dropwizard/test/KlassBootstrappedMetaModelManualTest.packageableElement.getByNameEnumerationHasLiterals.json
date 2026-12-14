@@ -1,0 +1,83 @@
+{
+	"__typename": "klass.model.meta.domain.Association",
+	"name": "EnumerationHasLiterals",
+	"packageName": "klass.model.meta.domain",
+	"associationEnds": [
+		{
+			"name": "enumeration",
+			"direction": "source",
+			"multiplicity": "1..1",
+			"resultType":
+			{
+				"name": "Enumeration"
+			},
+			"associationEndModifiers": [],
+			"orderBys": []
+		},
+		{
+			"name": "enumerationLiterals",
+			"direction": "target",
+			"multiplicity": "1..*",
+			"resultType":
+			{
+				"name": "EnumerationLiteral"
+			},
+			"associationEndModifiers": [
+				{
+					"keyword": "owned"
+				}
+			],
+			"orderBys": [
+				{
+					"orderByDirection": "ascending",
+					"thisMemberReferencePath":
+					{
+						"dataTypeProperty":
+						{
+							"name": "ordinal"
+						}
+					}
+				}
+			]
+		}
+	],
+	"criteria":
+	{
+		"__typename": "klass.model.meta.domain.OperatorCriteria",
+		"operator": "==",
+		"sourceExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+			"klass":
+			{
+				"name": "Enumeration"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "NamedElement"
+				},
+				"name": "name"
+			}
+		},
+		"targetExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+			"klass":
+			{
+				"name": "EnumerationLiteral"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "EnumerationLiteral"
+				},
+				"name": "enumerationName"
+			}
+		}
+	}
+}

@@ -1,0 +1,73 @@
+{
+	"name": "Parameter",
+	"packageName": "klass.model.meta.domain",
+	"superInterfaces": [
+		{
+			"superInterface":
+			{
+				"name": "NamedElement"
+			}
+		}
+	],
+	"classifierModifiers": [],
+	"dataTypeProperties": [
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "id",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "key"
+				},
+				{
+					"keyword": "id"
+				}
+			],
+			"primitiveType": "Long",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "name",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation":
+			{
+				"number": 256
+			},
+			"propertyModifiers": [],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.EnumerationProperty",
+			"name": "multiplicity",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation":
+			{
+				"number": 256
+			},
+			"propertyModifiers": [],
+			"enumeration":
+			{
+				"name": "Multiplicity"
+			}
+		}
+	],
+	"abstractClass": true,
+	"superClass": null,
+	"associationEnds": [
+		{
+			"name": "parameterReferences"
+		},
+		{
+			"name": "urlParameter"
+		}
+	],
+	"parameterizedProperties": []
+}
