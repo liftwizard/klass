@@ -1,0 +1,196 @@
+{
+	"__typename": "klass.model.meta.domain.ServiceGroup",
+	"name": "PackageableElementResource",
+	"packageName": "klass.model.meta.domain",
+	"owningClass":
+	{
+		"name": "PackageableElement"
+	},
+	"urls": [
+		{
+			"url": "/meta/packageableElement/{name}",
+			"parameters": [
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "name",
+						"multiplicity": "1..1",
+						"primitiveType": "String"
+					}
+				}
+			],
+			"services": [
+				{
+					"verb": "GET",
+					"serviceMultiplicity": "one",
+					"projection":
+					{
+						"name": "PackageableElementProjection"
+					},
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.OperatorCriteria",
+						"operator": "==",
+						"sourceExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+							"klass":
+							{
+								"name": "PackageableElement"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
+								"name": "name"
+							}
+						},
+						"targetExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ParameterReference",
+							"parameter":
+							{
+								"name": "name"
+							}
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				},
+				{
+					"verb": "PUT",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.OperatorCriteria",
+						"operator": "==",
+						"sourceExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+							"klass":
+							{
+								"name": "PackageableElement"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
+								"name": "name"
+							}
+						},
+						"targetExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ParameterReference",
+							"parameter":
+							{
+								"name": "name"
+							}
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				},
+				{
+					"verb": "DELETE",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.OperatorCriteria",
+						"operator": "==",
+						"sourceExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+							"klass":
+							{
+								"name": "PackageableElement"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
+								"name": "name"
+							}
+						},
+						"targetExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ParameterReference",
+							"parameter":
+							{
+								"name": "name"
+							}
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
+			"url": "/meta/packageableElement",
+			"parameters": [],
+			"services": [
+				{
+					"verb": "GET",
+					"serviceMultiplicity": "many",
+					"projection":
+					{
+						"name": "PackageableElementProjection"
+					},
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AllCriteria"
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				},
+				{
+					"verb": "PUT",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AllCriteria"
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				},
+				{
+					"verb": "DELETE",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AllCriteria"
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		}
+	]
+}

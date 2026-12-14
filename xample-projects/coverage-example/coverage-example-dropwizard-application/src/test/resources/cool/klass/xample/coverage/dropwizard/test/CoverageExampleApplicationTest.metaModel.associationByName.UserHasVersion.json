@@ -1,0 +1,74 @@
+{
+	"name": "UserHasVersion",
+	"packageName": "cool.klass.xample.coverage",
+	"associationEnds": [
+		{
+			"name": "user",
+			"direction": "source",
+			"multiplicity": "1..1",
+			"resultType":
+			{
+				"name": "User"
+			},
+			"associationEndModifiers": [],
+			"orderBys": []
+		},
+		{
+			"name": "version",
+			"direction": "target",
+			"multiplicity": "1..1",
+			"resultType":
+			{
+				"name": "UserVersion"
+			},
+			"associationEndModifiers": [
+				{
+					"keyword": "owned"
+				},
+				{
+					"keyword": "version"
+				}
+			],
+			"orderBys": []
+		}
+	],
+	"criteria":
+	{
+		"__typename": "klass.model.meta.domain.OperatorCriteria",
+		"operator": "==",
+		"sourceExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+			"klass":
+			{
+				"name": "User"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "User"
+				},
+				"name": "userId"
+			}
+		},
+		"targetExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+			"klass":
+			{
+				"name": "UserVersion"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "UserVersion"
+				},
+				"name": "userId"
+			}
+		}
+	}
+}

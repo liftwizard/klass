@@ -1,0 +1,15 @@
+{
+	"__typename": "klass.model.meta.domain.Enumeration",
+	"name": "AssociationEndDirection",
+	"packageName": "klass.model.meta.domain",
+	"enumerationLiterals": [
+		{
+			"name": "SOURCE",
+			"prettyName": "source"
+		},
+		{
+			"name": "TARGET",
+			"prettyName": "target"
+		}
+	]
+}

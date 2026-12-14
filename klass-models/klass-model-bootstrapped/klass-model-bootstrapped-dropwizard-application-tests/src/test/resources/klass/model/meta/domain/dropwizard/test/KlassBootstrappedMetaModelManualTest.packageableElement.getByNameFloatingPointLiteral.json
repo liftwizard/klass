@@ -1,0 +1,27 @@
+{
+	"__typename": "klass.model.meta.domain.Klass",
+	"name": "FloatingPointLiteral",
+	"packageName": "klass.model.meta.domain",
+	"superInterfaces": [],
+	"classifierModifiers": [],
+	"dataTypeProperties": [
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "value",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"primitiveType": "Double",
+			"minValidation": null,
+			"maxValidation": null
+		}
+	],
+	"abstractClass": false,
+	"superClass":
+	{
+		"name": "ExpressionValue"
+	},
+	"associationEnds": [],
+	"parameterizedProperties": []
+}

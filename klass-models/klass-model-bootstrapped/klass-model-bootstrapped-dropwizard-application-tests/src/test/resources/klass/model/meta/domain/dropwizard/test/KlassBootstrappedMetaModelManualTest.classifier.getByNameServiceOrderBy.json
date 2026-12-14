@@ -1,0 +1,126 @@
+{
+	"__typename": "klass.model.meta.domain.Klass",
+	"name": "ServiceOrderBy",
+	"packageName": "klass.model.meta.domain",
+	"superInterfaces": [],
+	"classifierModifiers": [],
+	"dataTypeProperties": [
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "serviceGroupName",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation":
+			{
+				"number": 256
+			},
+			"propertyModifiers": [
+				{
+					"keyword": "key"
+				},
+				{
+					"keyword": "private"
+				}
+			],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "serviceUrlString",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation":
+			{
+				"number": 8192
+			},
+			"propertyModifiers": [
+				{
+					"keyword": "key"
+				},
+				{
+					"keyword": "private"
+				}
+			],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.EnumerationProperty",
+			"name": "serviceVerb",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "key"
+				},
+				{
+					"keyword": "private"
+				}
+			],
+			"enumeration":
+			{
+				"name": "Verb"
+			}
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "thisMemberReferencePathId",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "key"
+				},
+				{
+					"keyword": "private"
+				}
+			],
+			"primitiveType": "Long",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.EnumerationProperty",
+			"name": "orderByDirection",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [],
+			"enumeration":
+			{
+				"name": "OrderByDirection"
+			}
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "ordinal",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "private"
+				}
+			],
+			"primitiveType": "Integer",
+			"minValidation": null,
+			"maxValidation": null
+		}
+	],
+	"abstractClass": false,
+	"superClass": null,
+	"associationEnds": [
+		{
+			"name": "service"
+		},
+		{
+			"name": "thisMemberReferencePath"
+		}
+	],
+	"parameterizedProperties": []
+}
