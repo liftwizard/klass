@@ -41,3 +41,24 @@ projection SubProjection on Sub
         id: "Target ID",
     },
 }
+
+interface InterfaceWithTarget
+{
+    interfaceTarget: Target[0..1];
+}
+
+class SubWithInterface
+    extends Base
+    implements InterfaceWithTarget
+{
+    id: Long key;
+}
+
+projection SubWithInterfaceProjection on SubWithInterface
+{
+    id: "ID",
+    interfaceTarget:
+    {
+        id: "Target ID",
+    },
+}
