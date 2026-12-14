@@ -29,6 +29,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSig
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
@@ -37,13 +38,15 @@ import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.eclipse.collections.api.bag.ImmutableBag;
+import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
@@ -109,8 +112,8 @@ public abstract class AntlrClassifier
 
 	protected final MutableList<AntlrModifier> declaredModifiers = Lists.mutable.empty();
 	protected final MutableList<AntlrProperty> declaredProperties = Lists.mutable.empty();
-	// Members are properties where the ordinal comes from declaration order. Association ends are properties, but are not members.
-	protected final MutableList<AntlrProperty> declaredMembers = Lists.mutable.empty();
+	protected final MutableListMultimap<String, AntlrProperty> declaredPropertiesByName =
+		Multimaps.mutable.list.empty();
 	protected final MutableList<AntlrDataTypeProperty<?>> declaredDataTypeProperties = Lists.mutable.empty();
 	protected final MutableList<AntlrReferenceProperty<?>> declaredReferenceProperties = Lists.mutable.empty();
 	protected final MutableList<AntlrAssociationEndSignature> declaredAssociationEndSignatures = Lists.mutable.empty();
@@ -182,13 +185,17 @@ public abstract class AntlrClassifier
 		}
 		visited.add(this);
 
-		MutableSet<String> propertyNames = this.declaredProperties.collect(AntlrNamedElement::getName).toSet();
+		// TODO: Include parameterized properties in a classifier's properties.
+		ImmutableList<AntlrProperty> declaredProperties = this.declaredProperties
+			.reject(AntlrParameterizedProperty.class::isInstance)
+			.toImmutable();
+		MutableSet<String> propertyNames = declaredProperties.collect(AntlrNamedElement::getName).toSet();
 
 		ImmutableList<AntlrProperty> inheritedProperties = this.getInheritedProperties(visited).reject(
 			(inheritedProperty) -> propertyNames.contains(inheritedProperty.getName())
 		);
 
-		return this.declaredProperties.toImmutable().newWithAll(inheritedProperties);
+		return declaredProperties.newWithAll(inheritedProperties);
 	}
 
 	protected ImmutableList<AntlrProperty> getInheritedProperties(@Nonnull MutableList<AntlrClassifier> visited)
@@ -272,7 +279,7 @@ public abstract class AntlrClassifier
 	{
 		Objects.requireNonNull(antlrDataTypeProperty);
 		this.declaredProperties.add(antlrDataTypeProperty);
-		this.declaredMembers.add(antlrDataTypeProperty);
+		this.declaredPropertiesByName.put(antlrDataTypeProperty.getName(), antlrDataTypeProperty);
 		this.declaredDataTypeProperties.add(antlrDataTypeProperty);
 		this.declaredDataTypePropertiesByName.compute(antlrDataTypeProperty.getName(), (name, builder) ->
 			builder == null ? antlrDataTypeProperty : AntlrDataTypeProperty.AMBIGUOUS
@@ -297,7 +304,7 @@ public abstract class AntlrClassifier
 	{
 		Objects.requireNonNull(associationEndSignature);
 		this.declaredProperties.add(associationEndSignature);
-		this.declaredMembers.add(associationEndSignature);
+		this.declaredPropertiesByName.put(associationEndSignature.getName(), associationEndSignature);
 		this.declaredAssociationEndSignatures.add(associationEndSignature);
 		this.declaredAssociationEndSignaturesByName.compute(associationEndSignature.getName(), (name, builder) ->
 			builder == null ? associationEndSignature : AntlrAssociationEndSignature.AMBIGUOUS
@@ -410,14 +417,18 @@ public abstract class AntlrClassifier
 
 	private void reportDuplicatePropertyNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableBag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
-		for (AntlrProperty property : this.declaredProperties)
+		Bag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
+		// TODO: Report duplicate names and errors of parameterized properties here, instead of only their errors in AntlrClass.reportErrors.
+		ImmutableList<AntlrProperty> declaredProperties = this.declaredProperties
+			.reject(AntlrParameterizedProperty.class::isInstance)
+			.toImmutable();
+		for (AntlrProperty property : declaredProperties)
 		{
 			if (duplicatePropertyNames.contains(property.getName()))
 			{
 				// A duplicate generated by an in-place macro lives in another compilation unit grafted into the same parse tree, so show it alongside this one.
 				ParserRuleContext rootContext = AntlrUtils.getRootContext(property.getElementContext());
-				ImmutableList<AntlrProperty> duplicatesInGraftedCompilationUnits = this.declaredProperties
+				ImmutableList<AntlrProperty> duplicatesInGraftedCompilationUnits = declaredProperties
 					.asLazy()
 					.select((each) -> each.getName().equals(property.getName()))
 					.reject((each) -> each.getCompilationUnit().equals(property.getCompilationUnit()))
@@ -527,7 +538,7 @@ public abstract class AntlrClassifier
 
 	private void reportDuplicateAssociationEndSignatureNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableBag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
+		Bag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
 
 		for (AntlrAssociationEndSignature associationEndSignature : this.declaredAssociationEndSignatures)
 		{
@@ -734,11 +745,9 @@ public abstract class AntlrClassifier
 		);
 	}
 
-	protected ImmutableBag<String> getDuplicatePropertyNames()
+	protected Bag<String> getDuplicatePropertyNames()
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".getDuplicatePropertyNames() not implemented yet"
-		);
+		return this.declaredPropertiesByName.keyBag().selectByOccurrences((occurrences) -> occurrences > 1);
 	}
 
 	protected AntlrDataTypeProperty<?> getInterfaceDataTypePropertyByName(String name)
