@@ -25,13 +25,11 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
-import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionProjectionReferenceImpl.ProjectionProjectionReferenceBuilder;
@@ -168,12 +166,7 @@ public class AntlrProjectionProjectionReference
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		AntlrClassifier parentClassifier = this.antlrProjectionParent.getClassifier();
-		if (
-			parentClassifier == AntlrClass.NOT_FOUND ||
-			parentClassifier == AntlrClass.AMBIGUOUS ||
-			parentClassifier == AntlrClassifier.AMBIGUOUS ||
-			parentClassifier == AntlrClassifier.NOT_FOUND
-		)
+		if (parentClassifier.isError())
 		{
 			return;
 		}
@@ -184,18 +177,15 @@ public class AntlrProjectionProjectionReference
 			return;
 		}
 
-		if (this.referencedProjection == AntlrProjection.AMBIGUOUS)
+		if (this.referencedProjection.isAmbiguous())
 		{
 			return;
 		}
 
-		if (
-			this.referenceProperty == AntlrReferenceProperty.NOT_FOUND ||
-			this.referenceProperty == AntlrAssociationEnd.NOT_FOUND
-		)
+		if (this.referenceProperty.isNotFound())
 		{
 			AntlrDataTypeProperty<?> dataTypeProperty = parentClassifier.getDataTypePropertyByName(this.getName());
-			if (dataTypeProperty == AntlrEnumerationProperty.NOT_FOUND)
+			if (dataTypeProperty.isNotFound())
 			{
 				String message = String.format(
 					"Cannot find member '%s.%s'.",
@@ -226,7 +216,7 @@ public class AntlrProjectionProjectionReference
 			String message = String.format("Ambiguous: '%s'.", this);
 			compilerAnnotationHolder.add("ERR_PPR_AMB", message, this);
 		}
-		else if (this.referencedProjection == AntlrProjection.NOT_FOUND)
+		else if (this.referencedProjection.isNotFound())
 		{
 			String message = String.format(
 				"Not found: '%s'.",

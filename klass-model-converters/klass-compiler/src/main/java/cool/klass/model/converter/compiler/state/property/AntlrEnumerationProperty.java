@@ -165,7 +165,7 @@ public class AntlrEnumerationProperty
 
 	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.enumeration != AntlrEnumeration.NOT_FOUND)
+		if (!this.enumeration.isNotFound())
 		{
 			return;
 		}

@@ -176,12 +176,12 @@ public class AntlrAssociation
 		this.getSourceEnd().setOwningClass(targetType);
 		this.getTargetEnd().setOwningClass(sourceType);
 
-		if (sourceType != AntlrClass.NOT_FOUND && sourceType != AntlrClass.AMBIGUOUS)
+		if (!sourceType.isError())
 		{
 			sourceType.enterAssociationEnd(this.getTargetEnd());
 		}
 
-		if (targetType != AntlrClass.NOT_FOUND && targetType != AntlrClass.AMBIGUOUS)
+		if (!targetType.isError())
 		{
 			targetType.enterAssociationEnd(this.getSourceEnd());
 		}
@@ -326,10 +326,7 @@ public class AntlrAssociation
 			);
 		}
 
-		if (
-			this.getSourceEnd().getType() == AntlrClass.NOT_FOUND ||
-			this.getTargetEnd().getType() == AntlrClass.NOT_FOUND
-		)
+		if (this.getSourceEnd().getType().isNotFound() || this.getTargetEnd().getType().isNotFound())
 		{
 			this.getSourceEnd().reportTypeNotFound(compilerAnnotationHolder);
 			this.getTargetEnd().reportTypeNotFound(compilerAnnotationHolder);
@@ -337,10 +334,7 @@ public class AntlrAssociation
 			return;
 		}
 
-		if (
-			this.getSourceEnd().getType() == AntlrClass.AMBIGUOUS ||
-			this.getTargetEnd().getType() == AntlrClass.AMBIGUOUS
-		)
+		if (this.getSourceEnd().getType().isAmbiguous() || this.getTargetEnd().getType().isAmbiguous())
 		{
 			return;
 		}
@@ -398,12 +392,7 @@ public class AntlrAssociation
 
 		AntlrClass sourceType = this.getSourceEnd().getType();
 		AntlrClass targetType = this.getTargetEnd().getType();
-		if (
-			sourceType == AntlrClass.NOT_FOUND ||
-			sourceType == AntlrClass.AMBIGUOUS ||
-			targetType == AntlrClass.NOT_FOUND ||
-			targetType == AntlrClass.AMBIGUOUS
-		)
+		if (sourceType.isError() || targetType.isError())
 		{
 			return Optional.empty();
 		}

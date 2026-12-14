@@ -173,10 +173,7 @@ final class EquivalenceKeyExpressionValueVisitor
 		boolean isUnresolved =
 			property == AntlrDataTypeProperty.NOT_FOUND ||
 			property == AntlrDataTypeProperty.AMBIGUOUS ||
-			associationEnds.anySatisfy(
-				(associationEnd) ->
-					associationEnd == AntlrAssociationEnd.NOT_FOUND || associationEnd == AntlrAssociationEnd.AMBIGUOUS
-			);
+			associationEnds.anySatisfy(AntlrAssociationEnd::isError);
 		if (isUnresolved)
 		{
 			return Optional.empty();
