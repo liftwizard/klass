@@ -25,13 +25,9 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.TokenRange;
-import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
-import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
-import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
@@ -195,12 +191,7 @@ public class AntlrProjectionReferenceProperty
 		super.reportErrors(compilerAnnotationHolder);
 
 		AntlrClassifier parentClassifier = this.antlrProjectionParent.getClassifier();
-		if (
-			parentClassifier == AntlrClass.NOT_FOUND ||
-			parentClassifier == AntlrClass.AMBIGUOUS ||
-			parentClassifier == AntlrClassifier.AMBIGUOUS ||
-			parentClassifier == AntlrClassifier.NOT_FOUND
-		)
+		if (parentClassifier.isError())
 		{
 			return;
 		}
@@ -211,15 +202,11 @@ public class AntlrProjectionReferenceProperty
 			return;
 		}
 
-		if (
-			this.referenceProperty == AntlrReferenceProperty.NOT_FOUND ||
-			this.referenceProperty == AntlrAssociationEnd.NOT_FOUND ||
-			this.referenceProperty == AntlrReferenceProperty.NOT_FOUND
-		)
+		if (this.referenceProperty.isNotFound())
 		{
 			AntlrDataTypeProperty<?> dataTypeProperty = parentClassifier.getDataTypePropertyByName(this.getName());
 
-			if (dataTypeProperty == AntlrEnumerationProperty.NOT_FOUND)
+			if (dataTypeProperty.isNotFound())
 			{
 				String message = String.format(
 					"Cannot find member '%s.%s'.",
@@ -242,11 +229,7 @@ public class AntlrProjectionReferenceProperty
 			return;
 		}
 
-		if (
-			this.referenceProperty == AntlrReferenceProperty.AMBIGUOUS ||
-			this.referenceProperty == AntlrAssociationEnd.AMBIGUOUS ||
-			this.referenceProperty == AntlrAssociationEndSignature.AMBIGUOUS
-		)
+		if (this.referenceProperty.isAmbiguous())
 		{
 			return;
 		}

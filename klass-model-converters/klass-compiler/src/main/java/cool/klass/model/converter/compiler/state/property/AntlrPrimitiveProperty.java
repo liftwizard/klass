@@ -39,16 +39,6 @@ import org.eclipse.collections.api.list.ListIterable;
 public class AntlrPrimitiveProperty
 	extends AntlrDataTypeProperty<PrimitiveType>
 {
-	public static final AntlrPrimitiveProperty AMBIGUOUS = new AntlrPrimitiveProperty(
-		new PrimitivePropertyContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
-		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
-		AntlrClassifier.AMBIGUOUS,
-		false,
-		AntlrPrimitiveType.AMBIGUOUS
-	);
-
 	@Nonnull
 	private final AntlrPrimitiveType antlrPrimitiveType;
 
@@ -202,7 +192,7 @@ public class AntlrPrimitiveProperty
 
 		AntlrClass superClass = owningClass.getSuperClass().get();
 		AntlrDataTypeProperty<?> overriddenProperty = superClass.getDataTypePropertyByName(this.getName());
-		if (overriddenProperty == AntlrEnumerationProperty.NOT_FOUND)
+		if (overriddenProperty.isNotFound())
 		{
 			return;
 		}

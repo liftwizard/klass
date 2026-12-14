@@ -53,6 +53,21 @@ public interface IAntlrElement
 		);
 	}
 
+	default boolean isAmbiguous()
+	{
+		return this.getElementContext().getParent() == AntlrElement.AMBIGUOUS_PARENT;
+	}
+
+	default boolean isNotFound()
+	{
+		return this.getElementContext().getParent() == AntlrElement.NOT_FOUND_PARENT;
+	}
+
+	default boolean isError()
+	{
+		return this.isAmbiguous() || this.isNotFound();
+	}
+
 	@Nonnull
 	default ImmutableList<IAntlrElement> getSurroundingElements()
 	{

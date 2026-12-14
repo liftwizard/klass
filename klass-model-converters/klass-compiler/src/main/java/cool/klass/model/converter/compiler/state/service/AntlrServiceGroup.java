@@ -127,7 +127,7 @@ public class AntlrServiceGroup
 			url.reportErrors(compilerAnnotationHolder);
 		}
 
-		if (this.klass == AntlrClass.NOT_FOUND)
+		if (this.klass.isNotFound())
 		{
 			this.reportTypeNotFound(compilerAnnotationHolder);
 		}
@@ -141,7 +141,7 @@ public class AntlrServiceGroup
 
 	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.klass != AntlrClass.NOT_FOUND)
+		if (!this.klass.isNotFound())
 		{
 			return;
 		}

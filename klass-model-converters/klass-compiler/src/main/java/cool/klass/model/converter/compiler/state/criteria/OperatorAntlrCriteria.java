@@ -212,7 +212,7 @@ public class OperatorAntlrCriteria
 		}
 
 		AntlrClass typeWithForeignKeys = endWithForeignKeys.getOwningClassifier();
-		if (typeWithForeignKeys == AntlrClass.NOT_FOUND || typeWithForeignKeys == AntlrClass.AMBIGUOUS)
+		if (typeWithForeignKeys.isError())
 		{
 			return;
 		}
