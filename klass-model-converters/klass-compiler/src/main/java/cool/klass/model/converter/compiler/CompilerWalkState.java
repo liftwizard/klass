@@ -37,8 +37,11 @@ import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrPrimitiveProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
@@ -52,6 +55,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
@@ -60,6 +64,7 @@ import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageNameContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
@@ -103,6 +108,15 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrAssociationEndSignature associationEndSignature;
+
+	@Nullable
+	private AntlrDataTypeProperty<?> dataTypeProperty;
+
+	@Nullable
+	private AntlrPrimitiveProperty primitiveProperty;
+
+	@Nullable
+	private AntlrEnumerationProperty enumerationProperty;
 
 	@Nullable
 	private AntlrParameterizedProperty parameterizedProperty;
@@ -206,6 +220,24 @@ public class CompilerWalkState
 	public AntlrAssociationEnd getAssociationEnd()
 	{
 		return this.associationEnd;
+	}
+
+	@Nullable
+	public AntlrDataTypeProperty<?> getDataTypeProperty()
+	{
+		return this.dataTypeProperty;
+	}
+
+	@Nullable
+	public AntlrPrimitiveProperty getPrimitiveProperty()
+	{
+		return this.primitiveProperty;
+	}
+
+	@Nullable
+	public AntlrEnumerationProperty getEnumerationProperty()
+	{
+		return this.enumerationProperty;
 	}
 
 	@Nullable
@@ -355,6 +387,18 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.dataTypeProperty != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.primitiveProperty != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.enumerationProperty != null)
+		{
+			throw new AssertionError();
+		}
 		if (this.parameterizedProperty != null)
 		{
 			throw new AssertionError();
@@ -456,6 +500,18 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.associationEndSignature != other.associationEndSignature)
+		{
+			throw new AssertionError();
+		}
+		if (this.dataTypeProperty != other.dataTypeProperty)
+		{
+			throw new AssertionError();
+		}
+		if (this.primitiveProperty != other.primitiveProperty)
+		{
+			throw new AssertionError();
+		}
+		if (this.enumerationProperty != other.enumerationProperty)
 		{
 			throw new AssertionError();
 		}
@@ -799,6 +855,56 @@ public class CompilerWalkState
 		public void enterClassMember(ClassMemberContext ctx)
 		{
 			CompilerWalkState.this.numClassifierMembers++;
+		}
+
+		@Override
+		public void enterPrimitiveProperty(@Nonnull PrimitivePropertyContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.dataTypeProperty);
+			CompilerWalkState.assertNull(CompilerWalkState.this.primitiveProperty);
+
+			if (CompilerWalkState.this.classifier == null)
+			{
+				return;
+			}
+
+			var primitivePropertyByContext =
+				(AntlrPrimitiveProperty) CompilerWalkState.this.classifier.getDeclaredDataTypePropertyByContext(ctx);
+
+			CompilerWalkState.this.dataTypeProperty = primitivePropertyByContext;
+			CompilerWalkState.this.primitiveProperty = primitivePropertyByContext;
+		}
+
+		@Override
+		public void exitPrimitiveProperty(@Nonnull PrimitivePropertyContext ctx)
+		{
+			CompilerWalkState.this.dataTypeProperty = null;
+			CompilerWalkState.this.primitiveProperty = null;
+		}
+
+		@Override
+		public void enterEnumerationProperty(@Nonnull EnumerationPropertyContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.dataTypeProperty);
+			CompilerWalkState.assertNull(CompilerWalkState.this.enumerationProperty);
+
+			if (CompilerWalkState.this.classifier == null)
+			{
+				return;
+			}
+
+			var enumerationPropertyByContext =
+				(AntlrEnumerationProperty) CompilerWalkState.this.classifier.getDeclaredDataTypePropertyByContext(ctx);
+
+			CompilerWalkState.this.dataTypeProperty = enumerationPropertyByContext;
+			CompilerWalkState.this.enumerationProperty = enumerationPropertyByContext;
+		}
+
+		@Override
+		public void exitEnumerationProperty(@Nonnull EnumerationPropertyContext ctx)
+		{
+			CompilerWalkState.this.dataTypeProperty = null;
+			CompilerWalkState.this.enumerationProperty = null;
 		}
 
 		@Override
