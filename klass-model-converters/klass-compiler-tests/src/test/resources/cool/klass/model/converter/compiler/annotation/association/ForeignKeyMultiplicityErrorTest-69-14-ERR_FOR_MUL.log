@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_FOR_MUL[m ════════════════════════════════════════
+[33mWarning: Association end 'DummyAndFilteredSource.activeTarget' has multiplicity [0..1] so foreign key 'DummyAndFilteredSource.targetId' ought to be optional.[m
+
+At (ForeignKeyMultiplicityErrorTest.klass:69:15)
+
+[39m 1║ [35mpackage [39mdummy
+[39m66║ [35mclass [39mDummyAndFilteredSource
+[39m67║ [36m{
+[39m69║     [39mtargetId[36m: [35mLong [32mprivate[36m;
+[39m  ║ [33m              ^^^^
+[39m70║ [36m}
+[m
+[36mLocation:  [mForeignKeyMultiplicityErrorTest.klass:69:15[m
+[36mFile:      [mForeignKeyMultiplicityErrorTest.klass[m
+[36mLine:      [m69[m
+[36mCharacter: [m15
+═════════════════════════════════════════════════════════════════════════════════════════════
