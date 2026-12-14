@@ -1,0 +1,3 @@
+(DataTypePropertyModifierIdentifier.klass:6) Unrecognized DataTypeProperty modifier: unknown DataTypePropertyModifierIdentifier.klass[6:24]
+    id: Long key;
+    name: String unknown;

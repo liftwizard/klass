@@ -1,0 +1,3 @@
+(ValidationMissingLength.klass:6) missing IntegerLiteral at ')' ValidationMissingLength.klass[6:31]
+    id: Long key;
+    name: String key maxLength();

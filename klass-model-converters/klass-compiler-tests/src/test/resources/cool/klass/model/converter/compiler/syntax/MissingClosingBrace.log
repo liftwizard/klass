@@ -1,0 +1,2 @@
+(MissingClosingBrace.klass:6) missing '}' at '<EOF>' MissingClosingBrace.klass[6:0]
+    id: Long key;

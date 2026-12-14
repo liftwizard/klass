@@ -1,0 +1,3 @@
+(EnumerationPropertyModifierKeyword.klass:6) Unrecognized DataTypeProperty modifier: owned EnumerationPropertyModifierKeyword.klass[6:24]
+    id: Long key;
+    status: Status owned;

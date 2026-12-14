@@ -1,0 +1,4 @@
+class Example
+{
+    id: Long key;
+}

@@ -1,0 +1,3 @@
+(AssociationEndStrayDot.klass:5) no viable alternative at input 'example: Example[1..1].' AssociationEndStrayDot.klass[5:26]
+{
+    example: Example[1..1].;

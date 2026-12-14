@@ -1,0 +1,3 @@
+(MissingParameterType.klass:6) Missing type after parameter declaration. MissingParameterType.klass[6:16]
+    id: Long key;
+    others(limit): Other[0..*]

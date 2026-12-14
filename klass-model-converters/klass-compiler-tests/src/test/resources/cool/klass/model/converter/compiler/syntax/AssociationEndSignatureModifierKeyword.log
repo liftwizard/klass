@@ -1,0 +1,3 @@
+(AssociationEndSignatureModifierKeyword.klass:6) Unrecognized AssociationEnd modifier: key AssociationEndSignatureModifierKeyword.klass[6:26]
+    id: Long key;
+    other: Other[0..1] key;

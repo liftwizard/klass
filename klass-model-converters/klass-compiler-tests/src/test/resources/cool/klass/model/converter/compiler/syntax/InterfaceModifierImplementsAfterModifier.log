@@ -1,0 +1,3 @@
+(InterfaceModifierImplementsAfterModifier.klass:5) Unrecognized Classifier modifier: implements InterfaceModifierImplementsAfterModifier.klass[5:15]
+    systemTemporal
+    implements Named

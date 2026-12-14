@@ -1,0 +1,2 @@
+(ValidationUnclosedAtEndOfFile.klass:7) mismatched input '<EOF>' expecting ')' ValidationUnclosedAtEndOfFile.klass[7:0]
+    name: String key maxLength(64
