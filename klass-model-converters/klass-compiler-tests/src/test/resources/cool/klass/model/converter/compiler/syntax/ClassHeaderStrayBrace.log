@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
-[31mError: no viable alternative at input 'abstract\n    extends Parent\n    implements Named}'[m
+[31mError: missing '{' at '}'[m
 
 At (ClassHeaderStrayBrace.klass:6:21)
 
