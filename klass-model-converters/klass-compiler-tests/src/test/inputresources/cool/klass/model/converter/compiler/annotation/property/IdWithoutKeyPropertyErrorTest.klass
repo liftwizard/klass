@@ -1,18 +1,18 @@
 package example
 
-class StringId
+class IdKeyOK
 {
-    stringId: String id;
-}
-
-class IntegerId
-{
-    integerId: Integer id;
+    idKey: Long id key;
 }
 
 class LongId
 {
     longId: Long id;
+}
+
+class OptionalId
+{
+    optionalId: Long? id;
 }
 
 class OptionalKey
