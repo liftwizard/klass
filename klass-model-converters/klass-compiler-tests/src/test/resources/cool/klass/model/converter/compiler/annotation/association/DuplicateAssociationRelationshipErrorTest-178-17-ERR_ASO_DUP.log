@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
+[31mError: Association 'UnresolvedSourceHasTarget' joins 'UnresolvedSource' and 'Target' with the same relationship as association 'UnresolvedSourceHasOtherTarget'.[m
+
+At (DuplicateAssociationRelationshipErrorTest.klass:178:18)
+
+[39m  1║ [35mpackage [39mdummy
+[39m173║ [35massociation [39mUnresolvedSourceHasTarget
+[39m174║ [36m{
+[39m178║     [35mrelationship [32mthis[36m.[39mmissingTargetId [35m== [39mTarget[36m.[39mid
+[39m   ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m179║ [36m}
+[m
+[36mLocation:  [mDuplicateAssociationRelationshipErrorTest.klass:178:18[m
+[36mFile:      [mDuplicateAssociationRelationshipErrorTest.klass[m
+[36mLine:      [m178[m
+[36mCharacter: [m18
+═════════════════════════════════════════════════════════════════════════════════════════════

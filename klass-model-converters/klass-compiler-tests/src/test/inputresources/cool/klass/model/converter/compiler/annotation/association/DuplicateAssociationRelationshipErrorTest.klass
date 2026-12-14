@@ -164,3 +164,24 @@ association TripleSourceHasOtherTarget
 
     relationship this.firstTargetId == TripleTarget.firstId && this.secondTargetId == TripleTarget.secondId && this.otherThirdTargetId == TripleTarget.thirdId
 }
+
+class UnresolvedSource
+{
+    id: Long key;
+}
+
+association UnresolvedSourceHasTarget
+{
+    unresolvedSources: UnresolvedSource[0..*];
+    unresolvedTarget : Target[0..1];
+
+    relationship this.missingTargetId == Target.id
+}
+
+association UnresolvedSourceHasOtherTarget
+{
+    otherUnresolvedSources: UnresolvedSource[0..*];
+    otherUnresolvedTarget : Target[0..1];
+
+    relationship this.otherMissingTargetId == Target.id
+}
