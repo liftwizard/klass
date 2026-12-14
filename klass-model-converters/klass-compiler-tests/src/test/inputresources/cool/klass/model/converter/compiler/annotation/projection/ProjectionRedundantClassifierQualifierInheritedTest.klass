@@ -97,3 +97,23 @@ projection InterfaceWithTwoInterfacesProjection on InterfaceWithTwoInterfaces
         id: "Target ID",
     },
 }
+
+interface InterfaceWithSignature
+{
+    signatureTarget: Target[0..1];
+}
+
+class ClassWithoutSuperClass
+    implements InterfaceWithSignature
+{
+    id: Long key;
+}
+
+projection ClassWithoutSuperClassProjection on ClassWithoutSuperClass
+{
+    id: "ID",
+    signatureTarget:
+    {
+        id: "Target ID",
+    },
+}
