@@ -295,7 +295,7 @@ public class AntlrService
 		ServiceProjectionDispatchContext elementContext = projectionDispatch.getElementContext();
 
 		compilerAnnotationHolder.add(
-			"ERR_PUT_PRJ",
+			"ERR_VRB_PRJ",
 			String.format("%s services must not have a projection.", this.verb.getVerb().name()),
 			projectionDispatch,
 			elementContext
