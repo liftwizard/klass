@@ -62,3 +62,38 @@ projection SubWithInterfaceProjection on SubWithInterface
         id: "Target ID",
     },
 }
+
+interface InterfaceWithoutTarget
+{
+    id: Long key;
+}
+
+class ClassWithTwoInterfaces
+    implements InterfaceWithoutTarget, InterfaceWithTarget
+{
+    id: Long key;
+}
+
+projection ClassWithTwoInterfacesProjection on ClassWithTwoInterfaces
+{
+    id: "ID",
+    interfaceTarget:
+    {
+        id: "Target ID",
+    },
+}
+
+interface InterfaceWithTwoInterfaces
+    implements InterfaceWithoutTarget, InterfaceWithTarget
+{
+    id: Long key;
+}
+
+projection InterfaceWithTwoInterfacesProjection on InterfaceWithTwoInterfaces
+{
+    id: "ID",
+    interfaceTarget:
+    {
+        id: "Target ID",
+    },
+}
