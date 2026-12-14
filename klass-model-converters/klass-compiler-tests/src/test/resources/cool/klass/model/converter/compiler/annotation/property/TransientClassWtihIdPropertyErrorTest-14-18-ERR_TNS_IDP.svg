@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="366.6" viewBox="0 0 574 282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_TNS_IDP at TransientClassWtihIdPropertyErrorTest.klass:14:19</title>
+<desc>Transient class 'ConcreteSubClass' may not have id properties.</desc>
+<rect width="574" height="282" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_TNS_IDP</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="414" fill="#ff7b72">Error: Transient class 'ConcreteSubClass' may not have id properties.</tspan></text>
+<text y="60"><tspan x="8" textLength="324">At (TransientClassWtihIdPropertyErrorTest.klass:14:19)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="42">example</tspan></text>
+<text y="102"><tspan x="8" textLength="18">10║</tspan><tspan x="32" textLength="30" fill="#bc8cff">class</tspan><tspan x="68" textLength="96">ConcreteSubClass</tspan></text>
+<text y="116"><tspan x="8" textLength="18">11║</tspan><tspan x="56" textLength="42" fill="#bc8cff">extends</tspan><tspan x="104" textLength="108">AbstractSuperClass</tspan></text>
+<text y="130"><tspan x="8" textLength="18">12║</tspan><tspan x="56" textLength="54" fill="#3fb950">transient</tspan></text>
+<text y="144"><tspan x="8" textLength="18">13║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="158"><tspan x="8" textLength="18">14║</tspan><tspan x="56" textLength="18">key</tspan><tspan x="74" fill="#39c5cf">:</tspan><tspan x="86" textLength="24" fill="#bc8cff">Long</tspan><tspan x="116" textLength="36" fill="#3fb950">key id</tspan><tspan x="152" fill="#39c5cf">;</tspan></text>
+<text y="172"><tspan x="20">║</tspan><tspan x="140" textLength="12" fill="#ff7b72">^^</tspan></text>
+<path d="M140 161q1.5 2 3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="186"><tspan x="8" textLength="18">15║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="214"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="294">TransientClassWtihIdPropertyErrorTest.klass:14:19</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="258">TransientClassWtihIdPropertyErrorTest.klass</tspan></text>
+<text y="242"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">14</tspan></text>
+<text y="256"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">19</tspan></text>
+<text y="270"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

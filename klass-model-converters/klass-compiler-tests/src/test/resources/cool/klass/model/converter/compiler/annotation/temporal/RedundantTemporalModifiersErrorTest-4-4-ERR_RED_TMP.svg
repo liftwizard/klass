@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="421.2" viewBox="0 0 574 324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_RED_TMP at RedundantTemporalModifiersErrorTest.klass:4:5</title>
+<desc>Class 'ClassWithRedundantTemporalModifiers' has redundant temporal modifiers. The 'bitemporal' modifier is redundant with 'systemTemporal' and 'validTemporal'.</desc>
+<rect width="574" height="324" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_RED_TMP</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="528" fill="#ff7b72">Error: Class 'ClassWithRedundantTemporalModifiers' has redundant temporal modifiers. The</tspan></text>
+<text y="46"><tspan x="8" textLength="462" fill="#ff7b72">'bitemporal' modifier is redundant with 'systemTemporal' and 'validTemporal'.</tspan></text>
+<text y="74"><tspan x="8" textLength="300">At (RedundantTemporalModifiersErrorTest.klass:4:5)</tspan></text>
+<text y="102"><tspan x="8" textLength="12">1║</tspan><tspan x="26" textLength="42" fill="#bc8cff">package</tspan><tspan x="74" textLength="24">cool</tspan><tspan x="98" fill="#39c5cf">.</tspan><tspan x="104" textLength="30">klass</tspan><tspan x="134" fill="#39c5cf">.</tspan><tspan x="140" textLength="30">model</tspan><tspan x="170" fill="#39c5cf">.</tspan><tspan x="176" textLength="54">converter</tspan><tspan x="230" fill="#39c5cf">.</tspan><tspan x="236" textLength="48">compiler</tspan><tspan x="284" fill="#39c5cf">.</tspan><tspan x="290" textLength="60">annotation</tspan><tspan x="350" fill="#39c5cf">.</tspan><tspan x="356" textLength="48">temporal</tspan></text>
+<text y="116"><tspan x="8" textLength="12">3║</tspan><tspan x="26" textLength="30" fill="#bc8cff">class</tspan><tspan x="62" textLength="210">ClassWithRedundantTemporalModifiers</tspan></text>
+<text y="130"><tspan x="8" textLength="12">4║</tspan><tspan x="50" textLength="84" fill="#3fb950">systemTemporal</tspan></text>
+<text y="144"><tspan x="14">║</tspan><tspan x="50" textLength="84" fill="#ff7b72">^^^^^^^^^^^^^^</tspan></text>
+<path d="M50 133q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="158"><tspan x="8" textLength="12">5║</tspan><tspan x="50" textLength="78" fill="#3fb950">validTemporal</tspan></text>
+<text y="172"><tspan x="14">║</tspan><tspan x="50" textLength="78" fill="#ff7b72">^^^^^^^^^^^^^</tspan></text>
+<path d="M50 161q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="186"><tspan x="8" textLength="12">6║</tspan><tspan x="50" textLength="60" fill="#3fb950">bitemporal</tspan></text>
+<text y="200"><tspan x="14">║</tspan><tspan x="50" textLength="60" fill="#ff7b72">^^^^^^^^^^</tspan></text>
+<path d="M50 189q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="214"><tspan x="8" textLength="12">7║</tspan><tspan x="26" fill="#39c5cf">{</tspan></text>
+<text y="228"><tspan x="8" textLength="12">9║</tspan><tspan x="26" fill="#39c5cf">}</tspan></text>
+<text y="256"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="270">RedundantTemporalModifiersErrorTest.klass:4:5</tspan></text>
+<text y="270"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="246">RedundantTemporalModifiersErrorTest.klass</tspan></text>
+<text y="284"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74">4</tspan></text>
+<text y="298"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">5</tspan></text>
+<text y="312"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

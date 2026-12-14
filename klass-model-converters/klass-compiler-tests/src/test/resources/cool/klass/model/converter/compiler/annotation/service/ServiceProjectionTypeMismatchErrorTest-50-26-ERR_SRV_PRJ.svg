@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="421.2" viewBox="0 0 574 324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_SRV_PRJ at ServiceProjectionTypeMismatchErrorTest.klass:50:27</title>
+<desc>Expected projection referencing 'AbstractSuperclass' but projection 'ConcreteSubclassProjection' references 'ConcreteSubclass'.</desc>
+<rect width="574" height="324" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_SRV_PRJ</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="444" fill="#ff7b72">Error: Expected projection referencing 'AbstractSuperclass' but projection</tspan></text>
+<text y="46"><tspan x="8" textLength="354" fill="#ff7b72">'ConcreteSubclassProjection' references 'ConcreteSubclass'.</tspan></text>
+<text y="74"><tspan x="8" textLength="330">At (ServiceProjectionTypeMismatchErrorTest.klass:50:27)</tspan></text>
+<text y="102"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="18">com</tspan><tspan x="98" fill="#39c5cf">.</tspan><tspan x="104" textLength="36">errors</tspan></text>
+<text y="116"><tspan x="8" textLength="18">44║</tspan><tspan x="32" textLength="42" fill="#bc8cff">service</tspan><tspan x="80" textLength="156">AbstractSuperclassResource</tspan><tspan x="242" textLength="12" fill="#bc8cff">on</tspan><tspan x="260" textLength="108">AbstractSuperclass</tspan></text>
+<text y="130"><tspan x="8" textLength="18">45║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="144"><tspan x="8" textLength="18">46║</tspan><tspan x="56" fill="#39c5cf">/</tspan><tspan x="62" textLength="60">superclass</tspan></text>
+<text y="158"><tspan x="8" textLength="18">47║</tspan><tspan x="80" textLength="18" fill="#3fb950">GET</tspan></text>
+<text y="172"><tspan x="8" textLength="18">48║</tspan><tspan x="80" fill="#39c5cf">{</tspan></text>
+<text y="186"><tspan x="8" textLength="18">50║</tspan><tspan x="104" textLength="60" fill="#bc8cff">projection</tspan><tspan x="176" fill="#39c5cf">:</tspan><tspan x="188" textLength="156">ConcreteSubclassProjection</tspan><tspan x="344" fill="#39c5cf">;</tspan></text>
+<text y="200"><tspan x="20">║</tspan><tspan x="188" textLength="156" fill="#ff7b72">^^^^^^^^^^^^^^^^^^^^^^^^^^</tspan></text>
+<path d="M188 189q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="214"><tspan x="8" textLength="18">51║</tspan><tspan x="80" fill="#39c5cf">}</tspan></text>
+<text y="228"><tspan x="8" textLength="18">52║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="256"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="300">ServiceProjectionTypeMismatchErrorTest.klass:50:27</tspan></text>
+<text y="270"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="264">ServiceProjectionTypeMismatchErrorTest.klass</tspan></text>
+<text y="284"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">50</tspan></text>
+<text y="298"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">27</tspan></text>
+<text y="312"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

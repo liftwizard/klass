@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="257.4" viewBox="0 0 574 198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_NME_PAT at InvalidNamesErrorTest.klass:1:9</title>
+<desc>Name must match pattern ^[a-z]+(\.[a-z][a-z0-9]*)*$ but was 'BADPACKAGE'.</desc>
+<rect width="574" height="198" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_NME_PAT</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="480" fill="#ff7b72">Error: Name must match pattern ^[a-z]+(\.[a-z][a-z0-9]*)*$ but was 'BADPACKAGE'.</tspan></text>
+<text y="60"><tspan x="8" textLength="216">At (InvalidNamesErrorTest.klass:1:9)</tspan></text>
+<text y="88"><tspan x="8" textLength="12">1║</tspan><tspan x="26" textLength="42" fill="#bc8cff">package</tspan><tspan x="74" textLength="60">BADPACKAGE</tspan></text>
+<text y="102"><tspan x="14">║</tspan><tspan x="74" textLength="60" fill="#ff7b72">^^^^^^^^^^</tspan></text>
+<path d="M74 91q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="130"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="186">InvalidNamesErrorTest.klass:1:9</tspan></text>
+<text y="144"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="162">InvalidNamesErrorTest.klass</tspan></text>
+<text y="158"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74">1</tspan></text>
+<text y="172"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">9</tspan></text>
+<text y="186"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

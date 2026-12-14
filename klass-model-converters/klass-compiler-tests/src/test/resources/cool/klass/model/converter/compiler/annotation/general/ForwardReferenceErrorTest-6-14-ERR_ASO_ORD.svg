@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="793" height="366.6" viewBox="0 0 610 282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_ASO_ORD at ForwardReferenceErrorTest.klass:6:15</title>
+<desc>Association end 'ClassWithEnumerationProperty.children' is declared on line 6 and has a forward reference to type 'ClassWithEnumerationProperty' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 27.</desc>
+<rect width="610" height="282" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_ASO_ORD</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="564" fill="#ff7b72">Error: Association end 'ClassWithEnumerationProperty.children' is declared on line 6 and has a</tspan></text>
+<text y="46"><tspan x="8" textLength="594" fill="#ff7b72">forward reference to type 'ClassWithEnumerationProperty' which is declared later in the source file</tspan></text>
+<text y="60"><tspan x="8" textLength="270" fill="#ff7b72">'ForwardReferenceErrorTest.klass' on line 27.</tspan></text>
+<text y="88"><tspan x="8" textLength="246">At (ForwardReferenceErrorTest.klass:6:15)</tspan></text>
+<text y="116"><tspan x="8" textLength="12">1║</tspan><tspan x="26" textLength="42" fill="#bc8cff">package</tspan><tspan x="74" textLength="30">dummy</tspan></text>
+<text y="130"><tspan x="8" textLength="12">3║</tspan><tspan x="26" textLength="66" fill="#bc8cff">association</tspan><tspan x="98" textLength="192">AssociationWithForwardReferences</tspan></text>
+<text y="144"><tspan x="8" textLength="12">4║</tspan><tspan x="26" fill="#39c5cf">{</tspan></text>
+<text y="158"><tspan x="8" textLength="12">6║</tspan><tspan x="50" textLength="48">children</tspan><tspan x="98" fill="#39c5cf">:</tspan><tspan x="110" textLength="168">ClassWithEnumerationProperty</tspan><tspan x="278" fill="#39c5cf">[</tspan><tspan x="284" fill="#58a6ff">0</tspan><tspan x="290" textLength="12" fill="#39c5cf">..</tspan><tspan x="302" fill="#58a6ff">*</tspan><tspan x="308" textLength="12" fill="#39c5cf">];</tspan></text>
+<text y="172"><tspan x="14">║</tspan><tspan x="110" textLength="168" fill="#ff7b72">^^^^^^^^^^^^^^^^^^^^^^^^^^^^</tspan></text>
+<path d="M110 161q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="186"><tspan x="8" textLength="12">9║</tspan><tspan x="26" fill="#39c5cf">}</tspan></text>
+<text y="214"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="216">ForwardReferenceErrorTest.klass:6:15</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="186">ForwardReferenceErrorTest.klass</tspan></text>
+<text y="242"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74">6</tspan></text>
+<text y="256"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">15</tspan></text>
+<text y="270"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

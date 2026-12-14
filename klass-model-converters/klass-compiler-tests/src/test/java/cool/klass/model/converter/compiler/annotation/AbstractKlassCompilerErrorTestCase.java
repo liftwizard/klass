@@ -82,6 +82,11 @@ public abstract class AbstractKlassCompilerErrorTestCase
 			compilationResult.tokenCategories(),
 			false
 		);
+		var svgRenderer = new CompilerAnnotationSvgRenderer(
+			ColorSchemeProvider.getByName("dark"),
+			compilationResult.tokenCategories(),
+			AnsiPalette.GITHUB_DARK
+		);
 		MutableList<String> expectedLogFileNames = Lists.mutable.empty();
 
 		for (CompilerAnnotation compilerAnnotation : compilerAnnotations)
@@ -96,6 +101,10 @@ public abstract class AbstractKlassCompilerErrorTestCase
 			expectedLogFileNames.add(annotationSourceName);
 
 			this.fileMatchExtension.assertFileContents(annotationSourceName, renderer.render(compilerAnnotation));
+
+			// The same annotation as an image, which sites that do not interpret ANSI escape codes can show.
+			String annotationImageName = annotationSourceName.replaceFirst("\\.log$", ".svg");
+			this.fileMatchExtension.assertFileContents(annotationImageName, svgRenderer.render(compilerAnnotation));
 		}
 
 		ImmutableListMultimap<Object, CompilerAnnotation> annotationsByKey = compilerAnnotations.groupBy(

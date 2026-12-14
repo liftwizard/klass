@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="793" height="366.6" viewBox="0 0 610 282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_ASO_OWN at DoubleVersionAssociationErrorTest.klass:19:41</title>
+<desc>Both association ends are owned in 'DoubleVersionAssociation'. At most one end may be owned.</desc>
+<rect width="610" height="282" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_ASO_OWN</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="594" fill="#ff7b72">Error: Both association ends are owned in 'DoubleVersionAssociation'. At most one end may be owned.</tspan></text>
+<text y="60"><tspan x="8" textLength="300">At (DoubleVersionAssociationErrorTest.klass:19:41)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="30">dummy</tspan></text>
+<text y="102"><tspan x="8" textLength="18">17║</tspan><tspan x="32" textLength="66" fill="#bc8cff">association</tspan><tspan x="104" textLength="144">DoubleVersionAssociation</tspan></text>
+<text y="116"><tspan x="8" textLength="18">18║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="130"><tspan x="8" textLength="18">19║</tspan><tspan x="56" textLength="36">source</tspan><tspan x="92" fill="#39c5cf">:</tspan><tspan x="104" textLength="78">ExampleSource</tspan><tspan x="182" fill="#39c5cf">[</tspan><tspan x="188" fill="#58a6ff">1</tspan><tspan x="194" textLength="12" fill="#39c5cf">..</tspan><tspan x="206" fill="#58a6ff">1</tspan><tspan x="212" fill="#39c5cf">]</tspan><tspan x="224" textLength="78" fill="#3fb950">version owned</tspan><tspan x="302" fill="#39c5cf">;</tspan></text>
+<text y="144"><tspan x="20">║</tspan><tspan x="272" textLength="30" fill="#ff7b72">^^^^^</tspan></text>
+<path d="M272 133q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="158"><tspan x="8" textLength="18">20║</tspan><tspan x="56" textLength="36">target</tspan><tspan x="92" fill="#39c5cf">:</tspan><tspan x="104" textLength="78">ExampleTarget</tspan><tspan x="182" fill="#39c5cf">[</tspan><tspan x="188" fill="#58a6ff">1</tspan><tspan x="194" textLength="12" fill="#39c5cf">..</tspan><tspan x="206" fill="#58a6ff">1</tspan><tspan x="212" fill="#39c5cf">]</tspan><tspan x="224" textLength="78" fill="#3fb950">version owned</tspan><tspan x="302" fill="#39c5cf">;</tspan></text>
+<text y="172"><tspan x="20">║</tspan><tspan x="272" textLength="30" fill="#ff7b72">^^^^^</tspan></text>
+<path d="M272 161q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="186"><tspan x="8" textLength="18">23║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="214"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="270">DoubleVersionAssociationErrorTest.klass:19:41</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="234">DoubleVersionAssociationErrorTest.klass</tspan></text>
+<text y="242"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">19</tspan></text>
+<text y="256"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">41</tspan></text>
+<text y="270"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

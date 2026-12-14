@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="330.2" viewBox="0 0 574 254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_DUP_PAR at DuplicateNamesErrorTest.klass:55:27</title>
+<desc>Duplicate parameter: 'duplicate'.</desc>
+<rect width="574" height="254" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_DUP_PAR</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="240" fill="#ff7b72">Error: Duplicate parameter: 'duplicate'.</tspan></text>
+<text y="60"><tspan x="8" textLength="240">At (DuplicateNamesErrorTest.klass:55:27)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="30">dummy</tspan></text>
+<text y="102"><tspan x="8" textLength="18">53║</tspan><tspan x="32" textLength="42" fill="#bc8cff">service</tspan><tspan x="80" textLength="192">DuplicateTopLevelElementResource</tspan><tspan x="278" textLength="12" fill="#bc8cff">on</tspan><tspan x="296" textLength="144">DuplicateTopLevelElement</tspan></text>
+<text y="116"><tspan x="8" textLength="18">54║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="130"><tspan x="8" textLength="18">55║</tspan><tspan x="56" fill="#39c5cf">/</tspan><tspan x="62" textLength="54">duplicate</tspan><tspan x="116" fill="#39c5cf">/</tspan><tspan x="122" textLength="54">duplicate</tspan><tspan x="176" textLength="12" fill="#39c5cf">/{</tspan><tspan x="188" textLength="54">duplicate</tspan><tspan x="242" fill="#39c5cf">:</tspan><tspan x="254" textLength="36" fill="#bc8cff">String</tspan><tspan x="290" fill="#39c5cf">[</tspan><tspan x="296" fill="#58a6ff">1</tspan><tspan x="302" textLength="12" fill="#39c5cf">..</tspan><tspan x="314" fill="#58a6ff">1</tspan><tspan x="320" textLength="24" fill="#39c5cf">]}/{</tspan><tspan x="344" textLength="54">duplicate</tspan><tspan x="398" fill="#39c5cf">:</tspan><tspan x="410" textLength="36" fill="#bc8cff">String</tspan><tspan x="446" fill="#39c5cf">[</tspan><tspan x="452" fill="#58a6ff">1</tspan><tspan x="458" textLength="12" fill="#39c5cf">..</tspan><tspan x="470" fill="#58a6ff">1</tspan><tspan x="476" textLength="12" fill="#39c5cf">]}</tspan></text>
+<text y="144"><tspan x="20">║</tspan><tspan x="188" textLength="54" fill="#ff7b72">^^^^^^^^^</tspan></text>
+<path d="M188 133q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="158"><tspan x="8" textLength="18">66║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="186"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="210">DuplicateNamesErrorTest.klass:55:27</tspan></text>
+<text y="200"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="174">DuplicateNamesErrorTest.klass</tspan></text>
+<text y="214"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">55</tspan></text>
+<text y="228"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">27</tspan></text>
+<text y="242"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

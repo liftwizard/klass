@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="403" viewBox="0 0 574 310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_USR_LIT at UserLiteralWithoutUserTest.klass:19:47</title>
+<desc>'user' literal requires one 'user' class in the domain model.</desc>
+<rect width="574" height="310" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_USR_LIT</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="408" fill="#ff7b72">Error: 'user' literal requires one 'user' class in the domain model.</tspan></text>
+<text y="60"><tspan x="8" textLength="258">At (UserLiteralWithoutUserTest.klass:19:47)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="18">com</tspan><tspan x="98" fill="#39c5cf">.</tspan><tspan x="104" textLength="78">stackoverflow</tspan></text>
+<text y="102"><tspan x="8" textLength="18">12║</tspan><tspan x="32" textLength="42" fill="#bc8cff">service</tspan><tspan x="80" textLength="96">QuestionResource</tspan><tspan x="182" textLength="12" fill="#bc8cff">on</tspan><tspan x="200" textLength="48">Question</tspan></text>
+<text y="116"><tspan x="8" textLength="18">13║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="130"><tspan x="8" textLength="18">14║</tspan><tspan x="56" fill="#39c5cf">/</tspan><tspan x="62" textLength="48">question</tspan><tspan x="110" textLength="12" fill="#39c5cf">/{</tspan><tspan x="122" textLength="12">id</tspan><tspan x="134" fill="#39c5cf">:</tspan><tspan x="146" textLength="24" fill="#bc8cff">Long</tspan><tspan x="170" fill="#39c5cf">[</tspan><tspan x="176" fill="#58a6ff">1</tspan><tspan x="182" textLength="12" fill="#39c5cf">..</tspan><tspan x="194" fill="#58a6ff">1</tspan><tspan x="200" textLength="12" fill="#39c5cf">]}</tspan></text>
+<text y="144"><tspan x="8" textLength="18">15║</tspan><tspan x="80" textLength="36" fill="#3fb950">DELETE</tspan></text>
+<text y="158"><tspan x="8" textLength="18">16║</tspan><tspan x="80" fill="#39c5cf">{</tspan></text>
+<text y="172"><tspan x="8" textLength="18">19║</tspan><tspan x="104" textLength="54" fill="#bc8cff">authorize</tspan><tspan x="176" fill="#39c5cf">:</tspan><tspan x="188" textLength="24" fill="#3fb950">this</tspan><tspan x="212" fill="#39c5cf">.</tspan><tspan x="218" textLength="66">createdById</tspan><tspan x="290" textLength="12" fill="#bc8cff">==</tspan><tspan x="308" textLength="24" fill="#3fb950">user</tspan><tspan x="332" fill="#39c5cf">;</tspan></text>
+<text y="186"><tspan x="20">║</tspan><tspan x="308" textLength="24" fill="#ff7b72">^^^^</tspan></text>
+<path d="M308 175q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="200"><tspan x="8" textLength="18">20║</tspan><tspan x="80" fill="#39c5cf">}</tspan></text>
+<text y="214"><tspan x="8" textLength="18">21║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="242"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="228">UserLiteralWithoutUserTest.klass:19:47</tspan></text>
+<text y="256"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="192">UserLiteralWithoutUserTest.klass</tspan></text>
+<text y="270"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">19</tspan></text>
+<text y="284"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">47</tspan></text>
+<text y="298"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

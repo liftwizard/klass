@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="330.2" viewBox="0 0 574 254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_DUP_VAL at DuplicateValidationErrorTest.klass:11:48</title>
+<desc>Duplicate validation 'max(10)'.</desc>
+<rect width="574" height="254" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_DUP_VAL</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="228" fill="#ff7b72">Error: Duplicate validation 'max(10)'.</tspan></text>
+<text y="60"><tspan x="8" textLength="270">At (DuplicateValidationErrorTest.klass:11:48)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="30">dummy</tspan></text>
+<text y="102"><tspan x="14" textLength="12">8║</tspan><tspan x="32" textLength="30" fill="#bc8cff">class</tspan><tspan x="68" textLength="60">DummyClass</tspan></text>
+<text y="116"><tspan x="14" textLength="12">9║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="130"><tspan x="8" textLength="18">11║</tspan><tspan x="56" textLength="36">number</tspan><tspan x="92" fill="#39c5cf">:</tspan><tspan x="104" textLength="24" fill="#bc8cff">Long</tspan><tspan x="134" textLength="42" fill="#3fb950">minimum</tspan><tspan x="176" fill="#39c5cf">(</tspan><tspan x="182" fill="#58a6ff">1</tspan><tspan x="188" fill="#39c5cf">)</tspan><tspan x="200" textLength="18" fill="#3fb950">min</tspan><tspan x="218" fill="#39c5cf">(</tspan><tspan x="224" fill="#58a6ff">1</tspan><tspan x="230" fill="#39c5cf">)</tspan><tspan x="242" textLength="42" fill="#3fb950">maximum</tspan><tspan x="284" fill="#39c5cf">(</tspan><tspan x="290" textLength="12" fill="#58a6ff">10</tspan><tspan x="302" fill="#39c5cf">)</tspan><tspan x="314" textLength="18" fill="#3fb950">max</tspan><tspan x="332" fill="#39c5cf">(</tspan><tspan x="338" textLength="12" fill="#58a6ff">10</tspan><tspan x="350" textLength="12" fill="#39c5cf">);</tspan></text>
+<text y="144"><tspan x="20">║</tspan><tspan x="314" textLength="18" fill="#ff7b72">^^^</tspan></text>
+<path d="M314 133q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="158"><tspan x="8" textLength="18">14║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="186"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="240">DuplicateValidationErrorTest.klass:11:48</tspan></text>
+<text y="200"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="204">DuplicateValidationErrorTest.klass</tspan></text>
+<text y="214"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">11</tspan></text>
+<text y="228"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">48</tspan></text>
+<text y="242"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

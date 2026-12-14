@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="348.4" viewBox="0 0 574 268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_VER_DTP at NonIntegerVersionPropertyErrorTest.klass:7:13</title>
+<desc>Expected types [Integer, Long] but was 'String' for 'version' property 'ExampleVersion.number: String version'.</desc>
+<rect width="574" height="268" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_VER_DTP</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="462" fill="#ff7b72">Error: Expected types [Integer, Long] but was 'String' for 'version' property</tspan></text>
+<text y="46"><tspan x="8" textLength="240" fill="#ff7b72">'ExampleVersion.number: String version'.</tspan></text>
+<text y="74"><tspan x="8" textLength="300">At (NonIntegerVersionPropertyErrorTest.klass:7:13)</tspan></text>
+<text y="102"><tspan x="8" textLength="12">1║</tspan><tspan x="26" textLength="42" fill="#bc8cff">package</tspan><tspan x="74" textLength="18">com</tspan><tspan x="92" fill="#39c5cf">.</tspan><tspan x="98" textLength="36">errors</tspan></text>
+<text y="116"><tspan x="8" textLength="12">3║</tspan><tspan x="26" textLength="30" fill="#bc8cff">class</tspan><tspan x="62" textLength="84">ExampleVersion</tspan><tspan x="152" textLength="84" fill="#3fb950">systemTemporal</tspan></text>
+<text y="130"><tspan x="8" textLength="12">4║</tspan><tspan x="26" fill="#39c5cf">{</tspan></text>
+<text y="144"><tspan x="8" textLength="12">7║</tspan><tspan x="50" textLength="36">number</tspan><tspan x="86" fill="#39c5cf">:</tspan><tspan x="98" textLength="36" fill="#bc8cff">String</tspan><tspan x="140" textLength="42" fill="#3fb950">version</tspan><tspan x="182" fill="#39c5cf">;</tspan></text>
+<text y="158"><tspan x="14">║</tspan><tspan x="98" textLength="84" fill="#ff7b72">^^^^^^ ^^^^^^^</tspan></text>
+<text y="172"><tspan x="8" textLength="12">8║</tspan><tspan x="26" fill="#39c5cf">}</tspan></text>
+<text y="200"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="270">NonIntegerVersionPropertyErrorTest.klass:7:13</tspan></text>
+<text y="214"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="240">NonIntegerVersionPropertyErrorTest.klass</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74">7</tspan></text>
+<text y="242"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">13</tspan></text>
+<text y="256"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

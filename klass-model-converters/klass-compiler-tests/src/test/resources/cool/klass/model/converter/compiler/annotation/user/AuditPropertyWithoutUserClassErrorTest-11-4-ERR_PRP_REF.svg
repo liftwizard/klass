@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="330.2" viewBox="0 0 574 254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_PRP_REF at AuditPropertyWithoutUserClassErrorTest.klass:11:5</title>
+<desc>Audit property 'DummyClass.lastUpdatedById' is not referenced in any criteria.</desc>
+<rect width="574" height="254" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_PRP_REF</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="510" fill="#ff7b72">Error: Audit property 'DummyClass.lastUpdatedById' is not referenced in any criteria.</tspan></text>
+<text y="60"><tspan x="8" textLength="324">At (AuditPropertyWithoutUserClassErrorTest.klass:11:5)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="18">com</tspan><tspan x="98" fill="#39c5cf">.</tspan><tspan x="104" textLength="36">errors</tspan></text>
+<text y="102"><tspan x="14" textLength="12">3║</tspan><tspan x="32" textLength="30" fill="#bc8cff">class</tspan><tspan x="68" textLength="60">DummyClass</tspan><tspan x="134" textLength="192" fill="#3fb950">systemTemporal versioned audited</tspan></text>
+<text y="116"><tspan x="14" textLength="12">4║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="130"><tspan x="8" textLength="18">11║</tspan><tspan x="56" textLength="90">lastUpdatedById</tspan><tspan x="146" fill="#39c5cf">:</tspan><tspan x="158" textLength="36" fill="#bc8cff">String</tspan><tspan x="200" textLength="252" fill="#3fb950">lastUpdatedBy userId private maximumLength</tspan><tspan x="452" fill="#39c5cf">(</tspan><tspan x="458" textLength="18" fill="#58a6ff">256</tspan><tspan x="476" textLength="12" fill="#39c5cf">);</tspan></text>
+<text y="144"><tspan x="20">║</tspan><tspan x="56" textLength="90" fill="#ff7b72">^^^^^^^^^^^^^^^</tspan></text>
+<path d="M56 133q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="158"><tspan x="8" textLength="18">12║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="186"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="294">AuditPropertyWithoutUserClassErrorTest.klass:11:5</tspan></text>
+<text y="200"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="264">AuditPropertyWithoutUserClassErrorTest.klass</tspan></text>
+<text y="214"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">11</tspan></text>
+<text y="228"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">5</tspan></text>
+<text y="242"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

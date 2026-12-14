@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="348.4" viewBox="0 0 574 268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Warning WRN_LUB_NAM at AuditDataPropertyTypeErrorTest.klass:52:5</title>
+<desc>Expected lastUpdatedBy property 'DummyClass5.id: String key userId lastUpdatedBy maximumLength(256)' to be named 'lastUpdatedById'.</desc>
+<rect width="574" height="268" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">WRN_LUB_NAM</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="534" fill="#d29922">Warning: Expected lastUpdatedBy property 'DummyClass5.id: String key userId lastUpdatedBy</tspan></text>
+<text y="46"><tspan x="8" textLength="300" fill="#d29922">maximumLength(256)' to be named 'lastUpdatedById'.</tspan></text>
+<text y="74"><tspan x="8" textLength="276">At (AuditDataPropertyTypeErrorTest.klass:52:5)</tspan></text>
+<text y="102"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="18">com</tspan><tspan x="98" fill="#39c5cf">.</tspan><tspan x="104" textLength="36">errors</tspan></text>
+<text y="116"><tspan x="8" textLength="18">50║</tspan><tspan x="32" textLength="30" fill="#bc8cff">class</tspan><tspan x="68" textLength="66">DummyClass5</tspan></text>
+<text y="130"><tspan x="8" textLength="18">51║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="144"><tspan x="8" textLength="18">52║</tspan><tspan x="56" textLength="12">id</tspan><tspan x="68" fill="#39c5cf">:</tspan><tspan x="80" textLength="36" fill="#bc8cff">String</tspan><tspan x="122" textLength="228" fill="#3fb950">key userId lastUpdatedBy maximumLength</tspan><tspan x="350" fill="#39c5cf">(</tspan><tspan x="356" textLength="18" fill="#58a6ff">256</tspan><tspan x="374" textLength="12" fill="#39c5cf">);</tspan></text>
+<text y="158"><tspan x="20">║</tspan><tspan x="56" textLength="12" fill="#d29922">^^</tspan><tspan x="188" textLength="78" fill="#d29922">^^^^^^^^^^^^^</tspan></text>
+<path d="M56 147q1.5 2 3 0t3 0t3 0t3 0" fill="none" stroke="#d29922" stroke-width="0.8"/>
+<path d="M188 147q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#d29922" stroke-width="0.8"/>
+<text y="172"><tspan x="8" textLength="18">53║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="200"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="246">AuditDataPropertyTypeErrorTest.klass:52:5</tspan></text>
+<text y="214"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="216">AuditDataPropertyTypeErrorTest.klass</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">52</tspan></text>
+<text y="242"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">5</tspan></text>
+<text y="256"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

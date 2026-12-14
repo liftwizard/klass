@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="366.6" viewBox="0 0 574 282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_RED_INT at RedundantImplementsErrorTest.klass:46:39</title>
+<desc>Redundant interface 'RedundantLeftInterface'.</desc>
+<rect width="574" height="282" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_RED_INT</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="312" fill="#ff7b72">Error: Redundant interface 'RedundantLeftInterface'.</tspan></text>
+<text y="60"><tspan x="8" textLength="270">At (RedundantImplementsErrorTest.klass:46:39)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="42">example</tspan></text>
+<text y="102"><tspan x="8" textLength="18">43║</tspan><tspan x="32" textLength="30" fill="#bc8cff">class</tspan><tspan x="68" textLength="114">AbstractBottomClass</tspan></text>
+<text y="116"><tspan x="8" textLength="18">44║</tspan><tspan x="56" textLength="48" fill="#bc8cff">abstract</tspan></text>
+<text y="130"><tspan x="8" textLength="18">45║</tspan><tspan x="56" textLength="42" fill="#bc8cff">extends</tspan><tspan x="104" textLength="102">AbstractLeftClass</tspan></text>
+<text y="144"><tspan x="8" textLength="18">46║</tspan><tspan x="56" textLength="60" fill="#bc8cff">implements</tspan><tspan x="122" textLength="126">RedundantTopInterface</tspan><tspan x="248" fill="#39c5cf">,</tspan><tspan x="260" textLength="132">RedundantLeftInterface</tspan><tspan x="392" fill="#39c5cf">,</tspan><tspan x="404" textLength="138">RedundantRightInterface</tspan></text>
+<text y="158"><tspan x="20">║</tspan><tspan x="260" textLength="132" fill="#ff7b72">^^^^^^^^^^^^^^^^^^^^^^</tspan></text>
+<path d="M260 147q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="172"><tspan x="8" textLength="18">47║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="186"><tspan x="8" textLength="18">49║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="214"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="240">RedundantImplementsErrorTest.klass:46:39</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="204">RedundantImplementsErrorTest.klass</tspan></text>
+<text y="242"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">46</tspan></text>
+<text y="256"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">39</tspan></text>
+<text y="270"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

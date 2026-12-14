@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="761.8" height="403" viewBox="0 0 586 310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_ASO_SYM at InferredRelationshipMissingForeignKeyErrorTest.klass:125:25</title>
+<desc>Association 'MirrorSourceHasTarget' is perfectly symmetrical, so foreign keys cannot be inferred. To break the symmetry, make one end owned, or make one end required and the other end optional.</desc>
+<rect width="586" height="310" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_ASO_SYM</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="564" fill="#ff7b72">Error: Association 'MirrorSourceHasTarget' is perfectly symmetrical, so foreign keys cannot be</tspan></text>
+<text y="46"><tspan x="8" textLength="570" fill="#ff7b72">inferred. To break the symmetry, make one end owned, or make one end required and the other end</tspan></text>
+<text y="60"><tspan x="8" textLength="54" fill="#ff7b72">optional.</tspan></text>
+<text y="88"><tspan x="8" textLength="384">At (InferredRelationshipMissingForeignKeyErrorTest.klass:125:25)</tspan></text>
+<text y="116"><tspan x="20" textLength="12">1║</tspan><tspan x="38" textLength="42" fill="#bc8cff">package</tspan><tspan x="86" textLength="24">cool</tspan><tspan x="110" fill="#39c5cf">.</tspan><tspan x="116" textLength="30">klass</tspan><tspan x="146" fill="#39c5cf">.</tspan><tspan x="152" textLength="30">model</tspan><tspan x="182" fill="#39c5cf">.</tspan><tspan x="188" textLength="54">converter</tspan><tspan x="242" fill="#39c5cf">.</tspan><tspan x="248" textLength="48">compiler</tspan><tspan x="296" fill="#39c5cf">.</tspan><tspan x="302" textLength="60">annotation</tspan><tspan x="362" fill="#39c5cf">.</tspan><tspan x="368" textLength="66">association</tspan></text>
+<text y="130"><tspan x="8" textLength="24">123║</tspan><tspan x="38" textLength="66" fill="#bc8cff">association</tspan><tspan x="110" textLength="126">MirrorSourceHasTarget</tspan></text>
+<text y="144"><tspan x="8" textLength="24">124║</tspan><tspan x="38" fill="#39c5cf">{</tspan></text>
+<text y="158"><tspan x="8" textLength="24">125║</tspan><tspan x="62" textLength="36">source</tspan><tspan x="98" fill="#39c5cf">:</tspan><tspan x="110" textLength="72">MirrorSource</tspan><tspan x="182" fill="#39c5cf">[</tspan><tspan x="188" fill="#58a6ff">1</tspan><tspan x="194" textLength="12" fill="#39c5cf">..</tspan><tspan x="206" fill="#58a6ff">1</tspan><tspan x="212" textLength="12" fill="#39c5cf">];</tspan></text>
+<text y="172"><tspan x="26">║</tspan><tspan x="182" textLength="36" fill="#ff7b72">^^^^^^</tspan></text>
+<path d="M182 161q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="186"><tspan x="8" textLength="24">126║</tspan><tspan x="62" textLength="36">target</tspan><tspan x="98" fill="#39c5cf">:</tspan><tspan x="110" textLength="72">MirrorTarget</tspan><tspan x="182" fill="#39c5cf">[</tspan><tspan x="188" fill="#58a6ff">1</tspan><tspan x="194" textLength="12" fill="#39c5cf">..</tspan><tspan x="206" fill="#58a6ff">1</tspan><tspan x="212" textLength="12" fill="#39c5cf">];</tspan></text>
+<text y="200"><tspan x="26">║</tspan><tspan x="182" textLength="36" fill="#ff7b72">^^^^^^</tspan></text>
+<path d="M182 189q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="214"><tspan x="8" textLength="24">129║</tspan><tspan x="38" fill="#39c5cf">}</tspan></text>
+<text y="242"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="354">InferredRelationshipMissingForeignKeyErrorTest.klass:125:25</tspan></text>
+<text y="256"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="312">InferredRelationshipMissingForeignKeyErrorTest.klass</tspan></text>
+<text y="270"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="18">125</tspan></text>
+<text y="284"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">25</tspan></text>
+<text y="298"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

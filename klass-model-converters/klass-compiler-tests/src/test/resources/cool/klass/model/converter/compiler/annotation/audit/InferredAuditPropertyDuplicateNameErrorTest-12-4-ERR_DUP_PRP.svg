@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="384.8" viewBox="0 0 574 296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_DUP_PRP at InferredAuditPropertyDuplicateNameErrorTest.klass:12:5</title>
+<desc>Duplicate member: 'Question.createdOn'.</desc>
+<rect width="574" height="296" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_DUP_PRP</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="276" fill="#ff7b72">Error: Duplicate member: 'Question.createdOn'.</tspan></text>
+<text y="60"><tspan x="8" textLength="354">At (InferredAuditPropertyDuplicateNameErrorTest.klass:12:5)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="24">cool</tspan><tspan x="104" fill="#39c5cf">.</tspan><tspan x="110" textLength="30">klass</tspan><tspan x="140" fill="#39c5cf">.</tspan><tspan x="146" textLength="30">model</tspan><tspan x="176" fill="#39c5cf">.</tspan><tspan x="182" textLength="54">converter</tspan><tspan x="236" fill="#39c5cf">.</tspan><tspan x="242" textLength="48">compiler</tspan><tspan x="290" fill="#39c5cf">.</tspan><tspan x="296" textLength="60">annotation</tspan><tspan x="356" fill="#39c5cf">.</tspan><tspan x="362" textLength="30">audit</tspan></text>
+<text y="102"><tspan x="14" textLength="12">8║</tspan><tspan x="32" textLength="30" fill="#bc8cff">class</tspan><tspan x="68" textLength="48">Question</tspan></text>
+<text y="116"><tspan x="14" textLength="12">9║</tspan><tspan x="56" textLength="42" fill="#3fb950">audited</tspan></text>
+<text y="130"><tspan x="8" textLength="18">10║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="144"><tspan x="8" textLength="18">12║</tspan><tspan x="56" textLength="54">createdOn</tspan><tspan x="110" fill="#39c5cf">:</tspan><tspan x="122" textLength="36" fill="#bc8cff">String</tspan><tspan x="158" fill="#39c5cf">;</tspan></text>
+<text y="158"><tspan x="20">║</tspan><tspan x="56" textLength="54" fill="#ff7b72">^^^^^^^^^</tspan></text>
+<path d="M56 147q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="172"><tspan x="14" textLength="12">+║</tspan><tspan x="56" textLength="54">createdOn</tspan><tspan x="146" fill="#39c5cf">:</tspan><tspan x="158" textLength="42" fill="#bc8cff">Instant</tspan><tspan x="206" textLength="90" fill="#3fb950">createdOn final</tspan><tspan x="296" fill="#39c5cf">;</tspan></text>
+<text y="186"><tspan x="20">║</tspan><tspan x="56" textLength="54" fill="#ff7b72">^^^^^^^^^</tspan></text>
+<path d="M56 175q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="200"><tspan x="8" textLength="18">13║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="228"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="324">InferredAuditPropertyDuplicateNameErrorTest.klass:12:5</tspan></text>
+<text y="242"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="294">InferredAuditPropertyDuplicateNameErrorTest.klass</tspan></text>
+<text y="256"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">12</tspan></text>
+<text y="270"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">5</tspan></text>
+<text y="284"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

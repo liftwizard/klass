@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="403" viewBox="0 0 574 310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_THS_MEM at UnresolvedTypesErrorTest.klass:161:32</title>
+<desc>Cannot find member 'ClassWithUnresolved.unresolvedMember'.</desc>
+<rect width="574" height="310" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_THS_MEM</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="390" fill="#ff7b72">Error: Cannot find member 'ClassWithUnresolved.unresolvedMember'.</tspan></text>
+<text y="60"><tspan x="8" textLength="252">At (UnresolvedTypesErrorTest.klass:161:32)</tspan></text>
+<text y="88"><tspan x="20" textLength="12">1║</tspan><tspan x="38" textLength="42" fill="#bc8cff">package</tspan><tspan x="86" textLength="30">dummy</tspan></text>
+<text y="102"><tspan x="8" textLength="24">145║</tspan><tspan x="38" textLength="42" fill="#bc8cff">service</tspan><tspan x="86" textLength="162">ClassWithUnresolvedResource</tspan><tspan x="254" textLength="12" fill="#bc8cff">on</tspan><tspan x="272" textLength="114">ClassWithUnresolved</tspan></text>
+<text y="116"><tspan x="8" textLength="24">146║</tspan><tspan x="38" fill="#39c5cf">{</tspan></text>
+<text y="130"><tspan x="8" textLength="24">155║</tspan><tspan x="62" fill="#39c5cf">/</tspan><tspan x="68" textLength="30">fake1</tspan></text>
+<text y="144"><tspan x="8" textLength="24">156║</tspan><tspan x="86" textLength="18" fill="#3fb950">GET</tspan></text>
+<text y="158"><tspan x="8" textLength="24">157║</tspan><tspan x="86" fill="#39c5cf">{</tspan></text>
+<text y="172"><tspan x="8" textLength="24">161║</tspan><tspan x="110" textLength="42" fill="#bc8cff">orderBy</tspan><tspan x="182" fill="#39c5cf">:</tspan><tspan x="194" textLength="24" fill="#3fb950">this</tspan><tspan x="218" fill="#39c5cf">.</tspan><tspan x="224" textLength="96">unresolvedMember</tspan><tspan x="320" fill="#39c5cf">;</tspan></text>
+<text y="186"><tspan x="26">║</tspan><tspan x="224" textLength="96" fill="#ff7b72">^^^^^^^^^^^^^^^^</tspan></text>
+<path d="M224 175q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="200"><tspan x="8" textLength="24">162║</tspan><tspan x="86" fill="#39c5cf">}</tspan></text>
+<text y="214"><tspan x="8" textLength="24">163║</tspan><tspan x="38" fill="#39c5cf">}</tspan></text>
+<text y="242"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="222">UnresolvedTypesErrorTest.klass:161:32</tspan></text>
+<text y="256"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="180">UnresolvedTypesErrorTest.klass</tspan></text>
+<text y="270"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="18">161</tspan></text>
+<text y="284"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">32</tspan></text>
+<text y="298"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

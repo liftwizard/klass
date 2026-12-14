@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="312" viewBox="0 0 574 240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_DUP_USR at DuplicateUserClassErrorTest.klass:8:6</title>
+<desc>Only one 'user' class is allowed. Found 'User2'.</desc>
+<rect width="574" height="240" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_DUP_USR</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="330" fill="#ff7b72">Error: Only one 'user' class is allowed. Found 'User2'.</tspan></text>
+<text y="60"><tspan x="8" textLength="252">At (DuplicateUserClassErrorTest.klass:8:6)</tspan></text>
+<text y="88"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="18">com</tspan><tspan x="98" fill="#39c5cf">.</tspan><tspan x="104" textLength="36">errors</tspan></text>
+<text y="102"><tspan x="14" textLength="12">8║</tspan><tspan x="32" textLength="24" fill="#bc8cff">user</tspan><tspan x="62" textLength="30">User2</tspan></text>
+<text y="116"><tspan x="20">║</tspan><tspan x="62" textLength="30" fill="#ff7b72">^^^^^</tspan></text>
+<path d="M62 105q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="130"><tspan x="14" textLength="12">9║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="144"><tspan x="8" textLength="18">11║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="172"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="222">DuplicateUserClassErrorTest.klass:8:6</tspan></text>
+<text y="186"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="198">DuplicateUserClassErrorTest.klass</tspan></text>
+<text y="200"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74">8</tspan></text>
+<text y="214"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">6</tspan></text>
+<text y="228"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

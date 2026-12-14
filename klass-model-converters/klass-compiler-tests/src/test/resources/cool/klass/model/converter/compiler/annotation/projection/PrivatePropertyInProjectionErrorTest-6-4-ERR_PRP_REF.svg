@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="348.4" viewBox="0 0 574 268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Warning ERR_PRP_REF at PrivatePropertyInProjectionErrorTest.klass:6:5</title>
+<desc>Private property 'ClassWithPrivateProperty.privateString' is not referenced in any criteria.</desc>
+<rect width="574" height="268" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_PRP_REF</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="546" fill="#d29922">Warning: Private property 'ClassWithPrivateProperty.privateString' is not referenced in any</tspan></text>
+<text y="46"><tspan x="8" textLength="54" fill="#d29922">criteria.</tspan></text>
+<text y="74"><tspan x="8" textLength="306">At (PrivatePropertyInProjectionErrorTest.klass:6:5)</tspan></text>
+<text y="102"><tspan x="8" textLength="12">1║</tspan><tspan x="26" textLength="42" fill="#bc8cff">package</tspan><tspan x="74" textLength="30">dummy</tspan></text>
+<text y="116"><tspan x="8" textLength="12">3║</tspan><tspan x="26" textLength="30" fill="#bc8cff">class</tspan><tspan x="62" textLength="144">ClassWithPrivateProperty</tspan></text>
+<text y="130"><tspan x="8" textLength="12">4║</tspan><tspan x="26" fill="#39c5cf">{</tspan></text>
+<text y="144"><tspan x="8" textLength="12">6║</tspan><tspan x="50" textLength="78">privateString</tspan><tspan x="128" fill="#39c5cf">:</tspan><tspan x="140" textLength="36" fill="#bc8cff">String</tspan><tspan x="182" textLength="42" fill="#3fb950">private</tspan><tspan x="224" fill="#39c5cf">;</tspan></text>
+<text y="158"><tspan x="14">║</tspan><tspan x="50" textLength="78" fill="#d29922">^^^^^^^^^^^^^</tspan></text>
+<path d="M50 147q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#d29922" stroke-width="0.8"/>
+<text y="172"><tspan x="8" textLength="12">7║</tspan><tspan x="26" fill="#39c5cf">}</tspan></text>
+<text y="200"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="276">PrivatePropertyInProjectionErrorTest.klass:6:5</tspan></text>
+<text y="214"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="252">PrivatePropertyInProjectionErrorTest.klass</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74">6</tspan></text>
+<text y="242"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">5</tspan></text>
+<text y="256"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

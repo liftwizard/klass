@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="746.2" height="421.2" viewBox="0 0 574 324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_PRP_NFD at UnresolvedTypesErrorTest.klass:122:9</title>
+<desc>Cannot find member 'Child.unresolvedProjectionAssociationEnd'.</desc>
+<rect width="574" height="324" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_PRP_NFD</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="414" fill="#ff7b72">Error: Cannot find member 'Child.unresolvedProjectionAssociationEnd'.</tspan></text>
+<text y="60"><tspan x="8" textLength="246">At (UnresolvedTypesErrorTest.klass:122:9)</tspan></text>
+<text y="88"><tspan x="20" textLength="12">1║</tspan><tspan x="38" textLength="42" fill="#bc8cff">package</tspan><tspan x="86" textLength="30">dummy</tspan></text>
+<text y="102"><tspan x="8" textLength="24">110║</tspan><tspan x="38" textLength="60" fill="#bc8cff">projection</tspan><tspan x="104" textLength="96">ParentProjection</tspan><tspan x="206" textLength="12" fill="#bc8cff">on</tspan><tspan x="224" textLength="36">Parent</tspan></text>
+<text y="116"><tspan x="8" textLength="24">111║</tspan><tspan x="38" fill="#39c5cf">{</tspan></text>
+<text y="130"><tspan x="8" textLength="24">119║</tspan><tspan x="62" textLength="48">children</tspan><tspan x="110" fill="#39c5cf">:</tspan></text>
+<text y="144"><tspan x="8" textLength="24">120║</tspan><tspan x="62" fill="#39c5cf">{</tspan></text>
+<text y="158"><tspan x="8" textLength="24">122║</tspan><tspan x="86" textLength="204">unresolvedProjectionAssociationEnd</tspan><tspan x="290" fill="#39c5cf">:</tspan></text>
+<text y="172"><tspan x="26">║</tspan><tspan x="86" textLength="204" fill="#ff7b72">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</tspan></text>
+<path d="M86 161q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="186"><tspan x="8" textLength="24">123║</tspan><tspan x="86" fill="#39c5cf">{</tspan></text>
+<text y="200"><tspan x="8" textLength="24">125║</tspan><tspan x="86" textLength="12" fill="#39c5cf">},</tspan></text>
+<text y="214"><tspan x="8" textLength="24">127║</tspan><tspan x="62" textLength="12" fill="#39c5cf">},</tspan></text>
+<text y="228"><tspan x="8" textLength="24">138║</tspan><tspan x="38" fill="#39c5cf">}</tspan></text>
+<text y="256"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="216">UnresolvedTypesErrorTest.klass:122:9</tspan></text>
+<text y="270"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="180">UnresolvedTypesErrorTest.klass</tspan></text>
+<text y="284"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="18">122</tspan></text>
+<text y="298"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74">9</tspan></text>
+<text y="312"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>

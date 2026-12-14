@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="769.6" height="348.4" viewBox="0 0 592 268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf3" xml:space="preserve">
+<title>Error ERR_TMP_SYS at DuplicateAuditModifierErrorTest.klass:19:39</title>
+<desc>Property 'DummyClass.from: TemporalInstant from' with temporal modifier(s) [from] must be marked as 'system' or 'valid'.</desc>
+<rect width="592" height="268" fill="#0d1117"/>
+<text y="18"><tspan x="8" textLength="240">════════════════════════════════════════</tspan><tspan x="254" textLength="66" fill="#bc8cff">ERR_TMP_SYS</tspan><tspan x="326" textLength="240">════════════════════════════════════════</tspan></text>
+<text y="32"><tspan x="8" textLength="576" fill="#ff7b72">Error: Property 'DummyClass.from: TemporalInstant from' with temporal modifier(s) [from] must be</tspan></text>
+<text y="46"><tspan x="8" textLength="180" fill="#ff7b72">marked as 'system' or 'valid'.</tspan></text>
+<text y="74"><tspan x="8" textLength="288">At (DuplicateAuditModifierErrorTest.klass:19:39)</tspan></text>
+<text y="102"><tspan x="14" textLength="12">1║</tspan><tspan x="32" textLength="42" fill="#bc8cff">package</tspan><tspan x="80" textLength="18">com</tspan><tspan x="98" fill="#39c5cf">.</tspan><tspan x="104" textLength="36">errors</tspan></text>
+<text y="116"><tspan x="14" textLength="12">8║</tspan><tspan x="32" textLength="30" fill="#bc8cff">class</tspan><tspan x="68" textLength="60">DummyClass</tspan><tspan x="134" textLength="192" fill="#3fb950">systemTemporal versioned audited</tspan></text>
+<text y="130"><tspan x="14" textLength="12">9║</tspan><tspan x="32" fill="#39c5cf">{</tspan></text>
+<text y="144"><tspan x="8" textLength="18">19║</tspan><tspan x="56" textLength="24">from</tspan><tspan x="146" fill="#39c5cf">:</tspan><tspan x="158" textLength="90" fill="#bc8cff">TemporalInstant</tspan><tspan x="248" fill="#39c5cf">?</tspan><tspan x="260" textLength="24" fill="#3fb950">from</tspan><tspan x="284" fill="#39c5cf">;</tspan></text>
+<text y="158"><tspan x="20">║</tspan><tspan x="260" textLength="24" fill="#ff7b72">^^^^</tspan></text>
+<path d="M260 147q1.5 2 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0" fill="none" stroke="#ff7b72" stroke-width="0.8"/>
+<text y="172"><tspan x="8" textLength="18">21║</tspan><tspan x="32" fill="#39c5cf">}</tspan></text>
+<text y="200"><tspan x="8" textLength="54" fill="#39c5cf">Location:</tspan><tspan x="74" textLength="258">DuplicateAuditModifierErrorTest.klass:19:39</tspan></text>
+<text y="214"><tspan x="8" textLength="30" fill="#39c5cf">File:</tspan><tspan x="74" textLength="222">DuplicateAuditModifierErrorTest.klass</tspan></text>
+<text y="228"><tspan x="8" textLength="30" fill="#39c5cf">Line:</tspan><tspan x="74" textLength="12">19</tspan></text>
+<text y="242"><tspan x="8" textLength="60" fill="#39c5cf">Character:</tspan><tspan x="74" textLength="12">39</tspan></text>
+<text y="256"><tspan x="8" textLength="558">═════════════════════════════════════════════════════════════════════════════════════════════</tspan></text>
+</svg>
