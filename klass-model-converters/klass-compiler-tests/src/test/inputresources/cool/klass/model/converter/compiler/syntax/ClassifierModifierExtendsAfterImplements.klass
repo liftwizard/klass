@@ -1,0 +1,8 @@
+package test
+
+class Example
+    implements Named
+    extends Parent
+{
+    id: Long key;
+}

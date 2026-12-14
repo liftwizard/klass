@@ -1,0 +1,8 @@
+package test
+
+class Example
+    systemTemporal
+    read
+{
+    id: Long key;
+}

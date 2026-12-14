@@ -1,0 +1,8 @@
+package test
+
+association ExampleHasOthers
+{
+    example: Example[1..1];
+    others: Other[0..*];
+    more: More[0..*];
+}

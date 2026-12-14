@@ -1,0 +1,3 @@
+(EnumerationPropertyModifierIdentifier.klass:6) Unrecognized DataTypeProperty modifier: unknown EnumerationPropertyModifierIdentifier.klass[6:26]
+    id: Long key;
+    status: Status unknown;
