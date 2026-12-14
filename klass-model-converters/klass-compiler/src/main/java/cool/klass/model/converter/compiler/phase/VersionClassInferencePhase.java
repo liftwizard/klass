@@ -55,6 +55,13 @@ public class VersionClassInferencePhase
 			return;
 		}
 
+		// A version class copies the key properties, so a class without any would only repeat its own error in the version class.
+		AntlrClass klass = this.compilerState.getCompilerWalk().getKlass();
+		if (klass.getAllKeyProperties().isEmpty())
+		{
+			return;
+		}
+
 		String klassSourceCode = this.getSourceCode();
 
 		AntlrModifier classifierModifierState = this.compilerState.getCompilerWalk().getClassifierModifier();
