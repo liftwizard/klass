@@ -1,0 +1,74 @@
+{
+	"name": "PropertiesRequiredHasCreatedBy",
+	"packageName": "cool.klass.xample.coverage",
+	"associationEnds": [
+		{
+			"name": "propertiesRequiredCreatedBy",
+			"direction": "source",
+			"multiplicity": "0..*",
+			"resultType":
+			{
+				"name": "PropertiesRequired"
+			},
+			"associationEndModifiers": [],
+			"orderBys": []
+		},
+		{
+			"name": "createdBy",
+			"direction": "target",
+			"multiplicity": "1..1",
+			"resultType":
+			{
+				"name": "User"
+			},
+			"associationEndModifiers": [
+				{
+					"keyword": "createdBy"
+				},
+				{
+					"keyword": "final"
+				}
+			],
+			"orderBys": []
+		}
+	],
+	"criteria":
+	{
+		"__typename": "klass.model.meta.domain.OperatorCriteria",
+		"operator": "==",
+		"sourceExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+			"klass":
+			{
+				"name": "PropertiesRequired"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "PropertiesRequired"
+				},
+				"name": "createdById"
+			}
+		},
+		"targetExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+			"klass":
+			{
+				"name": "User"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "User"
+				},
+				"name": "userId"
+			}
+		}
+	}
+}
