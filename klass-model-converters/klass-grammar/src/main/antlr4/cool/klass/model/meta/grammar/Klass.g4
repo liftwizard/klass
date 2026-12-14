@@ -162,7 +162,23 @@ primitiveType: 'Boolean' | 'Integer' | 'Long' | 'Double' | 'Float' | 'String' | 
 classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized Classifier modifier: " + _input.LT(-1).getText(), null);};
 dataTypePropertyModifier: 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'version' | 'derived' | 'final'
-    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText(), null);};
+    // Any other identifier is not a data type property modifier.
+    // This alternative lists the keywords that are valid as identifiers instead of using the identifier rule, so that a modifier keyword matches only one alternative.
+    | ( Identifier
+      | 'package'
+      | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
+      | 'abstract' | 'extends' | 'implements'
+      | 'native'
+      | 'relationship'
+      | 'multiplicity' | 'orderBy'
+      | aggregateFunction
+      | 'criteria' | 'authorize' | 'validate' | 'conflict'
+      | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
+      | 'owned'
+      | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+      | serviceCategoryModifier
+      | inOperator | stringOperator
+      ) {notifyErrorListeners(_input.LT(-1), "Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText(), null);};
 associationEndModifier: 'owned' | 'final' | 'version' | 'private' | 'createdBy' | 'lastUpdatedBy'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'

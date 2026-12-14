@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
-[31mError: mismatched input 'long' expecting IntegerLiteral[m
+[31mError: no viable alternative at input 'name: String key maxLength(long'[m
 
 At (ValidationLengthNotInteger.klass:6:32)
 

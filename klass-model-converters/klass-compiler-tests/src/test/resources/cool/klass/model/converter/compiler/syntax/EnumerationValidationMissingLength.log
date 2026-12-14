@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
-[31mError: missing IntegerLiteral at ')'[m
+[31mError: no viable alternative at input 'status: Status key maxLength()'[m
 
 At (EnumerationValidationMissingLength.klass:6:34)
 
