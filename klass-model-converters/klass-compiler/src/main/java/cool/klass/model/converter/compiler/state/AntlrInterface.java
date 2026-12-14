@@ -37,11 +37,8 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
-import org.eclipse.collections.api.bag.ImmutableBag;
-import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.set.MutableSet;
 
 public class AntlrInterface
@@ -315,23 +312,6 @@ public class AntlrInterface
 	protected boolean isInterfaceRedundant(int index, @Nonnull AntlrInterface iface)
 	{
 		return this.interfaceNotAtIndexImplements(index, iface);
-	}
-
-	@Override
-	public ImmutableBag<String> getDuplicatePropertyNames()
-	{
-		return this.getDeclaredMemberNames()
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1)
-			.toImmutable();
-	}
-
-	private ImmutableList<String> getDeclaredMemberNames()
-	{
-		MutableList<String> topLevelNames = Lists.mutable.empty();
-		this.declaredDataTypeProperties.collect(AntlrProperty::getName, topLevelNames);
-		this.declaredAssociationEndSignatures.collect(AntlrProperty::getName, topLevelNames);
-		return topLevelNames.toImmutable();
 	}
 
 	@Nonnull

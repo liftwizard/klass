@@ -46,7 +46,8 @@ import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
-import org.eclipse.collections.api.bag.ImmutableBag;
+import org.eclipse.collections.api.bag.Bag;
+import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -261,6 +262,7 @@ public class AntlrClass
 	public void enterAssociationEnd(@Nonnull AntlrAssociationEnd antlrAssociationEnd)
 	{
 		this.declaredProperties.add(antlrAssociationEnd);
+		this.declaredPropertiesByName.put(antlrAssociationEnd.getName(), antlrAssociationEnd);
 		this.declaredAssociationEnds.add(antlrAssociationEnd);
 		this.declaredAssociationEndsByName.compute(antlrAssociationEnd.getName(), (name, builder) ->
 			builder == null ? antlrAssociationEnd : AntlrAssociationEnd.AMBIGUOUS
@@ -282,7 +284,8 @@ public class AntlrClass
 
 	public void enterParameterizedProperty(@Nonnull AntlrParameterizedProperty parameterizedProperty)
 	{
-		// this.properties.add(parameterizedProperty);
+		this.declaredProperties.add(parameterizedProperty);
+		this.declaredPropertiesByName.put(parameterizedProperty.getName(), parameterizedProperty);
 		this.declaredParameterizedProperties.add(parameterizedProperty);
 		this.declaredParameterizedPropertiesByName.compute(parameterizedProperty.getName(), (name, builder) ->
 			builder == null ? parameterizedProperty : AntlrParameterizedProperty.AMBIGUOUS
@@ -409,7 +412,9 @@ public class AntlrClass
 			.toImmutable();
 		this.klassBuilder.setDeclaredReferenceProperties(declaredReferenceProperties);
 
+		// TODO: Include parameterized properties in a class's declared properties in the meta model.
 		ImmutableList<PropertyBuilder<?, ?, ?>> declaredProperties = this.declaredProperties
+			.reject(AntlrParameterizedProperty.class::isInstance)
 			.<PropertyBuilder<?, ?, ?>>collect(AntlrProperty::getElementBuilder)
 			.toImmutable();
 		this.klassBuilder.setDeclaredProperties(declaredProperties);
@@ -694,22 +699,14 @@ public class AntlrClass
 	}
 
 	@Override
-	public ImmutableBag<String> getDuplicatePropertyNames()
+	protected Bag<String> getDuplicatePropertyNames()
 	{
-		return this.getDeclaredMemberNames()
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1)
-			.toImmutable();
-	}
-
-	private ImmutableList<String> getDeclaredMemberNames()
-	{
-		MutableList<String> topLevelNames = Lists.mutable.empty();
-		this.getAllDataTypeProperties().collect(AntlrProperty::getName, topLevelNames);
-		this.declaredParameterizedProperties.collect(AntlrNamedElement::getName, topLevelNames);
-		this.declaredAssociationEnds.collect(AntlrProperty::getName, topLevelNames);
-		this.declaredAssociationEndSignatures.collect(AntlrProperty::getName, topLevelNames);
-		return topLevelNames.toImmutable();
+		// An inherited property also counts, so a property with its name is reported as a duplicate
+		MutableBag<String> propertyNames = this.declaredPropertiesByName.keyBag().toBag();
+		this.getAllDataTypeProperties()
+			.reject((each) -> each.getOwningClassifier() == this)
+			.collect(AntlrNamedElement::getName, propertyNames);
+		return propertyNames.selectByOccurrences((occurrences) -> occurrences > 1);
 	}
 
 	public boolean isSubClassOf(AntlrClass klass)
