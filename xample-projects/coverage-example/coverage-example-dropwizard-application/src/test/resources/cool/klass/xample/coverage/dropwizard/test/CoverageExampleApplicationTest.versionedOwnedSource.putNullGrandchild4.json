@@ -1,19 +1,28 @@
 {
-	"key": "VersionedOwnedSource key 1 ☝",
-	"value": "VersionedOwnedSource value 1 ☝",
-	"version":
+	"_metadata":
 	{
-		"number": 2
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.VersionedOwnedSourceProjection",
+		"transactionTimestamp": "2001-04-12T23:59:59Z"
 	},
-	"detail":
+	"_data":
 	{
-		"value": "VersionedOwnedOneToOneTarget value 1 ☝"
-	},
-	"items": [
+		"key": "VersionedOwnedSource key 1 ☝",
+		"value": "VersionedOwnedSource value 1 ☝",
+		"version":
 		{
-			"name": "VersionedOwnedOneToManyTarget name 1 ☝",
-			"value": "VersionedOwnedOneToManyTarget value 1 ☝",
-			"grandchild": null
-		}
-	]
+			"number": 2
+		},
+		"detail":
+		{
+			"value": "VersionedOwnedOneToOneTarget value 1 ☝"
+		},
+		"items": [
+			{
+				"name": "VersionedOwnedOneToManyTarget name 1 ☝",
+				"value": "VersionedOwnedOneToManyTarget value 1 ☝",
+				"grandchild": null
+			}
+		]
+	}
 }
