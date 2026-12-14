@@ -1,0 +1,8 @@
+{
+	"__typename": "klass.model.meta.domain.Interface",
+	"name": "Element",
+	"packageName": "klass.model.meta.domain",
+	"superInterfaces": [],
+	"classifierModifiers": [],
+	"dataTypeProperties": []
+}
