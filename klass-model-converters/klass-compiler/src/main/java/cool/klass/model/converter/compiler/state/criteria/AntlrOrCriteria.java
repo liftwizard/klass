@@ -89,6 +89,13 @@ public class AntlrOrCriteria
 	}
 
 	@Override
+	public boolean filtersRows()
+	{
+		// Both sides of an || only filter rows, because a join inside || is a compiler error
+		return true;
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitOr(this);

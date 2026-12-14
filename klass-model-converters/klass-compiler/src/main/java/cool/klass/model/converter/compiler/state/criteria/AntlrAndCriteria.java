@@ -90,6 +90,12 @@ public class AntlrAndCriteria
 	}
 
 	@Override
+	public boolean filtersRows()
+	{
+		return this.left.filtersRows() || this.right.filtersRows();
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitAnd(this);
