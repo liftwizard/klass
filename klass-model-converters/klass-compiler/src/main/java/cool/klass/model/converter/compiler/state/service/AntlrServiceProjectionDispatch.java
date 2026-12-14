@@ -113,11 +113,6 @@ public class AntlrServiceProjectionDispatch
 			return;
 		}
 
-		if (serviceGroupKlass == AntlrClassifier.NOT_FOUND || serviceGroupKlass == AntlrClassifier.AMBIGUOUS)
-		{
-			throw new AssertionError();
-		}
-
 		if (serviceGroupKlass != projectionClassifier && !serviceGroupKlass.isSubTypeOf(projectionClassifier))
 		{
 			String error = String.format(
