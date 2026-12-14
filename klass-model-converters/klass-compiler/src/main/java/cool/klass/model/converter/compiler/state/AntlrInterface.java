@@ -218,13 +218,13 @@ public class AntlrInterface
 	/*
     private void reportDuplicateParameterizedPropertyNames(@Nonnull CompilerErrorState compilerAnnotationHolder)
     {
-        ImmutableBag<String> duplicateMemberNames = this.getDuplicateMemberNames();
+        ImmutableBag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
 
         for (AntlrParameterizedProperty parameterizedProperty : this.parameterizedProperties)
         {
-            if (duplicateMemberNames.contains(parameterizedProperty.getName()))
+            if (duplicatePropertyNames.contains(parameterizedProperty.getName()))
             {
-                parameterizedProperty.reportDuplicateMemberName(compilerAnnotationHolder);
+                parameterizedProperty.reportDuplicatePropertyName(compilerAnnotationHolder);
             }
             parameterizedProperty.reportErrors(compilerAnnotationHolder);
         }
@@ -232,13 +232,13 @@ public class AntlrInterface
 
     private void reportDuplicateAssociationEndNames(@Nonnull CompilerErrorState compilerAnnotationHolder)
     {
-        ImmutableBag<String> duplicateMemberNames = this.getDuplicateMemberNames();
+        ImmutableBag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
 
         for (AntlrAssociationEnd associationEnd : this.associationEnds)
         {
-            if (duplicateMemberNames.contains(associationEnd.getName()))
+            if (duplicatePropertyNames.contains(associationEnd.getName()))
             {
-                associationEnd.reportDuplicateMemberName(compilerAnnotationHolder);
+                associationEnd.reportDuplicatePropertyName(compilerAnnotationHolder);
             }
             associationEnd.reportErrors(compilerAnnotationHolder);
         }
@@ -318,7 +318,7 @@ public class AntlrInterface
 	}
 
 	@Override
-	public ImmutableBag<String> getDuplicateMemberNames()
+	public ImmutableBag<String> getDuplicatePropertyNames()
 	{
 		return this.getDeclaredMemberNames()
 			.toBag()

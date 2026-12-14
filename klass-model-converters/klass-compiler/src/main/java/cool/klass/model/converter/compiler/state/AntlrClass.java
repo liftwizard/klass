@@ -694,7 +694,7 @@ public class AntlrClass
 	}
 
 	@Override
-	public ImmutableBag<String> getDuplicateMemberNames()
+	public ImmutableBag<String> getDuplicatePropertyNames()
 	{
 		return this.getDeclaredMemberNames()
 			.toBag()

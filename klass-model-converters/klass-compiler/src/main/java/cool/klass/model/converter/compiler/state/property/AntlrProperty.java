@@ -221,12 +221,12 @@ public abstract class AntlrProperty
 		}
 	}
 
-	public final void reportDuplicateMemberName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	public final void reportDuplicatePropertyName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.reportDuplicateMemberName(compilerAnnotationHolder, Lists.immutable.empty());
+		this.reportDuplicatePropertyName(compilerAnnotationHolder, Lists.immutable.empty());
 	}
 
-	public final void reportDuplicateMemberName(
+	public final void reportDuplicatePropertyName(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull ImmutableList<? extends AntlrProperty> duplicatesInOtherCompilationUnits
 	)
