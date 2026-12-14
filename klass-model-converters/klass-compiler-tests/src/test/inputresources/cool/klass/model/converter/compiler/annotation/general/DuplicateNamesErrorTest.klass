@@ -64,3 +64,9 @@ service DuplicateTopLevelElementResource on DuplicateTopLevelElement
             projection  : DuplicateTopLevelElement;
         }
 }
+
+interface DuplicateAssociationEndSignatureOwner
+{
+    duplicateSignature: DuplicateAssociationEndSignatureOwner[0..*];
+    duplicateSignature: DuplicateAssociationEndSignatureOwner[0..*];
+}
