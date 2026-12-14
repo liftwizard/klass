@@ -469,11 +469,13 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		);
 		ParserRuleContext optionalMarker = this.getElementContext().getRuleContext(OptionalMarkerContext.class, 0);
 		AntlrModifier keyModifier = this.getModifiers().detect(AntlrModifier::isKey);
+		// A key modifier inferred from the id modifier is not in the source, so underline the id modifier it came from.
+		AntlrElement declaredModifier = keyModifier.getMacroElement().orElse(keyModifier);
 		compilerAnnotationHolder.add(
 			"ERR_OPT_KEY",
 			message,
 			this,
-			Lists.immutable.with(optionalMarker, keyModifier.getElementContext())
+			Lists.immutable.with(optionalMarker, declaredModifier.getElementContext())
 		);
 	}
 
