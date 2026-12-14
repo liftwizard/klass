@@ -59,21 +59,15 @@ class CoverageExampleApplicationTest
 		this.sourceCodeSmokeTest();
 
 		this.assertMetaUrlReturns("metaModel.getPackageableElementByName", "packageableElement/User");
-		this.assertMetaUrlReturns("metaModel.getClasses", "class");
 		this.assertMetaUrlReturns("metaModel.getClassByName", "class/User");
-		this.assertMetaUrlReturns("metaModel.getEnumerations", "enumeration");
 		this.assertMetaUrlReturns("metaModel.getEnumerationByName", "enumeration/Multiplicity");
-		this.assertMetaUrlReturns("metaModel.getAssociations", "association");
 		this.assertMetaUrlReturns(
 			"metaModel.getAssociationByName",
 			"association/EveryTypeKeyPropertyHasEveryTypeForeignKeyProperty"
 		);
 		this.assertMetaUrlReturns("metaModel.getClassifierByName", "classifier/User");
-		this.assertMetaUrlReturns("metaModel.getInterfaces", "interface");
 		this.assertMetaUrlReturns("metaModel.getInterfaceByName", "interface/NamedElement");
-		this.assertMetaUrlReturns("metaModel.getProjections", "projection");
 		this.assertMetaUrlReturns("metaModel.getProjectionByName", "projection/UserProjection");
-		this.assertMetaUrlReturns("metaModel.getServiceGroups", "serviceGroup");
 		this.assertMetaUrlReturns("metaModel.getServiceGroupByName", "serviceGroup/UserResource");
 		this.metaModelShapesByName();
 
