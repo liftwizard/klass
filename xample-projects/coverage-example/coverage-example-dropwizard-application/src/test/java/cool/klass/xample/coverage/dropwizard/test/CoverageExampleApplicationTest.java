@@ -272,6 +272,7 @@ class CoverageExampleApplicationTest
 	{
 		this.assertMetaUrlReturns("metaModel.classByName.PropertiesOptional", "class/PropertiesOptional");
 		this.assertMetaUrlReturns("metaModel.classByName.ClassWithDerivedProperty", "class/ClassWithDerivedProperty");
+		this.assertMetaUrlReturns("metaModel.classByName.UserVersion", "class/UserVersion");
 		this.assertMetaUrlReturns(
 			"metaModel.associationByName.ClassHasClassesWithDerivedProperty",
 			"association/ClassHasClassesWithDerivedProperty"
@@ -285,12 +286,37 @@ class CoverageExampleApplicationTest
 			"association/CompositeKeyReference"
 		);
 		this.assertMetaUrlReturns(
+			"metaModel.associationByName.FilteredSourceHasOrFilteredTargets",
+			"association/FilteredSourceHasOrFilteredTargets"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.FilteredSourceHasEdgePointFilteredTargets",
+			"association/FilteredSourceHasEdgePointFilteredTargets"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.PropertiesRequiredHasCreatedBy",
+			"association/PropertiesRequiredHasCreatedBy"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.PropertiesRequiredHasLastUpdatedBy",
+			"association/PropertiesRequiredHasLastUpdatedBy"
+		);
+		this.assertMetaUrlReturns("metaModel.associationByName.UserHasVersion", "association/UserHasVersion");
+		this.assertMetaUrlReturns(
 			"metaModel.projectionByName.VersionedOwnedSourceProjection",
 			"projection/VersionedOwnedSourceProjection"
 		);
 		this.assertMetaUrlReturns(
 			"metaModel.serviceGroupByName.PropertiesOptionalResource",
 			"serviceGroup/PropertiesOptionalResource"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.serviceGroupByName.PropertiesRequiredResource",
+			"serviceGroup/PropertiesRequiredResource"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.serviceGroupByName.EveryTypeKeyPropertyResource",
+			"serviceGroup/EveryTypeKeyPropertyResource"
 		);
 	}
 

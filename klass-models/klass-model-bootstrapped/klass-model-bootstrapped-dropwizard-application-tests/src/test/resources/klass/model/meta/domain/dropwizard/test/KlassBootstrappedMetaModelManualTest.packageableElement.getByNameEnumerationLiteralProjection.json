@@ -1,0 +1,9 @@
+{
+	"__typename": "klass.model.meta.domain.NamedProjection",
+	"name": "EnumerationLiteralProjection",
+	"packageName": "klass.model.meta.domain",
+	"rootProjection":
+	{
+		"name": "EnumerationLiteralProjection"
+	}
+}

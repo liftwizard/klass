@@ -45,6 +45,43 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertUrlReturns("packageableElement.getAllMeta", "/meta/packageableElement");
 		this.assertUrlReturns("packageableElement.getByName", "/meta/packageableElement/Association");
 		this.assertUrlReturns("packageableElement.getByNameEnumeration", "/meta/packageableElement/Enumeration");
+		this.assertUrlReturns("packageableElement.getByNameKlass", "/meta/packageableElement/Klass");
+		this.assertUrlReturns("packageableElement.getByNameParameter", "/meta/packageableElement/Parameter");
+		this.assertUrlReturns("packageableElement.getByNameServiceOrderBy", "/meta/packageableElement/ServiceOrderBy");
+		this.assertUrlReturns(
+			"packageableElement.getByNameEnumerationLiteral",
+			"/meta/packageableElement/EnumerationLiteral"
+		);
+		this.assertUrlReturns(
+			"packageableElement.getByNameFloatingPointLiteral",
+			"/meta/packageableElement/FloatingPointLiteral"
+		);
+		this.assertUrlReturns("packageableElement.getByNameElement", "/meta/packageableElement/Element");
+		this.assertUrlReturns(
+			"packageableElement.getByNameNumericPropertyValidation",
+			"/meta/packageableElement/NumericPropertyValidation"
+		);
+		this.assertUrlReturns(
+			"packageableElement.getByNameAssociationEndDirection",
+			"/meta/packageableElement/AssociationEndDirection"
+		);
+		this.assertUrlReturns("packageableElement.getByNameVerb", "/meta/packageableElement/Verb");
+		this.assertUrlReturns(
+			"packageableElement.getByNameEnumerationHasLiterals",
+			"/meta/packageableElement/EnumerationHasLiterals"
+		);
+		this.assertUrlReturns(
+			"packageableElement.getByNameServiceHasOrderBy",
+			"/meta/packageableElement/ServiceHasOrderBy"
+		);
+		this.assertUrlReturns(
+			"packageableElement.getByNameEnumerationLiteralProjection",
+			"/meta/packageableElement/EnumerationLiteralProjection"
+		);
+		this.assertUrlReturns(
+			"packageableElement.getByNamePackageableElementResource",
+			"/meta/packageableElement/PackageableElementResource"
+		);
 
 		this.assertUrlReturns("enumeration.getAllMeta", "/meta/enumeration");
 		this.assertUrlReturns("enumeration.getByName", "/meta/enumeration/PrimitiveType");
@@ -54,14 +91,30 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertUrlReturns("classifier.getAllMeta", "/meta/classifier");
 		this.assertUrlReturns("classifier.getByName", "/meta/classifier/Klass");
 		this.assertUrlReturns("classifier.getByNameInterface", "/meta/classifier/NamedElement");
+		this.assertUrlReturns("classifier.getByNameParameter", "/meta/classifier/Parameter");
+		this.assertUrlReturns("classifier.getByNameServiceOrderBy", "/meta/classifier/ServiceOrderBy");
+		this.assertUrlReturns("classifier.getByNameUserLiteral", "/meta/classifier/UserLiteral");
+		this.assertUrlReturns("classifier.getByNameFloatingPointLiteral", "/meta/classifier/FloatingPointLiteral");
+		this.assertUrlReturns("classifier.getByNameElement", "/meta/classifier/Element");
+		this.assertUrlReturns(
+			"classifier.getByNameNumericPropertyValidation",
+			"/meta/classifier/NumericPropertyValidation"
+		);
 
 		this.assertUrlReturns("interface.getAllMeta", "/meta/interface");
 		this.assertUrlReturns("interface.getByName", "/meta/interface/NamedElement");
 		this.assertUrlReturns("interface.getByNameElement", "/meta/interface/Element");
+		this.assertUrlReturns(
+			"interface.getByNameNumericPropertyValidation",
+			"/meta/interface/NumericPropertyValidation"
+		);
 
 		this.assertUrlReturns("class.getAllMeta", "/meta/class");
 		this.assertUrlReturns("class.getByName", "/meta/class/Klass");
 		this.assertUrlReturns("class.metaClass", "/meta/class/Classifier");
+		this.assertUrlReturns("class.getByNameParameter", "/meta/class/Parameter");
+		this.assertUrlReturns("class.getByNameServiceOrderBy", "/meta/class/ServiceOrderBy");
+		this.assertUrlReturns("class.getByNameUserLiteral", "/meta/class/UserLiteral");
 
 		this.assertUrlReturns("association.getAllMeta", "/meta/association");
 		this.assertUrlReturns("association.getByName", "/meta/association/ClassHasSuperClass");
