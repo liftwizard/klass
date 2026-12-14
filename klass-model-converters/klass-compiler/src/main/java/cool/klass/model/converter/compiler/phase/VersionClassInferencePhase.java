@@ -94,7 +94,7 @@ public class VersionClassInferencePhase
 			.makeString("");
 
 		AntlrModifier auditedModifier = klass.getModifierByName("audited");
-		String auditedSourceCode = auditedModifier == AntlrModifier.NOT_FOUND ? "" : " audited";
+		String auditedSourceCode = auditedModifier.isNotFound() ? "" : " audited";
 
 		// TODO: If main class is transient, version should also be transient, so copy classifier modifiers
 		// language=Klass

@@ -27,7 +27,6 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
-import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
@@ -535,7 +534,7 @@ public class AntlrClass
 
 	private void reportSuperClassNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.superClass.equals(Optional.of(AntlrClass.NOT_FOUND)))
+		if (this.superClass.map(AntlrClass::isNotFound).orElse(false))
 		{
 			ClassReferenceContext offendingToken = this.getElementContext()
 				.classHeader()
@@ -548,11 +547,7 @@ public class AntlrClass
 
 	private void reportExtendsConcrete(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (
-			this.superClass.isEmpty() ||
-			this.superClass.equals(Optional.of(NOT_FOUND)) ||
-			this.superClass.equals(Optional.of(AMBIGUOUS))
-		)
+		if (this.superClass.map(AntlrClass::isError).orElse(true))
 		{
 			return;
 		}
@@ -760,7 +755,7 @@ public class AntlrClass
 		if (this.superClass.isPresent())
 		{
 			AntlrDataTypeProperty<?> superClassProperty = this.superClass.get().getDataTypePropertyByName(name);
-			if (superClassProperty != AntlrEnumerationProperty.NOT_FOUND)
+			if (!superClassProperty.isNotFound())
 			{
 				return superClassProperty;
 			}
@@ -791,7 +786,7 @@ public class AntlrClass
 		if (this.superClass.isPresent())
 		{
 			AntlrModifier superClassProperty = this.superClass.get().getModifierByName(name);
-			if (superClassProperty != AntlrModifier.NOT_FOUND)
+			if (!superClassProperty.isNotFound())
 			{
 				return superClassProperty;
 			}

@@ -25,12 +25,10 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
-import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
-import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.value.TypeMemberReferencePathImpl.TypeMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
@@ -90,13 +88,13 @@ public class AntlrTypeMemberReferencePath
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.klass == AntlrClass.AMBIGUOUS)
+		if (this.klass.isAmbiguous())
 		{
 			// Covered by ERR_DUP_TOP
 			return;
 		}
 
-		if (this.klass == AntlrClass.NOT_FOUND)
+		if (this.klass.isNotFound())
 		{
 			ClassReferenceContext offendingToken = this.getElementContext().classReference();
 
@@ -117,7 +115,7 @@ public class AntlrTypeMemberReferencePath
 			return;
 		}
 
-		if (this.dataTypeProperty == AntlrEnumerationProperty.NOT_FOUND)
+		if (this.dataTypeProperty.isNotFound())
 		{
 			IdentifierContext identifier = this.getElementContext().memberReference().identifier();
 			String message = String.format("Cannot find member '%s.%s'.", currentClass.getName(), identifier.getText());
@@ -130,9 +128,7 @@ public class AntlrTypeMemberReferencePath
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
 		AntlrType type = this.dataTypeProperty.getType();
-		return type == AntlrEnumeration.NOT_FOUND || type == AntlrEnumeration.AMBIGUOUS ?
-			Lists.immutable.empty() :
-			Lists.immutable.with(type);
+		return type.isError() ? Lists.immutable.empty() : Lists.immutable.with(type);
 	}
 
 	@Override

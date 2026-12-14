@@ -497,7 +497,7 @@ public abstract class AntlrClassifier
 		for (var i = 0; i < this.declaredInterfaces.size(); i++)
 		{
 			AntlrInterface iface = this.declaredInterfaces.get(i);
-			if (iface == AntlrInterface.NOT_FOUND)
+			if (iface.isNotFound())
 			{
 				InterfaceReferenceContext offendingToken = this.getOffendingInterfaceReference(i);
 				String message = String.format("Cannot find interface '%s'.", offendingToken.getText());
@@ -513,7 +513,7 @@ public abstract class AntlrClassifier
 		for (var i = 0; i < this.declaredInterfaces.size(); i++)
 		{
 			AntlrInterface iface = this.declaredInterfaces.get(i);
-			if (iface == AntlrInterface.NOT_FOUND)
+			if (iface.isNotFound())
 			{
 				continue;
 			}
@@ -755,7 +755,7 @@ public abstract class AntlrClassifier
 		return this.declaredInterfaces
 			.asLazy()
 			.<String, AntlrDataTypeProperty<?>>collectWith(AntlrInterface::getDataTypePropertyByName, name)
-			.detectOptional((interfaceProperty) -> interfaceProperty != AntlrEnumerationProperty.NOT_FOUND)
+			.detectOptional((interfaceProperty) -> !interfaceProperty.isNotFound())
 			.orElse(AntlrEnumerationProperty.NOT_FOUND);
 	}
 
@@ -764,7 +764,7 @@ public abstract class AntlrClassifier
 		return this.declaredInterfaces
 			.asLazy()
 			.collectWith(AntlrInterface::getModifierByName, name)
-			.detectOptional((interfaceModifier) -> interfaceModifier != AntlrModifier.NOT_FOUND)
+			.detectOptional((interfaceModifier) -> !interfaceModifier.isNotFound())
 			.orElse(AntlrModifier.NOT_FOUND);
 	}
 

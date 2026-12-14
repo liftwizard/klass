@@ -84,7 +84,7 @@ public class AntlrServiceProjectionDispatch
 	// <editor-fold desc="Report Compiler Errors">
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.projection == AntlrProjection.NOT_FOUND)
+		if (this.projection.isNotFound())
 		{
 			ProjectionReferenceContext reference = this.getElementContext().projectionReference();
 
@@ -102,13 +102,13 @@ public class AntlrServiceProjectionDispatch
 			throw new AssertionError();
 		}
 
-		if (projectionClassifier == AntlrClassifier.NOT_FOUND || projectionClassifier == AntlrClassifier.AMBIGUOUS)
+		if (projectionClassifier.isError())
 		{
 			return;
 		}
 
 		AntlrClass serviceGroupKlass = this.service.getUrl().getServiceGroup().getKlass();
-		if (serviceGroupKlass == AntlrClass.AMBIGUOUS || serviceGroupKlass == AntlrClass.NOT_FOUND)
+		if (serviceGroupKlass.isError())
 		{
 			return;
 		}
