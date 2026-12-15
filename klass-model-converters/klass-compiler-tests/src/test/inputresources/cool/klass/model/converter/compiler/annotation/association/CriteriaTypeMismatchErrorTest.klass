@@ -60,3 +60,64 @@ association SubClassHasExampleClass1
 
     relationship this.redeclaredKey == ExampleClass1.longKey
 }
+
+interface FirstUnrelatedInterface
+{
+    unrelatedKey: String?;
+}
+
+interface SecondUnrelatedInterface
+{
+    unrelatedKey: Long?;
+}
+
+class ClassWithUnrelatedInterfaces
+    implements FirstUnrelatedInterface, SecondUnrelatedInterface
+{
+    id: Long key;
+}
+
+association ClassWithUnrelatedInterfacesHasExampleClass1
+{
+    classesWithUnrelatedInterfaces: ClassWithUnrelatedInterfaces[0..*];
+    exampleClass1: ExampleClass1[0..1];
+
+    relationship this.unrelatedKey == ExampleClass1.longKey
+}
+
+interface MostGeneralInterface
+{
+    specificKey: String?;
+}
+
+interface MoreSpecificInterface
+    implements MostGeneralInterface
+{
+    specificKey: Long?;
+}
+
+interface MostSpecificInterface
+    implements MoreSpecificInterface
+{
+}
+
+class SuperClassWithGeneralInterface
+    abstract
+    implements MostGeneralInterface
+{
+    id: Long key;
+}
+
+class SubClassWithSpecificInterface
+    extends SuperClassWithGeneralInterface
+    implements MostSpecificInterface
+{
+}
+
+association SubClassWithSpecificInterfaceHasExampleClass1
+{
+    subClassesWithSpecificInterface: SubClassWithSpecificInterface[0..*];
+    exampleClass1: ExampleClass1[0..1];
+
+    relationship this.specificKey == ExampleClass1.longKey
+}
