@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
+[31mError: Interface 'InterfaceWithUnrelatedInterfaces' inherits property 'unrelatedKey' from unrelated interfaces 'FirstUnrelatedInterface' and 'SecondUnrelatedInterface'. Expected 'InterfaceWithUnrelatedInterfaces' to declare it.[m
+
+At (CriteriaTypeMismatchErrorTest.klass:167:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m166║ [35minterface [39mInterfaceWithUnrelatedInterfaces
+[39m167║     [35mimplements [39mFirstUnrelatedInterface[36m, [39mSecondUnrelatedInterface
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m168║ [36m{
+[39m169║ [36m}
+[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:167:16[m
+[36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
+[36mLine:      [m167[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════
