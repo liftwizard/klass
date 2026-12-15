@@ -277,7 +277,7 @@ public final class CompilerAnnotationRenderer
 		int remaining = segments.makeString("").stripTrailing().length();
 
 		Ansi ansi = Ansi.ansi().fg(caretColor);
-		for (int i = 0; i < segments.size() && remaining > 0; i++)
+		for (var i = 0; i < segments.size() && remaining > 0; i++)
 		{
 			String segment = segments.get(i).substring(0, Math.min(remaining, segments.get(i).length()));
 			remaining -= segment.length();
