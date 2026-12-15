@@ -45,6 +45,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
@@ -52,7 +53,9 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrClass
 	extends AntlrClassifier
@@ -664,6 +667,22 @@ public class AntlrClass
 			(this.superClass.isPresent() && this.superClass.get().implementsInterface(iface)) ||
 			this.interfaceNotAtIndexImplements(index, iface)
 		);
+	}
+
+	@Override
+	protected ImmutableList<Pair<AntlrClassifier, ParserRuleContext>> getParentReferences()
+	{
+		return this.superClass
+			.map((superClass) ->
+				Lists.immutable.<Pair<AntlrClassifier, ParserRuleContext>>with(
+					Tuples.pair(
+						superClass,
+						this.getElementContext().classHeader().extendsDeclaration().classReference()
+					)
+				)
+			)
+			.orElseGet(Lists.immutable::empty)
+			.newWithAll(super.getParentReferences());
 	}
 
 	@Override

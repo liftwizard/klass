@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
+[31mError: Interface 'InterfaceWithTwoAmbiguousKeys' inherits property 'firstKey' from unrelated interfaces 'FirstInterfaceWithTwoKeys' and 'SecondInterfaceWithTwoKeys', and property 'secondKey' from unrelated interfaces 'FirstInterfaceWithTwoKeys' and 'SecondInterfaceWithTwoKeys'. Expected 'InterfaceWithTwoAmbiguousKeys' to declare them.[m
+
+At (CriteriaTypeMismatchErrorTest.klass:184:16)
+
+[39m  1║ [35mpackage [39mdummy
+[39m183║ [35minterface [39mInterfaceWithTwoAmbiguousKeys
+[39m184║     [35mimplements [39mFirstInterfaceWithTwoKeys[36m, [39mSecondInterfaceWithTwoKeys
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m185║ [36m{
+[39m186║ [36m}
+[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:184:16[m
+[36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
+[36mLine:      [m184[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════
