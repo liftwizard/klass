@@ -47,6 +47,7 @@ import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -161,11 +162,52 @@ public abstract class AntlrClassifier
 
 	public abstract AntlrReferenceProperty<?> getReferencePropertyByName(@Nonnull String name);
 
+	/**
+	 * Returns the declaration of the property that this classifier uses: its own, else what its superclass and interfaces each resolve.
+	 * Among those, a class's declaration wins, then the interface declaration that overrides every other.
+	 * When unrelated interfaces declare it, returns AMBIGUOUS, and reportAmbiguousInheritedProperties reports it once.
+	 */
 	public AntlrDataTypeProperty<?> getDataTypePropertyByName(String name)
 	{
-		return this.getHierarchy()
-			.<AntlrDataTypeProperty<?>>collect((each) -> each.declaredDataTypePropertiesByName.get(name))
-			.detectIfNone(Objects::nonNull, () -> AntlrEnumerationProperty.NOT_FOUND);
+		AntlrDataTypeProperty<?> declared = this.declaredDataTypePropertiesByName.get(name);
+		if (declared != null || this.inheritsFromCycle)
+		{
+			return declared == null ? AntlrEnumerationProperty.NOT_FOUND : declared;
+		}
+
+		ImmutableList<AntlrDataTypeProperty<?>> inherited = this.getInheritedDataTypeProperties(name);
+		return getMostSpecific(inherited).orElseGet(() ->
+			inherited.isEmpty() ? AntlrEnumerationProperty.NOT_FOUND : AntlrDataTypeProperty.AMBIGUOUS
+		);
+	}
+
+	/**
+	 * Returns the distinct declarations of the property that the superclass and the interfaces named in this classifier's header resolve.
+	 */
+	private ImmutableList<AntlrDataTypeProperty<?>> getInheritedDataTypeProperties(String name)
+	{
+		return this.getDeclaredParents()
+			.<AntlrDataTypeProperty<?>>collect((parent) -> parent.getDataTypePropertyByName(name))
+			.reject(AntlrDataTypeProperty::isNotFound)
+			.distinct();
+	}
+
+	/**
+	 * Returns AMBIGUOUS if a parent's own lookup was ambiguous, otherwise a class's declaration, otherwise the declaration whose interface extends every other declarer.
+	 */
+	private static Optional<AntlrDataTypeProperty<?>> getMostSpecific(ImmutableList<AntlrDataTypeProperty<?>> inherited)
+	{
+		if (inherited.anySatisfy(AntlrDataTypeProperty::isAmbiguous))
+		{
+			return Optional.of(AntlrDataTypeProperty.AMBIGUOUS);
+		}
+		return inherited.detectOptional(
+			(each) ->
+				each.getOwningClassifier() instanceof AntlrClass ||
+				inherited.allSatisfy((other) ->
+					each.getOwningClassifier().getHierarchy().contains(other.getOwningClassifier())
+				)
+		);
 	}
 
 	public AntlrModifier getModifierByName(String name)
@@ -425,10 +467,51 @@ public abstract class AntlrClassifier
 		if (!this.inheritsFromCycle)
 		{
 			this.reportRedundantInterface(compilerAnnotationHolder);
+			this.reportAmbiguousInheritedProperties(compilerAnnotationHolder);
 			this.reportForwardReference(compilerAnnotationHolder);
 		}
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
 		this.reportRedundantTemporalModifiers(compilerAnnotationHolder);
+	}
+
+	private void reportAmbiguousInheritedProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.getAllDataTypeProperties()
+			.collect(AntlrNamedElement::getName)
+			.reject(this.declaredDataTypePropertiesByName::containsKey)
+			.forEach((name) ->
+			{
+				ImmutableList<AntlrDataTypeProperty<?>> inherited = this.getInheritedDataTypeProperties(name);
+				if (getMostSpecific(inherited).isEmpty())
+				{
+					String message = String.format(
+						"%s '%s' inherits property '%s' from unrelated interfaces %s. Expected '%s' to declare it.",
+						this instanceof AntlrClass ? "Class" : "Interface",
+						this.getName(),
+						name,
+						inherited
+							.collect((each) -> "'" + each.getOwningClassifier().getName() + "'")
+							.makeString(" and "),
+						this.getName()
+					);
+					ImmutableList<ParserRuleContext> parentReferences = this.getParentReferences()
+						.select((parent) -> inherited.contains(parent.getOne().getDataTypePropertyByName(name)))
+						.collect(Pair::getTwo);
+					compilerAnnotationHolder.add("ERR_OVR_AMB", message, this, parentReferences);
+				}
+			});
+	}
+
+	/**
+	 * Returns the superclass and the interfaces that this classifier names in its header, each with its reference there.
+	 */
+	protected ImmutableList<Pair<AntlrClassifier, ParserRuleContext>> getParentReferences()
+	{
+		return this.declaredInterfaces
+			.<Pair<AntlrClassifier, ParserRuleContext>>collectWithIndex((each, index) ->
+				Tuples.pair(each, this.getOffendingInterfaceReference(index))
+			)
+			.toImmutable();
 	}
 
 	private void reportDuplicatePropertyNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -595,10 +678,7 @@ public abstract class AntlrClassifier
 
 	public ImmutableList<AntlrClassifier> getDeclaredParents()
 	{
-		return this.getSuperClass()
-			.<ImmutableList<AntlrClassifier>>map(Lists.immutable::with)
-			.orElseGet(Lists.immutable::empty)
-			.newWithAll(this.declaredInterfaces);
+		return this.getParentReferences().collect(Pair::getOne);
 	}
 
 	protected void reportCircularInheritance(CompilerAnnotationHolder compilerAnnotationHolder)
