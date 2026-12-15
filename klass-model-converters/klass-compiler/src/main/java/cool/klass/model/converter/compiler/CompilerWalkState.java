@@ -80,16 +80,16 @@ public class CompilerWalkState
 	private CompilationUnit currentCompilationUnit;
 
 	@Nullable
-	private String packageName;
-
-	@Nullable
 	private AntlrCompilationUnit compilationUnit;
 
 	@Nullable
-	private AntlrTopLevelElement topLevelDeclaration;
+	private PackageNameContext packageNameContext;
 
 	@Nullable
-	private AntlrEnumeration enumeration;
+	private String packageName;
+
+	@Nullable
+	private AntlrTopLevelElement topLevelDeclaration;
 
 	@Nullable
 	private AntlrClassifier classifier;
@@ -101,6 +101,9 @@ public class CompilerWalkState
 	private AntlrClass klass;
 
 	@Nullable
+	private AntlrEnumeration enumeration;
+
+	@Nullable
 	private AntlrAssociation association;
 
 	@Nullable
@@ -108,6 +111,20 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrAssociationEndSignature associationEndSignature;
+
+	@Nullable
+	private AntlrProjection projection;
+
+	@Nullable
+	private AntlrServiceGroup serviceGroup;
+
+	@Nullable
+	private AntlrUrl url;
+
+	@Nullable
+	private AntlrService service;
+
+	private int numClassifierMembers;
 
 	@Nullable
 	private AntlrDataTypeProperty<?> dataTypeProperty;
@@ -125,16 +142,7 @@ public class CompilerWalkState
 	private AntlrParameter parameter;
 
 	@Nullable
-	private AntlrProjection projection;
-
-	@Nullable
-	private AntlrServiceGroup serviceGroup;
-
-	@Nullable
-	private AntlrUrl url;
-
-	@Nullable
-	private AntlrService service;
+	private AntlrModifier classifierModifier;
 
 	@Nullable
 	private AntlrOrderBy orderBy;
@@ -149,15 +157,7 @@ public class CompilerWalkState
 	private AntlrOrderByOwner orderByOwner;
 
 	@Nullable
-	private AntlrModifier classifierModifier;
-
-	@Nullable
-	private PackageNameContext packageNameContext;
-
-	@Nullable
 	private AntlrParameterOwner parameterOwner;
-
-	private int numClassifierMembers;
 
 	public CompilerWalkState(AntlrDomainModel domainModel)
 	{
@@ -180,16 +180,28 @@ public class CompilerWalkState
 		}
 	}
 
-	@Nullable
-	public String getPackageName()
+	@Nonnull
+	public CompilationUnit getCurrentCompilationUnit()
 	{
-		return this.packageName;
+		return Objects.requireNonNull(this.currentCompilationUnit);
+	}
+
+	@Nullable
+	public AntlrCompilationUnit getCompilationUnit()
+	{
+		return Objects.requireNonNull(this.compilationUnit);
 	}
 
 	@Nullable
 	public PackageNameContext getPackageNameContext()
 	{
 		return this.packageNameContext;
+	}
+
+	@Nullable
+	public String getPackageName()
+	{
+		return this.packageName;
 	}
 
 	@Nullable
@@ -223,6 +235,35 @@ public class CompilerWalkState
 	}
 
 	@Nullable
+	public AntlrProjection getProjection()
+	{
+		return this.projection;
+	}
+
+	@Nullable
+	public AntlrServiceGroup getServiceGroup()
+	{
+		return this.serviceGroup;
+	}
+
+	@Nullable
+	public AntlrUrl getUrl()
+	{
+		return this.url;
+	}
+
+	@Nullable
+	public AntlrService getService()
+	{
+		return this.service;
+	}
+
+	public int getNumClassifierMembers()
+	{
+		return this.numClassifierMembers;
+	}
+
+	@Nullable
 	public AntlrDataTypeProperty<?> getDataTypeProperty()
 	{
 		return this.dataTypeProperty;
@@ -241,27 +282,9 @@ public class CompilerWalkState
 	}
 
 	@Nullable
-	public AntlrServiceGroup getServiceGroup()
+	public AntlrModifier getClassifierModifier()
 	{
-		return this.serviceGroup;
-	}
-
-	@Nullable
-	public AntlrUrl getUrl()
-	{
-		return this.url;
-	}
-
-	@Nullable
-	public AntlrProjection getProjection()
-	{
-		return this.projection;
-	}
-
-	@Nullable
-	public AntlrService getService()
-	{
-		return this.service;
+		return this.classifierModifier;
 	}
 
 	@Nullable
@@ -277,44 +300,21 @@ public class CompilerWalkState
 	}
 
 	@Nullable
-	public AntlrOrderByOwner getOrderByOwner()
-	{
-		return this.orderByOwner;
-	}
-
-	@Nullable
 	public AntlrClassifier getThisReference()
 	{
 		return this.thisReference;
 	}
 
 	@Nullable
-	public AntlrModifier getClassifierModifier()
+	public AntlrOrderByOwner getOrderByOwner()
 	{
-		return this.classifierModifier;
+		return this.orderByOwner;
 	}
 
 	@Nullable
 	public AntlrParameterOwner getParameterOwner()
 	{
 		return this.parameterOwner;
-	}
-
-	public int getNumClassifierMembers()
-	{
-		return this.numClassifierMembers;
-	}
-
-	@Nonnull
-	public CompilationUnit getCurrentCompilationUnit()
-	{
-		return Objects.requireNonNull(this.currentCompilationUnit);
-	}
-
-	@Nullable
-	public AntlrCompilationUnit getCompilationUnit()
-	{
-		return Objects.requireNonNull(this.compilationUnit);
 	}
 
 	public void enterCompilationUnit(CompilationUnit currentCompilationUnit)
@@ -363,10 +363,6 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.enumeration != null)
-		{
-			throw new AssertionError();
-		}
 		if (this.classifier != null)
 		{
 			throw new AssertionError();
@@ -379,11 +375,35 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.enumeration != null)
+		{
+			throw new AssertionError();
+		}
 		if (this.association != null)
 		{
 			throw new AssertionError();
 		}
 		if (this.associationEnd != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.projection != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.serviceGroup != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.url != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.service != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.numClassifierMembers != 0)
 		{
 			throw new AssertionError();
 		}
@@ -407,19 +427,7 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.projection != null)
-		{
-			throw new AssertionError();
-		}
-		if (this.serviceGroup != null)
-		{
-			throw new AssertionError();
-		}
-		if (this.url != null)
-		{
-			throw new AssertionError();
-		}
-		if (this.service != null)
+		if (this.classifierModifier != null)
 		{
 			throw new AssertionError();
 		}
@@ -439,15 +447,7 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.classifierModifier != null)
-		{
-			throw new AssertionError();
-		}
 		if (this.parameterOwner != null)
-		{
-			throw new AssertionError();
-		}
-		if (this.numClassifierMembers != 0)
 		{
 			throw new AssertionError();
 		}
@@ -459,11 +459,11 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.compilationUnit != other.compilationUnit)
+		if (this.currentCompilationUnit != other.currentCompilationUnit)
 		{
 			throw new AssertionError();
 		}
-		if (this.currentCompilationUnit != other.currentCompilationUnit)
+		if (this.compilationUnit != other.compilationUnit)
 		{
 			throw new AssertionError();
 		}
@@ -472,10 +472,6 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.topLevelDeclaration != other.topLevelDeclaration)
-		{
-			throw new AssertionError();
-		}
-		if (this.enumeration != other.enumeration)
 		{
 			throw new AssertionError();
 		}
@@ -491,6 +487,10 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.enumeration != other.enumeration)
+		{
+			throw new AssertionError();
+		}
 		if (this.association != other.association)
 		{
 			throw new AssertionError();
@@ -500,6 +500,26 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.associationEndSignature != other.associationEndSignature)
+		{
+			throw new AssertionError();
+		}
+		if (this.projection != other.projection)
+		{
+			throw new AssertionError();
+		}
+		if (this.serviceGroup != other.serviceGroup)
+		{
+			throw new AssertionError();
+		}
+		if (this.url != other.url)
+		{
+			throw new AssertionError();
+		}
+		if (this.service != other.service)
+		{
+			throw new AssertionError();
+		}
+		if (this.numClassifierMembers != other.numClassifierMembers)
 		{
 			throw new AssertionError();
 		}
@@ -523,19 +543,7 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.projection != other.projection)
-		{
-			throw new AssertionError();
-		}
-		if (this.serviceGroup != other.serviceGroup)
-		{
-			throw new AssertionError();
-		}
-		if (this.url != other.url)
-		{
-			throw new AssertionError();
-		}
-		if (this.service != other.service)
+		if (this.classifierModifier != other.classifierModifier)
 		{
 			throw new AssertionError();
 		}
@@ -555,15 +563,7 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.classifierModifier != other.classifierModifier)
-		{
-			throw new AssertionError();
-		}
 		if (this.parameterOwner != other.parameterOwner)
-		{
-			throw new AssertionError();
-		}
-		if (this.numClassifierMembers != other.numClassifierMembers)
 		{
 			throw new AssertionError();
 		}
