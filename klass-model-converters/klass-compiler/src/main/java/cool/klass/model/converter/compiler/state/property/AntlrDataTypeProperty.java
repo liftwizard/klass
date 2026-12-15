@@ -26,6 +26,7 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.annotation.GraftedContextSource;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
@@ -470,13 +471,25 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		);
 		ParserRuleContext optionalMarker = this.getElementContext().getRuleContext(OptionalMarkerContext.class, 0);
 		AntlrModifier keyModifier = this.getModifiers().detect(AntlrModifier::isKey);
-		// A key modifier inferred from the id modifier is not in the source, so underline the id modifier it came from.
-		AntlrElement declaredModifier = keyModifier.getMacroElement().orElse(keyModifier);
+		ImmutableList<ParserRuleContext> offendingContexts = Lists.immutable.with(
+			optionalMarker,
+			keyModifier.getElementContext()
+		);
+		CompilationUnit keyCompilationUnit = keyModifier.getCompilationUnit().get();
+		if (!keyCompilationUnit.isGrafted())
+		{
+			compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
+			return;
+		}
+
+		// A key modifier inferred from the id modifier is not in the source, so it is shown spliced into the property's line.
 		compilerAnnotationHolder.add(
 			"ERR_OPT_KEY",
 			message,
 			this,
-			Lists.immutable.with(optionalMarker, declaredModifier.getElementContext())
+			this.getSurroundingElements(),
+			offendingContexts,
+			new GraftedContextSource(this.getCompilationUnit().get(), keyCompilationUnit)
 		);
 	}
 
