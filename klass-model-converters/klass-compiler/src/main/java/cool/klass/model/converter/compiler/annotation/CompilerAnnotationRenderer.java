@@ -22,7 +22,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.AnsiTokenColorizer;
@@ -31,12 +31,11 @@ import cool.klass.model.converter.compiler.token.categories.TokenCategories;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.set.MutableSet;
-import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.set.mutable.SetAdapter;
-import org.eclipse.collections.impl.tuple.Tuples;
 import org.fusesource.jansi.Ansi;
 import org.fusesource.jansi.Ansi.Color;
 import org.slf4j.Logger;
@@ -71,8 +70,11 @@ public final class CompilerAnnotationRenderer
 		Snippet snippet = annotation.getSnippet();
 		Color caretColor = CompilerAnnotationRenderer.getCaretColor(annotation.getSeverity());
 		String contextString = this.getContextString(snippet, caretColor);
-		String locationMessage = CompilerAnnotationRenderer.getOptionalLocationMessage(snippet);
-		String causeString = this.getCauseString(snippet);
+		// Code grafted by an in-place macro is shown spliced into the surrounding lines, so it is located at the macro element that inferred it.
+		Snippet locationSnippet =
+			snippet.snippetSource() instanceof GraftedCodeSource ? snippet.getMacroCause().orElseThrow() : snippet;
+		String locationMessage = CompilerAnnotationRenderer.getOptionalLocationMessage(locationSnippet);
+		String causeString = this.getCauseString(locationSnippet);
 		String ideUrlMessage = this.getIdeUrlMessage(annotation);
 		String severityName = annotation.isError() ? "Error" : "Warning";
 
@@ -102,7 +104,7 @@ public final class CompilerAnnotationRenderer
 			format,
 			annotationCodeString,
 			headlineString,
-			CompilerAnnotationRenderer.getShortLocationString(snippet),
+			CompilerAnnotationRenderer.getShortLocationString(locationSnippet),
 			contextString,
 			locationMessage,
 			causeString,
@@ -167,7 +169,8 @@ public final class CompilerAnnotationRenderer
 			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)
 			.into(SetAdapter.adapt(new LinkedHashSet<>()));
 
-		if (!contextTokens.containsAll(underlinedTokens))
+		ImmutableList<TokenLine> tokenLines = snippetSource.getTokenLines(contextTokens);
+		if (!tokenLines.flatCollect(TokenLine::getTokens).containsAll(underlinedTokens))
 		{
 			String message = snippet
 				.offendingContexts()
@@ -179,26 +182,39 @@ public final class CompilerAnnotationRenderer
 			LOGGER.warn("Not all underlined tokens are in the context: {}", message);
 		}
 
-		MutableSet<Pair<CompilationUnit, Integer>> underlinedLines = underlinedTokens.collect((token) ->
-			Tuples.pair(snippetSource.getCompilationUnit(token), token.getLine())
-		);
-
-		ImmutableList<TokenLine> tokenLines = snippetSource.getTokenLines(contextTokens);
+		MutableSet<Token> macroTokens = CompilerAnnotationRenderer.getMacroTokens(snippetSource);
 		MutableList<AbstractContextString> contextStrings = Lists.mutable.empty();
 
 		for (TokenLine tokenLine : tokenLines)
 		{
 			Ansi ansi = Ansi.ansi();
-			tokenLine.getTokens().forEach((token) -> this.ansiTokenColorizer.colorizeText(ansi, token));
+			for (Token token : tokenLine.getTokens())
+			{
+				// A spliced token has no whitespace of its own in the line it is spliced into.
+				if (tokenLine.isSpliced(token))
+				{
+					ansi.a(" ");
+				}
+				this.ansiTokenColorizer.colorizeText(ansi, token);
+			}
 
 			if (!ansi.toString().endsWith(System.getProperty("line.separator")))
 			{
 				ansi.newline();
 			}
 			contextStrings.add(new ContextString(tokenLine.getLine(), ansi.toString(), tokenLine.isGenerated()));
-			if (underlinedLines.contains(Tuples.pair(tokenLine.getCompilationUnit(), tokenLine.getLine())))
+			if (
+				tokenLine
+					.getTokens()
+					.anySatisfy((token) -> underlinedTokens.contains(token) || macroTokens.contains(token))
+			)
 			{
-				String underline = CompilerAnnotationRenderer.getUnderline(tokenLine, underlinedTokens, caretColor);
+				String underline = CompilerAnnotationRenderer.getUnderline(
+					tokenLine,
+					underlinedTokens,
+					macroTokens,
+					caretColor
+				);
 				contextStrings.add(new UnderlineContextString(tokenLine.getLine(), underline));
 			}
 		}
@@ -230,28 +246,68 @@ public final class CompilerAnnotationRenderer
 		return contextTokens;
 	}
 
+	/**
+	 * {@return the in-place macro element's tokens, which are underlined in the cause color, because the code it generated is shown spliced into the same lines instead of in a separate cause}
+	 */
+	@Nonnull
+	private static MutableSet<Token> getMacroTokens(@Nonnull SnippetSource snippetSource)
+	{
+		if (!(snippetSource instanceof GraftedSnippetSource graftedSnippetSource))
+		{
+			return Sets.mutable.empty();
+		}
+		AntlrElement macroElement = graftedSnippetSource.graftedCompilationUnit().getMacroElement().orElseThrow();
+		return CompilerAnnotationRenderer.getUnderlinedTokenRange(
+			macroElement.getElementContext(),
+			snippetSource
+		).toSet();
+	}
+
 	private static String getUnderline(
 		TokenLine tokenLine,
 		MutableSet<Token> underlinedTokens,
+		MutableSet<Token> macroTokens,
 		@Nonnull Color caretColor
 	)
 	{
-		String uncoloredString = tokenLine
-			.getTokens()
-			.collectWith(CompilerAnnotationRenderer::getSpaceOrUnderline, underlinedTokens)
-			.makeString("")
-			.stripTrailing();
+		ImmutableList<Token> tokens = tokenLine.getTokens();
+		ImmutableList<String> segments = tokens.collect((token) ->
+			CompilerAnnotationRenderer.getSpaceOrUnderline(tokenLine, token, underlinedTokens, macroTokens)
+		);
+		int remaining = segments.makeString("").stripTrailing().length();
 
-		return Ansi.ansi()
-			.fg(caretColor)
-			.a(uncoloredString + "\n")
-			.toString();
+		Ansi ansi = Ansi.ansi().fg(caretColor);
+		for (var i = 0; i < segments.size() && remaining > 0; i++)
+		{
+			String segment = segments.get(i).substring(0, Math.min(remaining, segments.get(i).length()));
+			remaining -= segment.length();
+			Token token = tokens.get(i);
+			if (macroTokens.contains(token) && !underlinedTokens.contains(token))
+			{
+				ansi.fg(Color.GREEN).a(segment).fg(caretColor);
+			}
+			else
+			{
+				ansi.a(segment);
+			}
+		}
+		return ansi.a("\n").toString();
 	}
 
-	private static String getSpaceOrUnderline(Token token, MutableSet<Token> underlinedTokens)
+	private static String getSpaceOrUnderline(
+		TokenLine tokenLine,
+		Token token,
+		MutableSet<Token> underlinedTokens,
+		MutableSet<Token> macroTokens
+	)
 	{
 		String text = token.getText();
-		if (underlinedTokens.contains(token))
+		if (tokenLine.isSpliced(token))
+		{
+			// Mark a spliced token with plus signs, because it is not in the source.
+			return " " + "+".repeat(text.length());
+		}
+		if (underlinedTokens.contains(token) || macroTokens.contains(token))
 		{
 			return "^".repeat(text.length());
 		}

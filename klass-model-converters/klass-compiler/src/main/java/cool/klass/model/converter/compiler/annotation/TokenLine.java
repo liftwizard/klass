@@ -24,7 +24,6 @@ import java.util.Objects;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.Token;
-import org.antlr.v4.runtime.TokenSource;
 import org.antlr.v4.runtime.TokenStream;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -47,11 +46,27 @@ public class TokenLine
 		this.compilationUnit = Objects.requireNonNull(compilationUnit);
 		this.generated = generated;
 
-		TokenSource tokenSource = compilationUnit.getTokenStream().getTokenSource();
-		if (tokens.anySatisfy((token) -> token.getTokenSource() != tokenSource))
+		if (tokens.isEmpty() || this.isSpliced(tokens.getFirst()))
 		{
-			throw new AssertionError("Expected every token on line " + line + " to come from " + compilationUnit);
+			throw new AssertionError("Expected line " + line + " to start with a token from " + compilationUnit);
 		}
+	}
+
+	/**
+	 * {@return this line with the spliced tokens inserted after the given token, or this line if it does not contain that token}
+	 */
+	TokenLine withSplice(Token after, ImmutableList<Token> splicedTokens)
+	{
+		int index = this.tokens.indexOf(after);
+		if (index < 0)
+		{
+			return this;
+		}
+		ImmutableList<Token> result = this.tokens
+			.take(index + 1)
+			.newWithAll(splicedTokens)
+			.newWithAll(this.tokens.drop(index + 1));
+		return new TokenLine(this.line, result, this.compilationUnit, this.generated);
 	}
 
 	/**
@@ -153,6 +168,14 @@ public class TokenLine
 	public ImmutableList<Token> getTokens()
 	{
 		return this.tokens;
+	}
+
+	/**
+	 * {@return whether the token was spliced into this line from another compilation unit, like a keyword inferred by a macro}
+	 */
+	public boolean isSpliced(Token token)
+	{
+		return token.getTokenSource() != this.compilationUnit.getTokenStream().getTokenSource();
 	}
 
 	public CompilationUnit getCompilationUnit()
