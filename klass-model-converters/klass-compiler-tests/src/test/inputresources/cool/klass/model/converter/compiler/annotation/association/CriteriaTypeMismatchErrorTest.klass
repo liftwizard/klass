@@ -18,3 +18,45 @@ association DoubleOwnedAssociation
 
     relationship this.longKey == ExampleClass2.stringForeignKey
 }
+
+interface InterfaceOfSuperSuperClass
+{
+    redeclaredKey: String?;
+}
+
+interface InterfaceOfSuperClass
+{
+}
+
+interface InterfaceOfSubClass
+{
+    redeclaredKey: Long?;
+}
+
+class SuperSuperClass
+    abstract
+    implements InterfaceOfSuperSuperClass
+{
+    id: Long key;
+}
+
+class SuperClass
+    abstract
+    extends SuperSuperClass
+    implements InterfaceOfSuperClass
+{
+}
+
+class SubClass
+    extends SuperClass
+    implements InterfaceOfSubClass
+{
+}
+
+association SubClassHasExampleClass1
+{
+    subClasses: SubClass[0..*];
+    exampleClass1: ExampleClass1[0..1];
+
+    relationship this.redeclaredKey == ExampleClass1.longKey
+}
