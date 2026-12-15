@@ -53,6 +53,7 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
 
@@ -665,6 +666,22 @@ public class AntlrClass
 			(this.superClass.isPresent() && this.superClass.get().implementsInterface(iface)) ||
 			this.interfaceNotAtIndexImplements(index, iface)
 		);
+	}
+
+	@Override
+	protected ImmutableList<Pair<AntlrClassifier, ParserRuleContext>> getOffendingParentReferences()
+	{
+		return this.superClass
+			.map((superClass) ->
+				Lists.immutable.<Pair<AntlrClassifier, ParserRuleContext>>with(
+					Tuples.pair(
+						superClass,
+						this.getElementContext().classHeader().extendsDeclaration().classReference()
+					)
+				)
+			)
+			.orElseGet(Lists.immutable::empty)
+			.newWithAll(super.getOffendingParentReferences());
 	}
 
 	@Override

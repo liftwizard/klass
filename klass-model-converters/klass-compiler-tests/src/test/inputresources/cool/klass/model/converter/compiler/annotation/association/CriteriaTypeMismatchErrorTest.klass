@@ -121,3 +121,66 @@ association SubClassWithSpecificInterfaceHasExampleClass1
 
     relationship this.specificKey == ExampleClass1.longKey
 }
+
+interface DiamondTopInterface
+{
+    diamondKey: Long?;
+}
+
+interface DiamondLeftInterface
+    implements DiamondTopInterface
+{
+}
+
+interface DiamondRightInterface
+    implements DiamondTopInterface
+{
+}
+
+class ClassWithDiamondInterfaces
+    implements DiamondLeftInterface, DiamondRightInterface
+{
+    id: Long key;
+}
+
+association ClassWithDiamondInterfacesHasExampleClass1
+{
+    classesWithDiamondInterfaces: ClassWithDiamondInterfaces[0..*];
+    exampleClass1: ExampleClass1[0..1];
+
+    relationship this.diamondKey == ExampleClass1.longKey
+}
+
+class SuperClassWithUnrelatedInterfaces
+    abstract
+    implements FirstUnrelatedInterface, SecondUnrelatedInterface
+{
+    id: Long key;
+}
+
+class SubClassOfSuperClassWithUnrelatedInterfaces
+    extends SuperClassWithUnrelatedInterfaces
+{
+}
+
+interface InterfaceWithUnrelatedInterfaces
+    implements FirstUnrelatedInterface, SecondUnrelatedInterface
+{
+}
+
+interface FirstInterfaceWithTwoKeys
+{
+    firstKey: Long?;
+    secondKey: Long?;
+}
+
+interface SecondInterfaceWithTwoKeys
+{
+    firstKey: Long?;
+    secondKey: Long?;
+}
+
+interface InterfaceWithTwoAmbiguousKeys
+    implements FirstInterfaceWithTwoKeys, SecondInterfaceWithTwoKeys
+{
+}
