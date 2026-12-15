@@ -506,15 +506,22 @@ public abstract class AntlrClassifier
 			return;
 		}
 
-		for (AntlrDataTypeProperty<?> idProperty : idProperties)
-		{
-			idProperty.reportIdPropertyWithKeyProperties(compilerAnnotationHolder);
-		}
-
-		for (AntlrDataTypeProperty<?> nonIdKeyProperty : nonIdKeyProperties)
-		{
-			nonIdKeyProperty.reportKeyPropertyWithIdProperties(compilerAnnotationHolder);
-		}
+		String message = String.format(
+			"Class '%s' may have id properties or non-id key properties, but not both. Id properties: %s. Non-id key properties: %s.",
+			this.getName(),
+			idProperties.collect(AntlrNamedElement::getName).makeString(),
+			nonIdKeyProperties.collect(AntlrNamedElement::getName).makeString()
+		);
+		ImmutableList<AntlrDataTypeProperty<?>> offendingProperties = this.declaredDataTypeProperties
+			.select((property) -> property.isId() || property.isKey())
+			.toImmutable();
+		compilerAnnotationHolder.add(
+			"ERR_KEY_IDS",
+			message,
+			this,
+			this.getSurroundingElements().newWithAll(offendingProperties),
+			offendingProperties.collect(AntlrNamedElement::getNameContext)
+		);
 	}
 
 	private void reportInterfaceNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
