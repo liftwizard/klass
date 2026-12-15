@@ -61,7 +61,7 @@ public class ClassTemporalPropertyInferencePhase
 			var sourceCodeText = new StringBuilder();
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isValidRange))
 			{
-				sourceCodeText.append("    valid    : TemporalRange?   valid private;\n");
+				sourceCodeText.append("    valid: TemporalRange? valid private;\n");
 			}
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isValidFrom))
 			{
@@ -69,7 +69,7 @@ public class ClassTemporalPropertyInferencePhase
 			}
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isValidTo))
 			{
-				sourceCodeText.append("    validTo  : TemporalInstant? valid to;\n");
+				sourceCodeText.append("    validTo: TemporalInstant? valid to;\n");
 			}
 			this.runCompilerMacro(inPlaceContext, sourceCodeText.toString(), validTemporalModifier);
 		}
@@ -80,7 +80,7 @@ public class ClassTemporalPropertyInferencePhase
 			var sourceCodeText = new StringBuilder();
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isSystemRange))
 			{
-				sourceCodeText.append("    system    : TemporalRange?   system private;\n");
+				sourceCodeText.append("    system: TemporalRange? system private;\n");
 			}
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isSystemFrom))
 			{
@@ -88,7 +88,7 @@ public class ClassTemporalPropertyInferencePhase
 			}
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isSystemTo))
 			{
-				sourceCodeText.append("    systemTo  : TemporalInstant? system to;\n");
+				sourceCodeText.append("    systemTo: TemporalInstant? system to;\n");
 			}
 			this.runCompilerMacro(inPlaceContext, sourceCodeText.toString(), systemTemporalModifier);
 		}

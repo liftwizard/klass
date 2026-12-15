@@ -54,7 +54,7 @@ public class ServiceCriteriaInferencePhase
 		{
 			return;
 		}
-		var sourceCodeText = "            criteria    : all;\n";
+		var sourceCodeText = "            criteria: all;\n";
 		this.runCompilerMacro(inPlaceContext, sourceCodeText);
 	}
 
