@@ -948,26 +948,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 	}
 
-	public void reportIdPropertyWithKeyProperties(CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format(
-			"Class '%s' may have id properties or non-id key properties, but not both. Found id property: %s.",
-			this.owningClassifier.getName(),
-			this
-		);
-		compilerAnnotationHolder.add("ERR_KEY_IDS", message, this);
-	}
-
-	public void reportKeyPropertyWithIdProperties(CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format(
-			"Class '%s' may have id properties or non-id key properties, but not both. Found non-id key property: %s.",
-			this.owningClassifier.getName(),
-			this
-		);
-		compilerAnnotationHolder.add("ERR_KEY_IDS", message, this);
-	}
-
 	public void reportTransientIdProperties(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		ImmutableList<AntlrModifier> idModifiers = this.getModifiersByName("id");
