@@ -83,13 +83,13 @@ public class AuditPropertyInferencePhase
 		if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isCreatedBy))
 		{
 			sourceCodeText
-				.append("    createdById    : String createdBy private userId final")
+				.append("    createdById: String createdBy private userId final")
 				.append(validationSourceCode)
 				.append(";\n");
 		}
 		if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isCreatedOn))
 		{
-			sourceCodeText.append("    createdOn      : Instant createdOn final;\n");
+			sourceCodeText.append("    createdOn: Instant createdOn final;\n");
 		}
 		if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isLastUpdatedBy))
 		{
