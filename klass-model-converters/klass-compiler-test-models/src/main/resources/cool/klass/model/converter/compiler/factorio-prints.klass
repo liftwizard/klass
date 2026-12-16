@@ -102,8 +102,8 @@ association UserHasEntitlements
 class BlueprintString
 {
     sha            : String key minLength(40) maxLength(40);
-    createdById    : String createdBy userId final private;
-    createdOn      : Instant createdOn final;
+    createdById    : String createdBy;
+    createdOn      : Instant createdOn;
     blueprintString: String maxLength(33_554_432);
 }
 
@@ -280,8 +280,8 @@ class Blueprint
     blueprintStringSha : String private minLength(40) maxLength(40);
 
     // Overridden to make them not private. Should they just be public by default?
-    createdById            : String createdBy userId final private;
-    lastUpdatedById        : String lastUpdatedBy userId private;
+    createdById            : String createdBy;
+    lastUpdatedById        : String lastUpdatedBy;
 
     title              : String maxLength(512);
     descriptionMarkdown: String maxLength(131_072);
@@ -367,7 +367,7 @@ class DisqusComment
     replyToId           : Long? private;
     authorName          : String? private;
     blueprintKey        : String private maxLength(256);
-    createdOn           : Instant? createdOn final;
+    createdOn           : Instant? createdOn;
     text                : String maxLength(32_768);
     deleted             : Boolean;
 }

@@ -12,8 +12,8 @@ class Owner
     audited
 {
     key            : String key;
-    createdById    : String createdBy userId final private;
-    lastUpdatedById: String lastUpdatedBy userId private;
+    createdById    : String createdBy;
+    lastUpdatedById: String lastUpdatedBy;
     value          : String;
 }
 

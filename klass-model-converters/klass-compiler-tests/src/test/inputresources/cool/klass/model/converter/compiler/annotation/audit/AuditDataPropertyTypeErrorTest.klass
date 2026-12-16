@@ -16,9 +16,9 @@ class DummyClass systemTemporal versioned audited
     system         : DummyEnumeration system;
     systemFrom     : DummyEnumeration system from;
     systemTo       : DummyEnumeration system to;
-    createdById    : DummyEnumeration createdBy userId final maximumLength(256);
-    createdOn      : DummyEnumeration createdOn final;
-    lastUpdatedById: DummyEnumeration lastUpdatedBy userId maximumLength(256);
+    createdById    : DummyEnumeration createdBy maximumLength(256);
+    createdOn      : DummyEnumeration createdOn;
+    lastUpdatedById: DummyEnumeration lastUpdatedBy maximumLength(256);
 }
 
 class DummyClass2
@@ -49,7 +49,7 @@ class DummyClass4
 
 class DummyClass5
 {
-    id: String key userId lastUpdatedBy maximumLength(256);
+    id: String key lastUpdatedBy maximumLength(256);
 }
 
 service DummyClass2Service on DummyClass2

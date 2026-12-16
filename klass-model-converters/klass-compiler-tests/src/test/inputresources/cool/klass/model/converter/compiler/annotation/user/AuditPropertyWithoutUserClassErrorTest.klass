@@ -6,7 +6,7 @@ class DummyClass systemTemporal versioned audited
     system         : TemporalRange?   system private;
     systemFrom     : TemporalInstant? system from;
     systemTo       : TemporalInstant? system to;
-    createdById    : String createdBy userId final private maximumLength(256);
-    createdOn      : Instant createdOn final;
-    lastUpdatedById: String lastUpdatedBy userId private maximumLength(256);
+    createdById    : String createdBy maximumLength(256);
+    createdOn      : Instant createdOn;
+    lastUpdatedById: String lastUpdatedBy maximumLength(256);
 }
