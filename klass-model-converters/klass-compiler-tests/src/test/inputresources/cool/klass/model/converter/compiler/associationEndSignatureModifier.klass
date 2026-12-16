@@ -1,0 +1,11 @@
+package dummy
+
+user User
+{
+    userId: String key userId;
+}
+
+interface CreatedBySignature
+{
+    createdBy: User[1..1] createdBy;
+}
