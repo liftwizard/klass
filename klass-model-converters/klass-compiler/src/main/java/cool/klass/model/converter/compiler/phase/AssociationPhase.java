@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
@@ -37,9 +36,6 @@ public class AssociationPhase
 	@Nullable
 	private AntlrAssociation association;
 
-	@Nullable
-	private AntlrAssociationEnd associationEnd;
-
 	public AssociationPhase(@Nonnull CompilerState compilerState)
 	{
 		super(compilerState);
@@ -48,8 +44,6 @@ public class AssociationPhase
 	@Override
 	public void enterAssociationDeclaration(@Nonnull AssociationDeclarationContext ctx)
 	{
-		super.enterAssociationDeclaration(ctx);
-
 		if (this.association != null)
 		{
 			throw new IllegalStateException();
@@ -62,13 +56,15 @@ public class AssociationPhase
 			this.compilerState.getOrdinal(ctx),
 			identifier
 		);
+		this.compilerState.getDomainModel().enterAssociationDeclaration(this.association);
+
+		super.enterAssociationDeclaration(ctx);
 	}
 
 	@Override
 	public void exitAssociationDeclaration(@Nonnull AssociationDeclarationContext ctx)
 	{
 		this.association.exitAssociationDeclaration();
-		this.compilerState.getDomainModel().exitAssociationDeclaration(this.association);
 		this.association = null;
 
 		super.exitAssociationDeclaration(ctx);
@@ -77,12 +73,6 @@ public class AssociationPhase
 	@Override
 	public void enterAssociationEnd(@Nonnull AssociationEndContext ctx)
 	{
-		super.enterAssociationEnd(ctx);
-
-		if (this.associationEnd != null)
-		{
-			throw new IllegalStateException();
-		}
 		if (this.classReferenceOwner != null)
 		{
 			throw new IllegalStateException();
@@ -92,7 +82,7 @@ public class AssociationPhase
 			throw new IllegalStateException();
 		}
 
-		this.associationEnd = new AntlrAssociationEnd(
+		var associationEnd = new AntlrAssociationEnd(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.association.getNumAssociationEnds() + 1,
@@ -100,19 +90,19 @@ public class AssociationPhase
 			this.association
 		);
 
-		this.classReferenceOwner = this.associationEnd;
-		this.multiplicityOwner = this.associationEnd;
-		this.association.enterAssociationEnd(this.associationEnd);
+		this.classReferenceOwner = associationEnd;
+		this.multiplicityOwner = associationEnd;
+		this.association.enterAssociationEnd(associationEnd);
 
 		this.handleClassReference(ctx.classReference());
 		this.handleMultiplicity(ctx.multiplicity());
+
+		super.enterAssociationEnd(ctx);
 	}
 
 	@Override
 	public void exitAssociationEnd(@Nonnull AssociationEndContext ctx)
 	{
-		Objects.requireNonNull(this.associationEnd);
-		this.associationEnd = null;
 		this.classReferenceOwner = null;
 		this.multiplicityOwner = null;
 		super.exitAssociationEnd(ctx);
@@ -123,13 +113,13 @@ public class AssociationPhase
 	{
 		super.enterAssociationEndModifier(ctx);
 
-		Objects.requireNonNull(this.associationEnd);
+		AntlrAssociationEnd associationEnd = this.compilerState.getCompilerWalk().getAssociationEnd();
 		var antlrAssociationEndModifier = new AntlrModifier(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.associationEnd.getNumModifiers() + 1,
-			this.associationEnd
+			associationEnd.getNumModifiers() + 1,
+			associationEnd
 		);
-		this.associationEnd.enterModifier(antlrAssociationEndModifier);
+		associationEnd.enterModifier(antlrAssociationEndModifier);
 	}
 }
