@@ -38,13 +38,23 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrAssociationEnd
 	extends AntlrClassReferenceProperty
 {
+	/**
+	 * The modifiers that each modifier implies on an association end, in the order they are inferred when not written.
+	 */
+	private static final ImmutableMap<String, ImmutableList<String>> IMPLIED_MODIFIER_KEYWORDS = Maps.immutable.of(
+		"createdBy",
+		Lists.immutable.with("final")
+	);
+
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrAssociationEnd AMBIGUOUS = new AntlrAssociationEnd(
 		new AssociationEndContext(AMBIGUOUS_PARENT, -1),
@@ -163,6 +173,12 @@ public class AntlrAssociationEnd
 		this.associationEnd.setOrderBy(orderBy);
 
 		return this.associationEnd;
+	}
+
+	@Nonnull
+	public static ImmutableList<String> getImpliedModifierKeywords(@Nonnull String keyword)
+	{
+		return IMPLIED_MODIFIER_KEYWORDS.getIfAbsentValue(keyword, Lists.immutable.empty());
 	}
 
 	// <editor-fold desc="Report Compiler Errors">
