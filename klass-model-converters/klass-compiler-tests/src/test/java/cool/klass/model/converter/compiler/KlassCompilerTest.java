@@ -32,7 +32,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @ExtendWith(LogMarkerTestExtension.class)
 class KlassCompilerTest
@@ -65,26 +64,6 @@ class KlassCompilerTest
 	void coverageExample()
 	{
 		this.assertNoCompilerErrors("/cool/klass/xample/coverage/coverage-example.klass");
-	}
-
-	@Test
-	void associationEndSignatureModifier()
-	{
-		String sourceCodeText = FileSlurper.slurp("associationEndSignatureModifier.klass", this.getClass());
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
-			0,
-			Optional.empty(),
-			"associationEndSignatureModifier.klass",
-			sourceCodeText
-		);
-		var compiler = new KlassCompiler(compilationUnit);
-
-		assertThatThrownBy(compiler::compile)
-			.isInstanceOf(RuntimeException.class)
-			.hasMessage(
-				"Exception in compiler during phase: AssociationPhase for compilation unit: associationEndSignatureModifier.klass"
-			)
-			.hasRootCauseInstanceOf(NullPointerException.class);
 	}
 
 	private void assertNoCompilerErrors(@Nonnull String sourceCodeName)
