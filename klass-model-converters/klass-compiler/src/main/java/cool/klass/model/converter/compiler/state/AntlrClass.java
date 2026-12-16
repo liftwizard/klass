@@ -48,12 +48,10 @@ import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrClass
@@ -192,44 +190,57 @@ public class AntlrClass
 	}
 
 	@Override
-	protected ImmutableList<AntlrProperty> getInheritedProperties(@Nonnull MutableList<AntlrClassifier> visited)
+	protected ImmutableList<AntlrProperty> getInheritedProperties()
 	{
+		if (this.inheritsFromCycle)
+		{
+			return Lists.immutable.empty();
+		}
+
 		ImmutableList<AntlrProperty> superClassProperties = this.superClass
-			.map((antlrClass) -> antlrClass.getAllProperties(visited))
+			.map(AntlrClass::getAllProperties)
 			.orElseGet(Lists.immutable::empty);
 
 		ImmutableList<AntlrProperty> interfaceProperties = this.declaredInterfaces
-			.flatCollectWith(AntlrClassifier::getAllProperties, visited)
+			.flatCollect(AntlrClassifier::getAllProperties)
 			.toImmutable();
 
 		return superClassProperties.newWithAll(interfaceProperties).distinctBy(AntlrNamedElement::getName);
 	}
 
 	@Override
-	protected ImmutableList<AntlrDataTypeProperty<?>> getInheritedDataTypeProperties(
-		@Nonnull MutableList<AntlrClassifier> visited
-	)
+	protected ImmutableList<AntlrDataTypeProperty<?>> getInheritedDataTypeProperties()
 	{
+		if (this.inheritsFromCycle)
+		{
+			return Lists.immutable.empty();
+		}
+
 		ImmutableList<AntlrDataTypeProperty<?>> superClassProperties = this.superClass
-			.map((antlrClass) -> antlrClass.getAllDataTypeProperties(visited))
+			.map(AntlrClass::getAllDataTypeProperties)
 			.orElseGet(Lists.immutable::empty);
 
 		ImmutableList<AntlrDataTypeProperty<?>> interfaceProperties = this.declaredInterfaces
-			.flatCollectWith(AntlrClassifier::getAllDataTypeProperties, visited)
+			.flatCollect(AntlrClassifier::getAllDataTypeProperties)
 			.toImmutable();
 
 		return superClassProperties.newWithAll(interfaceProperties).distinctBy(AntlrNamedElement::getName);
 	}
 
 	@Override
-	protected ImmutableList<AntlrModifier> getInheritedModifiers(@Nonnull MutableList<AntlrClassifier> visited)
+	protected ImmutableList<AntlrModifier> getInheritedModifiers()
 	{
+		if (this.inheritsFromCycle)
+		{
+			return Lists.immutable.empty();
+		}
+
 		ImmutableList<AntlrModifier> superClassModifiers = this.superClass
-			.map((antlrClass) -> antlrClass.getAllModifiers(visited))
+			.map(AntlrClass::getAllModifiers)
 			.orElseGet(Lists.immutable::empty);
 
 		ImmutableList<AntlrModifier> interfaceModifiers = this.declaredInterfaces
-			.flatCollectWith(AntlrClassifier::getAllModifiers, visited)
+			.flatCollect(AntlrClassifier::getAllModifiers)
 			.toImmutable();
 
 		return superClassModifiers.newWithAll(interfaceModifiers).distinctBy(AntlrModifier::getKeyword);
@@ -539,7 +550,7 @@ public class AntlrClass
 
 	private void reportExtendsConcrete(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.superClass.map(AntlrClass::isError).orElse(true))
+		if (this.inheritsFromCycle || this.superClass.map(AntlrClass::isError).orElse(true))
 		{
 			return;
 		}
@@ -557,7 +568,12 @@ public class AntlrClass
 
 	private void reportTransientInheritance(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.isTransient() || this.superClass.isEmpty() || !this.superClass.get().isTransient())
+		if (
+			this.inheritsFromCycle ||
+			this.isTransient() ||
+			this.superClass.isEmpty() ||
+			!this.superClass.get().isTransient()
+		)
 		{
 			return;
 		}
@@ -588,7 +604,7 @@ public class AntlrClass
 	@Override
 	protected void reportCircularInheritance(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.hasCircularInheritance())
+		if (this.inheritsFromItself)
 		{
 			ClassReferenceContext offendingToken = this.getElementContext()
 				.classHeader()
@@ -596,10 +612,6 @@ public class AntlrClass
 				.classReference();
 			String message = String.format("Circular inheritance '%s'.", offendingToken.getText());
 			compilerAnnotationHolder.add("ERR_EXT_SLF", message, this, offendingToken);
-		}
-		else
-		{
-			this.reportForwardReference(compilerAnnotationHolder);
 		}
 	}
 
@@ -642,32 +654,6 @@ public class AntlrClass
 	private boolean hasKeyProperty()
 	{
 		return this.getAllDataTypeProperties().anySatisfy(AntlrDataTypeProperty::isKey);
-	}
-
-	private boolean hasCircularInheritance()
-	{
-		return this.superClass.isPresent() && this.superClass.get().extendsClass(this, Sets.mutable.empty());
-	}
-
-	private boolean extendsClass(@Nonnull AntlrClass antlrClass, @Nonnull MutableSet<AntlrClass> visitedClasses)
-	{
-		if (this.superClass.isEmpty())
-		{
-			return false;
-		}
-
-		if (this.superClass.equals(Optional.of(antlrClass)))
-		{
-			return true;
-		}
-
-		if (visitedClasses.contains(this))
-		{
-			return false;
-		}
-
-		visitedClasses.add(this);
-		return this.superClass.get().extendsClass(antlrClass, visitedClasses);
 	}
 
 	@Override
