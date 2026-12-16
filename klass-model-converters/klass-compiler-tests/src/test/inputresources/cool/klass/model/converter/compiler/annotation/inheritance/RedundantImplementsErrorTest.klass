@@ -50,7 +50,7 @@ class AbstractBottomClass
 
 class ConcreteSubClass
     extends AbstractBottomClass
-    implements RedundantTopInterface, RedundantLeftInterface, RedundantRightInterface
+    implements RedundantRightInterface
 {
     key: Long key;
 }
