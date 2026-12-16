@@ -70,3 +70,45 @@ interface DuplicateAssociationEndSignatureOwner
     duplicateSignature: DuplicateAssociationEndSignatureOwner[0..*];
     duplicateSignature: DuplicateAssociationEndSignatureOwner[0..*];
 }
+
+class NamedLikeItsServiceGroup
+{
+    id: Long key;
+}
+
+service NamedLikeItsServiceGroup on NamedLikeItsServiceGroup
+{
+    /namedLikeItsServiceGroup
+        GET
+        {
+            projection  : DuplicateTopLevelElement;
+        }
+}
+
+class FirstClassWithService
+{
+    id: Long key;
+}
+
+class SecondClassWithService
+{
+    id: Long key;
+}
+
+service DuplicateServiceGroupName on FirstClassWithService
+{
+    /first
+        GET
+        {
+            projection  : DuplicateTopLevelElement;
+        }
+}
+
+service DuplicateServiceGroupName on SecondClassWithService
+{
+    /second
+        GET
+        {
+            projection  : DuplicateTopLevelElement;
+        }
+}
