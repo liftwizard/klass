@@ -6,7 +6,7 @@ At (DuplicateAuditDataPropertiesErrorTest.klass:46:28)
 [39m 1║ [35mpackage [39mcom[36m.[39merrors
 [39m43║ [35massociation [39mDummyClassHasCreatedBy2
 [39m44║ [36m{
-[39m46║     [39mcreatedBy2[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy [32mfinal[36m;
+[39m46║     [39mcreatedBy2[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy[36m;
 [39m  ║ [31m                           ^^^^^^^^^
 [39m49║ [36m}
 [m
