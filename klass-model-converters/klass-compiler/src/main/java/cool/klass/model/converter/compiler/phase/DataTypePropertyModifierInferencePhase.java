@@ -31,10 +31,10 @@ import org.antlr.v4.runtime.tree.ParseTreeListener;
 /**
  * A phase that, on leaving each data type property that has the {@code id} modifier and no {@code key} modifier, splices a generated {@code key} modifier into the property.
  */
-public class IdKeyInferencePhase
+public class DataTypePropertyModifierInferencePhase
 	extends AbstractCompilerPhase
 {
-	public IdKeyInferencePhase(@Nonnull CompilerState compilerState)
+	public DataTypePropertyModifierInferencePhase(@Nonnull CompilerState compilerState)
 	{
 		super(compilerState);
 	}
