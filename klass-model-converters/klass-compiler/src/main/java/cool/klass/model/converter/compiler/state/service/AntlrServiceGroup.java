@@ -133,12 +133,6 @@ public class AntlrServiceGroup
 		}
 	}
 
-	@Override
-	public void reportDuplicateTopLevelName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		// Deliberately empty
-	}
-
 	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (!this.klass.isNotFound())
