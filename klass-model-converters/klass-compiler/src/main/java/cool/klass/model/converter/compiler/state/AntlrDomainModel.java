@@ -504,15 +504,7 @@ public class AntlrDomainModel
 			{
 				return;
 			}
-			duplicateAssociations
-				.groupBy((association) -> association.getCompilationUnit().get())
-				.forEachKeyMultiValues((compilationUnit, duplicatesInSameFile) ->
-					AntlrAssociation.reportDuplicateRelationship(
-						compilerAnnotationHolder,
-						Lists.immutable.withAll(duplicatesInSameFile),
-						duplicateAssociations
-					)
-				);
+			AntlrAssociation.reportDuplicateRelationships(compilerAnnotationHolder, duplicateAssociations);
 		});
 	}
 
