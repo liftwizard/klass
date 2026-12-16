@@ -54,26 +54,6 @@ service DummyClassResource on DummyClass
         }
 }
 
-class StringKeyClass
-{
-    key: String key;
-}
-
-projection StringKeyProjection on StringKeyClass
-{
-    key: "Key",
-}
-
-service StringKeyClassResource on StringKeyClass
-{
-    /stringKey
-        DELETE
-        {
-            multiplicity: one;
-            projection  : StringKeyProjection;
-        }
-}
-
 class DuplicateCriteriaClass
 {
     id   : Long id;

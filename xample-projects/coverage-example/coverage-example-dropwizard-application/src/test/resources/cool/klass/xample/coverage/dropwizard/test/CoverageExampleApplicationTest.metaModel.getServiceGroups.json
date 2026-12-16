@@ -1868,7 +1868,10 @@
 					{
 						"verb": "DELETE",
 						"serviceMultiplicity": "one",
-						"projection": null,
+						"projection":
+						{
+							"name": "PropertiesRequiredProjection"
+						},
 						"queryCriteria":
 						{
 							"__typename": "klass.model.meta.domain.OperatorCriteria",
@@ -5903,7 +5906,10 @@
 					{
 						"verb": "DELETE",
 						"serviceMultiplicity": "one",
-						"projection": null,
+						"projection":
+						{
+							"name": "InheritedPropertiesFirstSubclassProjection"
+						},
 						"queryCriteria":
 						{
 							"__typename": "klass.model.meta.domain.OperatorCriteria",

@@ -23,6 +23,8 @@ import javax.annotation.Nonnull;
 import cool.klass.generator.file.AbstractKlassApplicationGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
+import cool.klass.model.meta.domain.api.service.Verb;
+import cool.klass.model.meta.domain.api.service.url.Url;
 
 public class ApplicationSuperClassGenerator
 	extends AbstractKlassApplicationGenerator
@@ -123,9 +125,20 @@ public class ApplicationSuperClassGenerator
 
 	private String getRegisterResourceSourceCode(@Nonnull ServiceGroup serviceGroup)
 	{
+		// A resource with a delete that has a projection, on a class that is not system temporal, serializes its response before the delete
+		boolean hasDeleteWithProjection =
+			!serviceGroup.getKlass().isSystemTemporal() &&
+			serviceGroup
+				.getUrls()
+				.flatCollect(Url::getServices)
+				.anySatisfy(
+					(service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent()
+				);
+		String objectMapperArgument = hasDeleteWithProjection ? ", objectMapper" : "";
 		return String.format(
-			"        environment.jersey().register(new %s(domainModel, dataStore, clock));%n",
-			serviceGroup.getName()
+			"        environment.jersey().register(new %s(domainModel, dataStore, clock%s));%n",
+			serviceGroup.getName(),
+			objectMapperArgument
 		);
 	}
 }

@@ -172,6 +172,7 @@ class CoverageExampleApplicationTest
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
+		this.propertiesRequiredDeleteFirst();
 	}
 
 	/**
@@ -345,6 +346,22 @@ class CoverageExampleApplicationTest
 
 		Response getResponse = this.getPropertiesById(client, "propertiesRequired");
 		this.assertResponse("propertiesRequired.putFirst2", Status.OK, getResponse);
+	}
+
+	/**
+	 * Deletes a systemTemporal row, which responds with the phased-out row in the projection, whose systemTo is the time of the delete.
+	 */
+	private void propertiesRequiredDeleteFirst()
+	{
+		Client client = this.getClient("propertiesRequired.deleteFirst");
+
+		Response deleteResponse = client
+			.target("http://localhost:{port}/api/propertiesRequired/1")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation User userId 1")
+			.delete();
+		this.assertResponse("propertiesRequired.deleteFirst", Status.OK, deleteResponse);
 	}
 
 	private void unownedNaturalOptionalManyToOnePutWithoutTarget()
@@ -545,7 +562,7 @@ class CoverageExampleApplicationTest
 			.request()
 			.header("Authorization", "Impersonation test-user")
 			.delete();
-		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
+		this.assertResponse("inheritedPropertiesFirstSubclass.delete", Status.OK, deleteResponse);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass");
 		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties");
 	}
