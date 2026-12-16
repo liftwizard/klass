@@ -66,7 +66,7 @@ record Snippet(
 			.getMacroElement()
 			.map((macroElement) ->
 				new Snippet(
-					new SingleFileSource(macroElement.getCompilationUnit().get()),
+					new SnippetSource(macroElement.getCompilationUnit().get()),
 					Lists.immutable.with(macroElement.getElementContext()),
 					macroElement.getSurroundingElements()
 				)

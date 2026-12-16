@@ -175,7 +175,7 @@ public class CompilerAnnotationHolder
 		CompilationUnit compilationUnit = element.getCompilationUnit().get();
 		if (!compilationUnit.isGrafted())
 		{
-			return new SingleFileSource(compilationUnit);
+			return new SnippetSource(compilationUnit);
 		}
 
 		MutableList<CompilationUnit> rootCompilationUnits = IAntlrElement.getCompilationUnits(
@@ -190,7 +190,11 @@ public class CompilerAnnotationHolder
 					rootCompilationUnits
 			);
 		}
-		return new GraftedCodeSource(rootCompilationUnits.getOnly(), compilationUnit);
+		return new SnippetSource(
+			rootCompilationUnits.getOnly(),
+			compilationUnit,
+			Lists.immutable.with(compilationUnit)
+		);
 	}
 
 	public ImmutableList<CompilerAnnotation> getCompilerAnnotations()
