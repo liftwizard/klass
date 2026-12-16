@@ -113,7 +113,13 @@ public class AssociationPhase
 	{
 		super.enterAssociationEndModifier(ctx);
 
+		// The modifiers of an association end signature in a class or interface are handled by PropertyPhase.
 		AntlrAssociationEnd associationEnd = this.compilerState.getCompilerWalk().getAssociationEnd();
+		if (associationEnd == null)
+		{
+			return;
+		}
+
 		var antlrAssociationEndModifier = new AntlrModifier(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),

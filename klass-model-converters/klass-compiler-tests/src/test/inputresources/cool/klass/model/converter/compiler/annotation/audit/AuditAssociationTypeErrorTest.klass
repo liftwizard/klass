@@ -62,3 +62,8 @@ association FinalCreatedBy
 
     relationship this.createdById == User.id
 }
+
+interface CreatedBySignature
+{
+    createdBy: User[1..1] createdBy;
+}

@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_CRT_FIN[m ════════════════════════════════════════
+[31mError: Expected createdBy property 'CreatedBySignature.createdBy: User createdBy' to be final.[m
+
+At (AuditAssociationTypeErrorTest.klass:68:27)
+
+[39m 1║ [35mpackage [39mcom[36m.[39merrors
+[39m66║ [35minterface [39mCreatedBySignature
+[39m67║ [36m{
+[39m68║     [39mcreatedBy[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy[36m;
+[39m  ║ [31m                          ^^^^^^^^^
+[39m69║ [36m}
+[m
+[36mLocation:  [mAuditAssociationTypeErrorTest.klass:68:27[m
+[36mFile:      [mAuditAssociationTypeErrorTest.klass[m
+[36mLine:      [m68[m
+[36mCharacter: [m27
+═════════════════════════════════════════════════════════════════════════════════════════════
