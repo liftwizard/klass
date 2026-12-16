@@ -14,7 +14,7 @@ class DummyClass systemTemporal versioned audited
 association CreatedBy
 {
     dummyClassesCreatedBy: DummyClass[0..*];
-    createdBy: User[1..1] createdBy final;
+    createdBy: User[1..1] createdBy;
 
     relationship this.createdById
         == User.otherProperty

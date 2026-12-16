@@ -27,7 +27,7 @@ class DummyClass
 association DummyClassHasCreatedBy1
 {
     dummyClassCreatedBy1: DummyClass[0..*];
-    createdBy1: User[1..1] createdBy final;
+    createdBy1: User[1..1] createdBy;
 
     relationship this.createdById1 == User.id
 }
@@ -43,7 +43,7 @@ association DummyClassHasLastUpdatedBy1
 association DummyClassHasCreatedBy2
 {
     dummyClassCreatedBy2: DummyClass[0..*];
-    createdBy2: User[1..1] createdBy final;
+    createdBy2: User[1..1] createdBy;
 
     relationship this.createdById2 == User.id
 }
@@ -59,7 +59,7 @@ association DummyClassHasLastUpdatedBy2
 association DummyClassVersionHasCreatedBy1
 {
     dummyClassVersionCreatedBy1: DummyClassVersion[0..*];
-    createdBy1: User[1..1] createdBy final;
+    createdBy1: User[1..1] createdBy;
 
     relationship this.createdById1 == User.id
 }
@@ -75,7 +75,7 @@ association DummyClassVersionHasLastUpdatedBy1
 association DummyClassVersionHasCreatedBy2
 {
     dummyClassVersionCreatedBy2: DummyClassVersion[0..*];
-    createdBy2: User[1..1] createdBy final;
+    createdBy2: User[1..1] createdBy;
 
     relationship this.createdById2 == User.id
 }
