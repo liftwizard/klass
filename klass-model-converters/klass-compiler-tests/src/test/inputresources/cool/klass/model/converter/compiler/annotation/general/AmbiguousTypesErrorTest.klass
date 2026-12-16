@@ -19,7 +19,7 @@ class AmbiguousClass {
 class GoodClass
 {
     key: String key;
-    goodProperty: AmbiguousEnumeration;
+    goodProperty: AmbiguousEnumeration?;
     parentKey: String? private;
     irrelevantParentKey1: String? private;
     irrelevantParentKey2: String? private;

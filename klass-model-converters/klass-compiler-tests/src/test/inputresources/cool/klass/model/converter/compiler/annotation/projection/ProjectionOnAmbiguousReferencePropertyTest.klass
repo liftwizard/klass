@@ -8,8 +8,8 @@ class Parent
 class Child
 {
     key: String key;
-    parentKey1: String private;
-    parentKey2: String private;
+    parentKey1: String? private;
+    parentKey2: String? private;
 }
 
 association ParentHasChild1
