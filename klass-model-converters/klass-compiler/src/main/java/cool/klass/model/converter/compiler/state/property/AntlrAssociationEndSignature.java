@@ -125,6 +125,7 @@ public class AntlrAssociationEndSignature
 		}
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
+		this.reportInferredModifiers(compilerAnnotationHolder);
 	}
 
 	@Nonnull
