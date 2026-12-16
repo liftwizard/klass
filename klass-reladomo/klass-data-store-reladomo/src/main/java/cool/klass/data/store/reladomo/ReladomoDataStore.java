@@ -876,7 +876,8 @@ public class ReladomoDataStore
 
 		if (persistentInstance instanceof MithraDatedTransactionalObject transactionalObject)
 		{
-			transactionalObject.terminate();
+			// Terminating the rows it owns too, as cascadeDelete does for a class that is not system temporal
+			transactionalObject.cascadeTerminate();
 		}
 		else if (persistentInstance instanceof MithraTransactionalObject transactionalObject)
 		{
