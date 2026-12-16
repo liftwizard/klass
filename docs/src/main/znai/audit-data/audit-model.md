@@ -92,9 +92,9 @@ class Question
 	systemTemporal
 {
 	// ...
-	createdById: String private createdBy;
+	createdById: String createdBy;
 	createdOn: Instant createdOn;
-	lastUpdatedById: String private lastUpdatedBy;
+	lastUpdatedById: String lastUpdatedBy;
 
 	// A parameterized-property. Gives the User instead of the userId
 	createdBy(): User[1..1] createdBy
@@ -113,9 +113,9 @@ class QuestionVersion
 {
 	id: Long key;
 	number: Integer version;
-	createdById: String private createdBy;
+	createdById: String createdBy;
 	createdOn: Instant createdOn;
-	lastUpdatedById: String private lastUpdatedBy;
+	lastUpdatedById: String lastUpdatedBy;
 
 	createdBy(): User[1..1] createdBy
 	{
