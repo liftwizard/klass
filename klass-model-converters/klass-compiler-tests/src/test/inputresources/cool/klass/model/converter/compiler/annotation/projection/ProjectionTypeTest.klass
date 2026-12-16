@@ -16,7 +16,6 @@ class Child
     key: String key;
     parentKey: String? private;
     enumProperty: ExampleEnumeration;
-    enumPropertyToUnresolvedEnumeration: UnresolvedEnumeration;
 }
 
 association ParentHasChild
@@ -43,7 +42,6 @@ projection ChildProjection on Child
 {
     key: "Header",
     enumProperty: "Header",
-    enumPropertyToUnresolvedEnumeration: "Header",
 }
 
 projection Projection2 on Parent
