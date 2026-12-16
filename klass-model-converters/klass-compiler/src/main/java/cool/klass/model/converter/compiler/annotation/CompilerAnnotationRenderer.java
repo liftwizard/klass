@@ -71,7 +71,9 @@ public final class CompilerAnnotationRenderer
 		String contextString = this.getContextString(snippet, caretColor);
 		// Code grafted by an in-place macro is shown spliced into the surrounding lines, so it is located at the macro element that inferred it.
 		Snippet locationSnippet =
-			snippet.snippetSource() instanceof GraftedCodeSource ? snippet.getMacroCause().orElseThrow() : snippet;
+			snippet.snippetSource().annotatedCompilationUnit() == snippet.snippetSource().rootCompilationUnit() ?
+				snippet :
+				snippet.getMacroCause().orElseThrow();
 		String locationMessage = CompilerAnnotationRenderer.getOptionalLocationMessage(locationSnippet);
 		String causeString = this.getCauseString(locationSnippet);
 		String ideUrlMessage = this.getIdeUrlMessage(annotation);
@@ -251,11 +253,7 @@ public final class CompilerAnnotationRenderer
 	@Nonnull
 	private static MutableSet<Token> getMacroTokens(@Nonnull SnippetSource snippetSource)
 	{
-		ImmutableList<CompilationUnit> macroCompilationUnits = switch (snippetSource)
-		{
-			case SingleFileSource source -> source.splicedCompilationUnits();
-			case GraftedSnippetSource source -> Lists.immutable.with(source.graftedCompilationUnit());
-		};
+		ImmutableList<CompilationUnit> macroCompilationUnits = snippetSource.graftedCompilationUnits();
 		return macroCompilationUnits
 			.collect((each) -> each.getMacroElement().orElseThrow().getElementContext())
 			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)

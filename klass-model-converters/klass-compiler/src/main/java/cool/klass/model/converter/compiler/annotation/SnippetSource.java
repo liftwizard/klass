@@ -20,37 +20,120 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.set.SetIterable;
 
 /**
- * The compilation units a compiler annotation renders its source snippet from, chosen explicitly where the kind of error is known.
+ * The compilation units an annotation renders its source snippet from: one root file, the compilation unit the annotation points into, and the in-place macro compilation units grafted into the root file.
+ * Each grafted unit is inserted where it is grafted: into a one-line context, like the key modifier inferred from id, its tokens go into that line right after the modifier that implies them; into a longer context, like inferred audit properties, its lines go after the last root line at or before the context's stop.
  */
-public sealed interface SnippetSource permits SingleFileSource, GraftedSnippetSource
+public record SnippetSource(
+	@Nonnull CompilationUnit rootCompilationUnit,
+	@Nonnull CompilationUnit annotatedCompilationUnit,
+	@Nonnull ImmutableList<CompilationUnit> graftedCompilationUnits
+)
 {
-	/**
-	 * {@return the compilation unit the annotation itself points into}
-	 */
-	@Nonnull
-	CompilationUnit annotatedCompilationUnit();
+	public SnippetSource
+	{
+		if (rootCompilationUnit.isGrafted())
+		{
+			throw new AssertionError(
+				"Expected " + rootCompilationUnit + " not to be grafted into another compilation unit"
+			);
+		}
+		for (CompilationUnit each : graftedCompilationUnits)
+		{
+			boolean graftedIntoRoot = each
+				.getGraftContext()
+				.map((graftContext) -> graftContext.getStop().getTokenSource())
+				.filter((tokenSource) -> tokenSource == rootCompilationUnit.getTokenStream().getTokenSource())
+				.isPresent();
+			if (!graftedIntoRoot)
+			{
+				throw new AssertionError("Expected " + each + " to be grafted into " + rootCompilationUnit);
+			}
+		}
+		if (
+			annotatedCompilationUnit != rootCompilationUnit &&
+			!graftedCompilationUnits.contains(annotatedCompilationUnit)
+		)
+		{
+			throw new AssertionError(
+				"Expected " + annotatedCompilationUnit + " to be " + rootCompilationUnit + " or grafted into it"
+			);
+		}
+	}
+
+	public SnippetSource(@Nonnull CompilationUnit compilationUnit)
+	{
+		this(compilationUnit, compilationUnit, Lists.immutable.empty());
+	}
 
 	/**
 	 * {@return the compilation unit whose token stream produced the token}
 	 * @throws AssertionError if the token comes from none of this source's compilation units
 	 */
 	@Nonnull
-	CompilationUnit getCompilationUnit(@Nonnull Token token);
+	public CompilationUnit getCompilationUnit(@Nonnull Token token)
+	{
+		return this.graftedCompilationUnits
+			.newWith(this.rootCompilationUnit)
+			.detectOptional((each) -> each.getTokenStream().getTokenSource() == token.getTokenSource())
+			.orElseThrow(() -> new AssertionError("Expected token " + token + " to come from " + this));
+	}
+
+	@Nonnull
+	public CommonTokenStream getTokenStream(@Nonnull Token token)
+	{
+		return (CommonTokenStream) this.getCompilationUnit(token).getTokenStream();
+	}
 
 	/**
 	 * {@return the rendered lines containing the context tokens, in display order}
 	 */
 	@Nonnull
-	ImmutableList<TokenLine> getTokenLines(@Nonnull SetIterable<Token> contextTokens);
-
-	@Nonnull
-	default CommonTokenStream getTokenStream(@Nonnull Token token)
+	public ImmutableList<TokenLine> getTokenLines(@Nonnull SetIterable<Token> contextTokens)
 	{
-		return (CommonTokenStream) this.getCompilationUnit(token).getTokenStream();
+		ImmutableList<TokenLine> tokenLines = TokenLine.fromContextTokens(
+			contextTokens.select((token) -> this.getCompilationUnit(token) == this.rootCompilationUnit),
+			this.rootCompilationUnit,
+			false
+		);
+		// Insert in reverse, so units inserted at the same place keep the order they were grafted in.
+		for (CompilationUnit graftedCompilationUnit : this.graftedCompilationUnits.asReversed())
+		{
+			ParserRuleContext graftContext = graftedCompilationUnit.getGraftContext().orElseThrow();
+			if (graftContext.getStart().getLine() == graftContext.getStop().getLine())
+			{
+				Token macroStop = graftedCompilationUnit.getMacroElement().orElseThrow().getElementContext().getStop();
+				ParserRuleContext graftedContext = graftedCompilationUnit.getParserContext();
+				ImmutableList<Token> graftedTokens = Lists.immutable.withAll(
+					this.getTokenStream(graftedContext.getStart()).get(
+						graftedContext.getStart().getTokenIndex(),
+						graftedContext.getStop().getTokenIndex()
+					)
+				);
+				tokenLines = tokenLines.collect((tokenLine) -> tokenLine.withSplice(macroStop, graftedTokens));
+			}
+			else
+			{
+				ImmutableList<TokenLine> graftedTokenLines = TokenLine.fromContextTokens(
+					contextTokens.select((token) -> this.getCompilationUnit(token) == graftedCompilationUnit),
+					graftedCompilationUnit,
+					true
+				);
+				int graftStopLine = graftContext.getStop().getLine();
+				int insertIndex =
+					tokenLines.detectLastIndex((each) -> !each.isGenerated() && each.getLine() <= graftStopLine) + 1;
+				tokenLines = tokenLines
+					.take(insertIndex)
+					.newWithAll(graftedTokenLines)
+					.newWithAll(tokenLines.drop(insertIndex));
+			}
+		}
+		return tokenLines;
 	}
 }

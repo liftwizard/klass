@@ -186,14 +186,14 @@ public class CompilerAnnotationHolder
 		CompilationUnit compilationUnit = element.getCompilationUnit().get();
 		if (!compilationUnit.isGrafted())
 		{
-			ListIterable<CompilationUnit> splicedCompilationUnits = this.inPlaceCompilationUnits
+			ListIterable<CompilationUnit> graftedCompilationUnits = this.inPlaceCompilationUnits
 				.get()
 				.select((each) ->
 					offendingContexts.anySatisfy(
 						(ctx) -> ctx.getStart().getTokenSource() == each.getTokenStream().getTokenSource()
 					)
 				);
-			return new SingleFileSource(compilationUnit, splicedCompilationUnits.toImmutableList());
+			return new SnippetSource(compilationUnit, compilationUnit, graftedCompilationUnits.toImmutableList());
 		}
 
 		MutableList<CompilationUnit> rootCompilationUnits = IAntlrElement.getCompilationUnits(
@@ -208,7 +208,11 @@ public class CompilerAnnotationHolder
 					rootCompilationUnits
 			);
 		}
-		return new GraftedCodeSource(rootCompilationUnits.getOnly(), compilationUnit);
+		return new SnippetSource(
+			rootCompilationUnits.getOnly(),
+			compilationUnit,
+			Lists.immutable.with(compilationUnit)
+		);
 	}
 
 	public ImmutableList<CompilerAnnotation> getCompilerAnnotations()

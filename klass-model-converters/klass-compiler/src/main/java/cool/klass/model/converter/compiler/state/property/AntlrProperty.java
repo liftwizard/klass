@@ -27,7 +27,7 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.annotation.GraftedContextSource;
+import cool.klass.model.converter.compiler.annotation.SnippetSource;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
@@ -259,7 +259,7 @@ public abstract class AntlrProperty
 			this,
 			surroundingElements,
 			offendingContexts,
-			new GraftedContextSource(compilationUnit, otherCompilationUnits.getOnly())
+			new SnippetSource(compilationUnit, compilationUnit, Lists.immutable.with(otherCompilationUnits.getOnly()))
 		);
 	}
 
