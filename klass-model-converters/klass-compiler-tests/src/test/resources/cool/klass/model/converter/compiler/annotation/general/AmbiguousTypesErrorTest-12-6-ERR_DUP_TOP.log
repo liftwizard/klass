@@ -7,6 +7,9 @@ At (AmbiguousTypesErrorTest.klass:12:7)
 [39m12║ [35mclass [39mAmbiguousClass [36m{
 [39m  ║ [31m      ^^^^^^^^^^^^^^
 [39m14║ [36m}
+[39m15║ [35mclass [39mAmbiguousClass [36m{
+[39m  ║ [31m      ^^^^^^^^^^^^^^
+[39m17║ [36m}
 [m
 [36mLocation:  [mAmbiguousTypesErrorTest.klass:12:7[m
 [36mFile:      [mAmbiguousTypesErrorTest.klass[m

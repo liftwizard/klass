@@ -618,20 +618,34 @@ public class AntlrDomainModel
 		return null;
 	}
 
+	/**
+	 * Reports each duplicated top level name once per file, underlining every element in the file that declares the name.
+	 */
 	private void reportDuplicateTopLevelNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableList<String> topLevelNames = this.topLevelElements
-			.collect(AntlrTopLevelElement::getName)
-			.toImmutable();
-
-		ImmutableBag<String> duplicateTopLevelNames = topLevelNames
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1)
-			.toImmutable();
-
-		this.topLevelElements
-			.select((topLevelElement) -> duplicateTopLevelNames.contains(topLevelElement.getName()))
-			.forEachWith(AntlrTopLevelElement::reportDuplicateTopLevelName, compilerAnnotationHolder);
+		this.topLevelElements.groupBy(AntlrTopLevelElement::getName).forEachKeyMultiValues((name, elementsWithName) ->
+		{
+			ImmutableList<AntlrTopLevelElement> duplicates = Lists.immutable.withAll(elementsWithName);
+			if (duplicates.size() < 2)
+			{
+				return;
+			}
+			duplicates
+				.groupBy((duplicate) -> duplicate.getCompilationUnit().get())
+				.forEachKeyMultiValues((compilationUnit, elementsInSameFile) ->
+				{
+					ImmutableList<AntlrTopLevelElement> duplicatesInSameFile = Lists.immutable.withAll(
+						elementsInSameFile
+					);
+					compilerAnnotationHolder.add(
+						"ERR_DUP_TOP",
+						"Duplicate top level item name: '%s'.".formatted(name),
+						duplicatesInSameFile.getFirst(),
+						duplicatesInSameFile.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+						duplicatesInSameFile.collect(AntlrTopLevelElement::getNameContext)
+					);
+				});
+		});
 	}
 
 	private ImmutableBag<AntlrClass> getDuplicateServiceGroupClasses()
