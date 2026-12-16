@@ -43,7 +43,6 @@ import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.Servic
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
@@ -287,16 +286,10 @@ public class AntlrService
 				() -> this.reportMissingProjection(compilerAnnotationHolder)
 			);
 		}
-		else if (verb == Verb.POST || verb == Verb.PUT || verb == Verb.PATCH)
-		{
-			this.serviceProjectionDispatch.ifPresent((projectionDispatch) ->
-				projectionDispatch.reportErrors(compilerAnnotationHolder)
-			);
-		}
 		else
 		{
 			this.serviceProjectionDispatch.ifPresent((projectionDispatch) ->
-				this.reportPresentProjection(projectionDispatch, compilerAnnotationHolder)
+				projectionDispatch.reportErrors(compilerAnnotationHolder)
 			);
 		}
 	}
@@ -306,21 +299,6 @@ public class AntlrService
 		ParserRuleContext verbContext = this.verb.getElementContext();
 
 		compilerAnnotationHolder.add("ERR_GET_PRJ", "GET services require a projection.", this, verbContext);
-	}
-
-	private void reportPresentProjection(
-		AntlrServiceProjectionDispatch projectionDispatch,
-		CompilerAnnotationHolder compilerAnnotationHolder
-	)
-	{
-		ServiceProjectionDispatchContext elementContext = projectionDispatch.getElementContext();
-
-		compilerAnnotationHolder.add(
-			"ERR_VRB_PRJ",
-			String.format("%s services must not have a projection.", this.verb.getVerb().name()),
-			projectionDispatch,
-			elementContext
-		);
 	}
 
 	// </editor-fold>

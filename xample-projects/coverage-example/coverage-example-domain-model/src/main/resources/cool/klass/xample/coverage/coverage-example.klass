@@ -128,6 +128,7 @@ service PropertiesRequiredResource on PropertiesRequired
             multiplicity: one;
             criteria    : this.propertiesRequiredId == propertiesRequiredId;
             authorize   : this.createdById == user;
+            projection  : PropertiesRequiredProjection;
         }
     /properties-required
         GET
@@ -2270,5 +2271,6 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
         {
             multiplicity: one;
             criteria    : this.key == key;
+            projection  : InheritedPropertiesFirstSubclassProjection;
         }
 }

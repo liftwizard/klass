@@ -1,22 +1,22 @@
 ════════════════════════════════════════ [35mERR_DUP_CRI[m ════════════════════════════════════════
 [31mError: Duplicate service criteria: 'criteria'.[m
 
-At (ServiceErrorTest.klass:96:13)
+At (ServiceErrorTest.klass:76:13)
 
 [39m 1║ [35mpackage [39mdummy
-[39m89║ [35mservice [39mDuplicateCriteriaClassResource [35mon [39mDuplicateCriteriaClass
-[39m90║ [36m{
-[39m91║     [36m/[39mduplicateCriteria[36m/[36m{[39mid[36m: [35mLong[36m[[34m1[36m..[34m1[36m][36m}
-[39m92║         [32mGET
-[39m93║         [36m{
-[39m95║             [35mcriteria    [36m: [32mthis[36m.[39mid [35m== [39mid[36m;
-[39m96║             [35mcriteria    [36m: [32mthis[36m.[39mvalue [35m== [39mid[36m;
+[39m69║ [35mservice [39mDuplicateCriteriaClassResource [35mon [39mDuplicateCriteriaClass
+[39m70║ [36m{
+[39m71║     [36m/[39mduplicateCriteria[36m/[36m{[39mid[36m: [35mLong[36m[[34m1[36m..[34m1[36m][36m}
+[39m72║         [32mGET
+[39m73║         [36m{
+[39m75║             [35mcriteria    [36m: [32mthis[36m.[39mid [35m== [39mid[36m;
+[39m76║             [35mcriteria    [36m: [32mthis[36m.[39mvalue [35m== [39mid[36m;
 [39m  ║ [31m            ^^^^^^^^
-[39m98║         [36m}
-[39m99║ [36m}
+[39m78║         [36m}
+[39m79║ [36m}
 [m
-[36mLocation:  [mServiceErrorTest.klass:96:13[m
+[36mLocation:  [mServiceErrorTest.klass:76:13[m
 [36mFile:      [mServiceErrorTest.klass[m
-[36mLine:      [m96[m
+[36mLine:      [m76[m
 [36mCharacter: [m13
 ═════════════════════════════════════════════════════════════════════════════════════════════

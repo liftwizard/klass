@@ -129,6 +129,13 @@ public class ServiceResourceGenerator
 			(service) -> service.getVerb() != Verb.GET && service.getProjectionDispatch().isPresent()
 		);
 
+		// A class that is not system temporal has no row left after a delete, so the resource serializes the response first
+		boolean hasDeleteWithProjection =
+			!klass.isSystemTemporal() &&
+			allServices.anySatisfy(
+				(service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent()
+			);
+
 		boolean hasPostWithMany = postServices.anySatisfy(
 			(service) -> service.getServiceMultiplicity() == ServiceMultiplicity.MANY
 		);
@@ -156,6 +163,24 @@ public class ServiceResourceGenerator
 				import cool.klass.model.meta.domain.api.projection.Projection;
 				import cool.klass.serialization.jackson.response.KlassResponseBuilder;
 				""" :
+			"";
+
+		String objectMapperImports = hasDeleteWithProjection ?
+			"""
+				import com.fasterxml.jackson.databind.JsonNode;
+				import com.fasterxml.jackson.databind.ObjectMapper;
+				""" :
+			"";
+
+		// A delete with a projection serializes its response before the delete, with the application's ObjectMapper
+		String objectMapperField = hasDeleteWithProjection ?
+			"    @Nonnull\n    private final ObjectMapper objectMapper;\n" :
+			"";
+		String objectMapperParameter = hasDeleteWithProjection ?
+			",\n            @Nonnull ObjectMapper objectMapper" :
+			"";
+		String objectMapperAssignment = hasDeleteWithProjection ?
+			"        this.objectMapper = Objects.requireNonNull(objectMapper);\n" :
 			"";
 
 		// @formatter:off
@@ -192,6 +217,7 @@ public class ServiceResourceGenerator
 				+ writeImports
 				+ arrayNodeImport
 				+ projectionImports
+				+ objectMapperImports
 				+ "\n"
 				+ "import org.eclipse.collections.api.factory.Maps;\n"
 				+ "import org.eclipse.collections.api.list.MutableList;\n"
@@ -213,15 +239,17 @@ public class ServiceResourceGenerator
 				+ "    private final DataStore   dataStore;\n"
 				+ "    @Nonnull\n"
 				+ "    private final Clock       clock;\n"
+				+ objectMapperField
 				+ "\n"
 				+ "    public " + serviceResourceName + "(\n"
 				+ "            @Nonnull DomainModel domainModel,\n"
 				+ "            @Nonnull DataStore dataStore,\n"
-				+ "            @Nonnull Clock clock)\n"
+				+ "            @Nonnull Clock clock" + objectMapperParameter + ")\n"
 				+ "    {\n"
 				+ "        this.domainModel = Objects.requireNonNull(domainModel);\n"
 				+ "        this.dataStore   = Objects.requireNonNull(dataStore);\n"
 				+ "        this.clock       = Objects.requireNonNull(clock);\n"
+				+ objectMapperAssignment
 				+ "    }\n"
 				+ "\n"
 				+ ""
@@ -939,6 +967,27 @@ public class ServiceResourceGenerator
 
 		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
 
+		// A delete with a projection responds with the deleted objects, and a delete without one responds with no content
+		// A system temporal class keeps the phased-out rows, so the resource reads them back after the delete
+		// Any other class has no row left to read, so the resource serializes the response before the delete
+		Optional<Projection> responseProjection = service
+			.getProjectionDispatch()
+			.map(ServiceProjectionDispatch::getProjection);
+		String returnType = responseProjection.map((projection) -> "Response").orElse("void");
+		boolean isOne = service.getServiceMultiplicity() == ServiceMultiplicity.ONE;
+		boolean isSystemTemporal = klass.isSystemTemporal();
+		String serializeResponseSourceCode = responseProjection
+			.filter((projection) -> !isSystemTemporal)
+			.map((projection) -> getDeleteResponseSourceCode(projection, isOne))
+			.orElse("");
+		String responseSourceCode = responseProjection
+			.map((projection) ->
+				isSystemTemporal ?
+					this.getPhasedOutResponseSourceCode(klass, projection, isOne) :
+					"\n        return Response.ok(responseJson).build();\n"
+			)
+			.orElse("");
+
 		// @formatter:off
 		// language=JAVA
 		return ""
@@ -947,7 +996,7 @@ public class ServiceResourceGenerator
 				+ "    @" + service.getVerb().name() + "\n"
 				+ "    @Path(\"" + url.getUrlString() + "\")" + queryParametersString + "\n"
 				+ "    @Produces(MediaType.APPLICATION_JSON)\n"
-				+ "    public void method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
+				+ "    public " + returnType + " method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
 				+ "    {\n"
 				+ "        Klass klass = this.domainModel.getClassByName(\"" + klassName + "\");\n"
 				+ userPrincipalNameLocalVariable
@@ -974,6 +1023,7 @@ public class ServiceResourceGenerator
 				+ "        MutationContext   mutationContext    = new MutationContext(" + (needsSecurityContext ? "Optional.of(userPrincipalName)" : "Optional.empty()") + ", transactionInstant, Maps.immutable.empty());\n"
 				+ "        PersistentDeleter deleter            = new PersistentDeleter(mutationContext, this.dataStore);\n"
 				+ "\n"
+				+ serializeResponseSourceCode
 				+ "        this.dataStore.runInTransaction(() ->\n"
 				+ "        {\n"
 				+ "            for (int i = result.size() - 1; i >= 0; i--)\n"
@@ -982,7 +1032,74 @@ public class ServiceResourceGenerator
 				+ "                deleter.deleteOrTerminate(klass, persistentInstance);\n"
 				+ "            }\n"
 				+ "        });\n"
+				+ responseSourceCode
 				+ "    }\n";
+		// @formatter:on
+	}
+
+	private static String getDeleteResponseSourceCode(@Nonnull Projection projection, boolean isOne)
+	{
+		// @formatter:off
+		return (
+			""
+			+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
+			+ "\n"
+			+ "        var responseBuilder = new KlassResponseBuilder(\n"
+			+ "                " + (isOne ? "Iterate.getOnly(result)" : "result") + ",\n"
+			+ "                klass,\n"
+			+ "                projection,\n"
+			+ "                Multiplicity." + (isOne ? "ONE_TO_ONE" : "ONE_TO_MANY") + ",\n"
+			+ "                transactionInstant);\n"
+			+ "        JsonNode responseJson = this.objectMapper.valueToTree(responseBuilder.build());\n"
+			+ "\n"
+		);
+		// @formatter:on
+	}
+
+	/**
+	 * Reads back the rows the delete phased out, whose system-to time is the transaction time, and responds with them in the projection.
+	 */
+	private String getPhasedOutResponseSourceCode(@Nonnull Klass klass, @Nonnull Projection projection, boolean isOne)
+	{
+		String klassName = klass.getName();
+		String finderName = klassName + "Finder";
+		String systemName = klass
+			.getSystemProperty()
+			.orElseThrow(() -> new AssertionError("Expected a system property on " + klassName))
+			.getName();
+		String systemToName = klass
+			.getSystemToProperty()
+			.orElseThrow(() -> new AssertionError("Expected a system-to property on " + klassName))
+			.getName();
+
+		var reladomoProjectionConverter = new ReladomoProjectionConverter();
+		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
+		String deepFetchSourceCode = projectionReladomoNode
+			.getDeepFetchStrings()
+			.collect((each) -> "        deletedResult.deepFetch(" + each + ");\n")
+			.makeString("");
+
+		// @formatter:off
+		return (
+			""
+			+ "\n"
+			+ "        Operation deletedOperation = queryOperation\n"
+			+ "                .and(" + finderName + "." + systemName + "().equalsEdgePoint())\n"
+			+ "                .and(" + finderName + "." + systemToName + "().eq(Timestamp.from(transactionInstant)));\n"
+			+ "        " + klassName + "List deletedResult = " + finderName + ".findMany(deletedOperation);\n"
+			+ deepFetchSourceCode
+			+ "\n"
+			+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
+			+ "\n"
+			+ "        var responseBuilder = new KlassResponseBuilder(\n"
+			+ "                " + (isOne ? "Iterate.getOnly(deletedResult)" : "deletedResult") + ",\n"
+			+ "                klass,\n"
+			+ "                projection,\n"
+			+ "                Multiplicity." + (isOne ? "ONE_TO_ONE" : "ONE_TO_MANY") + ",\n"
+			+ "                transactionInstant);\n"
+			+ "\n"
+			+ "        return Response.ok(responseBuilder.build()).build();\n"
+		);
 		// @formatter:on
 	}
 
