@@ -156,6 +156,7 @@ public abstract class AntlrProperty
 		this.reportDuplicateAuditModifiers(compilerAnnotationHolder);
 		this.reportInvalidAuditProperties(compilerAnnotationHolder);
 		this.reportDerivedPrivateProperty(compilerAnnotationHolder);
+		this.reportDerivedAuditProperty(compilerAnnotationHolder);
 	}
 
 	private void reportDuplicateModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -308,7 +309,8 @@ public abstract class AntlrProperty
 
 	public void reportDerivedPrivateProperty(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.isDerived() && this.isPrivate())
+		// A derived audit property is reported as ERR_DRV_AUD, which matters more than its being private.
+		if (this.isDerived() && this.isPrivate() && this.getAuditModifiers().isEmpty())
 		{
 			AntlrModifier derivedModifier = this.getModifiers().detect(AntlrModifier::isDerived);
 			AntlrModifier privateModifier = this.getModifiers().detect(AntlrModifier::isPrivate);
@@ -324,6 +326,42 @@ public abstract class AntlrProperty
 				Lists.immutable.with(derivedModifier.getElementContext(), privateModifier.getElementContext())
 			);
 		}
+	}
+
+	private void reportDerivedAuditProperty(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (!this.isDerived())
+		{
+			return;
+		}
+
+		ImmutableList<AntlrModifier> auditModifiers = this.getAuditModifiers();
+		if (auditModifiers.isEmpty())
+		{
+			return;
+		}
+
+		AntlrModifier derivedModifier = this.getModifiers().detect(AntlrModifier::isDerived);
+		String message = String.format(
+			"Derived property '%s.%s' may not be an audit property.",
+			this.getOwningClassifier().getName(),
+			this.getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_DRV_AUD",
+			message,
+			this,
+			Lists.immutable
+				.with(derivedModifier.getElementContext())
+				.newWithAll(auditModifiers.collect(AntlrElement::getElementContext))
+		);
+	}
+
+	private ImmutableList<AntlrModifier> getAuditModifiers()
+	{
+		return this.getModifiers()
+			.select((modifier) -> modifier.isCreatedBy() || modifier.isLastUpdatedBy() || modifier.isCreatedOn())
+			.toImmutable();
 	}
 
 	// </editor-fold>
