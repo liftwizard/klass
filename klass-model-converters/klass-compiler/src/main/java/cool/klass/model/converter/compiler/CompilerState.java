@@ -46,13 +46,14 @@ public class CompilerState
 	@Nonnull
 	private final CompilerInputState compilerInput;
 
-	private final CompilerAnnotationHolder compilerAnnotationHolder = new CompilerAnnotationHolder();
+	private final CompilerAnnotationHolder compilerAnnotationHolder;
 	private final AntlrDomainModel domainModel = new AntlrDomainModel();
 	private CompilerWalkState compilerWalk = new CompilerWalkState(this.domainModel);
 
 	public CompilerState(@Nonnull ImmutableList<CompilationUnit> compilationUnits)
 	{
 		this.compilerInput = new CompilerInputState(compilationUnits);
+		this.compilerAnnotationHolder = new CompilerAnnotationHolder(this.compilerInput.getInPlaceCompilationUnits());
 	}
 
 	public void runInPlaceCompilerMacro(
