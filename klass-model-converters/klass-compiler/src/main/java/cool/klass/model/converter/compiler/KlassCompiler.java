@@ -31,8 +31,8 @@ import cool.klass.model.converter.compiler.phase.AuditPropertyInferencePhase;
 import cool.klass.model.converter.compiler.phase.ClassTemporalPropertyInferencePhase;
 import cool.klass.model.converter.compiler.phase.ClassifierPhase;
 import cool.klass.model.converter.compiler.phase.CompilationUnitPhase;
+import cool.klass.model.converter.compiler.phase.DataTypePropertyModifierInferencePhase;
 import cool.klass.model.converter.compiler.phase.EnumerationsPhase;
-import cool.klass.model.converter.compiler.phase.IdKeyInferencePhase;
 import cool.klass.model.converter.compiler.phase.InheritancePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionInferencePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionPhase;
@@ -76,7 +76,7 @@ public class KlassCompiler
 			EnumerationsPhase::new,
 			ClassifierPhase::new,
 			PropertyPhase::new,
-			IdKeyInferencePhase::new,
+			DataTypePropertyModifierInferencePhase::new,
 			InheritancePhase::new,
 			ParameterizedPropertyPhase::new,
 			VersionClassInferencePhase::new,
