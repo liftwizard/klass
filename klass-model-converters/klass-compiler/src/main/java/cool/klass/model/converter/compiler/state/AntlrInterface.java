@@ -262,7 +262,11 @@ public class AntlrInterface
 	@Override
 	protected void reportCircularInheritance(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		var noCircularInheritance = true;
+		if (!this.inheritsFromItself)
+		{
+			return;
+		}
+
 		for (var i = 0; i < this.declaredInterfaces.size(); i++)
 		{
 			AntlrInterface iface = this.declaredInterfaces.get(i);
@@ -273,12 +277,6 @@ public class AntlrInterface
 			InterfaceReferenceContext offendingToken = this.getOffendingInterfaceReference(i);
 			String message = String.format("Circular inheritance '%s'.", offendingToken.getText());
 			compilerAnnotationHolder.add("ERR_IMP_SLF", message, this, offendingToken);
-			noCircularInheritance = false;
-		}
-
-		if (noCircularInheritance)
-		{
-			this.reportForwardReference(compilerAnnotationHolder);
 		}
 	}
 
