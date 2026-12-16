@@ -22,7 +22,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.AnsiTokenColorizer;
@@ -31,7 +31,6 @@ import cool.klass.model.converter.compiler.token.categories.TokenCategories;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.set.MutableSet;
@@ -252,15 +251,15 @@ public final class CompilerAnnotationRenderer
 	@Nonnull
 	private static MutableSet<Token> getMacroTokens(@Nonnull SnippetSource snippetSource)
 	{
-		if (!(snippetSource instanceof GraftedSnippetSource graftedSnippetSource))
+		ImmutableList<CompilationUnit> macroCompilationUnits = switch (snippetSource)
 		{
-			return Sets.mutable.empty();
-		}
-		AntlrElement macroElement = graftedSnippetSource.graftedCompilationUnit().getMacroElement().orElseThrow();
-		return CompilerAnnotationRenderer.getUnderlinedTokenRange(
-			macroElement.getElementContext(),
-			snippetSource
-		).toSet();
+			case SingleFileSource source -> source.splicedCompilationUnits();
+			case GraftedSnippetSource source -> Lists.immutable.with(source.graftedCompilationUnit());
+		};
+		return macroCompilationUnits
+			.collect((each) -> each.getMacroElement().orElseThrow().getElementContext())
+			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)
+			.toSet();
 	}
 
 	private static String getUnderline(
