@@ -38,3 +38,21 @@ class AbstractClass2
 {
     key: Long key;
 }
+
+class ConcreteClass1
+    extends ConcreteClass2
+{
+    key: Long key;
+}
+
+class ConcreteClass2
+    extends ConcreteClass1
+{
+    key: Long key;
+}
+
+class SubClassOfCircularClass
+    extends AbstractClass1
+{
+    key: Long key;
+}
