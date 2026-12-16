@@ -142,7 +142,7 @@ association BlueprintGameDataHasFactorioGameVersion
 association BlueprintStringHasCreatedBy
 {
     blueprintStringCreatedBy: BlueprintString[0..*];
-    createdBy: FirebaseUser[1..1] createdBy final;
+    createdBy: FirebaseUser[1..1] createdBy;
 
     relationship this.createdById == FirebaseUser.userId
 }
@@ -335,7 +335,7 @@ association BlueprintHasAuthoredBy
     // createdById is used for two relationships, and we expect it to be set only as an audit property
     // Alternately, we could change the validators and synchronizers to not allow writing to a relationship with an audit property
     // Then this could become required again
-    author: FirebaseUser[0..1] createdBy final;
+    author: FirebaseUser[0..1] createdBy;
 
     relationship this.createdById == FirebaseUser.userId
 }
