@@ -8,6 +8,8 @@ At (DuplicateNamesErrorTest.klass:70:5)
 [39m69║ [36m{
 [39m70║     [39mduplicateSignature[36m: [39mDuplicateAssociationEndSignatureOwner[36m[[34m0[36m..[34m*[36m][36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^
+[39m71║     [39mduplicateSignature[36m: [39mDuplicateAssociationEndSignatureOwner[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m    ^^^^^^^^^^^^^^^^^^
 [39m72║ [36m}
 [m
 [36mLocation:  [mDuplicateNamesErrorTest.klass:70:5[m

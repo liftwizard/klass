@@ -8,7 +8,16 @@ At (DuplicateNamesErrorTest.klass:17:5)
 [39m16║ [36m{
 [39m17║     [39mduplicateMember[36m: [35mString [32mkey[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^
+[39m18║     [39mduplicateMember[36m: [39mDuplicateTopLevelElement[36m;
+[39m  ║ [31m    ^^^^^^^^^^^^^^^
 [39m24║ [36m}
+[39m26║ [35massociation [39mDuplicateTopLevelElement
+[39m27║ [36m{
+[39m28║     [39mduplicateMember[36m: [39mDuplicateTopLevelElement[36m[[34m1[36m..[34m1[36m][36m;
+[39m  ║ [31m    ^^^^^^^^^^^^^^^
+[39m29║     [39mduplicateMember[36m: [39mDuplicateTopLevelElement[36m[[34m0[36m..[34m1[36m][36m;
+[39m  ║ [31m    ^^^^^^^^^^^^^^^
+[39m32║ [36m}
 [m
 [36mLocation:  [mDuplicateNamesErrorTest.klass:17:5[m
 [36mFile:      [mDuplicateNamesErrorTest.klass[m
