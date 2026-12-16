@@ -108,6 +108,11 @@ public abstract class AntlrProperty
 		return this.getModifiers().anySatisfy(AntlrModifier::isFinal);
 	}
 
+	public boolean isAudit()
+	{
+		return this.getModifiers().anySatisfy(AntlrModifier::isAudit);
+	}
+
 	public boolean isLastUpdatedBy()
 	{
 		return this.getModifiers().anySatisfy(AntlrModifier::isLastUpdatedBy);
@@ -297,7 +302,7 @@ public abstract class AntlrProperty
 	public void reportDerivedPrivateProperty(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		// A derived audit property is reported as ERR_DRV_AUD, which matters more than its being private.
-		if (this.isDerived() && this.isPrivate() && this.getAuditModifiers().isEmpty())
+		if (this.isDerived() && this.isPrivate() && !this.isAudit())
 		{
 			AntlrModifier derivedModifier = this.getModifiers().detect(AntlrModifier::isDerived);
 			AntlrModifier privateModifier = this.getModifiers().detect(AntlrModifier::isPrivate);
@@ -317,13 +322,7 @@ public abstract class AntlrProperty
 
 	private void reportDerivedAuditProperty(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isDerived())
-		{
-			return;
-		}
-
-		ImmutableList<AntlrModifier> auditModifiers = this.getAuditModifiers();
-		if (auditModifiers.isEmpty())
+		if (!this.isDerived() || !this.isAudit())
 		{
 			return;
 		}
@@ -340,15 +339,8 @@ public abstract class AntlrProperty
 			this,
 			Lists.immutable
 				.with(derivedModifier.getElementContext())
-				.newWithAll(auditModifiers.collect(AntlrElement::getElementContext))
+				.newWithAll(this.getModifiers().select(AntlrModifier::isAudit).collect(AntlrElement::getElementContext))
 		);
-	}
-
-	private ImmutableList<AntlrModifier> getAuditModifiers()
-	{
-		return this.getModifiers()
-			.select((modifier) -> modifier.isCreatedBy() || modifier.isLastUpdatedBy() || modifier.isCreatedOn())
-			.toImmutable();
 	}
 
 	// </editor-fold>
