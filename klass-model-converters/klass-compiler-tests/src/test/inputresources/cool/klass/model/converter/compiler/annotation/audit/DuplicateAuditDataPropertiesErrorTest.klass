@@ -18,10 +18,10 @@ class DummyClass
     systemFrom2     : TemporalInstant? system from;
     systemTo1       : TemporalInstant? system to;
     systemTo2       : TemporalInstant? system to;
-    createdById1    : String createdBy userId final private maximumLength(256);
-    createdById2    : String createdBy userId final private maximumLength(256);
-    lastUpdatedById1: String lastUpdatedBy userId private maximumLength(256);
-    lastUpdatedById2: String lastUpdatedBy userId private maximumLength(256);
+    createdById1    : String createdBy maximumLength(256);
+    createdById2    : String createdBy maximumLength(256);
+    lastUpdatedById1: String lastUpdatedBy maximumLength(256);
+    lastUpdatedById2: String lastUpdatedBy maximumLength(256);
 }
 
 association DummyClassHasCreatedBy1

@@ -19,7 +19,7 @@ class Question
     audited
 {
     id         : Long id;
-    createdById: String createdBy userId final private;
+    createdById: String createdBy;
     title      : String maxLength(256);
     body       : String?;
     status     : QuestionStatus;
