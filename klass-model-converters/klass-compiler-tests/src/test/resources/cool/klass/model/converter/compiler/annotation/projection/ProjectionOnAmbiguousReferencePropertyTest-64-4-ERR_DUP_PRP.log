@@ -8,6 +8,8 @@ At (ProjectionOnAmbiguousReferencePropertyTest.klass:64:5)
 [39m62║ [36m{
 [39m64║     [39mname[36m: [35mString[36m;
 [39m  ║ [31m    ^^^^
+[39m65║     [39mname[36m: [35mString[36m;
+[39m  ║ [31m    ^^^^
 [39m66║ [36m}
 [m
 [36mLocation:  [mProjectionOnAmbiguousReferencePropertyTest.klass:64:5[m

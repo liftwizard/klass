@@ -8,6 +8,8 @@ At (AmbiguousTypesErrorTest.klass:26:5)
 [39m20║ [36m{
 [39m26║     [39mambiguousDataProperty[36m: [39mGoodEnum[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^
+[39m27║     [39mambiguousDataProperty[36m: [39mGoodEnum[36m;
+[39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^
 [39m41║ [36m}
 [m
 [36mLocation:  [mAmbiguousTypesErrorTest.klass:26:5[m
