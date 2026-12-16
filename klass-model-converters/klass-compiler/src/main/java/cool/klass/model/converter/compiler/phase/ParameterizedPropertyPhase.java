@@ -41,6 +41,7 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassVisitor;
@@ -218,6 +219,26 @@ public class ParameterizedPropertyPhase
 		throw new UnsupportedOperationException(
 			this.getClass().getSimpleName() + ".exitParameterDeclarationList() not implemented yet"
 		);
+	}
+
+	@Override
+	public void enterParameterizedPropertyModifier(@Nonnull ParameterizedPropertyModifierContext ctx)
+	{
+		super.enterParameterizedPropertyModifier(ctx);
+
+		// Parameterized property signatures in interfaces are not recorded, so neither are their modifiers.
+		if (this.parameterizedProperty == null)
+		{
+			return;
+		}
+
+		var modifier = new AntlrModifier(
+			ctx,
+			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
+			this.parameterizedProperty.getNumModifiers() + 1,
+			this.parameterizedProperty
+		);
+		this.parameterizedProperty.enterModifier(modifier);
 	}
 
 	@Override

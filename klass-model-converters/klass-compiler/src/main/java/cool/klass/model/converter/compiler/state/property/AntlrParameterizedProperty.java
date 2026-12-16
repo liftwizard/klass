@@ -35,6 +35,7 @@ import cool.klass.model.meta.domain.property.ParameterizedPropertyImpl.Parameter
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrParameterizedProperty
 	extends AntlrClassReferenceProperty
@@ -182,6 +183,34 @@ public class AntlrParameterizedProperty
 		}
 
 		this.reportTypeNotFound(compilerAnnotationHolder);
+		this.reportNonUserAuditProperty(compilerAnnotationHolder);
+	}
+
+	private void reportNonUserAuditProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.getType().isUser())
+		{
+			return;
+		}
+
+		for (AntlrModifier modifier : this.getModifiers().select(
+			(each) -> each.isCreatedBy() || each.isLastUpdatedBy()
+		))
+		{
+			String message = String.format(
+				"Expected %s parameterized property '%s.%s' to have user type, but was %s.",
+				modifier.getKeyword(),
+				this.owningClass.getName(),
+				this.getName(),
+				this.getType().getName()
+			);
+			compilerAnnotationHolder.add(
+				"ERR_AUD_PAR",
+				message,
+				this,
+				Lists.immutable.with(this.getElementContext().classReference(), modifier.getElementContext())
+			);
+		}
 	}
 
 	@Override
