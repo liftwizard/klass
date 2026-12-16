@@ -198,19 +198,6 @@ public abstract class AntlrProperty
 			return;
 		}
 
-		if (this.isCreatedBy() && !this.isFinal())
-		{
-			AntlrModifier modifier = this.getModifiers().detect(AntlrModifier::isCreatedBy);
-
-			String message = String.format("Expected createdBy property '%s' to be final.", this);
-			compilerAnnotationHolder.add(
-				"ERR_CRT_FIN",
-				message,
-				this,
-				Lists.immutable.with(modifier.getElementContext())
-			);
-		}
-
 		if (this.isLastUpdatedBy() && this.isFinal())
 		{
 			ImmutableList<ParserRuleContext> parserRuleContexts = this.getModifiers()
