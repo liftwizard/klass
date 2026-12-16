@@ -8,6 +8,10 @@ At (DuplicateNamesErrorTest.klass:74:7)
 [39m  ║ [31m      ^^^^^^^^^^^^^^^^^^^^^^^^
 [39m75║ [36m{
 [39m77║ [36m}
+[39m79║ [35mservice [39mNamedLikeItsServiceGroup [35mon [39mNamedLikeItsServiceGroup
+[39m  ║ [31m        ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m80║ [36m{
+[39m86║ [36m}
 [m
 [36mLocation:  [mDuplicateNamesErrorTest.klass:74:7[m
 [36mFile:      [mDuplicateNamesErrorTest.klass[m
