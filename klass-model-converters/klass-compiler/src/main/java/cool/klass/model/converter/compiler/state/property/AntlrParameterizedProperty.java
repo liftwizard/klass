@@ -193,9 +193,7 @@ public class AntlrParameterizedProperty
 			return;
 		}
 
-		for (AntlrModifier modifier : this.getModifiers().select(
-			(each) -> each.isCreatedBy() || each.isLastUpdatedBy()
-		))
+		for (AntlrModifier modifier : this.getModifiers().select(AntlrModifier::isAudit))
 		{
 			String message = String.format(
 				"Expected %s parameterized property '%s.%s' to have user type, but was %s.",

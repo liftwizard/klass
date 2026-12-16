@@ -261,11 +261,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		return this.getModifiers().anySatisfy(AntlrModifier::isUserId);
 	}
 
-	public boolean isAudit()
-	{
-		return this.getModifiers().anySatisfy(AntlrModifier::isAudit);
-	}
-
 	public boolean isCreatedOn()
 	{
 		return this.getModifiers().anySatisfy(AntlrModifier::isCreatedOn);
