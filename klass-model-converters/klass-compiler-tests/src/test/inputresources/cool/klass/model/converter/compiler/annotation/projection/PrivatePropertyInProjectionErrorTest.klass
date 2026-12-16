@@ -3,13 +3,6 @@ package dummy
 class ClassWithPrivateProperty
 {
     id: Long id;
-    privateString: String private;
-}
-
-projection ProjectionOnPrivateProperty on ClassWithPrivateProperty
-{
-    id           : "id",
-    privateString: "privateString",
 }
 
 class RelatedClass
@@ -22,6 +15,12 @@ association ClassWithPrivatePropertyHasPrivateEnd
 {
     source: ClassWithPrivateProperty[1..1];
     privateEnd: RelatedClass[0..*] private;
+}
+
+projection ProjectionOnPrivateProperty on RelatedClass
+{
+    id                        : "id",
+    classWithPrivatePropertyId: "classWithPrivatePropertyId",
 }
 
 projection RelatedClassProjection on RelatedClass
