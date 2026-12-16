@@ -67,3 +67,18 @@ association FinalCreatedBy
 
     relationship this.createdById == User.id
 }
+
+class ParameterizedCreatedBy
+{
+    id: String key maximumLength(256);
+
+    creator(): NotUserClass[1..1] createdBy
+    {
+        this.id == NotUserClass.id
+    }
+
+    lastUpdater(): User[1..1] lastUpdatedBy
+    {
+        this.id == User.id
+    }
+}
