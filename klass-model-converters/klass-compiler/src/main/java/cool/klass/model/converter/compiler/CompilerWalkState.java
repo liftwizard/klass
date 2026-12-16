@@ -235,6 +235,12 @@ public class CompilerWalkState
 	}
 
 	@Nullable
+	public AntlrAssociationEndSignature getAssociationEndSignature()
+	{
+		return this.associationEndSignature;
+	}
+
+	@Nullable
 	public AntlrProjection getProjection()
 	{
 		return this.projection;
