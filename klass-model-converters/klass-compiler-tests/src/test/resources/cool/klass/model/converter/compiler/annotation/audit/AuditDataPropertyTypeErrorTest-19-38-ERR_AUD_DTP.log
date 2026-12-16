@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AUD_DTP[m ════════════════════════════════════════
-[31mError: Expected type 'String' but was 'DummyEnumeration' for 'createdBy' property 'DummyClass.createdById: DummyEnumeration createdBy userId final maximumLength(256)'.[m
+[31mError: Expected type 'String' but was 'DummyEnumeration' for 'createdBy' property 'DummyClass.createdById: DummyEnumeration createdBy userId final private maximumLength(256)'.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:19:39)
 

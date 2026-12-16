@@ -62,6 +62,11 @@ public class TokenLine
 		{
 			return this;
 		}
+		// Keep earlier splices after the same token in front, so tokens appear in the order they were spliced.
+		while (index + 1 < this.tokens.size() && this.isSpliced(this.tokens.get(index + 1)))
+		{
+			index++;
+		}
 		ImmutableList<Token> result = this.tokens
 			.take(index + 1)
 			.newWithAll(splicedTokens)

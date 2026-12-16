@@ -26,7 +26,6 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.annotation.GraftedContextSource;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
@@ -53,9 +52,11 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -64,6 +65,20 @@ import org.eclipse.collections.impl.tuple.Tuples;
 public abstract class AntlrDataTypeProperty<T extends DataType>
 	extends AntlrProperty
 {
+	/**
+	 * The modifiers that each modifier implies on a data type property, in the order they are inferred when not written.
+	 */
+	private static final ImmutableMap<String, ImmutableList<String>> IMPLIED_MODIFIER_KEYWORDS = Maps.immutable.of(
+		"id",
+		Lists.immutable.with("key"),
+		"createdBy",
+		Lists.immutable.with("userId", "final", "private"),
+		"lastUpdatedBy",
+		Lists.immutable.with("userId", "private"),
+		"createdOn",
+		Lists.immutable.with("final")
+	);
+
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrDataTypeProperty AMBIGUOUS = new AntlrDataTypeProperty(
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
@@ -440,6 +455,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	// </editor-fold>
 
+	@Nonnull
+	public static ImmutableList<String> getImpliedModifierKeywords(@Nonnull String keyword)
+	{
+		return IMPLIED_MODIFIER_KEYWORDS.getIfAbsentValue(keyword, Lists.immutable.empty());
+	}
+
 	// <editor-fold desc="Report Compiler Errors">
 	@Override
 	@OverridingMethodsMustInvokeSuper
@@ -475,22 +496,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			optionalMarker,
 			keyModifier.getElementContext()
 		);
-		CompilationUnit keyCompilationUnit = keyModifier.getCompilationUnit().get();
-		if (!keyCompilationUnit.isGrafted())
-		{
-			compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
-			return;
-		}
-
-		// A key modifier inferred from the id modifier is not in the source, so it is shown spliced into the property's line.
-		compilerAnnotationHolder.add(
-			"ERR_OPT_KEY",
-			message,
-			this,
-			this.getSurroundingElements(),
-			offendingContexts,
-			new GraftedContextSource(this.getCompilationUnit().get(), keyCompilationUnit)
-		);
+		compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
 	}
 
 	private void reportInferredKeyModifier(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -866,40 +872,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					Lists.immutable.with(modifier.getElementContext(), this.getTypeParserRuleContext())
 				);
 			}
-			else if (!this.isUserId())
-			{
-				AntlrModifier modifier = this.getModifiers().detect(
-					(antlrModifier) -> antlrModifier.isCreatedBy() || antlrModifier.isLastUpdatedBy()
-				);
-				String message = String.format(
-					"Expected property '%s' with modifier '%s' to also have the userId modifier.",
-					this,
-					modifier.getKeyword()
-				);
-				compilerAnnotationHolder.add(
-					"ERR_AUD_UID",
-					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext())
-				);
-			}
-			else if (!this.isPrivate())
-			{
-				AntlrModifier modifier = this.getModifiers().detect(
-					(antlrModifier) -> antlrModifier.isCreatedBy() || antlrModifier.isLastUpdatedBy()
-				);
-				String message = String.format(
-					"Expected property '%s' with modifier '%s' to also have the private modifier.",
-					this,
-					modifier.getKeyword()
-				);
-				compilerAnnotationHolder.add(
-					"ERR_AUD_PRI",
-					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext())
-				);
-			}
 		}
 
 		if (this.isCreatedOn())
@@ -923,18 +895,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					message,
 					this,
 					Lists.immutable.with(modifier.getElementContext(), this.getTypeParserRuleContext())
-				);
-			}
-			else if (!this.isFinal())
-			{
-				AntlrModifier modifier = this.getModifiers().detect(AntlrModifier::isCreatedOn);
-
-				String message = String.format("Expected createdOn property '%s' to be final.", this);
-				compilerAnnotationHolder.add(
-					"ERR_CON_FIN",
-					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext())
 				);
 			}
 		}

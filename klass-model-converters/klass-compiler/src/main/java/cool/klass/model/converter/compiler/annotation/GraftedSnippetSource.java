@@ -41,6 +41,13 @@ sealed interface GraftedSnippetSource
 	@Nonnull
 	CompilationUnit graftedCompilationUnit();
 
+	@Nonnull
+	@Override
+	default ImmutableList<CompilationUnit> getGraftedCompilationUnits()
+	{
+		return Lists.immutable.with(this.graftedCompilationUnit());
+	}
+
 	static void validate(@Nonnull CompilationUnit rootCompilationUnit, @Nonnull CompilationUnit graftedCompilationUnit)
 	{
 		Objects.requireNonNull(rootCompilationUnit);

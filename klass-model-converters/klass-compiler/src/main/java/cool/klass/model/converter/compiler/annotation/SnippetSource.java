@@ -21,13 +21,14 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.Token;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.set.SetIterable;
 
 /**
  * The compilation units a compiler annotation renders its source snippet from, chosen explicitly where the kind of error is known.
  */
-public sealed interface SnippetSource permits SingleFileSource, GraftedSnippetSource
+public sealed interface SnippetSource permits SingleFileSource, GraftedSnippetSource, SplicedModifierSource
 {
 	/**
 	 * {@return the compilation unit the annotation itself points into}
@@ -47,6 +48,15 @@ public sealed interface SnippetSource permits SingleFileSource, GraftedSnippetSo
 	 */
 	@Nonnull
 	ImmutableList<TokenLine> getTokenLines(@Nonnull SetIterable<Token> contextTokens);
+
+	/**
+	 * {@return the compilation units of in-place macros whose code this source shows inside the root compilation unit}
+	 */
+	@Nonnull
+	default ImmutableList<CompilationUnit> getGraftedCompilationUnits()
+	{
+		return Lists.immutable.empty();
+	}
 
 	@Nonnull
 	default CommonTokenStream getTokenStream(@Nonnull Token token)
