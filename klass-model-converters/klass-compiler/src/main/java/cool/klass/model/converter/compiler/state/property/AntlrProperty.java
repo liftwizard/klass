@@ -156,6 +156,7 @@ public abstract class AntlrProperty
 		this.reportDuplicateAuditModifiers(compilerAnnotationHolder);
 		this.reportInvalidAuditProperties(compilerAnnotationHolder);
 		this.reportDerivedPrivateProperty(compilerAnnotationHolder);
+		this.reportDerivedAuditProperty(compilerAnnotationHolder);
 	}
 
 	private void reportDuplicateModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -312,10 +313,13 @@ public abstract class AntlrProperty
 
 	public void reportDerivedPrivateProperty(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.isDerived() && this.isPrivate())
+		// A private modifier inferred from an audit modifier is reported by reportDerivedAuditProperty instead.
+		AntlrModifier privateModifier = this.getModifiers().detect(
+			(modifier) -> modifier.isPrivate() && !modifier.hasMacro()
+		);
+		if (this.isDerived() && privateModifier != null)
 		{
 			AntlrModifier derivedModifier = this.getModifiers().detect(AntlrModifier::isDerived);
-			AntlrModifier privateModifier = this.getModifiers().detect(AntlrModifier::isPrivate);
 
 			String message = String.format(
 				"Derived property '%s' may not be private. Remove the 'private' modifier.",
@@ -328,6 +332,37 @@ public abstract class AntlrProperty
 				Lists.immutable.with(derivedModifier.getElementContext(), privateModifier.getElementContext())
 			);
 		}
+	}
+
+	private void reportDerivedAuditProperty(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (!this.isDerived())
+		{
+			return;
+		}
+
+		ImmutableList<AntlrModifier> auditModifiers = this.getModifiers()
+			.select((modifier) -> modifier.isCreatedBy() || modifier.isLastUpdatedBy() || modifier.isCreatedOn())
+			.toImmutable();
+		if (auditModifiers.isEmpty())
+		{
+			return;
+		}
+
+		AntlrModifier derivedModifier = this.getModifiers().detect(AntlrModifier::isDerived);
+		String message = String.format(
+			"Derived property '%s.%s' may not be an audit property.",
+			this.getOwningClassifier().getName(),
+			this.getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_DRV_AUD",
+			message,
+			this,
+			Lists.immutable
+				.with(derivedModifier.getElementContext())
+				.newWithAll(auditModifiers.collect(AntlrElement::getElementContext))
+		);
 	}
 
 	// </editor-fold>
