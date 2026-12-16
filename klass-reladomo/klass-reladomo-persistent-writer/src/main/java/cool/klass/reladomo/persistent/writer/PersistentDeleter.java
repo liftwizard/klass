@@ -36,8 +36,16 @@ public class PersistentDeleter
 		this.dataStore = Objects.requireNonNull(dataStore);
 	}
 
+	/**
+	 * Deletes the row, or terminates it at the transaction time of the mutation context if its class is system temporal.
+	 */
 	public void deleteOrTerminate(Klass klass, @Nonnull Object persistentInstance)
 	{
-		this.dataStore.deleteOrTerminate(persistentInstance, klass);
+		this.dataStore.runInTransaction((transaction) ->
+		{
+			transaction.setSystemTime(this.mutationContext.getTransactionTime().toEpochMilli());
+			this.dataStore.deleteOrTerminate(persistentInstance, klass);
+			return null;
+		});
 	}
 }
