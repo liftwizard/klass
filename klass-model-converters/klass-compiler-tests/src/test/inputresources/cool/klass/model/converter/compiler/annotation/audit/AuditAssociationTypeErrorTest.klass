@@ -8,8 +8,8 @@ class NotUserClass systemTemporal versioned
 class DummyClass systemTemporal versioned
 {
     id                 : Long id;
-    createdById        : String createdBy userId final private maximumLength(256);
-    lastUpdatedById    : String lastUpdatedBy userId private maximumLength(256);
+    createdById        : String createdBy maximumLength(256);
+    lastUpdatedById    : String lastUpdatedBy maximumLength(256);
 }
 
 association CreatedBy

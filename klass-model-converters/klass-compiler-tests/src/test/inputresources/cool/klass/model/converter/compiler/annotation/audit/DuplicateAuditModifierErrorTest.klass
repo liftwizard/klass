@@ -13,9 +13,9 @@ class DummyClass systemTemporal versioned audited
     systemFromTo   : TemporalInstant? system from to;
     systemFrom     : TemporalInstant? system from from;
     systemTo       : TemporalInstant? system to;
-    createdById    : String createdBy userId final private maximumLength(256);
-    createdOn      : Instant createdOn final;
-    lastUpdatedById: String lastUpdatedBy userId private maximumLength(256);
+    createdById    : String createdBy maximumLength(256);
+    createdOn      : Instant createdOn;
+    lastUpdatedById: String lastUpdatedBy maximumLength(256);
     from           : TemporalInstant? from;
     to             : TemporalInstant? to;
 }
@@ -23,7 +23,7 @@ class DummyClass systemTemporal versioned audited
 class DummyClass2 systemTemporal versioned audited
 {
     id             : Long id;
-    createdById    : String createdBy lastUpdatedBy userId private maximumLength(256);
+    createdById    : String createdBy lastUpdatedBy maximumLength(256);
 }
 
 association CreatedBy
