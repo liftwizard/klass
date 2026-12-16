@@ -27,6 +27,10 @@ import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Maps;
+import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.map.ImmutableMap;
 
 /**
  * A phase that, on leaving each data type property, splices a generated modifier into the property for each modifier implied by its modifiers but not written, such as {@code key} for {@code id}.
@@ -34,6 +38,20 @@ import org.antlr.v4.runtime.tree.ParseTreeListener;
 public class DataTypePropertyModifierInferencePhase
 	extends AbstractCompilerPhase
 {
+	/**
+	 * The modifiers that each modifier implies on a data type property, in the order they are inferred when not written.
+	 */
+	private static final ImmutableMap<String, ImmutableList<String>> IMPLIED_MODIFIER_KEYWORDS = Maps.immutable.of(
+		"id",
+		Lists.immutable.with("key"),
+		"createdBy",
+		Lists.immutable.with("userId", "final", "private"),
+		"lastUpdatedBy",
+		Lists.immutable.with("userId", "private"),
+		"createdOn",
+		Lists.immutable.with("final")
+	);
+
 	public DataTypePropertyModifierInferencePhase(@Nonnull CompilerState compilerState)
 	{
 		super(compilerState);
@@ -72,7 +90,9 @@ public class DataTypePropertyModifierInferencePhase
 
 		for (AntlrModifier modifier : dataTypeProperty.getModifiers().toImmutable())
 		{
-			for (String impliedKeyword : AntlrDataTypeProperty.getImpliedModifierKeywords(modifier.getKeyword()))
+			for (String impliedKeyword : DataTypePropertyModifierInferencePhase.getImpliedModifierKeywords(
+				modifier.getKeyword()
+			))
 			{
 				if (dataTypeProperty.getModifiersByName(impliedKeyword).isEmpty())
 				{
@@ -94,5 +114,11 @@ public class DataTypePropertyModifierInferencePhase
 			inPlaceContext,
 			compilerPhase
 		);
+	}
+
+	@Nonnull
+	public static ImmutableList<String> getImpliedModifierKeywords(@Nonnull String keyword)
+	{
+		return IMPLIED_MODIFIER_KEYWORDS.getIfAbsentValue(keyword, Lists.immutable.empty());
 	}
 }

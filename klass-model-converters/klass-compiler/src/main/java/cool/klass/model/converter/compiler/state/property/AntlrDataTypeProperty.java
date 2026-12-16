@@ -26,6 +26,7 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.phase.DataTypePropertyModifierInferencePhase;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
@@ -52,11 +53,9 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -65,20 +64,6 @@ import org.eclipse.collections.impl.tuple.Tuples;
 public abstract class AntlrDataTypeProperty<T extends DataType>
 	extends AntlrProperty
 {
-	/**
-	 * The modifiers that each modifier implies on a data type property, in the order they are inferred when not written.
-	 */
-	private static final ImmutableMap<String, ImmutableList<String>> IMPLIED_MODIFIER_KEYWORDS = Maps.immutable.of(
-		"id",
-		Lists.immutable.with("key"),
-		"createdBy",
-		Lists.immutable.with("userId", "final", "private"),
-		"lastUpdatedBy",
-		Lists.immutable.with("userId", "private"),
-		"createdOn",
-		Lists.immutable.with("final")
-	);
-
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrDataTypeProperty AMBIGUOUS = new AntlrDataTypeProperty(
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
@@ -450,12 +435,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	// </editor-fold>
 
-	@Nonnull
-	public static ImmutableList<String> getImpliedModifierKeywords(@Nonnull String keyword)
-	{
-		return IMPLIED_MODIFIER_KEYWORDS.getIfAbsentValue(keyword, Lists.immutable.empty());
-	}
-
 	// <editor-fold desc="Report Compiler Errors">
 	@Override
 	@OverridingMethodsMustInvokeSuper
@@ -498,11 +477,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	{
 		for (AntlrModifier modifier : this.getModifiers())
 		{
-			ImmutableList<AntlrModifier> declaredModifiers = AntlrDataTypeProperty.getImpliedModifierKeywords(
-				modifier.getKeyword()
-			)
-				.flatCollect(this::getModifiersByName)
-				.reject(AntlrElement::hasMacro);
+			ImmutableList<AntlrModifier> declaredModifiers =
+				DataTypePropertyModifierInferencePhase.getImpliedModifierKeywords(modifier.getKeyword())
+					.flatCollect(this::getModifiersByName)
+					.reject(AntlrElement::hasMacro);
 			if (declaredModifiers.isEmpty())
 			{
 				continue;
