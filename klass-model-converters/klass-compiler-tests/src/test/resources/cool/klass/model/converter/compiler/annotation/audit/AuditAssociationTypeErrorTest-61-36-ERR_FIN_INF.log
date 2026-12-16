@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_FIN_INF[m ════════════════════════════════════════
+[33mWarning: Modifier 'final' on createdBy association end 'FinalCreatedByClass.createdBy' is inferred and can be removed.[m
+
+At (AuditAssociationTypeErrorTest.klass:61:37)
+
+[39m 1║ [35mpackage [39mcom[36m.[39merrors
+[39m58║ [35massociation [39mFinalCreatedBy
+[39m59║ [36m{
+[39m61║     [39mcreatedBy[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy [32mfinal[36m;
+[39m  ║ [33m                                    ^^^^^
+[39m64║ [36m}
+[m
+[36mLocation:  [mAuditAssociationTypeErrorTest.klass:61:37[m
+[36mFile:      [mAuditAssociationTypeErrorTest.klass[m
+[36mLine:      [m61[m
+[36mCharacter: [m37
+═════════════════════════════════════════════════════════════════════════════════════════════

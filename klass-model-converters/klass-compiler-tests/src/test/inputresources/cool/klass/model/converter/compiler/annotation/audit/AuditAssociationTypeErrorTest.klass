@@ -48,3 +48,17 @@ user User systemTemporal versioned
 {
     id: String key userId maximumLength(256);
 }
+
+class FinalCreatedByClass
+{
+    id         : Long id;
+    createdById: String createdBy maximumLength(256);
+}
+
+association FinalCreatedBy
+{
+    finalCreatedByClasses: FinalCreatedByClass[0..*];
+    createdBy: User[1..1] createdBy final;
+
+    relationship this.createdById == User.id
+}
