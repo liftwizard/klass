@@ -16,9 +16,7 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.Iterator;
 import java.util.LinkedHashMap;
-import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -44,13 +42,11 @@ import org.eclipse.collections.api.LazyIterable;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
-import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
-import org.eclipse.collections.api.stack.MutableStack;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -125,6 +121,10 @@ public abstract class AntlrClassifier
 	protected final MutableList<AntlrReferenceProperty<?>> declaredReferenceProperties = Lists.mutable.empty();
 	protected final MutableList<AntlrAssociationEndSignature> declaredAssociationEndSignatures = Lists.mutable.empty();
 	protected final MutableList<AntlrInterface> declaredInterfaces = Lists.mutable.empty();
+	// Whether this classifier is itself in an inheritance cycle, set by CircularInheritancePhase
+	protected boolean inheritsFromItself;
+	// Whether this classifier or anything it inherits from is in an inheritance cycle, set by CircularInheritancePhase before any phase looks up an inherited property
+	protected boolean inheritsFromCycle;
 
 	protected final MutableOrderedMap<String, AntlrModifier> declaredModifiersByName = OrderedMapAdapter.adapt(
 		new LinkedHashMap<>()
@@ -195,98 +195,76 @@ public abstract class AntlrClassifier
 
 	public final ImmutableList<AntlrProperty> getAllProperties()
 	{
-		return this.getAllProperties(Lists.mutable.empty());
-	}
-
-	protected ImmutableList<AntlrProperty> getAllProperties(@Nonnull MutableList<AntlrClassifier> visited)
-	{
-		if (visited.contains(this))
-		{
-			return Lists.immutable.empty();
-		}
-		visited.add(this);
-
 		// TODO: Include parameterized properties in a classifier's properties.
 		ImmutableList<AntlrProperty> declaredProperties = this.declaredProperties
 			.reject(AntlrParameterizedProperty.class::isInstance)
 			.toImmutable();
 		MutableSet<String> propertyNames = declaredProperties.collect(AntlrNamedElement::getName).toSet();
 
-		ImmutableList<AntlrProperty> inheritedProperties = this.getInheritedProperties(visited).reject(
-			(inheritedProperty) -> propertyNames.contains(inheritedProperty.getName())
+		ImmutableList<AntlrProperty> inheritedProperties = this.getInheritedProperties().reject((inheritedProperty) ->
+			propertyNames.contains(inheritedProperty.getName())
 		);
 
 		return declaredProperties.newWithAll(inheritedProperties);
 	}
 
-	protected ImmutableList<AntlrProperty> getInheritedProperties(@Nonnull MutableList<AntlrClassifier> visited)
+	protected ImmutableList<AntlrProperty> getInheritedProperties()
 	{
+		if (this.inheritsFromCycle)
+		{
+			return Lists.immutable.empty();
+		}
+
 		return this.declaredInterfaces
-			.flatCollectWith(AntlrClassifier::getAllProperties, visited)
+			.flatCollect(AntlrClassifier::getAllProperties)
 			.distinctBy(AntlrNamedElement::getName)
 			.toImmutable();
 	}
 
 	public final ImmutableList<AntlrDataTypeProperty<?>> getAllDataTypeProperties()
 	{
-		return this.getAllDataTypeProperties(Lists.mutable.empty());
-	}
-
-	protected ImmutableList<AntlrDataTypeProperty<?>> getAllDataTypeProperties(
-		@Nonnull MutableList<AntlrClassifier> visited
-	)
-	{
-		if (visited.contains(this))
-		{
-			return Lists.immutable.empty();
-		}
-		visited.add(this);
-
 		MutableSet<String> propertyNames = this.declaredDataTypeProperties.collect(AntlrNamedElement::getName).toSet();
 
-		ImmutableList<AntlrDataTypeProperty<?>> inheritedProperties = this.getInheritedDataTypeProperties(
-			visited
-		).reject((inheritedProperty) -> propertyNames.contains(inheritedProperty.getName()));
+		ImmutableList<AntlrDataTypeProperty<?>> inheritedProperties = this.getInheritedDataTypeProperties().reject(
+			(inheritedProperty) -> propertyNames.contains(inheritedProperty.getName())
+		);
 
 		return this.declaredDataTypeProperties.toImmutable().newWithAll(inheritedProperties);
 	}
 
-	protected ImmutableList<AntlrDataTypeProperty<?>> getInheritedDataTypeProperties(
-		@Nonnull MutableList<AntlrClassifier> visited
-	)
+	protected ImmutableList<AntlrDataTypeProperty<?>> getInheritedDataTypeProperties()
 	{
+		if (this.inheritsFromCycle)
+		{
+			return Lists.immutable.empty();
+		}
+
 		return this.declaredInterfaces
-			.flatCollectWith(AntlrClassifier::getAllDataTypeProperties, visited)
+			.flatCollect(AntlrClassifier::getAllDataTypeProperties)
 			.distinctBy(AntlrNamedElement::getName)
 			.toImmutable();
 	}
 
-	private ImmutableList<AntlrModifier> getAllModifiers()
+	protected ImmutableList<AntlrModifier> getAllModifiers()
 	{
-		return this.getAllModifiers(Lists.mutable.empty());
-	}
-
-	protected ImmutableList<AntlrModifier> getAllModifiers(@Nonnull MutableList<AntlrClassifier> visited)
-	{
-		if (visited.contains(this))
-		{
-			return Lists.immutable.empty();
-		}
-		visited.add(this);
-
 		MutableSet<String> modifierNames = this.declaredModifiers.collect(AntlrModifier::getKeyword).toSet();
 
-		ImmutableList<AntlrModifier> inheritedModifiers = this.getInheritedModifiers(visited).reject(
-			(inheritedProperty) -> modifierNames.contains(inheritedProperty.getKeyword())
+		ImmutableList<AntlrModifier> inheritedModifiers = this.getInheritedModifiers().reject((inheritedProperty) ->
+			modifierNames.contains(inheritedProperty.getKeyword())
 		);
 
 		return this.declaredModifiers.toImmutable().newWithAll(inheritedModifiers);
 	}
 
-	protected ImmutableList<AntlrModifier> getInheritedModifiers(@Nonnull MutableList<AntlrClassifier> visited)
+	protected ImmutableList<AntlrModifier> getInheritedModifiers()
 	{
+		if (this.inheritsFromCycle)
+		{
+			return Lists.immutable.empty();
+		}
+
 		return this.declaredInterfaces
-			.flatCollectWith(AntlrClassifier::getAllModifiers, visited)
+			.flatCollect(AntlrClassifier::getAllModifiers)
 			.distinctBy(AntlrModifier::getKeyword)
 			.toImmutable();
 	}
@@ -448,8 +426,12 @@ public abstract class AntlrClassifier
 		);
 		this.reportIdAndKeyProperties(compilerAnnotationHolder);
 		this.reportInterfaceNotFound(compilerAnnotationHolder);
-		this.reportRedundantInterface(compilerAnnotationHolder);
 		this.reportCircularInheritance(compilerAnnotationHolder);
+		if (!this.inheritsFromCycle)
+		{
+			this.reportRedundantInterface(compilerAnnotationHolder);
+			this.reportForwardReference(compilerAnnotationHolder);
+		}
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
 		this.reportRedundantTemporalModifiers(compilerAnnotationHolder);
 	}
@@ -603,6 +585,25 @@ public abstract class AntlrClassifier
 			this,
 			temporalModifiers.collect(AntlrModifier::getElementContext).toImmutable()
 		);
+	}
+
+	/**
+	 * Called by CircularInheritancePhase after it has detected every declared parent outside this classifier's inheritance cycle.
+	 * A detected parent's inheritsFromCycle already covers all of its own ancestors, so checking one level of parents covers the whole hierarchy.
+	 */
+	public void recordCircularInheritance(boolean inheritsFromItself)
+	{
+		this.inheritsFromItself = inheritsFromItself;
+		this.inheritsFromCycle =
+			this.inheritsFromItself || this.getDeclaredParents().anySatisfy((parent) -> parent.inheritsFromCycle);
+	}
+
+	public ImmutableList<AntlrClassifier> getDeclaredParents()
+	{
+		return this.getSuperClass()
+			.<ImmutableList<AntlrClassifier>>map(Lists.immutable::with)
+			.orElseGet(Lists.immutable::empty)
+			.newWithAll(this.declaredInterfaces);
 	}
 
 	protected void reportCircularInheritance(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -831,52 +832,18 @@ public abstract class AntlrClassifier
 	/**
 	 * Returns this classifier, then its superclass and everything that inherits, then each of its interfaces and everything they inherit, so that a lookup finds the nearest declaration first.
 	 * The walk is lazy, so a lookup stops at the first classifier that declares what it looks for.
-	 * Each classifier appears once, which also ends the walk at circular inheritance.
+	 * Each classifier appears once, and a classifier whose hierarchy reaches a cycle walks only itself.
 	 */
 	public LazyIterable<AntlrClassifier> getHierarchy()
 	{
-		return LazyIterate.adapt(() -> new HierarchyIterator(this));
-	}
-
-	private static final class HierarchyIterator
-		implements Iterator<AntlrClassifier>
-	{
-		private final MutableStack<AntlrClassifier> toVisit = Stacks.mutable.empty();
-		private final MutableSet<AntlrClassifier> visited = Sets.mutable.empty();
-
-		private HierarchyIterator(@Nonnull AntlrClassifier classifier)
+		LazyIterable<AntlrClassifier> self = Lists.immutable.<AntlrClassifier>with(this).asLazy();
+		if (this.inheritsFromCycle)
 		{
-			this.toVisit.push(classifier);
+			return self;
 		}
-
-		@Override
-		public boolean hasNext()
-		{
-			return this.toVisit.notEmpty();
-		}
-
-		@Override
-		public AntlrClassifier next()
-		{
-			if (this.toVisit.isEmpty())
-			{
-				throw new NoSuchElementException();
-			}
-
-			AntlrClassifier classifier = this.toVisit.pop();
-			this.visited.add(classifier);
-			classifier.declaredInterfaces.asReversed().forEach(this.toVisit::push);
-			classifier.getSuperClass().ifPresent(this.toVisit::push);
-			this.skipVisited();
-			return classifier;
-		}
-
-		private void skipVisited()
-		{
-			while (this.toVisit.notEmpty() && this.visited.contains(this.toVisit.peek()))
-			{
-				this.toVisit.pop();
-			}
-		}
+		return LazyIterate.concatenate(
+			self,
+			this.getDeclaredParents().asLazy().flatCollect(AntlrClassifier::getHierarchy)
+		).distinct();
 	}
 }
