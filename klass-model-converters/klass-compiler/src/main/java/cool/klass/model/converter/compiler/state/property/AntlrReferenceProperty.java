@@ -22,8 +22,10 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -33,6 +35,7 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferencePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.impl.list.fixed.ArrayAdapter;
 
 public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
@@ -333,6 +336,30 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			this.getName()
 		);
 		compilerAnnotationHolder.add("ERR_REF_ORD", message, this.orderBy.get());
+	}
+
+	protected void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		for (AntlrModifier modifier : this.getModifiers())
+		{
+			for (String impliedKeyword : AntlrAssociationEnd.getImpliedModifierKeywords(modifier.getKeyword()))
+			{
+				ImmutableList<AntlrModifier> declaredModifiers = this.getModifiersByName(impliedKeyword).reject(
+					AntlrElement::hasMacro
+				);
+				for (AntlrModifier declaredModifier : declaredModifiers)
+				{
+					String message = String.format(
+						"Modifier '%s' on %s association end '%s.%s' is inferred and can be removed.",
+						impliedKeyword,
+						modifier.getKeyword(),
+						this.getOwningClassifier().getName(),
+						this.getName()
+					);
+					compilerAnnotationHolder.add("ERR_FIN_INF", message, declaredModifier, AnnotationSeverity.WARNING);
+				}
+			}
+		}
 	}
 
 	// </editor-fold>

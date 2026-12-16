@@ -29,7 +29,6 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
-import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
@@ -198,30 +197,6 @@ public class AntlrAssociationEnd
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportInferredModifiers(compilerAnnotationHolder);
-	}
-
-	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		for (AntlrModifier modifier : this.getModifiers())
-		{
-			for (String impliedKeyword : getImpliedModifierKeywords(modifier.getKeyword()))
-			{
-				ImmutableList<AntlrModifier> declaredModifiers = this.getModifiersByName(impliedKeyword).reject(
-					AntlrElement::hasMacro
-				);
-				for (AntlrModifier declaredModifier : declaredModifiers)
-				{
-					String message = String.format(
-						"Modifier '%s' on %s association end '%s.%s' is inferred and can be removed.",
-						impliedKeyword,
-						modifier.getKeyword(),
-						this.getOwningClassifier().getName(),
-						this.getName()
-					);
-					compilerAnnotationHolder.add("ERR_FIN_INF", message, declaredModifier, AnnotationSeverity.WARNING);
-				}
-			}
-		}
 	}
 
 	private void reportVersionEndUnowned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
