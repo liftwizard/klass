@@ -4,7 +4,7 @@
 At (InvalidNamesErrorTest.klass:10:5)
 
 [39m 1║ [35mpackage [39mBADPACKAGE
-[39m 8║ [35mclass [39mbadInterface
+[39m 8║ [35minterface [39mbadInterface
 [39m 9║ [36m{
 [39m10║     [39mBadPrimitiveProperty  [36m: [35mString [32mkey[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^

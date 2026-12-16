@@ -4,7 +4,7 @@
 At (InvalidNamesErrorTest.klass:11:5)
 
 [39m 1║ [35mpackage [39mBADPACKAGE
-[39m 8║ [35mclass [39mbadInterface
+[39m 8║ [35minterface [39mbadInterface
 [39m 9║ [36m{
 [39m11║     [39mBadEnumerationProperty[36m: [39mbadEnumeration[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^

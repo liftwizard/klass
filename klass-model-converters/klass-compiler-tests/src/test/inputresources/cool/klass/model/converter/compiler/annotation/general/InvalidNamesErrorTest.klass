@@ -5,7 +5,7 @@ enumeration badEnumeration
     badEnumerationLiteral,
 }
 
-class badInterface
+interface badInterface
 {
     BadPrimitiveProperty  : String key;
     BadEnumerationProperty: badEnumeration;
