@@ -351,32 +351,36 @@ public class AntlrAssociation
 	}
 
 	/**
-	 * Reports that this association joins the same classes with the same relationship as the other associations, so their ends always hold the same objects.
+	 * Reports once per file that the associations join the same classes with the same relationship, so their ends always hold the same objects.
+	 * The error names every duplicate association, and underlines the relationships of the ones in the same file.
 	 */
-	public void reportDuplicateRelationship(
+	public static void reportDuplicateRelationship(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull ImmutableList<AntlrAssociation> duplicatesInSameFile,
 		@Nonnull ImmutableList<AntlrAssociation> duplicateAssociations
 	)
 	{
-		AntlrClass sourceType = this.getSourceEnd().getType();
-		AntlrClass targetType = this.getTargetEnd().getType();
+		AntlrAssociation firstDuplicate = duplicatesInSameFile.getFirst();
+		AntlrClass sourceType = firstDuplicate.getSourceEnd().getType();
+		AntlrClass targetType = firstDuplicate.getTargetEnd().getType();
 		String joinedClasses =
 			sourceType == targetType ?
 				"'%s' to itself".formatted(sourceType.getName()) :
 				"'%s' and '%s'".formatted(sourceType.getName(), targetType.getName());
+		var associationNames = duplicateAssociations.collect((association) -> "'%s'".formatted(association.getName()));
 		String message = String.format(
-			"Association '%s' joins %s with the same relationship as %s.",
-			this.getName(),
-			joinedClasses,
-			duplicateAssociations
-				.collect((duplicateAssociation) -> "association '%s'".formatted(duplicateAssociation.getName()))
-				.makeString(" and ")
+			"Associations %s and %s join %s with the same relationship.",
+			associationNames.take(associationNames.size() - 1).makeString(),
+			associationNames.getLast(),
+			joinedClasses
 		);
+		var relationships = duplicatesInSameFile.collect((association) -> association.relationship);
 		compilerAnnotationHolder.add(
 			"ERR_ASO_DUP",
 			message,
-			this.relationship,
-			this.relationship.getElementContext().criteriaExpression()
+			firstDuplicate.relationship,
+			relationships.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+			relationships.collect((relationship) -> relationship.getElementContext().criteriaExpression())
 		);
 	}
 

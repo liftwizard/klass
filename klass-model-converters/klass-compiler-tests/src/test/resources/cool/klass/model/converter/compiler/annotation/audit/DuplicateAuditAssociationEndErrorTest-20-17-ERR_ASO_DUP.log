@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Association 'CreatedBy' joins 'DummyClass' and 'User' with the same relationship as association 'CreatedByDuplicate'.[m
+[31mError: Associations 'CreatedBy' and 'CreatedByDuplicate' join 'DummyClass' and 'User' with the same relationship.[m
 
 At (DuplicateAuditAssociationEndErrorTest.klass:20:18)
 
@@ -9,6 +9,11 @@ At (DuplicateAuditAssociationEndErrorTest.klass:20:18)
 [39m20║     [35mrelationship [32mthis[36m.[39mcreatedById [35m== [39mUser[36m.[39mid
 [39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m21║ [36m}
+[39m31║ [35massociation [39mCreatedByDuplicate
+[39m32║ [36m{
+[39m36║     [35mrelationship [32mthis[36m.[39mcreatedById [35m== [39mUser[36m.[39mid
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m37║ [36m}
 [m
 [36mLocation:  [mDuplicateAuditAssociationEndErrorTest.klass:20:18[m
 [36mFile:      [mDuplicateAuditAssociationEndErrorTest.klass[m

@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Association 'NodeHasChildren' joins 'Node' to itself with the same relationship as association 'NodeHasDuplicateChildren'.[m
+[31mError: Associations 'NodeHasChildren' and 'NodeHasDuplicateChildren' join 'Node' to itself with the same relationship.[m
 
 At (DuplicateAssociationRelationshipErrorTest.klass:71:18)
 
@@ -9,6 +9,11 @@ At (DuplicateAssociationRelationshipErrorTest.klass:71:18)
 [39m71║     [35mrelationship [32mthis[36m.[39mid [35m== [39mNode[36m.[39mparentId
 [39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^
 [39m72║ [36m}
+[39m74║ [35massociation [39mNodeHasDuplicateChildren
+[39m75║ [36m{
+[39m79║     [35mrelationship [32mthis[36m.[39mid [35m== [39mNode[36m.[39mparentId
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m80║ [36m}
 [m
 [36mLocation:  [mDuplicateAssociationRelationshipErrorTest.klass:71:18[m
 [36mFile:      [mDuplicateAssociationRelationshipErrorTest.klass[m

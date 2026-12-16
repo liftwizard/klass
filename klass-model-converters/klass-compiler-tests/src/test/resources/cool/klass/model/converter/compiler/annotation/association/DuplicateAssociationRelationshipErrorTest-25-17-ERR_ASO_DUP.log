@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Association 'SourceHasTarget' joins 'Source' and 'Target' with the same relationship as association 'SourceHasDuplicateTarget' and association 'SourceHasReversedDuplicateTarget'.[m
+[31mError: Associations 'SourceHasTarget', 'SourceHasDuplicateTarget' and 'SourceHasReversedDuplicateTarget' join 'Source' and 'Target' with the same relationship.[m
 
 At (DuplicateAssociationRelationshipErrorTest.klass:25:18)
 
@@ -9,6 +9,16 @@ At (DuplicateAssociationRelationshipErrorTest.klass:25:18)
 [39m25║     [35mrelationship [32mthis[36m.[39mprimaryTargetId [35m== [39mTarget[36m.[39mid
 [39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m26║ [36m}
+[39m28║ [35massociation [39mSourceHasDuplicateTarget
+[39m29║ [36m{
+[39m33║     [35mrelationship [32mthis[36m.[39mprimaryTargetId [35m== [39mTarget[36m.[39mid
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m34║ [36m}
+[39m36║ [35massociation [39mSourceHasReversedDuplicateTarget
+[39m37║ [36m{
+[39m41║     [35mrelationship [39mTarget[36m.[39mid [35m== [32mthis[36m.[39mprimaryTargetId
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m42║ [36m}
 [m
 [36mLocation:  [mDuplicateAssociationRelationshipErrorTest.klass:25:18[m
 [36mFile:      [mDuplicateAssociationRelationshipErrorTest.klass[m
