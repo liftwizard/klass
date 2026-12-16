@@ -1,14 +1,14 @@
 ════════════════════════════════════════ [35mERR_PPR_TYP[m ════════════════════════════════════════
-[31mError: Projection reference 'ChildProjection' requires a reference property with type 'Child', but found a data type property 'Parent.enumProperty' with type 'ExampleEnumeration'.[m
+[31mError: Projection reference 'ChildProjection' requires a reference property with type 'Child', but found a data type property 'Parent.key' with type 'String'.[m
 
 At (ProjectionTypeTest.klass:51:5)
 
 [39m 1║ [35mpackage [39mdummy
-[39m49║ [35mprojection [39mProjection2 [35mon [39mParent
-[39m50║ [36m{
-[39m51║     [39menumProperty[36m: [39mChildProjection[36m,
-[39m  ║ [31m    ^^^^^^^^^^^^
-[39m54║ [36m}
+[39m47║ [35mprojection [39mProjection2 [35mon [39mParent
+[39m48║ [36m{
+[39m51║     [39mkey[36m: [39mChildProjection[36m,
+[39m  ║ [31m    ^^^
+[39m52║ [36m}
 [m
 [36mLocation:  [mProjectionTypeTest.klass:51:5[m
 [36mFile:      [mProjectionTypeTest.klass[m
