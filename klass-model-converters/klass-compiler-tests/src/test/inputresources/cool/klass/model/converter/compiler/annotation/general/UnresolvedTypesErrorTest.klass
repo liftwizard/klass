@@ -73,7 +73,7 @@ class Parent
 class Child
 {
     key: String key;
-    parentKey: String private;
+    parentKey: String? private;
 }
 
 association ParentHasChild
