@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
@@ -59,9 +58,6 @@ public class PropertyPhase
 	extends AbstractCompilerPhase
 {
 	@Nullable
-	private AntlrAssociationEndSignature associationEndSignature;
-
-	@Nullable
 	private AntlrClassifierReferenceOwner classifierReferenceOwner;
 
 	@Nullable
@@ -75,12 +71,6 @@ public class PropertyPhase
 	@Override
 	public void enterAssociationEndSignature(@Nonnull AssociationEndSignatureContext ctx)
 	{
-		super.enterAssociationEndSignature(ctx);
-
-		if (this.associationEndSignature != null)
-		{
-			throw new IllegalStateException();
-		}
 		if (this.classifierReferenceOwner != null)
 		{
 			throw new IllegalStateException();
@@ -91,23 +81,23 @@ public class PropertyPhase
 		}
 
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
-		this.associationEndSignature = new AntlrAssociationEndSignature(
+		var associationEndSignature = new AntlrAssociationEndSignature(
 			ctx,
 			Optional.of(compilerWalk.getCurrentCompilationUnit()),
 			compilerWalk.getNumClassifierMembers(),
 			ctx.identifier(),
 			this.getClassifier()
 		);
-		this.classifierReferenceOwner = this.associationEndSignature;
-		this.multiplicityOwner = this.associationEndSignature;
-		this.getClassifier().enterAssociationEndSignature(this.associationEndSignature);
+		this.classifierReferenceOwner = associationEndSignature;
+		this.multiplicityOwner = associationEndSignature;
+		this.getClassifier().enterAssociationEndSignature(associationEndSignature);
+
+		super.enterAssociationEndSignature(ctx);
 	}
 
 	@Override
 	public void exitAssociationEndSignature(@Nonnull AssociationEndSignatureContext ctx)
 	{
-		Objects.requireNonNull(this.associationEndSignature);
-		this.associationEndSignature = null;
 		this.classifierReferenceOwner = null;
 		this.multiplicityOwner = null;
 		super.exitAssociationEndSignature(ctx);
@@ -245,7 +235,7 @@ public class PropertyPhase
 			this.multiplicityOwner
 		);
 
-		this.associationEndSignature.enterMultiplicity(multiplicity);
+		this.multiplicityOwner.enterMultiplicity(multiplicity);
 	}
 
 	@Override
@@ -267,7 +257,10 @@ public class PropertyPhase
 	{
 		super.enterAssociationEndModifier(ctx);
 
-		if (this.associationEndSignature == null)
+		AntlrAssociationEndSignature associationEndSignature = this.compilerState
+			.getCompilerWalk()
+			.getAssociationEndSignature();
+		if (associationEndSignature == null)
 		{
 			return;
 		}
@@ -275,10 +268,10 @@ public class PropertyPhase
 		var antlrAssociationEndModifier = new AntlrModifier(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.associationEndSignature.getNumModifiers() + 1,
-			this.associationEndSignature
+			associationEndSignature.getNumModifiers() + 1,
+			associationEndSignature
 		);
-		this.associationEndSignature.enterModifier(antlrAssociationEndModifier);
+		associationEndSignature.enterModifier(antlrAssociationEndModifier);
 	}
 
 	@Override
