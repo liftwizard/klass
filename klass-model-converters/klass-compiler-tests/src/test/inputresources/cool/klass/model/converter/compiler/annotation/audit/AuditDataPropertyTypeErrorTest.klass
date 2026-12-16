@@ -51,3 +51,23 @@ class DummyClass5
 {
     id: String key userId lastUpdatedBy maximumLength(256);
 }
+
+service DummyClass2Service on DummyClass2
+{
+    /dummyClass2/{id: Long[1..1]}/{createdById: String[1..1]}/{lastUpdatedById: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria: this.id == id && this.createdById == createdById && this.lastUpdatedById == lastUpdatedById;
+        }
+}
+
+service DummyClass5Service on DummyClass5
+{
+    /dummyClass5/{id: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria: this.id == id;
+        }
+}

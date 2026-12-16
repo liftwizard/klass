@@ -29,7 +29,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 
 /**
- * A phase that, on leaving each data type property that has the {@code id} modifier and no {@code key} modifier, splices a generated {@code key} modifier into the property.
+ * A phase that, on leaving each data type property, splices a generated modifier into the property for each modifier implied by its modifiers but not written, such as {@code key} for {@code id}.
  */
 public class DataTypePropertyModifierInferencePhase
 	extends AbstractCompilerPhase
@@ -43,7 +43,7 @@ public class DataTypePropertyModifierInferencePhase
 	@Override
 	public String getName()
 	{
-		return "Id modifier";
+		return "Implied modifier";
 	}
 
 	@Override
@@ -65,25 +65,31 @@ public class DataTypePropertyModifierInferencePhase
 	private void runCompilerMacro()
 	{
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		if (dataTypeProperty == null || dataTypeProperty.isKey())
+		if (dataTypeProperty == null)
 		{
 			return;
 		}
 
-		dataTypeProperty
-			.getModifiers()
-			.detectOptional(AntlrModifier::isId)
-			.ifPresent((idModifier) -> this.runCompilerMacro(dataTypeProperty.getElementContext(), idModifier));
+		for (AntlrModifier modifier : dataTypeProperty.getModifiers().toImmutable())
+		{
+			for (String impliedKeyword : AntlrDataTypeProperty.getImpliedModifierKeywords(modifier.getKeyword()))
+			{
+				if (dataTypeProperty.getModifiersByName(impliedKeyword).isEmpty())
+				{
+					this.runCompilerMacro(dataTypeProperty.getElementContext(), modifier, impliedKeyword);
+				}
+			}
+		}
 	}
 
-	private void runCompilerMacro(ParserRuleContext inPlaceContext, AntlrModifier idModifier)
+	private void runCompilerMacro(ParserRuleContext inPlaceContext, AntlrModifier modifier, String impliedKeyword)
 	{
 		ParseTreeListener compilerPhase = new PropertyPhase(this.compilerState);
 
 		this.compilerState.runInPlaceCompilerMacro(
-			idModifier,
+			modifier,
 			this,
-			"key",
+			impliedKeyword,
 			KlassParser::dataTypePropertyModifier,
 			inPlaceContext,
 			compilerPhase
