@@ -5,3 +5,24 @@ class ClassWithPrivateDerived
     key: String key;
     value: String derived private;
 }
+
+class ClassWithDerivedCreatedBy
+{
+    key: String key;
+    createdById: String createdBy derived;
+}
+
+user User
+{
+    userId: String key userId;
+}
+
+service ClassWithDerivedCreatedByService on ClassWithDerivedCreatedBy
+{
+    /classWithDerivedCreatedBy/{key: String[1..1]}/{createdById: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria: this.key == key && this.createdById == createdById;
+        }
+}
