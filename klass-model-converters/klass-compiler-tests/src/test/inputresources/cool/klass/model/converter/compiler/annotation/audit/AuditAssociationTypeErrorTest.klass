@@ -48,3 +48,8 @@ user User systemTemporal versioned
 {
     id: String key userId maximumLength(256);
 }
+
+interface CreatedBySignature
+{
+    createdBy: User[1..1] createdBy;
+}
