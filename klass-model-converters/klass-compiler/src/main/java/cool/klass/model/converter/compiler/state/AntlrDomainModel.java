@@ -275,7 +275,7 @@ public class AntlrDomainModel
 		}
 	}
 
-	public void exitAssociationDeclaration(@Nonnull AntlrAssociation association)
+	public void enterAssociationDeclaration(@Nonnull AntlrAssociation association)
 	{
 		this.topLevelElements.add(association);
 		this.associations.add(association);
