@@ -79,6 +79,17 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		Lists.immutable.with("final")
 	);
 
+	private static final ImmutableMap<String, String> INFERRED_MODIFIER_ANNOTATION_CODES = Maps.immutable.of(
+		"key",
+		"ERR_KEY_INF",
+		"userId",
+		"ERR_UID_INF",
+		"final",
+		"ERR_FIN_INF",
+		"private",
+		"ERR_PRI_INF"
+	);
+
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrDataTypeProperty AMBIGUOUS = new AntlrDataTypeProperty(
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
@@ -475,7 +486,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
-		this.reportInferredKeyModifier(compilerAnnotationHolder);
+		this.reportInferredModifiers(compilerAnnotationHolder);
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -499,24 +510,28 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
 	}
 
-	private void reportInferredKeyModifier(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isId())
+		for (AntlrModifier modifier : this.getModifiers())
 		{
-			return;
-		}
-
-		ImmutableList<AntlrModifier> declaredKeyModifiers = this.getModifiersByName("key").reject(
-			AntlrElement::hasMacro
-		);
-		for (AntlrModifier keyModifier : declaredKeyModifiers)
-		{
-			String message = String.format(
-				"Modifier 'key' on id property '%s.%s' is inferred and can be removed.",
-				this.owningClassifier.getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add("ERR_KEY_INF", message, keyModifier, AnnotationSeverity.WARNING);
+			for (String impliedKeyword : getImpliedModifierKeywords(modifier.getKeyword()))
+			{
+				ImmutableList<AntlrModifier> declaredModifiers = this.getModifiersByName(impliedKeyword).reject(
+					AntlrElement::hasMacro
+				);
+				for (AntlrModifier declaredModifier : declaredModifiers)
+				{
+					String message = String.format(
+						"Modifier '%s' on %s property '%s.%s' is inferred and can be removed.",
+						impliedKeyword,
+						modifier.getKeyword(),
+						this.owningClassifier.getName(),
+						this.getName()
+					);
+					String annotationCode = INFERRED_MODIFIER_ANNOTATION_CODES.get(impliedKeyword);
+					compilerAnnotationHolder.add(annotationCode, message, declaredModifier, AnnotationSeverity.WARNING);
+				}
+			}
 		}
 	}
 
