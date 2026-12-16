@@ -352,17 +352,15 @@ public class AntlrAssociation
 
 	/**
 	 * Reports once per file that the associations join the same classes with the same relationship, so their ends always hold the same objects.
-	 * The error names every duplicate association, and underlines the relationships of the ones in the same file.
+	 * Each error names every duplicate association, and underlines the relationships of the ones in its file.
 	 */
-	public static void reportDuplicateRelationship(
+	public static void reportDuplicateRelationships(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull ImmutableList<AntlrAssociation> duplicatesInSameFile,
 		@Nonnull ImmutableList<AntlrAssociation> duplicateAssociations
 	)
 	{
-		AntlrAssociation firstDuplicate = duplicatesInSameFile.getFirst();
-		AntlrClass sourceType = firstDuplicate.getSourceEnd().getType();
-		AntlrClass targetType = firstDuplicate.getTargetEnd().getType();
+		AntlrClass sourceType = duplicateAssociations.getFirst().getSourceEnd().getType();
+		AntlrClass targetType = duplicateAssociations.getFirst().getTargetEnd().getType();
 		String joinedClasses =
 			sourceType == targetType ?
 				"'%s' to itself".formatted(sourceType.getName()) :
@@ -374,14 +372,20 @@ public class AntlrAssociation
 			associationNames.getLast(),
 			joinedClasses
 		);
-		var relationships = duplicatesInSameFile.collect((association) -> association.relationship);
-		compilerAnnotationHolder.add(
-			"ERR_ASO_DUP",
-			message,
-			firstDuplicate.relationship,
-			relationships.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-			relationships.collect((relationship) -> relationship.getElementContext().criteriaExpression())
-		);
+		duplicateAssociations
+			.collect((association) -> association.relationship)
+			.groupBy((relationship) -> relationship.getCompilationUnit().get())
+			.forEachKeyMultiValues((compilationUnit, relationshipsInSameFile) ->
+			{
+				ImmutableList<AntlrRelationship> relationships = Lists.immutable.withAll(relationshipsInSameFile);
+				compilerAnnotationHolder.add(
+					"ERR_ASO_DUP",
+					message,
+					relationships.getFirst(),
+					relationships.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+					relationships.collect((relationship) -> relationship.getElementContext().criteriaExpression())
+				);
+			});
 	}
 
 	/**
