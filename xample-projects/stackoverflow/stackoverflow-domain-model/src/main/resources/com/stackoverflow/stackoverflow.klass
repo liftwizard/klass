@@ -65,11 +65,11 @@ class Question
     // TODO: private properties must not be used in projections
     // These three properties and two parameterized properties are implied by audited, and are not supposed to actually be declared
     // They could automatically be part of read projections and not write projections
-    createdById            : String createdBy userId final private;
+    createdById            : String createdBy;
 
     // createdOn, or createdDate?
-    createdOn              : Instant createdOn final;
-    lastUpdatedById        : String lastUpdatedBy userId private;
+    createdOn              : Instant createdOn;
+    lastUpdatedById        : String lastUpdatedBy;
 
     // createdBy(): User[1..1] createdBy
     // {
@@ -191,7 +191,7 @@ class QuestionVote
     audited
 {
     questionId             : Long key final;
-    createdById            : String key createdBy userId final private;
+    createdById            : String key createdBy;
 }
 
 association QuestionHasVotes
