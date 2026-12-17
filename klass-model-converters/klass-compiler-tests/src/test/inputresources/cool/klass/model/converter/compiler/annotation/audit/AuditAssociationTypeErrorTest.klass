@@ -82,3 +82,8 @@ class ParameterizedCreatedBy
         this.id == User.id
     }
 }
+
+interface NotUserSignature
+{
+    createdBy: NotUserClass[1..1] createdBy;
+}

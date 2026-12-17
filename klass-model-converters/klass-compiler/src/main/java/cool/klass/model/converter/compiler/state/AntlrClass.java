@@ -181,6 +181,7 @@ public class AntlrClass
 		this.isUser = isUser;
 	}
 
+	@Override
 	public boolean isUser()
 	{
 		return this.isUser;
