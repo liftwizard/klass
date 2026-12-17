@@ -181,7 +181,7 @@ public abstract class AntlrClassifier
 	 * When unrelated interfaces declare it, returns the ambiguous sentinel, and reportAmbiguousInheritedProperties reports it once.
 	 * Inside an inheritance cycle it also returns the ambiguous sentinel, because the cycle is already reported and a not-found error would only follow from it.
 	 */
-	private <T extends AntlrProperty> T getNearestDeclaration(
+	protected <T extends AntlrProperty> T getNearestDeclaration(
 		T declared,
 		Function<? super AntlrClassifier, ? extends T> lookup,
 		T notFound,
@@ -506,17 +506,13 @@ public abstract class AntlrClassifier
 	)
 	{
 		// Each element lists the unrelated declarations of one name.
-		ImmutableList<ImmutableList<AntlrDataTypeProperty<?>>> ambiguous = this.getAllDataTypeProperties()
+		ImmutableList<ImmutableList<AntlrProperty>> ambiguous = this.getAllProperties()
 			.collect(AntlrNamedElement::getName)
-			.reject(this.declaredDataTypePropertiesByName::containsKey)
+			.reject(this.declaredPropertiesByName::containsKey)
 			// ERR_OVR_INH already lists every inherited definition of this name.
 			.reject(inheritedNameConflicts::containsKey)
-			.collect((name) ->
-				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((parent) ->
-					parent.getDataTypePropertyByName(name)
-				)
-			)
-			.select((inherited) -> getMostSpecific(inherited).isEmpty());
+			.collect((name) -> this.getInheritedDeclarations((parent) -> parent.getPropertyByName(name)))
+			.select((inherited) -> inherited.notEmpty() && getMostSpecific(inherited).isEmpty());
 		if (ambiguous.isEmpty())
 		{
 			return;
@@ -542,11 +538,20 @@ public abstract class AntlrClassifier
 		ImmutableList<ParserRuleContext> parentReferences = this.getOffendingParentReferences()
 			.select((parent) ->
 				ambiguous.anySatisfy((inherited) ->
-					inherited.contains(parent.getOne().getDataTypePropertyByName(inherited.getFirst().getName()))
+					inherited.contains(parent.getOne().getPropertyByName(inherited.getFirst().getName()))
 				)
 			)
 			.collect(Pair::getTwo);
 		compilerAnnotationHolder.add("ERR_OVR_AMB", message, this, parentReferences);
+	}
+
+	/**
+	 * Returns the data type property that this classifier uses for the name, else the reference property.
+	 */
+	private AntlrProperty getPropertyByName(String name)
+	{
+		AntlrDataTypeProperty<?> dataTypeProperty = this.getDataTypePropertyByName(name);
+		return dataTypeProperty.isNotFound() ? this.getReferencePropertyByName(name) : dataTypeProperty;
 	}
 
 	/**

@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
+[31mError: Interface 'OwnerOfUnrelatedItems' inherits property 'items' from unrelated interfaces 'FirstInterfaceWithItems' and 'SecondInterfaceWithItems'. Expected 'OwnerOfUnrelatedItems' to declare it.[m
+
+At (ProjectionOnAmbiguousReferencePropertyTest.klass:84:16)
+
+[39m 1║ [35mpackage [39mdummy
+[39m83║ [35minterface [39mOwnerOfUnrelatedItems
+[39m84║     [35mimplements [39mFirstInterfaceWithItems[36m, [39mSecondInterfaceWithItems
+[39m  ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m85║ [36m{
+[39m86║ [36m}
+[m
+[36mLocation:  [mProjectionOnAmbiguousReferencePropertyTest.klass:84:16[m
+[36mFile:      [mProjectionOnAmbiguousReferencePropertyTest.klass[m
+[36mLine:      [m84[m
+[36mCharacter: [m16
+═════════════════════════════════════════════════════════════════════════════════════════════
