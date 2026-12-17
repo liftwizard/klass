@@ -188,7 +188,7 @@ public abstract class AntlrClassifier
 	private ImmutableList<AntlrDataTypeProperty<?>> getInheritedDataTypeProperties(String name)
 	{
 		return this.getDeclaredParents()
-			.<AntlrDataTypeProperty<?>>collect((parent) -> parent.getDataTypePropertyByName(name))
+			.<AntlrDataTypeProperty<?>>collectWith(AntlrClassifier::getDataTypePropertyByName, name)
 			.reject(AntlrDataTypeProperty::isNotFound)
 			.distinct();
 	}
@@ -576,11 +576,9 @@ public abstract class AntlrClassifier
 			!property.mayShareNameWith(other) &&
 			!propertyClassifier.isSubTypeOf(otherClassifier) &&
 			!otherClassifier.isSubTypeOf(propertyClassifier) &&
-			!this.getDeclaredParents()
-				.collect(AntlrClassifier::getHierarchy)
-				.anySatisfy(
-					(hierarchy) -> hierarchy.contains(propertyClassifier) && hierarchy.contains(otherClassifier)
-				)
+				this.getDeclaredParents()
+					.collect(AntlrClassifier::getHierarchy)
+				.noneSatisfy((hierarchy) -> hierarchy.contains(propertyClassifier) && hierarchy.contains(otherClassifier))
 		);
 	}
 
