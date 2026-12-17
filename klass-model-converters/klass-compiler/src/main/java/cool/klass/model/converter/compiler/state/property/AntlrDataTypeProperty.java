@@ -511,7 +511,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				this.owningClassifier.getName(),
 				this.getName()
 			);
-			compilerAnnotationHolder.add("ERR_KEY_INF", message, keyModifier, AnnotationSeverity.WARNING);
+			compilerAnnotationHolder.add("ERR_MOD_INF", message, keyModifier, AnnotationSeverity.WARNING);
 		}
 	}
 
