@@ -1,4 +1,4 @@
-════════════════════════════════════════ [35mERR_AUD_END[m ════════════════════════════════════════
+════════════════════════════════════════ [35mERR_AUD_USR[m ════════════════════════════════════════
 [31mError: Expected createdBy association end 'DummyClass.createdBy' to have user type, but was NotUserClass.[m
 
 At (AuditAssociationTypeErrorTest.klass:18:16)

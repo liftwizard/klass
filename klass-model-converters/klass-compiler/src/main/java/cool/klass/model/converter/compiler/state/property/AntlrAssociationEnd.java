@@ -192,7 +192,6 @@ public class AntlrAssociationEnd
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
 		this.reportVersionEndUnowned(compilerAnnotationHolder);
 		this.reportNonVersionEnd(compilerAnnotationHolder);
-		this.reportNonUserAuditEnd(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
@@ -242,45 +241,6 @@ public class AntlrAssociationEnd
 				message,
 				this,
 				Lists.immutable.with(this.nameContext, this.getElementContext().classReference())
-			);
-		}
-	}
-
-	private void reportNonUserAuditEnd(CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (this.isCreatedBy() && !this.getType().isUser())
-		{
-			AntlrModifier modifier = this.getModifiers().detect(AntlrModifier::isCreatedBy);
-			String message = String.format(
-				"Expected createdBy association end '%s.%s' to have user type, but was %s.",
-				this.getOwningClassifier().getName(),
-				this.getName(),
-				this.getType().getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_AUD_END",
-				message,
-				modifier,
-				modifier.getSurroundingElements(),
-				Lists.immutable.with(this.getElementContext().classReference(), modifier.getElementContext())
-			);
-		}
-		if (this.isLastUpdatedBy() && !this.getType().isUser())
-		{
-			AntlrModifier modifier = this.getModifiers().detect(AntlrModifier::isLastUpdatedBy);
-			String message = String.format(
-				"Expected lastUpdatedBy association end '%s.%s' to have user type, but was %s.",
-				this.getOwningClassifier().getName(),
-				this.getName(),
-				this.getType().getName()
-			);
-
-			compilerAnnotationHolder.add(
-				"ERR_AUD_END",
-				message,
-				modifier,
-				modifier.getSurroundingElements(),
-				Lists.immutable.with(this.getElementContext().classReference(), modifier.getElementContext())
 			);
 		}
 	}
@@ -451,6 +411,12 @@ public class AntlrAssociationEnd
 	public ParserRuleContext getForeignKeyReferenceContext(@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty)
 	{
 		return this.foreignKeyReferenceContexts.get(foreignKeyProperty);
+	}
+
+	@Override
+	protected String getKindName()
+	{
+		return "association end";
 	}
 
 	@Override

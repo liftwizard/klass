@@ -35,6 +35,7 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferencePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.impl.list.fixed.ArrayAdapter;
 
@@ -304,6 +305,33 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 
 		this.reportToOneOrderBy(compilerAnnotationHolder);
 		this.reportInferredModifiers(compilerAnnotationHolder);
+		this.reportNonUserAuditProperty(compilerAnnotationHolder);
+	}
+
+	private void reportNonUserAuditProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.getType().isUser())
+		{
+			return;
+		}
+
+		for (AntlrModifier modifier : this.getModifiers().select(AntlrModifier::isAudit))
+		{
+			String message = String.format(
+				"Expected %s %s '%s.%s' to have user type, but was %s.",
+				modifier.getKeyword(),
+				this.getKindName(),
+				this.getOwningClassifier().getName(),
+				this.getName(),
+				this.getType().getName()
+			);
+			compilerAnnotationHolder.add(
+				"ERR_AUD_USR",
+				message,
+				this,
+				Lists.immutable.with(this.getTypeIdentifier(), modifier.getElementContext())
+			);
+		}
 	}
 
 	public void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -366,6 +394,14 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	// </editor-fold>
 
 	protected abstract IdentifierContext getTypeIdentifier();
+
+	/**
+	 * {@return how this kind of property is named in compiler errors, such as "association end"}
+	 */
+	protected String getKindName()
+	{
+		throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".getKindName() not implemented yet");
+	}
 
 	@Override
 	public String getTypeName()
