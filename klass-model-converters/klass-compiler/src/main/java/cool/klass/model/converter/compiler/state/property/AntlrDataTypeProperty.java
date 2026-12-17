@@ -498,7 +498,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	{
 		for (AntlrModifier modifier : this.getModifiers())
 		{
-			ImmutableList<AntlrModifier> declaredModifiers = getImpliedModifierKeywords(modifier.getKeyword())
+			ImmutableList<AntlrModifier> declaredModifiers = AntlrDataTypeProperty.getImpliedModifierKeywords(
+				modifier.getKeyword()
+			)
 				.flatCollect(this::getModifiersByName)
 				.reject(AntlrElement::hasMacro);
 			if (declaredModifiers.isEmpty())
