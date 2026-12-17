@@ -53,11 +53,19 @@ public interface IAntlrElement
 		);
 	}
 
+	/**
+	 * Returns whether this element stands for a lookup that found conflicting declarations instead of one.
+	 * The error that explains the conflict is reported where the declarations are, so a caller that gets an ambiguous element stays silent instead of reporting a second error.
+	 */
 	default boolean isAmbiguous()
 	{
 		return this.getElementContext().getParent() == AntlrElement.AMBIGUOUS_PARENT;
 	}
 
+	/**
+	 * Returns whether this element stands for a lookup that found nothing.
+	 * Nothing else reports the missing element, so a caller that gets a not-found element reports the error.
+	 */
 	default boolean isNotFound()
 	{
 		return this.getElementContext().getParent() == AntlrElement.NOT_FOUND_PARENT;
