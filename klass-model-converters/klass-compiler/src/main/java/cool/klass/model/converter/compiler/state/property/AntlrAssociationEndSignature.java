@@ -142,6 +142,12 @@ public class AntlrAssociationEndSignature
 	}
 
 	@Override
+	protected String getKindName()
+	{
+		return "association end signature";
+	}
+
+	@Override
 	protected IdentifierContext getTypeIdentifier()
 	{
 		return this.getElementContext().classifierReference().identifier();

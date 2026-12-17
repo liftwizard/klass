@@ -1,4 +1,4 @@
-════════════════════════════════════════ [35mERR_AUD_PAR[m ════════════════════════════════════════
+════════════════════════════════════════ [35mERR_AUD_USR[m ════════════════════════════════════════
 [31mError: Expected createdBy parameterized property 'ParameterizedCreatedBy.creator' to have user type, but was NotUserClass.[m
 
 At (AuditAssociationTypeErrorTest.klass:75:16)

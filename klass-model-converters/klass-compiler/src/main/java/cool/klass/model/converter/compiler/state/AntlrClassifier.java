@@ -291,6 +291,11 @@ public abstract class AntlrClassifier
 			.toImmutable();
 	}
 
+	public boolean isUser()
+	{
+		return false;
+	}
+
 	public boolean isTransient()
 	{
 		return this.getAllModifiers().anySatisfy(AntlrModifier::isTransient);
