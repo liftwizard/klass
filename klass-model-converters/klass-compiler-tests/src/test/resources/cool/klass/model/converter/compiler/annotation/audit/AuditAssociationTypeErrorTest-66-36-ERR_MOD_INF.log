@@ -1,4 +1,4 @@
-════════════════════════════════════════ [35mERR_FIN_INF[m ════════════════════════════════════════
+════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
 [33mWarning: Modifier 'final' on createdBy association end 'FinalCreatedByClass.createdBy' is inferred and can be removed.[m
 
 At (AuditAssociationTypeErrorTest.klass:66:37)

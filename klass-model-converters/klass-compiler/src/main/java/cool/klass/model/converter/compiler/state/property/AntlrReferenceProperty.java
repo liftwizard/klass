@@ -356,7 +356,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 						this.getOwningClassifier().getName(),
 						this.getName()
 					);
-					compilerAnnotationHolder.add("ERR_FIN_INF", message, declaredModifier, AnnotationSeverity.WARNING);
+					compilerAnnotationHolder.add("ERR_MOD_INF", message, declaredModifier, AnnotationSeverity.WARNING);
 				}
 			}
 		}
