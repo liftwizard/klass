@@ -109,7 +109,7 @@ public class LiteralValueVisitor
 		return new AntlrStringLiteralValue(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			text,
+			LiteralValueVisitor.replaceEscapeSequences(text),
 			this.expressionValueOwner
 		);
 	}
@@ -123,5 +123,64 @@ public class LiteralValueVisitor
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.expressionValueOwner
 		);
+	}
+
+	/**
+	 * Returns the string that the text between the quotes of a string literal stands for.
+	 * The lexer only accepts Java's escape sequences and unicode escapes, so every backslash here starts one of them.
+	 */
+	@Nonnull
+	private static String replaceEscapeSequences(@Nonnull String text)
+	{
+		var result = new StringBuilder(text.length());
+		var index = 0;
+		while (index < text.length())
+		{
+			char character = text.charAt(index);
+			if (character != '\\')
+			{
+				result.append(character);
+				index++;
+			}
+			else if (text.charAt(index + 1) == 'u')
+			{
+				int hexStart = index + 1;
+				while (text.charAt(hexStart) == 'u')
+				{
+					hexStart++;
+				}
+				result.append((char) Integer.parseInt(text, hexStart, hexStart + 4, 16));
+				index = hexStart + 4;
+			}
+			else
+			{
+				int end = LiteralValueVisitor.getEscapeSequenceEnd(text, index);
+				result.append(text.substring(index, end).translateEscapes());
+				index = end;
+			}
+		}
+		return result.toString();
+	}
+
+	/**
+	 * Returns the index after the escape sequence that starts with the backslash at the given index.
+	 * An octal escape has up to three digits, and only two when the first digit is above 3.
+	 */
+	private static int getEscapeSequenceEnd(@Nonnull String text, int backslashIndex)
+	{
+		int firstIndex = backslashIndex + 1;
+		char first = text.charAt(firstIndex);
+		if (first < '0' || first > '7')
+		{
+			return firstIndex + 1;
+		}
+
+		int maxEnd = Math.min(text.length(), firstIndex + (first <= '3' ? 3 : 2));
+		int end = firstIndex + 1;
+		while (end < maxEnd && text.charAt(end) >= '0' && text.charAt(end) <= '7')
+		{
+			end++;
+		}
+		return end;
 	}
 }
