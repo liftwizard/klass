@@ -196,7 +196,6 @@ public class AntlrAssociationEnd
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
-		this.reportInferredModifiers(compilerAnnotationHolder);
 	}
 
 	private void reportVersionEndUnowned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

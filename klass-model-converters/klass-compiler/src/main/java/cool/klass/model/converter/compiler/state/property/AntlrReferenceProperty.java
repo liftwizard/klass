@@ -303,6 +303,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		super.reportErrors(compilerAnnotationHolder);
 
 		this.reportToOneOrderBy(compilerAnnotationHolder);
+		this.reportInferredModifiers(compilerAnnotationHolder);
 	}
 
 	public void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -338,7 +339,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		compilerAnnotationHolder.add("ERR_REF_ORD", message, this.orderBy.get());
 	}
 
-	protected void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		for (AntlrModifier modifier : this.getModifiers())
 		{
