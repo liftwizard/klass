@@ -470,7 +470,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
-		this.reportInferredKeyModifier(compilerAnnotationHolder);
+		this.reportInferredModifiers(compilerAnnotationHolder);
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -494,24 +494,35 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
 	}
 
-	private void reportInferredKeyModifier(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isId())
+		for (AntlrModifier modifier : this.getModifiers())
 		{
-			return;
-		}
+			ImmutableList<AntlrModifier> declaredModifiers = getImpliedModifierKeywords(modifier.getKeyword())
+				.flatCollect(this::getModifiersByName)
+				.reject(AntlrElement::hasMacro);
+			if (declaredModifiers.isEmpty())
+			{
+				continue;
+			}
 
-		ImmutableList<AntlrModifier> declaredKeyModifiers = this.getModifiersByName("key").reject(
-			AntlrElement::hasMacro
-		);
-		for (AntlrModifier keyModifier : declaredKeyModifiers)
-		{
+			ImmutableList<String> keywords = declaredModifiers.collect(AntlrModifier::getKeyword);
 			String message = String.format(
-				"Modifier 'key' on id property '%s.%s' is inferred and can be removed.",
+				keywords.size() == 1 ?
+					"Modifier '%s' on %s property '%s.%s' is inferred and can be removed." :
+					"Modifiers %s on %s property '%s.%s' are inferred and can be removed.",
+				keywords.size() == 1 ? keywords.getOnly() : keywords,
+				modifier.getKeyword(),
 				this.owningClassifier.getName(),
 				this.getName()
 			);
-			compilerAnnotationHolder.add("ERR_MOD_INF", message, keyModifier, AnnotationSeverity.WARNING);
+			compilerAnnotationHolder.add(
+				"ERR_MOD_INF",
+				message,
+				this,
+				declaredModifiers.collect(AntlrElement::getElementContext),
+				AnnotationSeverity.WARNING
+			);
 		}
 	}
 
