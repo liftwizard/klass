@@ -69,3 +69,60 @@ projection DuplicateDataTypeOwnerProjection on DuplicateDataTypeOwner
 {
     name: "Name",
 }
+
+interface FirstInterfaceWithItems
+{
+    items: Item[0..*];
+}
+
+interface SecondInterfaceWithItems
+{
+    items: Item[0..*];
+}
+
+interface OwnerOfUnrelatedItems
+    implements FirstInterfaceWithItems, SecondInterfaceWithItems
+{
+}
+
+projection OwnerOfUnrelatedItemsProjection on OwnerOfUnrelatedItems
+{
+    items: ItemProjection,
+}
+
+class SpecialItem
+{
+    key: String key;
+    special: String;
+}
+
+projection SpecialItemProjection on SpecialItem
+{
+    special: "special",
+}
+
+interface GeneralInterfaceWithItems
+{
+    items: Item[0..*];
+}
+
+interface InterfaceInheritingGeneralItems
+    implements GeneralInterfaceWithItems
+{
+}
+
+interface SpecificInterfaceWithItems
+    implements GeneralInterfaceWithItems
+{
+    items: SpecialItem[0..*];
+}
+
+interface OwnerOfSpecificItems
+    implements InterfaceInheritingGeneralItems, SpecificInterfaceWithItems
+{
+}
+
+projection OwnerOfSpecificItemsProjection on OwnerOfSpecificItems
+{
+    items: SpecialItemProjection,
+}
