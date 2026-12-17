@@ -187,7 +187,7 @@ public abstract class AntlrClassifier
 	private ImmutableList<AntlrDataTypeProperty<?>> getInheritedDataTypeProperties(String name)
 	{
 		return this.getDeclaredParents()
-			.<AntlrDataTypeProperty<?>>collect((parent) -> parent.getDataTypePropertyByName(name))
+			.<AntlrDataTypeProperty<?>>collectWith(AntlrClassifier::getDataTypePropertyByName, name)
 			.reject(AntlrDataTypeProperty::isNotFound)
 			.distinct();
 	}
