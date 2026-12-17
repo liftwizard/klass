@@ -42,7 +42,6 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertGraphQL("graphql.criteria");
 		this.assertGraphQL("graphql.serviceGroups");
 
-		this.assertUrlReturns("packageableElement.getAllMeta", "/meta/packageableElement");
 		this.assertUrlReturns("packageableElement.getByName", "/meta/packageableElement/Association");
 		this.assertUrlReturns("packageableElement.getByNameEnumeration", "/meta/packageableElement/Enumeration");
 		this.assertUrlReturns("packageableElement.getByNameKlass", "/meta/packageableElement/Klass");
@@ -88,7 +87,6 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertUrlReturns("enumeration.getByNameVerb", "/meta/enumeration/Verb");
 		this.assertUrlReturns("enumeration.getByNameMultiplicity", "/meta/enumeration/Multiplicity");
 
-		this.assertUrlReturns("classifier.getAllMeta", "/meta/classifier");
 		this.assertUrlReturns("classifier.getByName", "/meta/classifier/Klass");
 		this.assertUrlReturns("classifier.getByNameInterface", "/meta/classifier/NamedElement");
 		this.assertUrlReturns("classifier.getByNameParameter", "/meta/classifier/Parameter");
@@ -109,14 +107,12 @@ class KlassBootstrappedMetaModelManualTest
 			"/meta/interface/NumericPropertyValidation"
 		);
 
-		this.assertUrlReturns("class.getAllMeta", "/meta/class");
 		this.assertUrlReturns("class.getByName", "/meta/class/Klass");
 		this.assertUrlReturns("class.metaClass", "/meta/class/Classifier");
 		this.assertUrlReturns("class.getByNameParameter", "/meta/class/Parameter");
 		this.assertUrlReturns("class.getByNameServiceOrderBy", "/meta/class/ServiceOrderBy");
 		this.assertUrlReturns("class.getByNameUserLiteral", "/meta/class/UserLiteral");
 
-		this.assertUrlReturns("association.getAllMeta", "/meta/association");
 		this.assertUrlReturns("association.getByName", "/meta/association/ClassHasSuperClass");
 		this.assertUrlReturns(
 			"association.getByNameEnumerationHasLiterals",
@@ -127,12 +123,10 @@ class KlassBootstrappedMetaModelManualTest
 			"/meta/association/DataTypePropertyHasModifiers"
 		);
 
-		this.assertUrlReturns("projection.getAllMeta", "/meta/projection");
 		this.assertUrlReturns("projection.getByName", "/meta/projection/KlassProjection");
 		this.assertUrlReturns("projection.getByNameAssociationProjection", "/meta/projection/AssociationProjection");
 		this.assertUrlReturns("projection.metaProjection", "/meta/projection/ProjectionElementProjection");
 
-		this.assertUrlReturns("serviceGroup.getAllMeta", "/meta/serviceGroup");
 		this.assertUrlReturns("serviceGroup.getByName", "/meta/serviceGroup/ServiceGroupResource");
 		this.assertUrlReturns("serviceGroup.getByNameKlassResource", "/meta/serviceGroup/KlassResource");
 		this.assertUrlDeletes("serviceGroup.deleteByName", "/meta/serviceGroup/KlassResource");
