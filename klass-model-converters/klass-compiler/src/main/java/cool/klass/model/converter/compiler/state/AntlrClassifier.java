@@ -182,7 +182,7 @@ public abstract class AntlrClassifier
 	 */
 	private <T extends AntlrProperty> T getNearestDeclaration(
 		T declared,
-		Function<AntlrClassifier, T> lookup,
+		Function<? super AntlrClassifier, ? extends T> lookup,
 		T notFound,
 		T ambiguous
 	)
@@ -203,7 +203,7 @@ public abstract class AntlrClassifier
 	/**
 	 * Returns the distinct declarations that the superclass and the interfaces named in this classifier's header resolve with the given lookup.
 	 */
-	private <T extends AntlrProperty> ImmutableList<T> getInheritedDeclarations(Function<AntlrClassifier, T> lookup)
+	private <T extends AntlrProperty> ImmutableList<T> getInheritedDeclarations(Function<? super AntlrClassifier, ? extends T> lookup)
 	{
 		return this.getDeclaredParents().collect(lookup).reject(IAntlrElement::isNotFound).distinct();
 	}
