@@ -52,6 +52,14 @@ class DummyClass5
     id: String key lastUpdatedBy maximumLength(256);
 }
 
+class DummyClass6
+{
+    id             : Long id;
+    createdById    : String createdBy userId final private;
+    createdOn      : Instant createdOn final;
+    lastUpdatedById: String lastUpdatedBy userId private;
+}
+
 service DummyClass2Service on DummyClass2
 {
     /dummyClass2/{id: Long[1..1]}/{createdById: String[1..1]}/{lastUpdatedById: String[1..1]}
@@ -69,5 +77,15 @@ service DummyClass5Service on DummyClass5
         {
             multiplicity: one;
             criteria: this.id == id;
+        }
+}
+
+service DummyClass6Service on DummyClass6
+{
+    /dummyClass6/{id: Long[1..1]}/{createdById: String[1..1]}/{lastUpdatedById: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria: this.id == id && this.createdById == createdById && this.lastUpdatedById == lastUpdatedById;
         }
 }
