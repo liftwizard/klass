@@ -53,7 +53,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @ExtendWith(LogMarkerTestExtension.class)
 class SyntaxHighlighterListenerTest
@@ -146,21 +145,6 @@ class SyntaxHighlighterListenerTest
 				"<EOF> -> END_OF_FILE"
 			)
 		);
-	}
-
-	@Test
-	void parserTokenCategoriesForKeywordAsIdentifier()
-	{
-		String sourceCodeText = FileSlurper.slurp("keywordAsIdentifier.klass", this.getClass());
-		var lexer = new KlassLexer(CharStreams.fromString(sourceCodeText));
-		var parser = new KlassParser(new CommonTokenStream(lexer));
-		parser.removeErrorListeners();
-		parser.addErrorListener(THROWING_ERROR_LISTENER);
-		ParseTree parseTree = parser.compilationUnit();
-
-		assertThatThrownBy(() -> ParserBasedTokenCategorizer.findTokenCategoriesFromParser(parseTree))
-			.isInstanceOf(RuntimeException.class)
-			.hasMessage("Duplicate token: read");
 	}
 
 	@ParameterizedTest

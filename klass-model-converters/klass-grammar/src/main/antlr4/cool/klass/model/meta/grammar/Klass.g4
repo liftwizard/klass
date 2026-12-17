@@ -232,7 +232,7 @@ keywordValidAsIdentifier
     | 'native'
     | 'relationship'
     | 'multiplicity' | 'orderBy'
-    | aggregateFunction
+    | 'count' | 'exists' | 'notExists' | 'sum' | 'average' | 'min' | 'max'
     | 'criteria' | 'authorize' | 'validate' | 'conflict'
     // classifierModifier
     | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
@@ -241,8 +241,8 @@ keywordValidAsIdentifier
     // associationEndModifier
     | 'owned'
     | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
-    | serviceCategoryModifier
-    | inOperator | stringOperator
+    | 'read' | 'write' | 'create' | 'update' | 'delete'
+    | 'in' | 'contains' | 'startsWith' | 'endsWith'
     ;
 
 literal

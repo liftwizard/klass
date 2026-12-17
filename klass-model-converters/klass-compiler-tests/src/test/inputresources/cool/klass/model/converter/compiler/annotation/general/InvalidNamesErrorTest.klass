@@ -30,6 +30,11 @@ class badClass
     system                : String;
     systemFrom            : String;
     systemTo              : String;
+    read                  : String;
+    write                 : String;
+    create                : String;
+    update                : String;
+    delete                : String;
 }
 
 association badAssociation
