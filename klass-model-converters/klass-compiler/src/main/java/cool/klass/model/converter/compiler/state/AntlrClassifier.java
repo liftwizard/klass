@@ -222,9 +222,9 @@ public abstract class AntlrClassifier
 				inherited.detectOptional(
 					(each) ->
 						each.getOwningClassifier() instanceof AntlrClass ||
-						inherited.allSatisfy((other) ->
-							each.getOwningClassifier().getHierarchy().contains(other.getOwningClassifier())
-						)
+						inherited
+							.newWithout(each)
+							.allSatisfy((other) -> each.getOwningClassifier().isSubTypeOf(other.getOwningClassifier()))
 				)
 			);
 	}
