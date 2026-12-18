@@ -3,8 +3,8 @@
 
 At (AssociationEndSignatureModifierIdentifier.klass:6:24)
 
-[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
-[39m6║ [m    [mother[m[36m:[m [mOther[m[36m[[m[34m0[m[36m..[m[34m1[m[36m][m [munknown[m[36m;[m
+[39m5║     [mid[36m: [mLong [mkey[36m;
+[39m6║     [mother[36m: [mOther[36m[[34m0[36m..[34m1[36m] [munknown[36m;
 [39m ║ [31m                       ^^^^^^^
 [m
 [36mLocation:  [mAssociationEndSignatureModifierIdentifier.klass:6:24[m

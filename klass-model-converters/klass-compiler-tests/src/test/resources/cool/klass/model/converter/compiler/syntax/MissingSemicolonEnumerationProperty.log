@@ -3,8 +3,8 @@
 
 At (MissingSemicolonEnumerationProperty.klass:7:1)
 
-[39m6║ [m    [mstatus[m[36m:[m [mStatus[m
-[39m7║ [m[36m}[m
+[39m6║     [mstatus[36m: [mStatus
+[39m7║ [36m}
 [39m ║ [31m^
 [m
 [36mLocation:  [mMissingSemicolonEnumerationProperty.klass:7:1[m

@@ -3,8 +3,8 @@
 
 At (InterfaceImplementsTrailingComma.klass:5:1)
 
-[39m4║ [m    [mimplements[m [mNamed[m[36m,[m
-[39m5║ [m[36m{[m
+[39m4║     [mimplements [mNamed[36m,
+[39m5║ [36m{
 [39m ║ [31m^
 [m
 [36mLocation:  [mInterfaceImplementsTrailingComma.klass:5:1[m

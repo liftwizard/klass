@@ -3,8 +3,8 @@
 
 At (InterfaceModifierExtends.klass:4:5)
 
-[39m3║ [minterface[m [mExample[m
-[39m4║ [m    [mextends[m [mParent[m
+[39m3║ [minterface [mExample
+[39m4║     [mextends [mParent
 [39m ║ [31m    ^^^^^^^
 [m
 [36mLocation:  [mInterfaceModifierExtends.klass:4:5[m

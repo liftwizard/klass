@@ -3,7 +3,7 @@
 
 At (ClassHeaderMissingBody.klass:6:1)
 
-[39m5║ [m    [mextends[m [mParent[m
+[39m5║     [mextends [mParent
 [m
 [36mLocation:  [mClassHeaderMissingBody.klass:6:1[m
 [36mFile:      [mClassHeaderMissingBody.klass[m

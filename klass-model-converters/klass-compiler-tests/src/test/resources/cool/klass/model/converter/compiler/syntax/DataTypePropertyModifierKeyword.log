@@ -3,8 +3,8 @@
 
 At (DataTypePropertyModifierKeyword.klass:6:18)
 
-[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
-[39m6║ [m    [mname[m[36m:[m [mString[m [mowned[m[36m;[m
+[39m5║     [mid[36m: [mLong [mkey[36m;
+[39m6║     [mname[36m: [mString [mowned[36m;
 [39m ║ [31m                 ^^^^^
 [m
 [36mLocation:  [mDataTypePropertyModifierKeyword.klass:6:18[m

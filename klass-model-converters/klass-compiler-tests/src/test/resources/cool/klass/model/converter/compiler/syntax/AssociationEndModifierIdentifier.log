@@ -3,8 +3,8 @@
 
 At (AssociationEndModifierIdentifier.klass:5:28)
 
-[39m4║ [m[36m{[m
-[39m5║ [m    [mexample[m[36m:[m [mExample[m[36m[[m[34m1[m[36m..[m[34m1[m[36m][m [munknown[m[36m;[m
+[39m4║ [36m{
+[39m5║     [mexample[36m: [mExample[36m[[34m1[36m..[34m1[36m] [munknown[36m;
 [39m ║ [31m                           ^^^^^^^
 [m
 [36mLocation:  [mAssociationEndModifierIdentifier.klass:5:28[m

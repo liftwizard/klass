@@ -3,8 +3,8 @@
 
 At (InterfaceModifierImplementsAfterModifier.klass:5:5)
 
-[39m4║ [m    [msystemTemporal[m
-[39m5║ [m    [mimplements[m [mNamed[m
+[39m4║     [msystemTemporal
+[39m5║     [mimplements [mNamed
 [39m ║ [31m    ^^^^^^^^^^
 [m
 [36mLocation:  [mInterfaceModifierImplementsAfterModifier.klass:5:5[m

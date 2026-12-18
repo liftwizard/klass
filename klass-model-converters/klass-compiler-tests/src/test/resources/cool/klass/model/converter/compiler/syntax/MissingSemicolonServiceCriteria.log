@@ -3,8 +3,8 @@
 
 At (MissingSemicolonServiceCriteria.klass:10:9)
 
-[39m 9║ [m            [mcriteria[m    [m[36m:[m [mthis[m[36m.[mid[m [m[35m==[m [mid[m
-[39m10║ [m        [m[36m}[m
+[39m 9║             [mcriteria    [36m: [mthis[36m.[mid [35m== [mid
+[39m10║         [36m}
 [39m  ║ [31m        ^
 [m
 [36mLocation:  [mMissingSemicolonServiceCriteria.klass:10:9[m

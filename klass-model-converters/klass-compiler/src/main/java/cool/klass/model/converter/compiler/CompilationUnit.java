@@ -29,14 +29,15 @@ import java.util.Scanner;
 import javax.annotation.Nonnull;
 
 import com.google.common.base.Splitter;
-import cool.klass.model.converter.compiler.parser.ThrowingErrorListener;
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
+import cool.klass.model.converter.compiler.parser.SyntaxErrorListener;
 import cool.klass.model.converter.compiler.phase.AbstractCompilerPhase;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
 import cool.klass.model.meta.domain.SourceCodeImpl.SourceCodeBuilderImpl;
 import cool.klass.model.meta.grammar.KlassLexer;
 import cool.klass.model.meta.grammar.KlassParser;
-import org.antlr.v4.runtime.ANTLRErrorListener;
 import org.antlr.v4.runtime.BufferedTokenStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CodePointCharStream;
@@ -68,6 +69,9 @@ public final class CompilationUnit
 	@Nonnull
 	private final ParserRuleContext parserContext;
 
+	@Nonnull
+	private final Optional<SyntaxError> syntaxError;
+
 	private SourceCodeBuilderImpl sourceCodeBuilder;
 
 	private CompilationUnit(
@@ -76,7 +80,8 @@ public final class CompilationUnit
 		@Nonnull String sourceName,
 		@Nonnull String sourceCodeText,
 		@Nonnull BufferedTokenStream tokenStream,
-		@Nonnull ParserRuleContext parserRuleContext
+		@Nonnull ParserRuleContext parserRuleContext,
+		@Nonnull Optional<SyntaxError> syntaxError
 	)
 	{
 		this.ordinal = ordinal;
@@ -85,10 +90,15 @@ public final class CompilationUnit
 		this.sourceCodeText = Objects.requireNonNull(sourceCodeText);
 		this.tokenStream = Objects.requireNonNull(tokenStream);
 		this.parserContext = Objects.requireNonNull(parserRuleContext);
+		this.syntaxError = Objects.requireNonNull(syntaxError);
 
 		if (macroElement.isPresent() && !sourceName.contains("macro"))
 		{
 			throw new AssertionError(sourceName);
+		}
+		if (macroElement.isPresent() && syntaxError.isPresent())
+		{
+			throw new AssertionError("Expected the source of " + sourceName + " to parse, but got: " + syntaxError);
 		}
 	}
 
@@ -121,6 +131,16 @@ public final class CompilationUnit
 	public boolean isGrafted()
 	{
 		return this.getGraftContext().isPresent();
+	}
+
+	/**
+	 * Reports the syntax error in this source file, whose parse tree is incomplete and must not be compiled.
+	 */
+	public void reportSyntaxError(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.syntaxError.ifPresent((each) ->
+			compilerAnnotationHolder.addSyntaxError(this, each.offendingToken(), each.message())
+		);
 	}
 
 	@Nonnull
@@ -267,30 +287,24 @@ public final class CompilationUnit
 		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule
 	)
 	{
-		ANTLRErrorListener errorListener = new ThrowingErrorListener(sourceName, sourceCodeText);
+		var syntaxErrorListener = new SyntaxErrorListener();
 		CodePointCharStream charStream = CharStreams.fromString(sourceCodeText, sourceName);
-		KlassLexer lexer = CompilationUnit.getKlassLexer(errorListener, charStream);
-		var tokenStream = new CommonTokenStream(lexer);
-		KlassParser parser = CompilationUnit.getParser(errorListener, tokenStream);
-		ParserRuleContext parserRuleContext = parserRule.apply(parser);
-		return new CompilationUnit(ordinal, macroElement, sourceName, sourceCodeText, tokenStream, parserRuleContext);
-	}
-
-	@Nonnull
-	private static KlassLexer getKlassLexer(@Nonnull ANTLRErrorListener errorListener, CodePointCharStream charStream)
-	{
-		var lexer = new KlassLexer(charStream);
-		lexer.addErrorListener(errorListener);
-		return lexer;
-	}
-
-	@Nonnull
-	private static KlassParser getParser(@Nonnull ANTLRErrorListener errorListener, CommonTokenStream tokenStream)
-	{
+		var tokenStream = new CommonTokenStream(new KlassLexer(charStream));
 		var parser = new KlassParser(tokenStream);
 		parser.removeErrorListeners();
-		parser.addErrorListener(errorListener);
-		return parser;
+		parser.addErrorListener(syntaxErrorListener);
+		ParserRuleContext parserRuleContext = parserRule.apply(parser);
+		// The parser can give up on a source file with a syntax error before it has read every token
+		tokenStream.fill();
+		return new CompilationUnit(
+			ordinal,
+			macroElement,
+			sourceName,
+			sourceCodeText,
+			tokenStream,
+			parserRuleContext,
+			syntaxErrorListener.getFirstSyntaxError()
+		);
 	}
 
 	@Nonnull

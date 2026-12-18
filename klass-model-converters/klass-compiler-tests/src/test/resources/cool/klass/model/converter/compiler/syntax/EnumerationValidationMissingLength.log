@@ -3,8 +3,8 @@
 
 At (EnumerationValidationMissingLength.klass:6:34)
 
-[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
-[39m6║ [m    [mstatus[m[36m:[m [mStatus[m [mkey[m [mmaxLength[m[36m([m[36m)[m[36m;[m
+[39m5║     [mid[36m: [mLong [mkey[36m;
+[39m6║     [mstatus[36m: [mStatus [mkey [mmaxLength[36m([36m)[36m;
 [39m ║ [31m                                 ^
 [m
 [36mLocation:  [mEnumerationValidationMissingLength.klass:6:34[m

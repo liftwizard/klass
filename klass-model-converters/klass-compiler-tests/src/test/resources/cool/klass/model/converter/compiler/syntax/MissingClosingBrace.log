@@ -3,7 +3,7 @@
 
 At (MissingClosingBrace.klass:6:1)
 
-[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
+[39m5║     [mid[36m: [mLong [mkey[36m;
 [m
 [36mLocation:  [mMissingClosingBrace.klass:6:1[m
 [36mFile:      [mMissingClosingBrace.klass[m

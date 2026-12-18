@@ -3,8 +3,8 @@
 
 At (ClassHeaderStrayBrace.klass:6:21)
 
-[39m5║ [m    [mextends[m [mParent[m
-[39m6║ [m    [mimplements[m [mNamed[m[36m}[m [mOther[m
+[39m5║     [mextends [mParent
+[39m6║     [mimplements [mNamed[36m} [mOther
 [39m ║ [31m                    ^
 [m
 [36mLocation:  [mClassHeaderStrayBrace.klass:6:21[m

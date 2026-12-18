@@ -3,8 +3,8 @@
 
 At (MissingSemicolonServiceProjection.klass:10:9)
 
-[39m 9║ [m            [mprojection[m  [m[36m:[m [mExampleProjection[m
-[39m10║ [m        [m[36m}[m
+[39m 9║             [mprojection  [36m: [mExampleProjection
+[39m10║         [36m}
 [39m  ║ [31m        ^
 [m
 [36mLocation:  [mMissingSemicolonServiceProjection.klass:10:9[m

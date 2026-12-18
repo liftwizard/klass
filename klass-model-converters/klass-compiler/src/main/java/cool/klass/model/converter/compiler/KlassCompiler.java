@@ -17,6 +17,7 @@
 package cool.klass.model.converter.compiler;
 
 import java.util.LinkedHashMap;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
@@ -24,6 +25,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.Stopwatch;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.RuleOnlyParseTreeWalker;
 import cool.klass.model.converter.compiler.phase.AssociationEndModifierInferencePhase;
 import cool.klass.model.converter.compiler.phase.AssociationPhase;
@@ -62,6 +64,7 @@ import cool.klass.model.converter.compiler.token.categorizing.parser.ParserBased
 import cool.klass.model.meta.grammar.KlassListener;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMapIterable;
@@ -162,6 +165,26 @@ public class KlassCompiler
 	@Nonnull
 	public CompilationResult compile()
 	{
+		CompilerAnnotationHolder compilerAnnotationHolder = this.compilerState.getCompilerAnnotationHolder();
+		ImmutableList<CompilationUnit> sourceCompilationUnits = this.compilerState
+			.getCompilerInput()
+			.getCompilationUnits()
+			.toImmutable();
+		sourceCompilationUnits.forEachWith(CompilationUnit::reportSyntaxError, compilerAnnotationHolder);
+		if (compilerAnnotationHolder.hasCompilerAnnotations())
+		{
+			// The compiler phases need complete parse trees, so syntax errors are the only errors reported
+			var syntaxErrorTokenCategories = new TokenCategories(
+				this.getTokenCategoriesFromLexer(sourceCompilationUnits),
+				Maps.immutable.empty()
+			);
+			return new CompilationResult(
+				compilerAnnotationHolder.getCompilerAnnotations(),
+				syntaxErrorTokenCategories,
+				Optional.empty()
+			);
+		}
+
 		ImmutableList<KlassListener> compilerPhases = COMPILER_PHASE_BUILDERS.collectWith(
 			Function::apply,
 			this.compilerState

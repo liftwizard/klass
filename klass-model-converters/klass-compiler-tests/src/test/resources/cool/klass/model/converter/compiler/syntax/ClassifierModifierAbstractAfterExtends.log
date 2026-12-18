@@ -3,8 +3,8 @@
 
 At (ClassifierModifierAbstractAfterExtends.klass:5:5)
 
-[39m4║ [m    [mextends[m [mParent[m
-[39m5║ [m    [mabstract[m
+[39m4║     [mextends [mParent
+[39m5║     [mabstract
 [39m ║ [31m    ^^^^^^^^
 [m
 [36mLocation:  [mClassifierModifierAbstractAfterExtends.klass:5:5[m

@@ -3,8 +3,8 @@
 
 At (ValidationExtraLength.klass:6:35)
 
-[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
-[39m6║ [m    [mname[m[36m:[m [mString[m [mkey[m [mmaxLength[m[36m([m[34m64[m [m[34m128[m[36m)[m[36m;[m
+[39m5║     [mid[36m: [mLong [mkey[36m;
+[39m6║     [mname[36m: [mString [mkey [mmaxLength[36m([34m64 [34m128[36m)[36m;
 [39m ║ [31m                                  ^^^
 [m
 [36mLocation:  [mValidationExtraLength.klass:6:35[m

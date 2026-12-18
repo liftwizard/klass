@@ -3,8 +3,8 @@
 
 At (MissingColon.klass:6:10)
 
-[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
-[39m6║ [m    [mname[m [mString[m[36m;[m
+[39m5║     [mid[36m: [mLong [mkey[36m;
+[39m6║     [mname [mString[36m;
 [39m ║ [31m         ^^^^^^
 [m
 [36mLocation:  [mMissingColon.klass:6:10[m

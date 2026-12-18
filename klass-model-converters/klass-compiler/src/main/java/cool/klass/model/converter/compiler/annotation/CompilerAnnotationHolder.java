@@ -24,6 +24,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -172,6 +173,26 @@ public class CompilerAnnotationHolder
 		}
 		var snippet = new Snippet(snippetSource, offendingContexts, surroundingElements);
 		this.compilerAnnotations.add(new CompilerAnnotation(annotationCode, message, severity, snippet));
+	}
+
+	/**
+	 * Adds a syntax error, which points at the token that the parser could not accept, because a source file with a syntax error has no elements.
+	 */
+	public void addSyntaxError(
+		@Nonnull CompilationUnit compilationUnit,
+		@Nonnull Token offendingToken,
+		@Nonnull String message
+	)
+	{
+		var offendingContext = new ParserRuleContext();
+		offendingContext.start = Objects.requireNonNull(offendingToken);
+		offendingContext.stop = offendingToken;
+		var snippet = new Snippet(
+			new SnippetSource(compilationUnit),
+			Lists.immutable.with(offendingContext),
+			Lists.immutable.with(new SyntaxErrorElement(compilationUnit, offendingContext))
+		);
+		this.compilerAnnotations.add(new CompilerAnnotation("ERR_SYNTAX", message, AnnotationSeverity.ERROR, snippet));
 	}
 
 	/**

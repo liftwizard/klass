@@ -3,8 +3,8 @@
 
 At (ParameterModifierIdentifier.klass:6:33)
 
-[39m5║ [m    [mid[m[36m:[m [mLong[m [mkey[m[36m;[m
-[39m6║ [m    [mothers[m[36m([mlimit[m[36m:[m [mInteger[m[36m[[m[34m1[m[36m..[m[34m1[m[36m][m [munknown[m[36m)[m[36m:[m [mOther[m[36m[[m[34m0[m[36m..[m[34m*[m[36m][m
+[39m5║     [mid[36m: [mLong [mkey[36m;
+[39m6║     [mothers[36m([mlimit[36m: [mInteger[36m[[34m1[36m..[34m1[36m] [munknown[36m)[36m: [mOther[36m[[34m0[36m..[34m*[36m]
 [39m ║ [31m                                ^^^^^^^
 [m
 [36mLocation:  [mParameterModifierIdentifier.klass:6:33[m

@@ -3,8 +3,8 @@
 
 At (ClassifierModifierExtendsAfterImplements.klass:5:5)
 
-[39m4║ [m    [mimplements[m [mNamed[m
-[39m5║ [m    [mextends[m [mParent[m
+[39m4║     [mimplements [mNamed
+[39m5║     [mextends [mParent
 [39m ║ [31m    ^^^^^^^
 [m
 [36mLocation:  [mClassifierModifierExtendsAfterImplements.klass:5:5[m

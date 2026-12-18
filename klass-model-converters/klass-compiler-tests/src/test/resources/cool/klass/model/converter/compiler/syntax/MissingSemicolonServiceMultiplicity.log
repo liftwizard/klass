@@ -3,8 +3,8 @@
 
 At (MissingSemicolonServiceMultiplicity.klass:9:9)
 
-[39m8║ [m            [mmultiplicity[m[36m:[m [mone[m
-[39m9║ [m        [m[36m}[m
+[39m8║             [mmultiplicity[36m: [mone
+[39m9║         [36m}
 [39m ║ [31m        ^
 [m
 [36mLocation:  [mMissingSemicolonServiceMultiplicity.klass:9:9[m

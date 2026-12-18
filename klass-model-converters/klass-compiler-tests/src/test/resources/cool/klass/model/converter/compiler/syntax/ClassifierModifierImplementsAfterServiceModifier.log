@@ -3,8 +3,8 @@
 
 At (ClassifierModifierImplementsAfterServiceModifier.klass:5:5)
 
-[39m4║ [m    [mread[m
-[39m5║ [m    [mimplements[m [mNamed[m
+[39m4║     [mread
+[39m5║     [mimplements [mNamed
 [39m ║ [31m    ^^^^^^^^^^
 [m
 [36mLocation:  [mClassifierModifierImplementsAfterServiceModifier.klass:5:5[m
