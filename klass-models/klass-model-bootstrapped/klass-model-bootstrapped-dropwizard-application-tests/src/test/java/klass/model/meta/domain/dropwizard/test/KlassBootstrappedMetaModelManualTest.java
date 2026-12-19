@@ -137,6 +137,11 @@ class KlassBootstrappedMetaModelManualTest
 			"AssociationProjection"
 		);
 		this.assertGraphQLByName(
+			"graphql.projection.getByNameCriteriaProjection",
+			"graphql.namedProjections",
+			"CriteriaProjection"
+		);
+		this.assertGraphQLByName(
 			"graphql.projection.metaProjection",
 			"graphql.namedProjections",
 			"ProjectionElementProjection"
@@ -233,6 +238,7 @@ class KlassBootstrappedMetaModelManualTest
 
 		this.assertUrlReturns("projection.getByName", "/meta/projection/KlassProjection");
 		this.assertUrlReturns("projection.getByNameAssociationProjection", "/meta/projection/AssociationProjection");
+		this.assertUrlReturns("projection.getByNameCriteriaProjection", "/meta/projection/CriteriaProjection");
 		this.assertUrlReturns("projection.metaProjection", "/meta/projection/ProjectionElementProjection");
 
 		this.assertUrlReturns("serviceGroup.getByName", "/meta/serviceGroup/ServiceGroupResource");
