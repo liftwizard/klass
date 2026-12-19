@@ -3,6 +3,8 @@
 
 At (ClassHeaderMissingBody.klass:6:1)
 
+[39m1║ [35mpackage [39mtest
+[39m3║ [35mclass [39mExample
 [39m5║     [35mextends [39mParent
 [m
 [36mLocation:  [mClassHeaderMissingBody.klass:6:1[m

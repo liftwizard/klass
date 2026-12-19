@@ -3,6 +3,8 @@
 
 At (ClassServiceModifierMissingBody.klass:5:1)
 
+[39m1║ [35mpackage [39mtest
+[39m3║ [35mclass [39mExample
 [39m4║     [32mread
 [m
 [36mLocation:  [mClassServiceModifierMissingBody.klass:5:1[m
