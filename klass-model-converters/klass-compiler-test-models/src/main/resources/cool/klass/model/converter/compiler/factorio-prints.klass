@@ -14,6 +14,12 @@ class ModPack
     description: String maxLength(256);
 }
 
+// The name that an item has in every mod pack, which is also all that a blueprint records of its entities and recipes
+class FactorioItemName
+{
+    name: String key maxLength(256);
+}
+
 class FactorioItem
     systemTemporal
 {
@@ -26,6 +32,14 @@ class FactorioItem
 
     // TODO: Figure out the real max length
     iconEncodedData: String? maxLength(1024);
+}
+
+association FactorioItemNameHasFactorioItems
+{
+    factorioItemName: FactorioItemName[1..1];
+    factorioItems: FactorioItem[0..*];
+
+    relationship this.name == FactorioItem.name
 }
 
 association FactorioItemHasModPack
@@ -254,20 +268,20 @@ association EntityHasModMapping
     relationship this.entityName == BlueprintGameDataEntity.entity
 }
 
-association BlueprintGameDataEntityHasFactorioItems
+association BlueprintGameDataEntityHasFactorioItemName
 {
-    blueprintGameDataEntity: BlueprintGameDataEntity[0..1];
-    factorioItems: FactorioItem[0..*];
+    blueprintGameDataEntities: BlueprintGameDataEntity[0..*];
+    factorioItemName: FactorioItemName[0..1];
 
-    relationship this.entity == FactorioItem.name
+    relationship this.entity == FactorioItemName.name
 }
 
-association BlueprintGameDataRecipeHasFactorioItems
+association BlueprintGameDataRecipeHasFactorioItemName
 {
-    blueprintGameDataRecipe: BlueprintGameDataRecipe[0..1];
-    factorioItems: FactorioItem[0..*];
+    blueprintGameDataRecipes: BlueprintGameDataRecipe[0..*];
+    factorioItemName: FactorioItemName[0..1];
 
-    relationship this.recipe == FactorioItem.name
+    relationship this.recipe == FactorioItemName.name
 }
 
 class Blueprint
