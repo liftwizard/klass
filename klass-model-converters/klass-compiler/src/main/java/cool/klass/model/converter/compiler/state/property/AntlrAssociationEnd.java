@@ -40,6 +40,8 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.ListIterable;
+import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -114,8 +116,10 @@ public class AntlrAssociationEnd
 
 	private final MutableOrderedMap<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>> foreignKeys =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
-	private final MutableOrderedMap<AntlrDataTypeProperty<?>, ParserRuleContext> foreignKeyReferenceContexts =
-		OrderedMapAdapter.adapt(new LinkedHashMap<>());
+	private final MutableOrderedMap<
+		AntlrDataTypeProperty<?>,
+		MutableList<ParserRuleContext>
+	> foreignKeyReferenceContexts = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	public AntlrAssociationEnd(
 		@Nonnull AssociationEndContext elementContext,
@@ -403,12 +407,24 @@ public class AntlrAssociationEnd
 	)
 	{
 		this.foreignKeys.put(foreignKeyProperty, keyProperty);
-		this.foreignKeyReferenceContexts.put(foreignKeyProperty, foreignKeyReferenceContext);
+		this.foreignKeyReferenceContexts
+			.computeIfAbsent(foreignKeyProperty, (ignored) -> Lists.mutable.empty())
+			.add(foreignKeyReferenceContext);
 		foreignKeyProperty.setKeyMatchingThisForeignKey(this, keyProperty);
 		keyProperty.setForeignKeyMatchingThisKey(this, foreignKeyProperty);
 	}
 
 	public ParserRuleContext getForeignKeyReferenceContext(@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty)
+	{
+		return this.getForeignKeyReferenceContexts(foreignKeyProperty).getLast();
+	}
+
+	/**
+	 * {@return every reference to the foreign key in this end's relationship, one for each key it is matched to}
+	 */
+	public ListIterable<ParserRuleContext> getForeignKeyReferenceContexts(
+		@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty
+	)
 	{
 		return this.foreignKeyReferenceContexts.get(foreignKeyProperty);
 	}

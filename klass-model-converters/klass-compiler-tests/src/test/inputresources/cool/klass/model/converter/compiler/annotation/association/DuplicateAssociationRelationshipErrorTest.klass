@@ -12,11 +12,6 @@ class Target
     id: Long key;
 }
 
-class OtherTarget
-{
-    id: Long key;
-}
-
 association SourceHasTarget
 {
     sources: Source[0..*];
@@ -47,14 +42,6 @@ association SourceHasOtherTarget
     otherTarget : Target[0..1];
 
     relationship this.otherTargetId == Target.id
-}
-
-association SourceHasOtherTargetClass
-{
-    sourcesOfOtherTargetClass: Source[0..*];
-    otherTargetClass         : OtherTarget[0..1];
-
-    relationship this.primaryTargetId == OtherTarget.id
 }
 
 class Node

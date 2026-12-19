@@ -1,0 +1,120 @@
+package dummy
+
+user User
+{
+    userId: String key userId;
+}
+
+class Target
+{
+    id    : Long key;
+    status: String?;
+}
+
+class Source
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association SourceHasTargetOK
+{
+    sources: Source[0..*];
+    target : Target[1..1];
+}
+
+// The foreign key matches the same key through both associations.
+association SourceHasActiveTargetOK
+{
+    activeSources: Source[0..*];
+    activeTarget : Target[0..1];
+
+    relationship this.targetId == Target.id && Target.status == "active"
+}
+
+class FirstTarget
+{
+    firstTargetId: Long key;
+}
+
+class SecondTarget
+{
+    secondTargetId: Long key;
+}
+
+class ThirdTarget
+{
+    thirdTargetId: Long key;
+}
+
+class DifferentClassesSource
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association DifferentClassesSourceHasFirstTarget
+{
+    firstSources: DifferentClassesSource[0..*];
+    firstTarget : FirstTarget[1..1];
+
+    relationship this.targetId == FirstTarget.firstTargetId
+}
+
+association DifferentClassesSourceHasSecondTarget
+{
+    secondSources: DifferentClassesSource[0..*];
+    secondTarget : SecondTarget[1..1];
+
+    relationship this.targetId == SecondTarget.secondTargetId
+}
+
+association DifferentClassesSourceHasThirdTarget
+{
+    thirdSources: DifferentClassesSource[0..*];
+    thirdTarget : ThirdTarget[1..1];
+
+    relationship this.targetId == ThirdTarget.thirdTargetId
+}
+
+class CompoundTarget
+{
+    firstId : Long key;
+    secondId: Long key;
+}
+
+class SameClassSource
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association SameClassSourceHasCompoundTarget
+{
+    sameClassSources: SameClassSource[0..*];
+    compoundTarget  : CompoundTarget[1..1];
+
+    relationship this.targetId == CompoundTarget.firstId && this.targetId == CompoundTarget.secondId
+}
+
+class AuditTarget
+{
+    auditTargetId: String key;
+}
+
+class AuditedSource
+    systemTemporal
+    versioned
+    audited
+{
+    id         : Long id;
+    createdById: String createdBy;
+}
+
+association AuditedSourceHasAuditTarget
+{
+    auditedSources: AuditedSource[0..*];
+    auditTarget   : AuditTarget[1..1] final;
+
+    relationship this.createdById == AuditTarget.auditTargetId
+}

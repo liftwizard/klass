@@ -13,7 +13,8 @@ class OwnerClass2
 class OwnedClass
 {
     id: Long key;
-    ownerId: Long private;
+    owner1Id: Long private;
+    owner2Id: Long private;
 }
 
 association Owner1HasOwnedAssociation
@@ -21,7 +22,7 @@ association Owner1HasOwnedAssociation
     owner1: OwnerClass1[1..1];
     owned : OwnedClass[0..*] owned;
 
-    relationship this.id == OwnedClass.ownerId
+    relationship this.id == OwnedClass.owner1Id
 }
 
 association Owner2HasOwnedAssociation
@@ -29,5 +30,5 @@ association Owner2HasOwnedAssociation
     owner2: OwnerClass2[1..1];
     owned : OwnedClass[0..*] owned;
 
-    relationship this.id == OwnedClass.ownerId
+    relationship this.id == OwnedClass.owner2Id
 }
