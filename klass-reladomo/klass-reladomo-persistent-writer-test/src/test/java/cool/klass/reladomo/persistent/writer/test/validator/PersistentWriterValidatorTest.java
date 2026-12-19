@@ -263,6 +263,17 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updateCompositeKeyReferenceSource, "validate_existing_mapping");
 
+		Klass compositeKeyReferenceTargetKlass = this.domainModel.getClassByName("CompositeKeyReferenceTarget");
+		var createCompositeKeyReferenceTargetByName = new ValidationCase(
+			"Create_CompositeKeyReferenceTarget",
+			compositeKeyReferenceTargetKlass,
+			OperationMode.CREATE,
+			Maps.immutable.with(compositeKeyReferenceTargetKlass.getDataTypePropertyByName("name"), "target 1"),
+			null
+		);
+		// TODO: This should read the target's parentKey from its nested parent reference and report no error
+		this.validate(createCompositeKeyReferenceTargetByName, "validate_existing_mapping_with_parent_reference");
+
 		ValidationCase updatePropertiesOptional = this.updateCase(
 			"Update_PropertiesOptional",
 			"PropertiesOptional",
