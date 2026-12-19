@@ -61,9 +61,7 @@ public interface AssociationEnd
 
 	default boolean hasRealKeys()
 	{
-		return this.getType()
-			.getKeyProperties()
-			.anySatisfy((keyProperty) -> !keyProperty.isForeignKeyWithOpposite() && !this.hasForeignKey(keyProperty));
+		return !this.getType().getKeyProperties().allSatisfy(this::hasForeignKey);
 	}
 
 	/**

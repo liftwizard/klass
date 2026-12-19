@@ -301,12 +301,6 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		if (dataTypeProperty.isForeignKeyWithOpposite())
-		{
-			this.handleIfPresent(dataTypeProperty, "foreign key", Severity.WARNING);
-			return;
-		}
-
 		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION)
 		{
 			this.handleReferenceWithoutKey(dataTypeProperty);
