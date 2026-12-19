@@ -55,3 +55,32 @@ association ForeignKeySourceHasSecondTarget
 
     relationship this.secondTargetKey == ForeignKeySecondTarget.key
 }
+
+class SharedForeignKeyParent
+{
+    id: Long key;
+}
+
+class SharedForeignKeyChild
+{
+    id      : Long key;
+    parentId: Long private;
+    score   : Integer;
+}
+
+association SharedForeignKeyParentHasChildren
+{
+    sharedForeignKeyParent  : SharedForeignKeyParent[1..1];
+    sharedForeignKeyChildren: SharedForeignKeyChild[0..*];
+
+    relationship this.id == SharedForeignKeyChild.parentId
+}
+
+// TODO: Generate one index and one foreign key constraint for the two association ends that share parentId.
+association SharedForeignKeyParentHasPositiveChildren
+{
+    positivelyScoredParent: SharedForeignKeyParent[0..1];
+    positiveChildren      : SharedForeignKeyChild[0..*];
+
+    relationship this.id == SharedForeignKeyChild.parentId && SharedForeignKeyChild.score > 0
+}
