@@ -1,0 +1,16 @@
+{
+	"data":
+	{
+		"enumerationByOperation": [
+			{
+				"name": "Multiplicity"
+			},
+			{
+				"name": "Operator"
+			},
+			{
+				"name": "Verb"
+			}
+		]
+	}
+}
