@@ -187,7 +187,7 @@ public class CompilerAnnotationHolder
 		var snippet = new Snippet(
 			new SnippetSource(syntaxError.compilationUnit()),
 			Lists.immutable.with(offendingContext),
-			Lists.immutable.with(new SyntaxErrorElement(syntaxError.compilationUnit(), offendingContext))
+			SyntaxErrorElement.getContextElements(syntaxError.compilationUnit(), offendingContext)
 		);
 		this.compilerAnnotations.add(
 			new CompilerAnnotation("ERR_SYNTAX", syntaxError.message(), AnnotationSeverity.ERROR, snippet)

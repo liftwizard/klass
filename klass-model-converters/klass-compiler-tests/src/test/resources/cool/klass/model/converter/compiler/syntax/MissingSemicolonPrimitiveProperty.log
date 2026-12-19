@@ -3,6 +3,9 @@
 
 At (MissingSemicolonPrimitiveProperty.klass:7:1)
 
+[39m1║ [35mpackage [39mtest
+[39m3║ [35mclass [39mExample
+[39m4║ [36m{
 [39m6║     [39mname[36m: [35mString
 [39m7║ [36m}
 [39m ║ [31m^

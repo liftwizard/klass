@@ -3,6 +3,8 @@
 
 At (InterfaceModifierImplementsAfterImplements.klass:5:5)
 
+[39m1║ [35mpackage [39mtest
+[39m3║ [35minterface [39mExample
 [39m4║     [35mimplements [39mNamed
 [39m5║     [32mimplements [32mOther
 [39m ║ [31m    ^^^^^^^^^^

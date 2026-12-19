@@ -3,9 +3,15 @@
 
 At (MissingSemicolonServiceProjection.klass:10:9)
 
+[39m 1║ [35mpackage [39mtest
+[39m 3║ [35mservice [39mExampleResource [35mon [39mExample
+[39m 4║ [36m{
+[39m 6║         [32mGET
+[39m 7║         [36m{
 [39m 9║             [35mprojection  [36m: [39mExampleProjection
 [39m10║         [36m}
 [39m  ║ [31m        ^
+[39m11║ [36m}
 [m
 [36mLocation:  [mMissingSemicolonServiceProjection.klass:10:9[m
 [36mFile:      [mMissingSemicolonServiceProjection.klass[m
