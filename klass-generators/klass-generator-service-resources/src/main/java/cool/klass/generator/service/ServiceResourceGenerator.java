@@ -764,7 +764,7 @@ public class ServiceResourceGenerator
 				"\n" +
 				"        // Create the instance inside a transaction\n" +
 				getMutationContextSetup(needsSecurityContext) +
-				"        Klass userKlass = this.domainModel.getUserClass().orElse(null);\n" +
+				"        Optional<Klass> userKlass = this.domainModel.getUserClass();\n" +
 				getCreateValidation("        ", incomingInstanceParameterName) +
 				"\n" +
 				getErrorCheck() +
@@ -812,7 +812,7 @@ public class ServiceResourceGenerator
 			"\n" +
 			"        // Create all instances inside a transaction\n" +
 			getMutationContextSetup(needsSecurityContext) +
-			"        Klass userKlass = this.domainModel.getUserClass().orElse(null);\n" +
+			"        Optional<Klass> userKlass = this.domainModel.getUserClass();\n" +
 			"        for (int i = 0; i < " +
 			incomingInstanceParameterName +
 			".size(); i++)\n" +
@@ -1285,7 +1285,7 @@ public class ServiceResourceGenerator
 				+ "\n"
 				+ "        Instant            transactionInstant = Instant.now(this.clock);\n"
 				+ "        MutationContext    mutationContext    = new MutationContext(" + (needsSecurityContext ? "Optional.of(userPrincipalName)" : "Optional.empty()") + ", transactionInstant, Maps.immutable.empty());\n"
-				+ "        Klass              userKlass          = this.domainModel.getUserClass().get();\n"
+				+ "        Optional<Klass>    userKlass          = this.domainModel.getUserClass();\n"
 				+ "        IncomingUpdateDataModelValidator.validate(\n"
 				+ "                this.dataStore,\n"
 				+ "                userKlass,\n"

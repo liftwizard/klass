@@ -21,7 +21,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -49,10 +48,8 @@ public abstract class AbstractIncomingDataModelValidator
 	@Nonnull
 	protected final DataStore dataStore;
 
-	// Null for domain models that don't define a User class (e.g. the bootstrapped meta model).
-	// When null, user-related authorization validation is skipped.
-	@Nullable
-	protected final Klass userKlass;
+	@Nonnull
+	protected final Optional<Klass> userKlass;
 
 	@Nonnull
 	protected final Klass klass;
@@ -79,7 +76,7 @@ public abstract class AbstractIncomingDataModelValidator
 
 	protected AbstractIncomingDataModelValidator(
 		@Nonnull DataStore dataStore,
-		@Nullable Klass userKlass,
+		@Nonnull Optional<Klass> userKlass,
 		@Nonnull Klass klass,
 		@Nonnull MutationContext mutationContext,
 		@Nonnull ObjectNode objectNode,
@@ -91,7 +88,7 @@ public abstract class AbstractIncomingDataModelValidator
 	)
 	{
 		this.dataStore = Objects.requireNonNull(dataStore);
-		this.userKlass = userKlass;
+		this.userKlass = Objects.requireNonNull(userKlass);
 		this.klass = Objects.requireNonNull(klass);
 		this.mutationContext = Objects.requireNonNull(mutationContext);
 		this.objectNode = Objects.requireNonNull(objectNode);
@@ -216,19 +213,17 @@ public abstract class AbstractIncomingDataModelValidator
 			return;
 		}
 
-		if (this.userKlass == null)
-		{
-			return;
-		}
-
-		this.mutationContext
-			.getUserId()
-			.ifPresent((userId) -> this.handleAuditByAssociationEnd(associationEnd, jsonNode, userId));
+		this.userKlass.ifPresent((userClass) ->
+			this.mutationContext
+				.getUserId()
+				.ifPresent((userId) -> this.handleAuditByAssociationEnd(associationEnd, jsonNode, userClass, userId))
+		);
 	}
 
 	private void handleAuditByAssociationEnd(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode jsonNode,
+		@Nonnull Klass userClass,
 		@Nonnull String userId
 	)
 	{
@@ -236,9 +231,9 @@ public abstract class AbstractIncomingDataModelValidator
 
 		try
 		{
-			DataTypeProperty userIdProperty = this.userKlass.getKeyProperties().getOnly();
+			DataTypeProperty userIdProperty = userClass.getKeyProperties().getOnly();
 			ImmutableMap<DataTypeProperty, Object> userKeys = Maps.immutable.with(userIdProperty, userId);
-			Object userPersistentInstance = this.dataStore.findByKey(this.userKlass, userKeys);
+			Object userPersistentInstance = this.dataStore.findByKey(userClass, userKeys);
 
 			if (userPersistentInstance == null)
 			{

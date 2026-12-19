@@ -120,7 +120,7 @@ public class QuestionVoteResource
 
         Instant            transactionInstant = Instant.now(this.clock);
         MutationContext    mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
-        Klass              userKlass          = this.domainModel.getUserClass().get();
+        Optional<Klass>    userKlass          = this.domainModel.getUserClass();
         IncomingUpdateDataModelValidator.validate(
                 this.dataStore,
                 userKlass,
@@ -230,7 +230,7 @@ public class QuestionVoteResource
         Instant transactionInstant = Instant.now(this.clock);
         MutationContext mutationContext = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
         PersistentCreator creator = new PersistentCreator(mutationContext, this.dataStore);
-        Klass userKlass = this.domainModel.getUserClass().orElse(null);
+        Optional<Klass> userKlass = this.domainModel.getUserClass();
         IncomingCreateDataModelValidator.validate(
                 this.dataStore,
                 userKlass,

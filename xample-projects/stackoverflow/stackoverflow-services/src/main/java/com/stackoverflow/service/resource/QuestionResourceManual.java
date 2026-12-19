@@ -204,7 +204,7 @@ public class QuestionResourceManual
 
 		var mutationContext = new MutationContext(userId, transactionInstant, propertyDataFromUrl);
 
-		Klass userKlass = this.domainModel.getUserClass().get();
+		Optional<Klass> userKlass = this.domainModel.getUserClass();
 		IncomingUpdateDataModelValidator.validate(
 			this.dataStore,
 			userKlass,
@@ -490,7 +490,7 @@ public class QuestionResourceManual
 		Instant transactionInstant = this.clock.instant();
 		var mutationContext = new MutationContext(userId, transactionInstant, Maps.immutable.empty());
 
-		Klass userKlass = this.domainModel.getUserClass().get();
+		Optional<Klass> userKlass = this.domainModel.getUserClass();
 		IncomingCreateDataModelValidator.validate(
 			this.dataStore,
 			userKlass,

@@ -65,7 +65,7 @@ public class IncomingUpdateDataModelValidator
 
 	public IncomingUpdateDataModelValidator(
 		@Nonnull DataStore dataStore,
-		@Nullable Klass userKlass,
+		@Nonnull Optional<Klass> userKlass,
 		@Nonnull Klass klass,
 		@Nonnull OperationMode operationMode,
 		@Nonnull MutationContext mutationContext,
@@ -98,7 +98,7 @@ public class IncomingUpdateDataModelValidator
 
 	public static void validate(
 		@Nonnull DataStore dataStore,
-		@Nullable Klass userKlass,
+		@Nonnull Optional<Klass> userKlass,
 		@Nonnull Klass klass,
 		@Nonnull OperationMode operationMode,
 		@Nonnull MutationContext mutationContext,
