@@ -4365,10 +4365,12 @@
 		"urls": [
 			{
 				"url": "/ownedNaturalOneToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4397,10 +4399,12 @@
 		"urls": [
 			{
 				"url": "/ownedNaturalSelfOneToManyNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4429,10 +4433,12 @@
 		"urls": [
 			{
 				"url": "/ownedNaturalSelfOneToOneNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4461,10 +4467,12 @@
 		"urls": [
 			{
 				"url": "/ownedSyntheticOneToManySource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4659,10 +4667,12 @@
 		"urls": [
 			{
 				"url": "/ownedSyntheticSelfOneToManyNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4691,10 +4701,12 @@
 		"urls": [
 			{
 				"url": "/ownedSyntheticSelfOneToOneNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4838,10 +4850,12 @@
 		"urls": [
 			{
 				"url": "/temporalUnownedNaturalManyToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4870,10 +4884,12 @@
 		"urls": [
 			{
 				"url": "/temporalUnownedNaturalOptionalManyToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4902,10 +4918,12 @@
 		"urls": [
 			{
 				"url": "/temporalSourceUnownedNaturalManyToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4934,10 +4952,12 @@
 		"urls": [
 			{
 				"url": "/temporalTargetUnownedNaturalManyToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4966,10 +4986,12 @@
 		"urls": [
 			{
 				"url": "/temporalOwnedSyntheticSelfOneToManyNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -4998,10 +5020,12 @@
 		"urls": [
 			{
 				"url": "/temporalUnownedNaturalSelfOneToManyNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5030,10 +5054,12 @@
 		"urls": [
 			{
 				"url": "/temporalOwnedNaturalSelfOneToOneNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5062,10 +5088,12 @@
 		"urls": [
 			{
 				"url": "/temporalUnownedSyntheticSelfOneToManyNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5187,10 +5215,12 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalManyToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5209,7 +5239,7 @@
 			},
 			{
 				"url": "/unownedNaturalManyToOneSource/{key}",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
@@ -5390,10 +5420,12 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalOneToManySource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5491,10 +5523,12 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalOneToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5523,10 +5557,12 @@
 		"urls": [
 			{
 				"url": "/unownedNaturalSelfOneToManyNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5545,7 +5581,7 @@
 			},
 			{
 				"url": "/unownedNaturalSelfOneToManyNode/{key}",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
@@ -5604,7 +5640,7 @@
 			},
 			{
 				"url": "/unownedNaturalSelfOneToManyNode/search-by-source-source-value",
-				"ordinal": 1,
+				"ordinal": 2,
 				"parameters": [
 					{
 						"type": "query",
@@ -5697,10 +5733,12 @@
 		"urls": [
 			{
 				"url": "/unownedSyntheticOneToManySource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5798,10 +5836,12 @@
 		"urls": [
 			{
 				"url": "/unownedSyntheticOneToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5830,10 +5870,12 @@
 		"urls": [
 			{
 				"url": "/unownedSyntheticOptionalOneToOneSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5862,10 +5904,12 @@
 		"urls": [
 			{
 				"url": "/unownedSyntheticSelfOneToManyNode",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -5884,7 +5928,7 @@
 			},
 			{
 				"url": "/unownedSyntheticSelfOneToManyNode/{id}",
-				"ordinal": 0,
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
@@ -5987,10 +6031,12 @@
 		"urls": [
 			{
 				"url": "/sharedForeignKeyTwoClassesSource",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -6019,10 +6065,12 @@
 		"urls": [
 			{
 				"url": "/sharedForeignKeySelfAndOther",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -6085,10 +6133,12 @@
 		"urls": [
 			{
 				"url": "/abstractInheritedProperties",
+				"ordinal": 0,
 				"parameters": [],
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "many",
 						"projection":
 						{
@@ -6139,6 +6189,7 @@
 					},
 					{
 						"verb": "POST",
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -6154,9 +6205,11 @@
 			},
 			{
 				"url": "/inheritedPropertiesFirstSubclass/{key}",
+				"ordinal": 1,
 				"parameters": [
 					{
 						"type": "path",
+						"ordinal": 0,
 						"parameter":
 						{
 							"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -6169,6 +6222,7 @@
 				"services": [
 					{
 						"verb": "GET",
+						"ordinal": 0,
 						"serviceMultiplicity": "one",
 						"projection":
 						{
@@ -6211,6 +6265,7 @@
 					},
 					{
 						"verb": "PUT",
+						"ordinal": 1,
 						"serviceMultiplicity": "one",
 						"projection": null,
 						"queryCriteria":
@@ -6250,6 +6305,7 @@
 					},
 					{
 						"verb": "DELETE",
+						"ordinal": 2,
 						"serviceMultiplicity": "one",
 						"projection":
 						{

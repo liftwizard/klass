@@ -8,10 +8,12 @@
 	"urls": [
 		{
 			"url": "/unownedNaturalSelfOneToManyNode",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{
@@ -30,7 +32,7 @@
 		},
 		{
 			"url": "/unownedNaturalSelfOneToManyNode/{key}",
-			"ordinal": 0,
+			"ordinal": 1,
 			"parameters": [
 				{
 					"type": "path",
@@ -89,7 +91,7 @@
 		},
 		{
 			"url": "/unownedNaturalSelfOneToManyNode/search-by-source-source-value",
-			"ordinal": 1,
+			"ordinal": 2,
 			"parameters": [
 				{
 					"type": "query",
