@@ -4666,10 +4666,10 @@
 						"keyword": "id"
 					},
 					{
-						"keyword": "key"
+						"keyword": "private"
 					},
 					{
-						"keyword": "private"
+						"keyword": "key"
 					}
 				],
 				"primitiveType": "Long",
