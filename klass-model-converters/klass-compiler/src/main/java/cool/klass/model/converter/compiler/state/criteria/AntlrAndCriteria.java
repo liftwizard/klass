@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.criteria.AndCriteriaImpl.AndCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionAndContext;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrAndCriteria
 	extends AntlrBinaryCriteria
@@ -93,6 +94,13 @@ public class AntlrAndCriteria
 	public boolean filtersRows()
 	{
 		return this.left.filtersRows() || this.right.filtersRows();
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<AntlrCriteria> getFilterCriteria()
+	{
+		return this.left.getFilterCriteria().newWithAll(this.right.getFilterCriteria());
 	}
 
 	@Override
