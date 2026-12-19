@@ -5546,7 +5546,28 @@
 						"keyword": "owned"
 					}
 				],
-				"orderBys": []
+				"orderBys": [
+					{
+						"orderByDirection": "ascending",
+						"ordinal": 0,
+						"thisMemberReferencePath":
+						{
+							"klass":
+							{
+								"name": "PrivateIdOnlyTarget"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "PrivateIdOnlyTarget"
+								},
+								"name": "id"
+							}
+						}
+					}
+				]
 			}
 		],
 		"criteria":
