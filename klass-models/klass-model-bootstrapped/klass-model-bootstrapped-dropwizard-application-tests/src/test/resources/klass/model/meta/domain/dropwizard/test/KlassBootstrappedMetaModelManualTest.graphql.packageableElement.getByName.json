@@ -1,0 +1,36 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "Klass",
+			"name": "Association",
+			"packageName": "klass.model.meta.domain",
+			"superInterfaces": [],
+			"classifierModifiers": [],
+			"dataTypeProperties": [
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "criteriaId",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "private"
+						}
+					],
+					"primitiveType": "LONG",
+					"minValidation": null,
+					"maxValidation": null
+				}
+			],
+			"abstractClass": false,
+			"superClass":
+			{
+				"name": "PackageableElement"
+			},
+			"parameterizedProperties": []
+		}
+	}
+}

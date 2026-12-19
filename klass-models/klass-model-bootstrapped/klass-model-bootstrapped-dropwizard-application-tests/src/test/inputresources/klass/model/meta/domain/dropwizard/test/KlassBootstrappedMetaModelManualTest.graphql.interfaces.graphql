@@ -82,9 +82,9 @@ fragment InterfaceFragment on Interface
 	}
 }
 
-query
+query byName($name: String!)
 {
-	interfaces
+	interface(name: $name)
 	{
 		...InterfaceFragment
 	}

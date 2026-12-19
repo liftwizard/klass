@@ -14,9 +14,9 @@ fragment EnumerationFragment on Enumeration
 	}
 }
 
-query
+query byName($name: String!)
 {
-	enumerations
+	enumeration(name: $name)
 	{
 		...EnumerationFragment
 	}

@@ -109,9 +109,9 @@ fragment ParameterizedPropertyFragment on ParameterizedProperty
 	}
 }
 
-query
+query byName($name: String!)
 {
-	klasses
+	klass(name: $name)
 	{
 		...KlassFragment
 	}

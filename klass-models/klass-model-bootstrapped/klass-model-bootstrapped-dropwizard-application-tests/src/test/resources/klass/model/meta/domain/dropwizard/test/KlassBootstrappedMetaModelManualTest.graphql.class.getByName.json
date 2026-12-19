@@ -1,0 +1,49 @@
+{
+	"data":
+	{
+		"klass":
+		{
+			"name": "Klass",
+			"packageName": "klass.model.meta.domain",
+			"abstractClass": false,
+			"superInterfaces": [],
+			"classifierModifiers": [],
+			"dataTypeProperties": [
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "superClassName",
+					"optional": true,
+					"minLengthValidation": null,
+					"maxLengthValidation":
+					{
+						"number": 256
+					},
+					"propertyModifiers": [
+						{
+							"keyword": "private"
+						}
+					],
+					"primitiveType": "STRING",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "abstractClass",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [],
+					"primitiveType": "BOOLEAN",
+					"minValidation": null,
+					"maxValidation": null
+				}
+			],
+			"superClass":
+			{
+				"name": "Classifier"
+			},
+			"parameterizedProperties": []
+		}
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "Enumeration",
+			"name": "AssociationEndDirection",
+			"packageName": "klass.model.meta.domain",
+			"enumerationLiterals": [
+				{
+					"name": "SOURCE",
+					"prettyName": "source"
+				},
+				{
+					"name": "TARGET",
+					"prettyName": "target"
+				}
+			]
+		}
+	}
+}

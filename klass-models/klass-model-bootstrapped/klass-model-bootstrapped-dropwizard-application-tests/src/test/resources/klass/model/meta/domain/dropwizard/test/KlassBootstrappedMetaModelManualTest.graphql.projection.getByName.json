@@ -1,0 +1,14 @@
+{
+	"data":
+	{
+		"namedProjection":
+		{
+			"name": "KlassProjection",
+			"packageName": "klass.model.meta.domain",
+			"rootProjection":
+			{
+				"id": 19
+			}
+		}
+	}
+}

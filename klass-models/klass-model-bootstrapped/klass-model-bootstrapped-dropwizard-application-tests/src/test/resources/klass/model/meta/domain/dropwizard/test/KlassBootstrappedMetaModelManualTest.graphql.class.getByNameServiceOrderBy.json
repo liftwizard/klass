@@ -1,0 +1,123 @@
+{
+	"data":
+	{
+		"klass":
+		{
+			"name": "ServiceOrderBy",
+			"packageName": "klass.model.meta.domain",
+			"abstractClass": false,
+			"superInterfaces": [],
+			"classifierModifiers": [],
+			"dataTypeProperties": [
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceGroupName",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation":
+					{
+						"number": 256
+					},
+					"propertyModifiers": [
+						{
+							"keyword": "key"
+						},
+						{
+							"keyword": "private"
+						}
+					],
+					"primitiveType": "STRING",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceUrlString",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation":
+					{
+						"number": 8192
+					},
+					"propertyModifiers": [
+						{
+							"keyword": "key"
+						},
+						{
+							"keyword": "private"
+						}
+					],
+					"primitiveType": "STRING",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "EnumerationProperty",
+					"name": "serviceVerb",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "key"
+						},
+						{
+							"keyword": "private"
+						}
+					],
+					"enumeration":
+					{
+						"name": "Verb"
+					}
+				},
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "thisMemberReferencePathId",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "key"
+						},
+						{
+							"keyword": "private"
+						}
+					],
+					"primitiveType": "LONG",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "EnumerationProperty",
+					"name": "orderByDirection",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [],
+					"enumeration":
+					{
+						"name": "OrderByDirection"
+					}
+				},
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "private"
+						}
+					],
+					"primitiveType": "INTEGER",
+					"minValidation": null,
+					"maxValidation": null
+				}
+			],
+			"superClass": null,
+			"parameterizedProperties": []
+		}
+	}
+}
