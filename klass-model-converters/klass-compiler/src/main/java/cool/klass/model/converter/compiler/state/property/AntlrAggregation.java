@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder.AggregationBuilder;
@@ -138,14 +139,17 @@ public class AntlrAggregation
 				this.owningProperty.getOwningClassifier().getName(),
 				associationEndName
 			);
-			// TODO: Underline only the clauses that are not foreign key equality once the criteria can report them
 			this.owningProperty.addAggregationError(
 				compilerAnnotationHolder,
 				"ERR_AGG_FKY",
 				message,
 				associationEndReference,
 				association.getRelationship(),
-				association.getRelationship().getElementContext().criteriaExpression()
+				association
+					.getRelationship()
+					.getCriteria()
+					.getFilterCriteria()
+					.collect(AntlrCriteria::getElementContext)
 			);
 		}
 		else if (!this.associationEnd.getOpposite().hasForeignKeys())

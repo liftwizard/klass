@@ -12,7 +12,7 @@ At (InvalidAggregationErrorTest.klass:88:40)
 [39m 97║ [35massociation [39mPollHasUpVotes
 [39m 98║ [36m{
 [39m102║     [35mrelationship [32mthis[36m.[39mid [35m== [39mPollVote[36m.[39mpollId [35m&& [39mPollVote[36m.[39mdirection [35m== [34m"up"
-[39m   ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m103║ [36m}
 [m
 [36mLocation:  [mInvalidAggregationErrorTest.klass:88:40[m
