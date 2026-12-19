@@ -2083,6 +2083,136 @@ service SharedForeignKeySelfAndOtherResource on SharedForeignKeySelfAndOther
         }
 }
 
+class SharedNaturalForeignKeyTarget
+{
+    key: String key;
+    status: String?;
+    value: String;
+}
+
+// A String foreign key used by two associations to the same class, where the second relationship also filters the target.
+class SharedNaturalForeignKeySameClassSource
+{
+    key: String key;
+    targetKey: String?;
+    value: String;
+}
+
+association SharedNaturalForeignKeySameClassTarget
+{
+    sameClassSources: SharedNaturalForeignKeySameClassSource[0..*];
+    target: SharedNaturalForeignKeyTarget[0..1];
+
+    relationship this.targetKey == SharedNaturalForeignKeyTarget.key
+}
+
+association SharedNaturalForeignKeySameClassActiveTarget
+{
+    sameClassSourcesWhenActive: SharedNaturalForeignKeySameClassSource[0..*];
+    activeTarget: SharedNaturalForeignKeyTarget[0..1];
+
+    relationship this.targetKey == SharedNaturalForeignKeyTarget.key
+            && (SharedNaturalForeignKeyTarget.status == "active" || SharedNaturalForeignKeyTarget.status == null)
+}
+
+// A String foreign key used by two self associations, where the second relationship also filters the targets.
+class SharedNaturalForeignKeyTwoSelf
+{
+    key: String key;
+    sourceKey: String? private;
+    status: String?;
+    value: String;
+}
+
+association SharedNaturalForeignKeyTwoSelfTargets
+{
+    source: SharedNaturalForeignKeyTwoSelf[0..1];
+    targets: SharedNaturalForeignKeyTwoSelf[0..*];
+
+    relationship this.key == SharedNaturalForeignKeyTwoSelf.sourceKey
+}
+
+association SharedNaturalForeignKeyTwoSelfActiveTargets
+{
+    sourceWhenActive: SharedNaturalForeignKeyTwoSelf[0..1];
+    activeTargets: SharedNaturalForeignKeyTwoSelf[0..*];
+
+    relationship this.key == SharedNaturalForeignKeyTwoSelf.sourceKey
+            && (SharedNaturalForeignKeyTwoSelf.status == "active" || SharedNaturalForeignKeyTwoSelf.status == null)
+}
+
+projection SharedNaturalForeignKeySameClassSourceProjection on SharedNaturalForeignKeySameClassSource
+{
+    key         : "SharedNaturalForeignKeySameClassSource key",
+    targetKey   : "SharedNaturalForeignKeySameClassSource targetKey",
+    value       : "SharedNaturalForeignKeySameClassSource value",
+    target      :
+    {
+        key   : "SharedNaturalForeignKeyTarget key",
+        status: "SharedNaturalForeignKeyTarget status",
+        value : "SharedNaturalForeignKeyTarget value",
+    },
+    activeTarget:
+    {
+        key   : "SharedNaturalForeignKeyTarget key",
+        status: "SharedNaturalForeignKeyTarget status",
+        value : "SharedNaturalForeignKeyTarget value",
+    },
+}
+
+service SharedNaturalForeignKeySameClassSourceResource on SharedNaturalForeignKeySameClassSource
+{
+    /sharedNaturalForeignKeySameClassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeySameClassSourceProjection;
+        }
+}
+
+projection SharedNaturalForeignKeyTwoSelfProjection on SharedNaturalForeignKeyTwoSelf
+{
+    key             : "SharedNaturalForeignKeyTwoSelf key",
+    status          : "SharedNaturalForeignKeyTwoSelf status",
+    value           : "SharedNaturalForeignKeyTwoSelf value",
+    source          :
+    {
+        key   : "SharedNaturalForeignKeyTwoSelf key",
+        status: "SharedNaturalForeignKeyTwoSelf status",
+        value : "SharedNaturalForeignKeyTwoSelf value",
+    },
+    targets         :
+    {
+        key   : "SharedNaturalForeignKeyTwoSelf key",
+        status: "SharedNaturalForeignKeyTwoSelf status",
+        value : "SharedNaturalForeignKeyTwoSelf value",
+    },
+    sourceWhenActive:
+    {
+        key   : "SharedNaturalForeignKeyTwoSelf key",
+        status: "SharedNaturalForeignKeyTwoSelf status",
+        value : "SharedNaturalForeignKeyTwoSelf value",
+    },
+    activeTargets   :
+    {
+        key   : "SharedNaturalForeignKeyTwoSelf key",
+        status: "SharedNaturalForeignKeyTwoSelf status",
+        value : "SharedNaturalForeignKeyTwoSelf value",
+    },
+}
+
+service SharedNaturalForeignKeyTwoSelfResource on SharedNaturalForeignKeyTwoSelf
+{
+    /sharedNaturalForeignKeyTwoSelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoSelfProjection;
+        }
+}
+
 class ClassOwningClassWithDerivedProperty
 {
     key: String key;
