@@ -22,7 +22,10 @@ import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.KlassCompiler;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 
 /**
  * Compiles every model in {@link KlassSources#ALL}, each as its own domain model.
@@ -52,13 +55,15 @@ final class KlassCorpusCompiler
 
 	private CompilationResult compile(String sourceName, String sourceCodeText)
 	{
+		MutableList<SyntaxError> syntaxErrors = Lists.mutable.empty();
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
 			0,
 			Optional.empty(),
 			sourceName,
-			sourceCodeText
+			sourceCodeText,
+			syntaxErrors::add
 		);
-		CompilationResult result = new KlassCompiler(compilationUnit).compile();
+		CompilationResult result = new KlassCompiler(compilationUnit, syntaxErrors.toImmutable()).compile();
 		if (result.compilerAnnotations().anySatisfy(CompilerAnnotation::isError))
 		{
 			throw new IllegalStateException("Expected " + sourceName + " to compile without errors");

@@ -30,6 +30,7 @@ import com.google.common.collect.Comparators;
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.KlassCompiler;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
@@ -158,13 +159,15 @@ public abstract class AbstractKlassCompilerErrorTestCase
 	{
 		String sourceCodeText = FileSlurper.slurp(this.getSourceName(), this.getClass());
 		String sourceName = this.getSourceName();
+		MutableList<SyntaxError> syntaxErrors = Lists.mutable.empty();
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
 			0,
 			Optional.empty(),
 			sourceName,
-			sourceCodeText
+			sourceCodeText,
+			syntaxErrors::add
 		);
-		var compiler = new KlassCompiler(compilationUnit);
+		var compiler = new KlassCompiler(compilationUnit, syntaxErrors.toImmutable());
 		CompilationResult compilationResult = compiler.compile();
 
 		ImmutableList<String> expectedLogFileNames = this.assertCompilerAnnotationsExist(

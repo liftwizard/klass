@@ -298,3 +298,6 @@ JavaLetterOrDigit
         [\uD800-\uDBFF] [\uDC00-\uDFFF]
         {Character.isJavaIdentifierPart(Character.toCodePoint((char)_input.LA(-2), (char)_input.LA(-1)))}?
     ;
+
+// Must stay the last lexer rule: a character that no other rule matches becomes a token, so the parser reports it like any other unexpected token
+UNRECOGNIZED: .;

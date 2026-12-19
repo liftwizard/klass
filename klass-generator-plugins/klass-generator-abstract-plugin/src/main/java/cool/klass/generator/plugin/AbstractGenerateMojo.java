@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
@@ -39,6 +40,7 @@ import cool.klass.model.converter.compiler.KlassCompiler;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.annotation.GitHubAnnotationRenderer;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
@@ -133,10 +135,11 @@ public abstract class AbstractGenerateMojo
 			throw new MojoExecutionException(message);
 		}
 
-		ImmutableList<CompilationUnit> compilationUnits = this.getCompilationUnits(klassLocations);
+		MutableList<SyntaxError> syntaxErrors = Lists.mutable.empty();
+		ImmutableList<CompilationUnit> compilationUnits = this.getCompilationUnits(klassLocations, syntaxErrors::add);
 
 		// TODO: We should use an abstract DomainModelFactory here, not necessarily the compiler.
-		var klassCompiler = new KlassCompiler(compilationUnits);
+		var klassCompiler = new KlassCompiler(compilationUnits, syntaxErrors.toImmutable());
 		return klassCompiler.compile();
 	}
 
@@ -280,7 +283,10 @@ public abstract class AbstractGenerateMojo
 		}
 	}
 
-	private ImmutableList<CompilationUnit> getCompilationUnits(ImmutableList<File> klassLocations)
+	private ImmutableList<CompilationUnit> getCompilationUnits(
+		ImmutableList<File> klassLocations,
+		@Nonnull Consumer<SyntaxError> syntaxErrorConsumer
+	)
 	{
 		this.getLog().debug("Found source files on classpath: " + klassLocations);
 
@@ -294,7 +300,7 @@ public abstract class AbstractGenerateMojo
 		{
 			String path = file.getAbsolutePath();
 			String content = this.cachedFileContents.get(path);
-			return CompilationUnit.createFromText(index, Optional.empty(), path, content);
+			return CompilationUnit.createFromText(index, Optional.empty(), path, content, syntaxErrorConsumer);
 		});
 
 		return compilationUnits;

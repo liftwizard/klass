@@ -1,3 +1,14 @@
-(AssociationEndModifierKeyword.klass:5) Unrecognized AssociationEnd modifier: key AssociationEndModifierKeyword.klass[5:30]
-{
-    example: Example[1..1] key;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized AssociationEnd modifier: key[m
+
+At (AssociationEndModifierKeyword.klass:5:28)
+
+[39m4║ [36m{
+[39m5║     [39mexample[36m: [39mExample[36m[[34m1[36m..[34m1[36m] [32mkey[36m;
+[39m ║ [31m                           ^^^
+[m
+[36mLocation:  [mAssociationEndModifierKeyword.klass:5:28[m
+[36mFile:      [mAssociationEndModifierKeyword.klass[m
+[36mLine:      [m5[m
+[36mCharacter: [m28
+═════════════════════════════════════════════════════════════════════════════════════════════

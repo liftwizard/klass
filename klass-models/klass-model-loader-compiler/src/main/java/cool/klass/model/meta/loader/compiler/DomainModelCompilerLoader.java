@@ -22,6 +22,7 @@ import java.time.Instant;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
@@ -31,11 +32,13 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.KlassCompiler;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.loader.DomainModelLoader;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 import org.reflections.Reflections;
 import org.reflections.scanners.ResourcesScanner;
 import org.reflections.util.ClasspathHelper;
@@ -113,9 +116,10 @@ public class DomainModelCompilerLoader
 		LOGGER.info("Scanning source packages: {}", this.klassSourcePackages);
 		Instant start = Instant.now();
 
-		ImmutableList<CompilationUnit> compilationUnits = this.getCompilationUnits();
+		MutableList<SyntaxError> syntaxErrors = Lists.mutable.empty();
+		ImmutableList<CompilationUnit> compilationUnits = this.getCompilationUnits(syntaxErrors::add);
 
-		var klassCompiler = new KlassCompiler(compilationUnits);
+		var klassCompiler = new KlassCompiler(compilationUnits, syntaxErrors.toImmutable());
 		CompilationResult compilationResult = klassCompiler.compile();
 		DomainModelWithSourceCode domainModel = this.handleResult(compilationResult);
 
@@ -132,7 +136,7 @@ public class DomainModelCompilerLoader
 	}
 
 	@Nonnull
-	private ImmutableList<CompilationUnit> getCompilationUnits()
+	private ImmutableList<CompilationUnit> getCompilationUnits(@Nonnull Consumer<SyntaxError> syntaxErrorConsumer)
 	{
 		ImmutableList<URL> urls = this.klassSourcePackages.flatCollectWith(
 			ClasspathHelper::forPackage,
@@ -150,7 +154,7 @@ public class DomainModelCompilerLoader
 		LOGGER.debug("Found source files on classpath: {}", klassLocations);
 
 		ImmutableList<CompilationUnit> compilationUnits = klassLocations.collectWithIndex((each, index) ->
-			CompilationUnit.createFromClasspathLocation(index, each)
+			CompilationUnit.createFromClasspathLocation(index, each, syntaxErrorConsumer)
 		);
 
 		if (compilationUnits.isEmpty())
