@@ -270,36 +270,42 @@ class ExpressionValue
     id      : Long id;
 }
 
-class UserLiteral
+class LiteralValue
+    abstract
     extends ExpressionValue
+{
+}
+
+class UserLiteral
+    extends LiteralValue
 {
 }
 
 class NullLiteral
-    extends ExpressionValue
+    extends LiteralValue
 {
 }
 
 class BooleanLiteral
-    extends ExpressionValue
+    extends LiteralValue
 {
     value: Boolean;
 }
 
 class IntegerLiteral
-    extends ExpressionValue
+    extends LiteralValue
 {
     value: Long;
 }
 
 class FloatingPointLiteral
-    extends ExpressionValue
+    extends LiteralValue
 {
     value: Double;
 }
 
 class StringLiteral
-    extends ExpressionValue
+    extends LiteralValue
 {
     value: String maximumLength(8192);
 }

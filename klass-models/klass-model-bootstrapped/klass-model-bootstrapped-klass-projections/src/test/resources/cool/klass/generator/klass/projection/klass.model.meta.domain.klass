@@ -221,6 +221,15 @@ projection ExpressionValueProjection on ExpressionValue
     },
 }
 
+projection LiteralValueProjection on LiteralValue
+{
+    id: "ExpressionValue id",
+    BooleanLiteral.value: "BooleanLiteral value",
+    IntegerLiteral.value: "IntegerLiteral value",
+    FloatingPointLiteral.value: "FloatingPointLiteral value",
+    StringLiteral.value: "StringLiteral value",
+}
+
 projection UserLiteralProjection on UserLiteral
 {
     id: "ExpressionValue id",

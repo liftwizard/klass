@@ -77,6 +77,7 @@ import klass.model.meta.domain.FloatingPointLiteralList;
 import klass.model.meta.domain.IntegerLiteralList;
 import klass.model.meta.domain.InterfaceList;
 import klass.model.meta.domain.KlassList;
+import klass.model.meta.domain.LiteralValueList;
 import klass.model.meta.domain.MaxLengthPropertyValidation;
 import klass.model.meta.domain.MaxLengthPropertyValidationList;
 import klass.model.meta.domain.MaxPropertyValidation;
@@ -250,6 +251,7 @@ public class KlassBootstrapWriter
 		new MemberReferencePathList(expressionValueVisitor2.getBootstrappedMemberReferencePaths()).insertAll();
 		new ThisMemberReferencePathList(expressionValueVisitor2.getBootstrappedThisMemberReferencePaths()).insertAll();
 		new TypeMemberReferencePathList(expressionValueVisitor2.getBootstrappedTypeMemberReferencePaths()).insertAll();
+		new LiteralValueList(expressionValueVisitor2.getBootstrappedLiteralValues()).insertAll();
 		new NullLiteralList(expressionValueVisitor2.getBootstrappedNullLiterals()).insertAll();
 		new BooleanLiteralList(expressionValueVisitor2.getBootstrappedBooleanLiterals()).insertAll();
 		new IntegerLiteralList(expressionValueVisitor2.getBootstrappedIntegerLiterals()).insertAll();
