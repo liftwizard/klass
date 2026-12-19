@@ -33,6 +33,8 @@ class KlassBootstrappedMetaModelManualTest
 	{
 		this.assertGraphQL("graphql.packageableElements");
 		this.assertGraphQL("graphql.enumerations");
+		// TODO: Return the enumerations in the descending order the query asks for
+		this.assertGraphQL("graphql.enumerationsByOperationOrderedByName");
 		this.assertGraphQL("graphql.interfaces");
 		this.assertGraphQL("graphql.classes");
 		this.assertGraphQL("graphql.associations");

@@ -1,0 +1,10 @@
+query
+{
+	enumerationByOperation(
+		operation: "this.name in [\"Multiplicity\", \"Operator\", \"Verb\"]"
+		orderBy: [{attribute: {name: {}}, direction: DESCENDING}]
+	)
+	{
+		name
+	}
+}
