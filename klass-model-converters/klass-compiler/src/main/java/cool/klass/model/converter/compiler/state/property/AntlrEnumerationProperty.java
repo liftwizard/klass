@@ -117,6 +117,7 @@ public class AntlrEnumerationProperty
 		this.elementBuilder.setModifierBuilders(modifierBuilders);
 
 		this.buildValidations();
+		this.buildAggregation();
 
 		return this.elementBuilder;
 	}
