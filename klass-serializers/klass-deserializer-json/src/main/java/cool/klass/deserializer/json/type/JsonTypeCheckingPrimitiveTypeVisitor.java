@@ -160,15 +160,9 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 			return;
 		}
 
-		String text = this.jsonDataTypeValue.textValue();
-		if (text.equals("now") || text.equals("infinity"))
-		{
-			return;
-		}
-
 		try
 		{
-			LocalDate.parse(text);
+			LocalDate.parse(this.jsonDataTypeValue.textValue());
 		}
 		catch (DateTimeParseException e)
 		{
@@ -211,15 +205,9 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 			return;
 		}
 
-		String text = this.jsonDataTypeValue.textValue();
-		if (text.equals("now") || text.equals("infinity"))
-		{
-			return;
-		}
-
 		try
 		{
-			Instant.parse(text);
+			Instant.parse(this.jsonDataTypeValue.textValue());
 		}
 		catch (DateTimeParseException e)
 		{
