@@ -90,6 +90,7 @@ public class ReladomoContextJsonSerializer
 		// This would work if we consistently used the same DomainModel everywhere (instead of sometimes compiled and sometimes code generated).
 		// Projection projection = this.domainModel.getProjections().selectInstancesOf(activeView).getOnly();
 		// The data is of the service's class, even when the projection is on an interface or a superclass of it
+		// TODO: When a service can be on an interface, isAbstract() already asks for the type name, but getMostSpecificSubclass() walks subclasses and has to find the instance's class among the interface's implementors instead
 		this.serialize(mithraObject, this.metadata.getKlass(), jsonGenerator, projection);
 	}
 
@@ -104,9 +105,14 @@ public class ReladomoContextJsonSerializer
 		jsonGenerator.writeStartObject();
 		try
 		{
-			if (projectionParent.hasPolymorphicChildren())
+			// Outside the composite, a reference is only its keys, and the reader looks the object up to learn its class
+			boolean isInsideComposite =
+				!(projectionParent instanceof ProjectionWithReferenceProperty projectionWithReferenceProperty) ||
+				projectionWithReferenceProperty.getProperty().isOwned();
+			if (klass.isAbstract() && isInsideComposite)
 			{
-				jsonGenerator.writeStringField("__typename", mithraObject.getClass().getCanonicalName());
+				Klass mostSpecificSubclass = this.dataStore.getMostSpecificSubclass(mithraObject, klass);
+				jsonGenerator.writeStringField("__typename", mostSpecificSubclass.getFullyQualifiedName());
 			}
 
 			this.handleObjectMembers(mithraObject, klass, jsonGenerator, projectionParent);
