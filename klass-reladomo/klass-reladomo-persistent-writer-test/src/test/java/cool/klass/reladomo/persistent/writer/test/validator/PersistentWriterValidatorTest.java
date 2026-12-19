@@ -271,7 +271,6 @@ class PersistentWriterValidatorTest
 			Maps.immutable.with(compositeKeyReferenceTargetKlass.getDataTypePropertyByName("name"), "target 1"),
 			null
 		);
-		// TODO: This should read the target's parentKey from its nested parent reference and report no error
 		this.validate(createCompositeKeyReferenceTargetByName, "validate_existing_mapping_with_parent_reference");
 
 		ValidationCase updatePropertiesOptional = this.updateCase(

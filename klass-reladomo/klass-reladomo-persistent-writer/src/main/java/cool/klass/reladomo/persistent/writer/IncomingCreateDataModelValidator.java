@@ -27,7 +27,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
-import cool.klass.deserializer.json.JsonDataTypeValueVisitor;
 import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
@@ -561,7 +560,7 @@ public class IncomingCreateDataModelValidator
 	@Nullable
 	private Object getKeyValue(@Nonnull DataTypeProperty keyProperty, @Nonnull ObjectNode objectNode)
 	{
-		Object result = JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode);
+		Object result = JsonKeyReader.readKey(keyProperty, objectNode).orElse(null);
 		if (result == null)
 		{
 			this.reportMissingKey(keyProperty, result);
