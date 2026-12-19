@@ -1,0 +1,3 @@
+[
+	"Error at CompositeKeyReferenceTarget.mappings[0]. Expected value for key property 'CompositeKeyReferenceTarget.parentKey: String' but value was null."
+]
