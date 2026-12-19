@@ -48,7 +48,7 @@ public class IncomingCreateDataModelValidator
 {
 	public IncomingCreateDataModelValidator(
 		@Nonnull DataStore dataStore,
-		@Nullable Klass userKlass,
+		@Nonnull Optional<Klass> userKlass,
 		@Nonnull Klass klass,
 		@Nonnull MutationContext mutationContext,
 		@Nonnull ObjectNode objectNode,
@@ -75,7 +75,7 @@ public class IncomingCreateDataModelValidator
 
 	public static void validate(
 		@Nonnull DataStore dataStore,
-		@Nullable Klass userKlass,
+		@Nonnull Optional<Klass> userKlass,
 		@Nonnull Klass klass,
 		@Nonnull MutationContext mutationContext,
 		@Nonnull ObjectNode objectNode,
@@ -110,7 +110,7 @@ public class IncomingCreateDataModelValidator
 		}
 		else if (dataTypeProperty.isKey())
 		{
-			if (this.klass == this.userKlass)
+			if (this.userKlass.equals(Optional.of(this.klass)))
 			{
 				this.handleAuditProperty(dataTypeProperty);
 			}

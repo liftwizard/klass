@@ -903,7 +903,7 @@ class PersistentWriterValidatorTest
 			propertyDataFromUrl
 		);
 
-		Klass userClass = this.domainModel.getUserClass().get();
+		Optional<Klass> userClass = this.domainModel.getUserClass();
 		if (validationCase.mode() == OperationMode.CREATE)
 		{
 			IncomingCreateDataModelValidator.validate(
