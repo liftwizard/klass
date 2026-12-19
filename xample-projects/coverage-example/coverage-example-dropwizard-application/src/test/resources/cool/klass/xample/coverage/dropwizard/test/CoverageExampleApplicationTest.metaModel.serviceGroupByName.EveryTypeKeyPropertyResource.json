@@ -1,0 +1,1300 @@
+{
+	"name": "EveryTypeKeyPropertyResource",
+	"packageName": "cool.klass.xample.coverage",
+	"owningClass":
+	{
+		"name": "EveryTypeKeyProperty"
+	},
+	"urls": [
+		{
+			"url": "/everyTypeKeyProperty",
+			"parameters": [],
+			"services": [
+				{
+					"verb": "GET",
+					"serviceMultiplicity": "many",
+					"projection":
+					{
+						"name": "EveryTypeKeyPropertyProjection"
+					},
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AllCriteria"
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
+			"url": "/everyTypeKeyProperty/single",
+			"parameters": [],
+			"services": [
+				{
+					"verb": "POST",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria": null,
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
+			"url": "/everyTypeKeyProperty/singleWithProjection",
+			"parameters": [],
+			"services": [
+				{
+					"verb": "POST",
+					"serviceMultiplicity": "one",
+					"projection":
+					{
+						"name": "EveryTypeKeyPropertyProjection"
+					},
+					"queryCriteria": null,
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
+			"url": "/everyTypeKeyProperty/multiple",
+			"parameters": [],
+			"services": [
+				{
+					"verb": "POST",
+					"serviceMultiplicity": "many",
+					"projection": null,
+					"queryCriteria": null,
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
+			"url": "/everyTypeKeyProperty/multipleWithProjection",
+			"parameters": [],
+			"services": [
+				{
+					"verb": "POST",
+					"serviceMultiplicity": "many",
+					"projection":
+					{
+						"name": "EveryTypeKeyPropertyProjection"
+					},
+					"queryCriteria": null,
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
+			"url": "/everyTypeKeyProperty/{keyString}/{keyInteger}/{keyLong}/{keyDouble}/{keyFloat}/{keyBoolean}/{keyInstant}/{keyLocalDate}",
+			"parameters": [
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyString",
+						"multiplicity": "1..1",
+						"primitiveType": "String"
+					}
+				},
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyInteger",
+						"multiplicity": "1..1",
+						"primitiveType": "Integer"
+					}
+				},
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyLong",
+						"multiplicity": "1..1",
+						"primitiveType": "Long"
+					}
+				},
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyDouble",
+						"multiplicity": "1..1",
+						"primitiveType": "Double"
+					}
+				},
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyFloat",
+						"multiplicity": "1..1",
+						"primitiveType": "Float"
+					}
+				},
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyBoolean",
+						"multiplicity": "1..1",
+						"primitiveType": "Boolean"
+					}
+				},
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyInstant",
+						"multiplicity": "1..1",
+						"primitiveType": "Instant"
+					}
+				},
+				{
+					"type": "path",
+					"parameter":
+					{
+						"__typename": "klass.model.meta.domain.PrimitiveParameter",
+						"name": "keyLocalDate",
+						"multiplicity": "1..1",
+						"primitiveType": "LocalDate"
+					}
+				}
+			],
+			"services": [
+				{
+					"verb": "GET",
+					"serviceMultiplicity": "one",
+					"projection":
+					{
+						"name": "EveryTypeKeyPropertyProjection"
+					},
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AndCriteria",
+						"left":
+						{
+							"__typename": "klass.model.meta.domain.AndCriteria",
+							"left":
+							{
+								"__typename": "klass.model.meta.domain.AndCriteria",
+								"left":
+								{
+									"__typename": "klass.model.meta.domain.AndCriteria",
+									"left":
+									{
+										"__typename": "klass.model.meta.domain.AndCriteria",
+										"left":
+										{
+											"__typename": "klass.model.meta.domain.AndCriteria",
+											"left":
+											{
+												"__typename": "klass.model.meta.domain.AndCriteria",
+												"left":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyString"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyString"
+														}
+													}
+												},
+												"right":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyInteger"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyInteger"
+														}
+													}
+												}
+											},
+											"right":
+											{
+												"__typename": "klass.model.meta.domain.OperatorCriteria",
+												"operator": "==",
+												"sourceExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+													"klass":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"associationEnds": [],
+													"dataTypeProperty":
+													{
+														"owningClassifier":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"name": "keyLong"
+													}
+												},
+												"targetExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ParameterReference",
+													"parameter":
+													{
+														"name": "keyLong"
+													}
+												}
+											}
+										},
+										"right":
+										{
+											"__typename": "klass.model.meta.domain.OperatorCriteria",
+											"operator": "==",
+											"sourceExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+												"klass":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"associationEnds": [],
+												"dataTypeProperty":
+												{
+													"owningClassifier":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"name": "keyDouble"
+												}
+											},
+											"targetExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ParameterReference",
+												"parameter":
+												{
+													"name": "keyDouble"
+												}
+											}
+										}
+									},
+									"right":
+									{
+										"__typename": "klass.model.meta.domain.OperatorCriteria",
+										"operator": "==",
+										"sourceExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+											"klass":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"name": "keyFloat"
+											}
+										},
+										"targetExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ParameterReference",
+											"parameter":
+											{
+												"name": "keyFloat"
+											}
+										}
+									}
+								},
+								"right":
+								{
+									"__typename": "klass.model.meta.domain.OperatorCriteria",
+									"operator": "==",
+									"sourceExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+										"klass":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"associationEnds": [],
+										"dataTypeProperty":
+										{
+											"owningClassifier":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"name": "keyBoolean"
+										}
+									},
+									"targetExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ParameterReference",
+										"parameter":
+										{
+											"name": "keyBoolean"
+										}
+									}
+								}
+							},
+							"right":
+							{
+								"__typename": "klass.model.meta.domain.OperatorCriteria",
+								"operator": "==",
+								"sourceExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+									"klass":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"name": "keyInstant"
+									}
+								},
+								"targetExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ParameterReference",
+									"parameter":
+									{
+										"name": "keyInstant"
+									}
+								}
+							}
+						},
+						"right":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "EveryTypeKeyProperty"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"name": "keyLocalDate"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "keyLocalDate"
+								}
+							}
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				},
+				{
+					"verb": "PUT",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AndCriteria",
+						"left":
+						{
+							"__typename": "klass.model.meta.domain.AndCriteria",
+							"left":
+							{
+								"__typename": "klass.model.meta.domain.AndCriteria",
+								"left":
+								{
+									"__typename": "klass.model.meta.domain.AndCriteria",
+									"left":
+									{
+										"__typename": "klass.model.meta.domain.AndCriteria",
+										"left":
+										{
+											"__typename": "klass.model.meta.domain.AndCriteria",
+											"left":
+											{
+												"__typename": "klass.model.meta.domain.AndCriteria",
+												"left":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyString"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyString"
+														}
+													}
+												},
+												"right":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyInteger"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyInteger"
+														}
+													}
+												}
+											},
+											"right":
+											{
+												"__typename": "klass.model.meta.domain.OperatorCriteria",
+												"operator": "==",
+												"sourceExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+													"klass":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"associationEnds": [],
+													"dataTypeProperty":
+													{
+														"owningClassifier":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"name": "keyLong"
+													}
+												},
+												"targetExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ParameterReference",
+													"parameter":
+													{
+														"name": "keyLong"
+													}
+												}
+											}
+										},
+										"right":
+										{
+											"__typename": "klass.model.meta.domain.OperatorCriteria",
+											"operator": "==",
+											"sourceExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+												"klass":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"associationEnds": [],
+												"dataTypeProperty":
+												{
+													"owningClassifier":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"name": "keyDouble"
+												}
+											},
+											"targetExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ParameterReference",
+												"parameter":
+												{
+													"name": "keyDouble"
+												}
+											}
+										}
+									},
+									"right":
+									{
+										"__typename": "klass.model.meta.domain.OperatorCriteria",
+										"operator": "==",
+										"sourceExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+											"klass":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"name": "keyFloat"
+											}
+										},
+										"targetExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ParameterReference",
+											"parameter":
+											{
+												"name": "keyFloat"
+											}
+										}
+									}
+								},
+								"right":
+								{
+									"__typename": "klass.model.meta.domain.OperatorCriteria",
+									"operator": "==",
+									"sourceExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+										"klass":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"associationEnds": [],
+										"dataTypeProperty":
+										{
+											"owningClassifier":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"name": "keyBoolean"
+										}
+									},
+									"targetExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ParameterReference",
+										"parameter":
+										{
+											"name": "keyBoolean"
+										}
+									}
+								}
+							},
+							"right":
+							{
+								"__typename": "klass.model.meta.domain.OperatorCriteria",
+								"operator": "==",
+								"sourceExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+									"klass":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"name": "keyInstant"
+									}
+								},
+								"targetExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ParameterReference",
+									"parameter":
+									{
+										"name": "keyInstant"
+									}
+								}
+							}
+						},
+						"right":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "EveryTypeKeyProperty"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"name": "keyLocalDate"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "keyLocalDate"
+								}
+							}
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				},
+				{
+					"verb": "PATCH",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AndCriteria",
+						"left":
+						{
+							"__typename": "klass.model.meta.domain.AndCriteria",
+							"left":
+							{
+								"__typename": "klass.model.meta.domain.AndCriteria",
+								"left":
+								{
+									"__typename": "klass.model.meta.domain.AndCriteria",
+									"left":
+									{
+										"__typename": "klass.model.meta.domain.AndCriteria",
+										"left":
+										{
+											"__typename": "klass.model.meta.domain.AndCriteria",
+											"left":
+											{
+												"__typename": "klass.model.meta.domain.AndCriteria",
+												"left":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyString"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyString"
+														}
+													}
+												},
+												"right":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyInteger"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyInteger"
+														}
+													}
+												}
+											},
+											"right":
+											{
+												"__typename": "klass.model.meta.domain.OperatorCriteria",
+												"operator": "==",
+												"sourceExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+													"klass":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"associationEnds": [],
+													"dataTypeProperty":
+													{
+														"owningClassifier":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"name": "keyLong"
+													}
+												},
+												"targetExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ParameterReference",
+													"parameter":
+													{
+														"name": "keyLong"
+													}
+												}
+											}
+										},
+										"right":
+										{
+											"__typename": "klass.model.meta.domain.OperatorCriteria",
+											"operator": "==",
+											"sourceExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+												"klass":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"associationEnds": [],
+												"dataTypeProperty":
+												{
+													"owningClassifier":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"name": "keyDouble"
+												}
+											},
+											"targetExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ParameterReference",
+												"parameter":
+												{
+													"name": "keyDouble"
+												}
+											}
+										}
+									},
+									"right":
+									{
+										"__typename": "klass.model.meta.domain.OperatorCriteria",
+										"operator": "==",
+										"sourceExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+											"klass":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"name": "keyFloat"
+											}
+										},
+										"targetExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ParameterReference",
+											"parameter":
+											{
+												"name": "keyFloat"
+											}
+										}
+									}
+								},
+								"right":
+								{
+									"__typename": "klass.model.meta.domain.OperatorCriteria",
+									"operator": "==",
+									"sourceExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+										"klass":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"associationEnds": [],
+										"dataTypeProperty":
+										{
+											"owningClassifier":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"name": "keyBoolean"
+										}
+									},
+									"targetExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ParameterReference",
+										"parameter":
+										{
+											"name": "keyBoolean"
+										}
+									}
+								}
+							},
+							"right":
+							{
+								"__typename": "klass.model.meta.domain.OperatorCriteria",
+								"operator": "==",
+								"sourceExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+									"klass":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"name": "keyInstant"
+									}
+								},
+								"targetExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ParameterReference",
+									"parameter":
+									{
+										"name": "keyInstant"
+									}
+								}
+							}
+						},
+						"right":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "EveryTypeKeyProperty"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"name": "keyLocalDate"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "keyLocalDate"
+								}
+							}
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				},
+				{
+					"verb": "DELETE",
+					"serviceMultiplicity": "one",
+					"projection": null,
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.AndCriteria",
+						"left":
+						{
+							"__typename": "klass.model.meta.domain.AndCriteria",
+							"left":
+							{
+								"__typename": "klass.model.meta.domain.AndCriteria",
+								"left":
+								{
+									"__typename": "klass.model.meta.domain.AndCriteria",
+									"left":
+									{
+										"__typename": "klass.model.meta.domain.AndCriteria",
+										"left":
+										{
+											"__typename": "klass.model.meta.domain.AndCriteria",
+											"left":
+											{
+												"__typename": "klass.model.meta.domain.AndCriteria",
+												"left":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyString"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyString"
+														}
+													}
+												},
+												"right":
+												{
+													"__typename": "klass.model.meta.domain.OperatorCriteria",
+													"operator": "==",
+													"sourceExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+														"klass":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"associationEnds": [],
+														"dataTypeProperty":
+														{
+															"owningClassifier":
+															{
+																"name": "EveryTypeKeyProperty"
+															},
+															"name": "keyInteger"
+														}
+													},
+													"targetExpressionValue":
+													{
+														"__typename": "klass.model.meta.domain.ParameterReference",
+														"parameter":
+														{
+															"name": "keyInteger"
+														}
+													}
+												}
+											},
+											"right":
+											{
+												"__typename": "klass.model.meta.domain.OperatorCriteria",
+												"operator": "==",
+												"sourceExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+													"klass":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"associationEnds": [],
+													"dataTypeProperty":
+													{
+														"owningClassifier":
+														{
+															"name": "EveryTypeKeyProperty"
+														},
+														"name": "keyLong"
+													}
+												},
+												"targetExpressionValue":
+												{
+													"__typename": "klass.model.meta.domain.ParameterReference",
+													"parameter":
+													{
+														"name": "keyLong"
+													}
+												}
+											}
+										},
+										"right":
+										{
+											"__typename": "klass.model.meta.domain.OperatorCriteria",
+											"operator": "==",
+											"sourceExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+												"klass":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"associationEnds": [],
+												"dataTypeProperty":
+												{
+													"owningClassifier":
+													{
+														"name": "EveryTypeKeyProperty"
+													},
+													"name": "keyDouble"
+												}
+											},
+											"targetExpressionValue":
+											{
+												"__typename": "klass.model.meta.domain.ParameterReference",
+												"parameter":
+												{
+													"name": "keyDouble"
+												}
+											}
+										}
+									},
+									"right":
+									{
+										"__typename": "klass.model.meta.domain.OperatorCriteria",
+										"operator": "==",
+										"sourceExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+											"klass":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"name": "keyFloat"
+											}
+										},
+										"targetExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ParameterReference",
+											"parameter":
+											{
+												"name": "keyFloat"
+											}
+										}
+									}
+								},
+								"right":
+								{
+									"__typename": "klass.model.meta.domain.OperatorCriteria",
+									"operator": "==",
+									"sourceExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+										"klass":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"associationEnds": [],
+										"dataTypeProperty":
+										{
+											"owningClassifier":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"name": "keyBoolean"
+										}
+									},
+									"targetExpressionValue":
+									{
+										"__typename": "klass.model.meta.domain.ParameterReference",
+										"parameter":
+										{
+											"name": "keyBoolean"
+										}
+									}
+								}
+							},
+							"right":
+							{
+								"__typename": "klass.model.meta.domain.OperatorCriteria",
+								"operator": "==",
+								"sourceExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+									"klass":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "EveryTypeKeyProperty"
+										},
+										"name": "keyInstant"
+									}
+								},
+								"targetExpressionValue":
+								{
+									"__typename": "klass.model.meta.domain.ParameterReference",
+									"parameter":
+									{
+										"name": "keyInstant"
+									}
+								}
+							}
+						},
+						"right":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "EveryTypeKeyProperty"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "EveryTypeKeyProperty"
+									},
+									"name": "keyLocalDate"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "keyLocalDate"
+								}
+							}
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		}
+	]
+}

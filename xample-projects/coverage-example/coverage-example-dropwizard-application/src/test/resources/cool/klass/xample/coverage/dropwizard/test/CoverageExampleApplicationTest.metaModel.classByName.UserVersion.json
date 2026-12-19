@@ -1,0 +1,107 @@
+{
+	"name": "UserVersion",
+	"packageName": "cool.klass.xample.coverage",
+	"superInterfaces": [],
+	"classifierModifiers": [
+		{
+			"keyword": "systemTemporal"
+		}
+	],
+	"dataTypeProperties": [
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "userId",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "key"
+				},
+				{
+					"keyword": "userId"
+				}
+			],
+			"primitiveType": "String",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "number",
+			"optional": false,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "version"
+				}
+			],
+			"primitiveType": "Integer",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "system",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "system"
+				},
+				{
+					"keyword": "private"
+				}
+			],
+			"primitiveType": "TemporalRange",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "systemFrom",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "system"
+				},
+				{
+					"keyword": "from"
+				}
+			],
+			"primitiveType": "TemporalInstant",
+			"minValidation": null,
+			"maxValidation": null
+		},
+		{
+			"__typename": "klass.model.meta.domain.PrimitiveProperty",
+			"name": "systemTo",
+			"optional": true,
+			"minLengthValidation": null,
+			"maxLengthValidation": null,
+			"propertyModifiers": [
+				{
+					"keyword": "system"
+				},
+				{
+					"keyword": "to"
+				}
+			],
+			"primitiveType": "TemporalInstant",
+			"minValidation": null,
+			"maxValidation": null
+		}
+	],
+	"abstractClass": false,
+	"superClass": null,
+	"associationEnds": [
+		{
+			"name": "user"
+		}
+	],
+	"parameterizedProperties": []
+}
