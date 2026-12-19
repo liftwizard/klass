@@ -4,10 +4,3 @@ alter table SHARED_FOREIGN_KEY_CHILD add constraint SHARED_FOREIGN_KEY_CHILD_FK_
 references SHARED_FOREIGN_KEY_PARENT(
     id
 );
-
-alter table SHARED_FOREIGN_KEY_CHILD add constraint SHARED_FOREIGN_KEY_CHILD_FK_POSITIVELY_SCORED_PARENT foreign key (
-    parent_id
-)
-references SHARED_FOREIGN_KEY_PARENT(
-    id
-);

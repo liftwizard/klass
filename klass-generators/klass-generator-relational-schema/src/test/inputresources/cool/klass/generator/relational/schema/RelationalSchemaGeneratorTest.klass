@@ -76,7 +76,7 @@ association SharedForeignKeyParentHasChildren
     relationship this.id == SharedForeignKeyChild.parentId
 }
 
-// TODO: Generate one index and one foreign key constraint for the two association ends that share parentId.
+// Same column to the same key as SharedForeignKeyParentHasChildren, so the two association ends share one index and one foreign key constraint
 association SharedForeignKeyParentHasPositiveChildren
 {
     positivelyScoredParent: SharedForeignKeyParent[0..1];

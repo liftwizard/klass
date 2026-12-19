@@ -45,6 +45,9 @@ public final class ForeignKeyGenerator
 		ImmutableList<String> foreignKeyStrings = foreignKeys
 			.keyValuesView()
 			.reject(ForeignKeyGenerator::isSelfToOneOptional)
+			.toList()
+			// Association ends that match the same foreign key to the same key share one constraint, named after the first declared end.
+			.distinctBy(Pair::getTwo)
 			.collect((keyValuePair) -> getForeignKey(keyValuePair.getOne(), keyValuePair.getTwo(), ordinal))
 			.toImmutableList();
 		String result = foreignKeyStrings.makeString("");

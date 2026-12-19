@@ -16,13 +16,10 @@
 
 package cool.klass.generator.liquibase.schema;
 
-import java.util.Objects;
-
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 
 public final class IndexGenerator
@@ -39,27 +36,15 @@ public final class IndexGenerator
 		MutableOrderedMap<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>> foreignKeyConstraints =
 			klass.getForeignKeys();
 
-		MutableList<String> result = foreignKeyConstraints
+		// Association ends that share foreign key columns share one index, named after the first declared end.
+		return foreignKeyConstraints
 			.keyValuesView()
+			.toList()
+			.distinctBy((keyValuePair) -> keyValuePair.getTwo().keysView().toList())
 			.collect((keyValuePair) ->
 				getForeignKeyIndex(keyValuePair.getOne(), keyValuePair.getTwo(), klass, tableName, ordinal)
 			)
-			.reject(String::isEmpty)
-			.toList();
-
-		if (!Objects.equals(result, result.distinct()))
-		{
-			throw new AssertionError(
-				"Duplicate foreign key index detected for " +
-					tableName +
-					" in " +
-					klass.getName() +
-					". Indexes: " +
-					result
-			);
-		}
-
-		return result.makeString("");
+			.makeString("");
 	}
 
 	private static String getForeignKeyIndex(

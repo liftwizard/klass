@@ -49,6 +49,9 @@ public final class IdxGenerator
 			klass.getForeignKeys();
 		String foreignKeyIndexes = foreignKeyConstraints
 			.keyValuesView()
+			.toList()
+			// Association ends that share foreign key columns share one index, named after the first declared end.
+			.distinctBy((keyValuePair) -> keyValuePair.getTwo().keysView().toList())
 			.collect((keyValuePair) ->
 				getForeignKeyIndex(keyValuePair.getOne(), keyValuePair.getTwo(), klass, tableName)
 			)
