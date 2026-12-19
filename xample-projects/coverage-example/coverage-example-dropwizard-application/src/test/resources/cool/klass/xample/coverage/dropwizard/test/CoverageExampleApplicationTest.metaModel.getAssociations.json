@@ -3470,16 +3470,16 @@
 		}
 	},
 	{
-		"name": "ProjectionElementHasQualifyingClassifier",
+		"name": "ProjectionChildHasQualifyingClassifier",
 		"packageName": "klass.model.meta.domain",
 		"associationEnds": [
 			{
-				"name": "qualifiedProjectionElements",
+				"name": "qualifiedProjectionChildren",
 				"direction": "source",
 				"multiplicity": "0..*",
 				"resultType":
 				{
-					"name": "ProjectionElement"
+					"name": "ProjectionChild"
 				},
 				"associationEndModifiers": [],
 				"orderBys": []
@@ -3505,14 +3505,14 @@
 				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 				"klass":
 				{
-					"name": "ProjectionElement"
+					"name": "ProjectionChild"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"owningClassifier":
 					{
-						"name": "ProjectionElement"
+						"name": "ProjectionChild"
 					},
 					"name": "qualifyingClassifierName"
 				}

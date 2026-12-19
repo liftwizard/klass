@@ -2223,24 +2223,6 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "qualifyingClassifierName",
-						"optional": true,
-						"minLengthValidation": null,
-						"maxLengthValidation":
-						{
-							"number": 256
-						},
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
-						"primitiveType": "STRING",
-						"minValidation": null,
-						"maxValidation": null
-					},
-					{
-						"__typename": "PrimitiveProperty",
 						"name": "name",
 						"optional": false,
 						"minLengthValidation": null,
@@ -2325,6 +2307,39 @@
 			},
 			{
 				"__typename": "Klass",
+				"name": "ProjectionChild",
+				"packageName": "klass.model.meta.domain",
+				"superInterfaces": [],
+				"classifierModifiers": [],
+				"dataTypeProperties": [
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "qualifyingClassifierName",
+						"optional": true,
+						"minLengthValidation": null,
+						"maxLengthValidation":
+						{
+							"number": 256
+						},
+						"propertyModifiers": [
+							{
+								"keyword": "private"
+							}
+						],
+						"primitiveType": "STRING",
+						"minValidation": null,
+						"maxValidation": null
+					}
+				],
+				"abstractClass": true,
+				"superClass":
+				{
+					"name": "ProjectionElement"
+				},
+				"parameterizedProperties": []
+			},
+			{
+				"__typename": "Klass",
 				"name": "ProjectionWithAssociationEnd",
 				"packageName": "klass.model.meta.domain",
 				"superInterfaces": [],
@@ -2370,7 +2385,7 @@
 				"abstractClass": true,
 				"superClass":
 				{
-					"name": "ProjectionElement"
+					"name": "ProjectionChild"
 				},
 				"parameterizedProperties": []
 			},
@@ -2482,7 +2497,7 @@
 				"abstractClass": false,
 				"superClass":
 				{
-					"name": "ProjectionElement"
+					"name": "ProjectionChild"
 				},
 				"parameterizedProperties": []
 			},
@@ -4473,16 +4488,16 @@
 			},
 			{
 				"__typename": "Association",
-				"name": "ProjectionElementHasQualifyingClassifier",
+				"name": "ProjectionChildHasQualifyingClassifier",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "qualifiedProjectionElements",
+						"name": "qualifiedProjectionChildren",
 						"direction": "SOURCE",
 						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "ProjectionElement"
+							"name": "ProjectionChild"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []

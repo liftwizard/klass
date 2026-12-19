@@ -1979,7 +1979,7 @@
 					"id": 103,
 					"klass":
 					{
-						"name": "ProjectionElement"
+						"name": "ProjectionChild"
 					},
 					"associationEnds": [],
 					"dataTypeProperty":

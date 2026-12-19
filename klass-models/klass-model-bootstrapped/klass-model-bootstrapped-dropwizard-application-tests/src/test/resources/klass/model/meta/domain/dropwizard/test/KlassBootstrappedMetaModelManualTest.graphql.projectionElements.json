@@ -847,6 +847,22 @@
 				}
 			},
 			{
+				"__typename": "ProjectionProjectionReference",
+				"name": "children",
+				"parent":
+				{
+					"name": "ProjectionElementProjection"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "ProjectionElement"
+					},
+					"name": "children"
+				}
+			},
+			{
 				"__typename": "ProjectionReferenceProperty",
 				"name": "qualifyingClassifier",
 				"parent":
@@ -857,7 +873,7 @@
 				{
 					"owningClass":
 					{
-						"name": "ProjectionElement"
+						"name": "ProjectionChild"
 					},
 					"name": "qualifyingClassifier"
 				}
@@ -876,22 +892,6 @@
 						"name": "NamedElement"
 					},
 					"name": "name"
-				}
-			},
-			{
-				"__typename": "ProjectionProjectionReference",
-				"name": "children",
-				"parent":
-				{
-					"name": "ProjectionElementProjection"
-				},
-				"associationEnd":
-				{
-					"owningClass":
-					{
-						"name": "ProjectionElement"
-					},
-					"name": "children"
 				}
 			},
 			{

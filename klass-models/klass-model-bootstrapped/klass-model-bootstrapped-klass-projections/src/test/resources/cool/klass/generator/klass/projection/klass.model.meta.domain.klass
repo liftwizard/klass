@@ -432,6 +432,9 @@ projection ProjectionElementProjection on ProjectionElement
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     RootProjection.classifier: {
         NamedElement.name: "NamedElement name",
     },
@@ -455,6 +458,9 @@ projection RootProjectionProjection on RootProjection
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     classifier: {
         name: "NamedElement name",
     },
@@ -475,6 +481,9 @@ projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEn
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     associationEnd: {
         name: "NamedElement name",
     },
@@ -491,6 +500,9 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
     parent: {
         id: "ProjectionElement id",
     },
+    qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     associationEnd: {
         name: "NamedElement name",
     },
@@ -503,6 +515,9 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
     children: ProjectionElementProjection,
     parent: {
         id: "ProjectionElement id",
+    },
+    qualifyingClassifier: {
+        name: "NamedElement name",
     },
     associationEnd: {
         name: "NamedElement name",
@@ -520,6 +535,9 @@ projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
     children: ProjectionElementProjection,
     parent: {
         id: "ProjectionElement id",
+    },
+    qualifyingClassifier: {
+        name: "NamedElement name",
     },
     dataTypeProperty: {
         name: "NamedElement name",

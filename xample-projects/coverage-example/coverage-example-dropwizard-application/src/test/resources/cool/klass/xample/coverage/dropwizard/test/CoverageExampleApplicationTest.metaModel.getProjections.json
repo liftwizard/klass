@@ -10,6 +10,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -24,6 +25,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "prettyName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "EnumerationLiteral prettyName",
 					"dataTypeProperty":
 					{
@@ -52,6 +54,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -66,6 +69,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -80,6 +84,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "enumerationLiterals",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -111,6 +116,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -125,6 +131,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -139,6 +146,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "enumerationLiterals",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Enumeration"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -156,6 +167,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "superInterfaces",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Classifier"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -173,6 +188,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "classifierModifiers",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Classifier"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -190,6 +209,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "dataTypeProperties",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Classifier"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -207,6 +230,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "abstractClass",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"headerText": "Klass abstractClass",
 					"dataTypeProperty":
 					{
@@ -225,6 +252,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -236,6 +264,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -253,6 +285,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -264,6 +297,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -277,6 +314,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameterizedProperties",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -294,6 +335,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "associationEnds",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Association"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -311,6 +356,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "criteria",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Association"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -332,6 +381,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "ProjectionElement name",
 							"dataTypeProperty":
 							{
@@ -343,6 +393,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "NamedProjection"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -360,6 +414,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -371,6 +426,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "ServiceGroup"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -384,6 +443,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "urls",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "ServiceGroup"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -415,6 +478,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyword",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "ClassifierModifier keyword",
 					"dataTypeProperty":
 					{
@@ -443,6 +507,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "ordinal",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "ClassifierInterfaceMapping ordinal",
 					"dataTypeProperty":
 					{
@@ -461,6 +526,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -472,6 +538,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -499,6 +566,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -513,6 +581,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "multiplicity",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "ParameterizedProperty multiplicity",
 					"dataTypeProperty":
 					{
@@ -531,6 +600,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -542,6 +612,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -555,6 +626,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameterizedPropertyOrderings",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -576,6 +648,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -587,6 +660,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -614,6 +688,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "ordinal",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "ParameterizedPropertyOrdering orderingId",
 					"dataTypeProperty":
 					{
@@ -642,6 +717,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "ProjectionElement name",
 					"dataTypeProperty":
 					{
@@ -653,37 +729,10 @@
 					}
 				},
 				{
-					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"name": "qualifyingClassifier",
-					"children": [
-						{
-							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "name",
-							"children": [],
-							"headerText": "NamedElement name",
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "NamedElement"
-								},
-								"name": "name"
-							}
-						}
-					],
-					"associationEnd":
-					{
-						"owningClass":
-						{
-							"name": "ProjectionElement"
-						},
-						"name": "qualifyingClassifier"
-					}
-				},
-				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "children",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -699,12 +748,13 @@
 				},
 				{
 					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"name": "classifier",
+					"name": "qualifyingClassifier",
 					"children": [
 						{
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -716,6 +766,43 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "ProjectionChild"
+					},
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "ProjectionChild"
+						},
+						"name": "qualifyingClassifier"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "classifier",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "name",
+							"children": [],
+							"qualifyingClassifier": null,
+							"headerText": "NamedElement name",
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
+								"name": "name"
+							}
+						}
+					],
+					"qualifyingClassifier":
+					{
+						"name": "RootProjection"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -737,6 +824,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -748,6 +836,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -761,6 +850,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -772,6 +862,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "ProjectionWithAssociationEnd"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -789,6 +883,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -800,6 +895,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "ProjectionProjectionReference"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -813,6 +912,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "headerText",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "ProjectionDataTypeProperty"
+					},
 					"headerText": "ProjectionDataTypeProperty headerText",
 					"dataTypeProperty":
 					{
@@ -835,6 +938,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -846,6 +950,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -859,6 +964,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -870,6 +976,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "ProjectionDataTypeProperty"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -897,6 +1007,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -911,6 +1022,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -925,6 +1037,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "rootProjection",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -956,6 +1069,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -970,6 +1084,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -988,6 +1103,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -999,6 +1115,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1012,6 +1129,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "urls",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1043,6 +1161,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "url",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Url url",
 					"dataTypeProperty":
 					{
@@ -1057,6 +1176,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "ordinal",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Url ordinal",
 					"dataTypeProperty":
 					{
@@ -1071,6 +1191,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameters",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1088,6 +1209,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "services",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1119,6 +1241,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Parameter name",
 					"dataTypeProperty":
 					{
@@ -1133,6 +1256,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "multiplicity",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Parameter multiplicity",
 					"dataTypeProperty":
 					{
@@ -1151,6 +1275,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -1162,6 +1287,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "EnumerationParameter"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -1175,6 +1304,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "primitiveType",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "PrimitiveParameter"
+					},
 					"headerText": "PrimitiveParameter primitiveType",
 					"dataTypeProperty":
 					{
@@ -1203,6 +1336,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "type",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UrlParameter type",
 					"dataTypeProperty":
 					{
@@ -1217,6 +1351,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "ordinal",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UrlParameter ordinal",
 					"dataTypeProperty":
 					{
@@ -1231,6 +1366,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameter",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1262,6 +1398,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "verb",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Service verb",
 					"dataTypeProperty":
 					{
@@ -1276,6 +1413,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "ordinal",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Service ordinal",
 					"dataTypeProperty":
 					{
@@ -1290,6 +1428,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "serviceMultiplicity",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Service serviceMultiplicity",
 					"dataTypeProperty":
 					{
@@ -1308,6 +1447,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -1319,6 +1459,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1332,6 +1473,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "queryCriteria",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1349,6 +1491,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "authorizeCriteria",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1366,6 +1509,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "validateCriteria",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1383,6 +1527,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "conflictCriteria",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1400,6 +1545,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "orderBys",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1431,6 +1577,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "orderByDirection",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "ServiceOrderBy orderByDirection",
 					"dataTypeProperty":
 					{
@@ -1453,6 +1600,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -1464,6 +1612,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -1477,6 +1626,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 							"name": "associationEnds",
 							"children": [],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -1502,6 +1652,7 @@
 											"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 											"name": "name",
 											"children": [],
+											"qualifyingClassifier": null,
 											"headerText": "NamedElement name",
 											"dataTypeProperty":
 											{
@@ -1513,6 +1664,7 @@
 											}
 										}
 									],
+									"qualifyingClassifier": null,
 									"associationEnd":
 									{
 										"owningClass":
@@ -1526,6 +1678,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -1537,6 +1690,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -1547,6 +1701,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1574,6 +1729,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -1588,6 +1744,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -1602,6 +1759,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "superInterfaces",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1619,6 +1777,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "classifierModifiers",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1636,6 +1795,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "dataTypeProperties",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1667,6 +1827,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "number",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NumericPropertyValidation number",
 					"dataTypeProperty":
 					{
@@ -1695,6 +1856,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -1709,6 +1871,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optional",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "DataTypeProperty optional",
 					"dataTypeProperty":
 					{
@@ -1723,6 +1886,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "minLengthValidation",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1740,6 +1904,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "maxLengthValidation",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1761,6 +1926,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "keyword",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "PropertyModifier keyword",
 							"dataTypeProperty":
 							{
@@ -1772,6 +1938,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1785,6 +1952,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "primitiveType",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "PrimitiveProperty"
+					},
 					"headerText": "PrimitiveProperty primitiveType",
 					"dataTypeProperty":
 					{
@@ -1799,6 +1970,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "minValidation",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "PrimitiveProperty"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -1816,6 +1991,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "maxValidation",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "PrimitiveProperty"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -1837,6 +2016,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -1848,6 +2028,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "EnumerationProperty"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -1875,6 +2059,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -1889,6 +2074,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -1903,6 +2089,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "abstractClass",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "Klass abstractClass",
 					"dataTypeProperty":
 					{
@@ -1917,6 +2104,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "superInterfaces",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1934,6 +2122,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "classifierModifiers",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1951,6 +2140,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "dataTypeProperties",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -1972,6 +2162,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -1983,6 +2174,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2000,6 +2192,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2011,6 +2204,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2024,6 +2218,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameterizedProperties",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2055,6 +2250,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -2069,6 +2265,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -2083,6 +2280,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "superInterfaces",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2100,6 +2298,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "classifierModifiers",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2117,6 +2316,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "dataTypeProperties",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2134,6 +2334,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "abstractClass",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"headerText": "Klass abstractClass",
 					"dataTypeProperty":
 					{
@@ -2152,6 +2356,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2163,6 +2368,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2180,6 +2389,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2191,6 +2401,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2204,6 +2418,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "parameterizedProperties",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "Klass"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2239,6 +2457,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2250,6 +2469,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2263,6 +2483,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "associationEnds",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2288,6 +2509,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -2299,6 +2521,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -2312,6 +2535,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2323,6 +2547,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2350,6 +2575,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyword",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AssociationEndModifier keyword",
 					"dataTypeProperty":
 					{
@@ -2378,6 +2604,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "orderByDirection",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AssociationEndOrderBy orderByDirection",
 					"dataTypeProperty":
 					{
@@ -2392,6 +2619,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "ordinal",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AssociationEndOrderBy ordinal",
 					"dataTypeProperty":
 					{
@@ -2414,6 +2642,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -2425,6 +2654,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -2438,6 +2668,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 							"name": "associationEnds",
 							"children": [],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -2463,6 +2694,7 @@
 											"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 											"name": "name",
 											"children": [],
+											"qualifyingClassifier": null,
 											"headerText": "NamedElement name",
 											"dataTypeProperty":
 											{
@@ -2474,6 +2706,7 @@
 											}
 										}
 									],
+									"qualifyingClassifier": null,
 									"associationEnd":
 									{
 										"owningClass":
@@ -2487,6 +2720,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -2498,6 +2732,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -2508,6 +2743,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2535,6 +2771,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -2549,6 +2786,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "direction",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AssociationEnd direction",
 					"dataTypeProperty":
 					{
@@ -2563,6 +2801,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "multiplicity",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AssociationEnd multiplicity",
 					"dataTypeProperty":
 					{
@@ -2581,6 +2820,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2592,6 +2832,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2605,6 +2846,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "associationEndModifiers",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2622,6 +2864,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "orderBys",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2661,6 +2904,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -2672,6 +2916,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -2685,6 +2930,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2696,6 +2942,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -2723,6 +2970,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "BooleanLiteral"
+					},
 					"headerText": "BooleanLiteral value",
 					"dataTypeProperty":
 					{
@@ -2737,6 +2988,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "IntegerLiteral"
+					},
 					"headerText": "IntegerLiteral value",
 					"dataTypeProperty":
 					{
@@ -2751,6 +3006,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "FloatingPointLiteral"
+					},
 					"headerText": "FloatingPointLiteral value",
 					"dataTypeProperty":
 					{
@@ -2765,6 +3024,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "StringLiteral"
+					},
 					"headerText": "StringLiteral value",
 					"dataTypeProperty":
 					{
@@ -2783,6 +3046,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "Parameter name",
 							"dataTypeProperty":
 							{
@@ -2794,6 +3058,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "ParameterReference"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2811,6 +3079,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2822,6 +3091,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "MemberReferencePath"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2835,6 +3108,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "associationEnds",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "MemberReferencePath"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2860,6 +3137,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "name",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
@@ -2871,6 +3149,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -2884,6 +3163,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
@@ -2895,6 +3175,10 @@
 							}
 						}
 					],
+					"qualifyingClassifier":
+					{
+						"name": "MemberReferencePath"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2922,6 +3206,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "left",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "BinaryCriteria"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2939,6 +3227,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "right",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "BinaryCriteria"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2956,6 +3248,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "operator",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "OperatorCriteria"
+					},
 					"headerText": "OperatorCriteria operator",
 					"dataTypeProperty":
 					{
@@ -2970,6 +3266,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "sourceExpressionValue",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "OperatorCriteria"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -2987,6 +3287,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targetExpressionValue",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "OperatorCriteria"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -3004,6 +3308,10 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "memberReferencePath",
 					"children": [],
+					"qualifyingClassifier":
+					{
+						"name": "EdgePointCriteria"
+					},
 					"associationEnd":
 					{
 						"owningClass":
@@ -3035,6 +3343,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
@@ -3049,6 +3358,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "packageName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
@@ -3063,6 +3373,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "associationEnds",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3080,6 +3391,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "criteria",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3111,6 +3423,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "userId",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User id",
 					"dataTypeProperty":
 					{
@@ -3125,6 +3438,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "firstName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User first name",
 					"dataTypeProperty":
 					{
@@ -3139,6 +3453,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "lastName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User last name",
 					"dataTypeProperty":
 					{
@@ -3153,6 +3468,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "email",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User email",
 					"dataTypeProperty":
 					{
@@ -3181,6 +3497,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "userId",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User userId",
 					"dataTypeProperty":
 					{
@@ -3195,6 +3512,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User systemFrom",
 					"dataTypeProperty":
 					{
@@ -3209,6 +3527,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User systemTo",
 					"dataTypeProperty":
 					{
@@ -3223,6 +3542,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "firstName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User firstName",
 					"dataTypeProperty":
 					{
@@ -3237,6 +3557,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "lastName",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User lastName",
 					"dataTypeProperty":
 					{
@@ -3251,6 +3572,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "email",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "User email",
 					"dataTypeProperty":
 					{
@@ -3279,6 +3601,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemFrom",
 					"dataTypeProperty":
 					{
@@ -3293,6 +3616,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemTo",
 					"dataTypeProperty":
 					{
@@ -3307,6 +3631,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "createdOn",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "createdOn",
 					"dataTypeProperty":
 					{
@@ -3321,6 +3646,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "number",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "number",
 					"dataTypeProperty":
 					{
@@ -3335,6 +3661,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "createdBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3352,6 +3679,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "lastUpdatedBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3383,6 +3711,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "propertiesRequiredId",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "propertiesRequiredId",
 					"dataTypeProperty":
 					{
@@ -3397,6 +3726,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemFrom",
 					"dataTypeProperty":
 					{
@@ -3411,6 +3741,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemTo",
 					"dataTypeProperty":
 					{
@@ -3425,6 +3756,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "createdOn",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "createdOn",
 					"dataTypeProperty":
 					{
@@ -3439,6 +3771,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredString",
 					"dataTypeProperty":
 					{
@@ -3453,6 +3786,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredInteger",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredInteger",
 					"dataTypeProperty":
 					{
@@ -3467,6 +3801,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredLong",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredLong",
 					"dataTypeProperty":
 					{
@@ -3481,6 +3816,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredDouble",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredDouble",
 					"dataTypeProperty":
 					{
@@ -3495,6 +3831,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredFloat",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredFloat",
 					"dataTypeProperty":
 					{
@@ -3509,6 +3846,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredBoolean",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredBoolean",
 					"dataTypeProperty":
 					{
@@ -3523,6 +3861,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredInstant",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredInstant",
 					"dataTypeProperty":
 					{
@@ -3537,6 +3876,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredLocalDate",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredLocalDate",
 					"dataTypeProperty":
 					{
@@ -3551,6 +3891,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "requiredDerived",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "requiredDerived",
 					"dataTypeProperty":
 					{
@@ -3565,6 +3906,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "version",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3582,6 +3924,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "createdBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3599,6 +3942,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "lastUpdatedBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3630,6 +3974,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemFrom",
 					"dataTypeProperty":
 					{
@@ -3644,6 +3989,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemTo",
 					"dataTypeProperty":
 					{
@@ -3658,6 +4004,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "createdOn",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "createdOn",
 					"dataTypeProperty":
 					{
@@ -3672,6 +4019,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "number",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "number",
 					"dataTypeProperty":
 					{
@@ -3686,6 +4034,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "createdBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3703,6 +4052,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "lastUpdatedBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3734,6 +4084,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "propertiesOptionalId",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "propertiesOptionalId",
 					"dataTypeProperty":
 					{
@@ -3748,6 +4099,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "createdOn",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "createdOn",
 					"dataTypeProperty":
 					{
@@ -3762,6 +4114,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalString",
 					"dataTypeProperty":
 					{
@@ -3790,6 +4143,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "propertiesOptionalId",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "propertiesOptionalId",
 					"dataTypeProperty":
 					{
@@ -3804,6 +4158,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemFrom",
 					"dataTypeProperty":
 					{
@@ -3818,6 +4173,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "systemTo",
 					"dataTypeProperty":
 					{
@@ -3832,6 +4188,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "createdOn",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "createdOn",
 					"dataTypeProperty":
 					{
@@ -3846,6 +4203,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalString",
 					"dataTypeProperty":
 					{
@@ -3860,6 +4218,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalInteger",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalInteger",
 					"dataTypeProperty":
 					{
@@ -3874,6 +4233,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalLong",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalLong",
 					"dataTypeProperty":
 					{
@@ -3888,6 +4248,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalDouble",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalDouble",
 					"dataTypeProperty":
 					{
@@ -3902,6 +4263,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalFloat",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalFloat",
 					"dataTypeProperty":
 					{
@@ -3916,6 +4278,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalBoolean",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalBoolean",
 					"dataTypeProperty":
 					{
@@ -3930,6 +4293,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalInstant",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalInstant",
 					"dataTypeProperty":
 					{
@@ -3944,6 +4308,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalLocalDate",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalLocalDate",
 					"dataTypeProperty":
 					{
@@ -3958,6 +4323,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "optionalDerived",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "optionalDerived",
 					"dataTypeProperty":
 					{
@@ -3972,6 +4338,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "version",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -3989,6 +4356,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "createdBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4006,6 +4374,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "lastUpdatedBy",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4037,6 +4406,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyString",
 					"dataTypeProperty":
 					{
@@ -4051,6 +4421,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyInteger",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyInteger",
 					"dataTypeProperty":
 					{
@@ -4065,6 +4436,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyLong",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyLong",
 					"dataTypeProperty":
 					{
@@ -4079,6 +4451,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyDouble",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyDouble",
 					"dataTypeProperty":
 					{
@@ -4093,6 +4466,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyFloat",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyFloat",
 					"dataTypeProperty":
 					{
@@ -4107,6 +4481,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyBoolean",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyBoolean",
 					"dataTypeProperty":
 					{
@@ -4121,6 +4496,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyInstant",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyInstant",
 					"dataTypeProperty":
 					{
@@ -4135,6 +4511,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "keyLocalDate",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "keyLocalDate",
 					"dataTypeProperty":
 					{
@@ -4153,6 +4530,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "id",
 							"dataTypeProperty":
 							{
@@ -4167,6 +4545,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyString",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyString",
 							"dataTypeProperty":
 							{
@@ -4181,6 +4560,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyInteger",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyInteger",
 							"dataTypeProperty":
 							{
@@ -4195,6 +4575,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyLong",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyLong",
 							"dataTypeProperty":
 							{
@@ -4209,6 +4590,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyDouble",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyDouble",
 							"dataTypeProperty":
 							{
@@ -4223,6 +4605,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyFloat",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyFloat",
 							"dataTypeProperty":
 							{
@@ -4237,6 +4620,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyBoolean",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyBoolean",
 							"dataTypeProperty":
 							{
@@ -4251,6 +4635,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyInstant",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyInstant",
 							"dataTypeProperty":
 							{
@@ -4265,6 +4650,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "foreignKeyLocalDate",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "foreignKeyLocalDate",
 							"dataTypeProperty":
 							{
@@ -4279,6 +4665,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "data",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "data",
 							"dataTypeProperty":
 							{
@@ -4290,6 +4677,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4307,6 +4695,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "number",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "number",
 							"dataTypeProperty":
 							{
@@ -4318,6 +4707,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4345,6 +4735,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "FinalProperties id",
 					"dataTypeProperty":
 					{
@@ -4359,6 +4750,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "data",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "FinalProperties data",
 					"dataTypeProperty":
 					{
@@ -4387,6 +4779,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalOneToManySource key",
 					"dataTypeProperty":
 					{
@@ -4401,6 +4794,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalOneToManySource value",
 					"dataTypeProperty":
 					{
@@ -4419,6 +4813,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedNaturalOneToManyTarget key",
 							"dataTypeProperty":
 							{
@@ -4433,6 +4828,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedNaturalOneToManyTarget value",
 							"dataTypeProperty":
 							{
@@ -4444,6 +4840,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4471,6 +4868,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalOneToOneTarget key",
 					"dataTypeProperty":
 					{
@@ -4485,6 +4883,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalOneToOneTarget value",
 					"dataTypeProperty":
 					{
@@ -4513,6 +4912,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalOneToOneSource key",
 					"dataTypeProperty":
 					{
@@ -4527,6 +4927,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalOneToOneSource value",
 					"dataTypeProperty":
 					{
@@ -4541,6 +4942,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4572,6 +4974,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToManyNode key",
 					"dataTypeProperty":
 					{
@@ -4586,6 +4989,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -4600,6 +5004,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targets",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4631,6 +5036,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToManyNode key",
 					"dataTypeProperty":
 					{
@@ -4645,6 +5051,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -4659,6 +5066,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targets",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4680,6 +5088,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedNaturalSelfOneToManyNode key",
 							"dataTypeProperty":
 							{
@@ -4691,6 +5100,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4718,6 +5128,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToOneNode key",
 					"dataTypeProperty":
 					{
@@ -4732,6 +5143,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToOneNode value",
 					"dataTypeProperty":
 					{
@@ -4746,6 +5158,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4777,6 +5190,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToOneNode key",
 					"dataTypeProperty":
 					{
@@ -4791,6 +5205,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedNaturalSelfOneToOneNode value",
 					"dataTypeProperty":
 					{
@@ -4805,6 +5220,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4826,6 +5242,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedNaturalSelfOneToOneNode key",
 							"dataTypeProperty":
 							{
@@ -4837,6 +5254,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4864,6 +5282,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticOneToManyTarget id",
 					"dataTypeProperty":
 					{
@@ -4878,6 +5297,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticOneToManyTarget value",
 					"dataTypeProperty":
 					{
@@ -4906,6 +5326,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticOneToManySource id",
 					"dataTypeProperty":
 					{
@@ -4920,6 +5341,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticOneToManySource value",
 					"dataTypeProperty":
 					{
@@ -4934,6 +5356,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targets",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -4965,6 +5388,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticOneToOneSource id",
 					"dataTypeProperty":
 					{
@@ -4979,6 +5403,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticOneToOneSource value",
 					"dataTypeProperty":
 					{
@@ -4997,6 +5422,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedSyntheticOneToOneTarget id",
 							"dataTypeProperty":
 							{
@@ -5011,6 +5437,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedSyntheticOneToOneTarget value",
 							"dataTypeProperty":
 							{
@@ -5022,6 +5449,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5049,6 +5477,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToManyNode id",
 					"dataTypeProperty":
 					{
@@ -5063,6 +5492,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -5077,6 +5507,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targets",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5108,6 +5539,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToManyNode id",
 					"dataTypeProperty":
 					{
@@ -5122,6 +5554,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -5136,6 +5569,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targets",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5157,6 +5591,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedSyntheticSelfOneToManyNode id",
 							"dataTypeProperty":
 							{
@@ -5168,6 +5603,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5195,6 +5631,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToOneNode id",
 					"dataTypeProperty":
 					{
@@ -5209,6 +5646,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToOneNode value",
 					"dataTypeProperty":
 					{
@@ -5223,6 +5661,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5254,6 +5693,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToOneNode id",
 					"dataTypeProperty":
 					{
@@ -5268,6 +5708,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "OwnedSyntheticSelfOneToOneNode value",
 					"dataTypeProperty":
 					{
@@ -5282,6 +5723,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5303,6 +5745,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OwnedSyntheticSelfOneToOneNode id",
 							"dataTypeProperty":
 							{
@@ -5314,6 +5757,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5341,6 +5785,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "number",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "number",
 					"dataTypeProperty":
 					{
@@ -5369,6 +5814,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "value",
 					"dataTypeProperty":
 					{
@@ -5397,6 +5843,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "value",
 					"dataTypeProperty":
 					{
@@ -5425,6 +5872,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "name",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "name",
 					"dataTypeProperty":
 					{
@@ -5439,6 +5887,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "value",
 					"dataTypeProperty":
 					{
@@ -5453,6 +5902,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "grandchild",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5484,6 +5934,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "key",
 					"dataTypeProperty":
 					{
@@ -5498,6 +5949,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "value",
 					"dataTypeProperty":
 					{
@@ -5512,6 +5964,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "version",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5529,6 +5982,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "detail",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5546,6 +6000,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "items",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5577,6 +6032,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalManyToOneSource key",
 					"dataTypeProperty":
 					{
@@ -5591,6 +6047,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalManyToOneSource systemFrom",
 					"dataTypeProperty":
 					{
@@ -5605,6 +6062,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalManyToOneSource systemTo",
 					"dataTypeProperty":
 					{
@@ -5619,6 +6077,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalManyToOneSource value",
 					"dataTypeProperty":
 					{
@@ -5637,6 +6096,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalUnownedNaturalManyToOneTarget key",
 							"dataTypeProperty":
 							{
@@ -5648,6 +6108,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5675,6 +6136,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalOptionalManyToOneSource key",
 					"dataTypeProperty":
 					{
@@ -5689,6 +6151,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalOptionalManyToOneSource systemFrom",
 					"dataTypeProperty":
 					{
@@ -5703,6 +6166,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalOptionalManyToOneSource systemTo",
 					"dataTypeProperty":
 					{
@@ -5717,6 +6181,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalOptionalManyToOneSource value",
 					"dataTypeProperty":
 					{
@@ -5735,6 +6200,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalUnownedNaturalOptionalManyToOneTarget key",
 							"dataTypeProperty":
 							{
@@ -5746,6 +6212,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5773,6 +6240,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalSourceUnownedNaturalManyToOneSource key",
 					"dataTypeProperty":
 					{
@@ -5787,6 +6255,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalSourceUnownedNaturalManyToOneSource systemFrom",
 					"dataTypeProperty":
 					{
@@ -5801,6 +6270,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalSourceUnownedNaturalManyToOneSource systemTo",
 					"dataTypeProperty":
 					{
@@ -5815,6 +6285,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalSourceUnownedNaturalManyToOneSource value",
 					"dataTypeProperty":
 					{
@@ -5833,6 +6304,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalSourceUnownedNaturalManyToOneTarget key",
 							"dataTypeProperty":
 							{
@@ -5844,6 +6316,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5871,6 +6344,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalTargetUnownedNaturalManyToOneSource key",
 					"dataTypeProperty":
 					{
@@ -5885,6 +6359,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalTargetUnownedNaturalManyToOneSource value",
 					"dataTypeProperty":
 					{
@@ -5903,6 +6378,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalTargetUnownedNaturalManyToOneTarget key",
 							"dataTypeProperty":
 							{
@@ -5914,6 +6390,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -5941,6 +6418,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode id",
 					"dataTypeProperty":
 					{
@@ -5955,6 +6433,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode systemFrom",
 					"dataTypeProperty":
 					{
@@ -5969,6 +6448,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode systemTo",
 					"dataTypeProperty":
 					{
@@ -5983,6 +6463,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -5997,6 +6478,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targets",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6028,6 +6510,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode id",
 					"dataTypeProperty":
 					{
@@ -6042,6 +6525,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode systemFrom",
 					"dataTypeProperty":
 					{
@@ -6056,6 +6540,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode systemTo",
 					"dataTypeProperty":
 					{
@@ -6070,6 +6555,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedSyntheticSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -6084,6 +6570,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "targets",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6105,6 +6592,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalOwnedSyntheticSelfOneToManyNode id",
 							"dataTypeProperty":
 							{
@@ -6116,6 +6604,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6143,6 +6632,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalSelfOneToManyNode key",
 					"dataTypeProperty":
 					{
@@ -6157,6 +6647,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalSelfOneToManyNode systemFrom",
 					"dataTypeProperty":
 					{
@@ -6171,6 +6662,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalSelfOneToManyNode systemTo",
 					"dataTypeProperty":
 					{
@@ -6185,6 +6677,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedNaturalSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -6203,6 +6696,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalUnownedNaturalSelfOneToManyNode key",
 							"dataTypeProperty":
 							{
@@ -6214,6 +6708,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6231,6 +6726,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalUnownedNaturalSelfOneToManyNode key",
 							"dataTypeProperty":
 							{
@@ -6242,6 +6738,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6269,6 +6766,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode key",
 					"dataTypeProperty":
 					{
@@ -6283,6 +6781,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode systemFrom",
 					"dataTypeProperty":
 					{
@@ -6297,6 +6796,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode systemTo",
 					"dataTypeProperty":
 					{
@@ -6311,6 +6811,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode value",
 					"dataTypeProperty":
 					{
@@ -6325,6 +6826,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6356,6 +6858,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode key",
 					"dataTypeProperty":
 					{
@@ -6370,6 +6873,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode systemFrom",
 					"dataTypeProperty":
 					{
@@ -6384,6 +6888,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode systemTo",
 					"dataTypeProperty":
 					{
@@ -6398,6 +6903,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalOwnedNaturalSelfOneToOneNode value",
 					"dataTypeProperty":
 					{
@@ -6412,6 +6918,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6433,6 +6940,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalOwnedNaturalSelfOneToOneNode key",
 							"dataTypeProperty":
 							{
@@ -6444,6 +6952,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6471,6 +6980,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedSyntheticSelfOneToManyNode id",
 					"dataTypeProperty":
 					{
@@ -6485,6 +6995,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemFrom",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedSyntheticSelfOneToManyNode systemFrom",
 					"dataTypeProperty":
 					{
@@ -6499,6 +7010,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "systemTo",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedSyntheticSelfOneToManyNode systemTo",
 					"dataTypeProperty":
 					{
@@ -6513,6 +7025,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "TemporalUnownedSyntheticSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -6531,6 +7044,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalUnownedSyntheticSelfOneToManyNode id",
 							"dataTypeProperty":
 							{
@@ -6542,6 +7056,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6559,6 +7074,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "TemporalUnownedSyntheticSelfOneToManyNode id",
 							"dataTypeProperty":
 							{
@@ -6570,6 +7086,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6597,6 +7114,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "CompositeKeyReferenceSource key",
 					"dataTypeProperty":
 					{
@@ -6611,6 +7129,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "CompositeKeyReferenceSource value",
 					"dataTypeProperty":
 					{
@@ -6629,6 +7148,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "name",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "CompositeKeyReferenceTarget name",
 							"dataTypeProperty":
 							{
@@ -6643,6 +7163,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "CompositeKeyReferenceTarget value",
 							"dataTypeProperty":
 							{
@@ -6654,6 +7175,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6681,6 +7203,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "FinalReferenceKeySource key",
 					"dataTypeProperty":
 					{
@@ -6695,6 +7218,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "FinalReferenceKeySource value",
 					"dataTypeProperty":
 					{
@@ -6713,6 +7237,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "FinalReferenceKeyTarget value",
 							"dataTypeProperty":
 							{
@@ -6731,6 +7256,7 @@
 									"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 									"name": "key",
 									"children": [],
+									"qualifyingClassifier": null,
 									"headerText": "FinalReferenceKeyCategory key",
 									"dataTypeProperty":
 									{
@@ -6742,6 +7268,7 @@
 									}
 								}
 							],
+							"qualifyingClassifier": null,
 							"associationEnd":
 							{
 								"owningClass":
@@ -6752,6 +7279,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6779,6 +7307,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalManyToOneSource key",
 					"dataTypeProperty":
 					{
@@ -6793,6 +7322,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalManyToOneSource value",
 					"dataTypeProperty":
 					{
@@ -6811,6 +7341,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedNaturalManyToOneTarget key",
 							"dataTypeProperty":
 							{
@@ -6822,6 +7353,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6849,6 +7381,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOptionalManyToOneSource key",
 					"dataTypeProperty":
 					{
@@ -6863,6 +7396,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOptionalManyToOneSource value",
 					"dataTypeProperty":
 					{
@@ -6881,6 +7415,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedNaturalOptionalManyToOneTarget key",
 							"dataTypeProperty":
 							{
@@ -6895,6 +7430,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedNaturalOptionalManyToOneTarget value",
 							"dataTypeProperty":
 							{
@@ -6906,6 +7442,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -6933,6 +7470,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOneToManySource key",
 					"dataTypeProperty":
 					{
@@ -6947,6 +7485,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOneToManySource value",
 					"dataTypeProperty":
 					{
@@ -6965,6 +7504,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedNaturalOneToManyTarget key",
 							"dataTypeProperty":
 							{
@@ -6976,6 +7516,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7003,6 +7544,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOneToOneTarget key",
 					"dataTypeProperty":
 					{
@@ -7017,6 +7559,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOneToOneTarget value",
 					"dataTypeProperty":
 					{
@@ -7045,6 +7588,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOneToOneSource key",
 					"dataTypeProperty":
 					{
@@ -7059,6 +7603,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalOneToOneSource value",
 					"dataTypeProperty":
 					{
@@ -7073,6 +7618,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7104,6 +7650,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalSelfOneToManyNode key",
 					"dataTypeProperty":
 					{
@@ -7118,6 +7665,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedNaturalSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -7136,6 +7684,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedNaturalSelfOneToManyNode key",
 							"dataTypeProperty":
 							{
@@ -7147,6 +7696,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7164,6 +7714,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedNaturalSelfOneToManyNode key",
 							"dataTypeProperty":
 							{
@@ -7175,6 +7726,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7202,6 +7754,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOneToManySource id",
 					"dataTypeProperty":
 					{
@@ -7216,6 +7769,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOneToManySource value",
 					"dataTypeProperty":
 					{
@@ -7234,6 +7788,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedSyntheticOneToManyTarget id",
 							"dataTypeProperty":
 							{
@@ -7245,6 +7800,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7272,6 +7828,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOneToOneTarget id",
 					"dataTypeProperty":
 					{
@@ -7286,6 +7843,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOneToOneTarget value",
 					"dataTypeProperty":
 					{
@@ -7314,6 +7872,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOneToOneSource id",
 					"dataTypeProperty":
 					{
@@ -7328,6 +7887,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOneToOneSource value",
 					"dataTypeProperty":
 					{
@@ -7342,6 +7902,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "target",
 					"children": [],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7373,6 +7934,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOptionalOneToOneSource id",
 					"dataTypeProperty":
 					{
@@ -7387,6 +7949,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticOptionalOneToOneSource value",
 					"dataTypeProperty":
 					{
@@ -7405,6 +7968,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedSyntheticOptionalOneToOneTarget id",
 							"dataTypeProperty":
 							{
@@ -7416,6 +7980,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7443,6 +8008,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticSelfOneToManyNode id",
 					"dataTypeProperty":
 					{
@@ -7457,6 +8023,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "UnownedSyntheticSelfOneToManyNode value",
 					"dataTypeProperty":
 					{
@@ -7475,6 +8042,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedSyntheticSelfOneToManyNode id",
 							"dataTypeProperty":
 							{
@@ -7486,6 +8054,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7503,6 +8072,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "UnownedSyntheticSelfOneToManyNode id",
 							"dataTypeProperty":
 							{
@@ -7514,6 +8084,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7541,6 +8112,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "FilteredSource key",
 					"dataTypeProperty":
 					{
@@ -7555,6 +8127,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "FilteredSource value",
 					"dataTypeProperty":
 					{
@@ -7573,6 +8146,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OrFilteredTarget key",
 							"dataTypeProperty":
 							{
@@ -7587,6 +8161,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "status",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "OrFilteredTarget status",
 							"dataTypeProperty":
 							{
@@ -7598,6 +8173,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7615,6 +8191,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "key",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "EdgePointFilteredTarget key",
 							"dataTypeProperty":
 							{
@@ -7629,6 +8206,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "EdgePointFilteredTarget value",
 							"dataTypeProperty":
 							{
@@ -7643,6 +8221,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "systemFrom",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "EdgePointFilteredTarget systemFrom",
 							"dataTypeProperty":
 							{
@@ -7657,6 +8236,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "systemTo",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "EdgePointFilteredTarget systemTo",
 							"dataTypeProperty":
 							{
@@ -7668,6 +8248,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7695,6 +8276,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "SharedForeignKeyTwoClassesSource id",
 					"dataTypeProperty":
 					{
@@ -7709,6 +8291,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "targetId",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "SharedForeignKeyTwoClassesSource targetId",
 					"dataTypeProperty":
 					{
@@ -7723,6 +8306,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "SharedForeignKeyTwoClassesSource value",
 					"dataTypeProperty":
 					{
@@ -7741,6 +8325,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeyTarget id",
 							"dataTypeProperty":
 							{
@@ -7755,6 +8340,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeyTarget value",
 							"dataTypeProperty":
 							{
@@ -7766,6 +8352,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7783,6 +8370,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeyOtherTarget id",
 							"dataTypeProperty":
 							{
@@ -7797,6 +8385,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeyOtherTarget value",
 							"dataTypeProperty":
 							{
@@ -7808,6 +8397,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7835,6 +8425,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "SharedForeignKeySelfAndOther id",
 					"dataTypeProperty":
 					{
@@ -7849,6 +8440,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "SharedForeignKeySelfAndOther value",
 					"dataTypeProperty":
 					{
@@ -7867,6 +8459,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeySelfAndOther id",
 							"dataTypeProperty":
 							{
@@ -7881,6 +8474,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeySelfAndOther value",
 							"dataTypeProperty":
 							{
@@ -7892,6 +8486,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7909,6 +8504,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeySelfAndOther id",
 							"dataTypeProperty":
 							{
@@ -7923,6 +8519,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeySelfAndOther value",
 							"dataTypeProperty":
 							{
@@ -7934,6 +8531,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -7951,6 +8549,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "id",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeyTarget id",
 							"dataTypeProperty":
 							{
@@ -7965,6 +8564,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "value",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedForeignKeyTarget value",
 							"dataTypeProperty":
 							{
@@ -7976,6 +8576,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -8003,6 +8604,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "id",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "SharedKeySource id",
 					"dataTypeProperty":
 					{
@@ -8017,6 +8619,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "value",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "SharedKeySource value",
 					"dataTypeProperty":
 					{
@@ -8035,6 +8638,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "detail",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedKeySourceDetail detail",
 							"dataTypeProperty":
 							{
@@ -8046,6 +8650,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -8063,6 +8668,7 @@
 							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 							"name": "moreDetail",
 							"children": [],
+							"qualifyingClassifier": null,
 							"headerText": "SharedKeySourceMoreDetail moreDetail",
 							"dataTypeProperty":
 							{
@@ -8074,6 +8680,7 @@
 							}
 						}
 					],
+					"qualifyingClassifier": null,
 					"associationEnd":
 					{
 						"owningClass":
@@ -8101,6 +8708,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AbstractInheritedProperties key",
 					"dataTypeProperty":
 					{
@@ -8115,6 +8723,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "inheritedRequiredString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AbstractInheritedProperties inheritedRequiredString",
 					"dataTypeProperty":
 					{
@@ -8129,6 +8738,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "inheritedOptionalString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "AbstractInheritedProperties inheritedOptionalString",
 					"dataTypeProperty":
 					{
@@ -8157,6 +8767,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "key",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "InheritedPropertiesFirstSubclass key",
 					"dataTypeProperty":
 					{
@@ -8171,6 +8782,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "inheritedRequiredString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "InheritedPropertiesFirstSubclass inheritedRequiredString",
 					"dataTypeProperty":
 					{
@@ -8185,6 +8797,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "inheritedOptionalString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "InheritedPropertiesFirstSubclass inheritedOptionalString",
 					"dataTypeProperty":
 					{
@@ -8199,6 +8812,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "firstRequiredString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "InheritedPropertiesFirstSubclass firstRequiredString",
 					"dataTypeProperty":
 					{
@@ -8213,6 +8827,7 @@
 					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 					"name": "firstOptionalString",
 					"children": [],
+					"qualifyingClassifier": null,
 					"headerText": "InheritedPropertiesFirstSubclass firstOptionalString",
 					"dataTypeProperty":
 					{

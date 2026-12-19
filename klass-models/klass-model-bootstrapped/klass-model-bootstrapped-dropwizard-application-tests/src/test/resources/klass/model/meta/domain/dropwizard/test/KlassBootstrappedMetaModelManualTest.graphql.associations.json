@@ -1453,16 +1453,16 @@
 				}
 			},
 			{
-				"name": "ProjectionElementHasQualifyingClassifier",
+				"name": "ProjectionChildHasQualifyingClassifier",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "qualifiedProjectionElements",
+						"name": "qualifiedProjectionChildren",
 						"direction": "SOURCE",
 						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "ProjectionElement"
+							"name": "ProjectionChild"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []

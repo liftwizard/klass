@@ -135,7 +135,7 @@
 				"name": "dataTypeProperties"
 			},
 			{
-				"name": "qualifiedProjectionElements"
+				"name": "qualifiedProjectionChildren"
 			},
 			{
 				"name": "projections"
@@ -2181,24 +2181,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "qualifyingClassifierName",
-				"optional": true,
-				"minLengthValidation": null,
-				"maxLengthValidation":
-				{
-					"number": 256
-				},
-				"propertyModifiers": [
-					{
-						"keyword": "private"
-					}
-				],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"name": "name",
 				"optional": false,
 				"minLengthValidation": null,
@@ -2220,9 +2202,6 @@
 			},
 			{
 				"name": "children"
-			},
-			{
-				"name": "qualifyingClassifier"
 			}
 		],
 		"parameterizedProperties": []
@@ -2310,6 +2289,43 @@
 		"parameterizedProperties": []
 	},
 	{
+		"name": "ProjectionChild",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "qualifyingClassifierName",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation":
+				{
+					"number": 256
+				},
+				"propertyModifiers": [
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": true,
+		"superClass":
+		{
+			"name": "ProjectionElement"
+		},
+		"associationEnds": [
+			{
+				"name": "qualifyingClassifier"
+			}
+		],
+		"parameterizedProperties": []
+	},
+	{
 		"name": "ProjectionWithAssociationEnd",
 		"packageName": "klass.model.meta.domain",
 		"superInterfaces": [],
@@ -2355,7 +2371,7 @@
 		"abstractClass": true,
 		"superClass":
 		{
-			"name": "ProjectionElement"
+			"name": "ProjectionChild"
 		},
 		"associationEnds": [
 			{
@@ -2475,7 +2491,7 @@
 		"abstractClass": false,
 		"superClass":
 		{
-			"name": "ProjectionElement"
+			"name": "ProjectionChild"
 		},
 		"associationEnds": [
 			{
