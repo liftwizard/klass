@@ -232,7 +232,7 @@ public class KlassBootstrapWriter
 			.flatCollect(OrderBy::getOrderByMemberReferencePaths)
 			.collect(OrderByMemberReferencePath::getThisMemberReferencePath);
 
-		var expressionValueVisitor1 = new BootstrapExpressionValueVisitor1();
+		var expressionValueVisitor1 = new BootstrapIdExpressionValueVisitor();
 		var criteriaVisitor1 = new BootstrapExpressionValueCriteriaVisitor(expressionValueVisitor1);
 
 		allCriteria.each((criteria) -> criteria.visit(criteriaVisitor1));
@@ -243,7 +243,7 @@ public class KlassBootstrapWriter
 		var expressionValuesByExpressionValue = expressionValueVisitor1
 			.getExpressionValuesByExpressionValue()
 			.toImmutable();
-		var expressionValueVisitor2 = new BootstrapExpressionValueVisitor2(expressionValuesByExpressionValue);
+		var expressionValueVisitor2 = new BootstrapExpressionValueVisitor(expressionValuesByExpressionValue);
 		var criteriaVisitor2 = new BootstrapExpressionValueCriteriaVisitor(expressionValueVisitor2);
 
 		allCriteria.each((criteria) -> criteria.visit(criteriaVisitor2));
@@ -260,13 +260,13 @@ public class KlassBootstrapWriter
 		new LiteralListList(expressionValueVisitor2.getBootstrappedLiteralLists()).insertAll();
 		new LiteralListElementList(expressionValueVisitor2.getBootstrappedLiteralListElements()).insertAll();
 
-		var criteriaVisitor3 = new BootstrapCriteriaVisitor1();
+		var criteriaVisitor3 = new BootstrapIdCriteriaVisitor();
 		allCriteria.each((criteria) -> criteria.visit(criteriaVisitor3));
 		criteriaVisitor3.getBootstrappedCriteria().insertAll();
 
 		ImmutableMap<Criteria, klass.model.meta.domain.Criteria> criteriaByCriteria =
 			criteriaVisitor3.getCriteriaByCriteria();
-		var criteriaVisitor4 = new BootstrapCriteriaVisitor2(criteriaByCriteria, expressionValuesByExpressionValue);
+		var criteriaVisitor4 = new BootstrapCriteriaVisitor(criteriaByCriteria, expressionValuesByExpressionValue);
 		allCriteria.each((criteria) -> criteria.visit(criteriaVisitor4));
 		criteriaVisitor4.getAllCriteria().insertAll();
 		criteriaVisitor4.getEdgePointCriteria().insertAll();
@@ -400,7 +400,7 @@ public class KlassBootstrapWriter
 			)
 			.insertAll();
 
-		var expressionValueVisitor3 = new BootstrapExpressionValueVisitor3(
+		var expressionValueVisitor3 = new BootstrapParameterExpressionValueVisitor(
 			expressionValuesByExpressionValue,
 			bootstrappedParametersByParameter.toImmutable()
 		);
