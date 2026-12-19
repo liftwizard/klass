@@ -20,7 +20,6 @@ import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.criteria.AllCriteria;
 import cool.klass.model.meta.domain.api.criteria.AndCriteria;
 import cool.klass.model.meta.domain.api.criteria.BinaryCriteria;
@@ -29,7 +28,6 @@ import cool.klass.model.meta.domain.api.criteria.CriteriaVisitor;
 import cool.klass.model.meta.domain.api.criteria.EdgePointCriteria;
 import cool.klass.model.meta.domain.api.criteria.OperatorCriteria;
 import cool.klass.model.meta.domain.api.criteria.OrCriteria;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.value.ExpressionValue;
 import cool.klass.model.meta.domain.api.value.MemberReferencePath;
 import klass.model.meta.domain.AllCriteriaList;
@@ -131,26 +129,15 @@ public class BootstrapCriteriaVisitor2
 	@Override
 	public void visitEdgePoint(@Nonnull EdgePointCriteria edgePointCriteria)
 	{
-		var bootstrappedExpressionValue = new klass.model.meta.domain.ExpressionValue();
-		bootstrappedExpressionValue.insert();
-
-		var bootstrappedMemberReferencePath = new klass.model.meta.domain.MemberReferencePath();
-		bootstrappedMemberReferencePath.setId(bootstrappedExpressionValue.getId());
-
 		MemberReferencePath memberExpressionValue = edgePointCriteria.getMemberExpressionValue();
-		Klass klass = memberExpressionValue.getKlass();
-		DataTypeProperty property = memberExpressionValue.getProperty();
-
-		bootstrappedMemberReferencePath.setClassName(klass.getName());
-		bootstrappedMemberReferencePath.setPropertyClassName(property.getOwningClassifier().getName());
-		bootstrappedMemberReferencePath.setPropertyName(property.getName());
-		bootstrappedMemberReferencePath.insert();
+		var bootstrappedMemberReferencePath = this.expressionValuesByExpressionValue.get(memberExpressionValue);
+		Objects.requireNonNull(bootstrappedMemberReferencePath);
 
 		var bootstrappedCriteria = this.criteriaByCriteria.get(edgePointCriteria);
 
 		var bootstrappedEdgePointCriteria = new klass.model.meta.domain.EdgePointCriteria();
 		bootstrappedEdgePointCriteria.setId(bootstrappedCriteria.getId());
-		bootstrappedEdgePointCriteria.setMemberReferencePath(bootstrappedMemberReferencePath);
+		bootstrappedEdgePointCriteria.setMemberReferencePathId(bootstrappedMemberReferencePath.getId());
 		this.edgePointCriteria.add(bootstrappedEdgePointCriteria);
 	}
 
