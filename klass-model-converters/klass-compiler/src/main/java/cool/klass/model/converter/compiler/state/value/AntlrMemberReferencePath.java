@@ -97,12 +97,7 @@ public abstract class AntlrMemberReferencePath
 			if (associationEnd.isNotFound())
 			{
 				IdentifierContext identifier = associationEndReferenceContexts.get(i).identifier();
-				String message = String.format(
-					"Cannot find member '%s.%s'.",
-					currentClass.getName(),
-					identifier.getText()
-				);
-				compilerAnnotationHolder.add("ERR_MEM_EXP", message, this, identifier);
+				currentClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_MEM_EXP", this, identifier);
 				return null;
 			}
 			currentClass = associationEnd.getType();

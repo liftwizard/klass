@@ -118,8 +118,7 @@ public class AntlrTypeMemberReferencePath
 		if (this.dataTypeProperty.isNotFound())
 		{
 			IdentifierContext identifier = this.getElementContext().memberReference().identifier();
-			String message = String.format("Cannot find member '%s.%s'.", currentClass.getName(), identifier.getText());
-			compilerAnnotationHolder.add("ERR_TYP_MEM", message, this, identifier);
+			currentClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_TYP_MEM", this, identifier);
 		}
 	}
 
