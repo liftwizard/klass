@@ -115,7 +115,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 
 		@Override
-		protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+		public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".mayShareNameWith() not implemented yet"
@@ -196,7 +196,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 
 		@Override
-		protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+		public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".mayShareNameWith() not implemented yet"
