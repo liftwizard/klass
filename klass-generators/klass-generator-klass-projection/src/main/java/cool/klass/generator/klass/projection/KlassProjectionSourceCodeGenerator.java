@@ -118,7 +118,7 @@ public final class KlassProjectionSourceCodeGenerator
 
 		return dataTypeProperties
 			.reject(DataTypeProperty::isPrivate)
-			.reject((property) -> property.isForeignKey() && !property.isForeignKeyToSelf())
+			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collectWith(KlassProjectionSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
 
@@ -165,7 +165,7 @@ public final class KlassProjectionSourceCodeGenerator
 		ImmutableList<String> keyPropertiesSourceCode = classifier
 			.getKeyProperties()
 			.reject(DataTypeProperty::isPrivate)
-			.reject((property) -> property.isForeignKey() && !property.isForeignKeyToSelf())
+			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collectWith(KlassProjectionSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 
 		if (keyPropertiesSourceCode.isEmpty())
