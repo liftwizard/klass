@@ -10,5 +10,5 @@
 	"Error at PropertiesRequired.requiredBoolean. Expected value for required property 'PropertiesRequired.requiredBoolean: Boolean' but value was null.",
 	"Error at PropertiesRequired.requiredInstant. Expected value for required property 'PropertiesRequired.requiredInstant: Instant' but value was null.",
 	"Error at PropertiesRequired.requiredLocalDate. Expected value for required property 'PropertiesRequired.requiredLocalDate: LocalDate' but value was null.",
-	"Error at PropertiesRequired. Expected value for version property 'PropertiesRequired.version: PropertiesRequiredVersion[1..1]' but value was null."
+	"Error at PropertiesRequired.version. Expected value for version property 'PropertiesRequired.version: PropertiesRequiredVersion[1..1]' but value was null."
 ]
