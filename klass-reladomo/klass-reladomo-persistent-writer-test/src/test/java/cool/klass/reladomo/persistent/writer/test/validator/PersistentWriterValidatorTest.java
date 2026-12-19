@@ -28,7 +28,9 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.gs.fw.common.mithra.MithraBusinessException;
 import com.gs.fw.common.mithra.MithraObject;
+import com.gs.fw.common.mithra.MithraUniqueIndexViolationException;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
@@ -66,6 +68,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -120,7 +123,10 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneTarget.csv",
-		"test-data/cool.klass.xample.coverage.OwnedSyntheticOneToManySource.csv"
+		"test-data/cool.klass.xample.coverage.OwnedSyntheticOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.SharedKeySource.csv",
+		"test-data/cool.klass.xample.coverage.SharedKeySourceDetail.csv",
+		"test-data/cool.klass.xample.coverage.SharedKeySourceMoreDetail.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -217,6 +223,8 @@ class PersistentWriterValidatorTest
 		this.validate(createOwnedNaturalOneToMany, "validate_expected_actual_object");
 		this.validate(createOwnedNaturalOneToMany, "validate_expected_actual_null");
 		this.validate(createOwnedNaturalOneToMany, "validate_expected_actual_boolean");
+		// TODO: Report that the key already exists
+		this.validate(createOwnedNaturalOneToMany, "validate_existing_key");
 
 		var createVersionedOwnedSource = new ValidationCase(
 			"Create_VersionedOwnedSource",
@@ -254,6 +262,20 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(createCompositeKeyReferenceTarget, "validate_existing_mapping");
 		this.validate(createCompositeKeyReferenceTarget, "validate_missing_mapping");
+
+		var createSharedKeySourceDetail = new ValidationCase(
+			"Create_SharedKeySourceDetail",
+			this.domainModel.getClassByName("SharedKeySourceDetail"),
+			OperationMode.CREATE,
+			Maps.immutable.empty(),
+			null
+		);
+		this.validate(createSharedKeySourceDetail, "validate_missing_source");
+		// TODO: Report that the key already exists, since the source already has a detail and the new one would have the same key
+		this.validate(createSharedKeySourceDetail, "validate_source_with_detail");
+
+		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
+		this.validate(updateSharedKeySource, "validate_both_details");
 
 		ValidationCase updateCompositeKeyReferenceSource = this.updateCase(
 			"Update_CompositeKeyReferenceSource",
@@ -701,6 +723,9 @@ class PersistentWriterValidatorTest
 			"FinalReferenceKeySourceProjection",
 			true
 		);
+
+		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
+		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true);
 	}
 
 	@Test
@@ -738,6 +763,41 @@ class PersistentWriterValidatorTest
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
 		);
+
+		this.create(
+			this.ownedCreateCase("Create_SharedKeySourceDetail", "SharedKeySourceDetail"),
+			"create_for_existing_source",
+			"SharedKeySourceDetailWriterProjection"
+		);
+		this.create(
+			this.ownedCreateCase("Create_SharedKeySourceMoreDetail", "SharedKeySourceMoreDetail"),
+			"create_for_existing_source",
+			"SharedKeySourceMoreDetailWriterProjection"
+		);
+
+		// TODO: Report a key that already exists as a validation error, so that these creates are never attempted
+		// The detail fails on insert, and the source with owned children fails earlier because its children exist
+		assertThatThrownBy(() ->
+			this.create(
+				this.ownedCreateCase("Create_SharedKeySourceDetail", "SharedKeySourceDetail"),
+				"create_for_existing_source",
+				"SharedKeySourceDetailWriterProjection"
+			)
+		)
+			.isInstanceOf(MithraUniqueIndexViolationException.class)
+			.hasMessageStartingWith(
+				"In object cool.klass.xample.coverage.SharedKeySourceDetailDatabaseObject insert failed Unique index or primary key violation"
+			);
+		assertThatThrownBy(() ->
+			this.create(
+				this.ownedCreateCase("Create_OwnedNaturalOneToMany", "OwnedNaturalOneToManySource"),
+				"create_with_owned_children",
+				"OwnedNaturalOneToManySourceProjection"
+			)
+		)
+			.isInstanceOf(MithraBusinessException.class)
+			.hasRootCauseInstanceOf(AssertionError.class)
+			.hasRootCauseMessage("REPLACE");
 	}
 
 	@Nonnull

@@ -1,0 +1,12 @@
+{
+	"moreDetail": "more detail 2",
+	"source":
+	{
+		"id": 2,
+		"value": "source value 2",
+		"detail":
+		{
+			"detail": "detail 2"
+		}
+	}
+}

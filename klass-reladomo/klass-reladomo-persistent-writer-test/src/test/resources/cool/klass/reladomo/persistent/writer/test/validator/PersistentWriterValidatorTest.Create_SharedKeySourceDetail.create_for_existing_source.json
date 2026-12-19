@@ -1,0 +1,9 @@
+{
+	"detail": "detail 2",
+	"source":
+	{
+		"id": 2,
+		"value": "source value 2",
+		"moreDetail": null
+	}
+}

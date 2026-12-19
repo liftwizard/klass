@@ -59,3 +59,31 @@ projection CompositeKeyReferenceSourceWriterProjection on CompositeKeyReferenceS
         },
     },
 }
+
+projection SharedKeySourceDetailWriterProjection on SharedKeySourceDetail
+{
+    detail: "SharedKeySourceDetail detail",
+    source:
+    {
+        id        : "SharedKeySource id",
+        value     : "SharedKeySource value",
+        moreDetail:
+        {
+            moreDetail: "SharedKeySourceMoreDetail moreDetail",
+        },
+    },
+}
+
+projection SharedKeySourceMoreDetailWriterProjection on SharedKeySourceMoreDetail
+{
+    moreDetail: "SharedKeySourceMoreDetail moreDetail",
+    source    :
+    {
+        id    : "SharedKeySource id",
+        value : "SharedKeySource value",
+        detail:
+        {
+            detail: "SharedKeySourceDetail detail",
+        },
+    },
+}
