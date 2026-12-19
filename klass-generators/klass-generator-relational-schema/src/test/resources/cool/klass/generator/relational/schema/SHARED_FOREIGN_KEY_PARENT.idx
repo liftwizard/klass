@@ -1,0 +1,1 @@
+alter table SHARED_FOREIGN_KEY_PARENT add constraint SHARED_FOREIGN_KEY_PARENT_PK primary key (id);

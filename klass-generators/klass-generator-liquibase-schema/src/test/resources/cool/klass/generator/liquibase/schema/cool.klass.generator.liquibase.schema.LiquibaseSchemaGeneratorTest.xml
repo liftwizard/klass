@@ -13,4 +13,64 @@
         </createTable>
     </changeSet>
 
+    <changeSet author="Klass" id="initial-table-2-SHARED_FOREIGN_KEY_PARENT">
+        <createTable tableName="SHARED_FOREIGN_KEY_PARENT">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_PARENT_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-3-SHARED_FOREIGN_KEY_CHILD">
+        <createTable tableName="SHARED_FOREIGN_KEY_CHILD">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="SHARED_FOREIGN_KEY_CHILD_PK" />
+            </column>
+
+            <column name="PARENT_ID" type="bigint">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="SCORE" type="int">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-3-SHARED_FOREIGN_KEY_CHILD_FK_SHARED_FOREIGN_KEY_PARENT">
+        <addForeignKeyConstraint
+                constraintName="SHARED_FOREIGN_KEY_CHILD_FK_SHARED_FOREIGN_KEY_PARENT"
+                baseTableName="SHARED_FOREIGN_KEY_CHILD"
+                baseColumnNames="PARENT_ID"
+                referencedTableName="SHARED_FOREIGN_KEY_PARENT"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-3-SHARED_FOREIGN_KEY_CHILD_FK_POSITIVELY_SCORED_PARENT">
+        <addForeignKeyConstraint
+                constraintName="SHARED_FOREIGN_KEY_CHILD_FK_POSITIVELY_SCORED_PARENT"
+                baseTableName="SHARED_FOREIGN_KEY_CHILD"
+                baseColumnNames="PARENT_ID"
+                referencedTableName="SHARED_FOREIGN_KEY_PARENT"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-3-SHARED_FOREIGN_KEY_CHILD_IDX_SHARED_FOREIGN_KEY_PARENT">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_CHILD_IDX_SHARED_FOREIGN_KEY_PARENT"
+                tableName="SHARED_FOREIGN_KEY_CHILD">
+            <column name="PARENT_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-3-SHARED_FOREIGN_KEY_CHILD_IDX_POSITIVELY_SCORED_PARENT">
+        <createIndex
+                indexName="SHARED_FOREIGN_KEY_CHILD_IDX_POSITIVELY_SCORED_PARENT"
+                tableName="SHARED_FOREIGN_KEY_CHILD">
+            <column name="PARENT_ID" />
+        </createIndex>
+    </changeSet>
+
 </databaseChangeLog>
