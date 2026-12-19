@@ -98,11 +98,6 @@ public interface ProjectionElementReladomoNode
 		stack.pop();
 	}
 
-	default boolean hasPolymorphicChildren()
-	{
-		return this.getChildren().anySatisfy(SubClassReladomoNode.class::isInstance);
-	}
-
 	default String toString(String indent)
 	{
 		var stringBuilder = new StringBuilder();
