@@ -26,6 +26,7 @@ import javax.annotation.Nonnull;
 import com.google.common.base.Stopwatch;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.parser.RecoveredParseTreeWalker;
 import cool.klass.model.converter.compiler.parser.RuleOnlyParseTreeWalker;
 import cool.klass.model.converter.compiler.phase.AssociationEndModifierInferencePhase;
 import cool.klass.model.converter.compiler.phase.AssociationPhase;
@@ -63,8 +64,8 @@ import cool.klass.model.converter.compiler.token.categorizing.lexer.LexerBasedTo
 import cool.klass.model.converter.compiler.token.categorizing.parser.ParserBasedTokenCategorizer;
 import cool.klass.model.meta.grammar.KlassListener;
 import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.tree.ParseTreeWalker;
 import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMapIterable;
@@ -174,9 +175,17 @@ public class KlassCompiler
 		if (compilerAnnotationHolder.hasCompilerAnnotations())
 		{
 			// The compiler phases need complete parse trees, so syntax errors are the only errors reported
+			MapIterable<Token, TokenCategory> syntaxErrorTokenCategoriesFromLexer = this.getTokenCategoriesFromLexer(
+				sourceCompilationUnits
+			);
+			// A rule that recovered by assuming a missing token starts at the token after it, which can be punctuation that the lexer has categorized
+			MapIterable<Token, TokenCategory> syntaxErrorTokenCategoriesFromParser = this.getTokenCategoriesFromParser(
+				sourceCompilationUnits,
+				new RecoveredParseTreeWalker()
+			).reject((token, tokenCategory) -> syntaxErrorTokenCategoriesFromLexer.containsKey(token));
 			var syntaxErrorTokenCategories = new TokenCategories(
-				this.getTokenCategoriesFromLexer(sourceCompilationUnits),
-				Maps.immutable.empty()
+				syntaxErrorTokenCategoriesFromLexer,
+				syntaxErrorTokenCategoriesFromParser
 			);
 			return new CompilationResult(
 				compilerAnnotationHolder.getCompilerAnnotations(),
@@ -200,8 +209,10 @@ public class KlassCompiler
 			compilationUnits.newWithAll(compilerInputState.getInPlaceCompilationUnits())
 		);
 		// No in-place compilation units here: CompilerState.runInPlaceCompilerMacro grafts each macro's parse tree into its surrounding compilation unit, so walking that unit reaches the macro's rules too
+		// The categorizer only listens to rule events, so it can skip terminals like the compiler phases do
 		MapIterable<Token, TokenCategory> tokenCategoriesFromParser = this.getTokenCategoriesFromParser(
-			compilationUnits
+			compilationUnits,
+			new RuleOnlyParseTreeWalker()
 		);
 
 		var tokenCategories = new TokenCategories(tokenCategoriesFromLexer, tokenCategoriesFromParser);
@@ -229,13 +240,12 @@ public class KlassCompiler
 	}
 
 	private MapIterable<Token, TokenCategory> getTokenCategoriesFromParser(
-		ImmutableList<CompilationUnit> compilationUnits
+		ImmutableList<CompilationUnit> compilationUnits,
+		ParseTreeWalker parseTreeWalker
 	)
 	{
 		var listener = new ParserBasedTokenCategorizer();
 
-		// The categorizer only listens to rule events, so it can skip terminals like the compiler phases do
-		var parseTreeWalker = new RuleOnlyParseTreeWalker();
 		for (CompilationUnit compilationUnit : compilationUnits)
 		{
 			parseTreeWalker.walk(listener, compilationUnit.getParserContext());

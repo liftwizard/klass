@@ -3,8 +3,8 @@
 
 At (ClassifierModifierKeyword.klass:4:5)
 
-[39m3║ [mclass [mExample
-[39m4║     [mkey
+[39m3║ [35mclass [39mExample
+[39m4║     [32mkey
 [39m ║ [31m    ^^^
 [m
 [36mLocation:  [mClassifierModifierKeyword.klass:4:5[m

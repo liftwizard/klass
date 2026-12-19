@@ -4,7 +4,7 @@
 At (ClassImplementsStrayColon.klass:3:30)
 
 [39m2║
-[39m3║ [mclass [mExample [mextends [mParent [mimplements [36m: [mNamed
+[39m3║ [35mclass [39mExample [35mextends [39mParent [32mimplements [36m: [mNamed
 [39m ║ [31m                             ^^^^^^^^^^
 [m
 [36mLocation:  [mClassImplementsStrayColon.klass:3:30[m

@@ -3,7 +3,7 @@
 
 At (AssociationRelationshipBeforeEnd.klass:7:5)
 
-[39m6║     [mrelationship [mthis[36m.[mid [35m== [mOther[36m.[mexampleId
+[39m6║     [35mrelationship [32mthis[36m.[39mid [35m== [39mOther[36m.[39mexampleId
 [39m7║     [mothers[36m: [mOther[36m[[34m0[36m..[34m*[36m][36m;
 [39m ║ [31m    ^^^^^^
 [m

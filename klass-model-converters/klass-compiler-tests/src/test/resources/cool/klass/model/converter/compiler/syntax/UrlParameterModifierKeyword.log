@@ -4,7 +4,7 @@
 At (UrlParameterModifierKeyword.klass:5:30)
 
 [39m4║ [36m{
-[39m5║     [36m/[mexample[36m/[36m{[mid[36m: [mLong[36m[[34m1[36m..[34m1[36m] [mkey[36m}
+[39m5║     [36m/[39mexample[36m/[36m{[39mid[36m: [35mLong[36m[[34m1[36m..[34m1[36m] [32mkey[36m}
 [39m ║ [31m                             ^^^
 [m
 [36mLocation:  [mUrlParameterModifierKeyword.klass:5:30[m

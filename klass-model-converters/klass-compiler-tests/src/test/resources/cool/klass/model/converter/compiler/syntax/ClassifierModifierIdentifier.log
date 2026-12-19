@@ -3,8 +3,8 @@
 
 At (ClassifierModifierIdentifier.klass:4:5)
 
-[39m3║ [mclass [mExample
-[39m4║     [munknown
+[39m3║ [35mclass [39mExample
+[39m4║     [32munknown
 [39m ║ [31m    ^^^^^^^
 [m
 [36mLocation:  [mClassifierModifierIdentifier.klass:4:5[m

@@ -3,8 +3,8 @@
 
 At (MissingParameterType.klass:6:17)
 
-[39m5║     [mid[36m: [mLong [mkey[36m;
-[39m6║     [mothers[36m([mlimit[36m)[36m: [mOther[36m[[34m0[36m..[34m*[36m]
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mothers[36m([39mlimit[36m)[36m: [39mOther[36m[[34m0[36m..[34m*[36m]
 [39m ║ [31m                ^
 [m
 [36mLocation:  [mMissingParameterType.klass:6:17[m

@@ -4,7 +4,7 @@
 At (AssociationEndModifierKeyword.klass:5:28)
 
 [39m4║ [36m{
-[39m5║     [mexample[36m: [mExample[36m[[34m1[36m..[34m1[36m] [mkey[36m;
+[39m5║     [39mexample[36m: [39mExample[36m[[34m1[36m..[34m1[36m] [32mkey[36m;
 [39m ║ [31m                           ^^^
 [m
 [36mLocation:  [mAssociationEndModifierKeyword.klass:5:28[m

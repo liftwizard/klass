@@ -3,7 +3,7 @@
 
 At (MissingSemicolonServiceOrderBy.klass:10:9)
 
-[39m 9║             [morderBy     [36m: [mthis[36m.[mid [mascending
+[39m 9║             [35morderBy     [36m: [32mthis[36m.[39mid [35mascending
 [39m10║         [36m}
 [39m  ║ [31m        ^
 [m

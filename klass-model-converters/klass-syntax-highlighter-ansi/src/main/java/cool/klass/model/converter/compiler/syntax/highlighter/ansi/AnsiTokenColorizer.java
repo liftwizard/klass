@@ -41,7 +41,7 @@ public final class AnsiTokenColorizer
 
 	public void colorizeText(Ansi ansi, Token token)
 	{
-		// A keyword or identifier in a source file with a syntax error has no category, because only the parse tree can tell what it is
+		// A keyword or identifier has no category when it is in a part of a source file that the parser could not match to a rule
 		this.tokenCategories
 			.getTokenCategory(token)
 			.ifPresentOrElse(

@@ -3,7 +3,7 @@
 
 At (MissingSemicolonServiceProjection.klass:10:9)
 
-[39m 9║             [mprojection  [36m: [mExampleProjection
+[39m 9║             [35mprojection  [36m: [39mExampleProjection
 [39m10║         [36m}
 [39m  ║ [31m        ^
 [m

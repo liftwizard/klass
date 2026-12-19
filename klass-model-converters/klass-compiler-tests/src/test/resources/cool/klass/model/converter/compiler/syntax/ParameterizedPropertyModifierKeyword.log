@@ -3,8 +3,8 @@
 
 At (ParameterizedPropertyModifierKeyword.klass:6:27)
 
-[39m5║     [mid[36m: [mLong [mkey[36m;
-[39m6║     [mothers[36m([36m)[36m: [mOther[36m[[34m0[36m..[34m*[36m] [mkey
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mothers[36m([36m)[36m: [39mOther[36m[[34m0[36m..[34m*[36m] [32mkey
 [39m ║ [31m                          ^^^
 [m
 [36mLocation:  [mParameterizedPropertyModifierKeyword.klass:6:27[m

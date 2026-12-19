@@ -3,8 +3,8 @@
 
 At (InterfaceModifierIdentifier.klass:4:5)
 
-[39m3║ [minterface [mExample
-[39m4║     [munknown
+[39m3║ [35minterface [39mExample
+[39m4║     [32munknown
 [39m ║ [31m    ^^^^^^^
 [m
 [36mLocation:  [mInterfaceModifierIdentifier.klass:4:5[m

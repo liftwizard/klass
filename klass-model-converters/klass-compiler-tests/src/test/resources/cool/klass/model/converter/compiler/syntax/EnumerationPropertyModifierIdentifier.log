@@ -3,8 +3,8 @@
 
 At (EnumerationPropertyModifierIdentifier.klass:6:20)
 
-[39m5║     [mid[36m: [mLong [mkey[36m;
-[39m6║     [mstatus[36m: [mStatus [munknown[36m;
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mstatus[36m: [39mStatus [32munknown[36m;
 [39m ║ [31m                   ^^^^^^^
 [m
 [36mLocation:  [mEnumerationPropertyModifierIdentifier.klass:6:20[m
