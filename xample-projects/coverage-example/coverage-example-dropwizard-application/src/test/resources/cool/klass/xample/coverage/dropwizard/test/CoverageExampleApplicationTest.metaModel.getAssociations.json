@@ -7288,6 +7288,77 @@
 		}
 	},
 	{
+		"name": "FinalReference",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "FinalReferenceSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "FinalReferenceTarget"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "final"
+					}
+				],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "FinalReferenceSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "FinalReferenceSource"
+					},
+					"name": "targetKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "FinalReferenceTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "FinalReferenceTarget"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
 		"name": "UnownedNaturalManyToOne",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [

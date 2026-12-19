@@ -7350,6 +7350,80 @@
 		}
 	},
 	{
+		"name": "FinalReferenceSourceProjection",
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
+		{
+			"name": "FinalReferenceSourceProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "key",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "FinalReferenceSource key",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "FinalReferenceSource"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "value",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "FinalReferenceSource value",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "FinalReferenceSource"
+						},
+						"name": "value"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "target",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"qualifyingClassifier": null,
+							"headerText": "FinalReferenceTarget key",
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "FinalReferenceTarget"
+								},
+								"name": "key"
+							}
+						}
+					],
+					"qualifyingClassifier": null,
+					"associationEnd":
+					{
+						"owningClass":
+						{
+							"name": "FinalReferenceSource"
+						},
+						"name": "target"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "FinalReferenceSource"
+			}
+		}
+	},
+	{
 		"name": "UnownedNaturalManyToOneSourceProjection",
 		"packageName": "cool.klass.xample.coverage",
 		"rootProjection":
