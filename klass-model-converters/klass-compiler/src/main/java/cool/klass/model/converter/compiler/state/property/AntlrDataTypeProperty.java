@@ -59,6 +59,7 @@ import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
 
@@ -558,24 +559,17 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	private void reportInvalidForeignKeyProperties(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.keysMatchingThisForeignKey.forEach((associationEnd, keyBuilders) ->
-			this.reportInvalidForeignKeyProperties(compilerAnnotationHolder, associationEnd, keyBuilders)
+		this.reportForeignKeyMatchingDifferentKeys(compilerAnnotationHolder);
+		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
+			this.reportInvalidForeignKeyProperties(compilerAnnotationHolder, associationEnd)
 		);
 	}
 
 	private void reportInvalidForeignKeyProperties(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull AntlrAssociationEnd associationEnd,
-		@Nonnull ListIterable<AntlrDataTypeProperty<?>> keyBuilders
+		@Nonnull AntlrAssociationEnd associationEnd
 	)
 	{
-		if (keyBuilders.size() > 1)
-		{
-			throw new AssertionError(
-				"TODO: Is it sometimes valid to have a single foreign key relate to many different primary keys on different types?"
-			);
-		}
-
 		if (!associationEnd.isToOne())
 		{
 			throw new AssertionError(associationEnd);
@@ -593,8 +587,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				oppositeForeignKey.getOwningClassifier().getName(),
 				oppositeForeignKey.getName()
 			);
-			ParserRuleContext thisReferenceContext = associationEnd.getForeignKeyReferenceContext(this);
-			ParserRuleContext oppositeReferenceContext = oppositeEnd.getForeignKeyReferenceContext(oppositeForeignKey);
 			AntlrAssociation association = associationEnd.getOwningAssociation();
 			compilerAnnotationHolder.add(
 				"ERR_ASO_KEY",
@@ -604,7 +596,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					.<IAntlrElement>with(association.getRelationship())
 					.newWithAll(association.getSurroundingElements())
 					.distinct(),
-				Lists.immutable.with(thisReferenceContext, oppositeReferenceContext)
+				Lists.immutable
+					.withAll(associationEnd.getForeignKeyReferenceContexts(this))
+					.newWithAll(oppositeEnd.getForeignKeyReferenceContexts(oppositeForeignKey))
 			);
 		}
 
@@ -685,6 +679,61 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			}
 			compilerAnnotationHolder.add("ERR_FOR_FIN", message, associationEnd);
 		}
+	}
+
+	/**
+	 * Reports once that this foreign key matches different keys, underlining it, each reference to it in a relationship, and each matched key.
+	 */
+	private void reportForeignKeyMatchingDifferentKeys(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		MutableList<AntlrDataTypeProperty<?>> keys = this.keysMatchingThisForeignKey
+			.valuesView()
+			.<AntlrDataTypeProperty<?>>flatCollect((keysOfEnd) -> keysOfEnd)
+			.toList()
+			.distinct();
+		// A second version end pointing at this property's class is reported as ERR_DUP_END.
+		if (keys.size() <= 1 || this.keysMatchingThisForeignKey.keysView().count(AntlrAssociationEnd::isVersioned) > 1)
+		{
+			return;
+		}
+
+		MutableList<String> keyNames = keys.collect((key) ->
+			"'%s.%s'".formatted(key.getOwningClassifier().getName(), key.getName())
+		);
+		MutableList<String> keyClassNames = keys.collect((key) -> key.getOwningClassifier().getName()).distinct();
+		MutableList<String> classNames = Lists.mutable
+			.with(this.owningClassifier.getName())
+			.withAll(keyClassNames)
+			.distinct()
+			.collect("'%s'"::formatted);
+		String sharedKeyClassFix =
+			keyClassNames.size() == 1 ?
+				"" :
+				", or declare a class with the shared value as its key and relate %s and %s to it".formatted(
+					classNames.take(classNames.size() - 1).makeString(),
+					classNames.getLast()
+				);
+		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
+		offendingElements.add(Tuples.pair(this, this.getNameContext()));
+		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
+			associationEnd
+				.getForeignKeyReferenceContexts(this)
+				.forEach((referenceContext) ->
+					offendingElements.add(
+						Tuples.pair(associationEnd.getOwningAssociation().getRelationship(), referenceContext)
+					)
+				)
+		);
+		keys.forEach((key) -> offendingElements.add(Tuples.pair(key, key.getNameContext())));
+		String message = String.format(
+			"Foreign key '%s.%s' matches different keys: %s and %s. Give each key its own foreign key property%s.",
+			this.owningClassifier.getName(),
+			this.getName(),
+			keyNames.take(keyNames.size() - 1).makeString(),
+			keyNames.getLast(),
+			sharedKeyClassFix
+		);
+		compilerAnnotationHolder.add("ERR_FOR_KEY", message, offendingElements);
 	}
 
 	private void reportInvalidUserIdProperties(CompilerAnnotationHolder compilerAnnotationHolder)
