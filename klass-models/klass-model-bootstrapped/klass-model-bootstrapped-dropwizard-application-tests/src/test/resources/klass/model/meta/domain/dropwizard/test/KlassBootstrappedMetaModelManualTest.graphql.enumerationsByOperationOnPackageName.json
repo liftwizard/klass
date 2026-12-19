@@ -1,0 +1,19 @@
+{
+	"errors": [
+		{
+			"message": "Exception while fetching data (/enumerationByOperation) : Could not find attribute 'packageName' on type 'Enumeration' in this.packageName = \"klass.model.meta.domain\". Valid attributes: [name] in this.packageName = \"klass.model.meta.domain\"",
+			"locations": [
+				{
+					"line": 3,
+					"column": 2
+				}
+			],
+			"path": ["enumerationByOperation"],
+			"extensions":
+			{
+				"classification": "DataFetchingException"
+			}
+		}
+	],
+	"data": null
+}

@@ -1,0 +1,19 @@
+{
+	"errors": [
+		{
+			"message": "Exception while fetching data (/klassByFinder) : Could not find field dataTypeProperties in dataTypeProperties",
+			"locations": [
+				{
+					"line": 3,
+					"column": 2
+				}
+			],
+			"path": ["klassByFinder"],
+			"extensions":
+			{
+				"classification": "DataFetchingException"
+			}
+		}
+	],
+	"data": null
+}

@@ -1,0 +1,10 @@
+query
+{
+	enumerationByFinder(
+		operation: {packageName: {eq: "klass.model.meta.domain"}}
+		orderBy: [{attribute: {ordinal: {}}, direction: ASCENDING}]
+	)
+	{
+		name
+	}
+}
