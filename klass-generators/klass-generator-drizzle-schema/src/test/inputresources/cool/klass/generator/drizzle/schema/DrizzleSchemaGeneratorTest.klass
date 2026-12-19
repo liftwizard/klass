@@ -104,3 +104,32 @@ association QuestionHasFirstContentBlobs
 
     relationship this.id == ContentBlob.questionId && ContentBlob.position == "0"
 }
+
+class SharedForeignKeyParent
+{
+    id: Long key;
+}
+
+class SharedForeignKeyChild
+{
+    id      : Long key;
+    parentId: Long private;
+    score   : Integer;
+}
+
+association SharedForeignKeyParentHasChildren
+{
+    sharedForeignKeyParent  : SharedForeignKeyParent[1..1];
+    sharedForeignKeyChildren: SharedForeignKeyChild[0..*];
+
+    relationship this.id == SharedForeignKeyChild.parentId
+}
+
+// Same column to the same key as SharedForeignKeyParentHasChildren, so its index is an exact duplicate
+association SharedForeignKeyParentHasPositiveChildren
+{
+    positivelyScoredParent: SharedForeignKeyParent[0..1];
+    positiveChildren      : SharedForeignKeyChild[0..*];
+
+    relationship this.id == SharedForeignKeyChild.parentId && SharedForeignKeyChild.score > 0
+}

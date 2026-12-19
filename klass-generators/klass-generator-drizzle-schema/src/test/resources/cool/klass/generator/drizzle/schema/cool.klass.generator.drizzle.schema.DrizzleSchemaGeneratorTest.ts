@@ -212,6 +212,39 @@ export const contentBlobPart = sqliteTable(
 	],
 );
 
+export const sharedForeignKeyParent = sqliteTable(
+	"shared_foreign_key_parent",
+	{
+		id: integer("id").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.id],
+			},
+		),
+	],
+);
+
+// Relationship sharedForeignKeyParent: shared_foreign_key_child (parent_id) -> shared_foreign_key_parent (id)
+// Relationship positivelyScoredParent: shared_foreign_key_child (parent_id) -> shared_foreign_key_parent (id)
+export const sharedForeignKeyChild = sqliteTable(
+	"shared_foreign_key_child",
+	{
+		id: integer("id").notNull(),
+		parentId: integer("parent_id").notNull(),
+		score: integer("score").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.id],
+			},
+		),
+		index("shared_foreign_key_child_idx_positively_scored_parent").on(table.parentId),
+	],
+);
+
 // Relationship question: question_version (id) -> question (id)
 // Relationship createdBy: question_version (created_by_id) -> account (user_id)
 // Relationship lastUpdatedBy: question_version (last_updated_by_id) -> account (user_id)
