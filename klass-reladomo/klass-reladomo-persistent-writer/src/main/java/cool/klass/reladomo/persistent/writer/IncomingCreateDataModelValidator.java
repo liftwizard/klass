@@ -333,16 +333,11 @@ public class IncomingCreateDataModelValidator
 			Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(associationEnd, keys);
 			if (childPersistentInstanceWithKey == null)
 			{
-				String keysString = keys
-					.keyValuesView()
-					.collect((keyValue) -> keyValue.getOne().getName() + ": " + keyValue.getTwo())
-					.makeString("{", ", ", "}");
-
 				String error = String.format(
 					"Error at '%s'. Could not find existing persistent instance for association end '%s' with key %s.",
 					this.getContextString(),
 					associationEnd,
-					keysString
+					keys.toList()
 				);
 
 				this.errors.add(error);
