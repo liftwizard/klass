@@ -904,6 +904,114 @@ service EdgePointFilteredTargetResource on EdgePointFilteredTarget
         }
 }
 
+service SharedNaturalForeignKeyTargetResource on SharedNaturalForeignKeyTarget
+{
+    /sharedNaturalForeignKeyTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTargetProjection;
+        }
+    /sharedNaturalForeignKeyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTargetProjection;
+        }
+}
+
+service SharedNaturalForeignKeySameClassSourceResource on SharedNaturalForeignKeySameClassSource
+{
+    /sharedNaturalForeignKeySameClassSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeySameClassSourceProjection;
+        }
+    /sharedNaturalForeignKeySameClassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeySameClassSourceProjection;
+        }
+}
+
+service SharedNaturalForeignKeyTwoSelfResource on SharedNaturalForeignKeyTwoSelf
+{
+    /sharedNaturalForeignKeyTwoSelf/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoSelfProjection;
+        }
+    /sharedNaturalForeignKeyTwoSelf
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoSelfProjection;
+        }
+}
+
+service SharedNaturalForeignKeyTwoClassesFirstTargetResource on SharedNaturalForeignKeyTwoClassesFirstTarget
+{
+    /sharedNaturalForeignKeyTwoClassesFirstTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoClassesFirstTargetProjection;
+        }
+    /sharedNaturalForeignKeyTwoClassesFirstTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoClassesFirstTargetProjection;
+        }
+}
+
+service SharedNaturalForeignKeyTwoClassesSecondTargetResource on SharedNaturalForeignKeyTwoClassesSecondTarget
+{
+    /sharedNaturalForeignKeyTwoClassesSecondTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoClassesSecondTargetProjection;
+        }
+    /sharedNaturalForeignKeyTwoClassesSecondTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoClassesSecondTargetProjection;
+        }
+}
+
+service SharedNaturalForeignKeyTwoClassesSourceResource on SharedNaturalForeignKeyTwoClassesSource
+{
+    /sharedNaturalForeignKeyTwoClassesSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoClassesSourceProjection;
+        }
+    /sharedNaturalForeignKeyTwoClassesSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoClassesSourceProjection;
+        }
+}
+
 service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDerivedProperty
 {
     /classOwningClassWithDerivedProperty/{key: String[1..1]}
