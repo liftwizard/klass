@@ -191,12 +191,12 @@ public class AntlrProjectionDataTypeProperty
 			AntlrReferenceProperty<?> referenceProperty = parentClassifier.getReferencePropertyByName(this.getName());
 			if (referenceProperty.isNotFound())
 			{
-				String message = String.format(
-					"Cannot find member '%s.%s'.",
-					parentClassifier.getName(),
-					this.getName()
+				parentClassifier.reportMemberNotFound(
+					compilerAnnotationHolder,
+					"ERR_PRJ_DTP",
+					this,
+					this.getNameContext()
 				);
-				compilerAnnotationHolder.add("ERR_PRJ_DTP", message, this);
 			}
 			else
 			{
