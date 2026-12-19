@@ -284,9 +284,7 @@ projection CriteriaProjection on Criteria
     OperatorCriteria.operator: "OperatorCriteria operator",
     OperatorCriteria.sourceExpressionValue: ExpressionValueProjection,
     OperatorCriteria.targetExpressionValue: ExpressionValueProjection,
-    EdgePointCriteria.memberReferencePath: {
-        ExpressionValue.id: "ExpressionValue id",
-    },
+    EdgePointCriteria.memberReferencePath: MemberReferencePathProjection,
 }
 
 projection AllCriteriaProjection on AllCriteria
@@ -332,9 +330,7 @@ projection EdgePointCriteriaProjection on EdgePointCriteria
 {
     id: "Criteria id",
     string: "Criteria string",
-    memberReferencePath: {
-        id: "ExpressionValue id",
-    },
+    memberReferencePath: MemberReferencePathProjection,
 }
 
 projection AssociationProjection on Association
