@@ -121,7 +121,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 		return dataTypeProperties
 			.reject(DataTypeProperty::isPrivate)
-			.reject((property) -> property.isForeignKey() && !property.isForeignKeyToSelf())
+			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collectWith(GraphQLFragmentSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
 
@@ -185,7 +185,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
 
 		String keyPropertiesSourceCode = keyProperties
-			.reject((dataTypeProperty) -> dataTypeProperty.isForeignKey() && !dataTypeProperty.isForeignKeyToSelf())
+			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collect((dataTypeProperty) -> String.format("%s%s%n", indentation, dataTypeProperty.getName()))
 			.makeString("");
 		if (!keyPropertiesSourceCode.isEmpty())
