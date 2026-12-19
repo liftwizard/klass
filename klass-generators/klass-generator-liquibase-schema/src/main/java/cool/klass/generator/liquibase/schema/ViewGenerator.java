@@ -18,9 +18,12 @@ package cool.klass.generator.liquibase.schema;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.generator.relational.mapping.SqlCriteriaVisitor;
+import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.Aggregation;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -83,7 +86,7 @@ public final class ViewGenerator
 		Aggregation aggregation = aggregateProperty.getAggregation().orElseThrow();
 		Klass aggregatedClass = aggregation.getAssociationEnd().getType();
 
-		String joinCriteria = aggregation
+		String foreignKeyCriteria = aggregation
 			.getForeignKeys()
 			.keyValuesView()
 			.collect((pair) ->
@@ -93,6 +96,21 @@ public final class ViewGenerator
 				)
 			)
 			.makeString(" and ");
+		// The owning class is 'this' in the relationship when the aggregated end is the association's target end
+		AssociationEnd associationEnd = aggregation.getAssociationEnd();
+		Association association = associationEnd.getOwningAssociation();
+		boolean owningClassIsThis = associationEnd.equals(association.getTargetAssociationEnd());
+		var criteriaVisitor = new SqlCriteriaVisitor(
+			owningClassIsThis ? "t" : "c",
+			owningClassIsThis ? "c" : "t",
+			ViewGenerator::getColumnName
+		);
+		association
+			.getCriteria()
+			.getFilterCriteria()
+			.each((criteria) -> criteria.visit(criteriaVisitor));
+		// The view is written inside an XML element, where operators like '<>' and '<=' must be escaped
+		String joinCriteria = foreignKeyCriteria + criteriaVisitor.getSql().replace("&", "&amp;").replace("<", "&lt;");
 		String rows = "from %s c where %s%s".formatted(
 			ViewGenerator.quote(TableGenerator.TABLE_NAME_CONVERTER.convert(aggregatedClass.getName())),
 			joinCriteria,

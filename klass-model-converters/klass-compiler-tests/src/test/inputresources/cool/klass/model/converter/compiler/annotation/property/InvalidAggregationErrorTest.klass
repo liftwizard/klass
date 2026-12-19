@@ -99,7 +99,7 @@ association PollHasUpVotes
     poll: Poll[1..1];
     upVotes: PollVote[0..*];
 
-    relationship this.id == PollVote.pollId && PollVote.direction == "up"
+    relationship this.id == PollVote.pollId && PollVote.direction in ("up", "sideways")
 }
 
 class PrivateQuestion

@@ -18,6 +18,8 @@ package cool.klass.model.meta.domain.api.criteria;
 
 import javax.annotation.Nonnull;
 
+import org.eclipse.collections.api.list.ImmutableList;
+
 public interface AndCriteria
 	extends BinaryCriteria
 {
@@ -25,5 +27,12 @@ public interface AndCriteria
 	default void visit(@Nonnull CriteriaVisitor visitor)
 	{
 		visitor.visitAnd(this);
+	}
+
+	@Nonnull
+	@Override
+	default ImmutableList<Criteria> getFilterCriteria()
+	{
+		return this.getLeft().getFilterCriteria().newWithAll(this.getRight().getFilterCriteria());
 	}
 }

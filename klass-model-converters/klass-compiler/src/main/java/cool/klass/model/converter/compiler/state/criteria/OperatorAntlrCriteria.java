@@ -28,14 +28,22 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.operator.AntlrEqualityOperator;
+import cool.klass.model.converter.compiler.state.operator.AntlrInequalityOperator;
 import cool.klass.model.converter.compiler.state.operator.AntlrOperator;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
+import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.literal.AbstractAntlrLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrBooleanLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrFloatingPointLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrIntegerLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrNullLiteral;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrStringLiteralValue;
 import cool.klass.model.meta.domain.criteria.OperatorCriteriaImpl.OperatorCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -243,6 +251,30 @@ public class OperatorAntlrCriteria
 	{
 		// A criteria that compares a property with a literal or null excludes the rows that do not match
 		return !this.isJoin();
+	}
+
+	@Override
+	public boolean canFilterAggregation()
+	{
+		boolean comparesValues =
+			this.operator instanceof AntlrEqualityOperator || this.operator instanceof AntlrInequalityOperator;
+		boolean comparesPropertyWithLiteral =
+			(this.sourceValue instanceof AntlrMemberReferencePath &&
+				OperatorAntlrCriteria.isComparableLiteral(this.targetValue)) ||
+			(OperatorAntlrCriteria.isComparableLiteral(this.sourceValue) &&
+				this.targetValue instanceof AntlrMemberReferencePath);
+		return comparesValues && comparesPropertyWithLiteral;
+	}
+
+	private static boolean isComparableLiteral(AntlrExpressionValue expressionValue)
+	{
+		return (
+			expressionValue instanceof AntlrStringLiteralValue ||
+			expressionValue instanceof AntlrIntegerLiteralValue ||
+			expressionValue instanceof AntlrFloatingPointLiteralValue ||
+			expressionValue instanceof AntlrBooleanLiteralValue ||
+			expressionValue instanceof AntlrNullLiteral
+		);
 	}
 
 	@Override

@@ -82,7 +82,24 @@
             <column name="WEIGHT" type="float8">
                 <constraints nullable="false" />
             </column>
+
+            <column name="LABEL" type="varchar(255)" />
+
+            <column name="NOTE" type="varchar(255)" />
+
+            <column name="PINNED" type="boolean">
+                <constraints nullable="false" />
+            </column>
         </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-3-QUESTION_VOTE_IDX_POSITIVELY_VOTED_QUESTION">
+        <createIndex
+                indexName="QUESTION_VOTE_IDX_POSITIVELY_VOTED_QUESTION"
+                tableName="QUESTION_VOTE">
+            <column name="QUESTION_ID" />
+            <column name="SYSTEM_TO" />
+        </createIndex>
     </changeSet>
 
     <changeSet author="Klass" id="initial-indices-3-QUESTION_VOTE_IDX_QUESTION">
@@ -115,7 +132,9 @@
                 (select max(c."WEIGHT") from "QUESTION_TAG" c where c."QUESTION_ID" = t."ID") as "HEAVIEST_WEIGHT",
                 (select min(c."VOTED_ON") from "QUESTION_VOTE" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "FIRST_VOTED_ON",
                 (select max(c."EFFECTIVE_ON") from "QUESTION_VOTE" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "LAST_EFFECTIVE_ON",
-                (select min(c."NAME") from "QUESTION_TAG" c where c."QUESTION_ID" = t."ID") as "FIRST_TAG_NAME"
+                (select min(c."NAME") from "QUESTION_TAG" c where c."QUESTION_ID" = t."ID") as "FIRST_TAG_NAME",
+                (select count(*) from "QUESTION_VOTE" c where c."QUESTION_ID" = t."ID" and c."SCORE" > 0 and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "NUMBER_OF_POSITIVE_VOTES",
+                (select count(*) from "QUESTION_TAG" c where c."QUESTION_ID" = t."ID" and (c."LABEL" is null or 'it''s' &lt;> c."NAME") and c."NOTE" is not null and c."PINNED" = true and c."WEIGHT" >= 0.5) as "NUMBER_OF_CURATED_TAGS"
             from "QUESTION" t
             where t."SYSTEM_TO" = timestamp '9999-12-01 23:59:00'
         </createView>

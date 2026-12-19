@@ -90,5 +90,14 @@ public abstract class AntlrCriteria
 		return this.filtersRows() ? Lists.immutable.with(this) : Lists.immutable.empty();
 	}
 
+	/**
+	 * {@return whether an aggregation can apply this criteria, which compares a property with a literal or null}
+	 */
+	// TODO: Support 'in' and the string operators in the relationships that aggregations read
+	public boolean canFilterAggregation()
+	{
+		return false;
+	}
+
 	public abstract void visit(AntlrCriteriaVisitor visitor);
 }

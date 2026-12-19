@@ -45,6 +45,8 @@ class Question
     firstVotedOn: Instant? { min(this.votes.votedOn) }
     lastEffectiveOn: LocalDate? { max(this.votes.effectiveOn) }
     firstTagName: String? { min(this.tags.name) }
+    numberOfPositiveVotes: Long { count(this.positiveVotes) }
+    numberOfCuratedTags: Long { count(this.curatedTags) }
 }
 
 class QuestionVote
@@ -64,6 +66,9 @@ class QuestionTag
     questionId: Long key;
     name: String key;
     weight: Double;
+    label: String?;
+    note: String?;
+    pinned: Boolean;
 }
 
 association QuestionHasVotes
@@ -76,4 +81,24 @@ association QuestionHasTags
 {
     question: Question[1..1];
     tags: QuestionTag[0..*];
+}
+
+association QuestionHasPositiveVotes
+{
+    positivelyVotedQuestion: Question[1..1];
+    positiveVotes: QuestionVote[0..*];
+
+    relationship this.id == QuestionVote.questionId && QuestionVote.score > 0
+}
+
+association QuestionHasCuratedTags
+{
+    curatedTagQuestion: Question[1..1];
+    curatedTags: QuestionTag[0..*];
+
+    relationship this.id == QuestionTag.questionId
+            && (QuestionTag.label == null || "it's" != QuestionTag.name)
+            && QuestionTag.note != null
+            && QuestionTag.pinned == true
+            && QuestionTag.weight >= 0.5
 }

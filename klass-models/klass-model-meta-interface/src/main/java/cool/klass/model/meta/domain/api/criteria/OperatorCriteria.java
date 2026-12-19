@@ -20,6 +20,9 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.operator.Operator;
 import cool.klass.model.meta.domain.api.value.ExpressionValue;
+import cool.klass.model.meta.domain.api.value.MemberReferencePath;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public interface OperatorCriteria
 	extends Criteria
@@ -37,5 +40,15 @@ public interface OperatorCriteria
 	default void visit(@Nonnull CriteriaVisitor visitor)
 	{
 		visitor.visitOperator(this);
+	}
+
+	@Nonnull
+	@Override
+	default ImmutableList<Criteria> getFilterCriteria()
+	{
+		boolean isJoin =
+			this.getSourceValue() instanceof MemberReferencePath &&
+			this.getTargetValue() instanceof MemberReferencePath;
+		return isJoin ? Lists.immutable.empty() : Lists.immutable.with(this);
 	}
 }

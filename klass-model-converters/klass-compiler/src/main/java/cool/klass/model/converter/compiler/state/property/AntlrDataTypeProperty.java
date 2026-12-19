@@ -731,12 +731,18 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
-		// TODO: Support aggregations over relationships that filter rows
 		AntlrAssociation association = associationEnd.getOwningAssociation();
-		if (association.hasFilteredRelationship())
+		ImmutableList<AntlrCriteria> unsupportedFilterCriteria = association.hasFilteredRelationship() ?
+			association
+				.getRelationship()
+				.getCriteria()
+				.getFilterCriteria()
+				.reject(AntlrCriteria::canFilterAggregation) :
+			Lists.immutable.empty();
+		if (unsupportedFilterCriteria.notEmpty())
 		{
 			String message = String.format(
-				"Aggregations on reference properties require simple joins, but association end '%s.%s' has additional criteria other than foreign key equality.",
+				"Aggregations on reference properties require simple joins, but association end '%s.%s' has additional criteria other than foreign key equality and comparisons with literals.",
 				this.owningClassifier.getName(),
 				associationEndName
 			);
@@ -746,11 +752,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				message,
 				associationEndReference,
 				association.getRelationship(),
-				association
-					.getRelationship()
-					.getCriteria()
-					.getFilterCriteria()
-					.collect(AntlrCriteria::getElementContext)
+				unsupportedFilterCriteria.collect(AntlrCriteria::getElementContext)
 			);
 		}
 		else if (!associationEnd.getOpposite().hasForeignKeys())
