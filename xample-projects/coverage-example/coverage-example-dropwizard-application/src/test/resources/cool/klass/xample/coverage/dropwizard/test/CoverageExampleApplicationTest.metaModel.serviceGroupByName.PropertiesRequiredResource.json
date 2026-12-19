@@ -8,10 +8,12 @@
 	"urls": [
 		{
 			"url": "/propertiesRequired",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "POST",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria": null,
@@ -24,9 +26,11 @@
 		},
 		{
 			"url": "/propertiesRequired/{propertiesRequiredId}",
+			"ordinal": 1,
 			"parameters": [
 				{
 					"type": "path",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -39,6 +43,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -81,8 +86,12 @@
 				},
 				{
 					"verb": "PUT",
+					"ordinal": 1,
 					"serviceMultiplicity": "one",
-					"projection": null,
+					"projection":
+					{
+						"name": "PropertiesRequiredProjection"
+					},
 					"queryCriteria":
 					{
 						"__typename": "klass.model.meta.domain.OperatorCriteria",
@@ -145,8 +154,12 @@
 				},
 				{
 					"verb": "PATCH",
+					"ordinal": 2,
 					"serviceMultiplicity": "one",
-					"projection": null,
+					"projection":
+					{
+						"name": "PropertiesRequiredProjection"
+					},
 					"queryCriteria":
 					{
 						"__typename": "klass.model.meta.domain.OperatorCriteria",
@@ -209,8 +222,12 @@
 				},
 				{
 					"verb": "DELETE",
+					"ordinal": 3,
 					"serviceMultiplicity": "one",
-					"projection": null,
+					"projection":
+					{
+						"name": "PropertiesRequiredProjection"
+					},
 					"queryCriteria":
 					{
 						"__typename": "klass.model.meta.domain.OperatorCriteria",
@@ -275,10 +292,12 @@
 		},
 		{
 			"url": "/properties-required",
+			"ordinal": 2,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{
@@ -297,9 +316,11 @@
 		},
 		{
 			"url": "/properties-required/{propertiesRequiredId}",
+			"ordinal": 3,
 			"parameters": [
 				{
 					"type": "path",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -312,6 +333,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -356,9 +378,11 @@
 		},
 		{
 			"url": "/properties-required/search-by-name",
+			"ordinal": 4,
 			"parameters": [
 				{
 					"type": "query",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -371,6 +395,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{

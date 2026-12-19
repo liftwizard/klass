@@ -30,10 +30,20 @@
 			"orderBys": [
 				{
 					"orderByDirection": "ascending",
+					"ordinal": 0,
 					"thisMemberReferencePath":
 					{
+						"klass":
+						{
+							"name": "ServiceOrderBy"
+						},
+						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"owningClassifier":
+							{
+								"name": "ServiceOrderBy"
+							},
 							"name": "ordinal"
 						}
 					}

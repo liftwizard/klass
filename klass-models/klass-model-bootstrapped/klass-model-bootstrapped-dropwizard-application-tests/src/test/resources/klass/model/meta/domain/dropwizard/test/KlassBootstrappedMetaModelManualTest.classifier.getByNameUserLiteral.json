@@ -8,7 +8,7 @@
 	"abstractClass": false,
 	"superClass":
 	{
-		"name": "ExpressionValue"
+		"name": "LiteralValue"
 	},
 	"associationEnds": [],
 	"parameterizedProperties": []
