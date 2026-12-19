@@ -8,10 +8,12 @@
 	"urls": [
 		{
 			"url": "/unownedNaturalSelfOneToManyNode",
+			"ordinal": 0,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{
