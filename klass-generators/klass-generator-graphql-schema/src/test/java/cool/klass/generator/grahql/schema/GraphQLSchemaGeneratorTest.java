@@ -57,7 +57,7 @@ class GraphQLSchemaGeneratorTest
 		var generator = new GraphQLSchemaGenerator(domainModel);
 		generator.writeFiles(outputPath);
 
-		// Both files define every type of the domain model, so loading both defines every type twice.
+		// Each file defines only the types of its own package, and refers by name to the types that the other file defines.
 		this.assertSchema("catalog", readSchema(outputPath, CATALOG_PACKAGE));
 		this.assertSchema("people", readSchema(outputPath, PEOPLE_PACKAGE));
 	}
