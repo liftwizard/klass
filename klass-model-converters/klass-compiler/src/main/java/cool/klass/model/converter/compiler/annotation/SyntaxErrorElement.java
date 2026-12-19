@@ -25,14 +25,8 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
-import cool.klass.model.meta.grammar.KlassLexer;
-import org.antlr.v4.runtime.BufferedTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.antlr.v4.runtime.Token;
 
-/**
- * Stands in for the element that a syntax error is in, because a source file with a syntax error has no elements.
- */
 final class SyntaxErrorElement
 	implements IAntlrElement
 {
@@ -42,10 +36,18 @@ final class SyntaxErrorElement
 	@Nonnull
 	private final ParserRuleContext offendingContext;
 
-	SyntaxErrorElement(@Nonnull CompilationUnit compilationUnit, @Nonnull ParserRuleContext offendingContext)
+	@Nonnull
+	private final TokenRange contextRange;
+
+	SyntaxErrorElement(
+		@Nonnull CompilationUnit compilationUnit,
+		@Nonnull ParserRuleContext offendingContext,
+		@Nonnull TokenRange contextRange
+	)
 	{
 		this.compilationUnit = Objects.requireNonNull(compilationUnit);
 		this.offendingContext = Objects.requireNonNull(offendingContext);
+		this.contextRange = Objects.requireNonNull(contextRange);
 	}
 
 	@Nonnull
@@ -85,53 +87,7 @@ final class SyntaxErrorElement
 	@Override
 	public TokenRange getContextBefore()
 	{
-		BufferedTokenStream tokenStream = this.compilationUnit.getTokenStream();
-		Token offendingToken = this.offendingContext.getStart();
-		Token lastTokenWithCode = SyntaxErrorElement.getLastTokenWithCode(tokenStream, offendingToken);
-		Token stopToken = SyntaxErrorElement.getLastTokenOnLine(tokenStream, lastTokenWithCode);
-		if (lastTokenWithCode.getLine() != offendingToken.getLine())
-		{
-			return new TokenRange(lastTokenWithCode, stopToken);
-		}
-
-		int previousLine = offendingToken.getLine() - 1;
-		int startTokenIndex = lastTokenWithCode.getTokenIndex();
-		while (startTokenIndex > 0 && tokenStream.get(startTokenIndex - 1).getLine() >= previousLine)
-		{
-			startTokenIndex -= 1;
-		}
-		return new TokenRange(tokenStream.get(startTokenIndex), stopToken);
-	}
-
-	@Nonnull
-	private static Token getLastTokenWithCode(@Nonnull BufferedTokenStream tokenStream, @Nonnull Token offendingToken)
-	{
-		if (offendingToken.getType() != Token.EOF)
-		{
-			return offendingToken;
-		}
-
-		int tokenIndex = offendingToken.getTokenIndex();
-		while (tokenIndex > 0 && tokenStream.get(tokenIndex - 1).getChannel() == KlassLexer.WHITESPACE_CHANNEL)
-		{
-			tokenIndex -= 1;
-		}
-		return tokenIndex == 0 ? offendingToken : tokenStream.get(tokenIndex - 1);
-	}
-
-	@Nonnull
-	private static Token getLastTokenOnLine(@Nonnull BufferedTokenStream tokenStream, @Nonnull Token token)
-	{
-		int tokenIndex = token.getTokenIndex();
-		while (
-			tokenIndex + 1 < tokenStream.size() &&
-			tokenStream.get(tokenIndex + 1).getLine() == token.getLine() &&
-			tokenStream.get(tokenIndex + 1).getType() != Token.EOF
-		)
-		{
-			tokenIndex += 1;
-		}
-		return tokenStream.get(tokenIndex);
+		return this.contextRange;
 	}
 
 	@Override

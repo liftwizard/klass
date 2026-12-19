@@ -3,9 +3,12 @@
 
 At (AssociationEndStrayDot.klass:5:27)
 
+[39m1║ [35mpackage [39mtest
+[39m3║ [39massociation [39mExampleHasOthers
 [39m4║ [36m{
 [39m5║     [39mexample[36m: [39mExample[36m[[34m1[36m..[34m1[36m][36m.[36m;
 [39m ║ [31m                          ^
+[39m7║ [36m}
 [m
 [36mLocation:  [mAssociationEndStrayDot.klass:5:27[m
 [36mFile:      [mAssociationEndStrayDot.klass[m

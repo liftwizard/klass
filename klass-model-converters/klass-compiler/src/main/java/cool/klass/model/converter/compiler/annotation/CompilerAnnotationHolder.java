@@ -324,7 +324,11 @@ public class CompilerAnnotationHolder
 			offendingContext,
 			Lists.immutable.with(offendingContext),
 			Lists.immutable.empty(),
-			Lists.immutable.with(new SyntaxErrorElement(syntaxError.compilationUnit(), offendingContext))
+			syntaxError
+				.getContextRanges()
+				.collect((contextRange) ->
+					new SyntaxErrorElement(syntaxError.compilationUnit(), offendingContext, contextRange)
+				)
 		);
 		this.compilerAnnotations.add(
 			new CompilerAnnotation(
