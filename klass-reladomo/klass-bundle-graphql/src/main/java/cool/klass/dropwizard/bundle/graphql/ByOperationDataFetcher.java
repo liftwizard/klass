@@ -16,12 +16,15 @@
 
 package cool.klass.dropwizard.bundle.graphql;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 import com.gs.fw.common.mithra.MithraList;
 import com.gs.fw.common.mithra.finder.Operation;
 import com.gs.fw.common.mithra.finder.RelatedFinder;
+import com.gs.fw.common.mithra.finder.orderby.OrderBy;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.reladomo.tree.RootReladomoTreeNode;
@@ -64,7 +67,10 @@ public class ByOperationDataFetcher
 		Map<String, Object> arguments = environment.getArguments();
 		var inputOperation = (String) arguments.get("operation");
 		Operation operation = this.compileOperation(this.finder, inputOperation);
+		Object inputOrderBy = arguments.get("orderBy");
+		Optional<OrderBy> orderBys = ByFinderDataFetcher.getOrderBys(this.finder, (List<Map<String, ?>>) inputOrderBy);
 		MithraList<?> result = this.finder.findMany(operation);
+		orderBys.ifPresent(result::setOrderBy);
 
 		DataFetchingFieldSelectionSet selectionSet = environment.getSelectionSet();
 		RootReladomoTreeNode rootReladomoTreeNode = this.reladomoTreeGraphqlConverter.convert(this.klass, selectionSet);

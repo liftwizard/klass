@@ -3,13 +3,13 @@
 	{
 		"enumerationByOperation": [
 			{
-				"name": "Multiplicity"
+				"name": "Verb"
 			},
 			{
 				"name": "Operator"
 			},
 			{
-				"name": "Verb"
+				"name": "Multiplicity"
 			}
 		]
 	}
