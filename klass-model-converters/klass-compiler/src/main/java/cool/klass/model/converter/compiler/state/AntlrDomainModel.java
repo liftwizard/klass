@@ -48,6 +48,7 @@ import cool.klass.model.meta.domain.EnumerationImpl.EnumerationBuilder;
 import cool.klass.model.meta.domain.InterfaceImpl.InterfaceBuilder;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
 import cool.klass.model.meta.domain.SourceCodeImpl.SourceCodeBuilderImpl;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.TopLevelElement.TopLevelElementBuilder;
 import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
@@ -462,6 +463,17 @@ public class AntlrDomainModel
 		{
 			topLevelElement.reportNameErrors(compilerAnnotationHolder);
 			topLevelElement.reportErrors(compilerAnnotationHolder);
+		}
+
+		for (AntlrClass klass : this.klasses)
+		{
+			String aggregatesName = klass.getName() + Klass.AGGREGATES_OBJECT_NAME_SUFFIX;
+			Optional.ofNullable(this.classifiersByName.get(aggregatesName)).ifPresent((classifier) ->
+				klass.reportReservedAggregatesClassName(compilerAnnotationHolder, classifier)
+			);
+			Optional.ofNullable(this.enumerationsByName.get(aggregatesName)).ifPresent((enumeration) ->
+				klass.reportReservedAggregatesClassName(compilerAnnotationHolder, enumeration)
+			);
 		}
 
 		for (AntlrClassifier classifier : this.classifiers)

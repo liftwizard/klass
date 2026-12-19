@@ -360,6 +360,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		return this.aggregation != null;
 	}
 
+	public AntlrAggregation getAggregation()
+	{
+		return Objects.requireNonNull(this.aggregation);
+	}
+
 	public void addMinLengthValidation(AntlrMinLengthPropertyValidation minLengthValidation)
 	{
 		this.validations.add(minLengthValidation);

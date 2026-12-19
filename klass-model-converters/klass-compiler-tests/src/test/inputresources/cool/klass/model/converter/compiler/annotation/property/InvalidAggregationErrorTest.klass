@@ -239,3 +239,27 @@ association TallyHasLaterMarks
 
     relationship this.id < Mark.tallyId
 }
+
+class Survey
+{
+    id: Long key;
+    aggregates: String;
+    numberOfResponses: Long { count(this.responses) }
+}
+
+class SurveyResponse
+{
+    surveyId: Long key;
+    respondentId: String key;
+}
+
+association SurveyHasResponses
+{
+    survey: Survey[1..1];
+    responses: SurveyResponse[0..*];
+}
+
+class SurveyAggregates
+{
+    id: Long key;
+}

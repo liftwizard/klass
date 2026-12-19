@@ -33,6 +33,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.InterfaceImpl.InterfaceBuilder;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder;
 import cool.klass.model.meta.domain.property.AbstractProperty.PropertyBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
@@ -484,7 +485,66 @@ public class AntlrClass
 		this.reportVersionErrors(compilerAnnotationHolder);
 		this.reportTransientInheritance(compilerAnnotationHolder);
 		this.reportTransientIdProperties(compilerAnnotationHolder);
+		this.reportReservedAggregatesMemberNames(compilerAnnotationHolder);
 		// TODO: parameterized properties
+	}
+
+	// TODO: Report a member named 'aggregates' that is inherited from a superclass or an interface
+	private void reportReservedAggregatesMemberNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		for (AntlrProperty member : this.declaredPropertiesByName.get(Klass.AGGREGATES_RELATIONSHIP_NAME))
+		{
+			String qualifiedName = this.getName() + "." + member.getName();
+			this.reportReservedAggregatesName(compilerAnnotationHolder, member, qualifiedName);
+		}
+	}
+
+	public void reportReservedAggregatesClassName(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrNamedElement namedElement
+	)
+	{
+		this.reportReservedAggregatesName(compilerAnnotationHolder, namedElement, namedElement.getName());
+	}
+
+	private void reportReservedAggregatesName(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrNamedElement namedElement,
+		@Nonnull String qualifiedName
+	)
+	{
+		this.declaredDataTypeProperties
+			.detectOptional(AntlrDataTypeProperty::hasAggregation)
+			.ifPresent((aggregateProperty) ->
+			{
+				String message = String.format(
+					"Name '%s' is reserved for the aggregate properties of class '%s'. Rename '%s'.",
+					qualifiedName,
+					this.getName(),
+					qualifiedName
+				);
+				// TODO: Show the aggregate property when it is declared in another file
+				if (!aggregateProperty.getCompilationUnit().equals(namedElement.getCompilationUnit()))
+				{
+					compilerAnnotationHolder.add("ERR_AGG_RSV", message, namedElement, namedElement.getNameContext());
+					return;
+				}
+
+				compilerAnnotationHolder.add(
+					"ERR_AGG_RSV",
+					message,
+					namedElement,
+					namedElement
+						.getSurroundingElements()
+						.newWith(aggregateProperty)
+						.newWithAll(aggregateProperty.getSurroundingElements())
+						.distinct(),
+					Lists.immutable.with(
+						namedElement.getNameContext(),
+						aggregateProperty.getAggregation().getElementContext()
+					)
+				);
+			});
 	}
 
 	private void reportMultipleOppositesWithModifier(
