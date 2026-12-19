@@ -112,6 +112,24 @@ service ExpressionValueResource on ExpressionValue
         }
 }
 
+service LiteralValueResource on LiteralValue
+{
+    /literalValue/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : LiteralValueProjection;
+        }
+    /literalValue
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : LiteralValueProjection;
+        }
+}
+
 service UserLiteralResource on UserLiteral
 {
     /userLiteral/{id: Long[1..1]}
