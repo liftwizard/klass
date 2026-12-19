@@ -958,6 +958,60 @@ service SharedNaturalForeignKeyTwoSelfResource on SharedNaturalForeignKeyTwoSelf
         }
 }
 
+service SharedNaturalForeignKeyTwoClassesFirstTargetResource on SharedNaturalForeignKeyTwoClassesFirstTarget
+{
+    /sharedNaturalForeignKeyTwoClassesFirstTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoClassesFirstTargetProjection;
+        }
+    /sharedNaturalForeignKeyTwoClassesFirstTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoClassesFirstTargetProjection;
+        }
+}
+
+service SharedNaturalForeignKeyTwoClassesSecondTargetResource on SharedNaturalForeignKeyTwoClassesSecondTarget
+{
+    /sharedNaturalForeignKeyTwoClassesSecondTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoClassesSecondTargetProjection;
+        }
+    /sharedNaturalForeignKeyTwoClassesSecondTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoClassesSecondTargetProjection;
+        }
+}
+
+service SharedNaturalForeignKeyTwoClassesSourceResource on SharedNaturalForeignKeyTwoClassesSource
+{
+    /sharedNaturalForeignKeyTwoClassesSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedNaturalForeignKeyTwoClassesSourceProjection;
+        }
+    /sharedNaturalForeignKeyTwoClassesSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoClassesSourceProjection;
+        }
+}
+
 service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDerivedProperty
 {
     /classOwningClassWithDerivedProperty/{key: String[1..1]}

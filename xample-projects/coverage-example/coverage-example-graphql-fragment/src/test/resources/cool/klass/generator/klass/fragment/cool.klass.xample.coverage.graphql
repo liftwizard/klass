@@ -732,6 +732,32 @@ fragment SharedNaturalForeignKeyTwoSelfFragment on SharedNaturalForeignKeyTwoSel
 	}
 }
 
+fragment SharedNaturalForeignKeyTwoClassesFirstTargetFragment on SharedNaturalForeignKeyTwoClassesFirstTarget
+{
+	key
+	value
+}
+
+fragment SharedNaturalForeignKeyTwoClassesSecondTargetFragment on SharedNaturalForeignKeyTwoClassesSecondTarget
+{
+	key
+	value
+}
+
+fragment SharedNaturalForeignKeyTwoClassesSourceFragment on SharedNaturalForeignKeyTwoClassesSource
+{
+	key
+	value
+	firstTarget
+	{
+		key
+	}
+	secondTarget
+	{
+		key
+	}
+}
+
 fragment ClassOwningClassWithDerivedPropertyFragment on ClassOwningClassWithDerivedProperty
 {
 	key

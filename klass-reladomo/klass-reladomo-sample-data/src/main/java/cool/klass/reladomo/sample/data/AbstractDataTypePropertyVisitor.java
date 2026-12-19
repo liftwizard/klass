@@ -20,9 +20,11 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -30,7 +32,6 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.visitor.DataTypePropertyVisitor;
-import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.bag.sorted.MutableSortedBag;
 import org.eclipse.collections.api.factory.SortedBags;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -71,7 +72,9 @@ public abstract class AbstractDataTypePropertyVisitor
 	{
 		if (primitiveProperty.isForeignKey())
 		{
-			Pair<AssociationEnd, DataTypeProperty> pair = this.getForeignKeyToMatch(primitiveProperty);
+			Pair<AssociationEnd, DataTypeProperty> pair = AbstractDataTypePropertyVisitor.getForeignKeyToMatch(
+				primitiveProperty
+			);
 			AssociationEnd associationEnd = pair.getOne();
 			DataTypeProperty keyProperty = pair.getTwo();
 
@@ -88,9 +91,8 @@ public abstract class AbstractDataTypePropertyVisitor
 				{
 					String emoji = keyProperty.isUserId() ? "" : " " + this.getSelfReferentialParentEmoji();
 					this.result = String.format(
-						"%s %s %d%s",
-						associationEnd.getType().getName(),
-						keyProperty.getName(),
+						"%s %d%s",
+						AbstractDataTypePropertyVisitor.getKeyName(associationEnd.getType(), keyProperty),
 						parentIndex,
 						emoji
 					);
@@ -110,9 +112,8 @@ public abstract class AbstractDataTypePropertyVisitor
 			// that will be used in Authorization headers
 			String emoji = keyProperty.isUserId() ? "" : " " + this.getEmoji();
 			this.result = String.format(
-				"%s %s %d%s",
-				associationEnd.getType().getName(),
-				keyProperty.getName(),
+				"%s %d%s",
+				AbstractDataTypePropertyVisitor.getKeyName(associationEnd.getType(), keyProperty),
 				this.getIndex(),
 				emoji
 			);
@@ -122,9 +123,8 @@ public abstract class AbstractDataTypePropertyVisitor
 			// HTTP headers are ASCII-only per RFC 7230, so skip emoji for userId properties
 			String emoji = primitiveProperty.isUserId() ? "" : " " + this.getEmoji();
 			this.result = String.format(
-				"%s %s %d%s",
-				primitiveProperty.getOwningClassifier().getName(),
-				primitiveProperty.getName(),
+				"%s %d%s",
+				AbstractDataTypePropertyVisitor.getKeyName(primitiveProperty.getOwningClassifier(), primitiveProperty),
 				this.getNumber(primitiveProperty),
 				emoji
 			);
@@ -133,25 +133,37 @@ public abstract class AbstractDataTypePropertyVisitor
 
 	/**
 	 * Returns the association end and key whose value the foreign key copies.
-	 * A String value starts with the name of one class, so a foreign key shared by associations to several classes cannot match them all.
+	 * A foreign key shared by several associations copies the first, and the keys of the others take the same values.
 	 */
-	private Pair<AssociationEnd, DataTypeProperty> getForeignKeyToMatch(@Nonnull PrimitiveProperty primitiveProperty)
+	private static Pair<AssociationEnd, DataTypeProperty> getForeignKeyToMatch(@Nonnull DataTypeProperty foreignKey)
 	{
-		RichIterable<Pair<AssociationEnd, DataTypeProperty>> pairs = primitiveProperty
-			.getKeysMatchingThisForeignKey()
-			.keyValuesView();
-		RichIterable<String> typeNames = pairs.collect((pair) -> pair.getOne().getType().getName()).toSet();
-		if (typeNames.size() > 1)
-		{
-			// TODO: Generate the same key values for classes that are targets of one shared foreign key
-			String message = String.format(
-				"Cannot generate sample data for String foreign key '%s', because it is shared by associations to several classes: %s.",
-				primitiveProperty,
-				typeNames.toSortedList().makeString()
-			);
-			throw new UnsupportedOperationException(message);
-		}
-		return pairs.getFirst();
+		return foreignKey.getKeysMatchingThisForeignKey().keyValuesView().getFirst();
+	}
+
+	/**
+	 * Returns the class name and property name that start the values of a String key.
+	 * They are the key's own, unless a foreign key shared by several associations copies another key, whose names the key then takes.
+	 */
+	private static String getKeyName(@Nonnull Classifier classifier, @Nonnull DataTypeProperty keyProperty)
+	{
+		return AbstractDataTypePropertyVisitor.getSharedKeyToMatch(keyProperty)
+			.map((pair) -> pair.getOne().getType().getName() + " " + pair.getTwo().getName())
+			.orElseGet(() -> classifier.getName() + " " + keyProperty.getName());
+	}
+
+	/**
+	 * Returns the association end and key that a key takes its values from, when a foreign key shared by several associations copies that key and not this one.
+	 */
+	private static Optional<Pair<AssociationEnd, DataTypeProperty>> getSharedKeyToMatch(
+		@Nonnull DataTypeProperty keyProperty
+	)
+	{
+		// TODO: Follow a chain of shared foreign keys, where the key to match takes its values from a third key
+		return keyProperty
+			.getForeignKeysMatchingThisKey()
+			.valuesView()
+			.collect(AbstractDataTypePropertyVisitor::getForeignKeyToMatch)
+			.detectWithOptional((pair, key) -> pair.getTwo() != key, keyProperty);
 	}
 
 	@Override
