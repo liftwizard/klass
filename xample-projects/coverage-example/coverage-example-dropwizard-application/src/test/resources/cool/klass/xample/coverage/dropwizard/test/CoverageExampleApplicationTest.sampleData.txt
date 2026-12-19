@@ -16,9 +16,9 @@ key                               , classOwningClassWithDerivedPropertyKey
 "ClassWithDerivedProperty key 2 ✌", "ClassOwningClassWithDerivedProperty key 2 ✌"
 
 class cool.klass.xample.coverage.CompositeKeyReferenceMapping
-systemFrom             , systemTo, sourceKey                            , targetParentKey                            , targetName
-"1999-12-31 23:59:00.0", null    , "CompositeKeyReferenceSource key 1 ☝", "CompositeKeyReferenceTargetParent key 1 ☝", "CompositeKeyReferenceTarget name 1 ☝"
-"1999-12-31 23:59:00.0", null    , "CompositeKeyReferenceSource key 2 ✌", "CompositeKeyReferenceTargetParent key 2 ✌", "CompositeKeyReferenceTarget name 2 ✌"
+sourceKey                            , targetParentKey                            , targetName
+"CompositeKeyReferenceSource key 1 ☝", "CompositeKeyReferenceTargetParent key 1 ☝", "CompositeKeyReferenceTarget name 1 ☝"
+"CompositeKeyReferenceSource key 2 ✌", "CompositeKeyReferenceTargetParent key 2 ✌", "CompositeKeyReferenceTarget name 2 ✌"
 
 class cool.klass.xample.coverage.CompositeKeyReferenceSource
 key                                  , targetParentKey                            , targetName                            , value
