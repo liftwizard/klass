@@ -1,0 +1,3 @@
+[
+	"Error at 'CompositeKeyReferenceTarget.mappings[0]'. Could not find existing persistent instance for association end 'CompositeKeyReferenceTarget.mappings: CompositeKeyReferenceMapping[0..*]' with key {sourceKey: missing source, targetParentKey: parent 1, targetName: target 1}."
+]
