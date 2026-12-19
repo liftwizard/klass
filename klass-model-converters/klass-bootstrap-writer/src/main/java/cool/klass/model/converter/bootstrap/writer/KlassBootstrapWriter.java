@@ -844,6 +844,15 @@ public class KlassBootstrapWriter
 		bootstrappedProjectionElement.setOrdinal(projectionChild.getOrdinal());
 		bootstrappedProjectionElement.setParentId(bootstrappedProjectionParent.getId());
 		bootstrappedProjectionElement.insert();
+
+		var bootstrappedProjectionChild = new klass.model.meta.domain.ProjectionChild();
+		bootstrappedProjectionChild.setId(bootstrappedProjectionElement.getId());
+		Classifier declaredClassifier = projectionChild.getDeclaredClassifier();
+		if (declaredClassifier != projectionChild.getParent().orElseThrow().getClassifier())
+		{
+			bootstrappedProjectionChild.setQualifyingClassifierName(declaredClassifier.getName());
+		}
+		bootstrappedProjectionChild.insert();
 		return bootstrappedProjectionElement;
 	}
 
