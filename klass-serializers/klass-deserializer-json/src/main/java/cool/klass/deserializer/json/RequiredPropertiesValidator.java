@@ -631,29 +631,13 @@ public class RequiredPropertiesValidator
 
 			if (this.operationMode == OperationMode.REPLACE && associationEnd.isFinal() && !isKeyReference)
 			{
-				String warning = String.format(
-					"Expected value for required final property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.contextStack.addWarning(warning);
+				this.handleAbsent(associationEnd, jsonNode, "required final", Severity.WARNING);
 				return;
 			}
 
 			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate() && !isKeyReference)
 			{
-				String warning = String.format(
-					"Expected value for required private property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.contextStack.addWarning(warning);
+				this.handleAbsent(associationEnd, jsonNode, "required private", Severity.WARNING);
 				return;
 			}
 
@@ -663,15 +647,7 @@ public class RequiredPropertiesValidator
 				(this.operationMode == OperationMode.PATCH && (jsonNode.isNull() || isKeyReference))
 			)
 			{
-				String error = String.format(
-					"Expected value for required property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.addError(error);
+				this.handleAbsent(associationEnd, jsonNode, "required", Severity.ERROR);
 				return;
 			}
 		}
@@ -684,6 +660,33 @@ public class RequiredPropertiesValidator
 		{
 			this.handleToManyOutsideComposite(associationEnd, jsonNode);
 		}
+	}
+
+	private void handleAbsent(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode jsonNode,
+		String propertyKind,
+		Severity severity
+	)
+	{
+		String annotation = String.format(
+			"Expected value for %s property '%s.%s: %s[%s]' but value was %s.",
+			propertyKind,
+			associationEnd.getOwningClassifier().getName(),
+			associationEnd.getName(),
+			associationEnd.getType(),
+			associationEnd.getMultiplicity().getPrettyName(),
+			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
+		);
+		this.contextStack.runWithContext(new ContextNode(associationEnd), () ->
+		{
+			switch (severity)
+			{
+				case ERROR -> this.addError(annotation);
+				case WARNING -> this.contextStack.addWarning(annotation);
+				default -> throw new AssertionError("Unexpected value: " + severity);
+			}
+		});
 	}
 
 	private boolean isKeyReferenceOfToManyChild(@Nonnull AssociationEnd associationEnd)
@@ -712,15 +715,7 @@ public class RequiredPropertiesValidator
 		{
 			if (associationEnd.isRequired() && this.operationMode != OperationMode.PATCH)
 			{
-				String error = String.format(
-					"Expected value for required property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.addError(error);
+				this.handleAbsent(associationEnd, jsonNode, "required", Severity.ERROR);
 			}
 			return;
 		}
@@ -760,15 +755,7 @@ public class RequiredPropertiesValidator
 		{
 			if (associationEnd.isRequired())
 			{
-				String error = String.format(
-					"Expected value for required property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.addError(error);
+				this.handleAbsent(associationEnd, jsonNode, "required", Severity.ERROR);
 			}
 			return;
 		}
@@ -818,16 +805,7 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		String error = String.format(
-			"Expected value for %s property '%s.%s: %s[%s]' but value was %s.",
-			propertyKind,
-			associationEnd.getOwningClassifier().getName(),
-			associationEnd.getName(),
-			associationEnd.getType(),
-			associationEnd.getMultiplicity().getPrettyName(),
-			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-		);
-		this.addError(error);
+		this.handleAbsent(associationEnd, jsonNode, propertyKind, Severity.ERROR);
 	}
 
 	protected void handleOwnedAssociationEnd(@Nonnull AssociationEnd associationEnd, @Nonnull ObjectNode objectNode)
@@ -856,29 +834,13 @@ public class RequiredPropertiesValidator
 
 			if (this.operationMode == OperationMode.REPLACE && associationEnd.isFinal())
 			{
-				String warning = String.format(
-					"Expected value for required final property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.contextStack.addWarning(warning);
+				this.handleAbsent(associationEnd, jsonNode, "required final", Severity.WARNING);
 				return;
 			}
 
 			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate())
 			{
-				String warning = String.format(
-					"Expected value for required private property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.contextStack.addWarning(warning);
+				this.handleAbsent(associationEnd, jsonNode, "required private", Severity.WARNING);
 				return;
 			}
 
@@ -888,15 +850,7 @@ public class RequiredPropertiesValidator
 				(this.operationMode == OperationMode.PATCH && jsonNode.isNull())
 			)
 			{
-				String error = String.format(
-					"Expected value for required property '%s.%s: %s[%s]' but value was %s.",
-					associationEnd.getOwningClassifier().getName(),
-					associationEnd.getName(),
-					associationEnd.getType(),
-					associationEnd.getMultiplicity().getPrettyName(),
-					jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
-				);
-				this.addError(error);
+				this.handleAbsent(associationEnd, jsonNode, "required", Severity.ERROR);
 				return;
 			}
 		}
