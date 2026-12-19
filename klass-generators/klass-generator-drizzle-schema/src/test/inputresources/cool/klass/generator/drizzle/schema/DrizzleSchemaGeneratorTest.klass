@@ -31,20 +31,6 @@ class Question
     dueDate    : LocalDate?;
 }
 
-class Profile
-{
-    userId: String key;
-}
-
-// Same column as the inferred createdBy audit relationship, but to a different class, so its index is an exact duplicate
-association QuestionHasAuthor
-{
-    questionsAuthored: Question[0..*];
-    author           : Profile[0..1] final;
-
-    relationship this.createdById == Profile.userId
-}
-
 class Tag
     systemTemporal
 {
@@ -108,4 +94,13 @@ association QuestionHasContentBlobs
     contentBlobs: ContentBlob[0..*];
 
     relationship this.id == ContentBlob.questionId
+}
+
+// Same column to the same key as QuestionHasContentBlobs, so its index is an exact duplicate
+association QuestionHasFirstContentBlobs
+{
+    questionOfFirstContentBlob: Question[0..1];
+    firstContentBlobs         : ContentBlob[0..*];
+
+    relationship this.id == ContentBlob.questionId && ContentBlob.position == "0"
 }

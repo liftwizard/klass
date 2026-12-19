@@ -17,22 +17,8 @@
 package cool.klass.model.converter.compiler.annotation.association;
 
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
-import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ForeignKeyMatchingDifferentKeysErrorTest
 	extends AbstractKlassCompilerErrorTestCase
 {
-	// TODO: Report a relationship that matches one foreign key to two keys as a compiler error.
-	@Override
-	@Test
-	public void smokeTest()
-	{
-		AssertionError assertionError = assertThrows(AssertionError.class, () -> this.assertCompilationSucceeds(false));
-		assertThat(assertionError.getMessage()).isEqualTo(
-			"TODO: Is it sometimes valid to have a single foreign key relate to many different primary keys on different types?"
-		);
-	}
 }
