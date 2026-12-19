@@ -70,7 +70,7 @@ public class ByFinderDataFetcher
 		Object inputOperation = arguments.get("operation");
 		Operation operation = this.getOperation((Map<?, ?>) inputOperation);
 		Object inputOrderBy = arguments.get("orderBy");
-		Optional<OrderBy> orderBys = this.getOrderBys((List<Map<String, ?>>) inputOrderBy);
+		Optional<OrderBy> orderBys = ByFinderDataFetcher.getOrderBys(this.finder, (List<Map<String, ?>>) inputOrderBy);
 		MithraList<?> result = this.finder.findMany(operation);
 		orderBys.ifPresent(result::setOrderBy);
 
@@ -99,11 +99,11 @@ public class ByFinderDataFetcher
 		}
 	}
 
-	public Optional<OrderBy> getOrderBys(List<Map<String, ?>> inputOrderBy)
+	public static Optional<OrderBy> getOrderBys(RelatedFinder<?> finder, List<Map<String, ?>> inputOrderBy)
 	{
 		try
 		{
-			return GraphQLQueryToOrderByConverter.convertOrderByList(this.finder, inputOrderBy);
+			return GraphQLQueryToOrderByConverter.convertOrderByList(finder, inputOrderBy);
 		}
 		catch (LiftwizardGraphQLContextException e)
 		{
