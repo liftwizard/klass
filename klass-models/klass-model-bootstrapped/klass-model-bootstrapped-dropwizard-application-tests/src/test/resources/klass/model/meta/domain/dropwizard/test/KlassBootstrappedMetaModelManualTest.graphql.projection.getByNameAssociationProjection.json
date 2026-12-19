@@ -7,7 +7,78 @@
 			"packageName": "klass.model.meta.domain",
 			"rootProjection":
 			{
-				"id": 29
+				"classifier":
+				{
+					"name": "Association"
+				},
+				"children": [
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "name",
+						"qualifyingClassifier": null,
+						"headerText": "NamedElement name",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "NamedElement"
+							},
+							"name": "name"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "packageName",
+						"qualifyingClassifier": null,
+						"headerText": "PackageableElement packageName",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "PackageableElement"
+							},
+							"name": "packageName"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "associationEnds",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Association"
+							},
+							"name": "associationEnds"
+						},
+						"projection":
+						{
+							"name": "AssociationEndProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "criteria",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Association"
+							},
+							"name": "criteria"
+						},
+						"projection":
+						{
+							"name": "CriteriaProjection"
+						},
+						"children": []
+					}
+				]
 			}
 		}
 	}

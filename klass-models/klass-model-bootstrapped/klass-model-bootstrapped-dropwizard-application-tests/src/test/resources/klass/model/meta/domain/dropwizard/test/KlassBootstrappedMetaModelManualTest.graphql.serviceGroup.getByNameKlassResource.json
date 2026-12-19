@@ -35,7 +35,31 @@
 							},
 							"queryCriteria":
 							{
-								"id": 108
+								"__typename": "OperatorCriteria",
+								"operator": "EQUALS",
+								"sourceExpressionValue":
+								{
+									"__typename": "ThisMemberReferencePath",
+									"klass":
+									{
+										"name": "Klass"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"__typename": "PrimitiveProperty",
+										"name": "name"
+									}
+								},
+								"targetExpressionValue":
+								{
+									"__typename": "ParameterReference",
+									"parameter":
+									{
+										"__typename": "PrimitiveParameter",
+										"name": "name"
+									}
+								}
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,
@@ -48,7 +72,31 @@
 							"projection": null,
 							"queryCriteria":
 							{
-								"id": 109
+								"__typename": "OperatorCriteria",
+								"operator": "EQUALS",
+								"sourceExpressionValue":
+								{
+									"__typename": "ThisMemberReferencePath",
+									"klass":
+									{
+										"name": "Klass"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"__typename": "PrimitiveProperty",
+										"name": "name"
+									}
+								},
+								"targetExpressionValue":
+								{
+									"__typename": "ParameterReference",
+									"parameter":
+									{
+										"__typename": "PrimitiveParameter",
+										"name": "name"
+									}
+								}
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,
@@ -61,7 +109,31 @@
 							"projection": null,
 							"queryCriteria":
 							{
-								"id": 110
+								"__typename": "OperatorCriteria",
+								"operator": "EQUALS",
+								"sourceExpressionValue":
+								{
+									"__typename": "ThisMemberReferencePath",
+									"klass":
+									{
+										"name": "Klass"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"__typename": "PrimitiveProperty",
+										"name": "name"
+									}
+								},
+								"targetExpressionValue":
+								{
+									"__typename": "ParameterReference",
+									"parameter":
+									{
+										"__typename": "PrimitiveParameter",
+										"name": "name"
+									}
+								}
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,
@@ -83,7 +155,7 @@
 							},
 							"queryCriteria":
 							{
-								"id": 111
+								"__typename": "AllCriteria"
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,
@@ -93,7 +165,16 @@
 									"orderByDirection": "ASCENDING",
 									"thisMemberReferencePath":
 									{
-										"id": 214
+										"klass":
+										{
+											"name": "Klass"
+										},
+										"associationEnds": [],
+										"dataTypeProperty":
+										{
+											"__typename": "PrimitiveProperty",
+											"name": "ordinal"
+										}
 									}
 								}
 							]
@@ -104,7 +185,7 @@
 							"projection": null,
 							"queryCriteria":
 							{
-								"id": 112
+								"__typename": "AllCriteria"
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,
@@ -117,7 +198,7 @@
 							"projection": null,
 							"queryCriteria":
 							{
-								"id": 113
+								"__typename": "AllCriteria"
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,

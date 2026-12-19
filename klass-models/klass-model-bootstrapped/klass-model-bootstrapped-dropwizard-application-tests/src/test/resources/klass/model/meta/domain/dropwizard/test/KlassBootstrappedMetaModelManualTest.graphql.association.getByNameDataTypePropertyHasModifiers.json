@@ -35,7 +35,16 @@
 							"orderByDirection": "ASCENDING",
 							"thisMemberReferencePath":
 							{
-								"id": 197
+								"klass":
+								{
+									"name": "PropertyModifier"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"__typename": "PrimitiveProperty",
+									"name": "ordinal"
+								}
 							}
 						}
 					]
@@ -44,7 +53,72 @@
 			"criteria":
 			{
 				"__typename": "AndCriteria",
-				"id": 20
+				"left":
+				{
+					"__typename": "OperatorCriteria",
+					"operator": "EQUALS",
+					"sourceExpressionValue":
+					{
+						"__typename": "ThisMemberReferencePath",
+						"klass":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"__typename": "PrimitiveProperty",
+							"name": "classifierName"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "PropertyModifier"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"__typename": "PrimitiveProperty",
+							"name": "classifierName"
+						}
+					}
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"operator": "EQUALS",
+					"sourceExpressionValue":
+					{
+						"__typename": "ThisMemberReferencePath",
+						"klass":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"__typename": "PrimitiveProperty",
+							"name": "name"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "PropertyModifier"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"__typename": "PrimitiveProperty",
+							"name": "propertyName"
+						}
+					}
+				}
 			}
 		}
 	}

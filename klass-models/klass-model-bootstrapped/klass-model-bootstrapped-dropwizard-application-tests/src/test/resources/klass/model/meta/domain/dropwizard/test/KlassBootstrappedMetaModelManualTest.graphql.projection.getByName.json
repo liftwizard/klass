@@ -7,7 +7,189 @@
 			"packageName": "klass.model.meta.domain",
 			"rootProjection":
 			{
-				"id": 19
+				"classifier":
+				{
+					"name": "Klass"
+				},
+				"children": [
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "name",
+						"qualifyingClassifier": null,
+						"headerText": "NamedElement name",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "NamedElement"
+							},
+							"name": "name"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "packageName",
+						"qualifyingClassifier": null,
+						"headerText": "PackageableElement packageName",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "PackageableElement"
+							},
+							"name": "packageName"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "abstractClass",
+						"qualifyingClassifier": null,
+						"headerText": "Klass abstractClass",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "Klass"
+							},
+							"name": "abstractClass"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "superInterfaces",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Classifier"
+							},
+							"name": "superInterfaces"
+						},
+						"projection":
+						{
+							"name": "ClassifierInterfaceMappingProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "classifierModifiers",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Classifier"
+							},
+							"name": "classifierModifiers"
+						},
+						"projection":
+						{
+							"name": "ClassifierModifierProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "dataTypeProperties",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Classifier"
+							},
+							"name": "dataTypeProperties"
+						},
+						"projection":
+						{
+							"name": "DataTypePropertyProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionReferenceProperty",
+						"name": "superClass",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Klass"
+							},
+							"name": "superClass"
+						},
+						"children": [
+							{
+								"__typename": "ProjectionDataTypeProperty",
+								"name": "name",
+								"qualifyingClassifier": null,
+								"headerText": "NamedElement name",
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "NamedElement"
+									},
+									"name": "name"
+								},
+								"children": []
+							}
+						]
+					},
+					{
+						"__typename": "ProjectionReferenceProperty",
+						"name": "associationEnds",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Klass"
+							},
+							"name": "associationEnds"
+						},
+						"children": [
+							{
+								"__typename": "ProjectionDataTypeProperty",
+								"name": "name",
+								"qualifyingClassifier": null,
+								"headerText": "NamedElement name",
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "NamedElement"
+									},
+									"name": "name"
+								},
+								"children": []
+							}
+						]
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "parameterizedProperties",
+						"qualifyingClassifier": null,
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "Klass"
+							},
+							"name": "parameterizedProperties"
+						},
+						"projection":
+						{
+							"name": "ParameterizedPropertyProjection"
+						},
+						"children": []
+					}
+				]
 			}
 		}
 	}

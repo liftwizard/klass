@@ -32,7 +32,35 @@
 			"criteria":
 			{
 				"__typename": "OperatorCriteria",
-				"id": 5
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"klass":
+					{
+						"name": "Klass"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "superClassName"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "Klass"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				}
 			}
 		}
 	}
