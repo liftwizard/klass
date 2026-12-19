@@ -2723,6 +2723,118 @@
 					"__typename": "PrimitiveProperty",
 					"name": "ordinal"
 				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 204,
+				"klass":
+				{
+					"name": "PackageableElement"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 205,
+				"klass":
+				{
+					"name": "Enumeration"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 206,
+				"klass":
+				{
+					"name": "Interface"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 207,
+				"klass":
+				{
+					"name": "Klass"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 208,
+				"klass":
+				{
+					"name": "Classifier"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 209,
+				"klass":
+				{
+					"name": "Association"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 210,
+				"klass":
+				{
+					"name": "NamedProjection"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 211,
+				"klass":
+				{
+					"name": "ServiceGroup"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
 			}
 		]
 	}
