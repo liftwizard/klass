@@ -9,6 +9,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "key",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "key",
 				"dataTypeProperty":
 				{
@@ -23,6 +24,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "value",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "value",
 				"dataTypeProperty":
 				{
@@ -37,6 +39,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "version",
 				"children": [],
+				"qualifyingClassifier": null,
 				"associationEnd":
 				{
 					"owningClass":
@@ -54,6 +57,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "detail",
 				"children": [],
+				"qualifyingClassifier": null,
 				"associationEnd":
 				{
 					"owningClass":
@@ -71,6 +75,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "items",
 				"children": [],
+				"qualifyingClassifier": null,
 				"associationEnd":
 				{
 					"owningClass":

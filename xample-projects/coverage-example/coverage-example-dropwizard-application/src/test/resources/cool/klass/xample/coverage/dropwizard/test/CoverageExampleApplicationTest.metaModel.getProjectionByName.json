@@ -9,6 +9,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "userId",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "User userId",
 				"dataTypeProperty":
 				{
@@ -23,6 +24,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "systemFrom",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "User systemFrom",
 				"dataTypeProperty":
 				{
@@ -37,6 +39,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "systemTo",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "User systemTo",
 				"dataTypeProperty":
 				{
@@ -51,6 +54,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "firstName",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "User firstName",
 				"dataTypeProperty":
 				{
@@ -65,6 +69,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "lastName",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "User lastName",
 				"dataTypeProperty":
 				{
@@ -79,6 +84,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "email",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "User email",
 				"dataTypeProperty":
 				{

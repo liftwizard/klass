@@ -9,6 +9,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
 				"children": [],
+				"qualifyingClassifier": null,
 				"headerText": "ProjectionElement name",
 				"dataTypeProperty":
 				{
@@ -23,6 +24,7 @@
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "children",
 				"children": [],
+				"qualifyingClassifier": null,
 				"associationEnd":
 				{
 					"owningClass":
@@ -38,12 +40,13 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-				"name": "classifier",
+				"name": "qualifyingClassifier",
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"qualifyingClassifier": null,
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
@@ -55,6 +58,43 @@
 						}
 					}
 				],
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionChild"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "ProjectionChild"
+					},
+					"name": "qualifyingClassifier"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+				"name": "classifier",
+				"children": [
+					{
+						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+						"name": "name",
+						"children": [],
+						"qualifyingClassifier": null,
+						"headerText": "NamedElement name",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "NamedElement"
+							},
+							"name": "name"
+						}
+					}
+				],
+				"qualifyingClassifier":
+				{
+					"name": "RootProjection"
+				},
 				"associationEnd":
 				{
 					"owningClass":
@@ -76,6 +116,7 @@
 								"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 								"name": "name",
 								"children": [],
+								"qualifyingClassifier": null,
 								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
@@ -87,6 +128,7 @@
 								}
 							}
 						],
+						"qualifyingClassifier": null,
 						"associationEnd":
 						{
 							"owningClass":
@@ -100,6 +142,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"qualifyingClassifier": null,
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
@@ -111,6 +154,10 @@
 						}
 					}
 				],
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionWithAssociationEnd"
+				},
 				"associationEnd":
 				{
 					"owningClass":
@@ -128,6 +175,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"qualifyingClassifier": null,
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
@@ -139,6 +187,10 @@
 						}
 					}
 				],
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionProjectionReference"
+				},
 				"associationEnd":
 				{
 					"owningClass":
@@ -152,6 +204,10 @@
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "headerText",
 				"children": [],
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionDataTypeProperty"
+				},
 				"headerText": "ProjectionDataTypeProperty headerText",
 				"dataTypeProperty":
 				{
@@ -174,6 +230,7 @@
 								"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 								"name": "name",
 								"children": [],
+								"qualifyingClassifier": null,
 								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
@@ -185,6 +242,7 @@
 								}
 							}
 						],
+						"qualifyingClassifier": null,
 						"associationEnd":
 						{
 							"owningClass":
@@ -198,6 +256,7 @@
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"children": [],
+						"qualifyingClassifier": null,
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
@@ -209,6 +268,10 @@
 						}
 					}
 				],
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionDataTypeProperty"
+				},
 				"associationEnd":
 				{
 					"owningClass":

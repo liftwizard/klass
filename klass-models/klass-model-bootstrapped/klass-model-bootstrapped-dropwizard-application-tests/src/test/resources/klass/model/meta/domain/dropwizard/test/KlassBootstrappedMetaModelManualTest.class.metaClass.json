@@ -20,6 +20,9 @@
 			"name": "dataTypeProperties"
 		},
 		{
+			"name": "qualifiedProjectionChildren"
+		},
+		{
 			"name": "projections"
 		}
 	],
