@@ -3,27 +3,27 @@
 	{
 		"associations": [
 			{
-				"name": "EnumerationHasLiterals",
+				"name": "AssociationEndHasModifiers",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "enumeration",
+						"name": "associationEnd",
 						"direction": "SOURCE",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "Enumeration"
+							"name": "AssociationEnd"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "enumerationLiterals",
+						"name": "associationEndModifiers",
 						"direction": "TARGET",
-						"multiplicity": "ONE_TO_MANY",
+						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "EnumerationLiteral"
+							"name": "AssociationEndModifier"
 						},
 						"associationEndModifiers": [
 							{
@@ -35,7 +35,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 187
+									"id": 193
 								}
 							}
 						]
@@ -43,32 +43,32 @@
 				],
 				"criteria":
 				{
-					"__typename": "OperatorCriteria",
-					"id": 1
+					"__typename": "AndCriteria",
+					"id": 27
 				}
 			},
 			{
-				"name": "ClassifierHasClassifierInterfaceMapping",
+				"name": "AssociationEndHasOrderBy",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "subClassifier",
+						"name": "associationEnd",
 						"direction": "SOURCE",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "Classifier"
+							"name": "AssociationEnd"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "superInterfaces",
+						"name": "orderBys",
 						"direction": "TARGET",
 						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "ClassifierInterfaceMapping"
+							"name": "AssociationEndOrderBy"
 						},
 						"associationEndModifiers": [
 							{
@@ -80,7 +80,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 188
+									"id": 196
 								}
 							}
 						]
@@ -88,107 +88,29 @@
 				],
 				"criteria":
 				{
-					"__typename": "OperatorCriteria",
-					"id": 2
+					"__typename": "AndCriteria",
+					"id": 46
 				}
 			},
 			{
-				"name": "ClassifierInterfaceMappingHasInterface",
+				"name": "AssociationEndHasResultType",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "subClassifiers",
+						"name": "associationEndsResultTypeOf",
 						"direction": "SOURCE",
 						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "ClassifierInterfaceMapping"
+							"name": "AssociationEnd"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "superInterface",
+						"name": "resultType",
 						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Interface"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 3
-				}
-			},
-			{
-				"name": "ClassifierHasModifiers",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "owningClassifier",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Classifier"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "classifierModifiers",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "ClassifierModifier"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": [
-							{
-								"orderByDirection": "ASCENDING",
-								"thisMemberReferencePath":
-								{
-									"id": 189
-								}
-							}
-						]
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 4
-				}
-			},
-			{
-				"name": "ClassHasSuperClass",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "subClasses",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "Klass"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "superClass",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
 							"name": "Klass"
@@ -200,31 +122,31 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 5
+					"id": 26
 				}
 			},
 			{
-				"name": "EnumerationPropertyHasEnumeration",
+				"name": "AssociationEndOrderByHasMemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "enumerationProperties",
+						"name": "associationEndOrderBy",
 						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
+						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
-							"name": "EnumerationProperty"
+							"name": "AssociationEndOrderBy"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "enumeration",
+						"name": "thisMemberReferencePath",
 						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "Enumeration"
+							"name": "ThisMemberReferencePath"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
@@ -233,278 +155,44 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 6
+					"id": 49
 				}
 			},
 			{
-				"name": "ClassifierHasDataTypeTypeProperties",
+				"name": "AssociationHasCriteria",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "owningClassifier",
+						"name": "association",
 						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Classifier"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "dataTypeProperties",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "DataTypeProperty"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": [
-							{
-								"orderByDirection": "ASCENDING",
-								"thisMemberReferencePath":
-								{
-									"id": 190
-								}
-							}
-						]
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 7
-				}
-			},
-			{
-				"name": "DataTypePropertyHasMinLengthPropertyValidation",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "dataTypeProperty",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "DataTypeProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "minLengthValidation",
-						"direction": "TARGET",
 						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
-							"name": "MinLengthPropertyValidation"
+							"name": "Association"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "criteria",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Criteria"
 						},
 						"associationEndModifiers": [
 							{
 								"keyword": "owned"
 							}
 						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 8
-				}
-			},
-			{
-				"name": "DataTypePropertyHasMaxLengthPropertyValidation",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "dataTypeProperty",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "DataTypeProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "maxLengthValidation",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "MaxLengthPropertyValidation"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 11
-				}
-			},
-			{
-				"name": "PrimitivePropertyHasMinPropertyValidation",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "primitiveProperty",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "PrimitiveProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "minValidation",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "MinPropertyValidation"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 14
-				}
-			},
-			{
-				"name": "PrimitivePropertyHasMaxPropertyValidation",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "primitiveProperty",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "PrimitiveProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "maxValidation",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "MaxPropertyValidation"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 17
-				}
-			},
-			{
-				"name": "DataTypePropertyHasModifiers",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "dataTypeProperty",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "DataTypeProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "propertyModifiers",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "PropertyModifier"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": [
-							{
-								"orderByDirection": "ASCENDING",
-								"thisMemberReferencePath":
-								{
-									"id": 191
-								}
-							}
-						]
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 20
-				}
-			},
-			{
-				"name": "ParameterReferenceHasParameter",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "parameterReferences",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "ParameterReference"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "parameter",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Parameter"
-						},
-						"associationEndModifiers": [],
 						"orderBys": []
 					}
 				],
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 23
+					"id": 30
 				}
 			},
 			{
@@ -553,6 +241,80 @@
 				}
 			},
 			{
+				"name": "BinaryCriteriaHasLeft",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "ownerOfLeftCriteria",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "BinaryCriteria"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "left",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Criteria"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 43
+				}
+			},
+			{
+				"name": "BinaryCriteriaHasRight",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "ownerOfRightCriteria",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "BinaryCriteria"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "right",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Criteria"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 44
+				}
+			},
+			{
 				"name": "ClassHasAssociationEnds",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -586,23 +348,12 @@
 				}
 			},
 			{
-				"name": "AssociationEndHasResultType",
+				"name": "ClassHasParameterizedProperties",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "associationEndsResultTypeOf",
+						"name": "owningClass",
 						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "AssociationEnd"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "resultType",
-						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
@@ -610,36 +361,14 @@
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 26
-				}
-			},
-			{
-				"name": "AssociationEndHasModifiers",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "associationEnd",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "AssociationEnd"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
 					},
 					{
-						"name": "associationEndModifiers",
+						"name": "parameterizedProperties",
 						"direction": "TARGET",
 						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "AssociationEndModifier"
+							"name": "ParameterizedProperty"
 						},
 						"associationEndModifiers": [
 							{
@@ -651,7 +380,360 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 193
+									"id": 195
+								}
+							}
+						]
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 45
+				}
+			},
+			{
+				"name": "ClassHasSuperClass",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "subClasses",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "Klass"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "superClass",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "Klass"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 5
+				}
+			},
+			{
+				"name": "ClassifierHasClassifierInterfaceMapping",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "subClassifier",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Classifier"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "superInterfaces",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "ClassifierInterfaceMapping"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": [
+							{
+								"orderByDirection": "ASCENDING",
+								"thisMemberReferencePath":
+								{
+									"id": 188
+								}
+							}
+						]
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 2
+				}
+			},
+			{
+				"name": "ClassifierHasDataTypeTypeProperties",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "owningClassifier",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Classifier"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "dataTypeProperties",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": [
+							{
+								"orderByDirection": "ASCENDING",
+								"thisMemberReferencePath":
+								{
+									"id": 190
+								}
+							}
+						]
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 7
+				}
+			},
+			{
+				"name": "ClassifierHasModifiers",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "owningClassifier",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Classifier"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "classifierModifiers",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "ClassifierModifier"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": [
+							{
+								"orderByDirection": "ASCENDING",
+								"thisMemberReferencePath":
+								{
+									"id": 189
+								}
+							}
+						]
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 4
+				}
+			},
+			{
+				"name": "ClassifierInterfaceMappingHasInterface",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "subClassifiers",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "ClassifierInterfaceMapping"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "superInterface",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Interface"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 3
+				}
+			},
+			{
+				"name": "DataTypePropertyHasMaxLengthPropertyValidation",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "dataTypeProperty",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "maxLengthValidation",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "MaxLengthPropertyValidation"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 11
+				}
+			},
+			{
+				"name": "DataTypePropertyHasMemberReferencePaths",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "memberReferencePaths",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "MemberReferencePath"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "dataTypeProperty",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 40
+				}
+			},
+			{
+				"name": "DataTypePropertyHasMinLengthPropertyValidation",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "dataTypeProperty",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "minLengthValidation",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "MinLengthPropertyValidation"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 8
+				}
+			},
+			{
+				"name": "DataTypePropertyHasModifiers",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "dataTypeProperty",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "propertyModifiers",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "PropertyModifier"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": [
+							{
+								"orderByDirection": "ASCENDING",
+								"thisMemberReferencePath":
+								{
+									"id": 191
 								}
 							}
 						]
@@ -660,118 +742,7 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
-					"id": 27
-				}
-			},
-			{
-				"name": "AssociationHasCriteria",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "association",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "Association"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "criteria",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Criteria"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 30
-				}
-			},
-			{
-				"name": "OperatorCriteriaHasSourceExpressionValue",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "operatorCriteriaSourceOf",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "OperatorCriteria"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "sourceExpressionValue",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "ExpressionValue"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 31
-				}
-			},
-			{
-				"name": "OperatorCriteriaHasTargetExpressionValue",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "operatorCriteriaTargetOf",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "OperatorCriteria"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "targetExpressionValue",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "ExpressionValue"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 32
+					"id": 20
 				}
 			},
 			{
@@ -808,6 +779,51 @@
 				}
 			},
 			{
+				"name": "EnumerationHasLiterals",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "enumeration",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Enumeration"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "enumerationLiterals",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_MANY",
+						"resultType":
+						{
+							"name": "EnumerationLiteral"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": [
+							{
+								"orderByDirection": "ASCENDING",
+								"thisMemberReferencePath":
+								{
+									"id": 187
+								}
+							}
+						]
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 1
+				}
+			},
+			{
 				"name": "EnumerationParameterHasEnumeration",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -838,6 +854,72 @@
 				{
 					"__typename": "OperatorCriteria",
 					"id": 34
+				}
+			},
+			{
+				"name": "EnumerationPropertyHasEnumeration",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "enumerationProperties",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "EnumerationProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "enumeration",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Enumeration"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 6
+				}
+			},
+			{
+				"name": "MemberReferencePathAssociationEndMappingHasAssociationEnd",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "memberReferencePaths",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "MemberReferencePathAssociationEndMapping"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "associationEnd",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "AssociationEnd"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 37
 				}
 			},
 			{
@@ -919,93 +1001,27 @@
 				}
 			},
 			{
-				"name": "MemberReferencePathAssociationEndMappingHasAssociationEnd",
+				"name": "NamedProjectionHasRootProjection",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "memberReferencePaths",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "MemberReferencePathAssociationEndMapping"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "associationEnd",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "AssociationEnd"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 37
-				}
-			},
-			{
-				"name": "DataTypePropertyHasMemberReferencePaths",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "memberReferencePaths",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "MemberReferencePath"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "dataTypeProperty",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "DataTypeProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 40
-				}
-			},
-			{
-				"name": "BinaryCriteriaHasLeft",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "ownerOfLeftCriteria",
+						"name": "namedProjection",
 						"direction": "SOURCE",
 						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
-							"name": "BinaryCriteria"
+							"name": "NamedProjection"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "left",
+						"name": "rootProjection",
 						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "Criteria"
+							"name": "RootProjection"
 						},
 						"associationEndModifiers": [
 							{
@@ -1018,31 +1034,31 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 43
+					"id": 57
 				}
 			},
 			{
-				"name": "BinaryCriteriaHasRight",
+				"name": "OperatorCriteriaHasSourceExpressionValue",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "ownerOfRightCriteria",
+						"name": "operatorCriteriaSourceOf",
 						"direction": "SOURCE",
 						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
-							"name": "BinaryCriteria"
+							"name": "OperatorCriteria"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "right",
+						"name": "sourceExpressionValue",
 						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "Criteria"
+							"name": "ExpressionValue"
 						},
 						"associationEndModifiers": [
 							{
@@ -1055,154 +1071,68 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 44
+					"id": 31
 				}
 			},
 			{
-				"name": "ClassHasParameterizedProperties",
+				"name": "OperatorCriteriaHasTargetExpressionValue",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "owningClass",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Klass"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "parameterizedProperties",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "ParameterizedProperty"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": [
-							{
-								"orderByDirection": "ASCENDING",
-								"thisMemberReferencePath":
-								{
-									"id": 195
-								}
-							}
-						]
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 45
-				}
-			},
-			{
-				"name": "AssociationEndHasOrderBy",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "associationEnd",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "AssociationEnd"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "orderBys",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "AssociationEndOrderBy"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": [
-							{
-								"orderByDirection": "ASCENDING",
-								"thisMemberReferencePath":
-								{
-									"id": 196
-								}
-							}
-						]
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 46
-				}
-			},
-			{
-				"name": "AssociationEndOrderByHasMemberReferencePath",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "associationEndOrderBy",
+						"name": "operatorCriteriaTargetOf",
 						"direction": "SOURCE",
 						"multiplicity": "ZERO_TO_ONE",
 						"resultType":
 						{
-							"name": "AssociationEndOrderBy"
+							"name": "OperatorCriteria"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "thisMemberReferencePath",
+						"name": "targetExpressionValue",
 						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "ThisMemberReferencePath"
+							"name": "ExpressionValue"
 						},
-						"associationEndModifiers": [],
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
 						"orderBys": []
 					}
 				],
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 49
+					"id": 32
 				}
 			},
 			{
-				"name": "ParameterizedPropertyHasResultType",
+				"name": "ParameterReferenceHasParameter",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "parameterizedPropertiesResultTypeOf",
+						"name": "parameterReferences",
 						"direction": "SOURCE",
 						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "ParameterizedProperty"
+							"name": "ParameterReference"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "resultType",
+						"name": "parameter",
 						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "Klass"
+							"name": "Parameter"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
@@ -1211,7 +1141,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 50
+					"id": 23
 				}
 			},
 			{
@@ -1305,27 +1235,60 @@
 				}
 			},
 			{
-				"name": "NamedProjectionHasRootProjection",
+				"name": "ParameterizedPropertyHasResultType",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
 					{
-						"name": "namedProjection",
+						"name": "parameterizedPropertiesResultTypeOf",
 						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_ONE",
+						"multiplicity": "ZERO_TO_MANY",
 						"resultType":
 						{
-							"name": "NamedProjection"
+							"name": "ParameterizedProperty"
 						},
 						"associationEndModifiers": [],
 						"orderBys": []
 					},
 					{
-						"name": "rootProjection",
+						"name": "resultType",
 						"direction": "TARGET",
 						"multiplicity": "ONE_TO_ONE",
 						"resultType":
 						{
-							"name": "RootProjection"
+							"name": "Klass"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 50
+				}
+			},
+			{
+				"name": "PrimitivePropertyHasMaxPropertyValidation",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "primitiveProperty",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "PrimitiveProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "maxValidation",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "MaxPropertyValidation"
 						},
 						"associationEndModifiers": [
 							{
@@ -1337,8 +1300,78 @@
 				],
 				"criteria":
 				{
-					"__typename": "OperatorCriteria",
-					"id": 57
+					"__typename": "AndCriteria",
+					"id": 17
+				}
+			},
+			{
+				"name": "PrimitivePropertyHasMinPropertyValidation",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "primitiveProperty",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "PrimitiveProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "minValidation",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "MinPropertyValidation"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 14
+				}
+			},
+			{
+				"name": "ProjectionDataTypePropertyHasDataTypeProperty",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "projectionDataTypeProperties",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "ProjectionDataTypeProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "dataTypeProperty",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "DataTypeProperty"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 62
 				}
 			},
 			{
@@ -1387,6 +1420,39 @@
 				}
 			},
 			{
+				"name": "ProjectionProjectionReferenceHasProjection",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "projectionProjectionReferences",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "ProjectionProjectionReference"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "projection",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "NamedProjection"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 66
+				}
+			},
+			{
 				"name": "ProjectionWithAssociationEndHasAssociationEnd",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -1417,39 +1483,6 @@
 				{
 					"__typename": "AndCriteria",
 					"id": 59
-				}
-			},
-			{
-				"name": "ProjectionDataTypePropertyHasDataTypeProperty",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "projectionDataTypeProperties",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "ProjectionDataTypeProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "dataTypeProperty",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "DataTypeProperty"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 62
 				}
 			},
 			{
@@ -1486,39 +1519,6 @@
 				}
 			},
 			{
-				"name": "ProjectionProjectionReferenceHasProjection",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "projectionProjectionReferences",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "ProjectionProjectionReference"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "projection",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "NamedProjection"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 66
-				}
-			},
-			{
 				"name": "ServiceGroupHasClass",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -1549,88 +1549,6 @@
 				{
 					"__typename": "OperatorCriteria",
 					"id": 67
-				}
-			},
-			{
-				"name": "UrlHasUrlParameters",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "url",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Url"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "parameters",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "UrlParameter"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": [
-							{
-								"orderByDirection": "ASCENDING",
-								"thisMemberReferencePath":
-								{
-									"id": 200
-								}
-							}
-						]
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 68
-				}
-			},
-			{
-				"name": "UrlParameterHasParameter",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "urlParameter",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "UrlParameter"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "parameter",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Parameter"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 71
 				}
 			},
 			{
@@ -1679,121 +1597,6 @@
 				}
 			},
 			{
-				"name": "UrlHasServices",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "url",
-						"direction": "SOURCE",
-						"multiplicity": "ONE_TO_ONE",
-						"resultType":
-						{
-							"name": "Url"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "services",
-						"direction": "TARGET",
-						"multiplicity": "ONE_TO_MANY",
-						"resultType":
-						{
-							"name": "Service"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": [
-							{
-								"orderByDirection": "ASCENDING",
-								"thisMemberReferencePath":
-								{
-									"id": 202
-								}
-							}
-						]
-					}
-				],
-				"criteria":
-				{
-					"__typename": "AndCriteria",
-					"id": 73
-				}
-			},
-			{
-				"name": "ServiceHasProjection",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "services",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_MANY",
-						"resultType":
-						{
-							"name": "Service"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "projection",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "NamedProjection"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 76
-				}
-			},
-			{
-				"name": "ServiceHasQueryCriteria",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "queryService",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "Service"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "queryCriteria",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "Criteria"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 77
-				}
-			},
-			{
 				"name": "ServiceHasAuthorizeCriteria",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -1828,43 +1631,6 @@
 				{
 					"__typename": "OperatorCriteria",
 					"id": 78
-				}
-			},
-			{
-				"name": "ServiceHasValidateCriteria",
-				"packageName": "klass.model.meta.domain",
-				"associationEnds": [
-					{
-						"name": "validateService",
-						"direction": "SOURCE",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "Service"
-						},
-						"associationEndModifiers": [],
-						"orderBys": []
-					},
-					{
-						"name": "validateCriteria",
-						"direction": "TARGET",
-						"multiplicity": "ZERO_TO_ONE",
-						"resultType":
-						{
-							"name": "Criteria"
-						},
-						"associationEndModifiers": [
-							{
-								"keyword": "owned"
-							}
-						],
-						"orderBys": []
-					}
-				],
-				"criteria":
-				{
-					"__typename": "OperatorCriteria",
-					"id": 79
 				}
 			},
 			{
@@ -1950,6 +1716,113 @@
 				}
 			},
 			{
+				"name": "ServiceHasProjection",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "services",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "Service"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "projection",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "NamedProjection"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 76
+				}
+			},
+			{
+				"name": "ServiceHasQueryCriteria",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "queryService",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "Service"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "queryCriteria",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "Criteria"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 77
+				}
+			},
+			{
+				"name": "ServiceHasValidateCriteria",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "validateService",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "Service"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "validateCriteria",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "Criteria"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 79
+				}
+			},
+			{
 				"name": "ServiceOrderByHasMemberReferencePath",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -1980,6 +1853,133 @@
 				{
 					"__typename": "OperatorCriteria",
 					"id": 86
+				}
+			},
+			{
+				"name": "UrlHasServices",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "url",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Url"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "services",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_MANY",
+						"resultType":
+						{
+							"name": "Service"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": [
+							{
+								"orderByDirection": "ASCENDING",
+								"thisMemberReferencePath":
+								{
+									"id": 202
+								}
+							}
+						]
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 73
+				}
+			},
+			{
+				"name": "UrlHasUrlParameters",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "url",
+						"direction": "SOURCE",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Url"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "parameters",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "UrlParameter"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": [
+							{
+								"orderByDirection": "ASCENDING",
+								"thisMemberReferencePath":
+								{
+									"id": 200
+								}
+							}
+						]
+					}
+				],
+				"criteria":
+				{
+					"__typename": "AndCriteria",
+					"id": 68
+				}
+			},
+			{
+				"name": "UrlParameterHasParameter",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "urlParameter",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "UrlParameter"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "parameter",
+						"direction": "TARGET",
+						"multiplicity": "ONE_TO_ONE",
+						"resultType":
+						{
+							"name": "Parameter"
+						},
+						"associationEndModifiers": [
+							{
+								"keyword": "owned"
+							}
+						],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 71
 				}
 			}
 		]

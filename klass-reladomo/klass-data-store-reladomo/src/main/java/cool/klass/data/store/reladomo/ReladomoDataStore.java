@@ -47,6 +47,7 @@ import com.gs.fw.common.mithra.attribute.TimestampAttribute;
 import com.gs.fw.common.mithra.finder.AbstractRelatedFinder;
 import com.gs.fw.common.mithra.finder.Operation;
 import com.gs.fw.common.mithra.finder.RelatedFinder;
+import com.gs.fw.common.mithra.finder.orderby.OrderBy;
 import com.gs.fw.finder.TransactionalDomainList;
 import cool.klass.data.store.DataStore;
 import cool.klass.data.store.Transaction;
@@ -138,8 +139,25 @@ public class ReladomoDataStore
 	@Override
 	public List<Object> findAll(Klass klass)
 	{
-		RelatedFinder finder = this.getRelatedFinder(klass);
-		return finder.findMany(finder.all());
+		RelatedFinder<?> finder = this.getRelatedFinder(klass);
+		MithraList<?> result = finder.findMany(finder.all());
+		result.setOrderBy(this.getKeyOrderBy(klass));
+		return (List<Object>) result;
+	}
+
+	/**
+	 * Returns the order of the key properties of the given class, ascending, in the order the class declares them.
+	 * A list with no other order takes this one, because Reladomo otherwise returns rows in the order its cache holds them, which depends on the reads that ran earlier.
+	 */
+	@Nonnull
+	public OrderBy getKeyOrderBy(@Nonnull Klass klass)
+	{
+		RelatedFinder<?> finder = this.getRelatedFinder(klass);
+		return klass
+			.getKeyProperties()
+			.collect((keyProperty) -> finder.getAttributeByName(keyProperty.getName()).ascendingOrderBy())
+			.reduce(OrderBy::and)
+			.orElseThrow(() -> new AssertionError("Expected at least one key property in class: " + klass));
 	}
 
 	private static void logTransactionalStats(MithraTransaction reladomoTransaction)

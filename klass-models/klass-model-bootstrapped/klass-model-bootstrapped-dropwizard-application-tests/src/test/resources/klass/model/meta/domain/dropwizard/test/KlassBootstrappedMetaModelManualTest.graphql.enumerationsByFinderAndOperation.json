@@ -1,0 +1,47 @@
+{
+	"data":
+	{
+		"byFinder": [
+			{
+				"name": "Multiplicity"
+			},
+			{
+				"name": "Operator"
+			},
+			{
+				"name": "PrimitiveType"
+			},
+			{
+				"name": "Verb"
+			}
+		],
+		"byFinderDescending": [
+			{
+				"name": "Verb"
+			},
+			{
+				"name": "PrimitiveType"
+			},
+			{
+				"name": "Operator"
+			},
+			{
+				"name": "Multiplicity"
+			}
+		],
+		"byOperation": [
+			{
+				"name": "Multiplicity"
+			},
+			{
+				"name": "Operator"
+			},
+			{
+				"name": "PrimitiveType"
+			},
+			{
+				"name": "Verb"
+			}
+		]
+	}
+}
