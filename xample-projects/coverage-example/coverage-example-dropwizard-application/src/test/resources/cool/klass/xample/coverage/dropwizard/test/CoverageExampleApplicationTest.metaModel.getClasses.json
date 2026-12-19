@@ -135,9 +135,6 @@
 				"name": "dataTypeProperties"
 			},
 			{
-				"name": "qualifiedProjectionElements"
-			},
-			{
 				"name": "projections"
 			}
 		],
@@ -2181,24 +2178,6 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.PrimitiveProperty",
-				"name": "qualifyingClassifierName",
-				"optional": true,
-				"minLengthValidation": null,
-				"maxLengthValidation":
-				{
-					"number": 256
-				},
-				"propertyModifiers": [
-					{
-						"keyword": "private"
-					}
-				],
-				"primitiveType": "String",
-				"minValidation": null,
-				"maxValidation": null
-			},
-			{
-				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"name": "name",
 				"optional": false,
 				"minLengthValidation": null,
@@ -2220,9 +2199,6 @@
 			},
 			{
 				"name": "children"
-			},
-			{
-				"name": "qualifyingClassifier"
 			}
 		],
 		"parameterizedProperties": []

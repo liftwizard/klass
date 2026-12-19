@@ -1854,24 +1854,6 @@
 					},
 					{
 						"__typename": "PrimitiveProperty",
-						"name": "qualifyingClassifierName",
-						"optional": true,
-						"minLengthValidation": null,
-						"maxLengthValidation":
-						{
-							"number": 256
-						},
-						"propertyModifiers": [
-							{
-								"keyword": "private"
-							}
-						],
-						"primitiveType": "STRING",
-						"minValidation": null,
-						"maxValidation": null
-					},
-					{
-						"__typename": "PrimitiveProperty",
 						"name": "name",
 						"optional": false,
 						"minLengthValidation": null,

@@ -20,9 +20,6 @@
 			"name": "dataTypeProperties"
 		},
 		{
-			"name": "qualifiedProjectionElements"
-		},
-		{
 			"name": "projections"
 		}
 	],

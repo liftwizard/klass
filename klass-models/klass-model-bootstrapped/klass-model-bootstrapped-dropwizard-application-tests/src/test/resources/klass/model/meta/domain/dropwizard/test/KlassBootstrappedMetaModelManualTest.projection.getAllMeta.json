@@ -653,34 +653,6 @@
 					}
 				},
 				{
-					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-					"name": "qualifyingClassifier",
-					"children": [
-						{
-							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-							"name": "name",
-							"children": [],
-							"headerText": "NamedElement name",
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "NamedElement"
-								},
-								"name": "name"
-							}
-						}
-					],
-					"associationEnd":
-					{
-						"owningClass":
-						{
-							"name": "ProjectionElement"
-						},
-						"name": "qualifyingClassifier"
-					}
-				},
-				{
 					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 					"name": "children",
 					"children": [],
