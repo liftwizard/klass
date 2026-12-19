@@ -4,11 +4,14 @@
 	"rootProjection":
 	{
 		"name": "ProjectionElementProjection",
+		"qualifyingClassifier": null,
 		"children": [
 			{
 				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 				"name": "name",
+				"qualifyingClassifier": null,
 				"children": [],
+				"headerText": "ProjectionElement name",
 				"dataTypeProperty":
 				{
 					"owningClassifier":
@@ -19,8 +22,39 @@
 				}
 			},
 			{
+				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+				"name": "qualifyingClassifier",
+				"qualifyingClassifier": null,
+				"children": [
+					{
+						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+						"name": "name",
+						"qualifyingClassifier": null,
+						"children": [],
+						"headerText": "NamedElement name",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "NamedElement"
+							},
+							"name": "name"
+						}
+					}
+				],
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "ProjectionElement"
+					},
+					"name": "qualifyingClassifier"
+				}
+			},
+			{
 				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
 				"name": "children",
+				"qualifyingClassifier": null,
 				"children": [],
 				"associationEnd":
 				{
@@ -38,11 +72,17 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "classifier",
+				"qualifyingClassifier":
+				{
+					"name": "RootProjection"
+				},
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
+						"qualifyingClassifier": null,
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
@@ -65,15 +105,22 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "associationEnd",
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionWithAssociationEnd"
+				},
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 						"name": "owningClass",
+						"qualifyingClassifier": null,
 						"children": [
 							{
 								"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 								"name": "name",
+								"qualifyingClassifier": null,
 								"children": [],
+								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
 									"owningClassifier":
@@ -96,7 +143,9 @@
 					{
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
+						"qualifyingClassifier": null,
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
@@ -119,11 +168,17 @@
 			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "projection",
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionProjectionReference"
+				},
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
+						"qualifyingClassifier": null,
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
@@ -144,17 +199,42 @@
 				}
 			},
 			{
+				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+				"name": "headerText",
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionDataTypeProperty"
+				},
+				"children": [],
+				"headerText": "ProjectionDataTypeProperty headerText",
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ProjectionDataTypeProperty"
+					},
+					"name": "headerText"
+				}
+			},
+			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 				"name": "dataTypeProperty",
+				"qualifyingClassifier":
+				{
+					"name": "ProjectionDataTypeProperty"
+				},
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
 						"name": "owningClassifier",
+						"qualifyingClassifier": null,
 						"children": [
 							{
 								"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 								"name": "name",
+								"qualifyingClassifier": null,
 								"children": [],
+								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
 									"owningClassifier":
@@ -177,7 +257,9 @@
 					{
 						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
+						"qualifyingClassifier": null,
 						"children": [],
+						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
 							"owningClassifier":
