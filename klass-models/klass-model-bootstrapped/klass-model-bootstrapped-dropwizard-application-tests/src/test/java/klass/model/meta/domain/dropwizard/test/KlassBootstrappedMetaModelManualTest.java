@@ -23,6 +23,7 @@ import javax.ws.rs.core.Response.Status;
 
 import io.liftwizard.junit.extension.match.FileSlurper;
 import org.eclipse.collections.api.factory.Maps;
+import org.eclipse.collections.api.map.MutableMap;
 import org.junit.jupiter.api.Test;
 
 class KlassBootstrappedMetaModelManualTest
@@ -31,8 +32,69 @@ class KlassBootstrappedMetaModelManualTest
 	@Test
 	void readsThenDelete()
 	{
-		this.assertGraphQL("graphql.packageableElements");
-		this.assertGraphQL("graphql.enumerations");
+		this.assertGraphQLByName("graphql.packageableElement.getByName", "graphql.packageableElements", "Association");
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameEnumeration",
+			"graphql.packageableElements",
+			"Enumeration"
+		);
+		this.assertGraphQLByName("graphql.packageableElement.getByNameKlass", "graphql.packageableElements", "Klass");
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameParameter",
+			"graphql.packageableElements",
+			"Parameter"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameServiceOrderBy",
+			"graphql.packageableElements",
+			"ServiceOrderBy"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameEnumerationLiteral",
+			"graphql.packageableElements",
+			"EnumerationLiteral"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameFloatingPointLiteral",
+			"graphql.packageableElements",
+			"FloatingPointLiteral"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameElement",
+			"graphql.packageableElements",
+			"Element"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameNumericPropertyValidation",
+			"graphql.packageableElements",
+			"NumericPropertyValidation"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameAssociationEndDirection",
+			"graphql.packageableElements",
+			"AssociationEndDirection"
+		);
+		this.assertGraphQLByName("graphql.packageableElement.getByNameVerb", "graphql.packageableElements", "Verb");
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameEnumerationHasLiterals",
+			"graphql.packageableElements",
+			"EnumerationHasLiterals"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameServiceHasOrderBy",
+			"graphql.packageableElements",
+			"ServiceHasOrderBy"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNameEnumerationLiteralProjection",
+			"graphql.packageableElements",
+			"EnumerationLiteralProjection"
+		);
+		this.assertGraphQLByName(
+			"graphql.packageableElement.getByNamePackageableElementResource",
+			"graphql.packageableElements",
+			"PackageableElementResource"
+		);
 		this.assertGraphQL("graphql.enumerationsByOperationOrderedByName");
 		this.assertGraphQL("graphql.enumerationsOrderedByOrdinal");
 		this.assertGraphQL("graphql.enumerationsFilteredByPackageName");
@@ -40,14 +102,53 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertGraphQL("graphql.enumerationsByOperationOrderedByOrdinal");
 		// TODO: Filter by an inherited property in an operation string, and return no error
 		this.assertGraphQL("graphql.enumerationsByOperationOnPackageName");
-		this.assertGraphQL("graphql.interfaces");
-		this.assertGraphQL("graphql.classes");
-		this.assertGraphQL("graphql.associations");
+		this.assertGraphQLByName("graphql.enumeration.getByName", "graphql.enumerations", "PrimitiveType");
+		this.assertGraphQLByName("graphql.enumeration.getByNameVerb", "graphql.enumerations", "Verb");
+		this.assertGraphQLByName("graphql.enumeration.getByNameMultiplicity", "graphql.enumerations", "Multiplicity");
+		this.assertGraphQLByName("graphql.interface.getByName", "graphql.interfaces", "NamedElement");
+		this.assertGraphQLByName("graphql.interface.getByNameElement", "graphql.interfaces", "Element");
+		this.assertGraphQLByName(
+			"graphql.interface.getByNameNumericPropertyValidation",
+			"graphql.interfaces",
+			"NumericPropertyValidation"
+		);
+		this.assertGraphQLByName("graphql.class.getByName", "graphql.classes", "Klass");
+		this.assertGraphQLByName("graphql.class.metaClass", "graphql.classes", "Classifier");
+		this.assertGraphQLByName("graphql.class.getByNameParameter", "graphql.classes", "Parameter");
+		this.assertGraphQLByName("graphql.class.getByNameServiceOrderBy", "graphql.classes", "ServiceOrderBy");
+		this.assertGraphQLByName("graphql.class.getByNameUserLiteral", "graphql.classes", "UserLiteral");
+		this.assertGraphQLByName("graphql.class.getByNameCriteria", "graphql.classes", "Criteria");
+		this.assertGraphQLByName("graphql.association.getByName", "graphql.associations", "ClassHasSuperClass");
+		this.assertGraphQLByName(
+			"graphql.association.getByNameEnumerationHasLiterals",
+			"graphql.associations",
+			"EnumerationHasLiterals"
+		);
+		this.assertGraphQLByName(
+			"graphql.association.getByNameDataTypePropertyHasModifiers",
+			"graphql.associations",
+			"DataTypePropertyHasModifiers"
+		);
 		this.assertGraphQL("graphql.projectionElements");
-		this.assertGraphQL("graphql.namedProjections");
+		this.assertGraphQLByName("graphql.projection.getByName", "graphql.namedProjections", "KlassProjection");
+		this.assertGraphQLByName(
+			"graphql.projection.getByNameAssociationProjection",
+			"graphql.namedProjections",
+			"AssociationProjection"
+		);
+		this.assertGraphQLByName(
+			"graphql.projection.metaProjection",
+			"graphql.namedProjections",
+			"ProjectionElementProjection"
+		);
 		this.assertGraphQL("graphql.expressionValue");
 		this.assertGraphQL("graphql.criteria");
-		this.assertGraphQL("graphql.serviceGroups");
+		this.assertGraphQLByName("graphql.serviceGroup.getByName", "graphql.serviceGroups", "ServiceGroupResource");
+		this.assertGraphQLByName(
+			"graphql.serviceGroup.getByNameKlassResource",
+			"graphql.serviceGroups",
+			"KlassResource"
+		);
 
 		this.assertUrlReturns("packageableElement.getByName", "/meta/packageableElement/Association");
 		this.assertUrlReturns("packageableElement.getByNameEnumeration", "/meta/packageableElement/Enumeration");
@@ -142,18 +243,29 @@ class KlassBootstrappedMetaModelManualTest
 
 	private void assertGraphQL(String testName)
 	{
+		this.assertGraphQL(testName, testName, Maps.mutable.empty());
+	}
+
+	private void assertGraphQL(String testName, String queryName, MutableMap<String, Object> request)
+	{
 		Client client = this.getClient(testName);
 
 		Class<?> callingClass = this.getClass();
-		String sourceName = callingClass.getSimpleName() + "." + testName + ".graphql";
+		String sourceName = callingClass.getSimpleName() + "." + queryName + ".graphql";
 		String query = FileSlurper.slurp(sourceName, callingClass);
 
 		Response response = client
 			.target("http://localhost:{port}/graphql")
 			.resolveTemplate("port", this.appExtension.getLocalPort())
 			.request()
-			.post(Entity.json(Maps.mutable.with("query", query)));
+			.post(Entity.json(request.withKeyValue("query", query)));
 
 		this.assertResponse(testName, Status.OK, response);
+	}
+
+	private void assertGraphQLByName(String testName, String queryName, String name)
+	{
+		MutableMap<String, String> variables = Maps.mutable.with("name", name);
+		this.assertGraphQL(testName, queryName, Maps.mutable.with("operationName", "byName", "variables", variables));
 	}
 }

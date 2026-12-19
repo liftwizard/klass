@@ -1,0 +1,14 @@
+{
+	"data":
+	{
+		"namedProjection":
+		{
+			"name": "ProjectionElementProjection",
+			"packageName": "klass.model.meta.domain",
+			"rootProjection":
+			{
+				"id": 8
+			}
+		}
+	}
+}

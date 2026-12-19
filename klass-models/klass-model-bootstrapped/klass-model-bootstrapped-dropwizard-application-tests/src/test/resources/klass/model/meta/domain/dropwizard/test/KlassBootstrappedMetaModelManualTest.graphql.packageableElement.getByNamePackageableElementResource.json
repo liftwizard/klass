@@ -1,0 +1,133 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "ServiceGroup",
+			"name": "PackageableElementResource",
+			"packageName": "klass.model.meta.domain",
+			"owningClass":
+			{
+				"name": "PackageableElement"
+			},
+			"urls": [
+				{
+					"url": "/meta/packageableElement/{name}",
+					"parameters": [
+						{
+							"type": "PATH",
+							"parameter":
+							{
+								"__typename": "PrimitiveParameter",
+								"id": 1,
+								"name": "name",
+								"multiplicity": "ONE_TO_ONE",
+								"primitiveType": "STRING"
+							}
+						}
+					],
+					"services": [
+						{
+							"verb": "GET",
+							"serviceMultiplicity": "ONE",
+							"projection":
+							{
+								"name": "PackageableElementProjection"
+							},
+							"queryCriteria":
+							{
+								"id": 90
+							},
+							"authorizeCriteria": null,
+							"validateCriteria": null,
+							"conflictCriteria": null,
+							"orderBys": []
+						},
+						{
+							"verb": "PUT",
+							"serviceMultiplicity": "ONE",
+							"projection": null,
+							"queryCriteria":
+							{
+								"id": 91
+							},
+							"authorizeCriteria": null,
+							"validateCriteria": null,
+							"conflictCriteria": null,
+							"orderBys": []
+						},
+						{
+							"verb": "DELETE",
+							"serviceMultiplicity": "ONE",
+							"projection": null,
+							"queryCriteria":
+							{
+								"id": 92
+							},
+							"authorizeCriteria": null,
+							"validateCriteria": null,
+							"conflictCriteria": null,
+							"orderBys": []
+						}
+					]
+				},
+				{
+					"url": "/meta/packageableElement",
+					"parameters": [],
+					"services": [
+						{
+							"verb": "GET",
+							"serviceMultiplicity": "MANY",
+							"projection":
+							{
+								"name": "PackageableElementProjection"
+							},
+							"queryCriteria":
+							{
+								"id": 93
+							},
+							"authorizeCriteria": null,
+							"validateCriteria": null,
+							"conflictCriteria": null,
+							"orderBys": [
+								{
+									"orderByDirection": "ASCENDING",
+									"thisMemberReferencePath":
+									{
+										"id": 211
+									}
+								}
+							]
+						},
+						{
+							"verb": "PUT",
+							"serviceMultiplicity": "ONE",
+							"projection": null,
+							"queryCriteria":
+							{
+								"id": 94
+							},
+							"authorizeCriteria": null,
+							"validateCriteria": null,
+							"conflictCriteria": null,
+							"orderBys": []
+						},
+						{
+							"verb": "DELETE",
+							"serviceMultiplicity": "ONE",
+							"projection": null,
+							"queryCriteria":
+							{
+								"id": 95
+							},
+							"authorizeCriteria": null,
+							"validateCriteria": null,
+							"conflictCriteria": null,
+							"orderBys": []
+						}
+					]
+				}
+			]
+		}
+	}
+}

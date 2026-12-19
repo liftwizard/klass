@@ -1,0 +1,52 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "Association",
+			"name": "ServiceHasOrderBy",
+			"packageName": "klass.model.meta.domain",
+			"associationEnds": [
+				{
+					"name": "service",
+					"direction": "SOURCE",
+					"multiplicity": "ONE_TO_ONE",
+					"resultType":
+					{
+						"name": "Service"
+					},
+					"associationEndModifiers": [],
+					"orderBys": []
+				},
+				{
+					"name": "orderBys",
+					"direction": "TARGET",
+					"multiplicity": "ZERO_TO_MANY",
+					"resultType":
+					{
+						"name": "ServiceOrderBy"
+					},
+					"associationEndModifiers": [
+						{
+							"keyword": "owned"
+						}
+					],
+					"orderBys": [
+						{
+							"orderByDirection": "ASCENDING",
+							"thisMemberReferencePath":
+							{
+								"id": 210
+							}
+						}
+					]
+				}
+			],
+			"criteria":
+			{
+				"__typename": "AndCriteria",
+				"id": 84
+			}
+		}
+	}
+}

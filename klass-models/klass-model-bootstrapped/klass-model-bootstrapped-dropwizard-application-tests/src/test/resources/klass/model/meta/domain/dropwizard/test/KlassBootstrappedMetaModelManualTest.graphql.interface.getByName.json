@@ -1,0 +1,54 @@
+{
+	"data":
+	{
+		"interface":
+		{
+			"name": "NamedElement",
+			"packageName": "klass.model.meta.domain",
+			"superInterfaces": [
+				{
+					"superInterface":
+					{
+						"name": "Element"
+					}
+				}
+			],
+			"classifierModifiers": [],
+			"dataTypeProperties": [
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation":
+					{
+						"number": 256
+					},
+					"propertyModifiers": [
+						{
+							"keyword": "key"
+						}
+					],
+					"primitiveType": "STRING",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "private"
+						}
+					],
+					"primitiveType": "INTEGER",
+					"minValidation": null,
+					"maxValidation": null
+				}
+			]
+		}
+	}
+}

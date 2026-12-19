@@ -92,9 +92,9 @@ fragment ServiceOrderByFragment on ServiceOrderBy
 	}
 }
 
-query
+query byName($name: String!)
 {
-	serviceGroups
+	serviceGroup(name: $name)
 	{
 		...ServiceGroupFragment
 	}

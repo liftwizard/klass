@@ -1,0 +1,19 @@
+{
+	"data":
+	{
+		"klass":
+		{
+			"name": "UserLiteral",
+			"packageName": "klass.model.meta.domain",
+			"abstractClass": false,
+			"superInterfaces": [],
+			"classifierModifiers": [],
+			"dataTypeProperties": [],
+			"superClass":
+			{
+				"name": "LiteralValue"
+			},
+			"parameterizedProperties": []
+		}
+	}
+}

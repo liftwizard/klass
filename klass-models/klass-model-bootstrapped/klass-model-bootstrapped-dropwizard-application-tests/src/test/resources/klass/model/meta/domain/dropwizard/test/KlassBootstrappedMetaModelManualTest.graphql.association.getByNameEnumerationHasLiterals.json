@@ -1,0 +1,51 @@
+{
+	"data":
+	{
+		"association":
+		{
+			"name": "EnumerationHasLiterals",
+			"packageName": "klass.model.meta.domain",
+			"associationEnds": [
+				{
+					"name": "enumeration",
+					"direction": "SOURCE",
+					"multiplicity": "ONE_TO_ONE",
+					"resultType":
+					{
+						"name": "Enumeration"
+					},
+					"associationEndModifiers": [],
+					"orderBys": []
+				},
+				{
+					"name": "enumerationLiterals",
+					"direction": "TARGET",
+					"multiplicity": "ONE_TO_MANY",
+					"resultType":
+					{
+						"name": "EnumerationLiteral"
+					},
+					"associationEndModifiers": [
+						{
+							"keyword": "owned"
+						}
+					],
+					"orderBys": [
+						{
+							"orderByDirection": "ASCENDING",
+							"thisMemberReferencePath":
+							{
+								"id": 193
+							}
+						}
+					]
+				}
+			],
+			"criteria":
+			{
+				"__typename": "OperatorCriteria",
+				"id": 1
+			}
+		}
+	}
+}

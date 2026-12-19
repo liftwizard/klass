@@ -1,0 +1,20 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "Klass",
+			"name": "Enumeration",
+			"packageName": "klass.model.meta.domain",
+			"superInterfaces": [],
+			"classifierModifiers": [],
+			"dataTypeProperties": [],
+			"abstractClass": false,
+			"superClass":
+			{
+				"name": "PackageableElement"
+			},
+			"parameterizedProperties": []
+		}
+	}
+}

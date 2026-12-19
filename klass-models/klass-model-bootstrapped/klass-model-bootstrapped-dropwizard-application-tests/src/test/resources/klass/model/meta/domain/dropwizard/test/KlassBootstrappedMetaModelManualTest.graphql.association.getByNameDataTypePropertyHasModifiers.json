@@ -1,0 +1,51 @@
+{
+	"data":
+	{
+		"association":
+		{
+			"name": "DataTypePropertyHasModifiers",
+			"packageName": "klass.model.meta.domain",
+			"associationEnds": [
+				{
+					"name": "dataTypeProperty",
+					"direction": "SOURCE",
+					"multiplicity": "ONE_TO_ONE",
+					"resultType":
+					{
+						"name": "DataTypeProperty"
+					},
+					"associationEndModifiers": [],
+					"orderBys": []
+				},
+				{
+					"name": "propertyModifiers",
+					"direction": "TARGET",
+					"multiplicity": "ZERO_TO_MANY",
+					"resultType":
+					{
+						"name": "PropertyModifier"
+					},
+					"associationEndModifiers": [
+						{
+							"keyword": "owned"
+						}
+					],
+					"orderBys": [
+						{
+							"orderByDirection": "ASCENDING",
+							"thisMemberReferencePath":
+							{
+								"id": 197
+							}
+						}
+					]
+				}
+			],
+			"criteria":
+			{
+				"__typename": "AndCriteria",
+				"id": 20
+			}
+		}
+	}
+}

@@ -1,0 +1,57 @@
+{
+	"data":
+	{
+		"klass":
+		{
+			"name": "Criteria",
+			"packageName": "klass.model.meta.domain",
+			"abstractClass": true,
+			"superInterfaces": [
+				{
+					"superInterface":
+					{
+						"name": "Element"
+					}
+				}
+			],
+			"classifierModifiers": [],
+			"dataTypeProperties": [
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "id",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "id"
+						},
+						{
+							"keyword": "key"
+						}
+					],
+					"primitiveType": "LONG",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "string",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "derived"
+						}
+					],
+					"primitiveType": "STRING",
+					"minValidation": null,
+					"maxValidation": null
+				}
+			],
+			"superClass": null,
+			"parameterizedProperties": []
+		}
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "Interface",
+			"name": "Element",
+			"packageName": "klass.model.meta.domain",
+			"superInterfaces": [],
+			"classifierModifiers": [],
+			"dataTypeProperties": []
+		}
+	}
+}

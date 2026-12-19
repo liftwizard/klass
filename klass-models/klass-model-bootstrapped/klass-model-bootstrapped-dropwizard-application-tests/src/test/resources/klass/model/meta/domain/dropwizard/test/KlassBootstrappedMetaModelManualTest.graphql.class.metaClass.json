@@ -1,0 +1,19 @@
+{
+	"data":
+	{
+		"klass":
+		{
+			"name": "Classifier",
+			"packageName": "klass.model.meta.domain",
+			"abstractClass": true,
+			"superInterfaces": [],
+			"classifierModifiers": [],
+			"dataTypeProperties": [],
+			"superClass":
+			{
+				"name": "PackageableElement"
+			},
+			"parameterizedProperties": []
+		}
+	}
+}

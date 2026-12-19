@@ -46,9 +46,9 @@ fragment AssociationFragment on Association
 	}
 }
 
-query
+query byName($name: String!)
 {
-	associations
+	association(name: $name)
 	{
 		...AssociationFragment
 	}

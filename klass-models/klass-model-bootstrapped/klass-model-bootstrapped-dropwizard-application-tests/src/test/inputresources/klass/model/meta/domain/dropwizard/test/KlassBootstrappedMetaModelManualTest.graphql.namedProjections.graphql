@@ -8,9 +8,9 @@ fragment NamedProjectionFragment on NamedProjection
 	}
 }
 
-query
+query byName($name: String!)
 {
-	namedProjections
+	namedProjection(name: $name)
 	{
 		...NamedProjectionFragment
 	}

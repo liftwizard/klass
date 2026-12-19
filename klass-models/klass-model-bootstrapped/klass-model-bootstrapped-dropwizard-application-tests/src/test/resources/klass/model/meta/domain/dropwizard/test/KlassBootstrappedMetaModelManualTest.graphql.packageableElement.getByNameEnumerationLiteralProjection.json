@@ -1,0 +1,15 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "NamedProjection",
+			"name": "EnumerationLiteralProjection",
+			"packageName": "klass.model.meta.domain",
+			"rootProjection":
+			{
+				"id": 1
+			}
+		}
+	}
+}

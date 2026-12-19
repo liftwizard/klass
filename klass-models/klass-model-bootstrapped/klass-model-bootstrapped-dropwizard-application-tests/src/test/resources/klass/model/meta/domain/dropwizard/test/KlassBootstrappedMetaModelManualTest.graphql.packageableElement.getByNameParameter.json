@@ -1,0 +1,72 @@
+{
+	"data":
+	{
+		"packageableElement":
+		{
+			"__typename": "Klass",
+			"name": "Parameter",
+			"packageName": "klass.model.meta.domain",
+			"superInterfaces": [
+				{
+					"superInterface":
+					{
+						"name": "NamedElement"
+					}
+				}
+			],
+			"classifierModifiers": [],
+			"dataTypeProperties": [
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "id",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation": null,
+					"propertyModifiers": [
+						{
+							"keyword": "id"
+						},
+						{
+							"keyword": "key"
+						}
+					],
+					"primitiveType": "LONG",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation":
+					{
+						"number": 256
+					},
+					"propertyModifiers": [],
+					"primitiveType": "STRING",
+					"minValidation": null,
+					"maxValidation": null
+				},
+				{
+					"__typename": "EnumerationProperty",
+					"name": "multiplicity",
+					"optional": false,
+					"minLengthValidation": null,
+					"maxLengthValidation":
+					{
+						"number": 256
+					},
+					"propertyModifiers": [],
+					"enumeration":
+					{
+						"name": "Multiplicity"
+					}
+				}
+			],
+			"abstractClass": true,
+			"superClass": null,
+			"parameterizedProperties": []
+		}
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"data":
+	{
+		"association":
+		{
+			"name": "ClassHasSuperClass",
+			"packageName": "klass.model.meta.domain",
+			"associationEnds": [
+				{
+					"name": "subClasses",
+					"direction": "SOURCE",
+					"multiplicity": "ZERO_TO_MANY",
+					"resultType":
+					{
+						"name": "Klass"
+					},
+					"associationEndModifiers": [],
+					"orderBys": []
+				},
+				{
+					"name": "superClass",
+					"direction": "TARGET",
+					"multiplicity": "ZERO_TO_ONE",
+					"resultType":
+					{
+						"name": "Klass"
+					},
+					"associationEndModifiers": [],
+					"orderBys": []
+				}
+			],
+			"criteria":
+			{
+				"__typename": "OperatorCriteria",
+				"id": 5
+			}
+		}
+	}
+}
