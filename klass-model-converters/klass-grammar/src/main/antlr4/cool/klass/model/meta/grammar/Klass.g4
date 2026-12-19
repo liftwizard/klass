@@ -166,7 +166,24 @@ dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'v
 associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'final' | 'private'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
-    | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized ParameterizedProperty modifier: " + _input.LT(-1).getText(), null);};
+    // Any other identifier is not a parameterized property modifier.
+    // This alternative lists the keywords that are valid as identifiers instead of using the identifier rule, so that a modifier keyword matches only one alternative.
+    | ( Identifier
+      | 'package'
+      | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
+      | 'abstract' | 'extends' | 'implements'
+      | 'native'
+      | 'relationship'
+      | 'multiplicity' | 'orderBy'
+      | aggregateFunction
+      | 'criteria' | 'authorize' | 'validate' | 'conflict'
+      | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
+      | 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdOn' | 'version' | 'derived'
+      | 'owned' | 'final'
+      | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+      | serviceCategoryModifier
+      | inOperator | stringOperator
+      ) {notifyErrorListeners(_input.LT(-1), "Unrecognized ParameterizedProperty modifier: " + _input.LT(-1).getText(), null);};
 parameterModifier: 'id' | 'version' | 'userId'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized Parameter modifier: " + _input.LT(-1).getText(), null);};
 
