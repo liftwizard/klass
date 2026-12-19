@@ -3,6 +3,7 @@
 
 At (InterfaceModifierExtends.klass:4:5)
 
+[39m1║ [35mpackage [39mtest
 [39m3║ [35minterface [39mExample
 [39m4║     [32mextends [32mParent
 [39m ║ [31m    ^^^^^^^

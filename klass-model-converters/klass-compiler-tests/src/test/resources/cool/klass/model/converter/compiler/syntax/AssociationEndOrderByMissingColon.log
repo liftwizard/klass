@@ -3,9 +3,12 @@
 
 At (AssociationEndOrderByMissingColon.klass:5:36)
 
+[39m1║ [35mpackage [39mtest
+[39m3║ [35massociation [39mExampleHasOthers
 [39m4║ [36m{
 [39m5║     [mexample[36m: [mExample[36m[[34m1[36m..[34m1[36m] [morderBy [mthis[36m.[mid [mascending[36m;
 [39m ║ [31m                                   ^^^^
+[39m7║ [36m}
 [m
 [36mLocation:  [mAssociationEndOrderByMissingColon.klass:5:36[m
 [36mFile:      [mAssociationEndOrderByMissingColon.klass[m
