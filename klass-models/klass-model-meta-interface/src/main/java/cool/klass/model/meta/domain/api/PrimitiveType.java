@@ -321,6 +321,14 @@ public enum PrimitiveType
 		return this.isNumeric;
 	}
 
+	/**
+	 * {@return whether values of this type have an order: a number, String, Instant or LocalDate}
+	 */
+	public boolean isComparable()
+	{
+		return this.isNumeric || this == STRING || this == INSTANT || this == LOCAL_DATE;
+	}
+
 	public Class<?> getJavaClass()
 	{
 		return this.javaClass;

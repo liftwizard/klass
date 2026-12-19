@@ -418,10 +418,7 @@ public class AntlrAggregation
 					switch (function)
 					{
 						case SUM, AVERAGE -> type.isNumeric();
-						case MIN, MAX -> type.isNumeric() ||
-							type == PrimitiveType.STRING ||
-							type == PrimitiveType.INSTANT ||
-							type == PrimitiveType.LOCAL_DATE;
+						case MIN, MAX -> type.isComparable();
 						case COUNT, EXISTS, NOT_EXISTS -> throw new AssertionError(function);
 					}
 			)
