@@ -1,0 +1,21 @@
+════════════════════════════════════════ [35mERR_AGG_RSV[m ════════════════════════════════════════
+[31mError: Name 'SurveyAggregates' is reserved for the aggregate properties of class 'Survey'. Rename 'SurveyAggregates'.[m
+
+At (InvalidAggregationErrorTest.klass:262:7)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m243║ [35mclass [39mSurvey
+[39m244║ [36m{
+[39m247║     [39mnumberOfResponses[36m: [35mLong [36m{ [35mcount[36m([32mthis[36m.[39mresponses[36m) [36m}
+[39m   ║ [31m                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m248║ [36m}
+[39m262║ [35mclass [39mSurveyAggregates
+[39m   ║ [31m      ^^^^^^^^^^^^^^^^
+[39m263║ [36m{
+[39m265║ [36m}
+[m
+[36mLocation:  [mInvalidAggregationErrorTest.klass:262:7[m
+[36mFile:      [mInvalidAggregationErrorTest.klass[m
+[36mLine:      [m262[m
+[36mCharacter: [m7
+═════════════════════════════════════════════════════════════════════════════════════════════

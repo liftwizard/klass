@@ -84,6 +84,12 @@ public class AntlrAggregation
 		return Optional.of(this.owningProperty);
 	}
 
+	@Nonnull
+	public AntlrDataTypeProperty<?> getOwningProperty()
+	{
+		return this.owningProperty;
+	}
+
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportInvalidAggregateOptionality(compilerAnnotationHolder, this.function);
