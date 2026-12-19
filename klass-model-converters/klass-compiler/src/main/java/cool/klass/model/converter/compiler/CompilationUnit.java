@@ -25,18 +25,19 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Scanner;
+import java.util.function.Consumer;
 
 import javax.annotation.Nonnull;
 
 import com.google.common.base.Splitter;
-import cool.klass.model.converter.compiler.parser.ThrowingErrorListener;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
+import cool.klass.model.converter.compiler.parser.SyntaxErrorListener;
 import cool.klass.model.converter.compiler.phase.AbstractCompilerPhase;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
 import cool.klass.model.meta.domain.SourceCodeImpl.SourceCodeBuilderImpl;
 import cool.klass.model.meta.grammar.KlassLexer;
 import cool.klass.model.meta.grammar.KlassParser;
-import org.antlr.v4.runtime.ANTLRErrorListener;
 import org.antlr.v4.runtime.BufferedTokenStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CodePointCharStream;
@@ -180,34 +181,56 @@ public final class CompilationUnit
 	}
 
 	@Nonnull
-	public static CompilationUnit createFromFile(int ordinal, @Nonnull File file)
+	public static CompilationUnit createFromFile(
+		int ordinal,
+		@Nonnull File file,
+		@Nonnull Consumer<? super SyntaxError> syntaxErrorConsumer
+	)
 	{
 		String sourceCodeText = CompilationUnit.slurp(file);
 		String sourceName = file.getAbsolutePath();
-		return CompilationUnit.createFromText(ordinal, Optional.empty(), sourceName, sourceCodeText);
+		return CompilationUnit.createFromText(
+			ordinal,
+			Optional.empty(),
+			sourceName,
+			sourceCodeText,
+			syntaxErrorConsumer
+		);
 	}
 
 	@Nonnull
 	public static CompilationUnit createFromClasspathLocation(
 		int ordinal,
 		@Nonnull String classpathLocation,
-		@Nonnull ClassLoader classLoader
+		@Nonnull ClassLoader classLoader,
+		@Nonnull Consumer<? super SyntaxError> syntaxErrorConsumer
 	)
 	{
 		String sourceCodeText = CompilationUnit.slurp(classpathLocation, classLoader);
 		URL resource = classLoader.getResource(classpathLocation);
 		String file = resource.getFile();
 		String sourceName = classpathLocation.contains("jar!/") ? classpathLocation : file;
-		return CompilationUnit.createFromText(ordinal, Optional.empty(), sourceName, sourceCodeText);
+		return CompilationUnit.createFromText(
+			ordinal,
+			Optional.empty(),
+			sourceName,
+			sourceCodeText,
+			syntaxErrorConsumer
+		);
 	}
 
 	@Nonnull
-	public static CompilationUnit createFromClasspathLocation(int ordinal, @Nonnull String classpathLocation)
+	public static CompilationUnit createFromClasspathLocation(
+		int ordinal,
+		@Nonnull String classpathLocation,
+		@Nonnull Consumer<? super SyntaxError> syntaxErrorConsumer
+	)
 	{
 		return CompilationUnit.createFromClasspathLocation(
 			ordinal,
 			classpathLocation,
-			CompilationUnit.class.getClassLoader()
+			CompilationUnit.class.getClassLoader(),
+			syntaxErrorConsumer
 		);
 	}
 
@@ -241,12 +264,17 @@ public final class CompilationUnit
 		}
 	}
 
+	/**
+	 * {@return the parsed source file}
+	 * The parse tree of a source file with a syntax error is incomplete and must not be compiled, so the caller hands the syntax errors to the compiler along with the source files.
+	 */
 	@Nonnull
 	public static CompilationUnit createFromText(
 		int ordinal,
 		@Nonnull Optional<AntlrElement> macroElement,
 		@Nonnull String sourceName,
-		@Nonnull String sourceCodeText
+		@Nonnull String sourceCodeText,
+		@Nonnull Consumer<? super SyntaxError> syntaxErrorConsumer
 	)
 	{
 		return CompilationUnit.createFromText(
@@ -254,7 +282,8 @@ public final class CompilationUnit
 			macroElement,
 			sourceName,
 			sourceCodeText,
-			KlassParser::compilationUnit
+			KlassParser::compilationUnit,
+			syntaxErrorConsumer
 		);
 	}
 
@@ -264,33 +293,29 @@ public final class CompilationUnit
 		@Nonnull Optional<AntlrElement> macroElement,
 		@Nonnull String sourceName,
 		@Nonnull String sourceCodeText,
-		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule
+		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule,
+		@Nonnull Consumer<? super SyntaxError> syntaxErrorConsumer
 	)
 	{
-		ANTLRErrorListener errorListener = new ThrowingErrorListener(sourceName, sourceCodeText);
+		var syntaxErrorListener = new SyntaxErrorListener();
 		CodePointCharStream charStream = CharStreams.fromString(sourceCodeText, sourceName);
-		KlassLexer lexer = CompilationUnit.getKlassLexer(errorListener, charStream);
-		var tokenStream = new CommonTokenStream(lexer);
-		KlassParser parser = CompilationUnit.getParser(errorListener, tokenStream);
-		ParserRuleContext parserRuleContext = parserRule.apply(parser);
-		return new CompilationUnit(ordinal, macroElement, sourceName, sourceCodeText, tokenStream, parserRuleContext);
-	}
-
-	@Nonnull
-	private static KlassLexer getKlassLexer(@Nonnull ANTLRErrorListener errorListener, CodePointCharStream charStream)
-	{
-		var lexer = new KlassLexer(charStream);
-		lexer.addErrorListener(errorListener);
-		return lexer;
-	}
-
-	@Nonnull
-	private static KlassParser getParser(@Nonnull ANTLRErrorListener errorListener, CommonTokenStream tokenStream)
-	{
+		var tokenStream = new CommonTokenStream(new KlassLexer(charStream));
 		var parser = new KlassParser(tokenStream);
 		parser.removeErrorListeners();
-		parser.addErrorListener(errorListener);
-		return parser;
+		parser.addErrorListener(syntaxErrorListener);
+		ParserRuleContext parserRuleContext = parserRule.apply(parser);
+		// The parser can give up on a source file with a syntax error before it has read every token
+		tokenStream.fill();
+		var result = new CompilationUnit(
+			ordinal,
+			macroElement,
+			sourceName,
+			sourceCodeText,
+			tokenStream,
+			parserRuleContext
+		);
+		syntaxErrorListener.getFirstSyntaxError(result).ifPresent(syntaxErrorConsumer);
+		return result;
 	}
 
 	@Nonnull
@@ -308,7 +333,11 @@ public final class CompilationUnit
 			Optional.of(macroElement),
 			sourceName,
 			sourceCodeText,
-			parserRule
+			parserRule,
+			(syntaxError) ->
+			{
+				throw new AssertionError("Expected the source of " + sourceName + " to parse, but got: " + syntaxError);
+			}
 		);
 		LOGGER.debug("{}\n{}\n", result.getFullPathSourceName(), sourceCodeText);
 		return result;

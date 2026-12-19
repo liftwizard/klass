@@ -1,3 +1,14 @@
-(MissingSemicolonServiceCriteria.klass:10) Missing semi-colon after service criteria declaration. MissingSemicolonServiceCriteria.klass[10:8]
-            criteria    : this.id == id
-        }
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Missing semi-colon after service criteria declaration.[m
+
+At (MissingSemicolonServiceCriteria.klass:10:9)
+
+[39m 9║             [35mcriteria    [36m: [32mthis[36m.[39mid [35m== [39mid
+[39m10║         [36m}
+[39m  ║ [31m        ^
+[m
+[36mLocation:  [mMissingSemicolonServiceCriteria.klass:10:9[m
+[36mFile:      [mMissingSemicolonServiceCriteria.klass[m
+[36mLine:      [m10[m
+[36mCharacter: [m9
+═════════════════════════════════════════════════════════════════════════════════════════════

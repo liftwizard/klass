@@ -1,3 +1,14 @@
-(ParameterModifierKeyword.klass:6) Unrecognized Parameter modifier: key ParameterModifierKeyword.klass[6:35]
-    id: Long key;
-    others(limit: Integer[1..1] key): Other[0..*]
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized Parameter modifier: key[m
+
+At (ParameterModifierKeyword.klass:6:33)
+
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mothers[36m([39mlimit[36m: [35mInteger[36m[[34m1[36m..[34m1[36m] [32mkey[36m)[36m: [39mOther[36m[[34m0[36m..[34m*[36m]
+[39m ║ [31m                                ^^^
+[m
+[36mLocation:  [mParameterModifierKeyword.klass:6:33[m
+[36mFile:      [mParameterModifierKeyword.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m33
+═════════════════════════════════════════════════════════════════════════════════════════════

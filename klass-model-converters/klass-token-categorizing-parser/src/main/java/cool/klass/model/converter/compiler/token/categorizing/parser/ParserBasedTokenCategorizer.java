@@ -96,6 +96,21 @@ public class ParserBasedTokenCategorizer
 		new LinkedHashMap<>()
 	);
 
+	private final boolean isParseTreeRecovered;
+
+	public ParserBasedTokenCategorizer()
+	{
+		this(false);
+	}
+
+	/**
+	 * @param isParseTreeRecovered whether the parser recovered the parse tree from a syntax error, in which case a rule can hold a token that belongs to another rule, and the token keeps the last category it is given
+	 */
+	public ParserBasedTokenCategorizer(boolean isParseTreeRecovered)
+	{
+		this.isParseTreeRecovered = isParseTreeRecovered;
+	}
+
 	@Nonnull
 	public MutableMapIterable<Token, TokenCategory> getTokenCategories()
 	{
@@ -523,7 +538,7 @@ public class ParserBasedTokenCategorizer
 	private void put(Token token, TokenCategory tokenCategory)
 	{
 		TokenCategory duplicate = this.tokenCategories.put(token, tokenCategory);
-		if (duplicate != null)
+		if (duplicate != null && !this.isParseTreeRecovered)
 		{
 			throw new RuntimeException("Duplicate token: " + token.getText());
 		}

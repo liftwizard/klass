@@ -23,13 +23,16 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.KlassCompiler;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import io.liftwizard.junit.extension.match.file.FileMatchExtension;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -50,13 +53,15 @@ class ReladomoReadableInterfaceGeneratorTest
 
 		String klassSourceCode = FileSlurper.slurp(klassSourceCodeName, this.getClass());
 
+		MutableList<SyntaxError> syntaxErrors = Lists.mutable.empty();
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
 			0,
 			Optional.empty(),
 			"example.klass",
-			klassSourceCode
+			klassSourceCode,
+			syntaxErrors::add
 		);
-		var compiler = new KlassCompiler(compilationUnit);
+		var compiler = new KlassCompiler(compilationUnit, syntaxErrors.toImmutable());
 		CompilationResult compilationResult = compiler.compile();
 
 		if (compilationResult.domainModelWithSourceCode().isEmpty())
