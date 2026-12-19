@@ -694,6 +694,25 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		@Nonnull ParserRuleContext referencedContext
 	)
 	{
+		this.addAggregationError(
+			compilerAnnotationHolder,
+			annotationCode,
+			message,
+			reference,
+			referencedElement,
+			Lists.immutable.with(referencedContext)
+		);
+	}
+
+	void addAggregationError(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String message,
+		@Nonnull ParserRuleContext reference,
+		@Nonnull IAntlrElement referencedElement,
+		@Nonnull ImmutableList<ParserRuleContext> referencedContexts
+	)
+	{
 		// TODO: Show the referenced element when it is declared in another file
 		if (!referencedElement.getCompilationUnit().equals(this.getCompilationUnit()))
 		{
@@ -709,7 +728,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				.newWith(referencedElement)
 				.newWithAll(referencedElement.getSurroundingElements())
 				.distinct(),
-			Lists.immutable.with(reference, referencedContext)
+			Lists.immutable.with(reference).newWithAll(referencedContexts)
 		);
 	}
 
