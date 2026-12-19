@@ -78,13 +78,15 @@ public interface Klass
 		);
 	}
 
+	String AGGREGATES_OBJECT_NAME_SUFFIX = "Aggregates";
+
 	/**
 	 * {@return the name of the read-only object that maps to the view of this class's aggregate properties}
 	 */
 	@Nonnull
 	default String getAggregatesObjectName()
 	{
-		return this.getName() + "Aggregates";
+		return this.getName() + AGGREGATES_OBJECT_NAME_SUFFIX;
 	}
 
 	@Nonnull
