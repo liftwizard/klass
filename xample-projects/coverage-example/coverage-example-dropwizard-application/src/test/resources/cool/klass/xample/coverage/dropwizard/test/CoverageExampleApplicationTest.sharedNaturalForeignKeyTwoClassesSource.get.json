@@ -1,0 +1,32 @@
+[
+	{
+		"key": "SharedNaturalForeignKeyTwoClassesSource key 1 ☝",
+		"targetKey": "SharedNaturalForeignKeyTwoClassesFirstTarget key 1 ☝",
+		"value": "SharedNaturalForeignKeyTwoClassesSource value 1 ☝",
+		"firstTarget":
+		{
+			"key": "SharedNaturalForeignKeyTwoClassesFirstTarget key 1 ☝",
+			"value": "SharedNaturalForeignKeyTwoClassesFirstTarget value 1 ☝"
+		},
+		"secondTarget":
+		{
+			"key": "SharedNaturalForeignKeyTwoClassesFirstTarget key 1 ☝",
+			"value": "SharedNaturalForeignKeyTwoClassesSecondTarget value 1 ☝"
+		}
+	},
+	{
+		"key": "SharedNaturalForeignKeyTwoClassesSource key 2 ✌",
+		"targetKey": "SharedNaturalForeignKeyTwoClassesFirstTarget key 2 ✌",
+		"value": "SharedNaturalForeignKeyTwoClassesSource value 2 ✌",
+		"firstTarget":
+		{
+			"key": "SharedNaturalForeignKeyTwoClassesFirstTarget key 2 ✌",
+			"value": "SharedNaturalForeignKeyTwoClassesFirstTarget value 2 ✌"
+		},
+		"secondTarget":
+		{
+			"key": "SharedNaturalForeignKeyTwoClassesFirstTarget key 2 ✌",
+			"value": "SharedNaturalForeignKeyTwoClassesSecondTarget value 2 ✌"
+		}
+	}
+]

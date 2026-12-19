@@ -2100,6 +2100,70 @@ service SharedNaturalForeignKeyTwoSelfResource on SharedNaturalForeignKeyTwoSelf
         }
 }
 
+class SharedNaturalForeignKeyTwoClassesFirstTarget
+{
+    key: String key;
+    value: String;
+}
+
+class SharedNaturalForeignKeyTwoClassesSecondTarget
+{
+    key: String key;
+    value: String;
+}
+
+// A String foreign key used by associations to two different classes.
+class SharedNaturalForeignKeyTwoClassesSource
+{
+    key: String key;
+    targetKey: String;
+    value: String;
+}
+
+association SharedNaturalForeignKeyTwoClassesToFirstTarget
+{
+    twoClassesSources: SharedNaturalForeignKeyTwoClassesSource[0..*];
+    firstTarget: SharedNaturalForeignKeyTwoClassesFirstTarget[1..1];
+
+    relationship this.targetKey == SharedNaturalForeignKeyTwoClassesFirstTarget.key
+}
+
+association SharedNaturalForeignKeyTwoClassesToSecondTarget
+{
+    twoClassesSources: SharedNaturalForeignKeyTwoClassesSource[0..*];
+    secondTarget: SharedNaturalForeignKeyTwoClassesSecondTarget[1..1];
+
+    relationship this.targetKey == SharedNaturalForeignKeyTwoClassesSecondTarget.key
+}
+
+projection SharedNaturalForeignKeyTwoClassesSourceProjection on SharedNaturalForeignKeyTwoClassesSource
+{
+    key         : "SharedNaturalForeignKeyTwoClassesSource key",
+    targetKey   : "SharedNaturalForeignKeyTwoClassesSource targetKey",
+    value       : "SharedNaturalForeignKeyTwoClassesSource value",
+    firstTarget :
+    {
+        key  : "SharedNaturalForeignKeyTwoClassesFirstTarget key",
+        value: "SharedNaturalForeignKeyTwoClassesFirstTarget value",
+    },
+    secondTarget:
+    {
+        key  : "SharedNaturalForeignKeyTwoClassesSecondTarget key",
+        value: "SharedNaturalForeignKeyTwoClassesSecondTarget value",
+    },
+}
+
+service SharedNaturalForeignKeyTwoClassesSourceResource on SharedNaturalForeignKeyTwoClassesSource
+{
+    /sharedNaturalForeignKeyTwoClassesSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedNaturalForeignKeyTwoClassesSourceProjection;
+        }
+}
+
 class ClassOwningClassWithDerivedProperty
 {
     key: String key;

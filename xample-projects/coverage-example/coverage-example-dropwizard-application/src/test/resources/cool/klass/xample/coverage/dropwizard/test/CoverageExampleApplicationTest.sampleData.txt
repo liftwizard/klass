@@ -200,6 +200,21 @@ key                                    , status                                 
 "SharedNaturalForeignKeyTarget key 1 ☝", "SharedNaturalForeignKeyTarget status 1 ☝", "SharedNaturalForeignKeyTarget value 1 ☝"
 "SharedNaturalForeignKeyTarget key 2 ✌", null                                      , "SharedNaturalForeignKeyTarget value 2 ✌"
 
+class cool.klass.xample.coverage.SharedNaturalForeignKeyTwoClassesFirstTarget
+key                                                   , value
+"SharedNaturalForeignKeyTwoClassesFirstTarget key 1 ☝", "SharedNaturalForeignKeyTwoClassesFirstTarget value 1 ☝"
+"SharedNaturalForeignKeyTwoClassesFirstTarget key 2 ✌", "SharedNaturalForeignKeyTwoClassesFirstTarget value 2 ✌"
+
+class cool.klass.xample.coverage.SharedNaturalForeignKeyTwoClassesSecondTarget
+key                                                   , value
+"SharedNaturalForeignKeyTwoClassesFirstTarget key 1 ☝", "SharedNaturalForeignKeyTwoClassesSecondTarget value 1 ☝"
+"SharedNaturalForeignKeyTwoClassesFirstTarget key 2 ✌", "SharedNaturalForeignKeyTwoClassesSecondTarget value 2 ✌"
+
+class cool.klass.xample.coverage.SharedNaturalForeignKeyTwoClassesSource
+key                                              , targetKey                                             , value
+"SharedNaturalForeignKeyTwoClassesSource key 1 ☝", "SharedNaturalForeignKeyTwoClassesFirstTarget key 1 ☝", "SharedNaturalForeignKeyTwoClassesSource value 1 ☝"
+"SharedNaturalForeignKeyTwoClassesSource key 2 ✌", "SharedNaturalForeignKeyTwoClassesFirstTarget key 2 ✌", "SharedNaturalForeignKeyTwoClassesSource value 2 ✌"
+
 class cool.klass.xample.coverage.SharedNaturalForeignKeyTwoSelf
 key                                     , sourceKey                               , status                                     , value
 "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                    , "SharedNaturalForeignKeyTwoSelf status 1 ☝", "SharedNaturalForeignKeyTwoSelf value 1 ☝"
