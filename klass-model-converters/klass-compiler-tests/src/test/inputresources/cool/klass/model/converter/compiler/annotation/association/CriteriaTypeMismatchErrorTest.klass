@@ -184,3 +184,56 @@ interface InterfaceWithTwoAmbiguousKeys
     implements FirstInterfaceWithTwoKeys, SecondInterfaceWithTwoKeys
 {
 }
+
+class InequalityMismatchOwner
+{
+    id: Long key;
+}
+
+class InequalityMismatch
+{
+    ownerId: Long key;
+    name: String;
+}
+
+association InequalityMismatchOwnerHasInequalityMismatches
+{
+    owner: InequalityMismatchOwner[0..1];
+    inequalityMismatches: InequalityMismatch[0..*];
+
+    relationship this.id == InequalityMismatch.ownerId && InequalityMismatch.name > 5
+}
+
+// TODO: Accept a literal on the left of an operator, like a literal on the right
+class LiteralFirstOwner
+{
+    id: Long key;
+}
+
+class LiteralFirstEquality
+{
+    ownerId: Long key;
+    weight: Double;
+}
+
+class LiteralFirstInequality
+{
+    ownerId: Long key;
+    quantity: Long;
+}
+
+association LiteralFirstOwnerHasEqualities
+{
+    equalityOwner: LiteralFirstOwner[0..1];
+    equalities: LiteralFirstEquality[0..*];
+
+    relationship this.id == LiteralFirstEquality.ownerId && 0.5 == LiteralFirstEquality.weight
+}
+
+association LiteralFirstOwnerHasInequalities
+{
+    inequalityOwner: LiteralFirstOwner[0..1];
+    inequalities: LiteralFirstInequality[0..*];
+
+    relationship this.id == LiteralFirstInequality.ownerId && 0 < LiteralFirstInequality.quantity
+}
