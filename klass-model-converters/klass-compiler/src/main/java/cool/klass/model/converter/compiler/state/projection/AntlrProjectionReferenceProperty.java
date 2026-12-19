@@ -201,12 +201,12 @@ public class AntlrProjectionReferenceProperty
 
 			if (dataTypeProperty.isNotFound())
 			{
-				String message = String.format(
-					"Cannot find member '%s.%s'.",
-					parentClassifier.getName(),
-					this.getName()
+				parentClassifier.reportMemberNotFound(
+					compilerAnnotationHolder,
+					"ERR_PRP_NFD",
+					this,
+					this.getNameContext()
 				);
-				compilerAnnotationHolder.add("ERR_PRP_NFD", message, this);
 			}
 			else
 			{
