@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_ASS_COL[m ════════════════════════════════════════
+[31mError: Association ends 'Truck.driver' and 'Vehicle.drivers' collide, because Reladomo generates the method 'getDrivers()' on 'TruckList' for both.[m
+
+At (PluralAssociationTest.klass:130:5)
+
+[39m  1║ [35mpackage [39mdummy
+[39m127║ [35massociation [39mTruckHasDriver
+[39m128║ [36m{
+[39m130║     [39mdriver[36m: [39mDriver[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m    ^^^^^^
+[39m131║ [36m}
+[m
+[36mLocation:  [mPluralAssociationTest.klass:130:5[m
+[36mFile:      [mPluralAssociationTest.klass[m
+[36mLine:      [m130[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
