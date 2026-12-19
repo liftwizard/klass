@@ -112,6 +112,15 @@ public class ReladomoContextJsonSerializer
 			if (klass.isAbstract() && isInsideComposite)
 			{
 				Klass mostSpecificSubclass = this.dataStore.getMostSpecificSubclass(mithraObject, klass);
+				if (mostSpecificSubclass.isAbstract())
+				{
+					String detailMessage =
+						"Expected a concrete class but got abstract %s as the type name at %s".formatted(
+							mostSpecificSubclass.getFullyQualifiedName(),
+							projectionParent
+						);
+					throw new AssertionError(detailMessage);
+				}
 				jsonGenerator.writeStringField("__typename", mostSpecificSubclass.getFullyQualifiedName());
 			}
 
