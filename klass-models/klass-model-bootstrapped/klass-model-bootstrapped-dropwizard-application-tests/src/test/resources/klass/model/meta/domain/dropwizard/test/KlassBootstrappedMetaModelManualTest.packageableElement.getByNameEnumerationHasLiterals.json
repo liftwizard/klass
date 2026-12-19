@@ -30,10 +30,20 @@
 			"orderBys": [
 				{
 					"orderByDirection": "ascending",
+					"ordinal": 0,
 					"thisMemberReferencePath":
 					{
+						"klass":
+						{
+							"name": "EnumerationLiteral"
+						},
+						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"owningClassifier":
+							{
+								"name": "NamedElement"
+							},
 							"name": "ordinal"
 						}
 					}

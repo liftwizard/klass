@@ -9,9 +9,11 @@
 	"urls": [
 		{
 			"url": "/meta/packageableElement/{name}",
+			"ordinal": 0,
 			"parameters": [
 				{
 					"type": "path",
+					"ordinal": 0,
 					"parameter":
 					{
 						"__typename": "klass.model.meta.domain.PrimitiveParameter",
@@ -24,6 +26,7 @@
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "one",
 					"projection":
 					{
@@ -66,6 +69,7 @@
 				},
 				{
 					"verb": "PUT",
+					"ordinal": 1,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -105,6 +109,7 @@
 				},
 				{
 					"verb": "DELETE",
+					"ordinal": 2,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -146,10 +151,12 @@
 		},
 		{
 			"url": "/meta/packageableElement",
+			"ordinal": 1,
 			"parameters": [],
 			"services": [
 				{
 					"verb": "GET",
+					"ordinal": 0,
 					"serviceMultiplicity": "many",
 					"projection":
 					{
@@ -162,10 +169,31 @@
 					"authorizeCriteria": null,
 					"validateCriteria": null,
 					"conflictCriteria": null,
-					"orderBys": []
+					"orderBys": [
+						{
+							"orderByDirection": "ascending",
+							"thisMemberReferencePath":
+							{
+								"klass":
+								{
+									"name": "PackageableElement"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "NamedElement"
+									},
+									"name": "ordinal"
+								}
+							}
+						}
+					]
 				},
 				{
 					"verb": "PUT",
+					"ordinal": 1,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":
@@ -179,6 +207,7 @@
 				},
 				{
 					"verb": "DELETE",
+					"ordinal": 2,
 					"serviceMultiplicity": "one",
 					"projection": null,
 					"queryCriteria":

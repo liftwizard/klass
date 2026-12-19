@@ -4,6 +4,7 @@
 	"packageName": "klass.model.meta.domain",
 	"superInterfaces": [
 		{
+			"ordinal": 0,
 			"superInterface":
 			{
 				"name": "NamedElement"
@@ -20,10 +21,10 @@
 			"maxLengthValidation": null,
 			"propertyModifiers": [
 				{
-					"keyword": "key"
+					"keyword": "id"
 				},
 				{
-					"keyword": "id"
+					"keyword": "key"
 				}
 			],
 			"primitiveType": "Long",
