@@ -253,7 +253,6 @@ class PersistentWriterValidatorTest
 			null
 		);
 		this.validate(createCompositeKeyReferenceTarget, "validate_existing_mapping");
-		// TODO: This should print the missing key as [missing source, parent 1, target 1], like the update validator
 		this.validate(createCompositeKeyReferenceTarget, "validate_missing_mapping");
 
 		ValidationCase updateCompositeKeyReferenceSource = this.updateCase(
