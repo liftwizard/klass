@@ -45,8 +45,10 @@
 											"associationEnds": [],
 											"dataTypeProperty":
 											{
+												"__typename": "klass.model.meta.domain.PrimitiveProperty",
 												"owningClassifier":
 												{
+													"__typename": "klass.model.meta.domain.Klass",
 													"name": "PropertiesOptional"
 												},
 												"name": "optionalString"
@@ -72,8 +74,10 @@
 											"associationEnds": [],
 											"dataTypeProperty":
 											{
+												"__typename": "klass.model.meta.domain.PrimitiveProperty",
 												"owningClassifier":
 												{
+													"__typename": "klass.model.meta.domain.Klass",
 													"name": "PropertiesOptional"
 												},
 												"name": "optionalInteger"
@@ -100,8 +104,10 @@
 										"associationEnds": [],
 										"dataTypeProperty":
 										{
+											"__typename": "klass.model.meta.domain.PrimitiveProperty",
 											"owningClassifier":
 											{
+												"__typename": "klass.model.meta.domain.Klass",
 												"name": "PropertiesOptional"
 											},
 											"name": "optionalDouble"
@@ -128,8 +134,10 @@
 									"associationEnds": [],
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Klass",
 											"name": "PropertiesOptional"
 										},
 										"name": "optionalBoolean"
@@ -156,8 +164,10 @@
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
+									"__typename": "klass.model.meta.domain.PrimitiveProperty",
 									"owningClassifier":
 									{
+										"__typename": "klass.model.meta.domain.Klass",
 										"name": "PropertiesOptional"
 									},
 									"name": "optionalLong"
@@ -236,8 +246,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "PropertiesOptional"
 								},
 								"name": "propertiesOptionalId"
@@ -248,6 +260,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "propertiesOptionalId"
 							}
 						}
@@ -276,8 +289,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "PropertiesOptional"
 								},
 								"name": "propertiesOptionalId"
@@ -288,6 +303,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "propertiesOptionalId"
 							}
 						}
@@ -316,8 +332,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "PropertiesOptional"
 								},
 								"name": "propertiesOptionalId"
@@ -328,6 +346,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "propertiesOptionalId"
 							}
 						}
@@ -356,8 +375,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "PropertiesOptional"
 								},
 								"name": "propertiesOptionalId"
@@ -368,6 +389,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "propertiesOptionalId"
 							}
 						}

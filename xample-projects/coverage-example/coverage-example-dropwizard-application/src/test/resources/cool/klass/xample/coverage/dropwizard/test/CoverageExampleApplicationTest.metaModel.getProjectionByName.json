@@ -13,8 +13,10 @@
 				"headerText": "User userId",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "User"
 					},
 					"name": "userId"
@@ -28,8 +30,10 @@
 				"headerText": "User systemFrom",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "User"
 					},
 					"name": "systemFrom"
@@ -43,8 +47,10 @@
 				"headerText": "User systemTo",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "User"
 					},
 					"name": "systemTo"
@@ -58,8 +64,10 @@
 				"headerText": "User firstName",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "User"
 					},
 					"name": "firstName"
@@ -73,8 +81,10 @@
 				"headerText": "User lastName",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "User"
 					},
 					"name": "lastName"
@@ -88,8 +98,10 @@
 				"headerText": "User email",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "User"
 					},
 					"name": "email"
@@ -98,6 +110,7 @@
 		],
 		"classifier":
 		{
+			"__typename": "klass.model.meta.domain.Klass",
 			"name": "User"
 		}
 	}

@@ -13,8 +13,10 @@
 				"headerText": "key",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "VersionedOwnedSource"
 					},
 					"name": "key"
@@ -28,8 +30,10 @@
 				"headerText": "value",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "VersionedOwnedSource"
 					},
 					"name": "value"
@@ -92,6 +96,7 @@
 		],
 		"classifier":
 		{
+			"__typename": "klass.model.meta.domain.Klass",
 			"name": "VersionedOwnedSource"
 		}
 	}

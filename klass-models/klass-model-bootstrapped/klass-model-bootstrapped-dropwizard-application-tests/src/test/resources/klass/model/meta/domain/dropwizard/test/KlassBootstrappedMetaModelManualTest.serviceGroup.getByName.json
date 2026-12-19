@@ -45,8 +45,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -57,6 +59,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "name"
 							}
 						}
@@ -85,8 +88,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -97,6 +102,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "name"
 							}
 						}
@@ -125,8 +131,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -137,6 +145,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "name"
 							}
 						}
@@ -180,8 +189,10 @@
 								"associationEnds": [],
 								"dataTypeProperty":
 								{
+									"__typename": "klass.model.meta.domain.PrimitiveProperty",
 									"owningClassifier":
 									{
+										"__typename": "klass.model.meta.domain.Interface",
 										"name": "NamedElement"
 									},
 									"name": "ordinal"

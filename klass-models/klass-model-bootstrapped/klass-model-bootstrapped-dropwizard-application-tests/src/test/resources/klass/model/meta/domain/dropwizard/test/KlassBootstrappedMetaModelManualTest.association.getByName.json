@@ -39,8 +39,10 @@
 			"associationEnds": [],
 			"dataTypeProperty":
 			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"owningClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "Klass"
 				},
 				"name": "superClassName"
@@ -56,8 +58,10 @@
 			"associationEnds": [],
 			"dataTypeProperty":
 			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"owningClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Interface",
 					"name": "NamedElement"
 				},
 				"name": "name"

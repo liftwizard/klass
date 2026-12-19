@@ -43,8 +43,10 @@
 			"associationEnds": [],
 			"dataTypeProperty":
 			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"owningClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "OwnedNaturalSelfOneToManyNode"
 				},
 				"name": "key"
@@ -60,8 +62,10 @@
 			"associationEnds": [],
 			"dataTypeProperty":
 			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"owningClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "OwnedNaturalSelfOneToManyNode"
 				},
 				"name": "sourceKey"

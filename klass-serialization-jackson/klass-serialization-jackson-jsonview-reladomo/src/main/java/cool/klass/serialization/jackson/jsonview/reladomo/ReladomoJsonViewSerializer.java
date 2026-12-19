@@ -130,10 +130,10 @@ public class ReladomoJsonViewSerializer
 		jsonGenerator.writeStartObject();
 		try
 		{
-			boolean hasPolymorphicChildren = projectionReladomoNode.hasPolymorphicChildren();
-			if (hasPolymorphicChildren)
+			// The class the object is declared as, by its property or by the projection at the root
+			var type = (Klass) projectionReladomoNode.getType();
+			if (type.isAbstract())
 			{
-				var type = (Klass) projectionReladomoNode.getType();
 				Klass mostSpecificSubclass = this.dataStore.getMostSpecificSubclass(mithraObject, type);
 				jsonGenerator.writeStringField("__typename", mostSpecificSubclass.getFullyQualifiedName());
 			}

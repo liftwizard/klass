@@ -14,8 +14,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -29,8 +31,10 @@
 					"headerText": "EnumerationLiteral prettyName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "EnumerationLiteral"
 						},
 						"name": "prettyName"
@@ -39,6 +43,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "EnumerationLiteral"
 			}
 		}
@@ -58,8 +63,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -73,8 +80,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -101,6 +110,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Enumeration"
 			}
 		}
@@ -120,8 +130,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -135,8 +147,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -148,6 +162,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Enumeration"
 					},
 					"associationEnd":
@@ -169,6 +184,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Classifier"
 					},
 					"associationEnd":
@@ -190,6 +206,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Classifier"
 					},
 					"associationEnd":
@@ -211,6 +228,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Classifier"
 					},
 					"associationEnd":
@@ -232,13 +250,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"headerText": "Klass abstractClass",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Klass"
 						},
 						"name": "abstractClass"
@@ -256,8 +277,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -266,6 +289,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"associationEnd":
@@ -289,8 +313,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -299,6 +325,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"associationEnd":
@@ -316,6 +343,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"associationEnd":
@@ -337,6 +365,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Association"
 					},
 					"associationEnd":
@@ -358,6 +387,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Association"
 					},
 					"associationEnd":
@@ -385,8 +415,10 @@
 							"headerText": "ProjectionElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "ProjectionElement"
 								},
 								"name": "name"
@@ -395,6 +427,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "NamedProjection"
 					},
 					"associationEnd":
@@ -418,8 +451,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -428,6 +463,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ServiceGroup"
 					},
 					"associationEnd":
@@ -445,6 +481,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ServiceGroup"
 					},
 					"associationEnd":
@@ -463,6 +500,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "PackageableElement"
 			}
 		}
@@ -482,8 +520,10 @@
 					"headerText": "ClassifierModifier keyword",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "ClassifierModifier"
 						},
 						"name": "keyword"
@@ -492,6 +532,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ClassifierModifier"
 			}
 		}
@@ -511,8 +552,10 @@
 					"headerText": "ClassifierInterfaceMapping ordinal",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "ClassifierInterfaceMapping"
 						},
 						"name": "ordinal"
@@ -530,8 +573,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -551,6 +596,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ClassifierInterfaceMapping"
 			}
 		}
@@ -570,8 +616,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -585,8 +633,10 @@
 					"headerText": "ParameterizedProperty multiplicity",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "ParameterizedProperty"
 						},
 						"name": "multiplicity"
@@ -604,8 +654,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -652,8 +704,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -673,6 +727,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ParameterizedProperty"
 			}
 		}
@@ -692,8 +747,10 @@
 					"headerText": "ParameterizedPropertyOrdering orderingId",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "ParameterizedPropertyOrdering"
 						},
 						"name": "ordinal"
@@ -702,6 +759,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ParameterizedPropertyOrdering"
 			}
 		}
@@ -721,8 +779,10 @@
 					"headerText": "ProjectionElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "ProjectionElement"
 						},
 						"name": "name"
@@ -758,8 +818,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -768,6 +830,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ProjectionChild"
 					},
 					"associationEnd":
@@ -791,8 +854,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -801,6 +866,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "RootProjection"
 					},
 					"associationEnd":
@@ -828,8 +894,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -854,8 +922,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -864,6 +934,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ProjectionWithAssociationEnd"
 					},
 					"associationEnd":
@@ -887,8 +958,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -897,6 +970,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ProjectionProjectionReference"
 					},
 					"associationEnd":
@@ -914,13 +988,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ProjectionDataTypeProperty"
 					},
 					"headerText": "ProjectionDataTypeProperty headerText",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "ProjectionDataTypeProperty"
 						},
 						"name": "headerText"
@@ -942,8 +1019,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -968,8 +1047,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -978,6 +1059,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ProjectionDataTypeProperty"
 					},
 					"associationEnd":
@@ -992,6 +1074,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ProjectionElement"
 			}
 		}
@@ -1011,8 +1094,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -1026,8 +1111,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -1054,6 +1141,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "NamedProjection"
 			}
 		}
@@ -1073,8 +1161,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -1088,8 +1178,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -1107,8 +1199,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -1146,6 +1240,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ServiceGroup"
 			}
 		}
@@ -1165,8 +1260,10 @@
 					"headerText": "Url url",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Url"
 						},
 						"name": "url"
@@ -1180,8 +1277,10 @@
 					"headerText": "Url ordinal",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Url"
 						},
 						"name": "ordinal"
@@ -1226,6 +1325,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Url"
 			}
 		}
@@ -1245,8 +1345,10 @@
 					"headerText": "Parameter name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Parameter"
 						},
 						"name": "name"
@@ -1260,8 +1362,10 @@
 					"headerText": "Parameter multiplicity",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Parameter"
 						},
 						"name": "multiplicity"
@@ -1279,8 +1383,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -1289,6 +1395,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "EnumerationParameter"
 					},
 					"associationEnd":
@@ -1306,13 +1413,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "PrimitiveParameter"
 					},
 					"headerText": "PrimitiveParameter primitiveType",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PrimitiveParameter"
 						},
 						"name": "primitiveType"
@@ -1321,6 +1431,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Parameter"
 			}
 		}
@@ -1340,8 +1451,10 @@
 					"headerText": "UrlParameter type",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "UrlParameter"
 						},
 						"name": "type"
@@ -1355,8 +1468,10 @@
 					"headerText": "UrlParameter ordinal",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "UrlParameter"
 						},
 						"name": "ordinal"
@@ -1383,6 +1498,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "UrlParameter"
 			}
 		}
@@ -1402,8 +1518,10 @@
 					"headerText": "Service verb",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Service"
 						},
 						"name": "verb"
@@ -1417,8 +1535,10 @@
 					"headerText": "Service ordinal",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Service"
 						},
 						"name": "ordinal"
@@ -1432,8 +1552,10 @@
 					"headerText": "Service serviceMultiplicity",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Service"
 						},
 						"name": "serviceMultiplicity"
@@ -1451,8 +1573,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -1562,6 +1686,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Service"
 			}
 		}
@@ -1581,8 +1706,10 @@
 					"headerText": "ServiceOrderBy orderByDirection",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "ServiceOrderBy"
 						},
 						"name": "orderByDirection"
@@ -1604,8 +1731,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -1656,8 +1785,10 @@
 											"headerText": "NamedElement name",
 											"dataTypeProperty":
 											{
+												"__typename": "klass.model.meta.domain.PrimitiveProperty",
 												"owningClassifier":
 												{
+													"__typename": "klass.model.meta.domain.Interface",
 													"name": "NamedElement"
 												},
 												"name": "name"
@@ -1682,8 +1813,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -1714,6 +1847,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ServiceOrderBy"
 			}
 		}
@@ -1733,8 +1867,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -1748,8 +1884,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -1812,6 +1950,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Interface"
 			}
 		}
@@ -1831,8 +1970,10 @@
 					"headerText": "NumericPropertyValidation number",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NumericPropertyValidation"
 						},
 						"name": "number"
@@ -1841,6 +1982,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Interface",
 				"name": "NumericPropertyValidation"
 			}
 		}
@@ -1860,8 +2002,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -1875,8 +2019,10 @@
 					"headerText": "DataTypeProperty optional",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "DataTypeProperty"
 						},
 						"name": "optional"
@@ -1930,8 +2076,10 @@
 							"headerText": "PropertyModifier keyword",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "PropertyModifier"
 								},
 								"name": "keyword"
@@ -1954,13 +2102,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "PrimitiveProperty"
 					},
 					"headerText": "PrimitiveProperty primitiveType",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PrimitiveProperty"
 						},
 						"name": "primitiveType"
@@ -1972,6 +2123,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "PrimitiveProperty"
 					},
 					"associationEnd":
@@ -1993,6 +2145,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "PrimitiveProperty"
 					},
 					"associationEnd":
@@ -2020,8 +2173,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2030,6 +2185,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "EnumerationProperty"
 					},
 					"associationEnd":
@@ -2044,6 +2200,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "DataTypeProperty"
 			}
 		}
@@ -2063,8 +2220,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -2078,8 +2237,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -2093,8 +2254,10 @@
 					"headerText": "Klass abstractClass",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Klass"
 						},
 						"name": "abstractClass"
@@ -2166,8 +2329,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2196,8 +2361,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2235,6 +2402,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Klass"
 			}
 		}
@@ -2254,8 +2422,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -2269,8 +2439,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -2336,13 +2508,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"headerText": "Klass abstractClass",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "Klass"
 						},
 						"name": "abstractClass"
@@ -2360,8 +2535,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2370,6 +2547,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"associationEnd":
@@ -2393,8 +2571,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2403,6 +2583,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"associationEnd":
@@ -2420,6 +2601,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "Klass"
 					},
 					"associationEnd":
@@ -2438,6 +2620,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Classifier"
 			}
 		}
@@ -2461,8 +2644,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2513,8 +2698,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -2539,8 +2726,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2560,6 +2749,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ThisMemberReferencePath"
 			}
 		}
@@ -2579,8 +2769,10 @@
 					"headerText": "AssociationEndModifier keyword",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "AssociationEndModifier"
 						},
 						"name": "keyword"
@@ -2589,6 +2781,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "AssociationEndModifier"
 			}
 		}
@@ -2608,8 +2801,10 @@
 					"headerText": "AssociationEndOrderBy orderByDirection",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "AssociationEndOrderBy"
 						},
 						"name": "orderByDirection"
@@ -2623,8 +2818,10 @@
 					"headerText": "AssociationEndOrderBy ordinal",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "AssociationEndOrderBy"
 						},
 						"name": "ordinal"
@@ -2646,8 +2843,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -2698,8 +2897,10 @@
 											"headerText": "NamedElement name",
 											"dataTypeProperty":
 											{
+												"__typename": "klass.model.meta.domain.PrimitiveProperty",
 												"owningClassifier":
 												{
+													"__typename": "klass.model.meta.domain.Interface",
 													"name": "NamedElement"
 												},
 												"name": "name"
@@ -2724,8 +2925,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -2756,6 +2959,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "AssociationEndOrderBy"
 			}
 		}
@@ -2775,8 +2979,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -2790,8 +2996,10 @@
 					"headerText": "AssociationEnd direction",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "AssociationEnd"
 						},
 						"name": "direction"
@@ -2805,8 +3013,10 @@
 					"headerText": "AssociationEnd multiplicity",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "AssociationEnd"
 						},
 						"name": "multiplicity"
@@ -2824,8 +3034,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2881,6 +3093,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "AssociationEnd"
 			}
 		}
@@ -2908,8 +3121,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -2934,8 +3149,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -2955,6 +3172,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "MemberReferencePathAssociationEndMapping"
 			}
 		}
@@ -2972,13 +3190,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "BooleanLiteral"
 					},
 					"headerText": "BooleanLiteral value",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "BooleanLiteral"
 						},
 						"name": "value"
@@ -2990,13 +3211,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "IntegerLiteral"
 					},
 					"headerText": "IntegerLiteral value",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "IntegerLiteral"
 						},
 						"name": "value"
@@ -3008,13 +3232,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "FloatingPointLiteral"
 					},
 					"headerText": "FloatingPointLiteral value",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "FloatingPointLiteral"
 						},
 						"name": "value"
@@ -3026,13 +3253,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "StringLiteral"
 					},
 					"headerText": "StringLiteral value",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "StringLiteral"
 						},
 						"name": "value"
@@ -3050,8 +3280,10 @@
 							"headerText": "Parameter name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "Parameter"
 								},
 								"name": "name"
@@ -3060,6 +3292,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ParameterReference"
 					},
 					"associationEnd":
@@ -3083,8 +3316,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -3093,6 +3328,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "MemberReferencePath"
 					},
 					"associationEnd":
@@ -3110,6 +3346,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "MemberReferencePath"
 					},
 					"associationEnd":
@@ -3141,8 +3378,10 @@
 									"headerText": "NamedElement name",
 									"dataTypeProperty":
 									{
+										"__typename": "klass.model.meta.domain.PrimitiveProperty",
 										"owningClassifier":
 										{
+											"__typename": "klass.model.meta.domain.Interface",
 											"name": "NamedElement"
 										},
 										"name": "name"
@@ -3167,8 +3406,10 @@
 							"headerText": "NamedElement name",
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Interface",
 									"name": "NamedElement"
 								},
 								"name": "name"
@@ -3177,6 +3418,7 @@
 					],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "MemberReferencePath"
 					},
 					"associationEnd":
@@ -3191,6 +3433,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "ExpressionValue"
 			}
 		}
@@ -3208,6 +3451,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "BinaryCriteria"
 					},
 					"associationEnd":
@@ -3229,6 +3473,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "BinaryCriteria"
 					},
 					"associationEnd":
@@ -3250,13 +3495,16 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "OperatorCriteria"
 					},
 					"headerText": "OperatorCriteria operator",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.EnumerationProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "OperatorCriteria"
 						},
 						"name": "operator"
@@ -3268,6 +3516,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "OperatorCriteria"
 					},
 					"associationEnd":
@@ -3289,6 +3538,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "OperatorCriteria"
 					},
 					"associationEnd":
@@ -3310,6 +3560,7 @@
 					"children": [],
 					"qualifyingClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "EdgePointCriteria"
 					},
 					"associationEnd":
@@ -3328,6 +3579,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Criteria"
 			}
 		}
@@ -3347,8 +3599,10 @@
 					"headerText": "NamedElement name",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Interface",
 							"name": "NamedElement"
 						},
 						"name": "name"
@@ -3362,8 +3616,10 @@
 					"headerText": "PackageableElement packageName",
 					"dataTypeProperty":
 					{
+						"__typename": "klass.model.meta.domain.PrimitiveProperty",
 						"owningClassifier":
 						{
+							"__typename": "klass.model.meta.domain.Klass",
 							"name": "PackageableElement"
 						},
 						"name": "packageName"
@@ -3408,6 +3664,7 @@
 			],
 			"classifier":
 			{
+				"__typename": "klass.model.meta.domain.Klass",
 				"name": "Association"
 			}
 		}

@@ -66,8 +66,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "UnownedNaturalSelfOneToManyNode"
 								},
 								"name": "key"
@@ -78,6 +80,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "key"
 							}
 						}
@@ -149,8 +152,10 @@
 							],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "UnownedNaturalSelfOneToManyNode"
 								},
 								"name": "value"
@@ -161,6 +166,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "sourceSourceValue"
 							}
 						}

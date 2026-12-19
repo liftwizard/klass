@@ -45,8 +45,10 @@
 							"associationEnds": [],
 							"dataTypeProperty":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveProperty",
 								"owningClassifier":
 								{
+									"__typename": "klass.model.meta.domain.Klass",
 									"name": "User"
 								},
 								"name": "userId"
@@ -57,6 +59,7 @@
 							"__typename": "klass.model.meta.domain.ParameterReference",
 							"parameter":
 							{
+								"__typename": "klass.model.meta.domain.PrimitiveParameter",
 								"name": "userId"
 							}
 						}

@@ -13,8 +13,10 @@
 				"headerText": "NamedElement name",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Interface",
 						"name": "NamedElement"
 					},
 					"name": "name"
@@ -28,8 +30,10 @@
 				"headerText": "PackageableElement packageName",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "PackageableElement"
 					},
 					"name": "packageName"
@@ -74,6 +78,7 @@
 		],
 		"classifier":
 		{
+			"__typename": "klass.model.meta.domain.Klass",
 			"name": "Association"
 		}
 	}

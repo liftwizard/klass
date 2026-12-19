@@ -70,12 +70,4 @@ public interface ProjectionParent
 
 		throw new AssertionError(this.getClassifier());
 	}
-
-	default boolean hasPolymorphicChildren()
-	{
-		return this.getChildren()
-			.asLazy()
-			.selectInstancesOf(ProjectionChild.class)
-			.anySatisfy(ProjectionChild::isPolymorphic);
-	}
 }

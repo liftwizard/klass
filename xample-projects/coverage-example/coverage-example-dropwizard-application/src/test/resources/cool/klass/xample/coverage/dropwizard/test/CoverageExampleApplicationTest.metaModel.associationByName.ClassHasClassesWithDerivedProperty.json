@@ -39,8 +39,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredString"
@@ -59,8 +61,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredInteger"
@@ -79,8 +83,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredLong"
@@ -99,8 +105,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredDouble"
@@ -119,8 +127,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredFloat"
@@ -139,8 +149,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredBoolean"
@@ -159,8 +171,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredInstant"
@@ -179,8 +193,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedRequiredLocalDate"
@@ -199,8 +215,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalString"
@@ -219,8 +237,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalInteger"
@@ -239,8 +259,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalLong"
@@ -259,8 +281,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalDouble"
@@ -279,8 +303,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalFloat"
@@ -299,8 +325,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalBoolean"
@@ -319,8 +347,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalInstant"
@@ -339,8 +369,10 @@
 						"associationEnds": [],
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Klass",
 								"name": "ClassWithDerivedProperty"
 							},
 							"name": "derivedOptionalLocalDate"
@@ -364,8 +396,10 @@
 			"associationEnds": [],
 			"dataTypeProperty":
 			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"owningClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "ClassOwningClassWithDerivedProperty"
 				},
 				"name": "key"
@@ -381,8 +415,10 @@
 			"associationEnds": [],
 			"dataTypeProperty":
 			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
 				"owningClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "ClassWithDerivedProperty"
 				},
 				"name": "classOwningClassWithDerivedPropertyKey"

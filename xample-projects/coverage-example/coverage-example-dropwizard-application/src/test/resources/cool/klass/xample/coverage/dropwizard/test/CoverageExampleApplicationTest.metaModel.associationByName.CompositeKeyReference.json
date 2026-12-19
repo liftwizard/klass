@@ -42,8 +42,10 @@
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "CompositeKeyReferenceSource"
 					},
 					"name": "targetParentKey"
@@ -59,8 +61,10 @@
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "CompositeKeyReferenceTarget"
 					},
 					"name": "parentKey"
@@ -81,8 +85,10 @@
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "CompositeKeyReferenceSource"
 					},
 					"name": "targetName"
@@ -98,8 +104,10 @@
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "CompositeKeyReferenceTarget"
 					},
 					"name": "name"

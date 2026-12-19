@@ -13,8 +13,10 @@
 				"headerText": "ProjectionElement name",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ProjectionElement"
 					},
 					"name": "name"
@@ -50,8 +52,10 @@
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Interface",
 								"name": "NamedElement"
 							},
 							"name": "name"
@@ -60,6 +64,7 @@
 				],
 				"qualifyingClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "ProjectionChild"
 				},
 				"associationEnd":
@@ -83,8 +88,10 @@
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Interface",
 								"name": "NamedElement"
 							},
 							"name": "name"
@@ -93,6 +100,7 @@
 				],
 				"qualifyingClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "RootProjection"
 				},
 				"associationEnd":
@@ -120,8 +128,10 @@
 								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
+									"__typename": "klass.model.meta.domain.PrimitiveProperty",
 									"owningClassifier":
 									{
+										"__typename": "klass.model.meta.domain.Interface",
 										"name": "NamedElement"
 									},
 									"name": "name"
@@ -146,8 +156,10 @@
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Interface",
 								"name": "NamedElement"
 							},
 							"name": "name"
@@ -156,6 +168,7 @@
 				],
 				"qualifyingClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "ProjectionWithAssociationEnd"
 				},
 				"associationEnd":
@@ -179,8 +192,10 @@
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Interface",
 								"name": "NamedElement"
 							},
 							"name": "name"
@@ -189,6 +204,7 @@
 				],
 				"qualifyingClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "ProjectionProjectionReference"
 				},
 				"associationEnd":
@@ -206,13 +222,16 @@
 				"children": [],
 				"qualifyingClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "ProjectionDataTypeProperty"
 				},
 				"headerText": "ProjectionDataTypeProperty headerText",
 				"dataTypeProperty":
 				{
+					"__typename": "klass.model.meta.domain.PrimitiveProperty",
 					"owningClassifier":
 					{
+						"__typename": "klass.model.meta.domain.Klass",
 						"name": "ProjectionDataTypeProperty"
 					},
 					"name": "headerText"
@@ -234,8 +253,10 @@
 								"headerText": "NamedElement name",
 								"dataTypeProperty":
 								{
+									"__typename": "klass.model.meta.domain.PrimitiveProperty",
 									"owningClassifier":
 									{
+										"__typename": "klass.model.meta.domain.Interface",
 										"name": "NamedElement"
 									},
 									"name": "name"
@@ -260,8 +281,10 @@
 						"headerText": "NamedElement name",
 						"dataTypeProperty":
 						{
+							"__typename": "klass.model.meta.domain.PrimitiveProperty",
 							"owningClassifier":
 							{
+								"__typename": "klass.model.meta.domain.Interface",
 								"name": "NamedElement"
 							},
 							"name": "name"
@@ -270,6 +293,7 @@
 				],
 				"qualifyingClassifier":
 				{
+					"__typename": "klass.model.meta.domain.Klass",
 					"name": "ProjectionDataTypeProperty"
 				},
 				"associationEnd":
@@ -284,6 +308,7 @@
 		],
 		"classifier":
 		{
+			"__typename": "klass.model.meta.domain.Klass",
 			"name": "ProjectionElement"
 		}
 	}
