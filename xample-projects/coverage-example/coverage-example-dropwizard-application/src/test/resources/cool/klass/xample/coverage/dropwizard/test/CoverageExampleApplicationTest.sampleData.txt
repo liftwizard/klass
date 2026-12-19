@@ -175,26 +175,6 @@ systemFrom             , systemTo, propertiesRequiredId, createdById    , create
 "1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
 "1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
 
-class cool.klass.xample.coverage.SharedForeignKeyOtherTarget
-id, value
- 1, "SharedForeignKeyOtherTarget value 1 ☝"
- 2, "SharedForeignKeyOtherTarget value 2 ✌"
-
-class cool.klass.xample.coverage.SharedForeignKeySelfAndOther
-id, sourceId, value
- 1,     null, "SharedForeignKeySelfAndOther value 1 ☝"
- 2,        1, "SharedForeignKeySelfAndOther value 2 ✌"
-
-class cool.klass.xample.coverage.SharedForeignKeyTarget
-id, value
- 1, "SharedForeignKeyTarget value 1 ☝"
- 2, "SharedForeignKeyTarget value 2 ✌"
-
-class cool.klass.xample.coverage.SharedForeignKeyTwoClassesSource
-id, targetId, value
- 1,        1, "SharedForeignKeyTwoClassesSource value 1 ☝"
- 2,        2, "SharedForeignKeyTwoClassesSource value 2 ✌"
-
 class cool.klass.xample.coverage.SharedKeySource
 id, value
  1, "SharedKeySource value 1 ☝"
