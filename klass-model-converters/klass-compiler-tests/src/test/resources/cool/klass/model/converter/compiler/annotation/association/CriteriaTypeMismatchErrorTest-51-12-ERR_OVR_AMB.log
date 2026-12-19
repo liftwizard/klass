@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
+[31mError: Class 'SubClass' inherits property 'redeclaredKey' from unrelated interfaces 'InterfaceOfSuperSuperClass' and 'InterfaceOfSubClass'. Expected 'SubClass' to declare it.[m
+
+At (CriteriaTypeMismatchErrorTest.klass:51:13)
+
+[39m 1║ [35mpackage [39mdummy
+[39m50║ [35mclass [39mSubClass
+[39m51║     [35mextends [39mSuperClass
+[39m  ║ [31m            ^^^^^^^^^^
+[39m52║     [35mimplements [39mInterfaceOfSubClass
+[39m  ║ [31m               ^^^^^^^^^^^^^^^^^^^
+[39m53║ [36m{
+[39m54║ [36m}
+[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:51:13[m
+[36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
+[36mLine:      [m51[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════
