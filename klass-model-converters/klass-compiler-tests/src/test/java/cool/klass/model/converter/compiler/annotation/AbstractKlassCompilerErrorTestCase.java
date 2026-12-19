@@ -68,10 +68,13 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		return this.getClass().getSimpleName();
 	}
 
+	/**
+	 * {@return the source files to compile together, each named after the test, like {@code MyErrorTest-Owner.klass}}
+	 */
 	@Nonnull
-	private String getSourceName()
+	protected ImmutableList<String> getSourceNames()
 	{
-		return this.getTestName() + ".klass";
+		return Lists.immutable.with(this.getTestName() + ".klass");
 	}
 
 	private ImmutableList<String> assertCompilerAnnotationsExist(CompilationResult compilationResult, String testName)
@@ -87,7 +90,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		for (CompilerAnnotation compilerAnnotation : compilerAnnotations)
 		{
 			String annotationSourceName = "%s-%s-%d-%s.log".formatted(
-				testName,
+				this.getRecordedFilePrefix(compilerAnnotation),
 				compilerAnnotation.getLines().toReversed().makeString("_"),
 				compilerAnnotation.getCharPositionInLine(),
 				compilerAnnotation.getAnnotationCode()
@@ -116,6 +119,15 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		return expectedLogFileNames.toImmutable();
 	}
 
+	private String getRecordedFilePrefix(CompilerAnnotation compilerAnnotation)
+	{
+		String sourceName = compilerAnnotation.getCompilationUnit().getFilenameWithoutDirectory();
+		ImmutableList<String> sourceNames = this.getSourceNames();
+		return sourceNames.size() > 1 && sourceNames.contains(sourceName) ?
+			sourceName.replace(".klass", "") :
+			this.getTestName();
+	}
+
 	private ImmutableList<Object> getAnnotationKey(CompilerAnnotation compilerAnnotation)
 	{
 		String filenameWithoutDirectory = compilerAnnotation.getCompilationUnit().getFilenameWithoutDirectory();
@@ -135,7 +147,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 			return Lists.immutable.empty();
 		}
 
-		var annotationFilePattern = "-\\d+(_\\d+)*-\\d+-([A-Z]{3})(_[A-Z]{3}){2}\\.log";
+		var annotationFilePattern = "(-[A-Za-z]+)?-\\d+(_\\d+)*-\\d+-([A-Z]{3})(_[A-Z]{3}){2}\\.log";
 		FilenameFilter annotationFileFilter = (dir, name) -> name.matches(this.getTestName() + annotationFilePattern);
 		File[] annotationFiles = resourcesDir.listFiles(annotationFileFilter);
 
@@ -156,15 +168,13 @@ public abstract class AbstractKlassCompilerErrorTestCase
 
 	protected void assertCompilationSucceeds(boolean expectDomainModel)
 	{
-		String sourceCodeText = FileSlurper.slurp(this.getSourceName(), this.getClass());
-		String sourceName = this.getSourceName();
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
-			0,
-			Optional.empty(),
-			sourceName,
-			sourceCodeText
+		ImmutableList<String> sourceCodeTexts = this.getSourceNames().collect((sourceName) ->
+			FileSlurper.slurp(sourceName, this.getClass())
 		);
-		var compiler = new KlassCompiler(compilationUnit);
+		ImmutableList<CompilationUnit> compilationUnits = this.getSourceNames().collectWithIndex((sourceName, index) ->
+			CompilationUnit.createFromText(index, Optional.empty(), sourceName, sourceCodeTexts.get(index))
+		);
+		var compiler = new KlassCompiler(compilationUnits);
 		CompilationResult compilationResult = compiler.compile();
 
 		ImmutableList<String> expectedLogFileNames = this.assertCompilerAnnotationsExist(
@@ -181,7 +191,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		}
 		else if (compilationResult.domainModelWithSourceCode().isPresent())
 		{
-			fail("Expected a compile error but found:\n" + sourceCodeText);
+			fail("Expected a compile error but found:\n" + sourceCodeTexts.makeString("\n"));
 		}
 	}
 
