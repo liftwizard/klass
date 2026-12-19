@@ -233,7 +233,15 @@ public abstract class AntlrProperty
 
 		AntlrProperty nearest = inheritedProperties.getFirst();
 		// When two inherited properties with this name may not share it, and one inherits the other, the error is reported higher in the inheritance graph.
-		if (inheritedProperties.drop(1).anySatisfy((each) -> !nearest.mayShareNameWith(each)))
+		if (
+			inheritedProperties
+				.drop(1)
+				.anySatisfy(
+					(each) ->
+						!nearest.mayShareNameWith(each) &&
+						nearest.getOwningClassifier().isSubTypeOf(each.getOwningClassifier())
+				)
+		)
 		{
 			return;
 		}
