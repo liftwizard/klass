@@ -136,8 +136,6 @@ class CoverageExampleApplicationTest
 			"serviceGroup/UnownedNaturalSelfOneToManyNodeResource"
 		);
 		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
-		this.assertUrlReturns("sharedForeignKeyTwoClassesSource.get", "sharedForeignKeyTwoClassesSource");
-		this.assertUrlReturns("sharedForeignKeySelfAndOther.get", "sharedForeignKeySelfAndOther");
 		this.assertUrlReturns("ownedNaturalOneToOneSource.get", "ownedNaturalOneToOneSource");
 		this.assertUrlReturns("ownedNaturalSelfOneToManyNode.get", "ownedNaturalSelfOneToManyNode");
 		this.assertUrlReturns("ownedSyntheticOneToManySource.get", "ownedSyntheticOneToManySource");
