@@ -1026,6 +1026,21 @@
 	},
 	{
 		"__typename": "klass.model.meta.domain.Klass",
+		"name": "LiteralValue",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [],
+		"abstractClass": true,
+		"superClass":
+		{
+			"name": "ExpressionValue"
+		},
+		"associationEnds": [],
+		"parameterizedProperties": []
+	},
+	{
+		"__typename": "klass.model.meta.domain.Klass",
 		"name": "UserLiteral",
 		"packageName": "klass.model.meta.domain",
 		"superInterfaces": [],
@@ -1034,7 +1049,7 @@
 		"abstractClass": false,
 		"superClass":
 		{
-			"name": "ExpressionValue"
+			"name": "LiteralValue"
 		},
 		"associationEnds": [],
 		"parameterizedProperties": []
@@ -1049,7 +1064,7 @@
 		"abstractClass": false,
 		"superClass":
 		{
-			"name": "ExpressionValue"
+			"name": "LiteralValue"
 		},
 		"associationEnds": [],
 		"parameterizedProperties": []
@@ -1076,7 +1091,7 @@
 		"abstractClass": false,
 		"superClass":
 		{
-			"name": "ExpressionValue"
+			"name": "LiteralValue"
 		},
 		"associationEnds": [],
 		"parameterizedProperties": []
@@ -1103,7 +1118,7 @@
 		"abstractClass": false,
 		"superClass":
 		{
-			"name": "ExpressionValue"
+			"name": "LiteralValue"
 		},
 		"associationEnds": [],
 		"parameterizedProperties": []
@@ -1130,7 +1145,7 @@
 		"abstractClass": false,
 		"superClass":
 		{
-			"name": "ExpressionValue"
+			"name": "LiteralValue"
 		},
 		"associationEnds": [],
 		"parameterizedProperties": []
@@ -1160,7 +1175,7 @@
 		"abstractClass": false,
 		"superClass":
 		{
-			"name": "ExpressionValue"
+			"name": "LiteralValue"
 		},
 		"associationEnds": [],
 		"parameterizedProperties": []
