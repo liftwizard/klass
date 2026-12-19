@@ -1,0 +1,137 @@
+{
+	"name": "CriteriaProjection",
+	"packageName": "klass.model.meta.domain",
+	"rootProjection":
+	{
+		"name": "CriteriaProjection",
+		"children": [
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "left",
+				"children": [],
+				"qualifyingClassifier":
+				{
+					"name": "BinaryCriteria"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "BinaryCriteria"
+					},
+					"name": "left"
+				},
+				"projection":
+				{
+					"name": "CriteriaProjection"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "right",
+				"children": [],
+				"qualifyingClassifier":
+				{
+					"name": "BinaryCriteria"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "BinaryCriteria"
+					},
+					"name": "right"
+				},
+				"projection":
+				{
+					"name": "CriteriaProjection"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+				"name": "operator",
+				"children": [],
+				"qualifyingClassifier":
+				{
+					"name": "OperatorCriteria"
+				},
+				"headerText": "OperatorCriteria operator",
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "OperatorCriteria"
+					},
+					"name": "operator"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "sourceExpressionValue",
+				"children": [],
+				"qualifyingClassifier":
+				{
+					"name": "OperatorCriteria"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "OperatorCriteria"
+					},
+					"name": "sourceExpressionValue"
+				},
+				"projection":
+				{
+					"name": "ExpressionValueProjection"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "targetExpressionValue",
+				"children": [],
+				"qualifyingClassifier":
+				{
+					"name": "OperatorCriteria"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "OperatorCriteria"
+					},
+					"name": "targetExpressionValue"
+				},
+				"projection":
+				{
+					"name": "ExpressionValueProjection"
+				}
+			},
+			{
+				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+				"name": "memberReferencePath",
+				"children": [],
+				"qualifyingClassifier":
+				{
+					"name": "EdgePointCriteria"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "EdgePointCriteria"
+					},
+					"name": "memberReferencePath"
+				},
+				"projection":
+				{
+					"name": "ExpressionValueProjection"
+				}
+			}
+		],
+		"classifier":
+		{
+			"name": "Criteria"
+		}
+	}
+}
