@@ -688,6 +688,50 @@ fragment EdgePointFilteredTargetFragment on EdgePointFilteredTarget
 	value
 }
 
+fragment SharedNaturalForeignKeyTargetFragment on SharedNaturalForeignKeyTarget
+{
+	key
+	status
+	value
+}
+
+fragment SharedNaturalForeignKeySameClassSourceFragment on SharedNaturalForeignKeySameClassSource
+{
+	key
+	value
+	target
+	{
+		key
+	}
+	activeTarget
+	{
+		key
+	}
+}
+
+fragment SharedNaturalForeignKeyTwoSelfFragment on SharedNaturalForeignKeyTwoSelf
+{
+	key
+	status
+	value
+	targets
+	{
+		key
+	}
+	source
+	{
+		key
+	}
+	activeTargets
+	{
+		key
+	}
+	sourceWhenActive
+	{
+		key
+	}
+}
+
 fragment ClassOwningClassWithDerivedPropertyFragment on ClassOwningClassWithDerivedProperty
 {
 	key

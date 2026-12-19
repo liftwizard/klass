@@ -573,6 +573,44 @@ projection EdgePointFilteredTargetProjection on EdgePointFilteredTarget
     value: "EdgePointFilteredTarget value",
 }
 
+projection SharedNaturalForeignKeyTargetProjection on SharedNaturalForeignKeyTarget
+{
+    key: "SharedNaturalForeignKeyTarget key",
+    status: "SharedNaturalForeignKeyTarget status",
+    value: "SharedNaturalForeignKeyTarget value",
+}
+
+projection SharedNaturalForeignKeySameClassSourceProjection on SharedNaturalForeignKeySameClassSource
+{
+    key: "SharedNaturalForeignKeySameClassSource key",
+    value: "SharedNaturalForeignKeySameClassSource value",
+    target: {
+        key: "SharedNaturalForeignKeyTarget key",
+    },
+    activeTarget: {
+        key: "SharedNaturalForeignKeyTarget key",
+    },
+}
+
+projection SharedNaturalForeignKeyTwoSelfProjection on SharedNaturalForeignKeyTwoSelf
+{
+    key: "SharedNaturalForeignKeyTwoSelf key",
+    status: "SharedNaturalForeignKeyTwoSelf status",
+    value: "SharedNaturalForeignKeyTwoSelf value",
+    targets: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+    source: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+    activeTargets: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+    sourceWhenActive: {
+        key: "SharedNaturalForeignKeyTwoSelf key",
+    },
+}
+
 projection ClassOwningClassWithDerivedPropertyProjection on ClassOwningClassWithDerivedProperty
 {
     key: "ClassOwningClassWithDerivedProperty key",

@@ -8111,6 +8111,396 @@
 		}
 	},
 	{
+		"name": "SharedNaturalForeignKeySameClassTarget",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sameClassSources",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeySameClassSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "target",
+				"direction": "target",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeyTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedNaturalForeignKeySameClassSource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedNaturalForeignKeySameClassSource"
+					},
+					"name": "targetKey"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedNaturalForeignKeyTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedNaturalForeignKeyTarget"
+					},
+					"name": "key"
+				}
+			}
+		}
+	},
+	{
+		"name": "SharedNaturalForeignKeySameClassActiveTarget",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sameClassSourcesWhenActive",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeySameClassSource"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "activeTarget",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeyTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.AndCriteria",
+			"left":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "==",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+					"klass":
+					{
+						"name": "SharedNaturalForeignKeySameClassSource"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeySameClassSource"
+						},
+						"name": "targetKey"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "SharedNaturalForeignKeyTarget"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeyTarget"
+						},
+						"name": "key"
+					}
+				}
+			},
+			"right":
+			{
+				"__typename": "klass.model.meta.domain.OrCriteria",
+				"left":
+				{
+					"__typename": "klass.model.meta.domain.OperatorCriteria",
+					"operator": "==",
+					"sourceExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "SharedNaturalForeignKeyTarget"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "SharedNaturalForeignKeyTarget"
+							},
+							"name": "status"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.StringLiteral",
+						"value": "active"
+					}
+				},
+				"right":
+				{
+					"__typename": "klass.model.meta.domain.OperatorCriteria",
+					"operator": "==",
+					"sourceExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "SharedNaturalForeignKeyTarget"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "SharedNaturalForeignKeyTarget"
+							},
+							"name": "status"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.NullLiteral"
+					}
+				}
+			}
+		}
+	},
+	{
+		"name": "SharedNaturalForeignKeyTwoSelfTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeyTwoSelf"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "targets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeyTwoSelf"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedNaturalForeignKeyTwoSelf"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedNaturalForeignKeyTwoSelf"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "SharedNaturalForeignKeyTwoSelf"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "SharedNaturalForeignKeyTwoSelf"
+					},
+					"name": "sourceKey"
+				}
+			}
+		}
+	},
+	{
+		"name": "SharedNaturalForeignKeyTwoSelfActiveTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "sourceWhenActive",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeyTwoSelf"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "activeTargets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "SharedNaturalForeignKeyTwoSelf"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.AndCriteria",
+			"left":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "==",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+					"klass":
+					{
+						"name": "SharedNaturalForeignKeyTwoSelf"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "key"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "SharedNaturalForeignKeyTwoSelf"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"name": "sourceKey"
+					}
+				}
+			},
+			"right":
+			{
+				"__typename": "klass.model.meta.domain.OrCriteria",
+				"left":
+				{
+					"__typename": "klass.model.meta.domain.OperatorCriteria",
+					"operator": "==",
+					"sourceExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "SharedNaturalForeignKeyTwoSelf"
+							},
+							"name": "status"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.StringLiteral",
+						"value": "active"
+					}
+				},
+				"right":
+				{
+					"__typename": "klass.model.meta.domain.OperatorCriteria",
+					"operator": "==",
+					"sourceExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "SharedNaturalForeignKeyTwoSelf"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "SharedNaturalForeignKeyTwoSelf"
+							},
+							"name": "status"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "klass.model.meta.domain.NullLiteral"
+					}
+				}
+			}
+		}
+	},
+	{
 		"name": "ClassHasClassesWithDerivedProperty",
 		"packageName": "cool.klass.xample.coverage",
 		"associationEnds": [
