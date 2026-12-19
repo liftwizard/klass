@@ -4,7 +4,7 @@
 At (InterfaceModifierAbstract.klass:4:5)
 
 [39m3║ [35minterface [39mExample
-[39m4║     [32mabstract
+[39m4║     [mabstract
 [39m ║ [31m    ^^^^^^^^
 [m
 [36mLocation:  [mInterfaceModifierAbstract.klass:4:5[m

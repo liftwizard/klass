@@ -2,6 +2,13 @@ grammar Klass;
 
 import KlassLexerRules;
 
+@parser::members {
+    private void unrecognizedClassifierModifier()
+    {
+        this.notifyErrorListeners(this._input.LT(-1), "Unrecognized Classifier modifier: " + this._input.LT(-1).getText(), null);
+    }
+}
+
 compilationUnit: packageDeclaration topLevelDeclaration* EOF;
 urlParameterDeclarationEOF: urlParameterDeclaration EOF;
 
@@ -24,13 +31,33 @@ topLevelDeclaration
 // TODO: Consider splitting separate interfaceModifiers from classifierModifiers
 // interface
 interfaceDeclaration: interfaceHeader interfaceBlock;
-interfaceHeader : 'interface' identifier implementsDeclaration? classifierModifier* ;
+// The first alternative is a well-formed header.
+// The others report a keyword that begins a part of the header, in a position where that part can no longer appear, as an unrecognized modifier.
+interfaceHeader
+    : 'interface' identifier
+      ( implementsDeclaration? (classifierModifier (classifierModifier | ('abstract' | 'extends' | 'implements' | serviceCategoryModifier) {unrecognizedClassifierModifier();})*)?
+      | implementsDeclaration? ('abstract' | 'extends' | serviceCategoryModifier) {unrecognizedClassifierModifier();} (classifierModifier | ('abstract' | 'extends' | 'implements' | serviceCategoryModifier) {unrecognizedClassifierModifier();})*
+      | implementsDeclaration 'implements' {unrecognizedClassifierModifier();} (classifierModifier | ('abstract' | 'extends' | 'implements' | serviceCategoryModifier) {unrecognizedClassifierModifier();})*
+      | 'implements' {unrecognizedClassifierModifier();}
+      )
+    ;
 interfaceBlock: '{' interfaceBody '}';
 interfaceBody: interfaceMember*;
 
 // class
 classDeclaration: classHeader classBlock;
-classHeader : classOrUser identifier abstractDeclaration? extendsDeclaration? implementsDeclaration? classServiceModifier* classifierModifier* ;
+// The first alternative is a well-formed header.
+// The others report a keyword that begins a part of the header, in a position where that part can no longer appear, as an unrecognized modifier.
+classHeader
+    : classOrUser identifier
+      ( abstractDeclaration? extendsDeclaration? implementsDeclaration? classServiceModifier* (classifierModifier (classifierModifier | ('abstract' | 'extends' | 'implements' | serviceCategoryModifier) {unrecognizedClassifierModifier();})*)?
+      | abstractDeclaration 'abstract' {unrecognizedClassifierModifier();} (classifierModifier | ('abstract' | 'extends' | 'implements' | serviceCategoryModifier) {unrecognizedClassifierModifier();})*
+      | abstractDeclaration? extendsDeclaration ('abstract' | 'extends') {unrecognizedClassifierModifier();} (classifierModifier | ('abstract' | 'extends' | 'implements' | serviceCategoryModifier) {unrecognizedClassifierModifier();})*
+      | abstractDeclaration? extendsDeclaration? (implementsDeclaration classServiceModifier* | classServiceModifier+) ('abstract' | 'extends' | 'implements') {unrecognizedClassifierModifier();} (classifierModifier | ('abstract' | 'extends' | 'implements' | serviceCategoryModifier) {unrecognizedClassifierModifier();})*
+      | abstractDeclaration? 'extends' {unrecognizedClassifierModifier();}
+      | abstractDeclaration? extendsDeclaration? 'implements' {unrecognizedClassifierModifier();}
+      )
+    ;
 classOrUser: 'class' | 'user';
 classServiceModifier: serviceCategoryModifier ('(' projectionReference ')')?;
 serviceCategoryModifier: 'read' | 'write' | 'create' | 'update' | 'delete';
@@ -162,10 +189,10 @@ primitiveType: 'Boolean' | 'Integer' | 'Long' | 'Double' | 'Float' | 'String' | 
 classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
     // Any other identifier is not a classifier modifier.
     // This alternative lists the keywords that are valid as identifiers instead of using the identifier rule, so that a modifier keyword matches only one alternative.
+    // It leaves out the keywords that begin a part of a class or interface header, which the header rules report.
     | ( Identifier
       | 'package'
       | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
-      | 'abstract' | 'extends' | 'implements'
       | 'native'
       | 'relationship'
       | 'multiplicity' | 'orderBy'
@@ -174,9 +201,8 @@ classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'version
       | 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'version' | 'derived'
       | 'owned' | 'final'
       | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
-      | serviceCategoryModifier
       | inOperator | stringOperator
-      ) {notifyErrorListeners(_input.LT(-1), "Unrecognized Classifier modifier: " + _input.LT(-1).getText(), null);};
+      ) {unrecognizedClassifierModifier();};
 dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | 'final' | 'private'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText(), null);};
 associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'final' | 'private'

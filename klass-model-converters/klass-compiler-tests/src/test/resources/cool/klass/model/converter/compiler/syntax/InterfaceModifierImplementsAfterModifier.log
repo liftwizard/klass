@@ -4,7 +4,7 @@
 At (InterfaceModifierImplementsAfterModifier.klass:5:5)
 
 [39m4║     [32msystemTemporal
-[39m5║     [32mimplements [32mNamed
+[39m5║     [mimplements [32mNamed
 [39m ║ [31m    ^^^^^^^^^^
 [m
 [36mLocation:  [mInterfaceModifierImplementsAfterModifier.klass:5:5[m
