@@ -1466,6 +1466,38 @@ projection FinalReferenceKeySourceProjection on FinalReferenceKeySource
     },
 }
 
+class FinalReferenceTarget
+{
+    key: String key;
+    value: String;
+}
+
+class FinalReferenceSource
+{
+    key: String key;
+    targetKey: String final private;
+    value: String;
+}
+
+// A required final reference that is not part of a key, so a PUT that omits it gets a warning.
+association FinalReference
+{
+    sources: FinalReferenceSource[0..*];
+    target: FinalReferenceTarget[1..1] final;
+
+    relationship this.targetKey == FinalReferenceTarget.key
+}
+
+projection FinalReferenceSourceProjection on FinalReferenceSource
+{
+    key   : "FinalReferenceSource key",
+    value : "FinalReferenceSource value",
+    target:
+    {
+        key: "FinalReferenceTarget key",
+    },
+}
+
 class UnownedNaturalManyToOneTarget
 {
     key: String key;

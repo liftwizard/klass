@@ -117,6 +117,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
+		"test-data/cool.klass.xample.coverage.FinalReferenceTarget.csv",
+		"test-data/cool.klass.xample.coverage.FinalReferenceSource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneTarget.csv",
@@ -344,6 +346,14 @@ class PersistentWriterValidatorTest
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category");
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category_key");
 		this.validate(updateFinalReferenceKeySource, "validate_target_without_category");
+
+		ValidationCase updateFinalReferenceSource = this.updateCase(
+			"Update_FinalReferenceSource",
+			"FinalReferenceSource",
+			"key",
+			"source 1"
+		);
+		this.validate(updateFinalReferenceSource, "validate_without_target");
 
 		ValidationCase updateOwnedNaturalOneToManySource = this.updateCase(
 			"Update_OwnedNaturalOneToManySource",
