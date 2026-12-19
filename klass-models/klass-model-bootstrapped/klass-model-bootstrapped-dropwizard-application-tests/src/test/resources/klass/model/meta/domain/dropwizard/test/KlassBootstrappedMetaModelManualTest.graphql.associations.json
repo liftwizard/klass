@@ -35,7 +35,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 187
+									"id": 189
 								}
 							}
 						]
@@ -80,7 +80,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 188
+									"id": 190
 								}
 							}
 						]
@@ -158,7 +158,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 189
+									"id": 191
 								}
 							}
 						]
@@ -269,7 +269,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 190
+									"id": 192
 								}
 							}
 						]
@@ -462,7 +462,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 191
+									"id": 193
 								}
 							}
 						]
@@ -540,7 +540,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 192
+									"id": 194
 								}
 							}
 						]
@@ -651,7 +651,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 193
+									"id": 195
 								}
 							}
 						]
@@ -910,7 +910,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 194
+									"id": 196
 								}
 							}
 						]
@@ -1095,7 +1095,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 195
+									"id": 197
 								}
 							}
 						]
@@ -1140,7 +1140,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 196
+									"id": 198
 								}
 							}
 						]
@@ -1251,7 +1251,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 197
+									"id": 199
 								}
 							}
 						]
@@ -1296,7 +1296,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 198
+									"id": 200
 								}
 							}
 						]
@@ -1378,7 +1378,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 199
+									"id": 201
 								}
 							}
 						]
@@ -1457,6 +1457,39 @@
 				}
 			},
 			{
+				"name": "ProjectionChildHasQualifyingClassifier",
+				"packageName": "klass.model.meta.domain",
+				"associationEnds": [
+					{
+						"name": "qualifiedProjectionChildren",
+						"direction": "SOURCE",
+						"multiplicity": "ZERO_TO_MANY",
+						"resultType":
+						{
+							"name": "ProjectionChild"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					},
+					{
+						"name": "qualifyingClassifier",
+						"direction": "TARGET",
+						"multiplicity": "ZERO_TO_ONE",
+						"resultType":
+						{
+							"name": "Classifier"
+						},
+						"associationEndModifiers": [],
+						"orderBys": []
+					}
+				],
+				"criteria":
+				{
+					"__typename": "OperatorCriteria",
+					"id": 65
+				}
+			},
+			{
 				"name": "RootProjectionHasClassifier",
 				"packageName": "klass.model.meta.domain",
 				"associationEnds": [
@@ -1486,7 +1519,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 65
+					"id": 66
 				}
 			},
 			{
@@ -1519,7 +1552,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 66
+					"id": 67
 				}
 			},
 			{
@@ -1552,7 +1585,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 67
+					"id": 68
 				}
 			},
 			{
@@ -1588,7 +1621,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 200
+									"id": 202
 								}
 							}
 						]
@@ -1597,7 +1630,7 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
-					"id": 68
+					"id": 69
 				}
 			},
 			{
@@ -1634,7 +1667,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 71
+					"id": 72
 				}
 			},
 			{
@@ -1670,7 +1703,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 201
+									"id": 203
 								}
 							}
 						]
@@ -1679,7 +1712,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 72
+					"id": 73
 				}
 			},
 			{
@@ -1715,7 +1748,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 202
+									"id": 204
 								}
 							}
 						]
@@ -1724,7 +1757,7 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
-					"id": 73
+					"id": 74
 				}
 			},
 			{
@@ -1757,7 +1790,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 76
+					"id": 77
 				}
 			},
 			{
@@ -1794,7 +1827,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 77
+					"id": 78
 				}
 			},
 			{
@@ -1831,7 +1864,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 78
+					"id": 79
 				}
 			},
 			{
@@ -1868,7 +1901,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 79
+					"id": 80
 				}
 			},
 			{
@@ -1905,7 +1938,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 80
+					"id": 81
 				}
 			},
 			{
@@ -1941,7 +1974,7 @@
 								"orderByDirection": "ASCENDING",
 								"thisMemberReferencePath":
 								{
-									"id": 203
+									"id": 205
 								}
 							}
 						]
@@ -1950,7 +1983,7 @@
 				"criteria":
 				{
 					"__typename": "AndCriteria",
-					"id": 81
+					"id": 82
 				}
 			},
 			{
@@ -1983,7 +2016,7 @@
 				"criteria":
 				{
 					"__typename": "OperatorCriteria",
-					"id": 86
+					"id": 87
 				}
 			}
 		]

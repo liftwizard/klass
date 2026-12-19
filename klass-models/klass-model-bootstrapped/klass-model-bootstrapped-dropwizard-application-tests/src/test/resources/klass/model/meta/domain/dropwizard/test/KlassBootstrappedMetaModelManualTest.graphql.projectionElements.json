@@ -864,6 +864,38 @@
 			},
 			{
 				"__typename": "ProjectionReferenceProperty",
+				"name": "qualifyingClassifier",
+				"parent":
+				{
+					"name": "ProjectionElementProjection"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "ProjectionChild"
+					},
+					"name": "qualifyingClassifier"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "name",
+				"parent":
+				{
+					"name": "qualifyingClassifier"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ProjectionReferenceProperty",
 				"name": "classifier",
 				"parent":
 				{

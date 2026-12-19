@@ -692,10 +692,17 @@ association NamedProjectionHasRootProjection
     relationship this.name == RootProjection.namedProjectionName
 }
 
+class ProjectionChild
+    abstract
+    extends ProjectionElement
+{
+    qualifyingClassifierName: String? private maximumLength(256);
+}
+
 // TODO: When abstract class extends abstract class, validate that they have compatible inheritance types
 class ProjectionWithAssociationEnd
     abstract
-    extends ProjectionElement
+    extends ProjectionChild
 {
     // TODO: Overriding a property (to make it required) should not create a new column
     // parentId                      : Long private;
@@ -719,7 +726,7 @@ class ProjectionProjectionReference
 }
 
 class ProjectionDataTypeProperty
-    extends ProjectionElement
+    extends ProjectionChild
 {
     // TODO: Overriding a property (to make it required) should not create a new column
     // parentId                      : Long private;
@@ -753,6 +760,14 @@ association ProjectionDataTypePropertyHasDataTypeProperty
 
     relationship this.propertyClassifierName == DataTypeProperty.classifierName
             && this.propertyName == DataTypeProperty.name
+}
+
+association ProjectionChildHasQualifyingClassifier
+{
+    qualifiedProjectionChildren: ProjectionChild[0..*];
+    qualifyingClassifier: Classifier[0..1];
+
+    relationship this.qualifyingClassifierName == Classifier.name
 }
 
 association RootProjectionHasClassifier
@@ -1014,6 +1029,9 @@ projection ProjectionElementProjection on ProjectionElement
 {
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
+    ProjectionChild.qualifyingClassifier: {
+        name: "NamedElement name",
+    },
     RootProjection.classifier: {
         name: "NamedElement name",
     },

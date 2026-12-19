@@ -3474,6 +3474,73 @@
 		}
 	},
 	{
+		"name": "ProjectionChildHasQualifyingClassifier",
+		"packageName": "klass.model.meta.domain",
+		"associationEnds": [
+			{
+				"name": "qualifiedProjectionChildren",
+				"direction": "source",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "ProjectionChild"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			},
+			{
+				"name": "qualifyingClassifier",
+				"direction": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "Classifier"
+				},
+				"associationEndModifiers": [],
+				"orderBys": []
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "ProjectionChild"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "ProjectionChild"
+					},
+					"name": "qualifyingClassifierName"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "Classifier"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			}
+		}
+	},
+	{
 		"name": "RootProjectionHasClassifier",
 		"packageName": "klass.model.meta.domain",
 		"associationEnds": [

@@ -472,6 +472,24 @@ service NamedProjectionResource on NamedProjection
         }
 }
 
+service ProjectionChildResource on ProjectionChild
+{
+    /projectionChild/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : ProjectionChildProjection;
+        }
+    /projectionChild
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ProjectionChildProjection;
+        }
+}
+
 service ProjectionWithAssociationEndResource on ProjectionWithAssociationEnd
 {
     /projectionWithAssociationEnd/{id: Long[1..1]}
