@@ -1,0 +1,9 @@
+{
+	"errors": [
+		{
+			"message": "Internal Server Error(s) while executing query",
+			"locations": []
+		}
+	],
+	"data": null
+}

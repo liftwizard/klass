@@ -1,0 +1,19 @@
+{
+	"errors": [
+		{
+			"message": "Exception while fetching data (/enumerationByFinder) : Could not find field packageName in packageName",
+			"locations": [
+				{
+					"line": 3,
+					"column": 2
+				}
+			],
+			"path": ["enumerationByFinder"],
+			"extensions":
+			{
+				"classification": "DataFetchingException"
+			}
+		}
+	],
+	"data": null
+}

@@ -1,0 +1,7 @@
+query
+{
+	enumerationByFinder(operation: {}, orderBy: [{attribute: {ordinal: {}}, direction: ASCENDING}])
+	{
+		name
+	}
+}

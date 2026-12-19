@@ -1,0 +1,7 @@
+query
+{
+	klassByFinder(operation: {dataTypeProperties: {name: {eq: "abstractClass"}}})
+	{
+		name
+	}
+}
