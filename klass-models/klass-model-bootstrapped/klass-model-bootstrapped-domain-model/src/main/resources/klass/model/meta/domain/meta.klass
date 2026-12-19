@@ -488,7 +488,7 @@ association OperatorCriteriaHasTargetExpressionValue
 association EdgePointCriteriaHasMemberReferencePath
 {
     edgePointCriteria: EdgePointCriteria[0..1];
-    memberReferencePath: MemberReferencePath[1..1];
+    memberReferencePath: MemberReferencePath[1..1] owned;
 }
 
 association EnumerationParameterHasEnumeration

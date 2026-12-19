@@ -3792,7 +3792,11 @@
 				{
 					"name": "MemberReferencePath"
 				},
-				"associationEndModifiers": [],
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
 				"orderBys": []
 			}
 		],

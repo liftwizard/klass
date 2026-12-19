@@ -1823,7 +1823,11 @@
 				{
 					"name": "MemberReferencePath"
 				},
-				"associationEndModifiers": [],
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
 				"orderBys": []
 			}
 		],
@@ -7858,6 +7862,7 @@
 				"__typename": "klass.model.meta.domain.EdgePointCriteria",
 				"memberReferencePath":
 				{
+					"__typename": "klass.model.meta.domain.MemberReferencePath",
 					"klass":
 					{
 						"name": "EdgePointFilteredTarget"
