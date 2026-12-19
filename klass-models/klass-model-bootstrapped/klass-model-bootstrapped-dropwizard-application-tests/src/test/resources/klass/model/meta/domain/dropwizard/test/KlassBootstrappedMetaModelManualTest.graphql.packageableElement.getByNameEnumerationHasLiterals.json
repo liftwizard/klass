@@ -36,7 +36,16 @@
 							"orderByDirection": "ASCENDING",
 							"thisMemberReferencePath":
 							{
-								"id": 193
+								"klass":
+								{
+									"name": "EnumerationLiteral"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"__typename": "PrimitiveProperty",
+									"name": "ordinal"
+								}
 							}
 						}
 					]
@@ -45,7 +54,35 @@
 			"criteria":
 			{
 				"__typename": "OperatorCriteria",
-				"id": 1
+				"operator": "EQUALS",
+				"sourceExpressionValue":
+				{
+					"__typename": "ThisMemberReferencePath",
+					"klass":
+					{
+						"name": "Enumeration"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "name"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "EnumerationLiteral"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"__typename": "PrimitiveProperty",
+						"name": "enumerationName"
+					}
+				}
 			}
 		}
 	}

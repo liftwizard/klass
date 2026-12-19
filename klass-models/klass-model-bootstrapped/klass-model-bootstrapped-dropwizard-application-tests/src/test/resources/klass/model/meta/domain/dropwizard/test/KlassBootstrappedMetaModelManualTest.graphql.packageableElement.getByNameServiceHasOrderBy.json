@@ -36,7 +36,16 @@
 							"orderByDirection": "ASCENDING",
 							"thisMemberReferencePath":
 							{
-								"id": 210
+								"klass":
+								{
+									"name": "ServiceOrderBy"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"__typename": "PrimitiveProperty",
+									"name": "ordinal"
+								}
 							}
 						}
 					]
@@ -45,7 +54,109 @@
 			"criteria":
 			{
 				"__typename": "AndCriteria",
-				"id": 84
+				"left":
+				{
+					"__typename": "AndCriteria",
+					"left":
+					{
+						"__typename": "OperatorCriteria",
+						"operator": "EQUALS",
+						"sourceExpressionValue":
+						{
+							"__typename": "ThisMemberReferencePath",
+							"klass":
+							{
+								"name": "Service"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"__typename": "PrimitiveProperty",
+								"name": "serviceGroupName"
+							}
+						},
+						"targetExpressionValue":
+						{
+							"__typename": "TypeMemberReferencePath",
+							"klass":
+							{
+								"name": "ServiceOrderBy"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"__typename": "PrimitiveProperty",
+								"name": "serviceGroupName"
+							}
+						}
+					},
+					"right":
+					{
+						"__typename": "OperatorCriteria",
+						"operator": "EQUALS",
+						"sourceExpressionValue":
+						{
+							"__typename": "ThisMemberReferencePath",
+							"klass":
+							{
+								"name": "Service"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"__typename": "PrimitiveProperty",
+								"name": "urlString"
+							}
+						},
+						"targetExpressionValue":
+						{
+							"__typename": "TypeMemberReferencePath",
+							"klass":
+							{
+								"name": "ServiceOrderBy"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"__typename": "PrimitiveProperty",
+								"name": "serviceUrlString"
+							}
+						}
+					}
+				},
+				"right":
+				{
+					"__typename": "OperatorCriteria",
+					"operator": "EQUALS",
+					"sourceExpressionValue":
+					{
+						"__typename": "ThisMemberReferencePath",
+						"klass":
+						{
+							"name": "Service"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"__typename": "EnumerationProperty",
+							"name": "verb"
+						}
+					},
+					"targetExpressionValue":
+					{
+						"__typename": "TypeMemberReferencePath",
+						"klass":
+						{
+							"name": "ServiceOrderBy"
+						},
+						"associationEnds": [],
+						"dataTypeProperty":
+						{
+							"__typename": "EnumerationProperty",
+							"name": "serviceVerb"
+						}
+					}
+				}
 			}
 		}
 	}

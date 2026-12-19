@@ -7,7 +7,135 @@
 			"packageName": "klass.model.meta.domain",
 			"rootProjection":
 			{
-				"id": 28
+				"classifier":
+				{
+					"name": "Criteria"
+				},
+				"children": [
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "left",
+						"qualifyingClassifier":
+						{
+							"name": "BinaryCriteria"
+						},
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "BinaryCriteria"
+							},
+							"name": "left"
+						},
+						"projection":
+						{
+							"name": "CriteriaProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "right",
+						"qualifyingClassifier":
+						{
+							"name": "BinaryCriteria"
+						},
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "BinaryCriteria"
+							},
+							"name": "right"
+						},
+						"projection":
+						{
+							"name": "CriteriaProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "operator",
+						"qualifyingClassifier":
+						{
+							"name": "OperatorCriteria"
+						},
+						"headerText": "OperatorCriteria operator",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "OperatorCriteria"
+							},
+							"name": "operator"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "sourceExpressionValue",
+						"qualifyingClassifier":
+						{
+							"name": "OperatorCriteria"
+						},
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "OperatorCriteria"
+							},
+							"name": "sourceExpressionValue"
+						},
+						"projection":
+						{
+							"name": "ExpressionValueProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "targetExpressionValue",
+						"qualifyingClassifier":
+						{
+							"name": "OperatorCriteria"
+						},
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "OperatorCriteria"
+							},
+							"name": "targetExpressionValue"
+						},
+						"projection":
+						{
+							"name": "ExpressionValueProjection"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionProjectionReference",
+						"name": "memberReferencePath",
+						"qualifyingClassifier":
+						{
+							"name": "EdgePointCriteria"
+						},
+						"associationEnd":
+						{
+							"owningClass":
+							{
+								"name": "EdgePointCriteria"
+							},
+							"name": "memberReferencePath"
+						},
+						"projection":
+						{
+							"name": "ExpressionValueProjection"
+						},
+						"children": []
+					}
+				]
 			}
 		}
 	}

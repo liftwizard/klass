@@ -129,7 +129,6 @@ class KlassBootstrappedMetaModelManualTest
 			"graphql.associations",
 			"DataTypePropertyHasModifiers"
 		);
-		this.assertGraphQL("graphql.projectionElements");
 		this.assertGraphQLByName("graphql.projection.getByName", "graphql.namedProjections", "KlassProjection");
 		this.assertGraphQLByName(
 			"graphql.projection.getByNameAssociationProjection",
@@ -146,8 +145,6 @@ class KlassBootstrappedMetaModelManualTest
 			"graphql.namedProjections",
 			"ProjectionElementProjection"
 		);
-		this.assertGraphQL("graphql.expressionValue");
-		this.assertGraphQL("graphql.criteria");
 		this.assertGraphQLByName("graphql.serviceGroup.getByName", "graphql.serviceGroups", "ServiceGroupResource");
 		this.assertGraphQLByName(
 			"graphql.serviceGroup.getByNameKlassResource",

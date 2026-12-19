@@ -8,7 +8,42 @@
 			"packageName": "klass.model.meta.domain",
 			"rootProjection":
 			{
-				"id": 1
+				"classifier":
+				{
+					"name": "EnumerationLiteral"
+				},
+				"children": [
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "name",
+						"qualifyingClassifier": null,
+						"headerText": "NamedElement name",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "NamedElement"
+							},
+							"name": "name"
+						},
+						"children": []
+					},
+					{
+						"__typename": "ProjectionDataTypeProperty",
+						"name": "prettyName",
+						"qualifyingClassifier": null,
+						"headerText": "EnumerationLiteral prettyName",
+						"dataTypeProperty":
+						{
+							"owningClassifier":
+							{
+								"name": "EnumerationLiteral"
+							},
+							"name": "prettyName"
+						},
+						"children": []
+					}
+				]
 			}
 		}
 	}

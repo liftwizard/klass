@@ -45,15 +45,29 @@ fragment PackageableElementFragment on PackageableElement
 		}
 		criteria
 		{
-			__typename
-			id
+			...CriteriaFragment
 		}
 	}
 	... on NamedProjection
 	{
 		rootProjection
 		{
-			id
+			classifier
+			{
+				name
+			}
+			children
+			{
+				...ProjectionChildFragment
+				children
+				{
+					...ProjectionChildFragment
+					children
+					{
+						...ProjectionChildFragment
+					}
+				}
+			}
 		}
 	}
 	... on ServiceGroup
@@ -165,7 +179,7 @@ fragment AssociationEndOrderByFragment on AssociationEndOrderBy
 	orderByDirection
 	thisMemberReferencePath
 	{
-		id
+		...MemberReferencePathFragment
 	}
 }
 
@@ -243,19 +257,19 @@ fragment ServiceFragment on Service
 	}
 	queryCriteria
 	{
-		id
+		...CriteriaFragment
 	}
 	authorizeCriteria
 	{
-		id
+		...CriteriaFragment
 	}
 	validateCriteria
 	{
-		id
+		...CriteriaFragment
 	}
 	conflictCriteria
 	{
-		id
+		...CriteriaFragment
 	}
 	orderBys
 	{
@@ -268,7 +282,137 @@ fragment ServiceOrderByFragment on ServiceOrderBy
 	orderByDirection
 	thisMemberReferencePath
 	{
-		id
+		...MemberReferencePathFragment
+	}
+}
+
+fragment CriteriaFragment on Criteria
+{
+	...CriteriaNodeFragment
+	... on BinaryCriteria
+	{
+		left
+		{
+			...CriteriaChildFragment
+		}
+		right
+		{
+			...CriteriaChildFragment
+		}
+	}
+}
+
+fragment CriteriaChildFragment on Criteria
+{
+	...CriteriaNodeFragment
+	... on BinaryCriteria
+	{
+		left
+		{
+			...CriteriaNodeFragment
+		}
+		right
+		{
+			...CriteriaNodeFragment
+		}
+	}
+}
+
+fragment CriteriaNodeFragment on Criteria
+{
+	__typename
+	... on OperatorCriteria
+	{
+		operator
+		sourceExpressionValue
+		{
+			...ExpressionValueFragment
+		}
+		targetExpressionValue
+		{
+			...ExpressionValueFragment
+		}
+	}
+	... on EdgePointCriteria
+	{
+		memberReferencePath
+		{
+			...MemberReferencePathFragment
+		}
+	}
+}
+
+fragment ExpressionValueFragment on ExpressionValue
+{
+	__typename
+	... on ParameterReference
+	{
+		parameter
+		{
+			__typename
+			name
+		}
+	}
+	...MemberReferencePathFragment
+}
+
+fragment MemberReferencePathFragment on MemberReferencePath
+{
+	klass
+	{
+		name
+	}
+	associationEnds
+	{
+		associationEnd
+		{
+			name
+		}
+	}
+	dataTypeProperty
+	{
+		__typename
+		name
+	}
+}
+
+fragment ProjectionChildFragment on ProjectionChild
+{
+	__typename
+	name
+	qualifyingClassifier
+	{
+		name
+	}
+	... on ProjectionWithAssociationEnd
+	{
+		associationEnd
+		{
+			owningClass
+			{
+				name
+			}
+			name
+		}
+	}
+	... on ProjectionProjectionReference
+	{
+		projection
+		{
+			name
+		}
+	}
+	... on ProjectionDataTypeProperty
+	{
+		headerText
+		dataTypeProperty
+		{
+			owningClassifier
+			{
+				name
+			}
+			name
+		}
 	}
 }
 
