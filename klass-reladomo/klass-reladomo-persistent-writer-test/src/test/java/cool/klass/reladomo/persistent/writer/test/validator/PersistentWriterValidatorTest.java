@@ -239,6 +239,23 @@ class PersistentWriterValidatorTest
 		this.validate(createCompositeKeyReferenceSource, "validate_target_without_parent");
 		this.validate(createCompositeKeyReferenceSource, "validate_duplicate_mappings");
 
+		Klass compositeKeyReferenceTarget = this.domainModel.getClassByName("CompositeKeyReferenceTarget");
+		var createCompositeKeyReferenceTarget = new ValidationCase(
+			"Create_CompositeKeyReferenceTarget",
+			compositeKeyReferenceTarget,
+			OperationMode.CREATE,
+			Maps.immutable.with(
+				compositeKeyReferenceTarget.getDataTypePropertyByName("parentKey"),
+				"parent 1",
+				compositeKeyReferenceTarget.getDataTypePropertyByName("name"),
+				"target 1"
+			),
+			null
+		);
+		this.validate(createCompositeKeyReferenceTarget, "validate_existing_mapping");
+		// TODO: This should print the missing key as [missing source, parent 1, target 1], like the update validator
+		this.validate(createCompositeKeyReferenceTarget, "validate_missing_mapping");
+
 		ValidationCase updateCompositeKeyReferenceSource = this.updateCase(
 			"Update_CompositeKeyReferenceSource",
 			"CompositeKeyReferenceSource",

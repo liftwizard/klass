@@ -114,6 +114,12 @@ class JsonDeserializerValidatorTest
 		this.validate(unownedNaturalOneToOne, "validate_expected_actual_object");
 		this.validate(unownedNaturalOneToOne, "validate_expected_actual_null");
 		this.validate(unownedNaturalOneToOne, "validate_expected_actual_boolean");
+
+		var compositeKeyReferenceTarget = new ValidationCase(
+			"CompositeKeyReferenceTarget",
+			this.domainModel.getClassByName("CompositeKeyReferenceTarget")
+		);
+		this.validate(compositeKeyReferenceTarget, "validate_mappings_with_only_foreign_keys");
 	}
 
 	private void validatePrimitiveCases(String className)
