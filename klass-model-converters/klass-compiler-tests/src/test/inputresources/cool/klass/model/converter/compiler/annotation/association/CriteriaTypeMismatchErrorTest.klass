@@ -204,19 +204,18 @@ association InequalityMismatchOwnerHasInequalityMismatches
     relationship this.id == InequalityMismatch.ownerId && InequalityMismatch.name > 5
 }
 
-// TODO: Accept a literal on the left of an operator, like a literal on the right
 class LiteralFirstOwner
 {
     id: Long key;
 }
 
-class LiteralFirstEquality
+class LiteralFirstEqualityOK
 {
     ownerId: Long key;
     weight: Double;
 }
 
-class LiteralFirstInequality
+class LiteralFirstInequalityOK
 {
     ownerId: Long key;
     quantity: Long;
@@ -225,15 +224,15 @@ class LiteralFirstInequality
 association LiteralFirstOwnerHasEqualities
 {
     equalityOwner: LiteralFirstOwner[0..1];
-    equalities: LiteralFirstEquality[0..*];
+    equalities: LiteralFirstEqualityOK[0..*];
 
-    relationship this.id == LiteralFirstEquality.ownerId && 0.5 == LiteralFirstEquality.weight
+    relationship this.id == LiteralFirstEqualityOK.ownerId && 0.5 == LiteralFirstEqualityOK.weight
 }
 
 association LiteralFirstOwnerHasInequalities
 {
     inequalityOwner: LiteralFirstOwner[0..1];
-    inequalities: LiteralFirstInequality[0..*];
+    inequalities: LiteralFirstInequalityOK[0..*];
 
-    relationship this.id == LiteralFirstInequality.ownerId && 0 < LiteralFirstInequality.quantity
+    relationship this.id == LiteralFirstInequalityOK.ownerId && 0 < LiteralFirstInequalityOK.quantity
 }
