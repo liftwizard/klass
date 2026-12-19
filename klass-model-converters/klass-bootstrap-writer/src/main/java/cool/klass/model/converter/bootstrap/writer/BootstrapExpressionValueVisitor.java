@@ -37,6 +37,7 @@ import cool.klass.model.meta.domain.api.value.literal.UserLiteral;
 import klass.model.meta.domain.BooleanLiteral;
 import klass.model.meta.domain.FloatingPointLiteral;
 import klass.model.meta.domain.IntegerLiteral;
+import klass.model.meta.domain.LiteralValue;
 import klass.model.meta.domain.MemberReferencePath;
 import klass.model.meta.domain.MemberReferencePathAssociationEndMapping;
 import klass.model.meta.domain.StringLiteral;
@@ -60,7 +61,7 @@ public class BootstrapExpressionValueVisitor
 	private final MutableList<klass.model.meta.domain.ThisMemberReferencePath> bootstrappedThisMemberReferencePaths =
 		Lists.mutable.empty();
 
-	private final MutableList<klass.model.meta.domain.LiteralValue> bootstrappedLiteralValues = Lists.mutable.empty();
+	private final MutableList<LiteralValue> bootstrappedLiteralValues = Lists.mutable.empty();
 	private final MutableList<klass.model.meta.domain.NullLiteral> bootstrappedNullLiterals = Lists.mutable.empty();
 	private final MutableList<BooleanLiteral> bootstrappedBooleanLiterals = Lists.mutable.empty();
 	private final MutableList<IntegerLiteral> bootstrappedIntegerLiterals = Lists.mutable.empty();
@@ -94,7 +95,7 @@ public class BootstrapExpressionValueVisitor
 		return this.bootstrappedThisMemberReferencePaths;
 	}
 
-	public MutableList<klass.model.meta.domain.LiteralValue> getBootstrappedLiteralValues()
+	public MutableList<LiteralValue> getBootstrappedLiteralValues()
 	{
 		return this.bootstrappedLiteralValues;
 	}
@@ -195,7 +196,7 @@ public class BootstrapExpressionValueVisitor
 	)
 	{
 		var bootstrappedExpressionValue = this.expressionValuesByExpressionValue.get(literalValue);
-		var bootstrappedLiteralValue = new klass.model.meta.domain.LiteralValue();
+		var bootstrappedLiteralValue = new LiteralValue();
 		this.bootstrappedLiteralValues.add(bootstrappedLiteralValue);
 		bootstrappedLiteralValue.setId(bootstrappedExpressionValue.getId());
 		return bootstrappedExpressionValue;
