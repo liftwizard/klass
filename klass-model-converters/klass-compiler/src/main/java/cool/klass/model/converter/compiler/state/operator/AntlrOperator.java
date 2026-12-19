@@ -81,7 +81,8 @@ public abstract class AntlrOperator
 			sourceTypes.isEmpty() ||
 			targetTypes.isEmpty() ||
 			sourceTypes.equals(targetTypes) ||
-			(sourceTypes.size() == 1 && targetTypes.contains(sourceTypes.getOnly()))
+			(sourceTypes.size() == 1 && targetTypes.contains(sourceTypes.getOnly())) ||
+			(targetTypes.size() == 1 && sourceTypes.contains(targetTypes.getOnly()))
 		);
 	}
 
