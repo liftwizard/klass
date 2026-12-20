@@ -896,9 +896,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 	}
 
-	/**
-	 * Reports once that this foreign key matches different keys, underlining it, each reference to it in a relationship, and each matched key.
-	 */
 	private void reportForeignKeyMatchingDifferentKeys(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		MutableList<AntlrDataTypeProperty<?>> keys = this.keysMatchingThisForeignKey
@@ -939,7 +936,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					)
 				)
 		);
-		keys.forEach((key) -> offendingElements.add(Tuples.pair(key, key.getNameContext())));
 		String message = String.format(
 			"Foreign key '%s.%s' matches different keys: %s and %s. Give each key its own foreign key property%s.",
 			this.owningClassifier.getName(),
@@ -948,7 +944,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			keyNames.getLast(),
 			sharedKeyClassFix
 		);
-		compilerAnnotationHolder.add("ERR_FOR_KEY", message, offendingElements);
+		compilerAnnotationHolder.add(
+			"ERR_FOR_KEY",
+			message,
+			offendingElements,
+			keys.collect((key) -> Tuples.pair(key, key.getNameContext()))
+		);
 	}
 
 	private void reportInvalidUserIdProperties(CompilerAnnotationHolder compilerAnnotationHolder)

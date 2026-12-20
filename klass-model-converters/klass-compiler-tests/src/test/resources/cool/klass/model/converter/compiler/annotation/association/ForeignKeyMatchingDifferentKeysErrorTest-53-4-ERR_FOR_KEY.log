@@ -7,17 +7,17 @@ At (ForeignKeyMatchingDifferentKeysErrorTest.klass:53:5)
 [39m35║ [35mclass [39mFirstTarget
 [39m36║ [36m{
 [39m37║     [39mfirstTargetId[36m: [35mLong [32mkey[36m;
-[39m  ║ [31m    ^^^^^^^^^^^^^
+[39m  ║ [31m    [34m-------------[31m
 [39m38║ [36m}
 [39m40║ [35mclass [39mSecondTarget
 [39m41║ [36m{
 [39m42║     [39msecondTargetId[36m: [35mLong [32mkey[36m;
-[39m  ║ [31m    ^^^^^^^^^^^^^^
+[39m  ║ [31m    [34m--------------[31m
 [39m43║ [36m}
 [39m45║ [35mclass [39mThirdTarget
 [39m46║ [36m{
 [39m47║     [39mthirdTargetId[36m: [35mLong [32mkey[36m;
-[39m  ║ [31m    ^^^^^^^^^^^^^
+[39m  ║ [31m    [34m-------------[31m
 [39m48║ [36m}
 [39m50║ [35mclass [39mDifferentClassesSource
 [39m51║ [36m{

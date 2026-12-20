@@ -7,9 +7,9 @@ At (ForeignKeyMatchingDifferentKeysErrorTest.klass:89:5)
 [39m80║ [35mclass [39mCompoundTarget
 [39m81║ [36m{
 [39m82║     [39mfirstId [36m: [35mLong [32mkey[36m;
-[39m  ║ [31m    ^^^^^^^
+[39m  ║ [31m    [34m-------[31m
 [39m83║     [39msecondId[36m: [35mLong [32mkey[36m;
-[39m  ║ [31m    ^^^^^^^^
+[39m  ║ [31m    [34m--------[31m
 [39m84║ [36m}
 [39m86║ [35mclass [39mSameClassSource
 [39m87║ [36m{
