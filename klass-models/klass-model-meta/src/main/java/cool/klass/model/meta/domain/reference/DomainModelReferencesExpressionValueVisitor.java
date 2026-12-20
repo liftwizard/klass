@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.source.ElementWithSourceCode;
+import cool.klass.model.meta.domain.api.source.EnumerationLiteralWithSourceCode;
 import cool.klass.model.meta.domain.api.source.KlassWithSourceCode;
 import cool.klass.model.meta.domain.api.source.property.AssociationEndWithSourceCode;
 import cool.klass.model.meta.domain.api.source.property.DataTypePropertyWithSourceCode;
@@ -33,12 +34,14 @@ import cool.klass.model.meta.domain.api.value.ParameterReference;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.TypeMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.literal.BooleanLiteralValue;
+import cool.klass.model.meta.domain.api.value.literal.EnumerationLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.FloatingPointLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.IntegerLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.LiteralListValue;
 import cool.klass.model.meta.domain.api.value.literal.NullLiteral;
 import cool.klass.model.meta.domain.api.value.literal.StringLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.UserLiteral;
+import cool.klass.model.meta.domain.value.literal.EnumerationLiteralValueImpl;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -137,6 +140,18 @@ public class DomainModelReferencesExpressionValueVisitor
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
 		// Deliberately empty
+	}
+
+	@Override
+	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
+	{
+		TypeMemberReferencePathContext elementContext = (
+			(EnumerationLiteralValueImpl) enumerationLiteralValue
+		).getElementContext();
+		this.domainModelReferences.addEnumerationLiteralReference(
+			elementContext,
+			(EnumerationLiteralWithSourceCode) enumerationLiteralValue.getEnumerationLiteral()
+		);
 	}
 
 	@Override

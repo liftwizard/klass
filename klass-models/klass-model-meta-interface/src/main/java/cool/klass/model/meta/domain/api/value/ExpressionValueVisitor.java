@@ -19,6 +19,7 @@ package cool.klass.model.meta.domain.api.value;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.value.literal.BooleanLiteralValue;
+import cool.klass.model.meta.domain.api.value.literal.EnumerationLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.FloatingPointLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.IntegerLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.LiteralListValue;
@@ -41,6 +42,8 @@ public interface ExpressionValueVisitor
 	void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue);
 
 	void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue);
+
+	void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue);
 
 	void visitLiteralList(@Nonnull LiteralListValue literalListValue);
 

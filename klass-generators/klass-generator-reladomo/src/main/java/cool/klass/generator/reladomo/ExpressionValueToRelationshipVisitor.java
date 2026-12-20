@@ -25,6 +25,7 @@ import cool.klass.model.meta.domain.api.value.ParameterReference;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.TypeMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.literal.BooleanLiteralValue;
+import cool.klass.model.meta.domain.api.value.literal.EnumerationLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.FloatingPointLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.IntegerLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.LiteralListValue;
@@ -109,6 +110,15 @@ class ExpressionValueToRelationshipVisitor
 	{
 		// The value is the source text between the quotes, with its escape sequences as written
 		this.stringBuilder.append('"').append(stringLiteralValue.getValue()).append('"');
+	}
+
+	// TODO: Support enumeration literals
+	@Override
+	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
+	{
+		throw new UnsupportedOperationException(
+			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
+		);
 	}
 
 	@Override
