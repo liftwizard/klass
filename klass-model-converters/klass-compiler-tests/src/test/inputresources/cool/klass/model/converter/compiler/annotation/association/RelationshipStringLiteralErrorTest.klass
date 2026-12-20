@@ -28,7 +28,6 @@ service LabeledTargetResource on LabeledTarget
         }
 }
 
-// TODO: Report an error, since the generated relationship cannot hold the character ☝
 association LabeledSourceHasPointingTargets
 {
     pointingSource: LabeledSource[0..1];

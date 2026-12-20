@@ -28,6 +28,9 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
+import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
@@ -41,6 +44,8 @@ public class AntlrRelationship
 	private OrderedMap<CriteriaExpressionContext, String> unsupportedCriteria = OrderedMapAdapter.adapt(
 		new LinkedHashMap<>()
 	);
+
+	private ImmutableList<StringLiteralContext> stringLiteralsOutsideAscii = Lists.immutable.empty();
 
 	public AntlrRelationship(
 		@Nonnull RelationshipContext elementContext,
@@ -76,6 +81,11 @@ public class AntlrRelationship
 		this.unsupportedCriteria = Objects.requireNonNull(unsupportedCriteria);
 	}
 
+	public void setStringLiteralsOutsideAscii(@Nonnull ImmutableList<StringLiteralContext> stringLiteralsOutsideAscii)
+	{
+		this.stringLiteralsOutsideAscii = Objects.requireNonNull(stringLiteralsOutsideAscii);
+	}
+
 	public AntlrCriteria getCriteria()
 	{
 		return this.criteria;
@@ -105,7 +115,21 @@ public class AntlrRelationship
 	{
 		this.reportInferredRelationship(compilerAnnotationHolder);
 		this.reportUnsupportedCriteria(compilerAnnotationHolder);
+		this.reportStringLiteralsOutsideAscii(compilerAnnotationHolder);
 		this.criteria.reportErrors(compilerAnnotationHolder);
+	}
+
+	private void reportStringLiteralsOutsideAscii(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		for (StringLiteralContext stringLiteral : this.stringLiteralsOutsideAscii)
+		{
+			String message =
+				"Relationship in association '%s' compares with string literal %s, but a string literal in a relationship can only hold ASCII characters.".formatted(
+					this.association.getName(),
+					stringLiteral.getText()
+				);
+			compilerAnnotationHolder.add("ERR_REL_STR", message, this.criteria, stringLiteral);
+		}
 	}
 
 	private void reportUnsupportedCriteria(CompilerAnnotationHolder compilerAnnotationHolder)

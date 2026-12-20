@@ -77,6 +77,7 @@ public class RelationshipPhase
 		);
 		new ParseTreeWalker().walk(listener, ctx);
 		relationship.setUnsupportedCriteria(listener.getUnsupportedCriteria());
+		relationship.setStringLiteralsOutsideAscii(listener.getStringLiteralsOutsideAscii());
 
 		if (listener.hasForeignKeys())
 		{

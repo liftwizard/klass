@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_REL_STR[m ════════════════════════════════════════
+[31mError: Relationship in association 'LabeledSourceHasPointingTargets' compares with string literal "pointing ☝", but a string literal in a relationship can only hold ASCII characters.[m
+
+At (RelationshipStringLiteralErrorTest.klass:36:80)
+
+[39m 1║ [35mpackage [39mdummy
+[39m31║ [35massociation [39mLabeledSourceHasPointingTargets
+[39m32║ [36m{
+[39m36║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mLabeledTarget[36m.[39msourceKey [35m&& [39mLabeledTarget[36m.[39mlabel [35m== [34m"pointing ☝"
+[39m  ║ [31m                                                                               ^^^^^^^^^^^^
+[39m37║ [36m}
+[m
+[36mLocation:  [mRelationshipStringLiteralErrorTest.klass:36:80[m
+[36mFile:      [mRelationshipStringLiteralErrorTest.klass[m
+[36mLine:      [m36[m
+[36mCharacter: [m80
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -35,7 +35,11 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.ExpressionValueContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
+import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -52,6 +56,8 @@ public class PossibleJoinCriteriaListener
 	private final MutableOrderedMap<CriteriaExpressionContext, String> unsupportedCriteria = OrderedMapAdapter.adapt(
 		new LinkedHashMap<>()
 	);
+
+	private final MutableList<StringLiteralContext> stringLiteralsOutsideAscii = Lists.mutable.empty();
 
 	private boolean criteriaNativeUsed;
 	private boolean allEqualityOperators = true;
@@ -185,6 +191,31 @@ public class PossibleJoinCriteriaListener
 		else if (klass.isError())
 		{
 			this.allReferencesResolve = false;
+		}
+	}
+
+	/**
+	 * Returns each string literal that a relationship cannot use, for AntlrRelationship to report as a compiler error.
+	 */
+	@Nonnull
+	public ImmutableList<StringLiteralContext> getStringLiteralsOutsideAscii()
+	{
+		return this.stringLiteralsOutsideAscii.toImmutable();
+	}
+
+	@Override
+	public void enterStringLiteral(@Nonnull StringLiteralContext ctx)
+	{
+		super.enterStringLiteral(ctx);
+
+		if (
+			ctx
+				.getText()
+				.chars()
+				.anyMatch((character) -> character > 127)
+		)
+		{
+			this.stringLiteralsOutsideAscii.add(ctx);
 		}
 	}
 
