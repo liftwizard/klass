@@ -82,34 +82,26 @@ public class BootstrapParameterExpressionValueVisitor
 	@Override
 	public void visitBooleanLiteral(@Nonnull BooleanLiteralValue booleanLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor, because a literal does not refer to a parameter
 	}
 
 	@Override
 	public void visitIntegerLiteral(@Nonnull IntegerLiteralValue integerLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor, because a literal does not refer to a parameter
 	}
 
 	@Override
 	public void visitFloatingPointLiteral(@Nonnull FloatingPointLiteralValue floatingPointLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor, because a literal does not refer to a parameter
 	}
 
 	@Override
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
-		// Inserted by BootstrapExpressionValueVisitor, because a literal does not refer to a parameter
 	}
 
-	// TODO: Support enumeration literals
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
-		);
 	}
 
 	@Override
@@ -131,6 +123,5 @@ public class BootstrapParameterExpressionValueVisitor
 	@Override
 	public void visitNullLiteral(@Nonnull NullLiteral nullLiteral)
 	{
-		// Inserted by BootstrapExpressionValueVisitor, because a literal does not refer to a parameter
 	}
 }

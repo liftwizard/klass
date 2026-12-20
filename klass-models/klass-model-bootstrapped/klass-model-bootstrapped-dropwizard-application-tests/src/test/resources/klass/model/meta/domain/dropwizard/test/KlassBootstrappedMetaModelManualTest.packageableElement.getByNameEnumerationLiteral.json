@@ -51,6 +51,9 @@
 	"associationEnds": [
 		{
 			"name": "enumeration"
+		},
+		{
+			"name": "enumerationLiteralValues"
 		}
 	],
 	"parameterizedProperties": []
