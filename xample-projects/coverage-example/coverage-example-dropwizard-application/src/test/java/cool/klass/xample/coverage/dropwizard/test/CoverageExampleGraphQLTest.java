@@ -39,10 +39,18 @@ class CoverageExampleGraphQLTest
 	@Test
 	void graphqlSmokeTest()
 	{
-		var testName = "graphqlSmokeTest";
+		this.assertGraphQL("graphqlSmokeTest");
+
+		// TODO: Order by key when a service gives no orderBy; the order now depends on the reads that ran earlier
+		this.assertGraphQL("unownedNaturalOneToManySourcesDescending");
+		this.assertUrlReturns("unownedNaturalOneToManySource.getAfterDescendingRead", "unownedNaturalOneToManySource");
+	}
+
+	private void assertGraphQL(String testName)
+	{
 		Client client = this.getClient(testName);
 		String graphqlQuery = FileSlurper.slurp(
-			this.getClass().getSimpleName() + ".graphqlSmokeTest.graphql",
+			this.getClass().getSimpleName() + "." + testName + ".graphql",
 			this.getClass()
 		);
 

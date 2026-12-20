@@ -1,0 +1,15 @@
+{
+	"data":
+	{
+		"serviceByFinder": [
+			{
+				"urlString": "/meta/class/{name}",
+				"verb": "GET"
+			},
+			{
+				"urlString": "/meta/class",
+				"verb": "GET"
+			}
+		]
+	}
+}

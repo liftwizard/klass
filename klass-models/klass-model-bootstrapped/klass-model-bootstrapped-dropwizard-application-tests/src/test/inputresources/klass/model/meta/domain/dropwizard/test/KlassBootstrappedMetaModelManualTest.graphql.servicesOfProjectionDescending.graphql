@@ -1,0 +1,11 @@
+query
+{
+	serviceByFinder(
+		operation: {projectionName: {eq: "KlassProjection"}}
+		orderBy: [{attribute: {urlString: {}}, direction: DESCENDING}]
+	)
+	{
+		urlString
+		verb
+	}
+}
