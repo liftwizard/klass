@@ -1924,7 +1924,7 @@ class EdgePointFilteredTarget
 // The relationship joins on the foreign key and filters with ||, so the source only has the targets that match the filter.
 association FilteredSourceHasOrFilteredTargets
 {
-    source: FilteredSource[1..1];
+    source: FilteredSource[0..1];
     orFilteredTargets: OrFilteredTarget[0..*];
 
     relationship this.key == OrFilteredTarget.sourceKey

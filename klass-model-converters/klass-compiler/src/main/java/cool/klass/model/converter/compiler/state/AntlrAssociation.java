@@ -25,6 +25,7 @@ import javax.annotation.Nonnull;
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaVisitor;
 import cool.klass.model.converter.compiler.state.criteria.CriteriaEquivalenceKey;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -349,6 +350,8 @@ public class AntlrAssociation
 		else
 		{
 			this.relationship.reportErrors(compilerAnnotationHolder);
+			this.reportRequiredEndOfFilteredRelationship(compilerAnnotationHolder, this.getSourceEnd());
+			this.reportRequiredEndOfFilteredRelationship(compilerAnnotationHolder, this.getTargetEnd());
 		}
 	}
 
@@ -417,6 +420,40 @@ public class AntlrAssociation
 			this.relationship != null &&
 			this.relationship.getCriteria() != null &&
 			this.relationship.getCriteria().filtersRows()
+		);
+	}
+
+	private void reportRequiredEndOfFilteredRelationship(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrAssociationEnd associationEnd
+	)
+	{
+		if (!associationEnd.isToOneRequired() || !this.hasFilteredRelationship())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Association end '%s.%s' has multiplicity [%s] but must be optional, since the relationship of association '%s' has criteria beyond matching keys, and an object they exclude has no '%s'.",
+			associationEnd.getOwningClassifier().getName(),
+			associationEnd.getName(),
+			associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
+			this.getName(),
+			associationEnd.getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_FLT_MUL",
+			message,
+			this,
+			Lists.immutable
+				.<IAntlrElement>with(associationEnd, this.relationship)
+				.newWithAll(this.getSurroundingElements())
+				.distinct(),
+			Lists.immutable
+				.<ParserRuleContext>with(associationEnd.getMultiplicity().getElementContext())
+				.newWithAll(
+					this.relationship.getCriteria().getFilterCriteria().collect(AntlrCriteria::getElementContext)
+				)
 		);
 	}
 
