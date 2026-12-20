@@ -1,21 +1,26 @@
 ════════════════════════════════════════ [35mERR_OPR_IN[m ════════════════════════════════════════
-[31mError: Incompatible types: 'String' and 'Integer'.[m
+[31mError: Operator 'in' compares values of the same type, but property 'NamedClass.name' has type String and literal '(1,2)' has type Integer.[m
 
-At (CriteriaTypeMismatchErrorTest.klass:298:37)
+At (CriteriaTypeMismatchErrorTest.klass:298:32)
 
 [39m  1║ [35mpackage [39mdummy
+[39m281║ [35mclass [39mNamedClass
+[39m282║ [36m{
+[39m284║     [39mname[36m: [35mString[36m;
+[39m   ║ [31m          ^^^^^^
+[39m285║ [36m}
 [39m292║ [35mservice [39mNamedClassResource [35mon [39mNamedClass
 [39m293║ [36m{
 [39m294║     [36m/[39mnamedClass
 [39m295║         [32mGET
 [39m296║         [36m{
 [39m298║             [35mcriteria    [36m: [32mthis[36m.[39mname [35min [36m([34m1[36m, [34m2[36m)[36m;
-[39m   ║ [31m                                    ^^
+[39m   ║ [31m                               ^^^^    ^^^^^^
 [39m300║         [36m}
 [39m301║ [36m}
 [m
-[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:298:37[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:298:32[m
 [36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
 [36mLine:      [m298[m
-[36mCharacter: [m37
+[36mCharacter: [m32
 ═════════════════════════════════════════════════════════════════════════════════════════════

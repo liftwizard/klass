@@ -73,12 +73,6 @@ public class AntlrInOperator
 		@Nonnull ListIterable<AntlrType> targetTypes
 	)
 	{
-		if (AntlrOperator.areCompatible(sourceTypes, targetTypes))
-		{
-			return;
-		}
-
-		String message = AntlrOperator.getIncompatibleTypesMessage(sourceTypes, targetTypes);
-		compilerAnnotationHolder.add("ERR_OPR_IN", message, this);
+		this.reportOperandsOfDifferentTypes(compilerAnnotationHolder, "ERR_OPR_IN", sourceTypes, targetTypes);
 	}
 }

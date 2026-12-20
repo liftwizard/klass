@@ -1,17 +1,22 @@
 ════════════════════════════════════════ [35mERR_OPR_IN[m ════════════════════════════════════════
-[31mError: Incompatible types: 'String' and 'Integer'.[m
+[31mError: Operator 'in' compares values of the same type, but property 'ListMismatchTarget.name' has type String and literal '(1,2)' has type Integer.[m
 
-At (CriteriaTypeMismatchErrorTest.klass:320:84)
+At (CriteriaTypeMismatchErrorTest.klass:320:79)
 
 [39m  1║ [35mpackage [39mdummy
+[39m308║ [35mclass [39mListMismatchTarget
+[39m309║ [36m{
+[39m312║     [39mname[36m: [35mString[36m;
+[39m   ║ [31m          ^^^^^^
+[39m313║ [36m}
 [39m315║ [35massociation [39mFilterSourceHasListMismatchTargets
 [39m316║ [36m{
 [39m320║     [35mrelationship [32mthis[36m.[39mid [35m== [39mListMismatchTarget[36m.[39msourceId [35m&& [39mListMismatchTarget[36m.[39mname [35min [36m([34m1[36m, [34m2[36m)
-[39m   ║ [31m                                                                                   ^^
+[39m   ║ [31m                                                                              ^^^^    ^^^^^^
 [39m321║ [36m}
 [m
-[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:320:84[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:320:79[m
 [36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
 [36mLine:      [m320[m
-[36mCharacter: [m84
+[36mCharacter: [m79
 ═════════════════════════════════════════════════════════════════════════════════════════════

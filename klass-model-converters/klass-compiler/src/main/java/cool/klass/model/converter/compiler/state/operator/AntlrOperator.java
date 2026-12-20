@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.meta.domain.operator.AbstractOperator.AbstractOperatorBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -89,6 +90,29 @@ public abstract class AntlrOperator
 		);
 	}
 
+	protected void reportOperandsOfDifferentTypes(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull ListIterable<AntlrType> sourceTypes,
+		@Nonnull ListIterable<AntlrType> targetTypes
+	)
+	{
+		if (AntlrOperator.areCompatible(sourceTypes, targetTypes))
+		{
+			return;
+		}
+
+		this.reportIncomparableOperands(
+			compilerAnnotationHolder,
+			annotationCode,
+			"values of the same type",
+			Lists.immutable.with(
+				this.owningOperatorAntlrCriteria.getSourceValue(),
+				this.owningOperatorAntlrCriteria.getTargetValue()
+			)
+		);
+	}
+
 	protected void reportIncomparableOperands(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull String annotationCode,
@@ -110,15 +134,6 @@ public abstract class AntlrOperator
 			operands.flatCollect(AntlrExpressionValue::getOffendingTypeReferences),
 			AnnotationSeverity.ERROR
 		);
-	}
-
-	@Nonnull
-	protected static String getIncompatibleTypesMessage(
-		@Nonnull ListIterable<AntlrType> sourceTypes,
-		@Nonnull ListIterable<AntlrType> targetTypes
-	)
-	{
-		return String.format("Incompatible types: '%s' and '%s'.", sourceTypes.getFirst(), targetTypes.getFirst());
 	}
 
 	public abstract void checkTypes(

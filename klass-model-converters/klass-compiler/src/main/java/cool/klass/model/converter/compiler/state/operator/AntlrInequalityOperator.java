@@ -25,7 +25,6 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.meta.domain.operator.InequalityOperatorImpl.InequalityOperatorBuilder;
-import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.InequalityOperatorContext;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -74,14 +73,6 @@ public class AntlrInequalityOperator
 		@Nonnull ListIterable<AntlrType> targetTypes
 	)
 	{
-		if (AntlrOperator.areCompatible(sourceTypes, targetTypes))
-		{
-			return;
-		}
-
-		String message = AntlrOperator.getIncompatibleTypesMessage(sourceTypes, targetTypes);
-		// Cast is a deliberate assertion
-		var criteriaOperatorContext = (CriteriaOperatorContext) this.elementContext.getParent().getParent();
-		compilerAnnotationHolder.add("ERR_OPR_NEQ", message, this, criteriaOperatorContext);
+		this.reportOperandsOfDifferentTypes(compilerAnnotationHolder, "ERR_OPR_NEQ", sourceTypes, targetTypes);
 	}
 }
