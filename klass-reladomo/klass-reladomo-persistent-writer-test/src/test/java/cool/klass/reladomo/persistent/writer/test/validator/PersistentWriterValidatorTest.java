@@ -313,6 +313,7 @@ class PersistentWriterValidatorTest
 			"owner 1"
 		);
 		this.validate(updatePrivatePropertyOwner, "validate_with_private_value");
+		this.validate(updatePrivatePropertyOwner, "validate_extra_property");
 
 		ValidationCase patchPrivatePropertyOwner = this.patchCase(
 			"Patch_PrivatePropertyOwner",
@@ -753,6 +754,27 @@ class PersistentWriterValidatorTest
 
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
 		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true);
+
+		ValidationCase updatePrivatePropertyOwner = this.updateCase(
+			"Update_PrivatePropertyOwner",
+			"PrivatePropertyOwner",
+			"key",
+			"owner 1"
+		);
+		this.synchronize(
+			updatePrivatePropertyOwner,
+			"synchronize_private_value",
+			"PrivatePropertyOwnerProjection",
+			true
+		);
+		Klass privatePropertyOwner = updatePrivatePropertyOwner.klass();
+		assertThat(
+			this.reladomoDataStore.getDataTypeProperty(
+				updatePrivatePropertyOwner.persistentInstance(),
+				privatePropertyOwner,
+				privatePropertyOwner.getDataTypePropertyByName("privateValue")
+			)
+		).isEqualTo("private value 2");
 	}
 
 	@Test
@@ -825,6 +847,24 @@ class PersistentWriterValidatorTest
 			.isInstanceOf(MithraBusinessException.class)
 			.hasRootCauseInstanceOf(AssertionError.class)
 			.hasRootCauseMessage("REPLACE");
+
+		this.create(
+			this.ownedCreateCase("Create_PrivatePropertyOwner", "PrivatePropertyOwner"),
+			"create_with_private_value",
+			"PrivatePropertyOwnerProjection"
+		);
+		Klass privatePropertyOwner = this.domainModel.getClassByName("PrivatePropertyOwner");
+		Object createdPrivatePropertyOwner = this.reladomoDataStore.findByKey(
+			privatePropertyOwner,
+			Maps.immutable.with(privatePropertyOwner.getDataTypePropertyByName("key"), "owner 3")
+		);
+		assertThat(
+			this.reladomoDataStore.getDataTypeProperty(
+				createdPrivatePropertyOwner,
+				privatePropertyOwner,
+				privatePropertyOwner.getDataTypePropertyByName("privateValue")
+			)
+		).isEqualTo("private value 3");
 	}
 
 	@Nonnull

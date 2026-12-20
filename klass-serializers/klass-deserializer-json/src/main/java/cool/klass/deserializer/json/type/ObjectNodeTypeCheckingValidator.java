@@ -28,6 +28,7 @@ import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
 import org.eclipse.collections.api.list.MutableList;
@@ -122,8 +123,22 @@ public final class ObjectNodeTypeCheckingValidator
 			this.klass,
 			childFieldName,
 			childJsonNode,
-			this.klass.getProperties().reject(Property::isPrivate).collect(NamedElement::getName).makeString()
+			this.klass
+				.getProperties()
+				.reject(ObjectNodeTypeCheckingValidator::isPrivateAndNeverSent)
+				.collect(NamedElement::getName)
+				.makeString()
 		);
 		this.contextStack.addError(error);
+	}
+
+	// A private foreign key, audit property or temporal property is set by the writer, never by a request body
+	private static boolean isPrivateAndNeverSent(Property property)
+	{
+		return (
+			property instanceof DataTypeProperty dataTypeProperty &&
+			dataTypeProperty.isPrivate() &&
+			(dataTypeProperty.isForeignKey() || dataTypeProperty.isAudit() || dataTypeProperty.isTemporal())
+		);
 	}
 }

@@ -1460,6 +1460,12 @@ association FinalReferenceKeyTargetHasCategory
     relationship this.categoryKey == FinalReferenceKeyCategory.key
 }
 
+projection PrivatePropertyOwnerProjection on PrivatePropertyOwner
+{
+    key  : "PrivatePropertyOwner key",
+    value: "PrivatePropertyOwner value",
+}
+
 projection FinalReferenceKeySourceProjection on FinalReferenceKeySource
 {
     key    : "FinalReferenceKeySource key",

@@ -221,10 +221,6 @@ public class RequiredPropertiesValidator
 				this.handleIfPresent(dataTypeProperty, "temporal", Severity.WARNING);
 			}
 		}
-		else if (dataTypeProperty.isPrivate())
-		{
-			this.handleIfPresent(dataTypeProperty, "private", Severity.ERROR);
-		}
 		else if (dataTypeProperty.isDerived())
 		{
 			this.handleIfPresent(dataTypeProperty, "derived", Severity.WARNING);
@@ -236,10 +232,6 @@ public class RequiredPropertiesValidator
 		else if (dataTypeProperty.isVersion())
 		{
 			this.handleVersionProperty(dataTypeProperty);
-		}
-		else if (dataTypeProperty.isPrivate())
-		{
-			this.handleIfPresent(dataTypeProperty, "private", Severity.ERROR);
 		}
 		else
 		{
