@@ -412,7 +412,6 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updateFinalReferenceKeyTarget, "validate_without_category");
 
-		// TODO: Skip a private association end that is missing, since no request can send one, and report one that is sent as an error
 		Klass privateReferenceSource = this.domainModel.getClassByName("PrivateReferenceSource");
 		var createPrivateReferenceSource = new ValidationCase(
 			"Create_PrivateReferenceSource",
@@ -781,20 +780,20 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: Leave a private association end as it is, since no request can send one
-		assertThatThrownBy(() ->
-			this.synchronize(
-				updatePrivateReferenceSource,
-				"synchronize_without_target",
-				"PrivateReferenceSourceProjection",
-				true
+		this.synchronize(
+			updatePrivateReferenceSource,
+			"synchronize_with_target",
+			"PrivateReferenceSourceProjection",
+			true
+		);
+		Klass privateReferenceSource = updatePrivateReferenceSource.klass();
+		assertThat(
+			this.reladomoDataStore.getDataTypeProperty(
+				updatePrivateReferenceSource.persistentInstance(),
+				privateReferenceSource,
+				privateReferenceSource.getDataTypePropertyByName("targetKey")
 			)
-		)
-			.isInstanceOf(MithraBusinessException.class)
-			.hasRootCauseInstanceOf(AssertionError.class)
-			.hasRootCauseMessage(
-				"Expected value for required unowned association end 'PrivateReferenceSource.target: PrivateReferenceTarget[1..1]' but value was missing. cool.klass.deserializer.json.RequiredPropertiesValidator must run first, and its errors must stop the request."
-			);
+		).isEqualTo("target 2");
 	}
 
 	@Test
@@ -844,19 +843,23 @@ class PersistentWriterValidatorTest
 			"SharedKeySourceMoreDetailWriterProjection"
 		);
 
-		// TODO: Leave a private association end as it is, since no request can send one
-		assertThatThrownBy(() ->
-			this.create(
-				this.ownedCreateCase("Create_PrivateReferenceSource", "PrivateReferenceSource"),
-				"create_without_target",
-				"PrivateReferenceSourceProjection"
+		this.create(
+			this.ownedCreateCase("Create_PrivateReferenceSource", "PrivateReferenceSource"),
+			"create_with_target",
+			"PrivateReferenceSourceProjection"
+		);
+		Klass privateReferenceSource = this.domainModel.getClassByName("PrivateReferenceSource");
+		Object createdPrivateReferenceSource = this.reladomoDataStore.findByKey(
+			privateReferenceSource,
+			Maps.immutable.with(privateReferenceSource.getDataTypePropertyByName("key"), "source 2")
+		);
+		assertThat(
+			this.reladomoDataStore.getDataTypeProperty(
+				createdPrivateReferenceSource,
+				privateReferenceSource,
+				privateReferenceSource.getDataTypePropertyByName("targetKey")
 			)
-		)
-			.isInstanceOf(MithraBusinessException.class)
-			.hasRootCauseInstanceOf(AssertionError.class)
-			.hasRootCauseMessage(
-				"Expected value for required unowned association end 'PrivateReferenceSource.target: PrivateReferenceTarget[1..1]' but value was missing. cool.klass.deserializer.json.RequiredPropertiesValidator must run first, and its errors must stop the request."
-			);
+		).isEqualTo("target 1");
 
 		// TODO: Report a key that already exists as a validation error, so that these creates are never attempted
 		// The detail fails on insert, and the source with owned children fails earlier because its children exist
