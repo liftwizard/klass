@@ -20,3 +20,9 @@ class TemporalQuestion
     id       : Long key;
     createdOn: String;
 }
+
+class SingleMemberQuestion
+    audited
+{
+    createdOn: Long key;
+}
