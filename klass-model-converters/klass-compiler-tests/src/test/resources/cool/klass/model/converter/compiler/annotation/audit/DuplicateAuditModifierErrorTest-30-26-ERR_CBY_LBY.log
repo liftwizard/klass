@@ -1,17 +1,17 @@
 ════════════════════════════════════════ [35mERR_CBY_LBY[m ════════════════════════════════════════
 [31mError: Property may not have both 'createdBy' and lastUpdatedBy' modifiers.[m
 
-At (DuplicateAuditModifierErrorTest.klass:40:31)
+At (DuplicateAuditModifierErrorTest.klass:30:27)
 
 [39m 1║ [35mpackage [39mcom[36m.[39merrors
-[39m37║ [35massociation [39mLastUpdatedBy
-[39m38║ [36m{
-[39m40║     [39mlastUpdatedBy[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy [32mlastUpdatedBy[36m;
-[39m  ║ [31m                              ^^^^^^^^^ ^^^^^^^^^^^^^
-[39m43║ [36m}
+[39m27║ [35massociation [39mCreatedBy
+[39m28║ [36m{
+[39m30║     [39mcreatedBy[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy [32mlastUpdatedBy[36m;
+[39m  ║ [31m                          ^^^^^^^^^ ^^^^^^^^^^^^^
+[39m33║ [36m}
 [m
-[36mLocation:  [mDuplicateAuditModifierErrorTest.klass:40:31[m
+[36mLocation:  [mDuplicateAuditModifierErrorTest.klass:30:27[m
 [36mFile:      [mDuplicateAuditModifierErrorTest.klass[m
-[36mLine:      [m40[m
-[36mCharacter: [m31
+[36mLine:      [m30[m
+[36mCharacter: [m27
 ═════════════════════════════════════════════════════════════════════════════════════════════
