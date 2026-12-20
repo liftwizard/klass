@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrPackageableElement;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.meta.domain.service.ServiceGroupImpl.ServiceGroupBuilder;
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
@@ -34,14 +35,12 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
-import org.eclipse.collections.api.bag.MutableBag;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.impl.bag.strategy.mutable.HashBagWithHashingStrategy;
-import org.eclipse.collections.impl.block.factory.HashingStrategies;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrServiceGroup
@@ -151,29 +150,25 @@ public class AntlrServiceGroup
 
 	private void reportDuplicateUrls(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		var antlrUrls = new HashBagWithHashingStrategy<AntlrUrl>(
-			HashingStrategies.fromFunction(AntlrUrl::getNormalizedPathSegments)
-		);
-
-		antlrUrls.addAll(this.urls);
-
-		MutableBag<AntlrUrl> duplicateUrlMatches = antlrUrls.selectByOccurrences((occurrences) -> occurrences > 1);
-		MutableList<AntlrUrl> duplicateUrls = this.urls.select(duplicateUrlMatches::contains);
-		if (duplicateUrls.isEmpty())
+		this.urls.groupBy(AntlrUrl::getNormalizedPathSegments).forEachKeyMultiValues((pathSegments, urlsWithPath) ->
 		{
-			return;
-		}
-
-		for (AntlrUrl url : duplicateUrls)
-		{
-			String message = String.format(
-				"Duplicate URL: '%s' in service group for class '%s'.",
-				url.getElementContext().url().getText(),
-				this.klass.getName()
-			);
-
-			compilerAnnotationHolder.add("ERR_DUP_URL", message, url, url.getElementContext().url());
-		}
+			ImmutableList<AntlrUrl> duplicates = Lists.immutable.withAll(urlsWithPath);
+			if (duplicates.size() > 1)
+			{
+				String message = String.format(
+					"Duplicate URL: '%s' in service group for class '%s'.",
+					duplicates.getFirst().getElementContext().url().getText(),
+					this.klass.getName()
+				);
+				compilerAnnotationHolder.add(
+					"ERR_DUP_URL",
+					message,
+					duplicates.getFirst(),
+					duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+					duplicates.<ParserRuleContext>collect((url) -> url.getElementContext().url())
+				);
+			}
+		});
 	}
 
 	private void reportNoUrls(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
