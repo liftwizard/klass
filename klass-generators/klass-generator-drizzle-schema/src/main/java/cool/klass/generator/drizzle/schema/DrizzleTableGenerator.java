@@ -34,7 +34,6 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.api.set.sorted.MutableSortedSet;
 import org.eclipse.collections.api.tuple.Pair;
 
@@ -213,7 +212,7 @@ public final class DrizzleTableGenerator
 	 * Mirrors the Liquibase IndexGenerator: one index per foreign key, on the foreign key columns followed by the
 	 * {@code to} columns, plus a recency index on system-temporal tables. Redundant indexes are dropped because every index costs rows written on each insert:
 	 * an index whose columns are a prefix of the primary key is already served by the primary key index, and when
-	 * several indexes have identical columns only the first by name is kept.
+	 * several indexes have identical columns only the first declared whose relationship only joins is kept.
 	 */
 	private static ImmutableList<String> getIndexes(
 		Klass klass,
@@ -223,9 +222,10 @@ public final class DrizzleTableGenerator
 	)
 	{
 		MutableList<IndexDefinition> candidates = Lists.mutable.empty();
-		for (Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>> pair : klass
-			.getForeignKeys()
-			.keyValuesView())
+		for (Pair<
+			AssociationEnd,
+			MutableOrderedMap<DataTypeProperty, DataTypeProperty>
+		> pair : klass.getForeignKeysDistinctBy((keyValuePair) -> keyValuePair.getTwo().keysView().toList()))
 		{
 			ImmutableList<DataTypeProperty> indexProperties = pair
 				.getTwo()
@@ -239,18 +239,9 @@ public final class DrizzleTableGenerator
 
 		getRecencyIndex(klass, tableName).ifPresent(candidates::add);
 
-		MutableList<IndexDefinition> indexes = candidates.reject((each) ->
-			isPrefixList(each.columns(), primaryKeyProperties)
-		);
-
-		MutableSet<String> keptIndexNames = indexes
-			.groupBy(IndexDefinition::columns)
-			.keyMultiValuePairsView()
-			.collect((each) -> each.getTwo().collect(IndexDefinition::name).min())
-			.toSet();
-
-		return indexes
-			.select((each) -> keptIndexNames.contains(each.name()))
+		return candidates
+			.reject((each) -> isPrefixList(each.columns(), primaryKeyProperties))
+			.distinctBy(IndexDefinition::columns)
 			.collect((each) -> "\t\tindex(\"" + each.name() + "\").on(" + getColumnReferences(each.columns()) + ")")
 			.toImmutable();
 	}

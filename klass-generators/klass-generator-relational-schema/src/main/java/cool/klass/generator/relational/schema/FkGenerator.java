@@ -22,6 +22,7 @@ import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
 
 public final class FkGenerator
 {
@@ -44,8 +45,9 @@ public final class FkGenerator
 			return Optional.empty();
 		}
 
-		String result = foreignKeys
-			.keyValuesView()
+		// Association ends that match the same foreign key to the same key share one constraint.
+		String result = klass
+			.getForeignKeysDistinctBy(Pair::getTwo)
 			.collect((keyValuePair) -> getFk(klass, keyValuePair.getOne(), keyValuePair.getTwo()))
 			.makeString("\n");
 		return Optional.of(result);
