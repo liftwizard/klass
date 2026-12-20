@@ -241,7 +241,6 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertUrlReturns("serviceGroup.getByName", "/meta/serviceGroup/ServiceGroupResource");
 		this.assertUrlReturns("serviceGroup.getByNameKlassResource", "/meta/serviceGroup/KlassResource");
 
-		// TODO: Order by key when a GraphQL query gives no orderBy; the order now depends on the reads that ran earlier
 		this.assertGraphQL("graphql.enumerationsByFinderAndOperation");
 		this.assertGraphQL("graphql.enumerationsWithNoOrderBy");
 
