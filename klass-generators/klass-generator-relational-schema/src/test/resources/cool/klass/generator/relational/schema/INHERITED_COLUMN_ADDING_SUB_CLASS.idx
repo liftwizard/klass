@@ -1,0 +1,1 @@
+alter table INHERITED_COLUMN_ADDING_SUB_CLASS add constraint INHERITED_COLUMN_ADDING_SUB_CLASS_PK primary key (key);
