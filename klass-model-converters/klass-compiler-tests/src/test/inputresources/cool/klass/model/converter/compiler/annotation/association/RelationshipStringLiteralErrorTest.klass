@@ -1,0 +1,38 @@
+package dummy
+
+class LabeledSource
+{
+    key: String key;
+}
+
+class LabeledTarget
+{
+    key: String key;
+    sourceKey: String private;
+    label: String;
+}
+
+projection LabeledTargetProjection on LabeledTarget
+{
+    label: "LabeledTarget label",
+}
+
+service LabeledTargetResource on LabeledTarget
+{
+    /labeledTarget/pointing
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.label == "pointing ☝";
+            projection  : LabeledTargetProjection;
+        }
+}
+
+// TODO: Report an error, since the generated relationship cannot hold the character ☝
+association LabeledSourceHasPointingTargets
+{
+    pointingSource: LabeledSource[0..1];
+    pointingTargets: LabeledTarget[0..*];
+
+    relationship this.key == LabeledTarget.sourceKey && LabeledTarget.label == "pointing ☝"
+}
