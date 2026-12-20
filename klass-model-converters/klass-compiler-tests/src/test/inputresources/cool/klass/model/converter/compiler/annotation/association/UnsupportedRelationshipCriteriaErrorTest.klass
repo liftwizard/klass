@@ -31,7 +31,7 @@ class NativeTarget
 
 association SourceHasOrTargets
 {
-    source: Source[1..1];
+    source: Source[0..1];
     orTargets: OrTarget[0..*];
 
     relationship this.key == OrTarget.sourceKey || this.key == OrTarget.otherSourceKey
@@ -55,7 +55,7 @@ association SourceHasEdgePointTargets
 
 association SourceHasNativeTargets
 {
-    source: Source[1..1];
+    source: Source[0..1];
     nativeTargets: NativeTarget[0..*];
 
     relationship native(sourceKeyMatches)

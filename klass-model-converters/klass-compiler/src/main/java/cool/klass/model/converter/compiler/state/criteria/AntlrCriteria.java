@@ -28,6 +28,8 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
 
 public abstract class AntlrCriteria
@@ -78,6 +80,15 @@ public abstract class AntlrCriteria
 	 * A relationship that filters rows can match no row even when its foreign key has a value.
 	 */
 	public abstract boolean filtersRows();
+
+	/**
+	 * {@return the parts of this criteria that filter rows and do not join the two types}
+	 */
+	@Nonnull
+	public ImmutableList<AntlrCriteria> getFilterCriteria()
+	{
+		return this.filtersRows() ? Lists.immutable.with(this) : Lists.immutable.empty();
+	}
 
 	public abstract void visit(AntlrCriteriaVisitor visitor);
 }

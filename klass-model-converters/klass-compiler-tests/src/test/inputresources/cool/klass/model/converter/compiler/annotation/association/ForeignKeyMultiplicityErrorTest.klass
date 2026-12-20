@@ -99,7 +99,6 @@ class DummyRequiredFilteredSource
     targetId: Long private;
 }
 
-// TODO: Report an error, since a source whose target is not active has no active target
 association RequiredFilteredSourceHasActiveTarget
 {
     requiredFilteredSources: DummyRequiredFilteredSource[0..*];
