@@ -71,6 +71,7 @@ import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.factory.Sets;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrDomainModel
 {
@@ -443,12 +444,16 @@ public class AntlrDomainModel
 	// <editor-fold desc="Report Compiler Errors">
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		for (AntlrClass userClass : this.userClasses)
+		if (this.userClasses.size() > 1)
 		{
-			if (this.userClasses.size() > 1)
-			{
-				userClass.reportDuplicateUserClass(compilerAnnotationHolder);
-			}
+			String userClassNames = this.userClasses.collect(AntlrClass::getName).makeString("'", "', '", "'");
+			compilerAnnotationHolder.add(
+				"ERR_DUP_USR",
+				"Only one 'user' class is allowed. Found %s.".formatted(userClassNames),
+				this.userClasses.collect((userClass) ->
+					Tuples.<IAntlrElement, ParserRuleContext>pair(userClass, userClass.getNameContext())
+				)
+			);
 		}
 
 		this.reportDuplicateTopLevelNames(compilerAnnotationHolder);

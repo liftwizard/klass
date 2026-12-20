@@ -537,12 +537,6 @@ public class AntlrClass
 		}
 	}
 
-	public void reportDuplicateUserClass(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format("Only one 'user' class is allowed. Found '%s'.", this.getName());
-		compilerAnnotationHolder.add("ERR_DUP_USR", message, this, this.nameContext);
-	}
-
 	private void reportSuperClassNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (this.superClass.map(AntlrClass::isNotFound).orElse(false))

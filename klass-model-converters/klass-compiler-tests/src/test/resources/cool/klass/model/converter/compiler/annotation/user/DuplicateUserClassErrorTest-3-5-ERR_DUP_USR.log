@@ -1,13 +1,21 @@
 ════════════════════════════════════════ [35mERR_DUP_USR[m ════════════════════════════════════════
-[31mError: Only one 'user' class is allowed. Found 'User1'.[m
+[31mError: Only one 'user' class is allowed. Found 'User1', 'User2', 'User3'.[m
 
 At (DuplicateUserClassErrorTest.klass:3:6)
 
-[39m1║ [35mpackage [39mcom[36m.[39merrors
-[39m3║ [35muser [39mUser1
-[39m ║ [31m     ^^^^^
-[39m4║ [36m{
-[39m6║ [36m}
+[39m 1║ [35mpackage [39mcom[36m.[39merrors
+[39m 3║ [35muser [39mUser1
+[39m  ║ [31m     ^^^^^
+[39m 4║ [36m{
+[39m 6║ [36m}
+[39m 8║ [35muser [39mUser2
+[39m  ║ [31m     ^^^^^
+[39m 9║ [36m{
+[39m11║ [36m}
+[39m13║ [35muser [39mUser3
+[39m  ║ [31m     ^^^^^
+[39m14║ [36m{
+[39m16║ [36m}
 [m
 [36mLocation:  [mDuplicateUserClassErrorTest.klass:3:6[m
 [36mFile:      [mDuplicateUserClassErrorTest.klass[m
