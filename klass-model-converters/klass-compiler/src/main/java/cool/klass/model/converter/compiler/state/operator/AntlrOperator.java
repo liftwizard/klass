@@ -22,13 +22,16 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.meta.domain.operator.AbstractOperator.AbstractOperatorBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
 public abstract class AntlrOperator
@@ -83,6 +86,29 @@ public abstract class AntlrOperator
 			sourceTypes.equals(targetTypes) ||
 			(sourceTypes.size() == 1 && targetTypes.contains(sourceTypes.getOnly())) ||
 			(targetTypes.size() == 1 && sourceTypes.contains(targetTypes.getOnly()))
+		);
+	}
+
+	protected void reportIncomparableOperands(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String comparedValues,
+		@Nonnull ImmutableList<AntlrExpressionValue> operands
+	)
+	{
+		String message = String.format(
+			"Operator '%s' compares %s, but %s.",
+			this.operatorText,
+			comparedValues,
+			operands
+				.collect((operand) -> operand.getDescription() + " has type " + operand.getPossibleTypes().getFirst())
+				.makeString(" and ")
+		);
+		compilerAnnotationHolder.add(
+			annotationCode,
+			message,
+			operands.flatCollect(AntlrExpressionValue::getOffendingTypes),
+			AnnotationSeverity.ERROR
 		);
 	}
 
