@@ -68,7 +68,11 @@ public class ByOperationDataFetcher
 		var inputOperation = (String) arguments.get("operation");
 		Operation operation = this.compileOperation(this.finder, inputOperation);
 		Object inputOrderBy = arguments.get("orderBy");
-		Optional<OrderBy> orderBys = ByFinderDataFetcher.getOrderBys(this.finder, (List<Map<String, ?>>) inputOrderBy);
+		Optional<OrderBy> orderBys = ByFinderDataFetcher.getOrderBys(
+			this.finder,
+			this.klass,
+			(List<Map<String, ?>>) inputOrderBy
+		);
 		MithraList<?> result = this.finder.findMany(operation);
 		orderBys.ifPresent(result::setOrderBy);
 

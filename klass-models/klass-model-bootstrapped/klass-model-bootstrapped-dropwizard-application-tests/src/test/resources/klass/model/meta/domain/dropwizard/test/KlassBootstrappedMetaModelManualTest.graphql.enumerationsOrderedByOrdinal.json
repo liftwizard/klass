@@ -1,9 +1,31 @@
 {
-	"errors": [
-		{
-			"message": "Internal Server Error(s) while executing query",
-			"locations": []
-		}
-	],
-	"data": null
+	"data":
+	{
+		"enumerationByFinder": [
+			{
+				"name": "PrimitiveType"
+			},
+			{
+				"name": "Multiplicity"
+			},
+			{
+				"name": "Operator"
+			},
+			{
+				"name": "AssociationEndDirection"
+			},
+			{
+				"name": "OrderByDirection"
+			},
+			{
+				"name": "UrlParameterType"
+			},
+			{
+				"name": "ServiceMultiplicity"
+			},
+			{
+				"name": "Verb"
+			}
+		]
+	}
 }

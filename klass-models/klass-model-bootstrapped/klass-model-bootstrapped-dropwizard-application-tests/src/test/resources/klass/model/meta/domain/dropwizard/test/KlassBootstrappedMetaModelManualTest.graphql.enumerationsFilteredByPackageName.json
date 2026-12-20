@@ -1,19 +1,31 @@
 {
-	"errors": [
-		{
-			"message": "Exception while fetching data (/enumerationByFinder) : Could not find field packageName in packageName",
-			"locations": [
-				{
-					"line": 3,
-					"column": 2
-				}
-			],
-			"path": ["enumerationByFinder"],
-			"extensions":
+	"data":
+	{
+		"enumerationByFinder": [
 			{
-				"classification": "DataFetchingException"
+				"name": "PrimitiveType"
+			},
+			{
+				"name": "Multiplicity"
+			},
+			{
+				"name": "Operator"
+			},
+			{
+				"name": "AssociationEndDirection"
+			},
+			{
+				"name": "OrderByDirection"
+			},
+			{
+				"name": "UrlParameterType"
+			},
+			{
+				"name": "ServiceMultiplicity"
+			},
+			{
+				"name": "Verb"
 			}
-		}
-	],
-	"data": null
+		]
+	}
 }
