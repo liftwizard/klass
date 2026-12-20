@@ -1,0 +1,20 @@
+query
+{
+	byFinder: enumerationByFinder(operation: {name: {in: ["Verb", "Operator", "Multiplicity", "PrimitiveType"]}})
+	{
+		name
+	}
+	byFinderDescending: enumerationByFinder(
+		operation: {name: {in: ["Verb", "Operator", "Multiplicity", "PrimitiveType"]}}
+		orderBy: [{attribute: {name: {}}, direction: DESCENDING}]
+	)
+	{
+		name
+	}
+	byOperation: enumerationByOperation(
+		operation: "this.name in [\"Verb\", \"Operator\", \"Multiplicity\", \"PrimitiveType\"]"
+	)
+	{
+		name
+	}
+}
