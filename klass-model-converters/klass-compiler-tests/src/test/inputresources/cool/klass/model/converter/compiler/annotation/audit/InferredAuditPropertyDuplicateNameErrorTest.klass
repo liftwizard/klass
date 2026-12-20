@@ -5,13 +5,6 @@ user User
     userId: String key userId;
 }
 
-class Question
-    audited
-{
-    id       : Long key;
-    createdOn: String;
-}
-
 class TemporalQuestion
     systemTemporal
     versioned
