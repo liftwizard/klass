@@ -1,0 +1,23 @@
+package dummy
+
+class RankedClass
+{
+    id: Long key;
+    rank: Integer;
+}
+
+projection RankedClassProjection on RankedClass
+{
+    rank: "RankedClass rank",
+}
+
+service RankedClassResource on RankedClass
+{
+    /rankedClass
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.rank contains "one";
+            projection  : RankedClassProjection;
+        }
+}
