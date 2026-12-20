@@ -55,6 +55,13 @@ public abstract class AbstractAntlrLiteralValue
 	@Override
 	public abstract ImmutableList<AntlrType> getPossibleTypes();
 
+	@Nonnull
+	@Override
+	public String getDescription()
+	{
+		return String.format("literal '%s'", this.getElementContext().getText());
+	}
+
 	protected AntlrType getInferredType()
 	{
 		return Objects.requireNonNull(this.inferredType);

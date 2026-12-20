@@ -252,6 +252,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	protected abstract ParserRuleContext getTypeParserRuleContext();
 
+	@Nonnull
+	public Pair<IAntlrElement, ParserRuleContext> getOffendingType()
+	{
+		return Tuples.pair(this, this.getTypeParserRuleContext());
+	}
+
 	public boolean isKey()
 	{
 		return this.getModifiers().anySatisfy(AntlrModifier::isKey);

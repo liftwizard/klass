@@ -4,6 +4,7 @@ class RankedClass
 {
     id: Long key;
     rank: Integer;
+    name: String;
 }
 
 projection RankedClassProjection on RankedClass
@@ -18,6 +19,27 @@ service RankedClassResource on RankedClass
         {
             multiplicity: many;
             criteria    : this.rank contains "one";
+            projection  : RankedClassProjection;
+        }
+    /rankedClass/named
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.name startsWith 1;
+            projection  : RankedClassProjection;
+        }
+    /rankedClass/ranked/{minimumRank: Integer[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.name endsWith minimumRank;
+            projection  : RankedClassProjection;
+        }
+    /rankedClass/both
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.rank contains 1;
             projection  : RankedClassProjection;
         }
 }

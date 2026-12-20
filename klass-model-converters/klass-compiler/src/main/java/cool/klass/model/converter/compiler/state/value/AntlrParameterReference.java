@@ -29,9 +29,11 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.meta.domain.value.ParameterReferenceImpl.ParameterReferenceBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ParameterReferenceContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
 
 public class AntlrParameterReference
 	extends AntlrExpressionValue
@@ -107,6 +109,20 @@ public class AntlrParameterReference
 		Objects.requireNonNull(this.antlrParameter);
 		AntlrType type = this.antlrParameter.getType();
 		return type.isError() ? Lists.immutable.empty() : type.getPotentialWiderTypes();
+	}
+
+	@Nonnull
+	@Override
+	public String getDescription()
+	{
+		return String.format("parameter '%s'", this.variableName);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypes()
+	{
+		return super.getOffendingTypes().newWith(this.antlrParameter.getOffendingType());
 	}
 
 	@Override

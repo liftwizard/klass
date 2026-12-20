@@ -22,10 +22,15 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.meta.domain.operator.StringOperatorImpl.StringOperatorBuilder;
 import cool.klass.model.meta.grammar.KlassParser.StringOperatorContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
 public class AntlrStringOperator
@@ -69,16 +74,35 @@ public class AntlrStringOperator
 
 	@Override
 	public void checkTypes(
-		CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull ListIterable<AntlrType> sourceTypes,
-		ListIterable<AntlrType> targetTypes
+		@Nonnull ListIterable<AntlrType> targetTypes
 	)
 	{
-		if (sourceTypes.equals(targetTypes))
+		if (
+			sourceTypes.isEmpty() ||
+			targetTypes.isEmpty() ||
+			(sourceTypes.contains(AntlrPrimitiveType.STRING) && targetTypes.contains(AntlrPrimitiveType.STRING))
+		)
 		{
 			return;
 		}
 
-		throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".checkTypes() not implemented yet");
+		ImmutableList<AntlrExpressionValue> operands = Lists.immutable
+			.with(this.owningOperatorAntlrCriteria.getSourceValue(), this.owningOperatorAntlrCriteria.getTargetValue())
+			.reject((operand) -> operand.getPossibleTypes().contains(AntlrPrimitiveType.STRING));
+		String message = String.format(
+			"Operator '%s' compares strings, but %s.",
+			this.operatorText,
+			operands
+				.collect((operand) -> operand.getDescription() + " has type " + operand.getPossibleTypes().getFirst())
+				.makeString(" and ")
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OPR_STR",
+			message,
+			operands.flatCollect(AntlrExpressionValue::getOffendingTypes),
+			AnnotationSeverity.ERROR
+		);
 	}
 }
