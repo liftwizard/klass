@@ -131,7 +131,7 @@ public abstract class AbstractDataTypePropertyVisitor
 				"%s %s %d%s",
 				keyProperty.getOwningClassifier().getName(),
 				keyProperty.getName(),
-				this.getKeyNumber(primitiveProperty, keyProperty, associationEnds),
+				this.getKeyNumber(keyProperty, associationEnds),
 				emoji
 			);
 		}
@@ -154,7 +154,6 @@ public abstract class AbstractDataTypePropertyVisitor
 	 * A key that classes inherit gets a new number for each concrete class, so the foreign key takes the number of the first concrete class that every one of its association ends accepts, or else every required one.
 	 */
 	private int getKeyNumber(
-		@Nonnull DataTypeProperty foreignKey,
 		@Nonnull DataTypeProperty keyProperty,
 		@Nonnull RichIterable<AssociationEnd> associationEnds
 	)
@@ -172,35 +171,6 @@ public abstract class AbstractDataTypePropertyVisitor
 		ImmutableList<Klass> acceptedClasses = concreteClasses
 			.select((each) -> AbstractDataTypePropertyVisitor.isAcceptedByAll(each, requiredEnds))
 			.select((each) -> associationEnds.anySatisfy((end) -> each.isSubTypeOf(end.getType())));
-		if (
-			acceptedClasses.isEmpty() &&
-			requiredEnds.anySatisfy((end) ->
-				requiredEnds.anySatisfy(
-					(other) ->
-						!end.getType().isSubTypeOf(other.getType()) && !other.getType().isSubTypeOf(end.getType())
-				)
-			)
-		)
-		{
-			throw new UnsupportedOperationException(
-				String.format(
-					"Cannot generate sample data for foreign key '%s.%s', because no class has all the types of its required association ends: %s.",
-					foreignKey.getOwningClassifier().getName(),
-					foreignKey.getName(),
-					requiredEnds
-						.collect((end) ->
-							String.format(
-								"'%s.%s: %s'",
-								end.getOwningClassifier().getName(),
-								end.getName(),
-								end.getType().getName()
-							)
-						)
-						.makeString()
-				)
-			);
-		}
-
 		// When no accepted class has rows, as when its package is skipped, there is no row to point at, and the foreign key is numbered like the first class.
 		int position = acceptedClasses
 			.detectOptional((each) -> AbstractDataTypePropertyVisitor.isAcceptedByAll(each, associationEnds))
@@ -215,7 +185,7 @@ public abstract class AbstractDataTypePropertyVisitor
 		RichIterable<Pair<AssociationEnd, DataTypeProperty>> pairs = foreignKey
 			.getKeysMatchingThisForeignKey()
 			.keyValuesView();
-		return this.getKeyNumber(foreignKey, pairs.getFirst().getTwo(), pairs.collect(Pair::getOne));
+		return this.getKeyNumber(pairs.getFirst().getTwo(), pairs.collect(Pair::getOne));
 	}
 
 	private static boolean isAcceptedByAll(@Nonnull Klass klass, @Nonnull RichIterable<AssociationEnd> associationEnds)

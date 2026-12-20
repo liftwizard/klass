@@ -74,14 +74,7 @@ class DataTypePropertyVisitorTest
 
 	private static Object getValue(AbstractDataTypePropertyVisitor visitor, DataTypeProperty property)
 	{
-		try
-		{
-			property.visit(visitor);
-			return visitor.getResult();
-		}
-		catch (UnsupportedOperationException e)
-		{
-			return e.getMessage();
-		}
+		property.visit(visitor);
+		return visitor.getResult();
 	}
 }
