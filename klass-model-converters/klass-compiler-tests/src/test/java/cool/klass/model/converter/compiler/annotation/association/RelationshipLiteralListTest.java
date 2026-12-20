@@ -19,18 +19,13 @@ package cool.klass.model.converter.compiler.annotation.association;
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 class RelationshipLiteralListTest
 	extends AbstractKlassCompilerErrorTestCase
 {
-	// TODO: Compile a relationship that filters with a literal list
 	@Test
 	@Override
 	public void smokeTest()
 	{
-		assertThatThrownBy(() -> this.assertCompilationSucceeds(true))
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage(null);
+		this.assertCompilationSucceeds(true);
 	}
 }

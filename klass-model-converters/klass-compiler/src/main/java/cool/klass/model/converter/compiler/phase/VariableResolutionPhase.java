@@ -24,6 +24,7 @@ import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceCriteria;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
+import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
 import org.eclipse.collections.api.map.OrderedMap;
 
@@ -53,6 +54,19 @@ public class VariableResolutionPhase
 				// TODO: ❓ Type inference here?
 				criteria.resolveTypes();
 			}
+		}
+	}
+
+	@Override
+	public void enterRelationship(@Nonnull RelationshipContext ctx)
+	{
+		super.enterRelationship(ctx);
+
+		// A relationship has no variables, but its literals take their types from the properties they are compared with
+		AntlrCriteria criteria = this.compilerState.getCompilerWalk().getAssociation().getRelationship().getCriteria();
+		if (criteria != null)
+		{
+			criteria.resolveTypes();
 		}
 	}
 }
