@@ -21,7 +21,6 @@ import java.util.Locale;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -549,35 +548,27 @@ public class IncomingCreateDataModelValidator
 		if (oppositeForeignKey != null)
 		{
 			// The key is a foreign key back to the instance being validated, so its value comes from the url or the parent json
-			return this.mutationContext
-				.getPropertyDataFromUrl()
-				.getIfAbsent(oppositeForeignKey, () -> this.getKeyValue(oppositeForeignKey, parentJsonNode));
+			return this.mutationContext.getPropertyDataFromUrl().getIfAbsent(oppositeForeignKey, () ->
+				JsonKeyReader.readKey(oppositeForeignKey, parentJsonNode).orElseGet(() ->
+				{
+					this.reportMissingKey(oppositeForeignKey);
+					return null;
+				})
+			);
 		}
 
 		return JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() -> this.getMissingKeyAssertion(keyProperty));
 	}
 
-	@Nullable
-	private Object getKeyValue(@Nonnull DataTypeProperty keyProperty, @Nonnull ObjectNode objectNode)
-	{
-		Object result = JsonKeyReader.readKey(keyProperty, objectNode).orElse(null);
-		if (result == null)
-		{
-			this.reportMissingKey(keyProperty, result);
-		}
-		return result;
-	}
-
-	private void reportMissingKey(@Nonnull DataTypeProperty keyProperty, @Nullable Object result)
+	private void reportMissingKey(@Nonnull DataTypeProperty keyProperty)
 	{
 		String error = String.format(
-			"Error at %s. Expected value for key property '%s.%s: %s%s' but value was %s.",
+			"Error at %s. Expected value for key property '%s.%s: %s%s' but value was null.",
 			this.getContextString(),
 			keyProperty.getOwningClassifier().getName(),
 			keyProperty.getName(),
 			keyProperty.getType(),
-			keyProperty.isOptional() ? "?" : "",
-			result
+			keyProperty.isOptional() ? "?" : ""
 		);
 		this.errors.add(error);
 	}
