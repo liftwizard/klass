@@ -416,10 +416,166 @@ fragment ProjectionChildFragment on ProjectionChild
 	}
 }
 
-query byName($name: String!)
+fragment AssociationFragment on Association
+{
+	name
+	packageName
+	associationEnds
+	{
+		...AssociationEndFragment
+	}
+	criteria
+	{
+		...CriteriaFragment
+	}
+}
+
+fragment KlassFragment on Klass
+{
+	name
+	packageName
+	abstractClass
+	superInterfaces
+	{
+		...ClassifierInterfaceMappingFragment
+	}
+	classifierModifiers
+	{
+		keyword
+	}
+	dataTypeProperties
+	{
+		...DataTypePropertyFragment
+	}
+	superClass
+	{
+		name
+	}
+	parameterizedProperties
+	{
+		...ParameterizedPropertyFragment
+	}
+}
+
+fragment EnumerationFragment on Enumeration
+{
+	name
+	packageName
+	enumerationLiterals
+	{
+		...EnumerationLiteralFragment
+	}
+}
+
+fragment InterfaceFragment on Interface
+{
+	name
+	packageName
+	superInterfaces
+	{
+		...ClassifierInterfaceMappingFragment
+	}
+	classifierModifiers
+	{
+		keyword
+	}
+	dataTypeProperties
+	{
+		...DataTypePropertyFragment
+	}
+}
+
+fragment NamedProjectionFragment on NamedProjection
+{
+	name
+	packageName
+	rootProjection
+	{
+		classifier
+		{
+			name
+		}
+		children
+		{
+			...ProjectionChildFragment
+			children
+			{
+				...ProjectionChildFragment
+				children
+				{
+					...ProjectionChildFragment
+				}
+			}
+		}
+	}
+}
+
+fragment ServiceGroupFragment on ServiceGroup
+{
+	name
+	packageName
+	owningClass
+	{
+		name
+	}
+	urls
+	{
+		...UrlFragment
+	}
+}
+
+query packageableElementByName($name: String!)
 {
 	packageableElement(name: $name)
 	{
 		...PackageableElementFragment
+	}
+}
+
+query associationByName($name: String!)
+{
+	association(name: $name)
+	{
+		...AssociationFragment
+	}
+}
+
+query classByName($name: String!)
+{
+	klass(name: $name)
+	{
+		...KlassFragment
+	}
+}
+
+query enumerationByName($name: String!)
+{
+	enumeration(name: $name)
+	{
+		...EnumerationFragment
+	}
+}
+
+query interfaceByName($name: String!)
+{
+	interface(name: $name)
+	{
+		...InterfaceFragment
+	}
+}
+
+query namedProjectionByName($name: String!)
+{
+	namedProjection(name: $name)
+	{
+		...NamedProjectionFragment
+	}
+}
+
+query serviceGroupByName($name: String!)
+{
+	serviceGroup(name: $name)
+	{
+		...ServiceGroupFragment
 	}
 }
