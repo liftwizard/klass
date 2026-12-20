@@ -1,0 +1,7 @@
+query
+{
+	unownedNaturalOneToManySourceByFinder(operation: {}, orderBy: [{attribute: {key: {}}, direction: DESCENDING}])
+	{
+		key
+	}
+}
