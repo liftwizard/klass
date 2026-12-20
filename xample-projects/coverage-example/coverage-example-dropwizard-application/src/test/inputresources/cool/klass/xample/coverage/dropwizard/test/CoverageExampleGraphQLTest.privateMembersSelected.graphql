@@ -1,0 +1,19 @@
+query
+{
+	privateReferenceSources
+	{
+		key
+		targetKey
+		target
+		{
+			key
+		}
+	}
+	privateReferenceTargets
+	{
+		sources
+		{
+			targetKey
+		}
+	}
+}

@@ -1,0 +1,37 @@
+{
+	"data":
+	{
+		"__type":
+		{
+			"inputFields": [
+				{
+					"name": "AND"
+				},
+				{
+					"name": "OR"
+				},
+				{
+					"name": "exists"
+				},
+				{
+					"name": "notExists"
+				},
+				{
+					"name": "recursiveNotExists"
+				},
+				{
+					"name": "key"
+				},
+				{
+					"name": "targetKey"
+				},
+				{
+					"name": "value"
+				},
+				{
+					"name": "target"
+				}
+			]
+		}
+	}
+}
