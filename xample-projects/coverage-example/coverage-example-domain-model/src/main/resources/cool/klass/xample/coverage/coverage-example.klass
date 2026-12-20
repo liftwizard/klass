@@ -2291,3 +2291,74 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             projection  : InheritedPropertiesFirstSubclassProjection;
         }
 }
+
+class OrderByPathCategory
+{
+    key: String key;
+    rank: Integer;
+}
+
+class OrderByPathSource
+{
+    key: String key;
+    value: String;
+}
+
+class OrderByPathTarget
+{
+    key: String key;
+    sourceKey: String private;
+    categoryKey: String private;
+    value: String;
+}
+
+association OrderByPathTargetHasCategory
+{
+    targets: OrderByPathTarget[0..*];
+    category: OrderByPathCategory[1..1];
+
+    relationship this.categoryKey == OrderByPathCategory.key
+}
+
+// The targets are ordered by a property of their category, which each target reaches through a to-one association end.
+association OrderByPathSourceHasTargets
+{
+    source: OrderByPathSource[1..1];
+    targets: OrderByPathTarget[0..*] owned
+        orderBy: this.category.rank descending;
+
+    relationship this.key == OrderByPathTarget.sourceKey
+}
+
+projection OrderByPathSourceProjection on OrderByPathSource
+{
+    key    : "OrderByPathSource key",
+    value  : "OrderByPathSource value",
+    targets:
+    {
+        key     : "OrderByPathTarget key",
+        value   : "OrderByPathTarget value",
+        category:
+        {
+            key : "OrderByPathCategory key",
+            rank: "OrderByPathCategory rank",
+        },
+    },
+}
+
+service OrderByPathSourceResource on OrderByPathSource
+{
+    /orderByPathSource
+        POST
+        {
+            multiplicity: one;
+            projection  : OrderByPathSourceProjection;
+        }
+    /orderByPathSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OrderByPathSourceProjection;
+        }
+}

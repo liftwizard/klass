@@ -95,6 +95,21 @@ systemFrom             , systemTo, key                       , sourceKey        
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "OrFilteredTarget status 1 ☝"
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 2 ✌", "FilteredSource key 2 ✌", null
 
+class cool.klass.xample.coverage.OrderByPathCategory
+key                          , rank
+"OrderByPathCategory key 1 ☝",    1
+"OrderByPathCategory key 2 ✌",    2
+
+class cool.klass.xample.coverage.OrderByPathSource
+key                        , value
+"OrderByPathSource key 1 ☝", "OrderByPathSource value 1 ☝"
+"OrderByPathSource key 2 ✌", "OrderByPathSource value 2 ✌"
+
+class cool.klass.xample.coverage.OrderByPathTarget
+key                        , sourceKey                  , categoryKey                  , value
+"OrderByPathTarget key 1 ☝", "OrderByPathSource key 1 ☝", "OrderByPathCategory key 1 ☝", "OrderByPathTarget value 1 ☝"
+"OrderByPathTarget key 2 ✌", "OrderByPathSource key 2 ✌", "OrderByPathCategory key 2 ✌", "OrderByPathTarget value 2 ✌"
+
 class cool.klass.xample.coverage.OwnedNaturalOneToManySource
 key                                  , value
 "OwnedNaturalOneToManySource key 1 ☝", "OwnedNaturalOneToManySource value 1 ☝"

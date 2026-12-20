@@ -1083,3 +1083,39 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : InheritedPropertiesSecondSubclassProjection;
         }
 }
+
+service OrderByPathCategoryResource on OrderByPathCategory
+{
+    /orderByPathCategory/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OrderByPathCategoryProjection;
+        }
+    /orderByPathCategory
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OrderByPathCategoryProjection;
+        }
+}
+
+service OrderByPathSourceResource on OrderByPathSource
+{
+    /orderByPathSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OrderByPathSourceProjection;
+        }
+    /orderByPathSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OrderByPathSourceProjection;
+        }
+}
