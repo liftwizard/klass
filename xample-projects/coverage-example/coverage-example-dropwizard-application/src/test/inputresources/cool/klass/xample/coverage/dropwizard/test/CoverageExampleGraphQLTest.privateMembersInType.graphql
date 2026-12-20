@@ -1,0 +1,10 @@
+query
+{
+	__type(name: "PrivateReferenceSource")
+	{
+		fields
+		{
+			name
+		}
+	}
+}

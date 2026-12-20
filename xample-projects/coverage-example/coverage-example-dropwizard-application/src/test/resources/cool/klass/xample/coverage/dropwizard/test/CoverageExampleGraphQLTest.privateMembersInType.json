@@ -1,0 +1,16 @@
+{
+	"data":
+	{
+		"__type":
+		{
+			"fields": [
+				{
+					"name": "key"
+				},
+				{
+					"name": "value"
+				}
+			]
+		}
+	}
+}

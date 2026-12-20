@@ -1,0 +1,23 @@
+{
+	"data":
+	{
+		"byProperty": [
+			{
+				"key": "PrivateReferenceSource key 1 ☝"
+			}
+		],
+		"byEnd": [
+			{
+				"key": "PrivateReferenceSource key 1 ☝"
+			}
+		],
+		"ordered": [
+			{
+				"key": "PrivateReferenceSource key 2 ✌"
+			},
+			{
+				"key": "PrivateReferenceSource key 1 ☝"
+			}
+		]
+	}
+}

@@ -1,0 +1,7 @@
+query
+{
+	privateReferenceSourceByOperation(operation: "this.targetKey = \"PrivateReferenceTarget key 1 ☝\"")
+	{
+		key
+	}
+}
