@@ -141,18 +141,18 @@ reproducible MVN=default_mvn: (mvn MVN "verify artifact:check-buildplan" "" skip
 # `mvn` rewrite dry run
 [arg("MVN", long="mvn", help="Maven binary to use")]
 [group('format')]
-rewrite-dry-run MVN=default_mvn: (mvn MVN "install org.openrewrite.maven:rewrite-maven-plugin:dryRun" "--activate-profiles rewrite-maven-plugin,rewrite-maven-plugin-dryRun" skip_tests_flags)
+rewrite-dry-run MVN=default_mvn: (mvn MVN "verify org.openrewrite.maven:rewrite-maven-plugin:dryRun" "--activate-profiles rewrite-maven-plugin,rewrite-maven-plugin-dryRun" skip_tests_flags)
 
 # `mvn` rewrite run
 [arg("MVN", long="mvn", help="Maven binary to use")]
 [group('format')]
-rewrite-run MVN=default_mvn: clean (mvn MVN "install org.openrewrite.maven:rewrite-maven-plugin:run" "--activate-profiles rewrite-maven-plugin" skip_tests_flags)
+rewrite-run MVN=default_mvn: clean (mvn MVN "verify org.openrewrite.maven:rewrite-maven-plugin:run" "--activate-profiles rewrite-maven-plugin" skip_tests_flags)
 
 # `mvn` with rewrite-maven-plugin for single recipe
 [arg("MVN", long="mvn", help="Maven binary to use")]
 [arg("RECIPE", long="recipe", help="OpenRewrite recipe class name")]
 [group('format')]
-rewrite RECIPE MVN=default_mvn: (mvn MVN "install org.openrewrite.maven:rewrite-maven-plugin:run" ("--activate-profiles rewrite-maven-plugin -Drewrite.activeRecipes=" + RECIPE) skip_tests_flags)
+rewrite RECIPE MVN=default_mvn: (mvn MVN "verify org.openrewrite.maven:rewrite-maven-plugin:run" ("--activate-profiles rewrite-maven-plugin -Drewrite.activeRecipes=" + RECIPE) skip_tests_flags)
 
 # display available updates (dependencies, plugins, properties)
 [group('maven')]
