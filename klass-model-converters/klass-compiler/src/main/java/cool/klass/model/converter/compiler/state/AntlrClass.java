@@ -709,6 +709,14 @@ public class AntlrClass
 		return superClass.isSubClassOf(klass);
 	}
 
+	public ImmutableList<AntlrClass> getConcreteClasses()
+	{
+		ImmutableList<AntlrClass> concreteSubClasses = this.subClasses
+			.flatCollect(AntlrClass::getConcreteClasses)
+			.toImmutable();
+		return this.isAbstract ? concreteSubClasses : concreteSubClasses.newWithAll(Lists.immutable.with(this));
+	}
+
 	@Override
 	public Optional<AntlrClass> getSuperClass()
 	{
