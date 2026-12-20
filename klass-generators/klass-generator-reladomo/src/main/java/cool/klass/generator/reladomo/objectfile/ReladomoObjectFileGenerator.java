@@ -21,7 +21,6 @@ import java.nio.file.Path;
 import java.util.List;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
@@ -40,21 +39,16 @@ import cool.klass.generator.reladomo.AbstractReladomoGenerator;
 import cool.klass.generator.reladomo.CriteriaToRelationshipVisitor;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
-import cool.klass.model.meta.domain.api.Interface;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.criteria.CriteriaVisitor;
-import cool.klass.model.meta.domain.api.order.OrderBy;
-import cool.klass.model.meta.domain.api.order.OrderByDirection;
-import cool.klass.model.meta.domain.api.order.OrderByMemberReferencePath;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.validation.NumericPropertyValidation;
-import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -287,7 +281,6 @@ public class ReladomoObjectFileGenerator
 		relationshipType.setCardinality(this.getCardinality(associationEnd, opposite));
 		relationshipType.setRelatedIsDependent(associationEnd.isOwned());
 		relationshipType.setRelatedObject(associationEnd.getType().getName());
-		relationshipType.setOrderBy(this.getOrderBy(associationEnd));
 		String relationshipString = this.getRelationshipString(
 			associationEnd.getOwningAssociation().getCriteria(),
 			reverse
@@ -328,72 +321,6 @@ public class ReladomoObjectFileGenerator
 		CriteriaVisitor visitor = new CriteriaToRelationshipVisitor(stringBuilder, reverse);
 		criteria.visit(visitor);
 		return stringBuilder.toString();
-	}
-
-	@Nullable
-	private String getOrderBy(@Nonnull AssociationEnd associationEnd)
-	{
-		ImmutableList<String> orderByStrings = associationEnd
-			.getOrderBy()
-			.map(OrderBy::getOrderByMemberReferencePaths)
-			.orElseGet(Lists.immutable::empty)
-			.selectWith(this::isConvertibleToOrderBy, associationEnd.getType())
-			.collect(this::convertOrderByMemberReferencePath);
-		return orderByStrings.isEmpty() ? null : orderByStrings.makeString();
-	}
-
-	private boolean isConvertibleToOrderBy(@Nonnull OrderByMemberReferencePath orderByMemberReferencePath, Klass klass)
-	{
-		ThisMemberReferencePath thisMemberReferencePath = orderByMemberReferencePath.getThisMemberReferencePath();
-		DataTypeProperty property = thisMemberReferencePath.getProperty();
-
-		if (property.isComputed())
-		{
-			return false;
-		}
-
-		// Reladomo only supports simple property orderBys, like (title asc), not paths like (question.title asc)
-		if (orderByMemberReferencePath.getThisMemberReferencePath().getAssociationEnds().notEmpty())
-		{
-			return false;
-		}
-
-		if (property.getOwningClassifier() == klass)
-		{
-			return true;
-		}
-
-		if (
-			property.getOwningClassifier() instanceof Interface anInterface &&
-			klass.getInterfaces().contains(anInterface)
-		)
-		{
-			return true;
-		}
-
-		return false;
-	}
-
-	private String convertOrderByMemberReferencePath(@Nonnull OrderByMemberReferencePath orderByMemberReferencePath)
-	{
-		DataTypeProperty property = orderByMemberReferencePath.getThisMemberReferencePath().getProperty();
-		String propertyName = property.getName();
-		String orderByDirectionString = this.getOrderByDirectionString(orderByMemberReferencePath);
-		return String.format("%s %s", propertyName, orderByDirectionString);
-	}
-
-	@Nonnull
-	private String getOrderByDirectionString(@Nonnull OrderByMemberReferencePath orderByMemberReferencePath)
-	{
-		OrderByDirection orderByDirection = orderByMemberReferencePath
-			.getOrderByDirectionDeclaration()
-			.getOrderByDirection();
-		return switch (orderByDirection)
-		{
-			case ASCENDING -> "asc";
-			case DESCENDING -> "desc";
-			default -> throw new AssertionError();
-		};
 	}
 
 	@Nonnull

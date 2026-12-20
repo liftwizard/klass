@@ -57,6 +57,7 @@ import cool.klass.model.meta.domain.api.Enumeration;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.PrimitiveType;
+import cool.klass.model.meta.domain.api.order.OrderByMemberReferencePath;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
@@ -65,6 +66,7 @@ import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.meta.domain.api.visitor.AssertObjectMatchesDataTypePropertyVisitor;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ConcurrentMutableMap;
 import org.eclipse.collections.api.map.MapIterable;
@@ -647,9 +649,9 @@ public class ReladomoDataStore
 	 * The superclass has the property when it is the classifier that declares the property, or a subtype of that classifier.
 	 */
 	@Nonnull
-	private static Optional<Klass> getSuperClassWith(@Nonnull Klass klass, @Nonnull DataTypeProperty dataTypeProperty)
+	private static Optional<Klass> getSuperClassWith(@Nonnull Klass klass, @Nonnull Property property)
 	{
-		Classifier owningClassifier = dataTypeProperty.getOwningClassifier();
+		Classifier owningClassifier = property.getOwningClassifier();
 		return klass.getSuperClass().filter((superClass) -> superClass.isSubTypeOf(owningClassifier));
 	}
 
@@ -761,7 +763,58 @@ public class ReladomoDataStore
 			throw new AssertionError(detailMessage);
 		}
 
-		return relationshipFinder.valueOf(persistentSourceInstance);
+		Object result = relationshipFinder.valueOf(persistentSourceInstance);
+		if (result instanceof MithraList<?> mithraList)
+		{
+			mithraList.setOrderBy(this.getDeclaredThenKeyOrderBy(referenceProperty));
+		}
+		return result;
+	}
+
+	private OrderBy getDeclaredThenKeyOrderBy(@Nonnull ReferenceProperty referenceProperty)
+	{
+		var klass = (Klass) referenceProperty.getType();
+		return referenceProperty
+			.getOrderBy()
+			.map((orderBy) -> orderBy.getOrderByMemberReferencePaths())
+			.orElseGet(Lists.immutable::empty)
+			.reject((each) -> each.getThisMemberReferencePath().getProperty().isDerived())
+			// TODO: Order by paths through association ends, like (question.title asc), not only by properties, like (title asc)
+			.select((each) -> each.getThisMemberReferencePath().getAssociationEnds().isEmpty())
+			.collectWith(this::getOrderBy, klass)
+			.newWith(this.getKeyOrderBy(klass))
+			.reduce(OrderBy::and)
+			.orElseThrow();
+	}
+
+	private OrderBy getOrderBy(@Nonnull OrderByMemberReferencePath orderByMemberReferencePath, @Nonnull Klass klass)
+	{
+		DataTypeProperty property = orderByMemberReferencePath.getThisMemberReferencePath().getProperty();
+		Attribute<?, ?> attribute = ReladomoDataStore.getSuperClassFinderWith(
+			this.getRelatedFinder(klass),
+			klass,
+			property
+		).getAttributeByName(property.getName());
+		return switch (orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection())
+		{
+			case ASCENDING -> attribute.ascendingOrderBy();
+			case DESCENDING -> attribute.descendingOrderBy();
+		};
+	}
+
+	private static RelatedFinder<?> getSuperClassFinderWith(RelatedFinder<?> finder, Klass klass, Property property)
+	{
+		return ReladomoDataStore.getSuperClassWith(klass, property)
+			.<RelatedFinder<?>>map((superClass) ->
+				ReladomoDataStore.getSuperClassFinderWith(
+					finder.getRelationshipFinderByName(
+						UPPER_TO_LOWER_CAMEL.convert(superClass.getName()) + "SuperClass"
+					),
+					superClass,
+					property
+				)
+			)
+			.orElse(finder);
 	}
 
 	@Nonnull

@@ -236,7 +236,6 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertGraphQL("graphql.enumerationsByFinderAndOperation");
 		this.assertGraphQL("graphql.enumerationsWithNoOrderBy");
 
-		// TODO: Order a to-many association end by key when it declares no orderBy; its order now depends on the reads that ran earlier
 		this.assertGraphQL("graphql.servicesOfProjectionDescending");
 		this.assertGraphQL("graphql.projectionServices");
 

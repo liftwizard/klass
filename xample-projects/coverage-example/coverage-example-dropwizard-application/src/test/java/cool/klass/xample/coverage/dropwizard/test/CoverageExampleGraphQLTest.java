@@ -41,7 +41,6 @@ class CoverageExampleGraphQLTest
 	{
 		this.assertGraphQL("graphqlSmokeTest");
 
-		// TODO: Order by key when a service gives no orderBy; the order now depends on the reads that ran earlier
 		this.assertGraphQL("unownedNaturalOneToManySourcesDescending");
 		this.assertUrlReturns("unownedNaturalOneToManySource.getAfterDescendingRead", "unownedNaturalOneToManySource");
 	}

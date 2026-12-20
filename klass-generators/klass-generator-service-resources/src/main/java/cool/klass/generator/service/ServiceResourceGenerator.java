@@ -398,7 +398,7 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode = this.getOrderBysSourceCode(service, klass);
 
 		// @formatter:off
 		// language=JAVA
@@ -965,7 +965,7 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode = this.getOrderBysSourceCode(service, serviceGroup.getKlass());
 
 		// A delete with a projection responds with the deleted objects, and a delete without one responds with no content
 		// A system temporal class keeps the phased-out rows, so the resource reads them back after the delete
@@ -1211,7 +1211,7 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = service.getOrderBy().map(this::getOrderBysSourceCode).orElse("");
+		String orderBySourceCode = this.getOrderBysSourceCode(service, serviceGroup.getKlass());
 
 		// A write with a projection responds with the written object, and a write without one responds with no content
 		Optional<Projection> responseProjection = service
@@ -1478,12 +1478,12 @@ public class ServiceResourceGenerator
 	}
 
 	@Nonnull
-	private String getOrderBysSourceCode(@Nonnull OrderBy orderBy)
+	private String getOrderBysSourceCode(@Nonnull Service service, @Nonnull Klass klass)
 	{
-		ImmutableList<String> orderBySourceCodeClauses = orderBy
-			.getOrderByMemberReferencePaths()
-			.reject((each) -> each.getThisMemberReferencePath().getProperty().isDerived())
-			.collect(this::getOrderBySourceCode);
+		ImmutableList<String> orderBySourceCodeClauses = service
+			.getOrderBy()
+			.map(this::getOrderBySourceCodeClauses)
+			.orElseGet(() -> this.getKeyOrderBySourceCodeClauses(service, klass));
 
 		if (orderBySourceCodeClauses.isEmpty())
 		{
@@ -1507,6 +1507,29 @@ public class ServiceResourceGenerator
 		}
 
 		return "\n        result.setOrderBy(" + stringBuilder + ");\n";
+	}
+
+	private ImmutableList<String> getOrderBySourceCodeClauses(@Nonnull OrderBy orderBy)
+	{
+		return orderBy
+			.getOrderByMemberReferencePaths()
+			.reject((each) -> each.getThisMemberReferencePath().getProperty().isDerived())
+			.collect(this::getOrderBySourceCode);
+	}
+
+	private ImmutableList<String> getKeyOrderBySourceCodeClauses(@Nonnull Service service, @Nonnull Klass klass)
+	{
+		if (service.getServiceMultiplicity() == ServiceMultiplicity.ONE)
+		{
+			return Lists.immutable.empty();
+		}
+
+		return klass
+			.getKeyProperties()
+			.collectWith(
+				(keyProperty, klassName) -> klassName + "Finder." + keyProperty.getName() + "().ascendingOrderBy()",
+				klass.getName()
+			);
 	}
 
 	@Nonnull
