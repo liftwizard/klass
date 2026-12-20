@@ -4,6 +4,16 @@
 At (CriteriaTypeMismatchErrorTest.klass:167:16)
 
 [39m  1║ [35mpackage [39mdummy
+[39m 64║ [35minterface [39mFirstUnrelatedInterface
+[39m 65║ [36m{
+[39m 66║     [39munrelatedKey[36m: [35mString[36m?[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^
+[39m 67║ [36m}
+[39m 69║ [35minterface [39mSecondUnrelatedInterface
+[39m 70║ [36m{
+[39m 71║     [39munrelatedKey[36m: [35mLong[36m?[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^
+[39m 72║ [36m}
 [39m166║ [35minterface [39mInterfaceWithUnrelatedInterfaces
 [39m167║     [35mimplements [39mFirstUnrelatedInterface[36m, [39mSecondUnrelatedInterface
 [39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^

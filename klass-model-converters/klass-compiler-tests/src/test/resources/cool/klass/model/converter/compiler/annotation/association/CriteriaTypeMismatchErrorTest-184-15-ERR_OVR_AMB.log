@@ -4,6 +4,20 @@
 At (CriteriaTypeMismatchErrorTest.klass:184:16)
 
 [39m  1║ [35mpackage [39mdummy
+[39m171║ [35minterface [39mFirstInterfaceWithTwoKeys
+[39m172║ [36m{
+[39m173║     [39mfirstKey[36m: [35mLong[36m?[36m;
+[39m   ║ [31m    ^^^^^^^^
+[39m174║     [39msecondKey[36m: [35mLong[36m?[36m;
+[39m   ║ [31m    ^^^^^^^^^
+[39m175║ [36m}
+[39m177║ [35minterface [39mSecondInterfaceWithTwoKeys
+[39m178║ [36m{
+[39m179║     [39mfirstKey[36m: [35mLong[36m?[36m;
+[39m   ║ [31m    ^^^^^^^^
+[39m180║     [39msecondKey[36m: [35mLong[36m?[36m;
+[39m   ║ [31m    ^^^^^^^^^
+[39m181║ [36m}
 [39m183║ [35minterface [39mInterfaceWithTwoAmbiguousKeys
 [39m184║     [35mimplements [39mFirstInterfaceWithTwoKeys[36m, [39mSecondInterfaceWithTwoKeys
 [39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
