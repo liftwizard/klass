@@ -85,7 +85,7 @@ association SharedForeignKeyParentHasChildren
     relationship this.id == SharedForeignKeyChild.parentId
 }
 
-// TODO: Leave the superclass's non-key properties out of the subclass tables, since each subclass row is joined to its superclass row.
+// Each subclass row is joined to its superclass row, so the subclass tables leave out the superclass's non-key properties.
 class InheritedColumnSuperClass
     abstract
 {

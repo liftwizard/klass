@@ -70,7 +70,7 @@ public final class DdlGenerator
 	private static String getPropertiesSourceCode(@Nonnull Klass klass)
 	{
 		return klass
-			.getDataTypeProperties()
+			.getDataTypePropertiesHeldAtThisLevel()
 			.reject(DataTypeProperty::isComputed)
 			.reject(DataTypeProperty::isTemporalRange)
 			.collect(DdlGenerator::getPropertySourceCode)
