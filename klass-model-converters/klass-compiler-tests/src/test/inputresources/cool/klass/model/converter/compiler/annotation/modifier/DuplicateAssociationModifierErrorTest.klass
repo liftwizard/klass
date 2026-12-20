@@ -18,3 +18,8 @@ association DummyAssociation
 
     relationship this.id == DummyChild.parentId
 }
+
+class Dummy
+{
+    id: Long key key key;
+}
