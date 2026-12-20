@@ -327,7 +327,7 @@ public class QuestionResource
         // Deep fetch using projection QuestionVotesProjection
         result.deepFetch(QuestionFinder.aggregates());
 
-        result.setOrderBy(QuestionFinder.aggregates().numberOfVotes().descendingOrderBy());
+        result.setOrderBy(QuestionFinder.aggregates().numberOfVotes().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
         result.setBypassCache(true);
 
         return result;
@@ -349,7 +349,7 @@ public class QuestionResource
         // Deep fetch using projection QuestionVotesProjection
         result.deepFetch(QuestionFinder.aggregates());
 
-        result.setOrderBy(QuestionFinder.aggregates().lastVotedOn().descendingOrderBy());
+        result.setOrderBy(QuestionFinder.aggregates().lastVotedOn().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
         result.setBypassCache(true);
 
         return result;
@@ -361,7 +361,7 @@ public class QuestionResource
     @Path("/questionsByTotalAnswerScore") // ?{minimumTotalAnswerScore}
     @Produces(MediaType.APPLICATION_JSON)
     @JsonView(QuestionVotesProjection_JsonView.class)
-    public List<Question> method7(@QueryParam("minimumTotalAnswerScore") Integer minimumTotalAnswerScore)
+    public List<Question> method7(@QueryParam("minimumTotalAnswerScore") Long minimumTotalAnswerScore)
     {
         // Question
 
@@ -371,7 +371,7 @@ public class QuestionResource
         // Deep fetch using projection QuestionVotesProjection
         result.deepFetch(QuestionFinder.aggregates());
 
-        result.setOrderBy(QuestionFinder.aggregates().totalAnswerScore().descendingOrderBy());
+        result.setOrderBy(QuestionFinder.aggregates().totalAnswerScore().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
         result.setBypassCache(true);
 
         return result;
@@ -393,7 +393,7 @@ public class QuestionResource
         // Deep fetch using projection QuestionVotesProjection
         result.deepFetch(QuestionFinder.aggregates());
 
-        result.setOrderBy(QuestionFinder.aggregates().averageAnswerScore().descendingOrderBy());
+        result.setOrderBy(QuestionFinder.aggregates().averageAnswerScore().descendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
         result.setBypassCache(true);
 
         return result;

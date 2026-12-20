@@ -464,7 +464,7 @@
                 (select min(c."CREATED_ON") from "QUESTION_VOTE" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "FIRST_VOTED_ON",
                 (select max(c."CREATED_ON") from "QUESTION_VOTE" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "LAST_VOTED_ON",
                 (select count(*) = 0 from "ANSWER" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "HAS_NO_ANSWERS",
-                cast(coalesce((select sum(c."SCORE") from "ANSWER" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00'), 0) as integer) as "TOTAL_ANSWER_SCORE",
+                cast(coalesce((select sum(c."SCORE") from "ANSWER" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00'), 0) as bigint) as "TOTAL_ANSWER_SCORE",
                 (select avg(cast(c."SCORE" as double precision)) from "ANSWER" c where c."QUESTION_ID" = t."ID" and c."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "AVERAGE_ANSWER_SCORE"
             from "QUESTION" t
             where t."SYSTEM_TO" = timestamp '9999-12-01 23:59:00'

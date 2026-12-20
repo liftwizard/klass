@@ -32,7 +32,7 @@ public class QuestionDTO
     @NotNull
     private Boolean hasNoAnswers;
     @NotNull
-    private Integer totalAnswerScore;
+    private Long totalAnswerScore;
     private Double averageAnswerScore;
 
     private List<AnswerDTO> answers;
@@ -172,12 +172,12 @@ public class QuestionDTO
         this.hasNoAnswers = hasNoAnswers;
     }
 
-    public Integer getTotalAnswerScore()
+    public Long getTotalAnswerScore()
     {
         return this.totalAnswerScore;
     }
 
-    public void setTotalAnswerScore(Integer totalAnswerScore)
+    public void setTotalAnswerScore(Long totalAnswerScore)
     {
         this.totalAnswerScore = totalAnswerScore;
     }
