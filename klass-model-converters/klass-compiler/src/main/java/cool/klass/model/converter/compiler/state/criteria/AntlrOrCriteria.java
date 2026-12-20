@@ -96,6 +96,12 @@ public class AntlrOrCriteria
 	}
 
 	@Override
+	public boolean canFilterAggregation()
+	{
+		return this.left.canFilterAggregation() && this.right.canFilterAggregation();
+	}
+
+	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitOr(this);
