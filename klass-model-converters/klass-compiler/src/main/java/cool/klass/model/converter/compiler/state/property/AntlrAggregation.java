@@ -156,12 +156,18 @@ public class AntlrAggregation
 	private void reportUnsupportedJoin(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		AssociationEndReferenceContext associationEndReference = this.getElementContext().associationEndReference();
-		// TODO: Support aggregations over relationships that filter rows
 		AntlrAssociation association = this.associationEnd.getOwningAssociation();
-		if (association.hasFilteredRelationship())
+		ImmutableList<AntlrCriteria> unsupportedFilterCriteria = association.hasFilteredRelationship() ?
+			association
+				.getRelationship()
+				.getCriteria()
+				.getFilterCriteria()
+				.reject(AntlrCriteria::canFilterAggregation) :
+			Lists.immutable.empty();
+		if (unsupportedFilterCriteria.notEmpty())
 		{
 			String message = String.format(
-				"Aggregations on reference properties require simple joins, but association end '%s.%s' has additional criteria other than foreign key equality.",
+				"Aggregations on reference properties require simple joins, but association end '%s.%s' has additional criteria other than foreign key equality and comparisons with literals.",
 				this.owningProperty.getOwningClassifier().getName(),
 				associationEndReference.getText()
 			);
@@ -171,11 +177,7 @@ public class AntlrAggregation
 				message,
 				associationEndReference,
 				association.getRelationship(),
-				association
-					.getRelationship()
-					.getCriteria()
-					.getFilterCriteria()
-					.collect(AntlrCriteria::getElementContext)
+				unsupportedFilterCriteria.collect(AntlrCriteria::getElementContext)
 			);
 		}
 		else if (!this.associationEnd.getOpposite().hasForeignKeys())
