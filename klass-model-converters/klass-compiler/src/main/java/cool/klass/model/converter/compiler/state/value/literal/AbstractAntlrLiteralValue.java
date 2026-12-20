@@ -57,7 +57,7 @@ public abstract class AbstractAntlrLiteralValue
 
 	@Nonnull
 	@Override
-	public String getDescription()
+	public String getKindAndName()
 	{
 		return String.format("literal '%s'", this.getElementContext().getText());
 	}

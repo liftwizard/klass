@@ -70,10 +70,10 @@ public abstract class AntlrExpressionValue
 	public abstract ImmutableList<AntlrType> getPossibleTypes();
 
 	@Nonnull
-	public abstract String getDescription();
+	public abstract String getKindAndName();
 
 	@Nonnull
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypes()
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypeReferences()
 	{
 		return Lists.immutable.with(Tuples.pair(this, this.getElementContext()));
 	}

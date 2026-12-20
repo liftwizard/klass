@@ -175,7 +175,7 @@ public class AntlrParameter
 	// </editor-fold>
 
 	@Nonnull
-	public Pair<IAntlrElement, ParserRuleContext> getOffendingType()
+	public Pair<IAntlrElement, ParserRuleContext> getOffendingTypeReference()
 	{
 		ParserRuleContext typeContext =
 			this.getElementContext() instanceof PrimitiveParameterDeclarationContext primitive ?
