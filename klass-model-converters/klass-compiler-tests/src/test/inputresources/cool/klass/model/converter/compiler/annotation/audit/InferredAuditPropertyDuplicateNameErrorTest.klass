@@ -11,3 +11,12 @@ class Question
     id       : Long key;
     createdOn: String;
 }
+
+class TemporalQuestion
+    systemTemporal
+    versioned
+    audited
+{
+    id       : Long key;
+    createdOn: String;
+}
