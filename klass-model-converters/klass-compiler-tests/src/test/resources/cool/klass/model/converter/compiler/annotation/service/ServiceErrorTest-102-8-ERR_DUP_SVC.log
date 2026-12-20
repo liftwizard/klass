@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_DUP_SVC[m ════════════════════════════════════════
+[31mError: Multiple service groups for class: 'dummy.DuplicateServiceGroupClass'.[m
+
+At (ServiceErrorTest.klass:102:9)
+
+[39m  1║ [35mpackage [39mdummy
+[39m102║ [35mservice [39mSecondDuplicateServiceGroupResource [35mon [39mDuplicateServiceGroupClass
+[39m   ║ [31m        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m103║ [36m{
+[39m111║ [36m}
+[m
+[36mLocation:  [mServiceErrorTest.klass:102:9[m
+[36mFile:      [mServiceErrorTest.klass[m
+[36mLine:      [m102[m
+[36mCharacter: [m9
+═════════════════════════════════════════════════════════════════════════════════════════════
