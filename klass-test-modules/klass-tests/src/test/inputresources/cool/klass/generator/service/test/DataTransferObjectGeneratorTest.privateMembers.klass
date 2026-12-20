@@ -1,0 +1,23 @@
+package cool.klass.generator.service.test
+
+class PrivateMemberTarget
+{
+    key  : String key;
+    value: String;
+}
+
+class PrivateMemberOwner
+{
+    key         : String key;
+    targetKey   : String private;
+    privateValue: String? private;
+    value       : String;
+}
+
+association PrivateMemberReference
+{
+    owners: PrivateMemberOwner[0..*];
+    target: PrivateMemberTarget[1..1] private;
+
+    relationship this.targetKey == PrivateMemberTarget.key
+}
