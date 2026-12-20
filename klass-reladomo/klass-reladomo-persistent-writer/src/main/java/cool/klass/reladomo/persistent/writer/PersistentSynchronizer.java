@@ -212,7 +212,11 @@ public abstract class PersistentSynchronizer
 		Object newValue = this.mutationContext
 			.getPropertyDataFromUrl()
 			.getIfAbsent(dataTypeProperty, () ->
-				JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(dataTypeProperty, incomingJson)
+				JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(
+					dataTypeProperty,
+					incomingJson,
+					Optional.of(this.mutationContext.getTransactionTime())
+				)
 			);
 		return this.dataStore.setDataTypeProperty(persistentInstance, klass, dataTypeProperty, newValue);
 	}

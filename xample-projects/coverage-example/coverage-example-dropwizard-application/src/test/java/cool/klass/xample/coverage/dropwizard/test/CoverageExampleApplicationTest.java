@@ -171,10 +171,10 @@ class CoverageExampleApplicationTest
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
 		this.propertiesRequiredDeleteFirst();
-		this.propertiesOptionalPutNowAndInfinity();
 		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists");
 		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1");
 		this.assertUrlReturns("orderByPathTarget.get", "orderByPathTarget");
+		this.propertiesOptionalPutNowAndInfinity();
 	}
 
 	/**
@@ -364,12 +364,19 @@ class CoverageExampleApplicationTest
 	private void propertiesOptionalPutNowAndInfinity()
 	{
 		var testName = "propertiesOptional.putNowAndInfinity";
-		Response response = this.putPropertiesById(
-			this.getClient(testName),
-			"propertiesOptional",
-			this.slurp(testName + ".json5")
-		);
+		Client client = this.getClient(testName);
+		Response response = this.putPropertiesById(client, "propertiesOptional", this.slurp(testName + ".json5"));
 		this.assertResponse(testName, Status.BAD_REQUEST, response);
+
+		Response putNowResponse = this.putPropertiesById(
+			client,
+			"propertiesOptional",
+			this.slurp("propertiesOptional.putNow.json5")
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, putNowResponse);
+
+		Response getNowResponse = this.getPropertiesById(client, "propertiesOptional");
+		this.assertResponse("propertiesOptional.putNow2", Status.OK, getNowResponse);
 	}
 
 	private void propertiesRequiredPutFirst()
