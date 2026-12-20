@@ -333,7 +333,7 @@ public class QuestionResource
         result.deepFetch(QuestionFinder.createdBy());
         result.deepFetch(QuestionFinder.lastUpdatedBy());
 
-        result.setOrderBy(QuestionFinder.createdOn().ascendingOrderBy());
+        result.setOrderBy(QuestionFinder.createdOn().ascendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
 
         return result;
     }
