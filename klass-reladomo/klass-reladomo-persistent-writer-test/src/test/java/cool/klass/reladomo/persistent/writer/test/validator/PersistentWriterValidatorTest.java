@@ -120,6 +120,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyCategory.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeyTarget.csv",
+		"test-data/cool.klass.xample.coverage.PrivateReferenceTarget.csv",
+		"test-data/cool.klass.xample.coverage.PrivateReferenceSource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneTarget.csv",
@@ -408,6 +410,35 @@ class PersistentWriterValidatorTest
 			this.reladomoDataStore.findByKey(finalReferenceKeyTarget, finalReferenceKeyTargetKeys)
 		);
 		this.validate(updateFinalReferenceKeyTarget, "validate_without_category");
+
+		// TODO: Skip a private association end that is missing, since no request can send one, and report one that is sent as an error
+		Klass privateReferenceSource = this.domainModel.getClassByName("PrivateReferenceSource");
+		var createPrivateReferenceSource = new ValidationCase(
+			"Create_PrivateReferenceSource",
+			privateReferenceSource,
+			OperationMode.CREATE,
+			Maps.immutable.with(privateReferenceSource.getDataTypePropertyByName("key"), "source 2"),
+			null
+		);
+		this.validate(createPrivateReferenceSource, "validate_without_target");
+		this.validate(createPrivateReferenceSource, "validate_with_target");
+
+		ValidationCase updatePrivateReferenceSource = this.updateCase(
+			"Update_PrivateReferenceSource",
+			"PrivateReferenceSource",
+			"key",
+			"source 1"
+		);
+		this.validate(updatePrivateReferenceSource, "validate_without_target");
+		this.validate(updatePrivateReferenceSource, "validate_with_target");
+
+		ValidationCase patchPrivateReferenceSource = this.patchCase(
+			"Patch_PrivateReferenceSource",
+			"PrivateReferenceSource",
+			"key",
+			"source 1"
+		);
+		this.validate(patchPrivateReferenceSource, "validate_with_target", "Update_PrivateReferenceSource");
 
 		ValidationCase updateOwnedNaturalOneToManySource = this.updateCase(
 			"Update_OwnedNaturalOneToManySource",
@@ -742,6 +773,27 @@ class PersistentWriterValidatorTest
 
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
 		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true);
+
+		ValidationCase updatePrivateReferenceSource = this.updateCase(
+			"Update_PrivateReferenceSource",
+			"PrivateReferenceSource",
+			"key",
+			"source 1"
+		);
+		// TODO: Leave a private association end as it is, since no request can send one
+		assertThatThrownBy(() ->
+			this.synchronize(
+				updatePrivateReferenceSource,
+				"synchronize_without_target",
+				"PrivateReferenceSourceProjection",
+				true
+			)
+		)
+			.isInstanceOf(MithraBusinessException.class)
+			.hasRootCauseInstanceOf(AssertionError.class)
+			.hasRootCauseMessage(
+				"Expected value for required unowned association end 'PrivateReferenceSource.target: PrivateReferenceTarget[1..1]' but value was missing. cool.klass.deserializer.json.RequiredPropertiesValidator must run first, and its errors must stop the request."
+			);
 	}
 
 	@Test
@@ -790,6 +842,20 @@ class PersistentWriterValidatorTest
 			"create_for_existing_source",
 			"SharedKeySourceMoreDetailWriterProjection"
 		);
+
+		// TODO: Leave a private association end as it is, since no request can send one
+		assertThatThrownBy(() ->
+			this.create(
+				this.ownedCreateCase("Create_PrivateReferenceSource", "PrivateReferenceSource"),
+				"create_without_target",
+				"PrivateReferenceSourceProjection"
+			)
+		)
+			.isInstanceOf(MithraBusinessException.class)
+			.hasRootCauseInstanceOf(AssertionError.class)
+			.hasRootCauseMessage(
+				"Expected value for required unowned association end 'PrivateReferenceSource.target: PrivateReferenceTarget[1..1]' but value was missing. cool.klass.deserializer.json.RequiredPropertiesValidator must run first, and its errors must stop the request."
+			);
 
 		// TODO: Report a key that already exists as a validation error, so that these creates are never attempted
 		// The detail fails on insert, and the source with owned children fails earlier because its children exist

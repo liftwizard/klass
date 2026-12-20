@@ -516,6 +516,18 @@ fragment FinalReferenceKeyTargetFragment on FinalReferenceKeyTarget
 	}
 }
 
+fragment PrivateReferenceTargetFragment on PrivateReferenceTarget
+{
+	key
+	value
+}
+
+fragment PrivateReferenceSourceFragment on PrivateReferenceSource
+{
+	key
+	value
+}
+
 fragment UnownedNaturalManyToOneTargetFragment on UnownedNaturalManyToOneTarget
 {
 	key
