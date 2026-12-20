@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.source.ClassifierWithSourceCode;
 import cool.klass.model.meta.domain.api.source.ElementWithSourceCode;
+import cool.klass.model.meta.domain.api.source.EnumerationLiteralWithSourceCode;
 import cool.klass.model.meta.domain.api.source.EnumerationWithSourceCode;
 import cool.klass.model.meta.domain.api.source.KlassWithSourceCode;
 import cool.klass.model.meta.domain.api.source.projection.ProjectionWithSourceCode;
@@ -36,6 +37,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.map.MutableMapIterable;
@@ -61,6 +63,18 @@ public class DomainModelReferences
 		Objects.requireNonNull(element);
 		Token token = reference.identifier().getStart();
 		this.elementsByReference.put(token, element);
+	}
+
+	public void addEnumerationLiteralReference(
+		@Nonnull TypeMemberReferencePathContext reference,
+		@Nonnull EnumerationLiteralWithSourceCode element
+	)
+	{
+		this.elementsByReference.put(
+			reference.classReference().identifier().getStart(),
+			(EnumerationWithSourceCode) element.getType()
+		);
+		this.elementsByReference.put(reference.dataTypePropertyReference().identifier().getStart(), element);
 	}
 
 	public void addClassReference(@Nonnull ClassReferenceContext reference, @Nonnull KlassWithSourceCode element)
