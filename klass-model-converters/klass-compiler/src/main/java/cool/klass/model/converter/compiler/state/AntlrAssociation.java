@@ -36,11 +36,13 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrAssociation
 	extends AntlrPackageableElement
@@ -351,8 +353,7 @@ public class AntlrAssociation
 	}
 
 	/**
-	 * Reports once per file that the associations join the same classes with the same relationship, so their ends always hold the same objects.
-	 * Each error names every duplicate association, and underlines the relationships of the ones in its file.
+	 * Reports once that the associations join the same classes with the same relationship, so their ends always hold the same objects.
 	 */
 	public static void reportDuplicateRelationships(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
@@ -372,20 +373,16 @@ public class AntlrAssociation
 			associationNames.getLast(),
 			joinedClasses
 		);
-		duplicateAssociations
-			.collect((association) -> association.relationship)
-			.groupBy((relationship) -> relationship.getCompilationUnit().get())
-			.forEachKeyMultiValues((compilationUnit, relationshipsInSameFile) ->
-			{
-				ImmutableList<AntlrRelationship> relationships = Lists.immutable.withAll(relationshipsInSameFile);
-				compilerAnnotationHolder.add(
-					"ERR_ASO_DUP",
-					message,
-					relationships.getFirst(),
-					relationships.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-					relationships.collect((relationship) -> relationship.getElementContext().criteriaExpression())
-				);
-			});
+		compilerAnnotationHolder.add(
+			"ERR_ASO_DUP",
+			message,
+			duplicateAssociations.collect((association) ->
+				Tuples.<IAntlrElement, ParserRuleContext>pair(
+					association.relationship,
+					association.relationship.getElementContext().criteriaExpression()
+				)
+			)
+		);
 	}
 
 	/**

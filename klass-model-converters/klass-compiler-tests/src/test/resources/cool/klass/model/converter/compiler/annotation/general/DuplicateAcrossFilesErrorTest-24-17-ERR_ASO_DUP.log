@@ -10,6 +10,15 @@ At (DuplicateAcrossFilesErrorTest.klass:24:18)
 [39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m25║ [36m}
 [m
+And at (DuplicateAcrossFilesErrorTestOther.klass:13:18)
+
+[39m 1║ [35mpackage [39mdummy
+[39m 8║ [35massociation [39mSecondSourceHasTarget
+[39m 9║ [36m{
+[39m13║     [35mrelationship [32mthis[36m.[39mtargetKey [35m== [39mTarget[36m.[39mid
+[39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m14║ [36m}
+[m
 [36mLocation:  [mDuplicateAcrossFilesErrorTest.klass:24:18[m
 [36mFile:      [mDuplicateAcrossFilesErrorTest.klass[m
 [36mLine:      [m24[m
