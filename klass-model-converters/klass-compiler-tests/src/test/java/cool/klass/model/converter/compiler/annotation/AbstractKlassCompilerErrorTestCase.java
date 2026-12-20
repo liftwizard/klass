@@ -69,9 +69,9 @@ public abstract class AbstractKlassCompilerErrorTestCase
 	}
 
 	@Nonnull
-	private String getSourceName()
+	protected ImmutableList<String> getSourceNames()
 	{
-		return this.getTestName() + ".klass";
+		return Lists.immutable.with(this.getTestName() + ".klass");
 	}
 
 	private ImmutableList<String> assertCompilerAnnotationsExist(CompilationResult compilationResult, String testName)
@@ -156,15 +156,15 @@ public abstract class AbstractKlassCompilerErrorTestCase
 
 	protected void assertCompilationSucceeds(boolean expectDomainModel)
 	{
-		String sourceCodeText = FileSlurper.slurp(this.getSourceName(), this.getClass());
-		String sourceName = this.getSourceName();
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
-			0,
-			Optional.empty(),
-			sourceName,
-			sourceCodeText
+		ImmutableList<CompilationUnit> compilationUnits = this.getSourceNames().collectWithIndex((sourceName, index) ->
+			CompilationUnit.createFromText(
+				index,
+				Optional.empty(),
+				sourceName,
+				FileSlurper.slurp(sourceName, this.getClass())
+			)
 		);
-		var compiler = new KlassCompiler(compilationUnit);
+		var compiler = new KlassCompiler(compilationUnits);
 		CompilationResult compilationResult = compiler.compile();
 
 		ImmutableList<String> expectedLogFileNames = this.assertCompilerAnnotationsExist(
@@ -181,7 +181,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		}
 		else if (compilationResult.domainModelWithSourceCode().isPresent())
 		{
-			fail("Expected a compile error but found:\n" + sourceCodeText);
+			fail("Expected a compile error in " + this.getSourceNames());
 		}
 	}
 
