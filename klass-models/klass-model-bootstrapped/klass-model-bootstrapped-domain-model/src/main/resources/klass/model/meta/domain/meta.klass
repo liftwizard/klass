@@ -464,9 +464,8 @@ association AssociationHasEnds
 association ClassHasAssociationEnds
 {
     owningClass: Klass[1..1];
-    associationEnds: AssociationEnd[0..*];
-        // TODO Order by paths, not just properties
-        // orderBy: this.owningAssociation.ordinal ascending;
+    associationEnds: AssociationEnd[0..*]
+        orderBy: this.owningAssociation.ordinal ascending;
 
     relationship this.name == AssociationEnd.owningClassName
 }

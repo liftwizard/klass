@@ -15,10 +15,10 @@
 			"name": "enumerationLiterals"
 		},
 		{
-			"name": "enumerationParameters"
+			"name": "enumerationProperties"
 		},
 		{
-			"name": "enumerationProperties"
+			"name": "enumerationParameters"
 		}
 	],
 	"parameterizedProperties": []

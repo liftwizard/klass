@@ -11,19 +11,19 @@
 	},
 	"associationEnds": [
 		{
+			"name": "superInterfaces"
+		},
+		{
 			"name": "classifierModifiers"
 		},
 		{
 			"name": "dataTypeProperties"
 		},
 		{
-			"name": "projections"
-		},
-		{
 			"name": "qualifiedProjectionChildren"
 		},
 		{
-			"name": "superInterfaces"
+			"name": "projections"
 		}
 	],
 	"parameterizedProperties": []
