@@ -178,6 +178,7 @@ public class ReladomoConcreteClassGenerator
 		String propertyName = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, derivedProperty.getName());
 		PrimitiveType primitiveType = derivedProperty.getType();
 		String javaReturnType = primitiveType.getPrimitiveJavaClass().getSimpleName();
+		String prefix = primitiveType == PrimitiveType.BOOLEAN ? "is" : "get";
 
 		var visitor = new RequiredDataTypePropertyVisitor();
 		derivedProperty.visit(visitor);
@@ -193,7 +194,7 @@ public class ReladomoConcreteClassGenerator
 		return ""
 			+ "\n"
 			+ "    @Override\n"
-			+ "    public " + javaReturnType + " get" + propertyName + "()\n"
+			+ "    public " + javaReturnType + " " + prefix + propertyName + "()\n"
 			+ "    {\n"
 			+ "        // TODO implement derived property: " + derivedProperty.getName() + "\n"
 			+ "        return " + valueSourceCode + ";\n"
