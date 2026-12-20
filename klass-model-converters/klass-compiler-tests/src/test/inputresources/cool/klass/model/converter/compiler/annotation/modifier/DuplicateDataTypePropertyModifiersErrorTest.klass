@@ -1,6 +1,0 @@
-package dummy
-
-class Dummy
-{
-    id: Long key key key;
-}
