@@ -46,7 +46,19 @@ class ServiceResourceGeneratorTest
 	@Test
 	void stackOverflow()
 	{
-		String sourceCodeText = FileSlurper.slurp("/com/stackoverflow/stackoverflow.klass", this.getClass());
+		this.assertServiceResources("/com/stackoverflow/stackoverflow.klass");
+	}
+
+	// TODO: Generate sets that exist for literal lists of every type, not only Long
+	@Test
+	void literalLists()
+	{
+		this.assertServiceResources(this.getClass().getSimpleName() + ".literalLists.klass");
+	}
+
+	private void assertServiceResources(String sourceName)
+	{
+		String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
 
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
 			0,
