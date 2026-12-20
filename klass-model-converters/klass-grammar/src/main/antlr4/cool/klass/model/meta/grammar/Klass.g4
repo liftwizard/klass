@@ -195,7 +195,8 @@ expressionValue
     | parameterReference
     ;
 expressionMemberReference: thisMemberReferencePath | typeMemberReferencePath;
-literalList: '(' literal (',' literal)* ')';
+literalList: '(' literalListElement (',' literalListElement)* ')';
+literalListElement: literal | typeMemberReferencePath;
 nativeLiteral: 'user';
 operator
     : equalityOperator

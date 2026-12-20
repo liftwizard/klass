@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
 import cool.klass.model.meta.domain.value.literal.EnumerationLiteralValueImpl.EnumerationLiteralValueBuilder;
+import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -66,6 +67,14 @@ public final class AntlrEnumerationLiteralValue
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		if (this.enumeration.isNotFound())
+		{
+			ClassReferenceContext enumerationReference = this.getElementContext().classReference();
+			String message = String.format("Cannot find enumeration '%s'.", enumerationReference.getText());
+			compilerAnnotationHolder.add("ERR_ENM_REF", message, this, enumerationReference);
+			return;
+		}
+
 		ImmutableList<ParserRuleContext> associationEndReferences = Lists.immutable.withAll(
 			this.getElementContext().associationEndReference()
 		);
@@ -121,7 +130,7 @@ public final class AntlrEnumerationLiteralValue
 	@Override
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
-		return Lists.immutable.with(this.enumeration);
+		return this.enumeration.isNotFound() ? Lists.immutable.empty() : Lists.immutable.with(this.enumeration);
 	}
 
 	@Override

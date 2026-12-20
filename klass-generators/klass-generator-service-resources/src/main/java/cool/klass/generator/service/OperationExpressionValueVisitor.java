@@ -176,7 +176,7 @@ public class OperationExpressionValueVisitor
 
 	private String getSetFactory(Type type)
 	{
-		if (type == PrimitiveType.STRING)
+		if (type == PrimitiveType.STRING || type instanceof Enumeration)
 		{
 			return "UnifiedSet.newSetWith";
 		}

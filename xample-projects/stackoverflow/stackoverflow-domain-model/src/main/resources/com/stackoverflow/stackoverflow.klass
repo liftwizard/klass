@@ -422,6 +422,13 @@ service QuestionVoteResource on QuestionVote
             criteria    : this.questionId == questionId && this.direction == VoteDirection.DOWN;
             projection  : QuestionVoteProjection;
         }
+    /question/{questionId: Long[1..1]}/upOrDownVotes
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.questionId == questionId && this.direction in (VoteDirection.UP, VoteDirection.DOWN);
+            projection  : QuestionVoteProjection;
+        }
 }
 
 service TagResource on Tag

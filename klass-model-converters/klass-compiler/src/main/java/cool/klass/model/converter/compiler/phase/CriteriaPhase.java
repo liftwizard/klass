@@ -75,6 +75,7 @@ import cool.klass.model.meta.grammar.KlassParser.InOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.InequalityOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.IntegerLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
+import cool.klass.model.meta.grammar.KlassParser.LiteralListElementContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
@@ -419,7 +420,7 @@ public class CriteriaPhase
 	{
 		String className = ctx.classReference().identifier().getText();
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
-		if (domainModel.isEnumerationLiteral(ctx))
+		if (ctx.getParent() instanceof LiteralListElementContext || domainModel.isEnumerationLiteral(ctx))
 		{
 			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
 			return new AntlrEnumerationLiteralValue(

@@ -312,4 +312,26 @@ public class QuestionVoteResource
 
         return result;
     }
+
+    @Timed
+    @ExceptionMetered
+    @GET
+    @Path("/question/{questionId}/upOrDownVotes")
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVoteProjection_JsonView.class)
+    public List<QuestionVote> method5(@PathParam("questionId") Long questionId)
+    {
+        // QuestionVote
+
+        Operation queryOperation     = QuestionVoteFinder.questionId().eq(questionId)
+                .and(QuestionVoteFinder.direction().in(UnifiedSet.newSetWith("up", "down")));
+
+        QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVoteProjection
+        result.deepFetch(QuestionVoteFinder.createdBy());
+
+        result.setOrderBy(QuestionVoteFinder.questionId().ascendingOrderBy().and(QuestionVoteFinder.createdById().ascendingOrderBy()));
+
+        return result;
+    }
 }

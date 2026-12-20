@@ -228,3 +228,32 @@ service VoteResource on Vote
             projection  : VoteProjection;
         }
 }
+
+class ListedVote
+{
+    key: String key;
+    direction: VoteDirection;
+}
+
+projection ListedVoteProjection on ListedVote
+{
+    key: "ListedVote key",
+}
+
+service ListedVoteResource on ListedVote
+{
+    /unknownEnumerationVotes
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.direction in (Direction.UP);
+            projection  : ListedVoteProjection;
+        }
+    /mixedVotes
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.direction in (VoteDirection.UP, "down");
+            projection  : ListedVoteProjection;
+        }
+}
