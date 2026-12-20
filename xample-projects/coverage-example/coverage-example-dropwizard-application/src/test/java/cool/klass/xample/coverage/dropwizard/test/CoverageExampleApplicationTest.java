@@ -112,6 +112,7 @@ class CoverageExampleApplicationTest
 			"ownedSyntheticOneToOneSource/literalList"
 		);
 		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals");
+		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists");
 		this.assertUrlReturns("filteredSource.get", "filteredSource");
 		this.assertUrlReturns(
 			"ownedSyntheticOneToOneSource.searchByTargetValue",

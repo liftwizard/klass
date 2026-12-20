@@ -220,6 +220,17 @@ service PropertiesOptionalResource on PropertiesOptional
                     || this.optionalLong == null;
             projection  : PropertiesOptionalProjection;
         }
+    /propertiesOptional/literalLists
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.optionalString in ("PropertiesOptional optionalString 1 ☝", "other")
+                    || this.optionalInteger in (2, 3)
+                    || this.optionalLong in (4, 5)
+                    || this.optionalDouble in (1.5, 2.5)
+                    || this.optionalFloat in (1.5, 2.5);
+            projection  : PropertiesOptionalProjection;
+        }
     /propertiesOptional
         POST
         {

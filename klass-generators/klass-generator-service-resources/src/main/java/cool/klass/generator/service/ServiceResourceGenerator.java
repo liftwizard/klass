@@ -223,7 +223,7 @@ public class ServiceResourceGenerator
 				+ "import org.eclipse.collections.api.list.MutableList;\n"
 				+ "import org.eclipse.collections.api.map.MapIterable;\n"
 				+ "import org.eclipse.collections.impl.factory.Lists;\n"
-				+ "import org.eclipse.collections.impl.factory.primitive.LongSets;\n"
+				+ "import org.eclipse.collections.impl.factory.primitive.*;\n"
 				+ "import org.eclipse.collections.impl.set.mutable.*;\n"
 				+ "import org.eclipse.collections.impl.utility.*;\n"
 				+ "\n"

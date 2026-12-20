@@ -29,7 +29,7 @@ import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.impl.factory.Lists;
-import org.eclipse.collections.impl.factory.primitive.LongSets;
+import org.eclipse.collections.impl.factory.primitive.*;
 import org.eclipse.collections.impl.set.mutable.*;
 import org.eclipse.collections.impl.utility.*;
 
@@ -84,7 +84,7 @@ public class ListedValueResource
     {
         // ListedValue
 
-        Operation queryOperation     = ListedValueFinder.name().in(StringSets.immutable.with("first", "second"));
+        Operation queryOperation     = ListedValueFinder.name().in(UnifiedSet.newSetWith("first", "second"));
 
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
@@ -102,7 +102,7 @@ public class ListedValueResource
     {
         // ListedValue
 
-        Operation queryOperation     = ListedValueFinder.rank().in(IntegerSets.immutable.with(1, 2));
+        Operation queryOperation     = ListedValueFinder.rank().in(IntSets.immutable.with(1, 2));
 
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
@@ -138,7 +138,7 @@ public class ListedValueResource
     {
         // ListedValue
 
-        Operation queryOperation     = ListedValueFinder.ratio().in(FloatSets.immutable.with(1.5, 2.5));
+        Operation queryOperation     = ListedValueFinder.ratio().in(FloatSets.immutable.with(1.5f, 2.5f));
 
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
