@@ -182,17 +182,23 @@ public class AntlrUrl
 
 	private void reportDuplicateParameterErrors(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableBag<String> duplicateNames = this.urlParameters
-			.getParameters()
-			.collect(AntlrNamedElement::getName)
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1)
-			.toImmutable();
-
 		this.urlParameters
 			.getParameters()
-			.select((each) -> duplicateNames.contains(each.getName()))
-			.forEachWith(AntlrParameter::reportDuplicateParameterName, compilerAnnotationHolder);
+			.groupBy(AntlrNamedElement::getName)
+			.forEachKeyMultiValues((name, parametersWithName) ->
+			{
+				if (parametersWithName.size() > 1)
+				{
+					ImmutableList<AntlrParameter> duplicates = Lists.immutable.withAll(parametersWithName);
+					compilerAnnotationHolder.add(
+						"ERR_DUP_PAR",
+						"Duplicate parameter: '%s'.".formatted(name),
+						duplicates.getFirst(),
+						duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+						duplicates.collect(AntlrNamedElement::getNameContext)
+					);
+				}
+			});
 	}
 
 	private void reportDuplicateVerbErrors(CompilerAnnotationHolder compilerAnnotationHolder)
