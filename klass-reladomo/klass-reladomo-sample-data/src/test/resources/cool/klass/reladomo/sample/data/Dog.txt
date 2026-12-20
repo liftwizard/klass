@@ -1,0 +1,2 @@
+name: required 'Animal name 1 ☝', optional 'Animal name 2 ✌'
+breed: required 'Dog breed 1 ☝', optional 'Dog breed 2 ✌'

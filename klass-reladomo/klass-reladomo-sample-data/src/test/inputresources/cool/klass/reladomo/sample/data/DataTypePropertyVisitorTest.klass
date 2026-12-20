@@ -1,0 +1,163 @@
+package cool.klass.reladomo.sample.data
+
+class Animal
+    abstract
+{
+    name: String key;
+}
+
+class Dog
+    extends Animal
+{
+    breed: String;
+}
+
+class Cat
+    extends Animal
+{
+    indoor: Boolean;
+}
+
+// A String foreign key that matches an inherited key through an association to a subclass.
+class Grooming
+{
+    groomer: String key;
+    catName: String;
+}
+
+association GroomingHasCat
+{
+    groomings: Grooming[0..*];
+    cat: Cat[1..1];
+
+    relationship this.catName == Cat.name
+}
+
+// A String foreign key that matches one inherited key through an association to the superclass and another to the subclass.
+class Visit
+{
+    reason: String key;
+    animalName: String;
+}
+
+association VisitHasAnimal
+{
+    visits: Visit[0..*];
+    animal: Animal[1..1];
+}
+
+association VisitHasDog
+{
+    dogVisits: Visit[0..*];
+    dog: Dog[0..1];
+
+    relationship this.animalName == Dog.name
+}
+
+// A String foreign key that matches one inherited key through optional associations to two subclasses.
+class Boarding
+{
+    kennel: String key;
+    guestName: String;
+}
+
+association BoardingHasDog
+{
+    dogBoardings: Boarding[0..*];
+    dogGuest: Dog[0..1];
+
+    relationship this.guestName == Dog.name
+}
+
+association BoardingHasCat
+{
+    catBoardings: Boarding[0..*];
+    catGuest: Cat[0..1];
+
+    relationship this.guestName == Cat.name
+}
+
+// A String foreign key that matches one inherited key through required associations to two subclasses, which no animal can satisfy.
+class Race
+{
+    track: String key;
+    runnerName: String;
+}
+
+association RaceHasDog
+{
+    dogRaces: Race[0..*];
+    dogRunner: Dog[1..1];
+
+    relationship this.runnerName == Dog.name
+}
+
+association RaceHasCat
+{
+    catRaces: Race[0..*];
+    catRunner: Cat[1..1];
+
+    relationship this.runnerName == Cat.name
+}
+
+// A String foreign key that matches an inherited key through an association to a subclass in a skipped package, which has no rows.
+class Wheel
+{
+    id         : Long key;
+    hamsterName: String private;
+}
+
+association WheelHasHamster
+{
+    wheels : Wheel[0..*];
+    hamster: Hamster[1..1];
+
+    relationship this.hamsterName == Hamster.name
+}
+
+// A String foreign key that matches the key of a class in a skipped package, which has no rows.
+class Stay
+{
+    id        : Long key;
+    kennelName: String private;
+}
+
+association StayHasKennel
+{
+    stays : Stay[0..*];
+    kennel: Kennel[1..1];
+
+    relationship this.kennelName == Kennel.name
+}
+
+interface Tagged
+{
+    tag: String key;
+}
+
+class Collar
+    implements Tagged
+{
+    color: String;
+}
+
+class Leash
+    implements Tagged
+{
+    length: Integer;
+}
+
+// A String foreign key that matches a key declared on an interface.
+class Walk
+{
+    route: String key;
+    leashTag: String;
+}
+
+association WalkHasLeash
+{
+    walks: Walk[0..*];
+    leash: Leash[1..1];
+
+    relationship this.leashTag == Leash.tag
+}

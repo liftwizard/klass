@@ -1,0 +1,2 @@
+tag: required 'Tagged tag 1 ☝', optional 'Tagged tag 2 ✌'
+color: required 'Collar color 1 ☝', optional 'Collar color 2 ✌'

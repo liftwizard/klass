@@ -1,0 +1,2 @@
+name: required 'Animal name 3 ☝', optional 'Animal name 4 ✌'
+indoor: required 'true', optional 'false'

@@ -1,0 +1,2 @@
+reason: required 'Visit reason 1 ☝', optional 'Visit reason 2 ✌'
+animalName: required 'Cannot generate sample data for String foreign key 'animalName: String', because it is shared by associations to several classes: Animal, Dog.', optional 'Cannot generate sample data for String foreign key 'animalName: String', because it is shared by associations to several classes: Animal, Dog.'

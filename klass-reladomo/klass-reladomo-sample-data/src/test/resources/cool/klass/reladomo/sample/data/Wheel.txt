@@ -1,0 +1,2 @@
+id: required '1', optional '2'
+hamsterName: required 'Hamster name 1 ☝', optional 'Hamster name 2 ✌'

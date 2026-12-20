@@ -1,0 +1,12 @@
+package cool.klass.reladomo.sample.data.skipped
+
+// The test skips this package, the way an application skips a package in its sample data configuration, so these classes get no rows.
+class Hamster
+    extends Animal
+{
+}
+
+class Kennel
+{
+    name: String key;
+}
