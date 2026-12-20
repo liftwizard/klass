@@ -8,6 +8,14 @@ At (ServiceErrorTest.klass:91:9)
 [39m   ║ [31m        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m 92║ [36m{
 [39m100║ [36m}
+[39m102║ [35mservice [39mSecondDuplicateServiceGroupResource [35mon [39mDuplicateServiceGroupClass
+[39m   ║ [31m        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m103║ [36m{
+[39m111║ [36m}
+[39m113║ [35mservice [39mThirdDuplicateServiceGroupResource [35mon [39mDuplicateServiceGroupClass
+[39m   ║ [31m        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m114║ [36m{
+[39m122║ [36m}
 [m
 [36mLocation:  [mServiceErrorTest.klass:91:9[m
 [36mFile:      [mServiceErrorTest.klass[m

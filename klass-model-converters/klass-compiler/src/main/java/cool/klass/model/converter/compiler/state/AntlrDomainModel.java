@@ -61,7 +61,6 @@ import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.eclipse.collections.api.bag.ImmutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -477,14 +476,28 @@ public class AntlrDomainModel
 			}
 		}
 
-		ImmutableBag<AntlrClass> duplicateServiceGroupKlasses = this.getDuplicateServiceGroupClasses();
-		for (AntlrServiceGroup serviceGroup : this.serviceGroups)
-		{
-			if (duplicateServiceGroupKlasses.contains(serviceGroup.getKlass()))
+		this.serviceGroups
+			.groupBy(AntlrServiceGroup::getKlass)
+			.rejectKeysValues((klass, serviceGroup) -> klass.isError())
+			.forEachKeyMultiValues((klass, serviceGroupsOfClass) ->
 			{
-				serviceGroup.reportDuplicateServiceGroupClass(compilerAnnotationHolder);
-			}
-		}
+				if (serviceGroupsOfClass.size() > 1)
+				{
+					String message = "Multiple service groups for class: '%s.%s'.".formatted(
+						klass.getPackageName(),
+						klass.getName()
+					);
+					compilerAnnotationHolder.add(
+						"ERR_DUP_SVC",
+						message,
+						Lists.immutable
+							.withAll(serviceGroupsOfClass)
+							.collect((each) ->
+								Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getNameContext())
+							)
+					);
+				}
+			});
 
 		this.reportDuplicateAssociationRelationships(compilerAnnotationHolder);
 
@@ -651,16 +664,6 @@ public class AntlrDomainModel
 					);
 				});
 		});
-	}
-
-	private ImmutableBag<AntlrClass> getDuplicateServiceGroupClasses()
-	{
-		return this.serviceGroups
-			.collect(AntlrServiceGroup::getKlass)
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1)
-			.reject(AntlrClass::isError)
-			.toImmutable();
 	}
 
 	private void reportUnreferencedPrivateProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
