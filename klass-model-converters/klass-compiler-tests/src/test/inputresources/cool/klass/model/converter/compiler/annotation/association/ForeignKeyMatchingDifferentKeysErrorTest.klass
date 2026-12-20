@@ -1,0 +1,21 @@
+package dummy
+
+class CompoundTarget
+{
+    firstId : Long key;
+    secondId: Long key;
+}
+
+class SameClassSource
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association SameClassSourceHasCompoundTarget
+{
+    sameClassSources: SameClassSource[0..*];
+    compoundTarget  : CompoundTarget[1..1];
+
+    relationship this.targetId == CompoundTarget.firstId && this.targetId == CompoundTarget.secondId
+}
