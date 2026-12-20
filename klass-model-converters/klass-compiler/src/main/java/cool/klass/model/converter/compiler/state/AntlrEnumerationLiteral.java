@@ -114,12 +114,6 @@ public class AntlrEnumerationLiteral
 		return this.elementBuilder;
 	}
 
-	public void reportDuplicateName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format("Duplicate enumeration literal: '%s'.", this.getName());
-		compilerAnnotationHolder.add("ERR_DUP_ENM", message, this);
-	}
-
 	public void reportDuplicatePrettyName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		String message = String.format("Duplicate enumeration pretty name: '%s'.", this.prettyName.get());
