@@ -66,6 +66,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -120,7 +121,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneSource.csv",
 		"test-data/cool.klass.xample.coverage.OwnedNaturalOneToOneTarget.csv",
-		"test-data/cool.klass.xample.coverage.OwnedSyntheticOneToManySource.csv"
+		"test-data/cool.klass.xample.coverage.OwnedSyntheticOneToManySource.csv",
+		"test-data/cool.klass.xample.coverage.SharedKeyForeignKeyParent.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -599,6 +601,11 @@ class PersistentWriterValidatorTest
 			"validate_target_without_id",
 			"Update_UnownedSyntheticOneToOneSource"
 		);
+
+		this.validate(
+			this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+			"validate_with_parent"
+		);
 	}
 
 	@Test
@@ -728,6 +735,17 @@ class PersistentWriterValidatorTest
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection"
 		);
+
+		// TODO: Read the key 'parentKey' from the reference 'parent', though the end 'positivelyScoredParent' shares it
+		assertThatThrownBy(() ->
+			this.create(
+				this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+				"create_with_parent",
+				"SharedKeyForeignKeyChildWriterProjection"
+			)
+		)
+			.isInstanceOf(NullPointerException.class)
+			.hasMessage("Expected non-null key for property: parentKey: String key");
 	}
 
 	@Nonnull

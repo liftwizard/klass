@@ -59,3 +59,13 @@ projection CompositeKeyReferenceSourceWriterProjection on CompositeKeyReferenceS
         },
     },
 }
+
+projection SharedKeyForeignKeyChildWriterProjection on SharedKeyForeignKeyChild
+{
+    name  : "SharedKeyForeignKeyChild name",
+    score : "SharedKeyForeignKeyChild score",
+    parent:
+    {
+        key: "SharedKeyForeignKeyParent key",
+    },
+}
