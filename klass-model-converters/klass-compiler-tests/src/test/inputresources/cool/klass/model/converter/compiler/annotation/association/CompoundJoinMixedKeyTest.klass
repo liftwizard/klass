@@ -19,3 +19,25 @@ association MixedKeyJoin
 
     relationship this.id == Target.extraId && this.extraId == Target.id
 }
+
+class RepeatedMatchSource
+{
+    id: Long key;
+    targetId: Long?;
+}
+
+class RepeatedMatchTarget
+{
+    id: Long key;
+    sourceId: Long?;
+}
+
+association RepeatedMatchJoin
+{
+    repeatedMatchSource: RepeatedMatchSource[0..1];
+    repeatedMatchTarget: RepeatedMatchTarget[0..1] owned;
+
+    relationship this.targetId == RepeatedMatchTarget.id
+            && this.targetId == RepeatedMatchTarget.id
+            && this.id == RepeatedMatchTarget.sourceId
+}
