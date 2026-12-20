@@ -162,19 +162,34 @@ public class OperationExpressionValueVisitor
 	public void visitLiteralList(@Nonnull LiteralListValue literalListValue)
 	{
 		Type type = literalListValue.getType();
-		this.stringBuilder.append(this.getType(type));
-		this.stringBuilder.append("Sets.immutable.with(");
-		this.stringBuilder.append(literalListValue.getLiteralValues().collect(this::getLiteralString).makeString());
+		// A Java literal with a fraction is a double, which does not fit in a set of floats
+		String suffix = type == PrimitiveType.FLOAT ? "f" : "";
+		this.stringBuilder.append(this.getSetFactory(type));
+		this.stringBuilder.append("(");
+		this.stringBuilder.append(
+			literalListValue
+				.getLiteralValues()
+				.collect((literalValue) -> this.getLiteralString(literalValue) + suffix)
+				.makeString()
+		);
 		this.stringBuilder.append(")");
 	}
 
-	private String getType(Type type)
+	private String getSetFactory(Type type)
 	{
+		if (type == PrimitiveType.STRING)
+		{
+			return "UnifiedSet.newSetWith";
+		}
+		if (type == PrimitiveType.INTEGER)
+		{
+			return "IntSets.immutable.with";
+		}
 		if (type instanceof PrimitiveType primitiveType)
 		{
-			return PrimitiveToJavaTypeVisitor.getJavaType(primitiveType);
+			return PrimitiveToJavaTypeVisitor.getJavaType(primitiveType) + "Sets.immutable.with";
 		}
-		throw new AssertionError();
+		throw new AssertionError(type);
 	}
 
 	@Override
