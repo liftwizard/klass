@@ -112,3 +112,33 @@ service DuplicateServiceGroupName on SecondClassWithService
             projection  : DuplicateTopLevelElement;
         }
 }
+
+class DuplicateVerb
+{
+    id: Long key;
+}
+
+projection DuplicateVerbProjection on DuplicateVerb
+{
+    id: "Duplicate verb id",
+}
+
+service DuplicateVerbResource on DuplicateVerb
+{
+    /duplicateVerb/{id: Long[1..1]}
+        GET
+        {
+            criteria  : this.id == id;
+            projection: DuplicateVerbProjection;
+        }
+        GET
+        {
+            criteria  : this.id == id;
+            projection: DuplicateVerbProjection;
+        }
+        GET
+        {
+            criteria  : this.id == id;
+            projection: DuplicateVerbProjection;
+        }
+}
