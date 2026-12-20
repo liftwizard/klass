@@ -418,6 +418,18 @@ projection FinalReferenceKeyTargetProjection on FinalReferenceKeyTarget
     },
 }
 
+projection PrivateReferenceTargetProjection on PrivateReferenceTarget
+{
+    key: "PrivateReferenceTarget key",
+    value: "PrivateReferenceTarget value",
+}
+
+projection PrivateReferenceSourceProjection on PrivateReferenceSource
+{
+    key: "PrivateReferenceSource key",
+    value: "PrivateReferenceSource value",
+}
+
 projection UnownedNaturalManyToOneTargetProjection on UnownedNaturalManyToOneTarget
 {
     key: "UnownedNaturalManyToOneTarget key",

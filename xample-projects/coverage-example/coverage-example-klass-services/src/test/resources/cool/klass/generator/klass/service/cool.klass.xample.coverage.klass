@@ -562,6 +562,42 @@ service FinalReferenceKeySourceResource on FinalReferenceKeySource
         }
 }
 
+service PrivateReferenceTargetResource on PrivateReferenceTarget
+{
+    /privateReferenceTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : PrivateReferenceTargetProjection;
+        }
+    /privateReferenceTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : PrivateReferenceTargetProjection;
+        }
+}
+
+service PrivateReferenceSourceResource on PrivateReferenceSource
+{
+    /privateReferenceSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : PrivateReferenceSourceProjection;
+        }
+    /privateReferenceSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : PrivateReferenceSourceProjection;
+        }
+}
+
 service UnownedNaturalManyToOneTargetResource on UnownedNaturalManyToOneTarget
 {
     /unownedNaturalManyToOneTarget/{key: String[1..1]}
