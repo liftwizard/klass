@@ -958,6 +958,42 @@ service SharedNaturalForeignKeyTwoSelfResource on SharedNaturalForeignKeyTwoSelf
         }
 }
 
+service SharedKeyForeignKeyParentResource on SharedKeyForeignKeyParent
+{
+    /sharedKeyForeignKeyParent/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SharedKeyForeignKeyParentProjection;
+        }
+    /sharedKeyForeignKeyParent
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedKeyForeignKeyParentProjection;
+        }
+}
+
+service SharedKeyForeignKeyChildResource on SharedKeyForeignKeyChild
+{
+    /sharedKeyForeignKeyChild/{parentKey: String[1..1]}/{name: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.parentKey == parentKey && this.name == name;
+            projection  : SharedKeyForeignKeyChildProjection;
+        }
+    /sharedKeyForeignKeyChild
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SharedKeyForeignKeyChildProjection;
+        }
+}
+
 service ClassOwningClassWithDerivedPropertyResource on ClassOwningClassWithDerivedProperty
 {
     /classOwningClassWithDerivedProperty/{key: String[1..1]}
