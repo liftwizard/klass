@@ -172,6 +172,7 @@ class CoverageExampleApplicationTest
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
 		this.propertiesRequiredDeleteFirst();
 		this.propertiesOptionalPutNowAndInfinity();
+		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists");
 	}
 
 	/**

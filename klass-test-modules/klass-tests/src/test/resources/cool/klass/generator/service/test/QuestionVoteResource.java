@@ -37,7 +37,7 @@ import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.impl.factory.Lists;
-import org.eclipse.collections.impl.factory.primitive.LongSets;
+import org.eclipse.collections.impl.factory.primitive.*;
 import org.eclipse.collections.impl.set.mutable.*;
 import org.eclipse.collections.impl.utility.*;
 

@@ -49,7 +49,6 @@ class ServiceResourceGeneratorTest
 		this.assertServiceResources("/com/stackoverflow/stackoverflow.klass");
 	}
 
-	// TODO: Generate sets that exist for literal lists of every type, not only Long
 	@Test
 	void literalLists()
 	{
