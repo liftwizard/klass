@@ -71,20 +71,6 @@ interface SecondUnrelatedInterface
     unrelatedKey: Long?;
 }
 
-class ClassWithUnrelatedInterfaces
-    implements FirstUnrelatedInterface, SecondUnrelatedInterface
-{
-    id: Long key;
-}
-
-association ClassWithUnrelatedInterfacesHasExampleClass1
-{
-    classesWithUnrelatedInterfaces: ClassWithUnrelatedInterfaces[0..*];
-    exampleClass1: ExampleClass1[0..1];
-
-    relationship this.unrelatedKey == ExampleClass1.longKey
-}
-
 interface MostGeneralInterface
 {
     specificKey: String?;
@@ -161,6 +147,14 @@ class SuperClassWithUnrelatedInterfaces
 class SubClassOfSuperClassWithUnrelatedInterfaces
     extends SuperClassWithUnrelatedInterfaces
 {
+}
+
+association SubClassOfSuperClassWithUnrelatedInterfacesHasExampleClass1
+{
+    subClassesOfSuperClassWithUnrelatedInterfaces: SubClassOfSuperClassWithUnrelatedInterfaces[0..*];
+    exampleClass1: ExampleClass1[0..1];
+
+    relationship this.unrelatedKey == ExampleClass1.longKey
 }
 
 interface InterfaceWithUnrelatedInterfaces
