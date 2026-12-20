@@ -38,6 +38,7 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
@@ -49,7 +50,6 @@ import cool.klass.model.meta.grammar.KlassParser.ImplementsDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceHeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.InvalidParameterDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.MemberReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.OperatorContext;
@@ -227,7 +227,7 @@ public class ParserBasedTokenCategorizer
 	}
 
 	@Override
-	public void enterMemberReference(MemberReferenceContext ctx)
+	public void enterDataTypePropertyReference(DataTypePropertyReferenceContext ctx)
 	{
 		// TODO: This could factor in what kind of property is referenced
 		this.put(ctx.identifier().getStart(), TokenCategory.PROPERTY_REFERENCE);

@@ -53,6 +53,7 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBodyContext;
@@ -88,7 +89,6 @@ import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxValidationKeywordContext;
-import cool.klass.model.meta.grammar.KlassParser.MemberReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.MinLengthValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinLengthValidationKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.MinValidationContext;
@@ -1804,16 +1804,16 @@ public class DelegatingKlassListener
 
 	@Override
 	@OverridingMethodsMustInvokeSuper
-	public void enterMemberReference(MemberReferenceContext ctx)
+	public void enterDataTypePropertyReference(DataTypePropertyReferenceContext ctx)
 	{
-		this.getDelegate().enterMemberReference(ctx);
+		this.getDelegate().enterDataTypePropertyReference(ctx);
 	}
 
 	@Override
 	@OverridingMethodsMustInvokeSuper
-	public void exitMemberReference(MemberReferenceContext ctx)
+	public void exitDataTypePropertyReference(DataTypePropertyReferenceContext ctx)
 	{
-		this.getDelegate().exitMemberReference(ctx);
+		this.getDelegate().exitDataTypePropertyReference(ctx);
 	}
 
 	@Override
