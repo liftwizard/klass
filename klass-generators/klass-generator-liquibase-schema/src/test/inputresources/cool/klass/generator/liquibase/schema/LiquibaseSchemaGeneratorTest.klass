@@ -35,14 +35,6 @@ class SharedForeignKeyChild
     score   : Integer;
 }
 
-association SharedForeignKeyParentHasChildren
-{
-    sharedForeignKeyParent  : SharedForeignKeyParent[1..1];
-    sharedForeignKeyChildren: SharedForeignKeyChild[0..*];
-
-    relationship this.id == SharedForeignKeyChild.parentId
-}
-
 // TODO: Generate one index and one foreign key constraint for the two association ends that share parentId.
 association SharedForeignKeyParentHasPositiveChildren
 {
@@ -50,4 +42,12 @@ association SharedForeignKeyParentHasPositiveChildren
     positiveChildren      : SharedForeignKeyChild[0..*];
 
     relationship this.id == SharedForeignKeyChild.parentId && SharedForeignKeyChild.score > 0
+}
+
+association SharedForeignKeyParentHasChildren
+{
+    sharedForeignKeyParent  : SharedForeignKeyParent[1..1];
+    sharedForeignKeyChildren: SharedForeignKeyChild[0..*];
+
+    relationship this.id == SharedForeignKeyChild.parentId
 }

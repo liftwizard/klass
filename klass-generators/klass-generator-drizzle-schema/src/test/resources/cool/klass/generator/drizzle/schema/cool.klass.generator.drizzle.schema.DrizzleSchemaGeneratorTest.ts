@@ -226,8 +226,8 @@ export const sharedForeignKeyParent = sqliteTable(
 	],
 );
 
-// Relationship sharedForeignKeyParent: shared_foreign_key_child (parent_id) -> shared_foreign_key_parent (id)
 // Relationship positivelyScoredParent: shared_foreign_key_child (parent_id) -> shared_foreign_key_parent (id)
+// Relationship sharedForeignKeyParent: shared_foreign_key_child (parent_id) -> shared_foreign_key_parent (id)
 export const sharedForeignKeyChild = sqliteTable(
 	"shared_foreign_key_child",
 	{
