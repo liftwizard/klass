@@ -531,14 +531,18 @@ public abstract class AntlrClassifier
 			this.getName(),
 			descriptions.size() == 1 ? "it" : "them"
 		);
-		ImmutableList<ParserRuleContext> parentReferences = this.getOffendingParentReferences()
+		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
+		this.getOffendingParentReferences()
 			.select((parent) ->
 				ambiguous.anySatisfy((inherited) ->
 					inherited.contains(parent.getOne().getDataTypePropertyByName(inherited.getFirst().getName()))
 				)
 			)
-			.collect(Pair::getTwo);
-		compilerAnnotationHolder.add("ERR_OVR_AMB", message, this, parentReferences);
+			.forEach((parent) -> offendingElements.add(Tuples.pair(this, parent.getTwo())));
+		ambiguous
+			.flatCollect((inherited) -> inherited)
+			.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getNameContext())));
+		compilerAnnotationHolder.add("ERR_OVR_AMB", message, offendingElements);
 	}
 
 	/**
