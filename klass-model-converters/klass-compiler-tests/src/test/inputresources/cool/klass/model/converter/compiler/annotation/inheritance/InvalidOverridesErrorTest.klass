@@ -209,3 +209,58 @@ class SubClassOfClassInheritingUnrelatedNameOK
     implements InterfaceExtendingInterfaceWithUnrelatedName
 {
 }
+
+class SuperClassWithSharedDataTypeProperty
+    abstract
+{
+    key: Long key;
+    sharedDataTypeProperty: String;
+}
+
+interface InterfaceWithSharedDataTypeProperty
+{
+    sharedDataTypeProperty: String;
+}
+
+class SubClassWithAssociationEndNamedInBothParents
+    extends SuperClassWithSharedDataTypeProperty
+    implements InterfaceWithSharedDataTypeProperty
+{
+    namedInBothParentsTargetKey: Long private;
+}
+
+association SubClassWithAssociationEndNamedInBothParentsHasSharedDataTypeProperty
+{
+    subClassesWithAssociationEndNamedInBothParents: SubClassWithAssociationEndNamedInBothParents[0..*];
+    // TODO: Name and underline the interface's property too, because the association end clashes with both inherited properties
+    sharedDataTypeProperty: Target[1..1];
+
+    relationship this.namedInBothParentsTargetKey == Target.key
+}
+
+class SuperClassWithSharedParameterizedProperty
+    abstract
+{
+    key: Long key;
+
+    sharedParameterizedProperty(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+}
+
+interface InterfaceWithSharedParameterizedPropertyName
+{
+    sharedParameterizedProperty: String;
+}
+
+class SubClassWithParameterizedPropertyNamedInBothParents
+    extends SuperClassWithSharedParameterizedProperty
+    implements InterfaceWithSharedParameterizedPropertyName
+{
+    // TODO: Report a parameterized property with the name of a data type property inherited from an interface when the superclass declares a parameterized property with that name
+    sharedParameterizedProperty(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+}
