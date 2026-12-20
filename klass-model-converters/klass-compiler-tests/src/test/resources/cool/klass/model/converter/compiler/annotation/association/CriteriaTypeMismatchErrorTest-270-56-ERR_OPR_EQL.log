@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_OPR_EQL[m ════════════════════════════════════════
-[31mError: Operator '==' compares values of the same type, but property 'PostVote.direction' has type dummy.VoteDirection and literal 'Mood.HAPPY' has type dummy.Mood.[m
+[31mError: Operator '==' compares values of the same type, but property 'PostVote.direction' has type VoteDirection and literal 'Mood.HAPPY' has type Mood.[m
 
 At (CriteriaTypeMismatchErrorTest.klass:270:57)
 

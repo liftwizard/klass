@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_OPR_EQL[m ════════════════════════════════════════
-[31mError: Operator '==' compares values of the same type, but property 'PostVote.comment' has type String and literal 'VoteDirection.UP' has type dummy.VoteDirection.[m
+[31mError: Operator '==' compares values of the same type, but property 'PostVote.comment' has type String and literal 'VoteDirection.UP' has type VoteDirection.[m
 
 At (CriteriaTypeMismatchErrorTest.klass:278:57)
 

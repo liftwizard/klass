@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_OPR_IN[m ════════════════════════════════════════
-[31mError: Operator 'in' compares values of the same type, but property 'ListMismatchTarget.name' has type String and literal '(1,2)' has type Integer.[m
+[31mError: Operator 'in' compares values of the same type, but property 'ListMismatchTarget.name' has type String and literal '(1, 2)' has type Integer.[m
 
 At (CriteriaTypeMismatchErrorTest.klass:320:79)
 

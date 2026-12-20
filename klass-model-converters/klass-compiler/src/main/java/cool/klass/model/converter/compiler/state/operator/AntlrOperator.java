@@ -125,7 +125,10 @@ public abstract class AntlrOperator
 			this.operatorText,
 			comparedValues,
 			operands
-				.collect((operand) -> operand.getKindAndName() + " has type " + operand.getPossibleTypes().getFirst())
+				.collect(
+					(operand) ->
+						operand.getKindAndName() + " has type " + operand.getPossibleTypes().getFirst().getName()
+				)
 				.makeString(" and ")
 		);
 		compilerAnnotationHolder.add(
