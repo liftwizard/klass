@@ -20,6 +20,7 @@ import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.value.ExpressionValue;
@@ -70,6 +71,8 @@ public class BootstrapExpressionValueVisitor
 	private final MutableList<IntegerLiteral> bootstrappedIntegerLiterals = Lists.mutable.empty();
 	private final MutableList<FloatingPointLiteral> bootstrappedFloatingPointLiterals = Lists.mutable.empty();
 	private final MutableList<StringLiteral> bootstrappedStringLiterals = Lists.mutable.empty();
+	private final MutableList<klass.model.meta.domain.EnumerationLiteralValue> bootstrappedEnumerationLiteralValues =
+		Lists.mutable.empty();
 	private final MutableList<LiteralList> bootstrappedLiteralLists = Lists.mutable.empty();
 	private final MutableList<LiteralListElement> bootstrappedLiteralListElements = Lists.mutable.empty();
 
@@ -128,6 +131,11 @@ public class BootstrapExpressionValueVisitor
 	public MutableList<StringLiteral> getBootstrappedStringLiterals()
 	{
 		return this.bootstrappedStringLiterals;
+	}
+
+	public MutableList<klass.model.meta.domain.EnumerationLiteralValue> getBootstrappedEnumerationLiteralValues()
+	{
+		return this.bootstrappedEnumerationLiteralValues;
 	}
 
 	public MutableList<LiteralList> getBootstrappedLiteralLists()
@@ -247,13 +255,16 @@ public class BootstrapExpressionValueVisitor
 		bootstrappedStringLiteral.setValue(stringLiteralValue.getValue());
 	}
 
-	// TODO: Support enumeration literals
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
-		);
+		var bootstrappedExpressionValue = this.addLiteralValue(enumerationLiteralValue);
+		var bootstrappedEnumerationLiteralValue = new klass.model.meta.domain.EnumerationLiteralValue();
+		this.bootstrappedEnumerationLiteralValues.add(bootstrappedEnumerationLiteralValue);
+		bootstrappedEnumerationLiteralValue.setId(bootstrappedExpressionValue.getId());
+		EnumerationLiteral enumerationLiteral = enumerationLiteralValue.getEnumerationLiteral();
+		bootstrappedEnumerationLiteralValue.setEnumerationName(enumerationLiteral.getType().getName());
+		bootstrappedEnumerationLiteralValue.setEnumerationLiteralName(enumerationLiteral.getName());
 	}
 
 	@Override

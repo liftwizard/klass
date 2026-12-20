@@ -312,6 +312,22 @@ class StringLiteral
     value: String maximumLength(8192);
 }
 
+class EnumerationLiteralValue
+    extends LiteralValue
+{
+    enumerationName: String private maximumLength(256);
+    enumerationLiteralName: String private maximumLength(256);
+}
+
+association EnumerationLiteralValueHasEnumerationLiteral
+{
+    enumerationLiteralValues: EnumerationLiteralValue[0..*];
+    enumerationLiteral: EnumerationLiteral[1..1];
+
+    relationship this.enumerationName == EnumerationLiteral.enumerationName
+            && this.enumerationLiteralName == EnumerationLiteral.name
+}
+
 class LiteralList
     extends ExpressionValue
 {
@@ -1472,6 +1488,11 @@ projection ExpressionValueProjection on ExpressionValue
     IntegerLiteral.value      : "IntegerLiteral value",
     FloatingPointLiteral.value: "FloatingPointLiteral value",
     StringLiteral.value       : "StringLiteral value",
+    EnumerationLiteralValue.enumerationLiteral:
+    {
+        enumerationName: "EnumerationLiteral enumerationName",
+        name: "NamedElement name",
+    },
     LiteralList.elements      : LiteralListElementProjection,
     ParameterReference.parameter: {
         name: "Parameter name",

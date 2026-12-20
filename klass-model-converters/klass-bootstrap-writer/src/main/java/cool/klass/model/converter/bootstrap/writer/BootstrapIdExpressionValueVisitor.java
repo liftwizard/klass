@@ -110,13 +110,10 @@ public class BootstrapIdExpressionValueVisitor
 		this.addExpressionValue(stringLiteralValue);
 	}
 
-	// TODO: Support enumeration literals
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
-		);
+		this.addExpressionValue(enumerationLiteralValue);
 	}
 
 	@Override
