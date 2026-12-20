@@ -47,7 +47,6 @@ class CoverageExampleGraphQLTest
 
 		this.assertGraphQL("privateMembersSelected");
 		this.assertGraphQL("privateMembersInType");
-		// TODO: Decide whether criteria and orderBy may name a private member; a query can find a private value by filtering on it
 		this.assertGraphQL("privateMembersInFinderInput");
 		this.assertGraphQL("privateMembersInCriteria");
 		this.assertGraphQL("privatePropertyInOperation");

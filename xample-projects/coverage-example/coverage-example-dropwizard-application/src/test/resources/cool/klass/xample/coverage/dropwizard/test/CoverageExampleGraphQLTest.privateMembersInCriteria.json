@@ -1,23 +1,44 @@
 {
-	"data":
-	{
-		"byProperty": [
+	"errors": [
+		{
+			"message": "Validation error (WrongType@[privateReferenceSourceByFinder]) : argument 'operation' with value 'ObjectValue{objectFields=[ObjectField{name='targetKey', value=ObjectValue{objectFields=[ObjectField{name='eq', value=StringValue{value='PrivateReferenceTarget key 1 ☝'}}]}}]}' contains a field not in '_PrivateReferenceSourceFinder': 'targetKey'",
+			"locations": [
+				{
+					"line": 3,
+					"column": 45
+				}
+			],
+			"extensions":
 			{
-				"key": "PrivateReferenceSource key 1 ☝"
+				"classification": "ValidationError"
 			}
-		],
-		"byEnd": [
+		},
+		{
+			"message": "Validation error (WrongType@[privateReferenceSourceByFinder]) : argument 'operation' with value 'ObjectValue{objectFields=[ObjectField{name='target', value=ObjectValue{objectFields=[ObjectField{name='value', value=ObjectValue{objectFields=[ObjectField{name='eq', value=StringValue{value='PrivateReferenceTarget value 1 ☝'}}]}}]}}]}' contains a field not in '_PrivateReferenceSourceFinder': 'target'",
+			"locations": [
+				{
+					"line": 7,
+					"column": 40
+				}
+			],
+			"extensions":
 			{
-				"key": "PrivateReferenceSource key 1 ☝"
+				"classification": "ValidationError"
 			}
-		],
-		"ordered": [
+		},
+		{
+			"message": "Validation error (WrongType@[privateReferenceSourceByFinder]) : argument 'orderBy[0].attribute' with value 'ArrayValue{values=[ObjectValue{objectFields=[ObjectField{name='attribute', value=ObjectValue{objectFields=[ObjectField{name='targetKey', value=ObjectValue{objectFields=[]}}]}}, ObjectField{name='direction', value=EnumValue{name='DESCENDING'}}]}]}' contains a field not in '_PrivateReferenceSourceFinder': 'targetKey'",
+			"locations": [
+				{
+					"line": 13,
+					"column": 3
+				}
+			],
+			"extensions":
 			{
-				"key": "PrivateReferenceSource key 2 ✌"
-			},
-			{
-				"key": "PrivateReferenceSource key 1 ☝"
+				"classification": "ValidationError"
 			}
-		]
-	}
+		}
+	],
+	"data": null
 }

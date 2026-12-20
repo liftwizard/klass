@@ -1,10 +1,19 @@
 {
-	"data":
-	{
-		"privateReferenceSourceByOperation": [
+	"errors": [
+		{
+			"message": "Exception while fetching data (/privateReferenceSourceByOperation) : Operation names private property 'PrivateReferenceSource.targetKey'. in this.targetKey = \"PrivateReferenceTarget key 1 ☝\"",
+			"locations": [
+				{
+					"line": 3,
+					"column": 2
+				}
+			],
+			"path": ["privateReferenceSourceByOperation"],
+			"extensions":
 			{
-				"key": "PrivateReferenceSource key 1 ☝"
+				"classification": "DataFetchingException"
 			}
-		]
-	}
+		}
+	],
+	"data": null
 }

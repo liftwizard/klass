@@ -20,13 +20,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.gs.fw.common.mithra.MithraList;
 import com.gs.fw.common.mithra.finder.Operation;
 import com.gs.fw.common.mithra.finder.RelatedFinder;
 import com.gs.fw.common.mithra.finder.orderby.OrderBy;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
+import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.model.meta.domain.api.property.Property;
+import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.reladomo.tree.RootReladomoTreeNode;
 import cool.klass.model.reladomo.tree.converter.graphql.ReladomoTreeGraphqlConverter;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
@@ -41,6 +47,9 @@ import org.eclipse.collections.api.factory.Lists;
 public class ByOperationDataFetcher
 	implements DataFetcher<Object>
 {
+	private static final Pattern STRING_LITERAL = Pattern.compile("\"(?:[^\"\\\\]|\\\\.)*\"");
+	private static final Pattern MEMBER_PATH = Pattern.compile("\\bthis((?:\\.\\w+)+)");
+
 	private final Klass klass;
 	private final ReladomoDataStore dataStore;
 	private final ReladomoTreeGraphqlConverter reladomoTreeGraphqlConverter;
@@ -66,6 +75,7 @@ public class ByOperationDataFetcher
 	{
 		Map<String, Object> arguments = environment.getArguments();
 		var inputOperation = (String) arguments.get("operation");
+		this.rejectPrivateMembers(inputOperation);
 		Operation operation = this.compileOperation(this.finder, inputOperation);
 		Object inputOrderBy = arguments.get("orderBy");
 		Optional<OrderBy> orderBys = ByFinderDataFetcher.getOrderBys(
@@ -86,6 +96,44 @@ public class ByOperationDataFetcher
 		rootReladomoTreeNode.toManyAwareWalk(serializerVisitor);
 
 		return serializerVisitor.getResult();
+	}
+
+	// The private temporal range is the as-of filter, and its bounds are public properties
+	private void rejectPrivateMembers(String inputOperation)
+	{
+		Matcher matcher = MEMBER_PATH.matcher(STRING_LITERAL.matcher(inputOperation).replaceAll("\"\""));
+		while (matcher.find())
+		{
+			Classifier classifier = this.klass;
+			for (String name : matcher.group(1).substring(1).split("\\."))
+			{
+				Property property = classifier.getProperties().detect((each) -> each.getName().equals(name));
+				if (property == null)
+				{
+					break;
+				}
+				boolean isAsOfFilter =
+					property instanceof DataTypeProperty dataTypeProperty && dataTypeProperty.isTemporalRange();
+				if (property.isPrivate() && !isAsOfFilter)
+				{
+					String message = String.format(
+						"Operation names private property '%s.%s'.",
+						classifier.getName(),
+						name
+					);
+					throw new LiftwizardGraphQLException(
+						message,
+						Lists.immutable.with(inputOperation),
+						new IllegalArgumentException(message)
+					);
+				}
+				if (!(property instanceof ReferenceProperty referenceProperty))
+				{
+					break;
+				}
+				classifier = referenceProperty.getType();
+			}
+		}
 	}
 
 	private Operation compileOperation(RelatedFinder<?> relatedFinder, String inputOperation)
