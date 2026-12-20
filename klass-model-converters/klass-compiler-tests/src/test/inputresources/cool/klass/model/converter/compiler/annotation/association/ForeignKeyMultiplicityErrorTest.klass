@@ -92,3 +92,18 @@ association OrFilteredSourceHasActiveTarget
     relationship this.targetId == DummyFilteredTarget.id
             && (DummyFilteredTarget.status == "active" || DummyFilteredTarget.status == null)
 }
+
+class DummyRequiredFilteredSource
+{
+    id: Long key;
+    targetId: Long private;
+}
+
+// TODO: Report an error, since a source whose target is not active has no active target
+association RequiredFilteredSourceHasActiveTarget
+{
+    requiredFilteredSources: DummyRequiredFilteredSource[0..*];
+    activeTarget: DummyFilteredTarget[1..1];
+
+    relationship this.targetId == DummyFilteredTarget.id && DummyFilteredTarget.status == "active"
+}
