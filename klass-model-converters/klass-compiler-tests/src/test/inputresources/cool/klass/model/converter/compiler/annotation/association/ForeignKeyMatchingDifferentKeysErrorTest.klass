@@ -32,6 +32,92 @@ association SourceHasActiveTargetOK
     relationship this.targetId == Target.id && Target.status == "active"
 }
 
+class SuperTarget
+    abstract
+{
+    id    : Long key;
+    status: String?;
+}
+
+class FirstSubTarget
+    extends SuperTarget
+{
+}
+
+class SecondSubTarget
+    extends SuperTarget
+{
+}
+
+// Every FirstSubTarget is a SuperTarget, so one value satisfies both required ends.
+class SuperAndSubSource
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association SuperAndSubSourceHasSuperTargetOK
+{
+    superAndSubSourcesOfSuperTarget: SuperAndSubSource[0..*];
+    superTarget                    : SuperTarget[1..1];
+
+    relationship this.targetId == SuperTarget.id
+}
+
+association SuperAndSubSourceHasFirstSubTargetOK
+{
+    superAndSubSourcesOfFirstSubTarget: SuperAndSubSource[0..*];
+    firstSubTarget                    : FirstSubTarget[1..1];
+
+    relationship this.targetId == FirstSubTarget.id
+}
+
+// Either end may be empty, so a value that matches one subclass is enough.
+class OptionalSiblingsSource
+{
+    id      : Long key;
+    targetId: Long? private;
+}
+
+association OptionalSiblingsSourceHasFirstSubTargetOK
+{
+    optionalSiblingsSourcesOfFirstSubTarget: OptionalSiblingsSource[0..*];
+    firstSubTarget                         : FirstSubTarget[0..1];
+
+    relationship this.targetId == FirstSubTarget.id
+}
+
+association OptionalSiblingsSourceHasSecondSubTargetOK
+{
+    optionalSiblingsSourcesOfSecondSubTarget: OptionalSiblingsSource[0..*];
+    secondSubTarget                         : SecondSubTarget[0..1];
+
+    relationship this.targetId == SecondSubTarget.id
+}
+
+// Only one end is required, so a value that matches its subclass is enough, and the optional end stays empty.
+class RequiredAndOptionalSiblingsSource
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association RequiredAndOptionalSiblingsSourceHasFirstSubTargetOK
+{
+    requiredAndOptionalSiblingsSourcesOfFirstSubTarget: RequiredAndOptionalSiblingsSource[0..*];
+    firstSubTarget                                    : FirstSubTarget[1..1];
+
+    relationship this.targetId == FirstSubTarget.id
+}
+
+association RequiredAndOptionalSiblingsSourceHasSecondSubTargetOK
+{
+    requiredAndOptionalSiblingsSourcesOfSecondSubTarget: RequiredAndOptionalSiblingsSource[0..*];
+    secondSubTarget                                    : SecondSubTarget[0..1];
+
+    relationship this.targetId == SecondSubTarget.id && SecondSubTarget.status == "active"
+}
+
 class FirstTarget
 {
     firstTargetId: Long key;
@@ -148,4 +234,35 @@ association VersionedSourceVersionHasUser
     user                   : User[1..1];
 
     relationship this.versionedSourceId == User.userId
+}
+
+// TODO: Report a foreign key whose required association ends are typed as classes that share no concrete class with a compiler error
+class RequiredSiblingsSource
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association RequiredSiblingsSourceHasFirstSubTarget
+{
+    requiredSiblingsSourcesOfFirstSubTarget: RequiredSiblingsSource[0..*];
+    firstSubTarget                         : FirstSubTarget[1..1];
+
+    relationship this.targetId == FirstSubTarget.id
+}
+
+association RequiredSiblingsSourceHasSecondSubTarget
+{
+    requiredSiblingsSourcesOfSecondSubTarget: RequiredSiblingsSource[0..*];
+    secondSubTarget                         : SecondSubTarget[1..1];
+
+    relationship this.targetId == SecondSubTarget.id
+}
+
+association RequiredSiblingsSourceHasSuperTarget
+{
+    requiredSiblingsSourcesOfSuperTarget: RequiredSiblingsSource[0..*];
+    superTarget                         : SuperTarget[1..1];
+
+    relationship this.targetId == SuperTarget.id
 }

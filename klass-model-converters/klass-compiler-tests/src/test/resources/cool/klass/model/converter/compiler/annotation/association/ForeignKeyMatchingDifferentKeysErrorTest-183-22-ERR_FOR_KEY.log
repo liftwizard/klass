@@ -1,0 +1,29 @@
+════════════════════════════════════════ [35mERR_FOR_KEY[m ════════════════════════════════════════
+[31mError: Foreign key 'SameClassSource.targetId' matches different keys: 'CompoundTarget.firstId' and 'CompoundTarget.secondId'. Give each key its own foreign key property.[m
+
+At (ForeignKeyMatchingDifferentKeysErrorTest.klass:183:23)
+
+[39m  1║ [35mpackage [39mdummy
+[39m166║ [35mclass [39mCompoundTarget
+[39m167║ [36m{
+[39m168║     [39mfirstId [36m: [35mLong [32mkey[36m;
+[39m   ║ [31m    [38;5;8m-------[31m        ^^^
+[39m169║     [39msecondId[36m: [35mLong [32mkey[36m;
+[39m   ║ [31m    [38;5;8m--------[31m       ^^^
+[39m170║ [36m}
+[39m172║ [35mclass [39mSameClassSource
+[39m173║ [36m{
+[39m175║     [39mtargetId[36m: [35mLong [32mprivate[36m;
+[39m   ║ [31m    [38;5;8m--------[31m
+[39m176║ [36m}
+[39m178║ [35massociation [39mSameClassSourceHasCompoundTarget
+[39m179║ [36m{
+[39m183║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mCompoundTarget[36m.[39mfirstId [35m&& [32mthis[36m.[39mtargetId [35m== [39mCompoundTarget[36m.[39msecondId
+[39m   ║ [31m                      ^^^^^^^^                   [38;5;8m-------[31m         ^^^^^^^^                   [38;5;8m--------[31m
+[39m184║ [36m}
+[m
+[36mLocation:  [mForeignKeyMatchingDifferentKeysErrorTest.klass:183:23[m
+[36mFile:      [mForeignKeyMatchingDifferentKeysErrorTest.klass[m
+[36mLine:      [m183[m
+[36mCharacter: [m23
+═════════════════════════════════════════════════════════════════════════════════════════════
