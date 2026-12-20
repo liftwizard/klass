@@ -1,0 +1,47 @@
+════════════════════════════════════════ [35mERR_FOR_KEY[m ════════════════════════════════════════
+[31mError: Foreign key 'DifferentClassesSource.targetId' matches different keys: 'FirstTarget.firstTargetId', 'SecondTarget.secondTargetId' and 'ThirdTarget.thirdTargetId'. Give each key its own foreign key property, or declare a class with the shared value as its key and relate 'DifferentClassesSource', 'FirstTarget', 'SecondTarget' and 'ThirdTarget' to it.[m
+
+At (ForeignKeyMatchingDifferentKeysErrorTest.klass:147:23)
+
+[39m  1║ [35mpackage [39mdummy
+[39m121║ [35mclass [39mFirstTarget
+[39m122║ [36m{
+[39m123║     [39mfirstTargetId[36m: [35mLong [32mkey[36m;
+[39m   ║ [31m    [38;5;8m-------------[31m       ^^^
+[39m124║ [36m}
+[39m126║ [35mclass [39mSecondTarget
+[39m127║ [36m{
+[39m128║     [39msecondTargetId[36m: [35mLong [32mkey[36m;
+[39m   ║ [31m    [38;5;8m--------------[31m       ^^^
+[39m129║ [36m}
+[39m131║ [35mclass [39mThirdTarget
+[39m132║ [36m{
+[39m133║     [39mthirdTargetId[36m: [35mLong [32mkey[36m;
+[39m   ║ [31m    [38;5;8m-------------[31m       ^^^
+[39m134║ [36m}
+[39m136║ [35mclass [39mDifferentClassesSource
+[39m137║ [36m{
+[39m139║     [39mtargetId[36m: [35mLong [32mprivate[36m;
+[39m   ║ [31m    [38;5;8m--------[31m
+[39m140║ [36m}
+[39m142║ [35massociation [39mDifferentClassesSourceHasFirstTarget
+[39m143║ [36m{
+[39m147║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mFirstTarget[36m.[39mfirstTargetId
+[39m   ║ [31m                      ^^^^^^^^                [38;5;8m-------------[31m
+[39m148║ [36m}
+[39m150║ [35massociation [39mDifferentClassesSourceHasSecondTarget
+[39m151║ [36m{
+[39m155║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mSecondTarget[36m.[39msecondTargetId
+[39m   ║ [31m                      ^^^^^^^^                 [38;5;8m--------------[31m
+[39m156║ [36m}
+[39m158║ [35massociation [39mDifferentClassesSourceHasThirdTarget
+[39m159║ [36m{
+[39m163║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mThirdTarget[36m.[39mthirdTargetId
+[39m   ║ [31m                      ^^^^^^^^                [38;5;8m-------------[31m
+[39m164║ [36m}
+[m
+[36mLocation:  [mForeignKeyMatchingDifferentKeysErrorTest.klass:147:23[m
+[36mFile:      [mForeignKeyMatchingDifferentKeysErrorTest.klass[m
+[36mLine:      [m147[m
+[36mCharacter: [m23
+═════════════════════════════════════════════════════════════════════════════════════════════
