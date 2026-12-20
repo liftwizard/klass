@@ -396,6 +396,7 @@ class StackOverflowApplicationTest
 
 		this.assertVotes(client, "upVotes", "get_up_votes");
 		this.assertVotes(client, "downVotes", "get_down_votes");
+		this.assertVotes(client, "upOrDownVotes", "get_up_or_down_votes");
 	}
 
 	private void assertVotes(@Nonnull Client client, String direction, String testName)

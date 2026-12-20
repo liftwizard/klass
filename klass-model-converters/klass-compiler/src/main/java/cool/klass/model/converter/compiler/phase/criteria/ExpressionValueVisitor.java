@@ -44,6 +44,7 @@ import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContex
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
+import cool.klass.model.meta.grammar.KlassParser.LiteralListElementContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
@@ -95,12 +96,22 @@ public class ExpressionValueVisitor
 			this.expressionValueOwner
 		);
 
-		ImmutableList<AbstractAntlrLiteralValue> literals = ListAdapter.adapt(ctx.literal())
-			.collectWith(this::getAntlrLiteralValue, literalListValue)
+		ImmutableList<AbstractAntlrLiteralValue> literals = ListAdapter.adapt(ctx.literalListElement())
+			.collectWith(this::getAntlrLiteralListElement, literalListValue)
 			.toImmutable();
 		literalListValue.setLiterals(literals);
 
 		return literalListValue;
+	}
+
+	private AbstractAntlrLiteralValue getAntlrLiteralListElement(
+		@Nonnull LiteralListElementContext ctx,
+		@Nonnull IAntlrElement expressionValueOwner
+	)
+	{
+		return ctx.typeMemberReferencePath() == null ?
+			this.getAntlrLiteralValue(ctx.literal(), expressionValueOwner) :
+			this.getAntlrEnumerationLiteralValue(ctx.typeMemberReferencePath(), expressionValueOwner);
 	}
 
 	private AbstractAntlrLiteralValue getAntlrLiteralValue(
@@ -177,14 +188,7 @@ public class ExpressionValueVisitor
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
 		if (domainModel.isEnumerationLiteral(ctx))
 		{
-			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
-			return new AntlrEnumerationLiteralValue(
-				ctx,
-				Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-				enumeration,
-				enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
-				this.expressionValueOwner
-			);
+			return this.getAntlrEnumerationLiteralValue(ctx, this.expressionValueOwner);
 		}
 
 		AntlrClass klass = domainModel.getClassByName(className);
@@ -203,6 +207,24 @@ public class ExpressionValueVisitor
 			associationEnds.toImmutable(),
 			dataTypeProperty,
 			this.expressionValueOwner
+		);
+	}
+
+	@Nonnull
+	private AntlrEnumerationLiteralValue getAntlrEnumerationLiteralValue(
+		@Nonnull TypeMemberReferencePathContext ctx,
+		@Nonnull IAntlrElement expressionValueOwner
+	)
+	{
+		AntlrEnumeration enumeration = this.compilerState
+			.getDomainModel()
+			.getEnumerationByName(ctx.classReference().identifier().getText());
+		return new AntlrEnumerationLiteralValue(
+			ctx,
+			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
+			enumeration,
+			enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
+			expressionValueOwner
 		);
 	}
 

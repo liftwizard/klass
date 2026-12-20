@@ -157,7 +157,7 @@ public class DomainModelReferencesExpressionValueVisitor
 	@Override
 	public void visitLiteralList(@Nonnull LiteralListValue literalListValue)
 	{
-		// Deliberately empty
+		literalListValue.getLiteralValues().each((literalValue) -> literalValue.visit(this));
 	}
 
 	@Override

@@ -177,7 +177,8 @@ public class OperationExpressionValueVisitor
 
 	private String getSetFactory(Type type)
 	{
-		if (type == PrimitiveType.STRING)
+		// The attribute of an enumeration property holds strings, and its 'in' takes a java.util.Set
+		if (type == PrimitiveType.STRING || type instanceof Enumeration)
 		{
 			return "UnifiedSet.newSetWith";
 		}

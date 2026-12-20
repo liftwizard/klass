@@ -86,6 +86,7 @@ import cool.klass.model.meta.grammar.KlassParser.InvalidParameterDeclarationCont
 import cool.klass.model.meta.grammar.KlassParser.KeywordValidAsIdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
+import cool.klass.model.meta.grammar.KlassParser.LiteralListElementContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxValidationContext;
@@ -1661,6 +1662,20 @@ public class DelegatingKlassListener
 	public void exitLiteralList(LiteralListContext ctx)
 	{
 		this.getDelegate().exitLiteralList(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterLiteralListElement(LiteralListElementContext ctx)
+	{
+		this.getDelegate().enterLiteralListElement(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitLiteralListElement(LiteralListElementContext ctx)
+	{
+		this.getDelegate().exitLiteralListElement(ctx);
 	}
 
 	@Override

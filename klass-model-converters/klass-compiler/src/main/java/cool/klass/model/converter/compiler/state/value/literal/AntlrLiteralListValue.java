@@ -89,10 +89,11 @@ public class AntlrLiteralListValue
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.getPossibleTypes().isEmpty())
-		{
-			// TODO: Cover this with a test
+		this.literals.forEachWith(AbstractAntlrLiteralValue::reportErrors, compilerAnnotationHolder);
 
+		boolean allLiteralsHaveTypes = this.literals.noneSatisfy((literal) -> literal.getPossibleTypes().isEmpty());
+		if (allLiteralsHaveTypes && this.getPossibleTypes().isEmpty())
+		{
 			compilerAnnotationHolder.add("ERR_LIT_LST", "Literal list with heterogeneous values.", this);
 		}
 	}
