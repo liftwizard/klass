@@ -169,9 +169,9 @@ public abstract class AntlrProperty
 			.groupBy(AntlrModifier::getKeyword)
 			.forEachKeyMultiValues((keyword, modifiersWithKeyword) ->
 			{
-				ImmutableList<AntlrModifier> duplicates = Lists.immutable.withAll(modifiersWithKeyword);
-				if (duplicates.size() > 1)
+				if (modifiersWithKeyword.size() > 1)
 				{
+					ImmutableList<AntlrModifier> duplicates = Lists.immutable.withAll(modifiersWithKeyword);
 					compilerAnnotationHolder.add(
 						"ERR_DUP_MOD",
 						"Duplicate modifier '%s'.".formatted(keyword),

@@ -152,9 +152,9 @@ public class AntlrServiceGroup
 	{
 		this.urls.groupBy(AntlrUrl::getNormalizedPathSegments).forEachKeyMultiValues((pathSegments, urlsWithPath) ->
 		{
-			ImmutableList<AntlrUrl> duplicates = Lists.immutable.withAll(urlsWithPath);
-			if (duplicates.size() > 1)
+			if (urlsWithPath.size() > 1)
 			{
+				ImmutableList<AntlrUrl> duplicates = Lists.immutable.withAll(urlsWithPath);
 				String message = String.format(
 					"Duplicate URL: '%s' in service group for class '%s'.",
 					duplicates.getFirst().getElementContext().url().getText(),
