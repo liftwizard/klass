@@ -25,6 +25,7 @@ import cool.klass.model.meta.domain.api.value.ParameterReference;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.TypeMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.literal.BooleanLiteralValue;
+import cool.klass.model.meta.domain.api.value.literal.EnumerationLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.FloatingPointLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.IntegerLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.LiteralListValue;
@@ -107,6 +108,15 @@ public class BootstrapIdExpressionValueVisitor
 	public void visitStringLiteral(@Nonnull StringLiteralValue stringLiteralValue)
 	{
 		this.addExpressionValue(stringLiteralValue);
+	}
+
+	// TODO: Support enumeration literals
+	@Override
+	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
+	{
+		throw new UnsupportedOperationException(
+			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
+		);
 	}
 
 	@Override
