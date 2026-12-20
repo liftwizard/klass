@@ -499,7 +499,8 @@ public class RequiredPropertiesValidator
 	{
 		for (AssociationEnd associationEnd : this.klass.getAssociationEnds())
 		{
-			this.handleAssociationEnd(associationEnd);
+			var contextNode = new ContextNode(associationEnd);
+			this.contextStack.runWithContext(contextNode, () -> this.handleAssociationEnd(associationEnd));
 		}
 	}
 
@@ -529,14 +530,10 @@ public class RequiredPropertiesValidator
 
 	public void handleToOne(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)
 	{
-		var contextNode = new ContextNode(associationEnd);
-		this.contextStack.runWithContext(contextNode, () ->
+		if (jsonNode instanceof ObjectNode objectNode)
 		{
-			if (jsonNode instanceof ObjectNode objectNode)
-			{
-				this.handleOwnedAssociationEnd(associationEnd, objectNode);
-			}
-		});
+			this.handleOwnedAssociationEnd(associationEnd, objectNode);
+		}
 	}
 
 	public void handleToMany(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)
@@ -557,9 +554,8 @@ public class RequiredPropertiesValidator
 
 		for (var index = 0; index < jsonNode.size(); index++)
 		{
-			var contextNode = new ContextNode(associationEnd, index);
 			int finalIndex = index;
-			this.contextStack.runWithContext(contextNode, () ->
+			this.contextStack.runWithIndex(finalIndex, () ->
 			{
 				if (!idsAreGenerated)
 				{
@@ -680,15 +676,12 @@ public class RequiredPropertiesValidator
 			associationEnd.getMultiplicity().getPrettyName(),
 			jsonNode.getNodeType().toString().toLowerCase(Locale.ROOT)
 		);
-		this.contextStack.runWithContext(new ContextNode(associationEnd), () ->
+		switch (severity)
 		{
-			switch (severity)
-			{
-				case ERROR -> this.addError(annotation);
-				case WARNING -> this.contextStack.addWarning(annotation);
-				default -> throw new AssertionError("Unexpected value: " + severity);
-			}
-		});
+			case ERROR -> this.addError(annotation);
+			case WARNING -> this.contextStack.addWarning(annotation);
+			default -> throw new AssertionError("Unexpected value: " + severity);
+		}
 	}
 
 	private boolean isKeyReferenceOfToManyChild(@Nonnull AssociationEnd associationEnd)
@@ -734,14 +727,10 @@ public class RequiredPropertiesValidator
 			this.contextStack.addWarning(warning);
 		}
 
-		var contextNode = new ContextNode(associationEnd);
-		this.contextStack.runWithContext(contextNode, () ->
+		if (jsonNode instanceof ObjectNode objectNode)
 		{
-			if (jsonNode instanceof ObjectNode objectNode)
-			{
-				this.handlePlainAssociationEnd(associationEnd, objectNode);
-			}
-		});
+			this.handlePlainAssociationEnd(associationEnd, objectNode);
+		}
 	}
 
 	protected void handleToManyOutsideComposite(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
@@ -785,8 +774,7 @@ public class RequiredPropertiesValidator
 		for (var index = 0; index < jsonNode.size(); index++)
 		{
 			int finalIndex = index;
-			var contextNode = new ContextNode(associationEnd, finalIndex);
-			this.contextStack.runWithContext(contextNode, () ->
+			this.contextStack.runWithIndex(finalIndex, () ->
 			{
 				this.handleDuplicateSiblingKey(associationEnd, siblingKeys.get(finalIndex), siblingKeyCounts);
 
@@ -877,14 +865,10 @@ public class RequiredPropertiesValidator
 				return;
 			}
 
-			var contextNode = new ContextNode(associationEnd);
-			this.contextStack.runWithContext(contextNode, () ->
+			if (jsonNode instanceof ObjectNode objectNode)
 			{
-				if (jsonNode instanceof ObjectNode objectNode)
-				{
-					this.handlePlainAssociationEnd(associationEnd, objectNode);
-				}
-			});
+				this.handlePlainAssociationEnd(associationEnd, objectNode);
+			}
 		}
 		else if (this.operationMode == OperationMode.REPLACE || this.operationMode == OperationMode.PATCH)
 		{
