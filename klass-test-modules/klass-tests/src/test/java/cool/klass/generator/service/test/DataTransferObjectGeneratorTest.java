@@ -47,7 +47,22 @@ class DataTransferObjectGeneratorTest
 	@Test
 	void stackOverflow()
 	{
-		String sourceCodeText = FileSlurper.slurp("/com/stackoverflow/stackoverflow.klass", this.getClass());
+		this.assertClassSourceCode("/com/stackoverflow/stackoverflow.klass", "Question", ".java");
+	}
+
+	@Test
+	void privateMembers()
+	{
+		this.assertClassSourceCode(
+			this.getClass().getSimpleName() + ".privateMembers.klass",
+			"PrivateMemberOwner",
+			".privateMembers.java"
+		);
+	}
+
+	private void assertClassSourceCode(String sourceName, String className, String expectedSuffix)
+	{
+		String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
 
 		CompilationUnit compilationUnit = CompilationUnit.createFromText(
 			0,
@@ -76,10 +91,13 @@ class DataTransferObjectGeneratorTest
 
 			var dataTransferObjectsGenerator = new DataTransferObjectsGenerator(domainModel);
 
-			Klass klass = domainModel.getClassByName("Question");
+			Klass klass = domainModel.getClassByName(className);
 			String klassSourceCode = dataTransferObjectsGenerator.getClassSourceCode(klass);
 
-			this.fileMatchExtension.assertFileContents(this.getClass().getSimpleName() + ".java", klassSourceCode);
+			this.fileMatchExtension.assertFileContents(
+				this.getClass().getSimpleName() + expectedSuffix,
+				klassSourceCode
+			);
 		}
 	}
 }
