@@ -3,7 +3,7 @@
 	{
 		"enumerations": [
 			{
-				"name": "PrimitiveType"
+				"name": "AssociationEndDirection"
 			},
 			{
 				"name": "Multiplicity"
@@ -12,16 +12,16 @@
 				"name": "Operator"
 			},
 			{
-				"name": "AssociationEndDirection"
-			},
-			{
 				"name": "OrderByDirection"
 			},
 			{
-				"name": "UrlParameterType"
+				"name": "PrimitiveType"
 			},
 			{
 				"name": "ServiceMultiplicity"
+			},
+			{
+				"name": "UrlParameterType"
 			},
 			{
 				"name": "Verb"

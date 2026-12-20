@@ -3,16 +3,16 @@
 	{
 		"byFinder": [
 			{
-				"name": "Verb"
+				"name": "Multiplicity"
 			},
 			{
 				"name": "Operator"
 			},
 			{
-				"name": "Multiplicity"
+				"name": "PrimitiveType"
 			},
 			{
-				"name": "PrimitiveType"
+				"name": "Verb"
 			}
 		],
 		"byFinderDescending": [
@@ -31,16 +31,16 @@
 		],
 		"byOperation": [
 			{
-				"name": "Verb"
+				"name": "Multiplicity"
 			},
 			{
 				"name": "Operator"
 			},
 			{
-				"name": "Multiplicity"
+				"name": "PrimitiveType"
 			},
 			{
-				"name": "PrimitiveType"
+				"name": "Verb"
 			}
 		]
 	}
