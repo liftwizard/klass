@@ -35,6 +35,7 @@ import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMap;
@@ -318,50 +319,43 @@ public class IncomingCreateDataModelValidator
 
 		try
 		{
-			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
-				childJsonNode,
-				associationEnd,
-				parentJsonNode
-			);
-			if (keys.contains(null))
+			this.getKeysFromJsonNode(childJsonNode, associationEnd, parentJsonNode).ifPresent((keys) ->
 			{
-				return;
-			}
-
-			Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(associationEnd, keys);
-			if (childPersistentInstanceWithKey == null)
-			{
-				String error = String.format(
-					"Error at %s. Could not find existing persistent instance for association end '%s' with key %s.",
-					this.getContextString(),
-					associationEnd,
-					keys.toList()
-				);
-
-				this.errors.add(error);
-			}
-			else
-			{
-				// validate that present properties match, if they are temporal, version, created on, created by
-				if (!(childJsonNode instanceof ObjectNode childObjectNode))
+				Object childPersistentInstanceWithKey = this.findExistingChildPersistentInstance(associationEnd, keys);
+				if (childPersistentInstanceWithKey == null)
 				{
-					throw new AssertionError(this.getJsonTypeError("object", childJsonNode));
+					String error = String.format(
+						"Error at %s. Could not find existing persistent instance for association end '%s' with key %s.",
+						this.getContextString(),
+						associationEnd,
+						keys.toList()
+					);
+
+					this.errors.add(error);
 				}
-				// TODO: Add isInProject == false
-				var validator = new IncomingCreateDataModelValidator(
-					this.dataStore,
-					this.userKlass,
-					associationEnd.getType(),
-					this.mutationContext,
-					childObjectNode,
-					this.errors,
-					this.warnings,
-					this.contextStack,
-					Optional.of(associationEnd),
-					false
-				);
-				validator.validate();
-			}
+				else
+				{
+					// validate that present properties match, if they are temporal, version, created on, created by
+					if (!(childJsonNode instanceof ObjectNode childObjectNode))
+					{
+						throw new AssertionError(this.getJsonTypeError("object", childJsonNode));
+					}
+					// TODO: Add isInProject == false
+					var validator = new IncomingCreateDataModelValidator(
+						this.dataStore,
+						this.userKlass,
+						associationEnd.getType(),
+						this.mutationContext,
+						childObjectNode,
+						this.errors,
+						this.warnings,
+						this.contextStack,
+						Optional.of(associationEnd),
+						false
+					);
+					validator.validate();
+				}
+			});
 		}
 		finally
 		{
@@ -515,7 +509,7 @@ public class IncomingCreateDataModelValidator
 
 	// endregion
 
-	private MapIterable<DataTypeProperty, Object> getKeysFromJsonNode(
+	private Optional<MapIterable<DataTypeProperty, Object>> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull ObjectNode parentJsonNode
@@ -523,15 +517,19 @@ public class IncomingCreateDataModelValidator
 	{
 		MutableMap<DataTypeProperty, Object> result = MapAdapter.adapt(new LinkedHashMap<>());
 
-		Klass type = associationEnd.getType();
-		for (DataTypeProperty keyProperty : type.getKeyProperties())
+		ImmutableList<DataTypeProperty> keyProperties = associationEnd.getType().getKeyProperties();
+		for (DataTypeProperty keyProperty : keyProperties)
 		{
-			result.put(keyProperty, this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode));
+			this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode).ifPresent((key) ->
+				result.put(keyProperty, key)
+			);
 		}
-		return result.toImmutable();
+		return Optional.<MapIterable<DataTypeProperty, Object>>of(result.toImmutable()).filter(
+			(keys) -> keys.size() == keyProperties.size()
+		);
 	}
 
-	private Object getKeyFromJsonNode(
+	private Optional<Object> getKeyFromJsonNode(
 		@Nonnull DataTypeProperty keyProperty,
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
@@ -548,16 +546,18 @@ public class IncomingCreateDataModelValidator
 		if (oppositeForeignKey != null)
 		{
 			// The key is a foreign key back to the instance being validated, so its value comes from the url or the parent json
-			return this.mutationContext.getPropertyDataFromUrl().getIfAbsent(oppositeForeignKey, () ->
-				JsonKeyReader.readKey(oppositeForeignKey, parentJsonNode).orElseGet(() ->
+			return Optional.ofNullable(this.mutationContext.getPropertyDataFromUrl().get(oppositeForeignKey))
+				.or(() -> JsonKeyReader.readKey(oppositeForeignKey, parentJsonNode))
+				.or(() ->
 				{
 					this.reportMissingKey(oppositeForeignKey);
-					return null;
-				})
-			);
+					return Optional.empty();
+				});
 		}
 
-		return JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() -> this.getMissingKeyAssertion(keyProperty));
+		return Optional.of(
+			JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() -> this.getMissingKeyAssertion(keyProperty))
+		);
 	}
 
 	private void reportMissingKey(@Nonnull DataTypeProperty keyProperty)
