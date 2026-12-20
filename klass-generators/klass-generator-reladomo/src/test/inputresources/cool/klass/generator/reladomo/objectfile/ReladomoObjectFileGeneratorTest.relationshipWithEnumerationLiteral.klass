@@ -1,0 +1,36 @@
+package cool.klass.generator.reladomo.objectfile
+
+enumeration PollVoteDirection
+{
+    UP("up"),
+    DOWN,
+}
+
+class Poll
+{
+    id: Long key;
+    title: String;
+}
+
+class PollVote
+{
+    pollId: Long key;
+    voterId: String key;
+    direction: PollVoteDirection;
+}
+
+association PollHasUpVotes
+{
+    upVotedPoll: Poll[1..1];
+    upVotes: PollVote[0..*];
+
+    relationship this.id == PollVote.pollId && PollVote.direction == PollVoteDirection.UP
+}
+
+association PollHasDownVotes
+{
+    downVotedPoll: Poll[1..1];
+    downVotes: PollVote[0..*];
+
+    relationship this.id == PollVote.pollId && PollVoteDirection.DOWN == PollVote.direction
+}

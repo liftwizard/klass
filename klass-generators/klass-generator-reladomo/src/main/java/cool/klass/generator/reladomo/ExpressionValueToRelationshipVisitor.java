@@ -112,13 +112,12 @@ class ExpressionValueToRelationshipVisitor
 		this.stringBuilder.append('"').append(stringLiteralValue.getValue()).append('"');
 	}
 
-	// TODO: Support enumeration literals
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
-		);
+		// The column holds the literal's pretty name
+		String prettyName = enumerationLiteralValue.getEnumerationLiteral().getPrettyName();
+		this.stringBuilder.append('"').append(prettyName).append('"');
 	}
 
 	@Override
