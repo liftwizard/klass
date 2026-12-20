@@ -718,7 +718,21 @@ public abstract class PersistentSynchronizer
 			return Objects.requireNonNull(result);
 		}
 
-		return JsonKeyReader.readKey(keyProperty, jsonNode).orElse(null);
+		return JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() ->
+		{
+			String error = String.format(
+				"Expected value for key property '%s.%s: %s%s' of association end '%s' but value was null. %s, %s and %s must run first, and their errors must stop the request.",
+				keyProperty.getOwningClassifier().getName(),
+				keyProperty.getName(),
+				keyProperty.getType(),
+				keyProperty.isOptional() ? "?" : "",
+				associationEnd,
+				RequiredPropertiesValidator.class.getCanonicalName(),
+				IncomingCreateDataModelValidator.class.getCanonicalName(),
+				IncomingUpdateDataModelValidator.class.getCanonicalName()
+			);
+			return new AssertionError(error);
+		});
 	}
 
 	@Nonnull
