@@ -66,7 +66,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PersistentWriterValidatorTest
 {
@@ -606,6 +605,10 @@ class PersistentWriterValidatorTest
 			this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
 			"validate_with_parent"
 		);
+		this.validate(
+			this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+			"validate_parents_that_disagree"
+		);
 	}
 
 	@Test
@@ -736,16 +739,11 @@ class PersistentWriterValidatorTest
 			"VersionedOwnedSourceProjection"
 		);
 
-		// TODO: Read the key 'parentKey' from the reference 'parent', though the end 'positivelyScoredParent' shares it
-		assertThatThrownBy(() ->
-			this.create(
-				this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
-				"create_with_parent",
-				"SharedKeyForeignKeyChildWriterProjection"
-			)
-		)
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage("Expected non-null key for property: parentKey: String key");
+		this.create(
+			this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+			"create_with_parent",
+			"SharedKeyForeignKeyChildWriterProjection"
+		);
 	}
 
 	@Nonnull

@@ -1,0 +1,3 @@
+[
+	"Error at SharedKeyForeignKeyChild.parentKey. Expected association ends 'parent', 'positivelyScoredParent' to reference the same object, since they share foreign key 'SharedKeyForeignKeyChild.parentKey: String', but their keys were 'parent 1', 'other parent'."
+]

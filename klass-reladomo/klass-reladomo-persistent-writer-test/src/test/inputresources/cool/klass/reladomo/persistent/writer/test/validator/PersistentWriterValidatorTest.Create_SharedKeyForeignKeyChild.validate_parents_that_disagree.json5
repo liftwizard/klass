@@ -1,0 +1,12 @@
+{
+	name: "child 1",
+	score: 1,
+	parent:
+	{
+		key: "parent 1",
+	},
+	positivelyScoredParent:
+	{
+		key: "other parent",
+	},
+}
