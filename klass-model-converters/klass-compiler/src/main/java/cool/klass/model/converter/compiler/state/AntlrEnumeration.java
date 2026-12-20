@@ -163,15 +163,20 @@ public class AntlrEnumeration
 
 	public void logDuplicateLiteralNames(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		MutableBag<String> duplicateNames = this.enumerationLiteral
-			.collect(AntlrNamedElement::getName)
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1);
-
-		this.enumerationLiteral
-			.asLazy()
-			.select((enumerationLiteral) -> duplicateNames.contains(enumerationLiteral.getName()))
-			.forEachWith(AntlrEnumerationLiteral::reportDuplicateName, compilerAnnotationHolder);
+		this.enumerationLiteral.groupBy(AntlrNamedElement::getName).forEachKeyMultiValues((name, literalsWithName) ->
+		{
+			if (literalsWithName.size() > 1)
+			{
+				ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literalsWithName);
+				compilerAnnotationHolder.add(
+					"ERR_DUP_ENM",
+					"Duplicate enumeration literal: '%s'.".formatted(name),
+					duplicates.getFirst(),
+					duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+					duplicates.collect(AntlrNamedElement::getNameContext)
+				);
+			}
+		});
 	}
 
 	public void logDuplicatePrettyNames(CompilerAnnotationHolder compilerAnnotationHolder)
