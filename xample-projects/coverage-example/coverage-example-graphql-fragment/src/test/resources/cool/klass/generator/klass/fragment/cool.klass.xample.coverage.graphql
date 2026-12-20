@@ -732,6 +732,26 @@ fragment SharedNaturalForeignKeyTwoSelfFragment on SharedNaturalForeignKeyTwoSel
 	}
 }
 
+fragment SharedKeyForeignKeyParentFragment on SharedKeyForeignKeyParent
+{
+	key
+	value
+	children
+	{
+		name
+	}
+	positiveChildren
+	{
+		name
+	}
+}
+
+fragment SharedKeyForeignKeyChildFragment on SharedKeyForeignKeyChild
+{
+	name
+	score
+}
+
 fragment ClassOwningClassWithDerivedPropertyFragment on ClassOwningClassWithDerivedProperty
 {
 	key
