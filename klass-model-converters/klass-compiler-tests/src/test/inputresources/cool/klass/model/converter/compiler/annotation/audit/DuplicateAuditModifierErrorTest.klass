@@ -16,8 +16,6 @@ class DummyClass systemTemporal versioned audited
     createdById    : String createdBy maximumLength(256);
     createdOn      : Instant createdOn;
     lastUpdatedById: String lastUpdatedBy maximumLength(256);
-    from           : TemporalInstant? from;
-    to             : TemporalInstant? to;
 }
 
 class DummyClass2 systemTemporal versioned audited
@@ -37,22 +35,6 @@ association CreatedBy
 association LastUpdatedBy
 {
     dummyClassesLastUpdatedBy: DummyClass[0..*];
-    lastUpdatedBy: User[1..1] createdBy lastUpdatedBy;
-
-    relationship this.lastUpdatedById == User.id
-}
-
-association VersionCreatedBy
-{
-    dummyVersionClassesCreatedBy: DummyClassVersion[0..*];
-    createdBy: User[1..1] createdBy lastUpdatedBy;
-
-    relationship this.createdById == User.id
-}
-
-association VersionLastUpdatedBy
-{
-    dummyVersionClassesLastUpdatedBy: DummyClassVersion[0..*];
     lastUpdatedBy: User[1..1] createdBy lastUpdatedBy;
 
     relationship this.lastUpdatedById == User.id

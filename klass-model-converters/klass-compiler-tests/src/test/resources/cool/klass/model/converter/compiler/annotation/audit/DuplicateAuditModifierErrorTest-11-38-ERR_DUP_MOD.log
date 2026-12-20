@@ -8,7 +8,7 @@ At (DuplicateAuditModifierErrorTest.klass:11:39)
 [39m 9║ [36m{
 [39m11║     [39msystem         [36m: [35mTemporalRange[36m?   [32msystem [32msystem [32mprivate[36m;
 [39m  ║ [31m                                      ^^^^^^ ^^^^^^
-[39m21║ [36m}
+[39m19║ [36m}
 [m
 [36mLocation:  [mDuplicateAuditModifierErrorTest.klass:11:39[m
 [36mFile:      [mDuplicateAuditModifierErrorTest.klass[m
