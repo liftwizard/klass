@@ -63,7 +63,7 @@ public class AntlrTypeMemberReferencePath
 		{
 			throw new IllegalStateException();
 		}
-		ImmutableList<AssociationEndBuilder> associationEndBuilders = this.associationEnd.collect(
+		ImmutableList<AssociationEndBuilder> associationEndBuilders = this.associationEnds.collect(
 			AntlrAssociationEnd::getElementBuilder
 		);
 

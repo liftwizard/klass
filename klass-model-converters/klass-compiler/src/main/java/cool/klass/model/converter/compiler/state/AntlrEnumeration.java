@@ -70,7 +70,7 @@ public class AntlrEnumeration
 	};
 	// </editor-fold>
 
-	private final MutableList<AntlrEnumerationLiteral> enumerationLiteral = Lists.mutable.empty();
+	private final MutableList<AntlrEnumerationLiteral> enumerationLiterals = Lists.mutable.empty();
 	private final MutableOrderedMap<String, AntlrEnumerationLiteral> enumerationLiteralsByName =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
@@ -88,12 +88,12 @@ public class AntlrEnumeration
 
 	public int getNumLiterals()
 	{
-		return this.enumerationLiteral.size();
+		return this.enumerationLiterals.size();
 	}
 
 	public void enterEnumerationLiteral(@Nonnull AntlrEnumerationLiteral enumerationLiteral)
 	{
-		this.enumerationLiteral.add(enumerationLiteral);
+		this.enumerationLiterals.add(enumerationLiteral);
 		this.enumerationLiteralsByName.compute(enumerationLiteral.getName(), (name, builder) ->
 			builder == null ? enumerationLiteral : AntlrEnumerationLiteral.AMBIGUOUS
 		);
@@ -115,7 +115,7 @@ public class AntlrEnumeration
 			this.getPackageName()
 		);
 
-		ImmutableList<EnumerationLiteralBuilder> enumerationLiteralBuilders = this.enumerationLiteral
+		ImmutableList<EnumerationLiteralBuilder> enumerationLiteralBuilders = this.enumerationLiterals
 			.collect(AntlrEnumerationLiteral::build)
 			.toImmutable();
 
@@ -148,7 +148,7 @@ public class AntlrEnumeration
 	public void reportNameErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		super.reportNameErrors(compilerAnnotationHolder);
-		this.enumerationLiteral.forEachWith(AntlrEnumerationLiteral::reportNameErrors, compilerAnnotationHolder);
+		this.enumerationLiterals.forEachWith(AntlrEnumerationLiteral::reportNameErrors, compilerAnnotationHolder);
 	}
 
 	@Override
@@ -162,7 +162,7 @@ public class AntlrEnumeration
 
 	public void logDuplicateLiteralNames(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.enumerationLiteral.groupBy(AntlrNamedElement::getName).forEachKeyMultiValues((name, literalsWithName) ->
+		this.enumerationLiterals.groupBy(AntlrNamedElement::getName).forEachKeyMultiValues((name, literalsWithName) ->
 		{
 			if (literalsWithName.size() > 1)
 			{
@@ -180,7 +180,7 @@ public class AntlrEnumeration
 
 	public void logDuplicatePrettyNames(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.enumerationLiteral
+		this.enumerationLiterals
 			.groupByEach((each) -> each.getPrettyName().stream().toList())
 			.forEachKeyMultiValues((prettyName, literalsWithPrettyName) ->
 			{
