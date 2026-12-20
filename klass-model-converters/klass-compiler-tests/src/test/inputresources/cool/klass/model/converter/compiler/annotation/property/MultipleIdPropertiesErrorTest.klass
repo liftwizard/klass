@@ -5,3 +5,16 @@ class ExampleClass
     id1: Long id;
     id2: Long id;
 }
+
+class ExampleVersion systemTemporal
+{
+    id: Long key;
+    number1: Integer version;
+    number2: Integer version;
+}
+
+user User
+{
+    userId1: String key userId maximumLength(256);
+    userId2: String key userId maximumLength(256);
+}
