@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrParameterReference;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrBooleanLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrEnumerationLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrFloatingPointLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrIntegerLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrLiteralListValue;
@@ -89,6 +90,11 @@ public class ReferencedPropertiesExpressionValueVisitor
 
 	@Override
 	public void visitStringLiteral(@Nonnull AntlrStringLiteralValue stringLiteralValue)
+	{
+	}
+
+	@Override
+	public void visitEnumerationLiteral(@Nonnull AntlrEnumerationLiteralValue enumerationLiteralValue)
 	{
 	}
 

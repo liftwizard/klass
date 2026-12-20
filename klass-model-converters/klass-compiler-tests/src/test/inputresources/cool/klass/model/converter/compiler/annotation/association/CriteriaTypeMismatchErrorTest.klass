@@ -236,3 +236,44 @@ association LiteralFirstOwnerHasInequalities
 
     relationship this.id == LiteralFirstInequalityOK.ownerId && 0 < LiteralFirstInequalityOK.quantity
 }
+
+enumeration VoteDirection
+{
+    UP("up"),
+    DOWN("down"),
+}
+
+enumeration Mood
+{
+    HAPPY("happy"),
+    SAD("sad"),
+}
+
+class Post
+{
+    id: Long key;
+}
+
+class PostVote
+{
+    postId: Long key;
+    voterId: Long key;
+    direction: VoteDirection;
+    comment: String;
+}
+
+association PostHasVotesWithLiteralOfAnotherEnumeration
+{
+    moodPost: Post[0..1];
+    moodVotes: PostVote[0..*];
+
+    relationship this.id == PostVote.postId && PostVote.direction == Mood.HAPPY
+}
+
+association PostHasVotesWithLiteralForString
+{
+    commentPost: Post[0..1];
+    commentVotes: PostVote[0..*];
+
+    relationship this.id == PostVote.postId && PostVote.comment == VoteDirection.UP
+}

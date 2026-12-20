@@ -25,6 +25,8 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrDomainModel;
+import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -33,6 +35,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrParameterReference;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.literal.AbstractAntlrLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrEnumerationLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrLiteralListValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrUserLiteral;
 import cool.klass.model.meta.grammar.KlassBaseVisitor;
@@ -168,11 +171,23 @@ public class ExpressionValueVisitor
 
 	@Nonnull
 	@Override
-	public AntlrTypeMemberReferencePath visitTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
+	public AntlrExpressionValue visitTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
 		String className = ctx.classReference().identifier().getText();
-		AntlrClass klass = this.compilerState.getDomainModel().getClassByName(className);
+		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
+		if (domainModel.isEnumerationLiteral(ctx))
+		{
+			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
+			return new AntlrEnumerationLiteralValue(
+				ctx,
+				Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
+				enumeration,
+				enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
+				this.expressionValueOwner
+			);
+		}
 
+		AntlrClass klass = domainModel.getClassByName(className);
 		MutableList<AntlrAssociationEnd> associationEnds = Lists.mutable.empty();
 		AntlrDataTypeProperty<?> dataTypeProperty = ExpressionValueVisitor.resolveMemberReference(
 			klass,

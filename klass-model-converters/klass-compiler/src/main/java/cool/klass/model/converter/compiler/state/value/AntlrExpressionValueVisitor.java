@@ -19,6 +19,7 @@ package cool.klass.model.converter.compiler.state.value;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.state.value.literal.AntlrBooleanLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrEnumerationLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrFloatingPointLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrIntegerLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrLiteralListValue;
@@ -41,6 +42,8 @@ public interface AntlrExpressionValueVisitor
 	void visitFloatingPointLiteral(@Nonnull AntlrFloatingPointLiteralValue floatingPointLiteral);
 
 	void visitStringLiteral(@Nonnull AntlrStringLiteralValue stringLiteralValue);
+
+	void visitEnumerationLiteral(@Nonnull AntlrEnumerationLiteralValue enumerationLiteralValue);
 
 	void visitLiteralList(@Nonnull AntlrLiteralListValue literalListValue);
 
