@@ -1,0 +1,3 @@
+[
+	"Error at PrivatePropertyOwner.privateValue. Didn't expect to receive value for private property 'PrivatePropertyOwner.privateValue: String?' but value was string: \"private value 1\"."
+]

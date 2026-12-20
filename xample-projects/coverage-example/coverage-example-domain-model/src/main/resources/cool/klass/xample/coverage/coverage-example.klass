@@ -1416,6 +1416,14 @@ service CompositeKeyReferenceSourceResource on CompositeKeyReferenceSource
         }
 }
 
+// A private property that is not a key, a foreign key or an audit property, which a request body can never carry.
+class PrivatePropertyOwner
+{
+    key: String key;
+    privateValue: String? private;
+    value: String;
+}
+
 class FinalReferenceKeyCategory
 {
     key: String key;

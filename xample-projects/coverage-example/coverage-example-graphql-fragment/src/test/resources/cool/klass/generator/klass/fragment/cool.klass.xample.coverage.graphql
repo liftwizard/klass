@@ -491,6 +491,12 @@ fragment CompositeKeyReferenceMappingFragment on CompositeKeyReferenceMapping
 	systemTo
 }
 
+fragment PrivatePropertyOwnerFragment on PrivatePropertyOwner
+{
+	key
+	value
+}
+
 fragment FinalReferenceKeyCategoryFragment on FinalReferenceKeyCategory
 {
 	key
