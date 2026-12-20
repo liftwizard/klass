@@ -69,15 +69,9 @@ class KlassCompilerTest
 	private void assertNoCompilerErrors(@Nonnull String sourceCodeName)
 	{
 		String sourceCodeText = FileSlurper.slurp(sourceCodeName, this.getClass());
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
-			0,
-			Optional.empty(),
-			sourceCodeName,
-			sourceCodeText
-		);
+		ParseResult parseResult = CompilationUnit.createFromText(0, Optional.empty(), sourceCodeName, sourceCodeText);
 		AnsiColorScheme colorScheme = ColorSchemeProvider.getByName("dark");
-		var compiler = new KlassCompiler(compilationUnit);
-		CompilationResult compilationResult = compiler.compile();
+		CompilationResult compilationResult = parseResult.compile();
 		ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult
 			.compilerAnnotations()
 			.select(CompilerAnnotation::isError);

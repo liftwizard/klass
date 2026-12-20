@@ -1,3 +1,14 @@
-(AssociationEndSignatureModifierKeyword.klass:6) Unrecognized AssociationEnd modifier: key AssociationEndSignatureModifierKeyword.klass[6:26]
-    id: Long key;
-    other: Other[0..1] key;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Unrecognized AssociationEnd modifier: key[m
+
+At (AssociationEndSignatureModifierKeyword.klass:6:24)
+
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mother[36m: [39mOther[36m[[34m0[36m..[34m1[36m] [32mkey[36m;
+[39m ║ [31m                       ^^^
+[m
+[36mLocation:  [mAssociationEndSignatureModifierKeyword.klass:6:24[m
+[36mFile:      [mAssociationEndSignatureModifierKeyword.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m24
+═════════════════════════════════════════════════════════════════════════════════════════════

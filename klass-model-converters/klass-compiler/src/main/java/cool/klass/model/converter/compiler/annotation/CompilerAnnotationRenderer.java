@@ -177,6 +177,11 @@ public final class CompilerAnnotationRenderer
 	{
 		SnippetSource snippetSource = snippet.snippetSource();
 		MutableSet<Token> contextTokens = CompilerAnnotationRenderer.getContextTokens(snippet);
+		if (contextTokens.isEmpty())
+		{
+			// A syntax error in an empty source file points at the end of the file, which is not a token that can be shown
+			return Lists.immutable.with(new ContextString(snippet.getLine(), "\n", false));
+		}
 
 		MutableSet<Token> underlinedTokens = snippet
 			.offendingContexts()
