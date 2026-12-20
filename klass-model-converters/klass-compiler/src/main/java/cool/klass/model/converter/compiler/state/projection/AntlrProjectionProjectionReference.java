@@ -156,13 +156,6 @@ public class AntlrProjectionProjectionReference
 
 	// <editor-fold desc="Report Compiler Errors">
 	@Override
-	public void reportDuplicateMemberName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format("Duplicate member: '%s'.", this.getName());
-		compilerAnnotationHolder.add("ERR_DUP_PRJ", message, this);
-	}
-
-	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		AntlrClassifier parentClassifier = this.antlrProjectionParent.getClassifier();

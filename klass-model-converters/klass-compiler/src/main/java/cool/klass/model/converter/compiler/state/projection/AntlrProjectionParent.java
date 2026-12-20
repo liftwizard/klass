@@ -27,15 +27,16 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
-import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.api.set.MutableSet;
 
 public abstract class AntlrProjectionParent
@@ -83,7 +84,7 @@ public abstract class AntlrProjectionParent
 		this.children.add(child);
 	}
 
-	protected ImmutableSet<AntlrProjectionChild> getDuplicateMembers()
+	protected MutableListMultimap<String, AntlrProjectionChild> getDuplicateMembers()
 	{
 		MutableSet<AntlrProjectionChild> duplicates = Sets.mutable.empty();
 		MutableListMultimap<String, AntlrProjectionChild> byName = this.children
@@ -111,7 +112,7 @@ public abstract class AntlrProjectionParent
 				}
 			}
 		});
-		return duplicates.toImmutable();
+		return byName.selectKeysValues((name, member) -> duplicates.contains(member));
 	}
 
 	private static boolean areOverlappingClassifiers(AntlrClassifier a, AntlrClassifier b)
@@ -128,14 +129,16 @@ public abstract class AntlrProjectionParent
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableSet<AntlrProjectionChild> duplicateMembers = this.getDuplicateMembers();
-
-		for (AntlrProjectionChild projectionMember : this.children)
+		this.getDuplicateMembers().forEachKeyMultiValues((name, membersWithName) ->
 		{
-			if (duplicateMembers.contains(projectionMember))
-			{
-				projectionMember.reportDuplicateMemberName(compilerAnnotationHolder);
-			}
-		}
+			ImmutableList<AntlrProjectionChild> duplicates = Lists.immutable.withAll(membersWithName);
+			compilerAnnotationHolder.add(
+				"ERR_DUP_PRJ",
+				"Duplicate member: '%s'.".formatted(name),
+				duplicates.getFirst(),
+				duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+				duplicates.collect(AntlrProjectionElement::getNameContext)
+			);
+		});
 	}
 }

@@ -19,4 +19,5 @@ projection BaseProjection on Base
     id: "ID",
     Base.name: "Name",
     Sub.name: "Name",
+    name: "Name",
 }

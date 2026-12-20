@@ -8,7 +8,7 @@ At (ProjectionDuplicateNameOverlapTest.klass:20:5)
 [39m18║ [36m{
 [39m20║     [39mBase[36m.[39mname[36m: [34m"Name"[36m,
 [39m  ║ [31m    ^^^^
-[39m22║ [36m}
+[39m23║ [36m}
 [m
 [36mLocation:  [mProjectionDuplicateNameOverlapTest.klass:20:5[m
 [36mFile:      [mProjectionDuplicateNameOverlapTest.klass[m
