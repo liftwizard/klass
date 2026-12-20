@@ -1,0 +1,14 @@
+package cool.klass.model.converter.compiler.annotation.property
+
+class Score
+{
+    scoreboardId: Long key;
+    name: String key;
+    doubledPoints: Long derived;
+}
+
+association ScoreboardHasScores
+{
+    scoreboard: Scoreboard[1..1];
+    scores: Score[0..*];
+}

@@ -1,0 +1,7 @@
+package cool.klass.model.converter.compiler.annotation.property
+
+class Scoreboard
+{
+    id: Long key;
+    doubledPoints: Long { sum(this.scores.doubledPoints) }
+}
