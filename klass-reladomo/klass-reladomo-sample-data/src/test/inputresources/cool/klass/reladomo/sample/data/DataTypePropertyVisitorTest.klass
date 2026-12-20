@@ -161,3 +161,69 @@ association WalkHasLeash
 
     relationship this.leashTag == Leash.tag
 }
+
+class Vehicle
+    abstract
+{
+    vehicleId: Long key;
+}
+
+class Car
+    extends Vehicle
+{
+    doors: Integer;
+}
+
+class Truck
+    extends Vehicle
+{
+    axles: Integer;
+}
+
+// A Long foreign key that matches an inherited key through an association to a subclass.
+class Delivery
+{
+    deliveryId: Long key;
+    truckId: Long;
+}
+
+association DeliveryHasTruck
+{
+    deliveries: Delivery[0..*];
+    truck: Truck[1..1];
+
+    relationship this.truckId == Truck.vehicleId
+}
+
+class Shape
+    abstract
+{
+    shapeId: Integer key;
+}
+
+class Circle
+    extends Shape
+{
+    radius: Double;
+}
+
+class Square
+    extends Shape
+{
+    side: Double;
+}
+
+// An Integer foreign key that matches an inherited key through an association to a subclass.
+class Stamp
+{
+    stampId: Integer key;
+    squareId: Integer;
+}
+
+association StampHasSquare
+{
+    stamps: Stamp[0..*];
+    square: Square[1..1];
+
+    relationship this.squareId == Square.shapeId
+}

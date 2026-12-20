@@ -1,0 +1,2 @@
+stampId: required '1', optional '2'
+squareId: required '1', optional '2'

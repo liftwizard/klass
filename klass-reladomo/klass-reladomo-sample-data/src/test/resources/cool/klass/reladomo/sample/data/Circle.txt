@@ -1,0 +1,2 @@
+shapeId: required '1', optional '2'
+radius: required '1.0123456789', optional '2.0123456789'

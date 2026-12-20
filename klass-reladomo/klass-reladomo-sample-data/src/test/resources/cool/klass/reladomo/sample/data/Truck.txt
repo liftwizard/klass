@@ -1,0 +1,2 @@
+vehicleId: required '3', optional '4'
+axles: required '1', optional '2'

@@ -1,0 +1,2 @@
+vehicleId: required '1', optional '2'
+doors: required '1', optional '2'
