@@ -1083,3 +1083,39 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : InheritedPropertiesSecondSubclassProjection;
         }
 }
+
+service InheritedKeySubclassSourceResource on InheritedKeySubclassSource
+{
+    /inheritedKeySubclassSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedKeySubclassSourceProjection;
+        }
+    /inheritedKeySubclassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedKeySubclassSourceProjection;
+        }
+}
+
+service InheritedKeySuperAndSubclassSourceResource on InheritedKeySuperAndSubclassSource
+{
+    /inheritedKeySuperAndSubclassSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InheritedKeySuperAndSubclassSourceProjection;
+        }
+    /inheritedKeySuperAndSubclassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedKeySuperAndSubclassSourceProjection;
+        }
+}

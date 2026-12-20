@@ -80,6 +80,16 @@ sourceKey                        , categoryKey                        , value
 "FinalReferenceKeySource key 1 ☝", "FinalReferenceKeyCategory key 1 ☝", "FinalReferenceKeyTarget value 1 ☝"
 "FinalReferenceKeySource key 2 ✌", "FinalReferenceKeyCategory key 2 ✌", "FinalReferenceKeyTarget value 2 ✌"
 
+class cool.klass.xample.coverage.InheritedKeySubclassSource
+key                                 , secondSubclassKey
+"InheritedKeySubclassSource key 1 ☝", "AbstractInheritedProperties key 3 ☝"
+"InheritedKeySubclassSource key 2 ✌", "AbstractInheritedProperties key 4 ✌"
+
+class cool.klass.xample.coverage.InheritedKeySuperAndSubclassSource
+key                                         , targetKey
+"InheritedKeySuperAndSubclassSource key 1 ☝", "AbstractInheritedProperties key 3 ☝"
+"InheritedKeySuperAndSubclassSource key 2 ✌", "AbstractInheritedProperties key 4 ✌"
+
 class cool.klass.xample.coverage.InheritedPropertiesFirstSubclass
 key                                  , firstRequiredString                                       , firstOptionalString
 "AbstractInheritedProperties key 1 ☝", "InheritedPropertiesFirstSubclass firstRequiredString 1 ☝", "InheritedPropertiesFirstSubclass firstOptionalString 1 ☝"
