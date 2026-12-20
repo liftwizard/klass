@@ -39,9 +39,12 @@ import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.tuple.Pair;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 // TODO: Specific subclasses for the specific antlr context types
 public class AntlrParameter
@@ -170,6 +173,16 @@ public class AntlrParameter
 	}
 
 	// </editor-fold>
+
+	@Nonnull
+	public Pair<IAntlrElement, ParserRuleContext> getOffendingType()
+	{
+		ParserRuleContext typeContext =
+			this.getElementContext() instanceof PrimitiveParameterDeclarationContext primitive ?
+				primitive.primitiveType() :
+				((EnumerationParameterDeclarationContext) this.getElementContext()).enumerationReference();
+		return Tuples.pair(this, typeContext);
+	}
 
 	@Nonnull
 	public AntlrType getType()

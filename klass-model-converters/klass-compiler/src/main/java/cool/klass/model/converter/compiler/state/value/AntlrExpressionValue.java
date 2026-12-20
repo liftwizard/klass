@@ -29,8 +29,11 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.meta.domain.value.AbstractExpressionValue.AbstractExpressionValueBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public abstract class AntlrExpressionValue
 	extends AntlrElement
@@ -65,6 +68,15 @@ public abstract class AntlrExpressionValue
 
 	@Nonnull
 	public abstract ImmutableList<AntlrType> getPossibleTypes();
+
+	@Nonnull
+	public abstract String getDescription();
+
+	@Nonnull
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypes()
+	{
+		return Lists.immutable.with(Tuples.pair(this, this.getElementContext()));
+	}
 
 	public void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName)
 	{
