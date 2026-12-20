@@ -22,6 +22,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.TokenSource;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.set.SetIterable;
@@ -46,15 +47,7 @@ public record SnippetSource(
 		}
 		for (CompilationUnit each : graftedCompilationUnits)
 		{
-			boolean graftedIntoRoot = each
-				.getGraftContext()
-				.map((graftContext) -> graftContext.getStop().getTokenSource())
-				.filter((tokenSource) -> tokenSource == rootCompilationUnit.getTokenStream().getTokenSource())
-				.isPresent();
-			if (!graftedIntoRoot)
-			{
-				throw new AssertionError("Expected " + each + " to be grafted into " + rootCompilationUnit);
-			}
+			SnippetSource.getRootGraftContext(each, rootCompilationUnit);
 		}
 		if (
 			annotatedCompilationUnit != rootCompilationUnit &&
@@ -70,6 +63,31 @@ public record SnippetSource(
 	public SnippetSource(@Nonnull CompilationUnit compilationUnit)
 	{
 		this(compilationUnit, compilationUnit, Lists.immutable.empty());
+	}
+
+	/**
+	 * {@return the context of the root compilation unit that the grafted compilation unit is under, which is the parent of its own graft context when that one belongs to another in-place macro}
+	 * @throws AssertionError if the compilation unit is not grafted into the root compilation unit
+	 */
+	@Nonnull
+	private static ParserRuleContext getRootGraftContext(
+		@Nonnull CompilationUnit graftedCompilationUnit,
+		@Nonnull CompilationUnit rootCompilationUnit
+	)
+	{
+		TokenSource rootTokenSource = rootCompilationUnit.getTokenStream().getTokenSource();
+		for (
+			ParserRuleContext each = graftedCompilationUnit.getParserContext().getParent();
+			each != null;
+			each = each.getParent()
+		)
+		{
+			if (each.getStop().getTokenSource() == rootTokenSource)
+			{
+				return each;
+			}
+		}
+		throw new AssertionError("Expected " + graftedCompilationUnit + " to be grafted into " + rootCompilationUnit);
 	}
 
 	/**
@@ -105,7 +123,10 @@ public record SnippetSource(
 		// Insert in reverse, so units inserted at the same place keep the order they were grafted in.
 		for (CompilationUnit graftedCompilationUnit : this.graftedCompilationUnits.asReversed())
 		{
-			ParserRuleContext graftContext = graftedCompilationUnit.getGraftContext().orElseThrow();
+			ParserRuleContext graftContext = SnippetSource.getRootGraftContext(
+				graftedCompilationUnit,
+				this.rootCompilationUnit
+			);
 			if (graftContext.getStart().getLine() == graftContext.getStop().getLine())
 			{
 				Token macroStop = graftedCompilationUnit.getMacroElement().orElseThrow().getElementContext().getStop();
