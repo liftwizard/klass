@@ -22,7 +22,6 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
@@ -91,18 +90,6 @@ public class AntlrStringOperator
 		ImmutableList<AntlrExpressionValue> operands = Lists.immutable
 			.with(this.owningOperatorAntlrCriteria.getSourceValue(), this.owningOperatorAntlrCriteria.getTargetValue())
 			.reject((operand) -> operand.getPossibleTypes().contains(AntlrPrimitiveType.STRING));
-		String message = String.format(
-			"Operator '%s' compares strings, but %s.",
-			this.operatorText,
-			operands
-				.collect((operand) -> operand.getDescription() + " has type " + operand.getPossibleTypes().getFirst())
-				.makeString(" and ")
-		);
-		compilerAnnotationHolder.add(
-			"ERR_OPR_STR",
-			message,
-			operands.flatCollect(AntlrExpressionValue::getOffendingTypes),
-			AnnotationSeverity.ERROR
-		);
+		this.reportIncomparableOperands(compilerAnnotationHolder, "ERR_OPR_STR", "strings", operands);
 	}
 }

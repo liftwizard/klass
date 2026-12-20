@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.meta.domain.operator.EqualityOperatorImpl.EqualityOperatorBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EqualityOperatorContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ListIterable;
 
 public class AntlrEqualityOperator
@@ -79,12 +80,14 @@ public class AntlrEqualityOperator
 			return;
 		}
 
-		String message = AntlrOperator.getIncompatibleTypesMessage(sourceTypes, targetTypes);
-		compilerAnnotationHolder.add(
+		this.reportIncomparableOperands(
+			compilerAnnotationHolder,
 			"ERR_OPR_EQL",
-			message,
-			this,
-			this.owningOperatorAntlrCriteria.getElementContext()
+			"values of the same type",
+			Lists.immutable.with(
+				this.owningOperatorAntlrCriteria.getSourceValue(),
+				this.owningOperatorAntlrCriteria.getTargetValue()
+			)
 		);
 	}
 }
