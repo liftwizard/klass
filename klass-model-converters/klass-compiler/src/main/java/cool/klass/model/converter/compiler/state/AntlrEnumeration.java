@@ -182,12 +182,12 @@ public class AntlrEnumeration
 	{
 		this.enumerationLiteral
 			.groupBy(AntlrEnumerationLiteral::getPrettyName)
-			.forEachKeyMultiValues((optionalPrettyName, literalsWithPrettyName) ->
-			{
-				ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literalsWithPrettyName);
+			.forEachKeyMultiValues((optionalPrettyName, literals) ->
 				optionalPrettyName
-					.filter((prettyName) -> duplicates.size() > 1)
+					.filter((prettyName) -> literals.size() > 1)
 					.ifPresent((prettyName) ->
+					{
+						ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literals);
 						compilerAnnotationHolder.add(
 							"ERR_DUP_LIT",
 							"Duplicate enumeration pretty name: '%s'.".formatted(prettyName),
@@ -196,9 +196,9 @@ public class AntlrEnumeration
 							duplicates.<ParserRuleContext>collect((each) ->
 								each.getElementContext().enumerationPrettyName()
 							)
-						)
-					);
-			});
+						);
+					})
+			);
 	}
 
 	@Override
