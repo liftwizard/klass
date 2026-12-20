@@ -54,3 +54,8 @@ class ConcreteSubClass
 {
     key: Long key;
 }
+
+interface RepeatedUnresolvedInterface implements UnresolvedInterface, UnresolvedInterface
+{
+    key: Long key;
+}
