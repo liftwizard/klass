@@ -169,12 +169,6 @@ public class AntlrParameter
 		compilerAnnotationHolder.add("ERR_ENM_PAR", message, this, offendingToken);
 	}
 
-	public void reportDuplicateParameterName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format("Duplicate parameter: '%s'.", this.getName());
-		compilerAnnotationHolder.add("ERR_DUP_PAR", message, this);
-	}
-
 	// </editor-fold>
 
 	@Nonnull
