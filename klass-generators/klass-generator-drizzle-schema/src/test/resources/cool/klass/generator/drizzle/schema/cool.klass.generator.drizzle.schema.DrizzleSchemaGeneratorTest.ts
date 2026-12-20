@@ -241,7 +241,7 @@ export const sharedForeignKeyChild = sqliteTable(
 				columns: [table.id],
 			},
 		),
-		index("shared_foreign_key_child_idx_positively_scored_parent").on(table.parentId),
+		index("shared_foreign_key_child_idx_shared_foreign_key_parent").on(table.parentId),
 	],
 );
 

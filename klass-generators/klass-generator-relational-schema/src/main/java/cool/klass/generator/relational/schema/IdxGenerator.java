@@ -45,10 +45,9 @@ public final class IdxGenerator
 			primaryKeyColumnNames
 		);
 
-		MutableOrderedMap<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>> foreignKeyConstraints =
-			klass.getForeignKeys();
-		String foreignKeyIndexes = foreignKeyConstraints
-			.keyValuesView()
+		// Association ends that share foreign key columns share one index.
+		String foreignKeyIndexes = klass
+			.getForeignKeysDistinctBy((keyValuePair) -> keyValuePair.getTwo().keysView().toList())
 			.collect((keyValuePair) ->
 				getForeignKeyIndex(keyValuePair.getOne(), keyValuePair.getTwo(), klass, tableName)
 			)
