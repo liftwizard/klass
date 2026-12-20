@@ -14,7 +14,6 @@ public class PrivateMemberOwnerDTO
     @NotNull
     private String value;
 
-    private PrivateMemberTargetDTO target;
 
     public String getKey()
     {
@@ -34,15 +33,5 @@ public class PrivateMemberOwnerDTO
     public void setValue(String value)
     {
         this.value = value;
-    }
-
-    public PrivateMemberTargetDTO getTarget()
-    {
-        return this.target;
-    }
-
-    public void setTarget(PrivateMemberTargetDTO target)
-    {
-        this.target = target;
     }
 }
