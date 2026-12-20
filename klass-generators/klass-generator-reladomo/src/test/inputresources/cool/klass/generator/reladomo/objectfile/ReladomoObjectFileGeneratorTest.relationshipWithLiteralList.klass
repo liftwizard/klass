@@ -1,0 +1,46 @@
+package cool.klass.generator.reladomo.objectfile
+
+enumeration SurveyMood
+{
+    HAPPY("happy"),
+    SAD,
+    ANGRY,
+}
+
+class Survey
+{
+    id: Long key;
+}
+
+class SurveyAnswer
+{
+    surveyId: Long key;
+    respondentId: String key;
+    choice: String;
+    rank: Integer;
+    mood: SurveyMood;
+}
+
+association SurveyHasDecidedAnswers
+{
+    decidedAnswerSurvey: Survey[0..1];
+    decidedAnswers: SurveyAnswer[0..*];
+
+    relationship this.id == SurveyAnswer.surveyId && SurveyAnswer.choice in ("yes", "no")
+}
+
+association SurveyHasTopAnswers
+{
+    topAnswerSurvey: Survey[0..1];
+    topAnswers: SurveyAnswer[0..*];
+
+    relationship this.id == SurveyAnswer.surveyId && SurveyAnswer.rank in (1, 2, 3)
+}
+
+association SurveyHasCalmAnswers
+{
+    calmAnswerSurvey: Survey[0..1];
+    calmAnswers: SurveyAnswer[0..*];
+
+    relationship this.id == SurveyAnswer.surveyId && SurveyAnswer.mood in (SurveyMood.HAPPY, SurveyMood.SAD)
+}

@@ -1960,6 +1960,14 @@ class EdgePointFilteredTarget
     value: String;
 }
 
+class InFilteredTarget
+    systemTemporal
+{
+    key: String key;
+    sourceKey: String private;
+    rank: Integer;
+}
+
 // The relationship joins on the foreign key and filters with ||, so the source only has the targets that match the filter.
 association FilteredSourceHasOrFilteredTargets
 {
@@ -1980,6 +1988,16 @@ association FilteredSourceHasEdgePointFilteredTargets
             && EdgePointFilteredTarget.system equalsEdgePoint
 }
 
+// The relationship joins on the foreign key and filters with in, so the source only has the targets whose rank is in the list.
+association FilteredSourceHasInFilteredTargets
+{
+    inFilteredSource: FilteredSource[0..1];
+    inFilteredTargets: InFilteredTarget[0..*];
+
+    relationship this.key == InFilteredTarget.sourceKey
+            && InFilteredTarget.rank in (1, 3)
+}
+
 projection FilteredSourceProjection on FilteredSource
 {
     key  : "FilteredSource key",
@@ -1995,6 +2013,11 @@ projection FilteredSourceProjection on FilteredSource
         value     : "EdgePointFilteredTarget value",
         systemFrom: "EdgePointFilteredTarget systemFrom",
         systemTo  : "EdgePointFilteredTarget systemTo",
+    },
+    inFilteredTargets:
+    {
+        key : "InFilteredTarget key",
+        rank: "InFilteredTarget rank",
     },
 }
 
