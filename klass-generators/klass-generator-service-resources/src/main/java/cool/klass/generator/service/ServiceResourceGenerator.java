@@ -1483,7 +1483,8 @@ public class ServiceResourceGenerator
 		ImmutableList<String> orderBySourceCodeClauses = service
 			.getOrderBy()
 			.map(this::getOrderBySourceCodeClauses)
-			.orElseGet(() -> this.getKeyOrderBySourceCodeClauses(service, klass));
+			.orElseGet(Lists.immutable::empty)
+			.newWithAll(this.getKeyOrderBySourceCodeClauses(service, klass));
 
 		if (orderBySourceCodeClauses.isEmpty())
 		{
