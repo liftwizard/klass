@@ -20,7 +20,7 @@ interface RedundantBottomInterface implements RedundantTopInterface, RedundantLe
     key: Long key;
 }
 
-interface RedundantExtraInterface implements RedundantTopInterface, RedundantTopInterface
+interface RedundantExtraInterface implements RedundantTopInterface, RedundantTopInterface, RedundantTopInterface
 {
     key: Long key;
 }

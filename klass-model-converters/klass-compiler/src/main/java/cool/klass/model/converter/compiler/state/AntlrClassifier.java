@@ -550,11 +550,17 @@ public abstract class AntlrClassifier
 				continue;
 			}
 
-			if (visitedInterfaces.contains(iface))
+			if (visitedInterfaces.add(iface))
 			{
-				InterfaceReferenceContext offendingToken = this.getOffendingInterfaceReference(i);
-				String message = String.format("Duplicate interface '%s'.", offendingToken.getText());
-				compilerAnnotationHolder.add("ERR_DUP_INT", message, this, offendingToken);
+				ImmutableList<ParserRuleContext> references = Interval.fromTo(i, this.declaredInterfaces.size() - 1)
+					.select((each) -> this.declaredInterfaces.get(each) == iface)
+					.<ParserRuleContext>collect(this::getOffendingInterfaceReference)
+					.toImmutableList();
+				if (references.size() > 1)
+				{
+					String message = String.format("Duplicate interface '%s'.", references.getFirst().getText());
+					compilerAnnotationHolder.add("ERR_DUP_INT", message, this, references);
+				}
 			}
 
 			if (this.isInterfaceRedundant(i, iface))
@@ -563,8 +569,6 @@ public abstract class AntlrClassifier
 				String message = String.format("Redundant interface '%s'.", offendingToken.getText());
 				compilerAnnotationHolder.add("ERR_RED_INT", message, this, offendingToken);
 			}
-
-			visitedInterfaces.add(iface);
 		}
 	}
 
