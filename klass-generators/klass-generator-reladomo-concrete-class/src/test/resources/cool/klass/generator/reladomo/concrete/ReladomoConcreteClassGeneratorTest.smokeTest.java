@@ -54,7 +54,7 @@ public class ClassWithDerivedProperty
     }
 
     @Override
-    public boolean getDerivedRequiredBoolean()
+    public boolean isDerivedRequiredBoolean()
     {
         // TODO implement derived property: derivedRequiredBoolean
         return true;
@@ -110,7 +110,7 @@ public class ClassWithDerivedProperty
     }
 
     @Override
-    public boolean getDerivedOptionalBoolean()
+    public boolean isDerivedOptionalBoolean()
     {
         // TODO implement derived property: derivedOptionalBoolean
         return true;

@@ -33,14 +33,14 @@ public class ClassWithAggregateProperty
     }
 
     @Override
-    public boolean getAggregateExists()
+    public boolean isAggregateExists()
     {
         // TODO implement derived property: aggregateExists
         return true;
     }
 
     @Override
-    public boolean getAggregateNotExists()
+    public boolean isAggregateNotExists()
     {
         // TODO implement derived property: aggregateNotExists
         return true;
