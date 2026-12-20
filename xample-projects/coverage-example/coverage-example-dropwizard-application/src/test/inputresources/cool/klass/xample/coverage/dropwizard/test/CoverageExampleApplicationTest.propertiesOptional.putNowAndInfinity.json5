@@ -2,6 +2,7 @@
 	propertiesOptionalId: 1,
 	optionalInstant: "now",
 	optionalLocalDate: "infinity",
+	systemFrom: "now",
 	version:
 	{
 		number: 4,

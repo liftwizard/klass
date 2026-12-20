@@ -16,6 +16,7 @@
 
 package cool.klass.deserializer.json;
 
+import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -37,12 +38,14 @@ public class JsonDataTypeValueVisitor
 	implements PropertyVisitor
 {
 	private final JsonNode jsonDataTypeValue;
+	private final Optional<Instant> transactionTime;
 
 	private Object result;
 
-	public JsonDataTypeValueVisitor(JsonNode jsonDataTypeValue)
+	public JsonDataTypeValueVisitor(JsonNode jsonDataTypeValue, Optional<Instant> transactionTime)
 	{
 		this.jsonDataTypeValue = Objects.requireNonNull(jsonDataTypeValue);
+		this.transactionTime = Objects.requireNonNull(transactionTime);
 	}
 
 	public static boolean dataTypePropertyIsNullInJson(
@@ -54,11 +57,20 @@ public class JsonDataTypeValueVisitor
 		return jsonDataTypeValue.isMissingNode() || jsonDataTypeValue.isNull();
 	}
 
-	// TODO: Needs temporal context
+	@Nullable
+	public static Object extractKeyPropertyFromJson(
+		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull ObjectNode incomingJson
+	)
+	{
+		return JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, incomingJson, Optional.empty());
+	}
+
 	@Nullable
 	public static Object extractDataTypePropertyFromJson(
 		@Nonnull DataTypeProperty dataTypeProperty,
-		@Nonnull ObjectNode incomingJson
+		@Nonnull ObjectNode incomingJson,
+		@Nonnull Optional<Instant> transactionTime
 	)
 	{
 		JsonNode jsonDataTypeValue = incomingJson.path(dataTypeProperty.getName());
@@ -67,7 +79,7 @@ public class JsonDataTypeValueVisitor
 			return null;
 		}
 
-		var visitor = new JsonDataTypeValueVisitor(jsonDataTypeValue);
+		var visitor = new JsonDataTypeValueVisitor(jsonDataTypeValue, transactionTime);
 		dataTypeProperty.visit(visitor);
 		return visitor.getResult();
 	}
@@ -80,7 +92,7 @@ public class JsonDataTypeValueVisitor
 	@Override
 	public void visitPrimitiveProperty(@Nonnull PrimitiveProperty primitiveProperty)
 	{
-		var visitor = new JsonPrimitiveTypeValueVisitor(this.jsonDataTypeValue);
+		var visitor = new JsonPrimitiveTypeValueVisitor(this.jsonDataTypeValue, this.transactionTime);
 		primitiveProperty.getType().visit(visitor);
 		this.result = visitor.getResult();
 	}

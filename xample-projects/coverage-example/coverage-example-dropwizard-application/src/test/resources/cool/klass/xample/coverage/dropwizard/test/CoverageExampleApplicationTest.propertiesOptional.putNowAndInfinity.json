@@ -1,4 +1,4 @@
 [
-	"Error at PropertiesOptional.optionalInstant. Expected property with type 'optionalInstant: Instant?' but got '\"now\"' which is not supported yet.",
-	"Error at PropertiesOptional.optionalLocalDate. Expected property with type 'optionalLocalDate: LocalDate?' but got '\"infinity\"' which is not supported yet."
+	"Error at PropertiesOptional.optionalLocalDate. Expected property with type 'optionalLocalDate: LocalDate?' but got '\"infinity\"' which only the 'to' property of a temporal range can have.",
+	"Error at PropertiesOptional.systemFrom. Expected property with type 'systemFrom: TemporalInstant? system from' but got '\"now\"' which a client cannot send, because the system sets this property."
 ]

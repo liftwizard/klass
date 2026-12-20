@@ -188,14 +188,32 @@ public class JsonTypeCheckingPrimitiveTypeVisitor
 			return false;
 		}
 
-		// TODO: Support "now" as the current time and "infinity" as the infinity date.
+		if (this.primitiveProperty.isKey())
+		{
+			this.addDateKeywordError("is not a value that a key can have");
+		}
+		else if (
+			text.equals("now") && (this.primitiveProperty.isTemporalInstant() || this.primitiveProperty.isCreatedOn())
+		)
+		{
+			this.addDateKeywordError("a client cannot send, because the system sets this property");
+		}
+		else if (text.equals("infinity") && !this.primitiveProperty.isTemporalRange() && !this.primitiveProperty.isTo())
+		{
+			this.addDateKeywordError("only the 'to' property of a temporal range can have");
+		}
+		return true;
+	}
+
+	private void addDateKeywordError(String reason)
+	{
 		String error = String.format(
-			"Expected property with type '%s' but got '%s' which is not supported yet.",
+			"Expected property with type '%s' but got '%s' which %s.",
 			this.primitiveProperty,
-			this.jsonDataTypeValue
+			this.jsonDataTypeValue,
+			reason
 		);
 		this.contextStack.addError(error);
-		return true;
 	}
 
 	@Override

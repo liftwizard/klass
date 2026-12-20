@@ -1,0 +1,10 @@
+{
+	propertiesOptionalId: 1,
+	optionalInstant: "now",
+	optionalLocalDate: "now",
+	systemTo: "infinity",
+	version:
+	{
+		number: 4,
+	},
+}

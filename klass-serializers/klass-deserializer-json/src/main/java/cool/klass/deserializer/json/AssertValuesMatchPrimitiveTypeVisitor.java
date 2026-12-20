@@ -178,9 +178,11 @@ public class AssertValuesMatchPrimitiveTypeVisitor
 		}
 
 		String text = this.jsonDataTypeValue.textValue();
-		// TODO: Read "now" and "infinity" here once type checking accepts them.
-		LocalDate incomingValue = LocalDate.parse(text);
-		this.assertValuesMatch(incomingValue);
+		if (text.equals("infinity"))
+		{
+			return;
+		}
+		this.assertValuesMatch(text.equals("now") ? text : LocalDate.parse(text));
 	}
 
 	@Override
@@ -205,7 +207,17 @@ public class AssertValuesMatchPrimitiveTypeVisitor
 		}
 
 		String text = this.jsonDataTypeValue.textValue();
-		// TODO: Read "now" and "infinity" here once type checking accepts them.
+		if (text.equals("now"))
+		{
+			this.assertValuesMatch(text);
+			return;
+		}
+		if (text.equals("infinity"))
+		{
+			this.assertValuesMatch(null);
+			return;
+		}
+
 		try
 		{
 			Instant incomingValue = Instant.parse(text);

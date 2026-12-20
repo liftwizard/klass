@@ -18,8 +18,10 @@ package cool.klass.deserializer.json;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeParseException;
 import java.util.Objects;
+import java.util.Optional;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import cool.klass.model.meta.domain.api.visitor.PrimitiveTypeVisitor;
@@ -29,11 +31,14 @@ public class JsonPrimitiveTypeValueVisitor
 {
 	private final JsonNode jsonDataTypeValue;
 
+	private final Optional<Instant> transactionTime;
+
 	private Object result;
 
-	public JsonPrimitiveTypeValueVisitor(JsonNode jsonDataTypeValue)
+	public JsonPrimitiveTypeValueVisitor(JsonNode jsonDataTypeValue, Optional<Instant> transactionTime)
 	{
 		this.jsonDataTypeValue = Objects.requireNonNull(jsonDataTypeValue);
+		this.transactionTime = Objects.requireNonNull(transactionTime);
 	}
 
 	public Object getResult()
@@ -142,8 +147,9 @@ public class JsonPrimitiveTypeValueVisitor
 		}
 
 		String text = this.jsonDataTypeValue.textValue();
-		// TODO: Read "now" and "infinity" here once type checking accepts them.
-		this.result = LocalDate.parse(text);
+		this.result = text.equals("now") ?
+			LocalDate.ofInstant(this.getTransactionTime(), ZoneOffset.UTC) :
+			LocalDate.parse(text);
 	}
 
 	@Override
@@ -166,7 +172,17 @@ public class JsonPrimitiveTypeValueVisitor
 		}
 
 		String text = this.jsonDataTypeValue.textValue();
-		// TODO: Read "now" and "infinity" here once type checking accepts them.
+		if (text.equals("now"))
+		{
+			this.result = this.getTransactionTime();
+			return;
+		}
+		if (text.equals("infinity"))
+		{
+			this.result = null;
+			return;
+		}
+
 		try
 		{
 			this.result = Instant.parse(text);
@@ -175,5 +191,14 @@ public class JsonPrimitiveTypeValueVisitor
 		{
 			throw new AssertionError(e);
 		}
+	}
+
+	private Instant getTransactionTime()
+	{
+		return this.transactionTime.orElseThrow(() ->
+			new AssertionError(
+				"Expected cool.klass.deserializer.json.type.JsonTypeCheckingPrimitiveTypeVisitor to report \"now\" as the value of a key."
+			)
+		);
 	}
 }

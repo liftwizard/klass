@@ -1,9 +1,6 @@
 [
-	"Error at PropertiesOptional.optionalInstant. Expected property with type 'optionalInstant: Instant?' but got '\"now\"' which is not supported yet.",
-	"Error at PropertiesOptional.optionalLocalDate. Expected property with type 'optionalLocalDate: LocalDate?' but got '\"now\"' which is not supported yet.",
-	"Error at PropertiesOptional.system. Expected property with type 'system: TemporalRange? system' but got '\"now\"' which is not supported yet.",
-	"Error at PropertiesOptional.systemFrom. Expected property with type 'systemFrom: TemporalInstant? system from' but got '\"now\"' which is not supported yet.",
-	"Error at PropertiesOptional.systemTo. Expected property with type 'systemTo: TemporalInstant? system to' but got '\"now\"' which is not supported yet.",
-	"Error at PropertiesOptional.createdOn. Expected property with type 'createdOn: Instant createdOn final' but got '\"now\"' which is not supported yet.",
+	"Error at PropertiesOptional.systemFrom. Expected property with type 'systemFrom: TemporalInstant? system from' but got '\"now\"' which a client cannot send, because the system sets this property.",
+	"Error at PropertiesOptional.systemTo. Expected property with type 'systemTo: TemporalInstant? system to' but got '\"now\"' which a client cannot send, because the system sets this property.",
+	"Error at PropertiesOptional.createdOn. Expected property with type 'createdOn: Instant createdOn final' but got '\"now\"' which a client cannot send, because the system sets this property.",
 	"Error at PropertiesOptional.system. Didn't expect to receive value for temporal range property 'PropertiesOptional.system: TemporalRange?' but value was string: \"now\"."
 ]

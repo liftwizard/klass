@@ -102,7 +102,7 @@ public final class JsonKeyReader
 	@Nonnull
 	private static Optional<Object> readValue(@Nonnull DataTypeProperty keyProperty, @Nonnull ObjectNode objectNode)
 	{
-		return Optional.ofNullable(JsonDataTypeValueVisitor.extractDataTypePropertyFromJson(keyProperty, objectNode));
+		return Optional.ofNullable(JsonDataTypeValueVisitor.extractKeyPropertyFromJson(keyProperty, objectNode));
 	}
 
 	@Nonnull
