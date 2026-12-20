@@ -52,8 +52,12 @@ public class SampleDataGenerator
 		this.systemTime = Objects.requireNonNull(systemTime);
 		this.skippedPackages = Objects.requireNonNull(skippedPackages);
 
-		this.requiredDataGenerator = new KlassRequiredDataGenerator(this.dataStore);
-		this.optionalDataGenerator = new KlassOptionalDataGenerator(this.dataStore);
+		ImmutableList<Klass> rowClasses = this.domainModel
+			.getClasses()
+			.reject((klass) -> this.skippedPackages.contains(klass.getPackageName()))
+			.reject(Klass::isAbstract);
+		this.requiredDataGenerator = new KlassRequiredDataGenerator(this.dataStore, rowClasses);
+		this.optionalDataGenerator = new KlassOptionalDataGenerator(this.dataStore, rowClasses);
 	}
 
 	public void generate()

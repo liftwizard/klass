@@ -179,7 +179,7 @@ public class ReladomoConcreteClassGenerator
 		PrimitiveType primitiveType = derivedProperty.getType();
 		String javaReturnType = primitiveType.getPrimitiveJavaClass().getSimpleName();
 
-		var visitor = new RequiredDataTypePropertyVisitor();
+		var visitor = new RequiredDataTypePropertyVisitor(this.domainModel.getClasses().reject(Klass::isAbstract));
 		derivedProperty.visit(visitor);
 		Object value = visitor.getResult();
 

@@ -832,6 +832,29 @@ fragment InheritedPropertiesSecondSubclassFragment on InheritedPropertiesSecondS
 	secondRequiredString
 }
 
+fragment InheritedKeySubclassSourceFragment on InheritedKeySubclassSource
+{
+	key
+	secondSubclass
+	{
+		key
+	}
+}
+
+fragment InheritedKeySuperAndSubclassSourceFragment on InheritedKeySuperAndSubclassSource
+{
+	key
+	superclass
+	{
+		__typename
+		key
+	}
+	secondSubclass
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

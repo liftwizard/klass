@@ -695,6 +695,25 @@ projection InheritedPropertiesSecondSubclassProjection on InheritedPropertiesSec
     secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
 }
 
+projection InheritedKeySubclassSourceProjection on InheritedKeySubclassSource
+{
+    key: "InheritedKeySubclassSource key",
+    secondSubclass: {
+        key: "AbstractInheritedProperties key",
+    },
+}
+
+projection InheritedKeySuperAndSubclassSourceProjection on InheritedKeySuperAndSubclassSource
+{
+    key: "InheritedKeySuperAndSubclassSource key",
+    superclass: {
+        key: "AbstractInheritedProperties key",
+    },
+    secondSubclass: {
+        key: "AbstractInheritedProperties key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

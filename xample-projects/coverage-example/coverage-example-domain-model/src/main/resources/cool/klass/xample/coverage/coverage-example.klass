@@ -2330,3 +2330,90 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             projection  : InheritedPropertiesFirstSubclassProjection;
         }
 }
+
+// A String foreign key that matches an inherited key through an association to a subclass.
+class InheritedKeySubclassSource
+{
+    key: String key;
+    secondSubclassKey: String;
+}
+
+association InheritedKeySubclassSourceHasSecondSubclass
+{
+    inheritedKeySubclassSources: InheritedKeySubclassSource[0..*];
+    secondSubclass: InheritedPropertiesSecondSubclass[1..1];
+
+    relationship this.secondSubclassKey == InheritedPropertiesSecondSubclass.key
+}
+
+projection InheritedKeySubclassSourceProjection on InheritedKeySubclassSource
+{
+    key              : "InheritedKeySubclassSource key",
+    secondSubclassKey: "InheritedKeySubclassSource secondSubclassKey",
+    secondSubclass   :
+    {
+        key                 : "InheritedPropertiesSecondSubclass key",
+        secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
+    },
+}
+
+service InheritedKeySubclassSourceResource on InheritedKeySubclassSource
+{
+    /inheritedKeySubclassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedKeySubclassSourceProjection;
+        }
+}
+
+// A String foreign key that matches an inherited key through one association to the superclass and another to a subclass.
+class InheritedKeySuperAndSubclassSource
+{
+    key: String key;
+    targetKey: String;
+}
+
+association InheritedKeySuperAndSubclassSourceHasSuperclass
+{
+    inheritedKeySuperAndSubclassSourcesOfSuperclass: InheritedKeySuperAndSubclassSource[0..*];
+    superclass: AbstractInheritedProperties[1..1];
+
+    relationship this.targetKey == AbstractInheritedProperties.key
+}
+
+association InheritedKeySuperAndSubclassSourceHasSecondSubclass
+{
+    inheritedKeySuperAndSubclassSourcesOfSecondSubclass: InheritedKeySuperAndSubclassSource[0..*];
+    secondSubclass: InheritedPropertiesSecondSubclass[1..1];
+
+    relationship this.targetKey == InheritedPropertiesSecondSubclass.key
+}
+
+projection InheritedKeySuperAndSubclassSourceProjection on InheritedKeySuperAndSubclassSource
+{
+    key           : "InheritedKeySuperAndSubclassSource key",
+    targetKey     : "InheritedKeySuperAndSubclassSource targetKey",
+    superclass    :
+    {
+        key                    : "AbstractInheritedProperties key",
+        inheritedRequiredString: "AbstractInheritedProperties inheritedRequiredString",
+    },
+    secondSubclass:
+    {
+        key                 : "InheritedPropertiesSecondSubclass key",
+        secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
+    },
+}
+
+service InheritedKeySuperAndSubclassSourceResource on InheritedKeySuperAndSubclassSource
+{
+    /inheritedKeySuperAndSubclassSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedKeySuperAndSubclassSourceProjection;
+        }
+}
