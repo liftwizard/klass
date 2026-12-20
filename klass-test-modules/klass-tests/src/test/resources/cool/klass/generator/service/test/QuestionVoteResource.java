@@ -268,4 +268,44 @@ public class QuestionVoteResource
         UriBuilder uriBuilder = uriInfo.getAbsolutePathBuilder();
         return Response.created(uriBuilder.build()).entity(responseBuilder.build()).build();
     }
+
+    @Timed
+    @ExceptionMetered
+    @GET
+    @Path("/question/{questionId}/upVotes")
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVoteProjection_JsonView.class)
+    public List<QuestionVote> method3(@PathParam("questionId") Long questionId)
+    {
+        // QuestionVote
+
+        Operation queryOperation     = QuestionVoteFinder.questionId().eq(questionId)
+                .and(QuestionVoteFinder.direction().eq("up"));
+
+        QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVoteProjection
+        result.deepFetch(QuestionVoteFinder.createdBy());
+
+        return result;
+    }
+
+    @Timed
+    @ExceptionMetered
+    @GET
+    @Path("/question/{questionId}/downVotes")
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVoteProjection_JsonView.class)
+    public List<QuestionVote> method4(@PathParam("questionId") Long questionId)
+    {
+        // QuestionVote
+
+        Operation queryOperation     = QuestionVoteFinder.questionId().eq(questionId)
+                .and(QuestionVoteFinder.direction().eq("down"));
+
+        QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVoteProjection
+        result.deepFetch(QuestionVoteFinder.createdBy());
+
+        return result;
+    }
 }

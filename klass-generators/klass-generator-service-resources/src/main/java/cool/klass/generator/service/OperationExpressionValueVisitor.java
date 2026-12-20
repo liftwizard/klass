@@ -149,13 +149,13 @@ public class OperationExpressionValueVisitor
 		this.stringBuilder.append('"');
 	}
 
-	// TODO: Support enumeration literals
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
-		);
+		// The attribute holds the literal's pretty name
+		this.stringBuilder.append('"');
+		this.stringBuilder.append(enumerationLiteralValue.getEnumerationLiteral().getPrettyName());
+		this.stringBuilder.append('"');
 	}
 
 	@Override

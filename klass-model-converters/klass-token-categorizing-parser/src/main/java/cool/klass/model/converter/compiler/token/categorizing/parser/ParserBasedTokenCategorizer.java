@@ -199,6 +199,7 @@ public class ParserBasedTokenCategorizer
 	public void enterClassReference(ClassReferenceContext ctx)
 	{
 		// TODO: Consider a different category for user class names.
+		// TODO: Categorize an enumeration and its literal in criteria, as in 'VoteDirection.UP'
 		this.put(ctx.identifier().getStart(), TokenCategory.CLASS_REFERENCE);
 	}
 
