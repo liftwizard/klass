@@ -1,2 +1,2 @@
 track: required 'Race track 1 ☝', optional 'Race track 2 ✌'
-runnerName: required 'Cannot generate sample data for String foreign key 'runnerName: String', because it is shared by associations to several classes: Cat, Dog.', optional 'Cannot generate sample data for String foreign key 'runnerName: String', because it is shared by associations to several classes: Cat, Dog.'
+runnerName: required 'Cannot generate sample data for foreign key 'Race.runnerName', because no class has all the types of its required association ends: 'Race.dogRunner: Dog', 'Race.catRunner: Cat'.', optional 'Cannot generate sample data for foreign key 'Race.runnerName', because no class has all the types of its required association ends: 'Race.dogRunner: Dog', 'Race.catRunner: Cat'.'

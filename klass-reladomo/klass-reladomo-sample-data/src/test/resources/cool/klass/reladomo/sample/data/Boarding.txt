@@ -1,2 +1,2 @@
 kennel: required 'Boarding kennel 1 ☝', optional 'Boarding kennel 2 ✌'
-guestName: required 'Cannot generate sample data for String foreign key 'guestName: String', because it is shared by associations to several classes: Cat, Dog.', optional 'Cannot generate sample data for String foreign key 'guestName: String', because it is shared by associations to several classes: Cat, Dog.'
+guestName: required 'Animal name 1 ☝', optional 'Animal name 2 ✌'

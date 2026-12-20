@@ -1,2 +1,2 @@
 groomer: required 'Grooming groomer 1 ☝', optional 'Grooming groomer 2 ✌'
-catName: required 'Cat name 1 ☝', optional 'Cat name 2 ✌'
+catName: required 'Animal name 3 ☝', optional 'Animal name 4 ✌'

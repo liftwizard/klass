@@ -49,12 +49,12 @@ class DataTypePropertyVisitorTest
 		);
 		DomainModelWithSourceCode domainModel = domainModelCompilerLoader.load();
 
-		var requiredVisitor = new RequiredDataTypePropertyVisitor();
-		var optionalVisitor = new OptionalDataTypePropertyVisitor();
 		ImmutableList<Klass> rowClasses = domainModel
 			.getClasses()
 			.reject(Klass::isAbstract)
 			.reject((klass) -> klass.getPackageName().equals(SKIPPED_PACKAGE));
+		var requiredVisitor = new RequiredDataTypePropertyVisitor(rowClasses);
+		var optionalVisitor = new OptionalDataTypePropertyVisitor(rowClasses);
 		for (Klass klass : rowClasses)
 		{
 			String values = klass
@@ -81,7 +81,6 @@ class DataTypePropertyVisitorTest
 		}
 		catch (UnsupportedOperationException e)
 		{
-			// TODO: Generate sample data for a String foreign key that matches one inherited key through associations to a superclass and a subclass
 			return e.getMessage();
 		}
 	}

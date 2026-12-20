@@ -1,2 +1,2 @@
 route: required 'Walk route 1 ☝', optional 'Walk route 2 ✌'
-leashTag: required 'Leash tag 1 ☝', optional 'Leash tag 2 ✌'
+leashTag: required 'Tagged tag 3 ☝', optional 'Tagged tag 4 ✌'

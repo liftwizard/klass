@@ -20,10 +20,12 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
+import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
+import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -32,6 +34,7 @@ import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.visitor.DataTypePropertyVisitor;
 import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.bag.sorted.MutableSortedBag;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.SortedBags;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.tuple.Pair;
@@ -43,7 +46,17 @@ public abstract class AbstractDataTypePropertyVisitor
 		AbstractDataTypePropertyVisitor.getDataTypePropertyComparator()
 	);
 
+	private final ImmutableList<Klass> rowClasses;
+
 	private Object result;
+
+	/**
+	 * @param rowClasses the concrete classes that get sample rows, in the order their rows are generated
+	 */
+	protected AbstractDataTypePropertyVisitor(@Nonnull ImmutableList<Klass> rowClasses)
+	{
+		this.rowClasses = Objects.requireNonNull(rowClasses);
+	}
 
 	private static Comparator<DataTypeProperty> getDataTypePropertyComparator()
 	{
@@ -71,9 +84,13 @@ public abstract class AbstractDataTypePropertyVisitor
 	{
 		if (primitiveProperty.isForeignKey())
 		{
-			Pair<AssociationEnd, DataTypeProperty> pair = this.getForeignKeyToMatch(primitiveProperty);
+			RichIterable<Pair<AssociationEnd, DataTypeProperty>> pairs = primitiveProperty
+				.getKeysMatchingThisForeignKey()
+				.keyValuesView();
+			Pair<AssociationEnd, DataTypeProperty> pair = pairs.getFirst();
 			AssociationEnd associationEnd = pair.getOne();
 			DataTypeProperty keyProperty = pair.getTwo();
+			RichIterable<AssociationEnd> associationEnds = pairs.collect(Pair::getOne);
 
 			// Self-referential associations (like parent -> child in a tree)
 			// First record should be null (root node), subsequent records can reference earlier records
@@ -104,6 +121,7 @@ public abstract class AbstractDataTypePropertyVisitor
 				pair = keyProperty.getKeysMatchingThisForeignKey().keyValuesView().getOnly();
 				associationEnd = pair.getOne();
 				keyProperty = pair.getTwo();
+				associationEnds = Lists.immutable.with(associationEnd);
 			}
 
 			// HTTP headers are ASCII-only per RFC 7230, so skip emoji for userId properties
@@ -111,9 +129,9 @@ public abstract class AbstractDataTypePropertyVisitor
 			String emoji = keyProperty.isUserId() ? "" : " " + this.getEmoji();
 			this.result = String.format(
 				"%s %s %d%s",
-				associationEnd.getType().getName(),
+				keyProperty.getOwningClassifier().getName(),
 				keyProperty.getName(),
-				this.getIndex(),
+				this.getKeyNumber(primitiveProperty, keyProperty, associationEnds),
 				emoji
 			);
 		}
@@ -132,26 +150,63 @@ public abstract class AbstractDataTypePropertyVisitor
 	}
 
 	/**
-	 * Returns the association end and key whose value the foreign key copies.
-	 * A String value starts with the name of one class, so a foreign key shared by associations to several classes cannot match them all.
+	 * Returns the number in the key value of the row that the foreign key points at.
+	 * A key that classes inherit gets a new number for each concrete class, so the foreign key takes the number of the first concrete class that every one of its association ends accepts, or else every required one.
 	 */
-	private Pair<AssociationEnd, DataTypeProperty> getForeignKeyToMatch(@Nonnull PrimitiveProperty primitiveProperty)
+	private int getKeyNumber(
+		@Nonnull DataTypeProperty foreignKey,
+		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull RichIterable<AssociationEnd> associationEnds
+	)
 	{
-		RichIterable<Pair<AssociationEnd, DataTypeProperty>> pairs = primitiveProperty
-			.getKeysMatchingThisForeignKey()
-			.keyValuesView();
-		RichIterable<String> typeNames = pairs.collect((pair) -> pair.getOne().getType().getName()).toSet();
-		if (typeNames.size() > 1)
+		ImmutableList<Klass> concreteClasses = this.rowClasses.select((each) ->
+			each.getKeyProperties().contains(keyProperty)
+		);
+		RichIterable<AssociationEnd> requiredEnds = associationEnds.select(AssociationEnd::isRequired);
+		ImmutableList<Klass> acceptedClasses = concreteClasses
+			.select((each) -> AbstractDataTypePropertyVisitor.isAcceptedByAll(each, requiredEnds))
+			.select((each) -> associationEnds.anySatisfy((end) -> each.isSubTypeOf(end.getType())));
+		if (
+			acceptedClasses.isEmpty() &&
+			requiredEnds.anySatisfy((end) ->
+				requiredEnds.anySatisfy(
+					(other) ->
+						!end.getType().isSubTypeOf(other.getType()) && !other.getType().isSubTypeOf(end.getType())
+				)
+			)
+		)
 		{
-			// TODO: Generate the same key values for classes that are targets of one shared foreign key
-			String message = String.format(
-				"Cannot generate sample data for String foreign key '%s', because it is shared by associations to several classes: %s.",
-				primitiveProperty,
-				typeNames.toSortedList().makeString()
+			throw new UnsupportedOperationException(
+				String.format(
+					"Cannot generate sample data for foreign key '%s.%s', because no class has all the types of its required association ends: %s.",
+					foreignKey.getOwningClassifier().getName(),
+					foreignKey.getName(),
+					requiredEnds
+						.collect((end) ->
+							String.format(
+								"'%s.%s: %s'",
+								end.getOwningClassifier().getName(),
+								end.getName(),
+								end.getType().getName()
+							)
+						)
+						.makeString()
+				)
 			);
-			throw new UnsupportedOperationException(message);
 		}
-		return pairs.getFirst();
+
+		// When no accepted class has rows, as when its package is skipped, there is no row to point at, and the foreign key is numbered like the first class.
+		int position = acceptedClasses
+			.detectOptional((each) -> AbstractDataTypePropertyVisitor.isAcceptedByAll(each, associationEnds))
+			.or(acceptedClasses::getFirstOptional)
+			.map(concreteClasses::indexOf)
+			.orElse(0);
+		return position * 2 + this.getIndex();
+	}
+
+	private static boolean isAcceptedByAll(@Nonnull Klass klass, @Nonnull RichIterable<AssociationEnd> associationEnds)
+	{
+		return associationEnds.allSatisfy((end) -> klass.isSubTypeOf(end.getType()));
 	}
 
 	@Override

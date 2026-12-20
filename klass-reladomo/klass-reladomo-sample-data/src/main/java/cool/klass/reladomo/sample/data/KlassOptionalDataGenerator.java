@@ -21,15 +21,17 @@ import javax.annotation.Nonnull;
 import cool.klass.data.store.DataStore;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class KlassOptionalDataGenerator
 	extends AbstractKlassDataGenerator
 {
-	private final OptionalDataTypePropertyVisitor visitor = new OptionalDataTypePropertyVisitor();
+	private final OptionalDataTypePropertyVisitor visitor;
 
-	protected KlassOptionalDataGenerator(@Nonnull DataStore dataStore)
+	protected KlassOptionalDataGenerator(@Nonnull DataStore dataStore, @Nonnull ImmutableList<Klass> rowClasses)
 	{
 		super(dataStore);
+		this.visitor = new OptionalDataTypePropertyVisitor(rowClasses);
 	}
 
 	@Override
