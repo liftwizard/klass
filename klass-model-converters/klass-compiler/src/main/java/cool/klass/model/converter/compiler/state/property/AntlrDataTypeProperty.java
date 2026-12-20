@@ -253,7 +253,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	protected abstract ParserRuleContext getTypeParserRuleContext();
 
 	@Nonnull
-	public Pair<IAntlrElement, ParserRuleContext> getOffendingType()
+	public Pair<IAntlrElement, ParserRuleContext> getOffendingTypeReference()
 	{
 		return Tuples.pair(this, this.getTypeParserRuleContext());
 	}

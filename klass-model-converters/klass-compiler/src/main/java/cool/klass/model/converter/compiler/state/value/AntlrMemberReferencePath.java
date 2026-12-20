@@ -86,7 +86,7 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	@Override
-	public String getDescription()
+	public String getKindAndName()
 	{
 		return String.format(
 			"property '%s.%s'",
@@ -97,11 +97,11 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	@Override
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypes()
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypeReferences()
 	{
 		return Lists.immutable.with(
 			Tuples.pair(this, this.getDataTypePropertyReferenceContext().identifier()),
-			this.dataTypeProperty.getOffendingType()
+			this.dataTypeProperty.getOffendingTypeReference()
 		);
 	}
 

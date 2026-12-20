@@ -101,13 +101,13 @@ public abstract class AntlrOperator
 			this.operatorText,
 			comparedValues,
 			operands
-				.collect((operand) -> operand.getDescription() + " has type " + operand.getPossibleTypes().getFirst())
+				.collect((operand) -> operand.getKindAndName() + " has type " + operand.getPossibleTypes().getFirst())
 				.makeString(" and ")
 		);
 		compilerAnnotationHolder.add(
 			annotationCode,
 			message,
-			operands.flatCollect(AntlrExpressionValue::getOffendingTypes),
+			operands.flatCollect(AntlrExpressionValue::getOffendingTypeReferences),
 			AnnotationSeverity.ERROR
 		);
 	}

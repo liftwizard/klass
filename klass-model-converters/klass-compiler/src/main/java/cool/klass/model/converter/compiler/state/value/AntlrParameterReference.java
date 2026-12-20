@@ -113,16 +113,16 @@ public class AntlrParameterReference
 
 	@Nonnull
 	@Override
-	public String getDescription()
+	public String getKindAndName()
 	{
 		return String.format("parameter '%s'", this.variableName);
 	}
 
 	@Nonnull
 	@Override
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypes()
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypeReferences()
 	{
-		return super.getOffendingTypes().newWith(this.antlrParameter.getOffendingType());
+		return super.getOffendingTypeReferences().newWith(this.antlrParameter.getOffendingTypeReference());
 	}
 
 	@Override
