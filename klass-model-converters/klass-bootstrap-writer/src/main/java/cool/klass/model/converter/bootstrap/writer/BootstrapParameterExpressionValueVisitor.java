@@ -103,13 +103,10 @@ public class BootstrapParameterExpressionValueVisitor
 		// Inserted by BootstrapExpressionValueVisitor, because a literal does not refer to a parameter
 	}
 
-	// TODO: Support enumeration literals
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ": enumeration literals are not supported yet"
-		);
+		// Inserted by BootstrapExpressionValueVisitor, because a literal does not refer to a parameter
 	}
 
 	@Override

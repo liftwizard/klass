@@ -70,6 +70,7 @@ import klass.model.meta.domain.ClassifierModifierList;
 import klass.model.meta.domain.DataTypePropertyList;
 import klass.model.meta.domain.EnumerationList;
 import klass.model.meta.domain.EnumerationLiteralList;
+import klass.model.meta.domain.EnumerationLiteralValueList;
 import klass.model.meta.domain.EnumerationParameter;
 import klass.model.meta.domain.EnumerationParameterList;
 import klass.model.meta.domain.EnumerationPropertyList;
@@ -259,6 +260,7 @@ public class KlassBootstrapWriter
 		new IntegerLiteralList(expressionValueVisitor2.getBootstrappedIntegerLiterals()).insertAll();
 		new FloatingPointLiteralList(expressionValueVisitor2.getBootstrappedFloatingPointLiterals()).insertAll();
 		new StringLiteralList(expressionValueVisitor2.getBootstrappedStringLiterals()).insertAll();
+		new EnumerationLiteralValueList(expressionValueVisitor2.getBootstrappedEnumerationLiteralValues()).insertAll();
 		new LiteralListList(expressionValueVisitor2.getBootstrappedLiteralLists()).insertAll();
 		new LiteralListElementList(expressionValueVisitor2.getBootstrappedLiteralListElements()).insertAll();
 

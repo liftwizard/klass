@@ -238,6 +238,24 @@ service StringLiteralResource on StringLiteral
         }
 }
 
+service EnumerationLiteralValueResource on EnumerationLiteralValue
+{
+    /enumerationLiteralValue/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : EnumerationLiteralValueProjection;
+        }
+    /enumerationLiteralValue
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : EnumerationLiteralValueProjection;
+        }
+}
+
 service LiteralListResource on LiteralList
 {
     /literalList/{id: Long[1..1]}
