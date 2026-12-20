@@ -114,7 +114,7 @@ parameterizedPropertySignature: identifier '(' (parameterDeclaration (',' parame
 optionalMarker: '?';
 
 // aggregate property computed by the database from the rows of a to-many association end
-aggregation: '{' aggregateFunction '(' 'this' '.' associationEndReference ('.' memberReference)? ')' '}';
+aggregation: '{' aggregateFunction '(' 'this' '.' associationEndReference ('.' dataTypePropertyReference)? ')' '}';
 aggregateFunction: 'count' | 'exists' | 'notExists' | 'sum' | 'average' | 'min' | 'max';
 
 dataTypePropertyValidation
@@ -213,12 +213,12 @@ classReference: identifier;
 classifierReference: identifier;
 enumerationReference: identifier;
 projectionReference: identifier;
-memberReference: identifier;
+dataTypePropertyReference: identifier;
 associationEndReference: identifier;
 parameterReference: identifier;
 
-thisMemberReferencePath: 'this' ('.' associationEndReference)* '.' memberReference;
-typeMemberReferencePath: classReference ('.' associationEndReference)* '.' memberReference;
+thisMemberReferencePath: 'this' ('.' associationEndReference)* '.' dataTypePropertyReference;
+typeMemberReferencePath: classReference ('.' associationEndReference)* '.' dataTypePropertyReference;
 
 identifier
     : Identifier

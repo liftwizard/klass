@@ -37,10 +37,10 @@ import cool.klass.model.converter.compiler.state.value.literal.AntlrLiteralListV
 import cool.klass.model.converter.compiler.state.value.literal.AntlrUserLiteral;
 import cool.klass.model.meta.grammar.KlassBaseVisitor;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
-import cool.klass.model.meta.grammar.KlassParser.MemberReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
@@ -152,7 +152,7 @@ public class ExpressionValueVisitor
 		AntlrDataTypeProperty<?> dataTypeProperty = ExpressionValueVisitor.resolveMemberReference(
 			(AntlrClass) this.thisReference,
 			ctx.associationEndReference(),
-			ctx.memberReference(),
+			ctx.dataTypePropertyReference(),
 			associationEnds
 		);
 
@@ -177,7 +177,7 @@ public class ExpressionValueVisitor
 		AntlrDataTypeProperty<?> dataTypeProperty = ExpressionValueVisitor.resolveMemberReference(
 			klass,
 			ctx.associationEndReference(),
-			ctx.memberReference(),
+			ctx.dataTypePropertyReference(),
 			associationEnds
 		);
 
@@ -195,7 +195,7 @@ public class ExpressionValueVisitor
 	private static AntlrDataTypeProperty<?> resolveMemberReference(
 		@Nonnull AntlrClass startClass,
 		@Nonnull List<AssociationEndReferenceContext> associationEndReferenceContexts,
-		@Nonnull MemberReferenceContext memberReferenceContext,
+		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext,
 		@Nonnull MutableList<AntlrAssociationEnd> associationEnds
 	)
 	{
@@ -209,7 +209,7 @@ public class ExpressionValueVisitor
 			currentClass = associationEnd.getType();
 		}
 
-		String memberName = memberReferenceContext.identifier().getText();
+		String memberName = dataTypePropertyReferenceContext.identifier().getText();
 		return currentClass.getDataTypePropertyByName(memberName);
 	}
 

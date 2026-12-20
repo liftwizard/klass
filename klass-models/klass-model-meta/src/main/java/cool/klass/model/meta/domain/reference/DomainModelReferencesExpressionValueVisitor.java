@@ -80,7 +80,7 @@ public class DomainModelReferencesExpressionValueVisitor
 			);
 		}
 
-		IdentifierContext propertyReference = elementContext.memberReference().identifier();
+		IdentifierContext propertyReference = elementContext.dataTypePropertyReference().identifier();
 		DataTypePropertyWithSourceCode property = elementWithSourceCode.getProperty();
 		this.domainModelReferences.addDataTypePropertyReference(propertyReference, property);
 	}
@@ -104,7 +104,7 @@ public class DomainModelReferencesExpressionValueVisitor
 			);
 		}
 
-		IdentifierContext propertyReference = elementContext.memberReference().identifier();
+		IdentifierContext propertyReference = elementContext.dataTypePropertyReference().identifier();
 		DataTypePropertyWithSourceCode property = elementWithSourceCode.getProperty();
 		this.domainModelReferences.addDataTypePropertyReference(propertyReference, property);
 	}
