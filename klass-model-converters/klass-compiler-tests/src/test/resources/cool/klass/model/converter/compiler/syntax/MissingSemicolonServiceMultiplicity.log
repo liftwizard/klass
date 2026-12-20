@@ -1,3 +1,14 @@
-(MissingSemicolonServiceMultiplicity.klass:9) Missing semi-colon after service multiplicity declaration. MissingSemicolonServiceMultiplicity.klass[9:8]
-            multiplicity: one
-        }
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: Missing semi-colon after service multiplicity declaration.[m
+
+At (MissingSemicolonServiceMultiplicity.klass:9:9)
+
+[39m8║             [35mmultiplicity[36m: [35mone
+[39m9║         [36m}
+[39m ║ [31m        ^
+[m
+[36mLocation:  [mMissingSemicolonServiceMultiplicity.klass:9:9[m
+[36mFile:      [mMissingSemicolonServiceMultiplicity.klass[m
+[36mLine:      [m9[m
+[36mCharacter: [m9
+═════════════════════════════════════════════════════════════════════════════════════════════

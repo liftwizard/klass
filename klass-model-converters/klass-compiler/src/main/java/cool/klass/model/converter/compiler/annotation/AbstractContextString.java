@@ -54,7 +54,17 @@ public abstract class AbstractContextString
 
 	public String toString(int lineNumberWidth)
 	{
-		MutableList<String> strings = ArrayAdapter.adapt(this.string.split("\n"));
+		String[] lines = this.string.split("\n");
+		if (lines.length == 0)
+		{
+			// A blank line splits into no strings, and is still shown with its line number
+			String lineNumberString = this.getLineNumberString(this.line);
+			return Ansi.ansi()
+				.fgDefault()
+				.a(AbstractContextString.padLeft(lineNumberString, lineNumberWidth))
+				.toString();
+		}
+		MutableList<String> strings = ArrayAdapter.adapt(lines);
 		return strings
 			.collectWithIndex((string, index) -> this.toString(string, index, lineNumberWidth))
 			.makeString("\n");

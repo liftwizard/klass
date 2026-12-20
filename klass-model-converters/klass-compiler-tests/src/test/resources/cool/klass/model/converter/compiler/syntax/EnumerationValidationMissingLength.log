@@ -1,3 +1,14 @@
-(EnumerationValidationMissingLength.klass:6) missing IntegerLiteral at ')' EnumerationValidationMissingLength.klass[6:33]
-    id: Long key;
-    status: Status key maxLength();
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: missing IntegerLiteral at ')'[m
+
+At (EnumerationValidationMissingLength.klass:6:34)
+
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mstatus[36m: [39mStatus [32mkey [32mmaxLength[36m([36m)[36m;
+[39m ║ [31m                                 ^
+[m
+[36mLocation:  [mEnumerationValidationMissingLength.klass:6:34[m
+[36mFile:      [mEnumerationValidationMissingLength.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m34
+═════════════════════════════════════════════════════════════════════════════════════════════

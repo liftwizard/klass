@@ -21,7 +21,7 @@ import java.util.Optional;
 import cool.klass.generator.service.ServiceResourceGenerator;
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.KlassCompiler;
+import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
@@ -59,14 +59,8 @@ class ServiceResourceGeneratorTest
 	{
 		String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
 
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
-			0,
-			Optional.empty(),
-			"example.klass",
-			sourceCodeText
-		);
-		var compiler = new KlassCompiler(compilationUnit);
-		CompilationResult compilationResult = compiler.compile();
+		ParseResult parseResult = CompilationUnit.createFromText(0, Optional.empty(), "example.klass", sourceCodeText);
+		CompilationResult compilationResult = parseResult.compile();
 
 		if (compilationResult.domainModelWithSourceCode().isEmpty())
 		{

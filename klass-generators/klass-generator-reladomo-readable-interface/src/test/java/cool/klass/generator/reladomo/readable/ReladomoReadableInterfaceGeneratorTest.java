@@ -20,7 +20,7 @@ import java.util.Optional;
 
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.KlassCompiler;
+import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
@@ -50,14 +50,8 @@ class ReladomoReadableInterfaceGeneratorTest
 
 		String klassSourceCode = FileSlurper.slurp(klassSourceCodeName, this.getClass());
 
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
-			0,
-			Optional.empty(),
-			"example.klass",
-			klassSourceCode
-		);
-		var compiler = new KlassCompiler(compilationUnit);
-		CompilationResult compilationResult = compiler.compile();
+		ParseResult parseResult = CompilationUnit.createFromText(0, Optional.empty(), "example.klass", klassSourceCode);
+		CompilationResult compilationResult = parseResult.compile();
 
 		if (compilationResult.domainModelWithSourceCode().isEmpty())
 		{

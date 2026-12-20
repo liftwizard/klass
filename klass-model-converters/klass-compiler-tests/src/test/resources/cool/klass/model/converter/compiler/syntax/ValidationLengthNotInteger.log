@@ -1,3 +1,14 @@
-(ValidationLengthNotInteger.klass:6) mismatched input 'long' expecting IntegerLiteral ValidationLengthNotInteger.klass[6:31]
-    id: Long key;
-    name: String key maxLength(long);
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: mismatched input 'long' expecting IntegerLiteral[m
+
+At (ValidationLengthNotInteger.klass:6:32)
+
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mname[36m: [35mString [32mkey [32mmaxLength[36m([39mlong[36m)[36m;
+[39m ║ [31m                               ^^^^
+[m
+[36mLocation:  [mValidationLengthNotInteger.klass:6:32[m
+[36mFile:      [mValidationLengthNotInteger.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m32
+═════════════════════════════════════════════════════════════════════════════════════════════

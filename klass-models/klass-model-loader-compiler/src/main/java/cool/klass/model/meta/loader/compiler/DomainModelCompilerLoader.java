@@ -28,7 +28,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.KlassCompiler;
+import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
@@ -109,10 +109,7 @@ public class DomainModelCompilerLoader
 		LOGGER.info("Scanning source packages: {}", this.klassSourcePackages);
 		Instant start = Instant.now();
 
-		ImmutableList<CompilationUnit> compilationUnits = this.getCompilationUnits();
-
-		var klassCompiler = new KlassCompiler(compilationUnits);
-		CompilationResult compilationResult = klassCompiler.compile();
+		CompilationResult compilationResult = this.getParseResult().compile();
 		DomainModelWithSourceCode domainModel = this.handleResult(compilationResult);
 
 		Instant end = Instant.now();
@@ -128,7 +125,7 @@ public class DomainModelCompilerLoader
 	}
 
 	@Nonnull
-	private ImmutableList<CompilationUnit> getCompilationUnits()
+	private ParseResult getParseResult()
 	{
 		ImmutableList<URL> urls = this.klassSourcePackages.flatCollectWith(
 			ClasspathHelper::forPackage,
@@ -145,16 +142,16 @@ public class DomainModelCompilerLoader
 
 		LOGGER.debug("Found source files on classpath: {}", klassLocations);
 
-		ImmutableList<CompilationUnit> compilationUnits = klassLocations.collectWithIndex((each, index) ->
+		ImmutableList<ParseResult> parseResults = klassLocations.collectWithIndex((each, index) ->
 			CompilationUnit.createFromClasspathLocation(index, each)
 		);
 
-		if (compilationUnits.isEmpty())
+		if (parseResults.isEmpty())
 		{
 			String message = "Could not find any files matching *.klass in urls: " + urls;
 			throw new RuntimeException(message);
 		}
-		return compilationUnits;
+		return ParseResult.combine(parseResults);
 	}
 
 	@Nonnull

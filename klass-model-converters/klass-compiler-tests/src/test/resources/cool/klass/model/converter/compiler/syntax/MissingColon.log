@@ -1,3 +1,14 @@
-(MissingColon.klass:6) no viable alternative at input 'name String' MissingColon.klass[6:9]
-    id: Long key;
-    name String;
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: no viable alternative at input 'name String'[m
+
+At (MissingColon.klass:6:10)
+
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mname [39mString[36m;
+[39m ║ [31m         ^^^^^^
+[m
+[36mLocation:  [mMissingColon.klass:6:10[m
+[36mFile:      [mMissingColon.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m10
+═════════════════════════════════════════════════════════════════════════════════════════════

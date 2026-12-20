@@ -35,7 +35,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.KlassCompiler;
+import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
 import cool.klass.model.converter.compiler.annotation.GitHubAnnotationRenderer;
@@ -133,11 +133,8 @@ public abstract class AbstractGenerateMojo
 			throw new MojoExecutionException(message);
 		}
 
-		ImmutableList<CompilationUnit> compilationUnits = this.getCompilationUnits(klassLocations);
-
 		// TODO: We should use an abstract DomainModelFactory here, not necessarily the compiler.
-		var klassCompiler = new KlassCompiler(compilationUnits);
-		return klassCompiler.compile();
+		return this.getParseResult(klassLocations).compile();
 	}
 
 	@Nonnull
@@ -275,7 +272,7 @@ public abstract class AbstractGenerateMojo
 		}
 	}
 
-	private ImmutableList<CompilationUnit> getCompilationUnits(ImmutableList<File> klassLocations)
+	private ParseResult getParseResult(ImmutableList<File> klassLocations)
 	{
 		this.getLog().debug("Found source files on classpath: " + klassLocations);
 
@@ -285,14 +282,14 @@ public abstract class AbstractGenerateMojo
 			this.cachedFileContents = this.buildFileContentCache(klassLocations);
 		}
 
-		ImmutableList<CompilationUnit> compilationUnits = klassLocations.collectWithIndex((file, index) ->
+		ImmutableList<ParseResult> parseResults = klassLocations.collectWithIndex((file, index) ->
 		{
 			String path = file.getAbsolutePath();
 			String content = this.cachedFileContents.get(path);
 			return CompilationUnit.createFromText(index, Optional.empty(), path, content);
 		});
 
-		return compilationUnits;
+		return ParseResult.combine(parseResults);
 	}
 
 	private ImmutableMap<String, String> buildFileContentCache(ImmutableList<File> files)

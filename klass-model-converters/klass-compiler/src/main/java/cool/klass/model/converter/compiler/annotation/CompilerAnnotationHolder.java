@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.parser.SyntaxError;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -311,6 +312,29 @@ public class CompilerAnnotationHolder
 		return element instanceof AntlrNamedElement namedElement ?
 			namedElement.getNameContext() :
 			element.getElementContext();
+	}
+
+	public void addSyntaxError(@Nonnull SyntaxError syntaxError)
+	{
+		var offendingContext = new ParserRuleContext();
+		offendingContext.start = syntaxError.offendingToken();
+		offendingContext.stop = syntaxError.offendingToken();
+		var snippet = new Snippet(
+			new SnippetSource(syntaxError.compilationUnit()),
+			offendingContext,
+			Lists.immutable.with(offendingContext),
+			Lists.immutable.empty(),
+			Lists.immutable.with(new SyntaxErrorElement(syntaxError.compilationUnit(), offendingContext))
+		);
+		this.compilerAnnotations.add(
+			new CompilerAnnotation(
+				"ERR_SYNTAX",
+				syntaxError.message(),
+				AnnotationSeverity.ERROR,
+				snippet,
+				Lists.immutable.empty()
+			)
+		);
 	}
 
 	/**
