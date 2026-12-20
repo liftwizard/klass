@@ -4,6 +4,21 @@
 At (InvalidOverridesErrorTest.klass:196:13)
 
 [39m  1║ [35mpackage [39mexample
+[39m163║ [35massociation [39mSuperClassWithUnrelatedNameHasTarget
+[39m164║ [36m{
+[39m166║     [39munrelatedName[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m    ^^^^^^^^^^^^^
+[39m169║ [36m}
+[39m171║ [35minterface [39mInterfaceWithUnrelatedName
+[39m172║ [36m{
+[39m173║     [39munrelatedName[36m: [35mString[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^^
+[39m174║ [36m}
+[39m190║ [35minterface [39mOtherInterfaceWithUnrelatedName
+[39m191║ [36m{
+[39m192║     [39munrelatedName[36m: [35mString[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^^
+[39m193║ [36m}
 [39m195║ [35mclass [39mSubClassInheritingUnrelatedNameThreeTimes
 [39m196║     [35mextends [39mSuperClassWithUnrelatedName
 [39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^

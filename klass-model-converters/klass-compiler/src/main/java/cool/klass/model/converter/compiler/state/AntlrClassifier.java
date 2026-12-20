@@ -602,10 +602,12 @@ public abstract class AntlrClassifier
 				descriptions.getLast()
 			);
 			ImmutableList<AntlrClassifier> owners = conflicting.collect(AntlrProperty::getOwningClassifier);
-			ImmutableList<ParserRuleContext> parentReferences = this.getOffendingParentReferences()
+			MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
+			this.getOffendingParentReferences()
 				.select((parent) -> parent.getOne().getHierarchy().anySatisfy(owners::contains))
-				.collect(Pair::getTwo);
-			compilerAnnotationHolder.add("ERR_OVR_INH", message, this, parentReferences);
+				.forEach((parent) -> offendingElements.add(Tuples.pair(this, parent.getTwo())));
+			conflicting.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getNameContext())));
+			compilerAnnotationHolder.add("ERR_OVR_INH", message, offendingElements);
 		});
 	}
 
