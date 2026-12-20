@@ -13,7 +13,7 @@ At (InferredAuditPropertyDuplicateNameErrorTest.klass:14:5)
 [39m14║     [39mcreatedOn[36m: [35mString[36m;
 [39m  ║ [31m    ^^^^^^^^^
 [39m +║     [39mcreatedOn[36m: [35mInstant [32mcreatedOn [32mfinal[36m;
-[39m  ║ [31m    ^^^^^^^^^
+[39m  ║ [31m    +++++++++
 [39m15║ [36m}
 [m
 [36mLocation:  [mInferredAuditPropertyDuplicateNameErrorTest.klass:14:5[m
