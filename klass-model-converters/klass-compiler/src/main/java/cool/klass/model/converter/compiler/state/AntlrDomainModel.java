@@ -636,9 +636,6 @@ public class AntlrDomainModel
 		return null;
 	}
 
-	/**
-	 * Reports each duplicated top level name once per file, underlining every element in the file that declares the name.
-	 */
 	private void reportDuplicateTopLevelNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.topLevelElements.groupBy(AntlrTopLevelElement::getName).forEachKeyMultiValues((name, elementsWithName) ->
@@ -648,21 +645,11 @@ public class AntlrDomainModel
 			{
 				return;
 			}
-			duplicates
-				.groupBy((duplicate) -> duplicate.getCompilationUnit().get())
-				.forEachKeyMultiValues((compilationUnit, elementsInSameFile) ->
-				{
-					ImmutableList<AntlrTopLevelElement> duplicatesInSameFile = Lists.immutable.withAll(
-						elementsInSameFile
-					);
-					compilerAnnotationHolder.add(
-						"ERR_DUP_TOP",
-						"Duplicate top level item name: '%s'.".formatted(name),
-						duplicatesInSameFile.getFirst(),
-						duplicatesInSameFile.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-						duplicatesInSameFile.collect(AntlrTopLevelElement::getNameContext)
-					);
-				});
+			compilerAnnotationHolder.add(
+				"ERR_DUP_TOP",
+				"Duplicate top level item name: '%s'.".formatted(name),
+				duplicates.collect((each) -> Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getNameContext()))
+			);
 		});
 	}
 
