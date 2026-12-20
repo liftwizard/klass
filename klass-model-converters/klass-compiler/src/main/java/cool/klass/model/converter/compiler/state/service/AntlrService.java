@@ -159,13 +159,6 @@ public class AntlrService
 		return this.serviceCriteriaByContext.get(ctx);
 	}
 
-	public void reportDuplicateVerb(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format("Duplicate verb: '%s'.", this.verb.getVerb());
-
-		compilerAnnotationHolder.add("ERR_DUP_VRB", message, this, this.verb.getElementContext());
-	}
-
 	public void enterServiceCriteriaDeclaration(@Nonnull AntlrServiceCriteria serviceCriteria)
 	{
 		this.serviceCriterias.add(serviceCriteria);

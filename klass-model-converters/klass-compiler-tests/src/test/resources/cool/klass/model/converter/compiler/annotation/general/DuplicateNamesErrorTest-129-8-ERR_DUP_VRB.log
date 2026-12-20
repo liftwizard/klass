@@ -11,6 +11,14 @@ At (DuplicateNamesErrorTest.klass:129:9)
 [39m   ║ [31m        ^^^
 [39m130║         [36m{
 [39m133║         [36m}
+[39m134║         [32mGET
+[39m   ║ [31m        ^^^
+[39m135║         [36m{
+[39m138║         [36m}
+[39m139║         [32mGET
+[39m   ║ [31m        ^^^
+[39m140║         [36m{
+[39m143║         [36m}
 [39m144║ [36m}
 [m
 [36mLocation:  [mDuplicateNamesErrorTest.klass:129:9[m

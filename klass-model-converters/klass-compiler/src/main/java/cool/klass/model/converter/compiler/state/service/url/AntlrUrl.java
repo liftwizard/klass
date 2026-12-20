@@ -32,7 +32,6 @@ import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.property.ParameterHolder;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
-import cool.klass.model.converter.compiler.state.service.AntlrVerb;
 import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
 import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
@@ -40,7 +39,6 @@ import cool.klass.model.meta.domain.service.ServiceImpl.ServiceBuilder;
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
-import org.eclipse.collections.api.bag.ImmutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -203,16 +201,22 @@ public class AntlrUrl
 
 	private void reportDuplicateVerbErrors(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableBag<Verb> duplicateVerbs = this.services
-			.collect(AntlrService::getVerb)
-			.collect(AntlrVerb::getVerb)
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1)
-			.toImmutable();
-
 		this.services
-			.select((each) -> duplicateVerbs.contains(each.getVerb().getVerb()))
-			.forEachWith(AntlrService::reportDuplicateVerb, compilerAnnotationHolder);
+			.groupBy((service) -> service.getVerb().getVerb())
+			.forEachKeyMultiValues((verb, servicesWithVerb) ->
+			{
+				if (servicesWithVerb.size() > 1)
+				{
+					ImmutableList<AntlrService> duplicates = Lists.immutable.withAll(servicesWithVerb);
+					compilerAnnotationHolder.add(
+						"ERR_DUP_VRB",
+						"Duplicate verb: '%s'.".formatted(verb),
+						duplicates.getFirst(),
+						duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+						duplicates.collect((service) -> service.getVerb().getElementContext())
+					);
+				}
+			});
 	}
 
 	private void reportNoVerbs(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
