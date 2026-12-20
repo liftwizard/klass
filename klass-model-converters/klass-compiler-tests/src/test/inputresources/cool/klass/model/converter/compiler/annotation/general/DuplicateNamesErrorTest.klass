@@ -142,3 +142,61 @@ service DuplicateVerbResource on DuplicateVerb
             projection: DuplicateVerbProjection;
         }
 }
+
+user User1
+{
+    userId: String key userId maximumLength(256);
+}
+
+user User2
+{
+    userId: String key userId maximumLength(256);
+}
+
+user User3
+{
+    userId: String key userId maximumLength(256);
+}
+
+class DuplicateServiceGroupClass
+{
+    id: Long id;
+}
+
+projection DuplicateServiceGroupProjection on DuplicateServiceGroupClass
+{
+    id: "Duplicate Service Group ID",
+}
+
+service FirstDuplicateServiceGroupResource on DuplicateServiceGroupClass
+{
+    /firstDuplicateServiceGroup/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : DuplicateServiceGroupProjection;
+        }
+}
+
+service SecondDuplicateServiceGroupResource on DuplicateServiceGroupClass
+{
+    /secondDuplicateServiceGroup/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : DuplicateServiceGroupProjection;
+        }
+}
+
+service ThirdDuplicateServiceGroupResource on DuplicateServiceGroupClass
+{
+    /thirdDuplicateServiceGroup/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : DuplicateServiceGroupProjection;
+        }
+}
