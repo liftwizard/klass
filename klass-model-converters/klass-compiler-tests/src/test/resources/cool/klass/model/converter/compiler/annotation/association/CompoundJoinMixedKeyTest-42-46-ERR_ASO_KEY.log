@@ -1,0 +1,21 @@
+════════════════════════════════════════ [35mERR_ASO_KEY[m ════════════════════════════════════════
+[31mError: Association 'RepeatedMatchJoin' has foreign keys on both sides: 'RepeatedMatchTarget.sourceId' and 'RepeatedMatchSource.targetId'.[m
+
+At (CompoundJoinMixedKeyTest.klass:42:47)
+
+[39m 1║ [35mpackage [39mdummy
+[39m35║ [35massociation [39mRepeatedMatchJoin
+[39m36║ [36m{
+[39m40║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mRepeatedMatchTarget[36m.[39mid
+[39m  ║ [31m                      ^^^^^^^^
+[39m41║             [35m&& [32mthis[36m.[39mtargetId [35m== [39mRepeatedMatchTarget[36m.[39mid
+[39m  ║ [31m                    ^^^^^^^^
+[39m42║             [35m&& [32mthis[36m.[39mid [35m== [39mRepeatedMatchTarget[36m.[39msourceId
+[39m  ║ [31m                                              ^^^^^^^^
+[39m43║ [36m}
+[m
+[36mLocation:  [mCompoundJoinMixedKeyTest.klass:42:47[m
+[36mFile:      [mCompoundJoinMixedKeyTest.klass[m
+[36mLine:      [m42[m
+[36mCharacter: [m47
+═════════════════════════════════════════════════════════════════════════════════════════════
