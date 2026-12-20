@@ -77,29 +77,6 @@ association BoardingHasCat
     relationship this.guestName == Cat.name
 }
 
-// A String foreign key that matches one inherited key through required associations to two subclasses, which no animal can satisfy.
-class Race
-{
-    track: String key;
-    runnerName: String;
-}
-
-association RaceHasDog
-{
-    dogRaces: Race[0..*];
-    dogRunner: Dog[1..1];
-
-    relationship this.runnerName == Dog.name
-}
-
-association RaceHasCat
-{
-    catRaces: Race[0..*];
-    catRunner: Cat[1..1];
-
-    relationship this.runnerName == Cat.name
-}
-
 // A String foreign key that matches an inherited key through an association to a subclass in a skipped package, which has no rows.
 class Wheel
 {

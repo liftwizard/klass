@@ -1,0 +1,32 @@
+════════════════════════════════════════ [35mERR_FOR_REQ[m ════════════════════════════════════════
+[31mError: Foreign key 'RequiredSiblingsSource.targetId' is shared by required association ends 'RequiredSiblingsSource.firstSubTarget', 'RequiredSiblingsSource.secondSubTarget' and 'RequiredSiblingsSource.superTarget', whose types 'FirstSubTarget', 'SecondSubTarget' and 'SuperTarget' have no concrete class in common.[m
+
+At (ForeignKeyMatchingDifferentKeysErrorTest.klass:242:5)
+
+[39m  1║ [35mpackage [39mdummy
+[39m239║ [35mclass [39mRequiredSiblingsSource
+[39m240║ [36m{
+[39m242║     [39mtargetId[36m: [35mLong [32mprivate[36m;
+[39m   ║ [31m    ^^^^^^^^
+[39m243║ [36m}
+[39m245║ [35massociation [39mRequiredSiblingsSourceHasFirstSubTarget
+[39m246║ [36m{
+[39m248║     [39mfirstSubTarget                         [36m: [39mFirstSubTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m                                             ^^^^^^^^^^^^^^^^^^^^
+[39m251║ [36m}
+[39m253║ [35massociation [39mRequiredSiblingsSourceHasSecondSubTarget
+[39m254║ [36m{
+[39m256║     [39msecondSubTarget                         [36m: [39mSecondSubTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m                                              ^^^^^^^^^^^^^^^^^^^^^
+[39m259║ [36m}
+[39m261║ [35massociation [39mRequiredSiblingsSourceHasSuperTarget
+[39m262║ [36m{
+[39m264║     [39msuperTarget                         [36m: [39mSuperTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m                                          ^^^^^^^^^^^^^^^^^
+[39m267║ [36m}
+[m
+[36mLocation:  [mForeignKeyMatchingDifferentKeysErrorTest.klass:242:5[m
+[36mFile:      [mForeignKeyMatchingDifferentKeysErrorTest.klass[m
+[36mLine:      [m242[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

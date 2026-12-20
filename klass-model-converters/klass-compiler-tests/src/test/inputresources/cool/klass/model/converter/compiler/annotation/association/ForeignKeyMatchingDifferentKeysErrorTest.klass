@@ -236,7 +236,6 @@ association VersionedSourceVersionHasUser
     relationship this.versionedSourceId == User.userId
 }
 
-// TODO: Report a foreign key whose required association ends are typed as classes that share no concrete class with a compiler error
 class RequiredSiblingsSource
 {
     id      : Long key;

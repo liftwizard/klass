@@ -769,6 +769,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	private void reportInvalidForeignKeyProperties(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportForeignKeyMatchingDifferentKeys(compilerAnnotationHolder);
+		this.reportForeignKeyRequiredEndsWithoutCommonClass(compilerAnnotationHolder);
 		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
 			this.reportInvalidForeignKeyProperties(compilerAnnotationHolder, associationEnd)
 		);
@@ -943,6 +944,60 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			sharedKeyClassFix
 		);
 		compilerAnnotationHolder.add("ERR_FOR_KEY", message, offendingElements);
+	}
+
+	/**
+	 * Reports once that the required association ends that share this foreign key are typed as classes with no concrete class in common, underlining it and the type and multiplicity of each such end.
+	 */
+	private void reportForeignKeyRequiredEndsWithoutCommonClass(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder
+	)
+	{
+		ImmutableList<AntlrAssociationEnd> requiredEnds = this.keysMatchingThisForeignKey
+			.keysView()
+			.select(AntlrAssociationEnd::isToOneRequired)
+			.toImmutableList();
+		// A foreign key that matches different keys is reported as ERR_FOR_KEY.
+		if (
+			requiredEnds.size() <= 1 ||
+			this.keysMatchingThisForeignKey
+				.valuesView()
+				.flatCollect((keysOfEnd) -> keysOfEnd)
+				.toSet()
+				.size() > 1 ||
+			requiredEnds
+				.getFirst()
+				.getType()
+				.getConcreteClasses()
+				.anySatisfy((each) ->
+					requiredEnds.allSatisfy((end) -> end.getType().getConcreteClasses().contains(each))
+				)
+		)
+		{
+			return;
+		}
+
+		ImmutableList<String> endNames = requiredEnds.collect(
+			(end) -> "'" + end.getOwningClassifier().getName() + "." + end.getName() + "'"
+		);
+		ImmutableList<String> typeNames = requiredEnds.collect((end) -> "'" + end.getType().getName() + "'").distinct();
+		String message = String.format(
+			"Foreign key '%s.%s' is shared by required association ends %s and %s, whose types %s and %s have no concrete class in common.",
+			this.owningClassifier.getName(),
+			this.getName(),
+			endNames.take(endNames.size() - 1).makeString(),
+			endNames.getLast(),
+			typeNames.take(typeNames.size() - 1).makeString(),
+			typeNames.getLast()
+		);
+		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
+		offendingElements.add(Tuples.pair(this, this.getNameContext()));
+		requiredEnds.forEach((end) ->
+		{
+			offendingElements.add(Tuples.pair(end, end.getTypeIdentifier()));
+			offendingElements.add(Tuples.pair(end, end.getMultiplicity().getElementContext()));
+		});
+		compilerAnnotationHolder.add("ERR_FOR_REQ", message, offendingElements);
 	}
 
 	private void reportInvalidUserIdProperties(CompilerAnnotationHolder compilerAnnotationHolder)
