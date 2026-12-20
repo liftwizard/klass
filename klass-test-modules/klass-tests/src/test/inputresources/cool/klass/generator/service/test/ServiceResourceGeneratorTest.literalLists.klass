@@ -1,0 +1,54 @@
+package cool.klass.generator.service.test
+
+class ListedValue
+{
+    id: Long key;
+    name: String;
+    rank: Integer;
+    weight: Double;
+    ratio: Float;
+}
+
+projection ListedValueProjection on ListedValue
+{
+    name: "ListedValue name",
+}
+
+service ListedValueResource on ListedValue
+{
+    /listedValue/ids
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.id in (1, 2);
+            projection  : ListedValueProjection;
+        }
+    /listedValue/names
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.name in ("first", "second");
+            projection  : ListedValueProjection;
+        }
+    /listedValue/ranks
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.rank in (1, 2);
+            projection  : ListedValueProjection;
+        }
+    /listedValue/weights
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.weight in (1.5, 2.5);
+            projection  : ListedValueProjection;
+        }
+    /listedValue/ratios
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.ratio in (1.5, 2.5);
+            projection  : ListedValueProjection;
+        }
+}
