@@ -117,14 +117,6 @@ class SharedForeignKeyChild
     score   : Integer;
 }
 
-association SharedForeignKeyParentHasChildren
-{
-    sharedForeignKeyParent  : SharedForeignKeyParent[1..1];
-    sharedForeignKeyChildren: SharedForeignKeyChild[0..*];
-
-    relationship this.id == SharedForeignKeyChild.parentId
-}
-
 // Same column to the same key as SharedForeignKeyParentHasChildren, so its index is an exact duplicate
 association SharedForeignKeyParentHasPositiveChildren
 {
@@ -132,4 +124,12 @@ association SharedForeignKeyParentHasPositiveChildren
     positiveChildren      : SharedForeignKeyChild[0..*];
 
     relationship this.id == SharedForeignKeyChild.parentId && SharedForeignKeyChild.score > 0
+}
+
+association SharedForeignKeyParentHasChildren
+{
+    sharedForeignKeyParent  : SharedForeignKeyParent[1..1];
+    sharedForeignKeyChildren: SharedForeignKeyChild[0..*];
+
+    relationship this.id == SharedForeignKeyChild.parentId
 }
