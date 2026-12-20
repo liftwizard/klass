@@ -25,7 +25,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import org.eclipse.collections.api.list.ImmutableList;
 
 /**
- * A compiler error or warning: its code, message, and severity, and the snippet of source it points at.
+ * A compiler error or warning: its code, message, and severity, the snippet of source it points at, and the snippets in other sources when the error spans several.
  * Rendering it as text is the job of {@link CompilerAnnotationRenderer}.
  */
 public class CompilerAnnotation
@@ -50,17 +50,22 @@ public class CompilerAnnotation
 	@Nonnull
 	private final Snippet snippet;
 
+	@Nonnull
+	private final ImmutableList<Snippet> otherSnippets;
+
 	CompilerAnnotation(
 		@Nonnull String annotationCode,
 		@Nonnull String message,
 		@Nonnull AnnotationSeverity severity,
-		@Nonnull Snippet snippet
+		@Nonnull Snippet snippet,
+		@Nonnull ImmutableList<Snippet> otherSnippets
 	)
 	{
 		this.annotationCode = Objects.requireNonNull(annotationCode);
 		this.message = Objects.requireNonNull(message);
 		this.severity = Objects.requireNonNull(severity);
 		this.snippet = Objects.requireNonNull(snippet);
+		this.otherSnippets = Objects.requireNonNull(otherSnippets);
 	}
 
 	@Nonnull
@@ -95,6 +100,12 @@ public class CompilerAnnotation
 	Snippet getSnippet()
 	{
 		return this.snippet;
+	}
+
+	@Nonnull
+	ImmutableList<Snippet> getOtherSnippets()
+	{
+		return this.otherSnippets;
 	}
 
 	@Nonnull

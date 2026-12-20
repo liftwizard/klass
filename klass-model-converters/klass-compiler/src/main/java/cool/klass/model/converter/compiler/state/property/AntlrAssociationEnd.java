@@ -24,11 +24,9 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
-import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
@@ -243,22 +241,6 @@ public class AntlrAssociationEnd
 				Lists.immutable.with(this.nameContext, this.getElementContext().classReference())
 			);
 		}
-	}
-
-	public void reportDuplicateOppositeWithModifier(
-		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull AntlrClassifier classifier,
-		@Nonnull String modifierString,
-		@Nonnull AnnotationSeverity severity
-	)
-	{
-		AntlrModifier modifier = this.getModifiers().detectWith(AntlrModifier::is, modifierString);
-		String message = String.format(
-			"Multiple %s association ends point at '%s'.",
-			modifierString,
-			classifier.getName()
-		);
-		compilerAnnotationHolder.add("ERR_DUP_END", message, modifier, severity);
 	}
 
 	private void reportPluralName(CompilerAnnotationHolder compilerAnnotationHolder)
