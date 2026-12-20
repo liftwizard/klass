@@ -17,15 +17,8 @@
 package cool.klass.model.converter.compiler.annotation.association;
 
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
-import org.junit.jupiter.api.Test;
 
 class RelationshipStringLiteralErrorTest
 	extends AbstractKlassCompilerErrorTestCase
 {
-	@Test
-	@Override
-	public void smokeTest()
-	{
-		this.assertCompilationSucceeds(true);
-	}
 }
