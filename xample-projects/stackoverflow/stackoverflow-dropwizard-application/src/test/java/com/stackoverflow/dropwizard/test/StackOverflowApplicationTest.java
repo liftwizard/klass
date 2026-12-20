@@ -49,6 +49,7 @@ class StackOverflowApplicationTest
 		this.put_new_answer_outside_projection();
 		this.post_duplicate_tags();
 		this.post_generated_duplicate_tags();
+		this.get_votes_by_direction();
 	}
 
 	private void post_vote()
@@ -386,5 +387,27 @@ class StackOverflowApplicationTest
 			.post(Entity.json(json));
 
 		this.assertResponse("post_generated_duplicate_tags", Status.BAD_REQUEST, response);
+	}
+
+	// Runs last so that the earlier responses keep their timestamps
+	private void get_votes_by_direction()
+	{
+		Client client = this.getClient("get_votes_by_direction");
+
+		this.assertVotes(client, "upVotes", "get_up_votes");
+		this.assertVotes(client, "downVotes", "get_down_votes");
+	}
+
+	private void assertVotes(@Nonnull Client client, String direction, String testName)
+	{
+		Response response = client
+			.target("http://localhost:{port}/api/question/{id}/{direction}")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.resolveTemplate("id", 1)
+			.resolveTemplate("direction", direction)
+			.request()
+			.get();
+
+		this.assertResponse(testName, Status.OK, response);
 	}
 }
