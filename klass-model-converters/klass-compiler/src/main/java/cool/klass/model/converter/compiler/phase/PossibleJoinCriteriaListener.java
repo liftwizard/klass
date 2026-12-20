@@ -117,7 +117,7 @@ public class PossibleJoinCriteriaListener
 		ExpressionValueContext target = ctx.target;
 
 		boolean noThisReference = source.thisMemberReferencePath() == null && target.thisMemberReferencePath() == null;
-		boolean noTypeReference = source.typeMemberReferencePath() == null && target.typeMemberReferencePath() == null;
+		boolean noTypeReference = !this.isTypeMember(source) && !this.isTypeMember(target);
 		if (noThisReference || noTypeReference)
 		{
 			// This criteria compares a property with a literal or null, so it only filters rows and no foreign key is inferred from it
@@ -144,6 +144,12 @@ public class PossibleJoinCriteriaListener
 		}
 
 		// TODO: check time ranges against time instants
+	}
+
+	private boolean isTypeMember(@Nonnull ExpressionValueContext expressionValue)
+	{
+		TypeMemberReferencePathContext typeMemberReferencePath = expressionValue.typeMemberReferencePath();
+		return typeMemberReferencePath != null && !this.domainModel.isEnumerationLiteral(typeMemberReferencePath);
 	}
 
 	@Override
@@ -174,6 +180,11 @@ public class PossibleJoinCriteriaListener
 	public void enterTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
 		super.enterTypeMemberReferencePath(ctx);
+
+		if (this.domainModel.isEnumerationLiteral(ctx))
+		{
+			return;
+		}
 
 		ClassReferenceContext classReferenceContext = ctx.classReference();
 		List<AssociationEndReferenceContext> associationEndReferenceContexts = ctx.associationEndReference();

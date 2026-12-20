@@ -99,6 +99,11 @@ public class AntlrEnumeration
 		);
 	}
 
+	public AntlrEnumerationLiteral getEnumerationLiteralByName(String name)
+	{
+		return this.enumerationLiteralsByName.getIfAbsentValue(name, AntlrEnumerationLiteral.NOT_FOUND);
+	}
+
 	public EnumerationBuilder build()
 	{
 		if (this.enumerationBuilder != null)

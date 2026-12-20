@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_MEM_TYP[m ════════════════════════════════════════
-[31mError: Cannot find class 'UnresolvedClass'.[m
+[31mError: Cannot find class or enumeration 'UnresolvedClass'.[m
 
 At (UnresolvedTypesErrorTest.klass:99:30)
 
