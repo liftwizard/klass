@@ -34,7 +34,6 @@ class KlassBootstrappedMetaModelManualTest
 		this.assertGraphQL("graphql.packageableElements");
 		this.assertGraphQL("graphql.enumerations");
 		this.assertGraphQL("graphql.enumerationsByOperationOrderedByName");
-		// TODO: Order and filter by inherited properties, and return no error
 		this.assertGraphQL("graphql.enumerationsOrderedByOrdinal");
 		this.assertGraphQL("graphql.enumerationsFilteredByPackageName");
 		this.assertGraphQL("graphql.classesFilteredByDataTypePropertyName");
