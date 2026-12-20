@@ -18,7 +18,6 @@ package cool.klass.model.converter.compiler.state;
 
 import java.util.LinkedHashMap;
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -28,7 +27,7 @@ import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBui
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.eclipse.collections.api.bag.MutableBag;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -181,18 +180,24 @@ public class AntlrEnumeration
 
 	public void logDuplicatePrettyNames(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		MutableBag<String> duplicatePrettyNames = this.enumerationLiteral
-			.collect(AntlrEnumerationLiteral::getPrettyName)
-			.select(Optional::isPresent)
-			.collect(Optional::get)
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences > 1);
-
 		this.enumerationLiteral
-			.asLazy()
-			.select((each) -> each.getPrettyName().isPresent())
-			.select((each) -> duplicatePrettyNames.contains(each.getPrettyName().get()))
-			.forEachWith(AntlrEnumerationLiteral::reportDuplicatePrettyName, compilerAnnotationHolder);
+			.groupByEach((each) -> each.getPrettyName().stream().toList())
+			.forEachKeyMultiValues((prettyName, literalsWithPrettyName) ->
+			{
+				if (literalsWithPrettyName.size() > 1)
+				{
+					ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literalsWithPrettyName);
+					compilerAnnotationHolder.add(
+						"ERR_DUP_LIT",
+						"Duplicate enumeration pretty name: '%s'.".formatted(prettyName),
+						duplicates.getFirst(),
+						duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+						duplicates.<ParserRuleContext>collect((each) ->
+							each.getElementContext().enumerationPrettyName()
+						)
+					);
+				}
+			});
 	}
 
 	@Override
