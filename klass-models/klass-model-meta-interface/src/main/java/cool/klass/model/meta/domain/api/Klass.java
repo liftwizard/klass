@@ -35,6 +35,7 @@ public interface Klass
 	extends Classifier
 {
 	String AGGREGATES_RELATIONSHIP_NAME = "aggregates";
+	String AGGREGATES_OBJECT_NAME_SUFFIX = "Aggregates";
 
 	@Override
 	default void visit(TopLevelElementVisitor visitor)
@@ -84,7 +85,7 @@ public interface Klass
 	@Nonnull
 	default String getAggregatesObjectName()
 	{
-		return this.getName() + "Aggregates";
+		return this.getName() + AGGREGATES_OBJECT_NAME_SUFFIX;
 	}
 
 	@Nonnull
