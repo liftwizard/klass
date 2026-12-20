@@ -424,10 +424,33 @@ public class QuestionResource
     @Timed
     @ExceptionMetered
     @GET
+    @Path("/questionVersionsWithVotes/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    @JsonView(QuestionVotesProjection_JsonView.class)
+    public List<Question> method10(@PathParam("id") Long id)
+    {
+        // Question
+
+        Operation queryOperation     = QuestionFinder.id().eq(id)
+                .and(QuestionFinder.system().equalsEdgePoint());
+
+        QuestionList result = QuestionFinder.findMany(queryOperation);
+        // Deep fetch using projection QuestionVotesProjection
+        result.deepFetch(QuestionFinder.aggregates());
+
+        result.setOrderBy(QuestionFinder.systemFrom().ascendingOrderBy());
+        result.setBypassCache(true);
+
+        return result;
+    }
+
+    @Timed
+    @ExceptionMetered
+    @GET
     @Path("/user/{userId}/questions")
     @Produces(MediaType.APPLICATION_JSON)
     @JsonView(QuestionReadProjection_JsonView.class)
-    public List<Question> method10(@PathParam("userId") String userId)
+    public List<Question> method11(@PathParam("userId") String userId)
     {
         // Question
 

@@ -77,6 +77,8 @@ class StackOverflowApplicationTest
 			"get_aggregates_by_average_answer_score"
 		);
 		this.assertAggregates(client, "questionsWithoutAnswers", "get_aggregates_without_answers");
+		// Question 1 was edited before it got its vote and its answers, so its first version had none
+		this.assertAggregates(client, "questionVersionsWithVotes/1", "get_aggregates_of_versions");
 	}
 
 	private void postAggregateData(Client client, String path, String inputName, String user, String testName)

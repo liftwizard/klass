@@ -595,6 +595,14 @@ service QuestionResource on Question
             projection  : QuestionVotesProjection;
             orderBy     : this.id ascending;
         }
+    /questionVersionsWithVotes/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.id == id && this.system equalsEdgePoint;
+            projection  : QuestionVotesProjection;
+            orderBy     : this.systemFrom ascending;
+        }
 
     // TODO: Type inference on url parameters
     // TODO: Consider adding a primitive type UserId
