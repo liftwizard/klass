@@ -539,9 +539,7 @@ public abstract class AntlrClassifier
 				)
 			)
 			.forEach((parent) -> offendingElements.add(Tuples.pair(this, parent.getTwo())));
-		ambiguous.forEach((inherited) ->
-			inherited.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getNameContext())))
-		);
+		ambiguous.forEachWith(ImmutableList::forEach, (each) -> offendingElements.add(Tuples.pair(each, each.getNameContext())));
 		compilerAnnotationHolder.add("ERR_OVR_AMB", message, offendingElements);
 	}
 
