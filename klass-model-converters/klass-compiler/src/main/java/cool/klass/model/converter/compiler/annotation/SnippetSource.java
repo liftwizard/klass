@@ -29,7 +29,7 @@ import org.eclipse.collections.api.set.SetIterable;
 
 /**
  * The compilation units an annotation renders its source snippet from: one root file, the compilation unit the annotation points into, and the in-place macro compilation units grafted into the root file.
- * Each grafted unit is inserted where it is grafted: into a one-line context, like the key modifier inferred from id, its tokens go into that line right after the modifier that implies them; into a longer context, like inferred audit properties, its lines go after the last root line at or before the context's stop.
+ * Each grafted unit is inserted where it is grafted: into the line of the modifier that implies it, like the key modifier inferred from id, its tokens go right after that modifier; into any other context, like the class body that gets inferred audit properties, its lines go after the last root line at or before the context's stop.
  */
 public record SnippetSource(
 	@Nonnull CompilationUnit rootCompilationUnit,
@@ -127,9 +127,12 @@ public record SnippetSource(
 				graftedCompilationUnit,
 				this.rootCompilationUnit
 			);
-			if (graftContext.getStart().getLine() == graftContext.getStop().getLine())
+			Token macroStop = graftedCompilationUnit.getMacroElement().orElseThrow().getElementContext().getStop();
+			if (
+				graftContext.getStart().getLine() == macroStop.getLine() &&
+				graftContext.getStop().getLine() == macroStop.getLine()
+			)
 			{
-				Token macroStop = graftedCompilationUnit.getMacroElement().orElseThrow().getElementContext().getStop();
 				ParserRuleContext graftedContext = graftedCompilationUnit.getParserContext();
 				ImmutableList<Token> graftedTokens = Lists.immutable.withAll(
 					this.getTokenStream(graftedContext.getStart()).get(
