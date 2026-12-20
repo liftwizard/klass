@@ -546,17 +546,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
-		for (AbstractAntlrPropertyValidation minLengthValidation : validations)
-		{
-			ParserRuleContext offendingToken = minLengthValidation.getElementContext();
-			String message = String.format("Duplicate validation '%s'.", offendingToken.getText());
-			compilerAnnotationHolder.add(
-				"ERR_DUP_VAL",
-				message,
-				minLengthValidation,
-				minLengthValidation.getKeywordToken()
-			);
-		}
+		AbstractAntlrPropertyValidation firstValidation = validations.getFirst();
+		String message = String.format("Duplicate validation '%s'.", firstValidation.getElementContext().getText());
+		ImmutableList<ParserRuleContext> keywordTokens = validations
+			.<ParserRuleContext>collect(AbstractAntlrPropertyValidation::getKeywordToken)
+			.toImmutable();
+		compilerAnnotationHolder.add("ERR_DUP_VAL", message, firstValidation, keywordTokens);
 	}
 
 	protected abstract void reportInvalidIdProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder);
