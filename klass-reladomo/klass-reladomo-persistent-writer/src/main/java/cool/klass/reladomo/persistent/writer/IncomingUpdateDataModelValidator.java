@@ -23,7 +23,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -404,17 +403,18 @@ public class IncomingUpdateDataModelValidator
 			try
 			{
 				JsonNode childJsonNode = incomingChildInstances.path(index);
-				// A child without a key has its id inferred on insert, and RequiredPropertiesValidator already validated it as a creation
 				incomingKeys
 					.get(index)
-					.ifPresent((keysFromJsonNode) ->
-						this.handleOwnedChild(
-							associationEnd,
-							childJsonNode,
-							keysFromJsonNode,
-							incomingKeyCounts,
-							persistentChildInstancesByKey
-						)
+					.ifPresentOrElse(
+						(keysFromJsonNode) ->
+							this.handleOwnedChild(
+								associationEnd,
+								childJsonNode,
+								keysFromJsonNode,
+								incomingKeyCounts,
+								persistentChildInstancesByKey
+							),
+						() -> this.handleOwnedChildWithoutKey(associationEnd, childJsonNode)
 					);
 			}
 			finally
@@ -453,6 +453,21 @@ public class IncomingUpdateDataModelValidator
 		return validator.validate();
 	}
 
+	private void handleOwnedChildWithoutKey(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode childJsonNode)
+	{
+		if (this.jsonNodeNeedsIdInferredOnInsert(childJsonNode, associationEnd))
+		{
+			// The id is inferred on insert, and RequiredPropertiesValidator already validated the child as a creation
+			return;
+		}
+
+		// A child without all of its keys cannot be looked up, so it is validated in the mode of its parent, which reports the missing key
+		if (this.hasRequiredProperties(associationEnd, (ObjectNode) childJsonNode, this.operationMode))
+		{
+			throw this.getMissingKeyAssertion(associationEnd, childJsonNode);
+		}
+	}
+
 	private void handleOwnedChild(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode childJsonNode,
@@ -464,16 +479,6 @@ public class IncomingUpdateDataModelValidator
 		if (!(childJsonNode instanceof ObjectNode childObjectNode))
 		{
 			throw new AssertionError(this.getJsonTypeError("object", childJsonNode));
-		}
-
-		if (keysFromJsonNode.contains(null))
-		{
-			// A child without all of its keys cannot be looked up, so it is validated in the mode of its parent, which reports the missing key
-			if (this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode))
-			{
-				throw this.getMissingKeyAssertion(associationEnd, keysFromJsonNode);
-			}
-			return;
 		}
 
 		if (incomingKeyCounts.occurrencesOf(keysFromJsonNode) > 1)
@@ -517,11 +522,11 @@ public class IncomingUpdateDataModelValidator
 		{
 			if (jsonNode instanceof ObjectNode objectNode && associationEnd.hasRealKeys())
 			{
-				ImmutableList<Object> keys = this.getKeysFromJsonNode(objectNode, associationEnd, this.objectNode);
-				if (keys.contains(null))
-				{
-					throw this.getMissingKeyAssertion(associationEnd, keys);
-				}
+				ImmutableList<Object> keys = this.getKeysFromJsonNode(
+					objectNode,
+					associationEnd,
+					this.objectNode
+				).orElseThrow(() -> this.getMissingKeyAssertion(associationEnd, objectNode));
 
 				// PersistentSynchronizer points the reference at the instance with the incoming key
 				MutableOrderedMap<DataTypeProperty, Object> keysByProperty = OrderedMapAdapter.adapt(
@@ -589,11 +594,7 @@ public class IncomingUpdateDataModelValidator
 				JsonNode childJsonNode = incomingChildInstances.path(index);
 				ImmutableList<Object> keysFromJsonNode = incomingKeys
 					.get(index)
-					.orElseThrow(() -> this.getUnownedChildWithoutKeyAssertion(associationEnd));
-				if (keysFromJsonNode.contains(null))
-				{
-					throw this.getMissingKeyAssertion(associationEnd, keysFromJsonNode);
-				}
+					.orElseThrow(() -> this.getUnownedChildWithoutKeyAssertion(associationEnd, childJsonNode));
 
 				if (incomingKeyCounts.occurrencesOf(keysFromJsonNode) > 1)
 				{
@@ -649,7 +650,7 @@ public class IncomingUpdateDataModelValidator
 
 	/**
 	 * Returns the key of each incoming child, by index.
-	 * A child whose id is inferred on insert has no key, so its entry is empty.
+	 * A child whose id is inferred on insert, or that lacks a key, has an empty entry.
 	 */
 	private ImmutableList<Optional<ImmutableList<Object>>> getIncomingKeys(
 		JsonNode incomingChildInstances,
@@ -661,7 +662,7 @@ public class IncomingUpdateDataModelValidator
 			.collect((incomingInstance) ->
 				this.jsonNodeNeedsIdInferredOnInsert(incomingInstance, associationEnd) ?
 					Optional.<ImmutableList<Object>>empty() :
-					Optional.of(this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode))
+					this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode)
 			);
 	}
 
@@ -705,9 +706,7 @@ public class IncomingUpdateDataModelValidator
 		MutableOrderedMap<ImmutableList<Object>, JsonNode> result = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 		// A missing key is handled, and a duplicate key is asserted on, with its context by the caller's loop over the incoming children
 		incomingKeys.forEachWithIndex((optionalKeys, index) ->
-			optionalKeys
-				.filter((keys) -> !keys.contains(null))
-				.ifPresent((keys) -> result.getIfAbsentPut(keys, incomingInstances.path(index)))
+			optionalKeys.ifPresent((keys) -> result.getIfAbsentPut(keys, incomingInstances.path(index)))
 		);
 		return result.asUnmodifiable();
 	}
@@ -752,12 +751,12 @@ public class IncomingUpdateDataModelValidator
 		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, jsonObjectNode);
 	}
 
-	private AssertionError getMissingKeyAssertion(
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull ImmutableList<Object> keys
-	)
+	private AssertionError getMissingKeyAssertion(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
 	{
-		DataTypeProperty keyProperty = associationEnd.getType().getKeyProperties().get(keys.indexOf(null));
+		DataTypeProperty keyProperty = associationEnd
+			.getType()
+			.getKeyProperties()
+			.detect((each) -> this.getKeyFromJsonNode(each, jsonNode, associationEnd, this.objectNode).isEmpty());
 		String error = String.format(
 			"Error at %s. Expected value for key property '%s.%s: %s%s' but value was null. %s must run first, and its errors must stop the request.",
 			this.getContextString(),
@@ -803,8 +802,16 @@ public class IncomingUpdateDataModelValidator
 		}
 	}
 
-	private AssertionError getUnownedChildWithoutKeyAssertion(@Nonnull AssociationEnd associationEnd)
+	private AssertionError getUnownedChildWithoutKeyAssertion(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull JsonNode childJsonNode
+	)
 	{
+		if (!this.jsonNodeNeedsIdInferredOnInsert(childJsonNode, associationEnd))
+		{
+			return this.getMissingKeyAssertion(associationEnd, childJsonNode);
+		}
+
 		// PersistentSynchronizer only updates the existing children of an unowned association end
 		String error = String.format(
 			"Error at %s. Expected an existing child for unowned association end '%s' but got one without a key. %s must run first, and its errors must stop the request.",
@@ -830,7 +837,7 @@ public class IncomingUpdateDataModelValidator
 		return new AssertionError(error);
 	}
 
-	private ImmutableList<Object> getKeysFromJsonNode(
+	private Optional<ImmutableList<Object>> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull JsonNode parentJsonNode
@@ -838,13 +845,13 @@ public class IncomingUpdateDataModelValidator
 	{
 		Klass type = associationEnd.getType();
 		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
-		return keyProperties.collect((keyProperty) ->
-			this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode)
+		ImmutableList<Object> keys = keyProperties.flatCollect((keyProperty) ->
+			this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode).stream().toList()
 		);
+		return Optional.of(keys).filter((each) -> each.size() == keyProperties.size());
 	}
 
-	@Nullable
-	private Object getKeyFromJsonNode(
+	private Optional<Object> getKeyFromJsonNode(
 		@Nonnull DataTypeProperty keyProperty,
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
@@ -865,10 +872,10 @@ public class IncomingUpdateDataModelValidator
 				this.klass,
 				oppositeForeignKeys
 			);
-			return Objects.requireNonNull(result);
+			return Optional.of(result);
 		}
 
 		// The caller asserts that the json validation rejected a missing key
-		return JsonKeyReader.readKey(keyProperty, jsonNode).orElse(null);
+		return JsonKeyReader.readKey(keyProperty, jsonNode);
 	}
 }
