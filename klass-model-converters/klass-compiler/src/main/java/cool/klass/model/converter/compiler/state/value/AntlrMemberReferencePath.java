@@ -42,7 +42,7 @@ public abstract class AntlrMemberReferencePath
 	protected final AntlrClass klass;
 
 	@Nonnull
-	protected final ImmutableList<AntlrAssociationEnd> associationEnd;
+	protected final ImmutableList<AntlrAssociationEnd> associationEnds;
 
 	@Nonnull
 	protected final AntlrDataTypeProperty<?> dataTypeProperty;
@@ -51,14 +51,14 @@ public abstract class AntlrMemberReferencePath
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrClass klass,
-		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnd,
+		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnds,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
 		super(elementContext, compilationUnit, expressionValueOwner);
 		this.klass = Objects.requireNonNull(klass);
-		this.associationEnd = Objects.requireNonNull(associationEnd);
+		this.associationEnds = Objects.requireNonNull(associationEnds);
 		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
 	}
 
@@ -71,7 +71,7 @@ public abstract class AntlrMemberReferencePath
 	@Nonnull
 	public ImmutableList<AntlrAssociationEnd> getAssociationEnds()
 	{
-		return this.associationEnd;
+		return this.associationEnds;
 	}
 
 	@Nonnull
@@ -91,9 +91,9 @@ public abstract class AntlrMemberReferencePath
 	)
 	{
 		AntlrClass currentClass = this.klass;
-		for (var i = 0; i < this.associationEnd.size(); i++)
+		for (var i = 0; i < this.associationEnds.size(); i++)
 		{
-			AntlrAssociationEnd associationEnd = this.associationEnd.get(i);
+			AntlrAssociationEnd associationEnd = this.associationEnds.get(i);
 			if (associationEnd.isNotFound())
 			{
 				IdentifierContext identifier = associationEndReferenceContexts.get(i).identifier();
