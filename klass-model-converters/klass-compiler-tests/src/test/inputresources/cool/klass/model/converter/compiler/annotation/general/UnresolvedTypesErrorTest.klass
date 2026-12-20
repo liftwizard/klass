@@ -210,8 +210,21 @@ service VoteResource on Vote
         GET
         {
             multiplicity: many;
-            // TODO: 'VoteDirection' is an enumeration that exists, so the error should not say that a class cannot be found
             criteria    : this.direction == VoteDirection.UP;
+            projection  : VoteProjection;
+        }
+    /sidewaysVotes
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.direction == VoteDirection.SIDEWAYS;
+            projection  : VoteProjection;
+        }
+    /votedUpVotes
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.direction == VoteDirection.votes.UP;
             projection  : VoteProjection;
         }
 }

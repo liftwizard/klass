@@ -60,3 +60,28 @@ association SourceHasNativeTargets
 
     relationship native(sourceKeyMatches)
 }
+
+enumeration Direction
+{
+    UP,
+    DOWN,
+}
+
+class EnumerationLiteralSource
+{
+    key: String key;
+    direction: Direction;
+}
+
+class EnumerationLiteralTarget
+{
+    key: String key;
+}
+
+association EnumerationLiteralSourceHasTargets
+{
+    enumerationLiteralSource: EnumerationLiteralSource[1..1];
+    enumerationLiteralTargets: EnumerationLiteralTarget[0..*];
+
+    relationship this.direction == Direction.UP
+}

@@ -98,7 +98,7 @@ public class AntlrTypeMemberReferencePath
 		{
 			ClassReferenceContext offendingToken = this.getElementContext().classReference();
 
-			String message = String.format("Cannot find class '%s'.", offendingToken.getText());
+			String message = String.format("Cannot find class or enumeration '%s'.", offendingToken.getText());
 
 			compilerAnnotationHolder.add("ERR_MEM_TYP", message, this, offendingToken);
 			return;

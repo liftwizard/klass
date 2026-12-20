@@ -60,6 +60,7 @@ import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.bag.ImmutableBag;
 import org.eclipse.collections.api.factory.Lists;
@@ -368,6 +369,12 @@ public class AntlrDomainModel
 	public AntlrEnumeration getEnumerationByName(String enumerationName)
 	{
 		return this.enumerationsByName.getIfAbsentValue(enumerationName, AntlrEnumeration.NOT_FOUND);
+	}
+
+	public boolean isEnumerationLiteral(@Nonnull TypeMemberReferencePathContext typeMemberReferencePath)
+	{
+		String name = typeMemberReferencePath.classReference().identifier().getText();
+		return this.getClassByName(name).isNotFound() && !this.getEnumerationByName(name).isNotFound();
 	}
 
 	public AntlrClassifier getClassifierByName(String classifierName)

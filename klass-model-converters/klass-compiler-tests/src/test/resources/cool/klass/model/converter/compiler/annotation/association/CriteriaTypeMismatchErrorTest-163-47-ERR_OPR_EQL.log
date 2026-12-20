@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_OPR_EQL[m ════════════════════════════════════════
+[31mError: Incompatible types: 'String' and 'dummy.VoteDirection'.[m
+
+At (CriteriaTypeMismatchErrorTest.klass:163:48)
+
+[39m  1║ [35mpackage [39mdummy
+[39m158║ [35massociation [39mPostHasVotesWithLiteralForString
+[39m159║ [36m{
+[39m163║     [35mrelationship [32mthis[36m.[39mid [35m== [39mPostVote[36m.[39mpostId [35m&& [39mPostVote[36m.[39mcomment [35m== [39mVoteDirection[36m.[39mUP
+[39m   ║ [31m                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m164║ [36m}
+[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:163:48[m
+[36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
+[36mLine:      [m163[m
+[36mCharacter: [m48
+═════════════════════════════════════════════════════════════════════════════════════════════
