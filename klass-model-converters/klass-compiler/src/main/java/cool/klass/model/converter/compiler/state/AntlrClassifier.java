@@ -558,7 +558,11 @@ public abstract class AntlrClassifier
 					.toImmutableList();
 				if (references.size() > 1)
 				{
-					String message = String.format("Duplicate interface '%s'.", references.getFirst().getText());
+					String message = String.format(
+						"Interface '%s' appears more than once in the implements clause of '%s'.",
+						iface.getName(),
+						this.getName()
+					);
 					compilerAnnotationHolder.add("ERR_DUP_INT", message, this, references);
 				}
 			}

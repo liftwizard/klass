@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_DUP_INT[m ════════════════════════════════════════
-[31mError: Duplicate interface 'RedundantTopInterface'.[m
+[31mError: Interface 'RedundantTopInterface' appears more than once in the implements clause of 'RedundantExtraInterface'.[m
 
 At (RedundantImplementsErrorTest.klass:23:46)
 
