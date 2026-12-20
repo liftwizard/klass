@@ -86,6 +86,18 @@ import org.antlr.v4.runtime.tree.ParseTreeWalker;
 public class ParserBasedTokenCategorizer
 	extends KlassBaseListener
 {
+	private final boolean isParseTreeRecovered;
+
+	public ParserBasedTokenCategorizer()
+	{
+		this(false);
+	}
+
+	public ParserBasedTokenCategorizer(boolean isParseTreeRecovered)
+	{
+		this.isParseTreeRecovered = isParseTreeRecovered;
+	}
+
 	public static void categorizeTokens(@Nonnull ParseTree parseTree)
 	{
 		var parseTreeWalker = new ParseTreeWalker();
@@ -499,6 +511,11 @@ public class ParserBasedTokenCategorizer
 
 	private void put(Token token, TokenCategory tokenCategory)
 	{
-		((KlassToken) token).setTokenCategory(tokenCategory);
+		var klassToken = (KlassToken) token;
+		// A rule that recovered by assuming a missing token starts at the token after it, which can already have a category
+		if (!this.isParseTreeRecovered || klassToken.getTokenCategory().isEmpty())
+		{
+			klassToken.setTokenCategory(tokenCategory);
+		}
 	}
 }

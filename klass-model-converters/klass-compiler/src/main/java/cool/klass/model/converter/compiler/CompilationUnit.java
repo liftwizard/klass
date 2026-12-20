@@ -29,7 +29,7 @@ import java.util.Scanner;
 import javax.annotation.Nonnull;
 
 import com.google.common.base.Splitter;
-import cool.klass.model.converter.compiler.parser.ThrowingErrorListener;
+import cool.klass.model.converter.compiler.parser.SyntaxErrorListener;
 import cool.klass.model.converter.compiler.phase.AbstractCompilerPhase;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.token.categorizing.lexer.KlassTokenFactory;
@@ -37,7 +37,6 @@ import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
 import cool.klass.model.meta.domain.SourceCodeImpl.SourceCodeBuilderImpl;
 import cool.klass.model.meta.grammar.KlassLexer;
 import cool.klass.model.meta.grammar.KlassParser;
-import org.antlr.v4.runtime.ANTLRErrorListener;
 import org.antlr.v4.runtime.BufferedTokenStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CodePointCharStream;
@@ -45,6 +44,7 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.block.function.Function;
+import org.eclipse.collections.api.factory.Lists;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -181,7 +181,7 @@ public final class CompilationUnit
 	}
 
 	@Nonnull
-	public static CompilationUnit createFromFile(int ordinal, @Nonnull File file)
+	public static ParseResult createFromFile(int ordinal, @Nonnull File file)
 	{
 		String sourceCodeText = CompilationUnit.slurp(file);
 		String sourceName = file.getAbsolutePath();
@@ -189,7 +189,7 @@ public final class CompilationUnit
 	}
 
 	@Nonnull
-	public static CompilationUnit createFromClasspathLocation(
+	public static ParseResult createFromClasspathLocation(
 		int ordinal,
 		@Nonnull String classpathLocation,
 		@Nonnull ClassLoader classLoader
@@ -203,7 +203,7 @@ public final class CompilationUnit
 	}
 
 	@Nonnull
-	public static CompilationUnit createFromClasspathLocation(int ordinal, @Nonnull String classpathLocation)
+	public static ParseResult createFromClasspathLocation(int ordinal, @Nonnull String classpathLocation)
 	{
 		return CompilationUnit.createFromClasspathLocation(
 			ordinal,
@@ -243,7 +243,7 @@ public final class CompilationUnit
 	}
 
 	@Nonnull
-	public static CompilationUnit createFromText(
+	public static ParseResult createFromText(
 		int ordinal,
 		@Nonnull Optional<AntlrElement> macroElement,
 		@Nonnull String sourceName,
@@ -260,7 +260,7 @@ public final class CompilationUnit
 	}
 
 	@Nonnull
-	private static CompilationUnit createFromText(
+	private static ParseResult createFromText(
 		int ordinal,
 		@Nonnull Optional<AntlrElement> macroElement,
 		@Nonnull String sourceName,
@@ -268,11 +268,14 @@ public final class CompilationUnit
 		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule
 	)
 	{
-		ANTLRErrorListener errorListener = new ThrowingErrorListener(sourceName, sourceCodeText);
+		var syntaxErrorListener = new SyntaxErrorListener();
 		CodePointCharStream charStream = CharStreams.fromString(sourceCodeText, sourceName);
-		CompilationUnitLexer lexer = CompilationUnit.getKlassLexer(errorListener, charStream);
+		var lexer = new CompilationUnitLexer(charStream);
+		lexer.setTokenFactory(new KlassTokenFactory());
 		var tokenStream = new CommonTokenStream(lexer);
-		KlassParser parser = CompilationUnit.getParser(errorListener, tokenStream);
+		var parser = new KlassParser(tokenStream);
+		parser.removeErrorListeners();
+		parser.addErrorListener(syntaxErrorListener);
 		ParserRuleContext parserRuleContext = parserRule.apply(parser);
 		lexer.compilationUnit = new CompilationUnit(
 			ordinal,
@@ -282,7 +285,10 @@ public final class CompilationUnit
 			tokenStream,
 			parserRuleContext
 		);
-		return lexer.compilationUnit;
+		return syntaxErrorListener
+			.getFirstSyntaxError(lexer.compilationUnit)
+			.map((syntaxError) -> new ParseResult(Lists.immutable.empty(), Lists.immutable.with(syntaxError)))
+			.orElseGet(() -> new ParseResult(Lists.immutable.with(lexer.compilationUnit), Lists.immutable.empty()));
 	}
 
 	@Nonnull
@@ -291,27 +297,6 @@ public final class CompilationUnit
 		return Optional.ofNullable(ctx.getStart()).map(
 			(token) -> ((CompilationUnitLexer) token.getTokenSource()).compilationUnit
 		);
-	}
-
-	@Nonnull
-	private static CompilationUnitLexer getKlassLexer(
-		@Nonnull ANTLRErrorListener errorListener,
-		CodePointCharStream charStream
-	)
-	{
-		var lexer = new CompilationUnitLexer(charStream);
-		lexer.setTokenFactory(new KlassTokenFactory());
-		lexer.addErrorListener(errorListener);
-		return lexer;
-	}
-
-	@Nonnull
-	private static KlassParser getParser(@Nonnull ANTLRErrorListener errorListener, CommonTokenStream tokenStream)
-	{
-		var parser = new KlassParser(tokenStream);
-		parser.removeErrorListeners();
-		parser.addErrorListener(errorListener);
-		return parser;
 	}
 
 	@Nonnull
@@ -324,13 +309,20 @@ public final class CompilationUnit
 	)
 	{
 		String sourceName = macroExpansionCompilerPhase.getName() + " macro";
-		CompilationUnit result = CompilationUnit.createFromText(
+		ParseResult parseResult = CompilationUnit.createFromText(
 			ordinal,
 			Optional.of(macroElement),
 			sourceName,
 			sourceCodeText,
 			parserRule
 		);
+		if (parseResult.syntaxErrors().notEmpty())
+		{
+			throw new AssertionError(
+				"Expected the source of " + sourceName + " to parse, but got: " + parseResult.syntaxErrors()
+			);
+		}
+		CompilationUnit result = parseResult.compilationUnits().getOnly();
 		LOGGER.debug("{}\n{}\n", result.getFullPathSourceName(), sourceCodeText);
 		return result;
 	}

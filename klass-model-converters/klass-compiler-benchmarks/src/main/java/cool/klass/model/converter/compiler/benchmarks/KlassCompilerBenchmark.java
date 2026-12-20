@@ -21,7 +21,6 @@ import java.util.concurrent.TimeUnit;
 
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.KlassCompiler;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -46,12 +45,11 @@ public class KlassCompilerBenchmark
 	@Benchmark
 	public CompilationResult compile(KlassSourceState source)
 	{
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
+		return CompilationUnit.createFromText(
 			0,
 			Optional.empty(),
 			source.getSourceName(),
 			source.getSourceCodeText()
-		);
-		return new KlassCompiler(compilationUnit).compile();
+		).compile();
 	}
 }

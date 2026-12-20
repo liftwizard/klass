@@ -29,7 +29,7 @@ import com.google.common.base.Splitter;
 import com.google.common.collect.Comparators;
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.KlassCompiler;
+import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
@@ -152,7 +152,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 
 	protected void assertCompilationSucceeds(boolean expectDomainModel)
 	{
-		ImmutableList<CompilationUnit> compilationUnits = this.getSourceNames().collectWithIndex((sourceName, index) ->
+		ImmutableList<ParseResult> parseResults = this.getSourceNames().collectWithIndex((sourceName, index) ->
 			CompilationUnit.createFromText(
 				index,
 				Optional.empty(),
@@ -160,8 +160,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 				FileSlurper.slurp(sourceName, this.getClass())
 			)
 		);
-		var compiler = new KlassCompiler(compilationUnits);
-		CompilationResult compilationResult = compiler.compile();
+		CompilationResult compilationResult = ParseResult.combine(parseResults).compile();
 
 		ImmutableList<String> expectedLogFileNames = this.assertCompilerAnnotationsExist(
 			compilationResult,

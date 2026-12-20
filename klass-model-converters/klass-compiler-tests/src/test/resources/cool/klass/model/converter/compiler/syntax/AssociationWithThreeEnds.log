@@ -1,3 +1,14 @@
-(AssociationWithThreeEnds.klass:7) mismatched input 'more' expecting {'relationship', '}'} AssociationWithThreeEnds.klass[7:4]
-    others: Other[0..*];
-    more: More[0..*];
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: mismatched input 'more' expecting {'relationship', '}'}[m
+
+At (AssociationWithThreeEnds.klass:7:5)
+
+[39m6║     [39mothers[36m: [39mOther[36m[[34m0[36m..[34m*[36m][36m;
+[39m7║     [mmore[36m: [mMore[36m[[34m0[36m..[34m*[36m][36m;
+[39m ║ [31m    ^^^^
+[m
+[36mLocation:  [mAssociationWithThreeEnds.klass:7:5[m
+[36mFile:      [mAssociationWithThreeEnds.klass[m
+[36mLine:      [m7[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -20,7 +20,6 @@ import java.util.Optional;
 
 import cool.klass.model.converter.compiler.CompilationResult;
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.KlassCompiler;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -52,13 +51,12 @@ final class KlassCorpusCompiler
 
 	private CompilationResult compile(String sourceName, String sourceCodeText)
 	{
-		CompilationUnit compilationUnit = CompilationUnit.createFromText(
+		CompilationResult result = CompilationUnit.createFromText(
 			0,
 			Optional.empty(),
 			sourceName,
 			sourceCodeText
-		);
-		CompilationResult result = new KlassCompiler(compilationUnit).compile();
+		).compile();
 		if (result.compilerAnnotations().anySatisfy(CompilerAnnotation::isError))
 		{
 			throw new IllegalStateException("Expected " + sourceName + " to compile without errors");

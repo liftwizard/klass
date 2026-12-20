@@ -22,7 +22,6 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
 import cool.klass.model.converter.compiler.token.categories.KlassToken;
-import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import org.antlr.v4.runtime.Token;
 import org.fusesource.jansi.Ansi;
 
@@ -38,10 +37,13 @@ public final class AnsiTokenColorizer
 
 	public void colorizeText(Ansi ansi, Token token)
 	{
-		TokenCategory tokenCategory = ((KlassToken) token)
+		// A keyword or identifier has no category when it is in a part of a source file that the parser could not match to a rule
+		((KlassToken) token)
 			.getTokenCategory()
-			.orElseThrow(() -> new AssertionError("Expected token category for " + token.getText()));
-		TokenCategoryToAnsiColor.applyColor(tokenCategory, ansi, this.colorScheme);
+			.ifPresentOrElse(
+				(tokenCategory) -> TokenCategoryToAnsiColor.applyColor(tokenCategory, ansi, this.colorScheme),
+				ansi::reset
+			);
 		ansi.a(token.getText());
 	}
 }

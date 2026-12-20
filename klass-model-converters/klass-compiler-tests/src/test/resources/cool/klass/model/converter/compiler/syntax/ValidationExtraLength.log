@@ -1,3 +1,14 @@
-(ValidationExtraLength.klass:6) extraneous input '128' expecting ')' ValidationExtraLength.klass[6:34]
-    id: Long key;
-    name: String key maxLength(64 128);
+════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
+[31mError: extraneous input '128' expecting ')'[m
+
+At (ValidationExtraLength.klass:6:35)
+
+[39m5║     [39mid[36m: [35mLong [32mkey[36m;
+[39m6║     [39mname[36m: [35mString [32mkey [32mmaxLength[36m([34m64 [34m128[36m)[36m;
+[39m ║ [31m                                  ^^^
+[m
+[36mLocation:  [mValidationExtraLength.klass:6:35[m
+[36mFile:      [mValidationExtraLength.klass[m
+[36mLine:      [m6[m
+[36mCharacter: [m35
+═════════════════════════════════════════════════════════════════════════════════════════════
