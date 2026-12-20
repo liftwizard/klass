@@ -9,3 +9,8 @@ user User2
 {
     userId: String key userId maximumLength(256);
 }
+
+user User3
+{
+    userId: String key userId maximumLength(256);
+}
