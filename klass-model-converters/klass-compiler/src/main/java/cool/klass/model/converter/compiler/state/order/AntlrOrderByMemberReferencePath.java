@@ -26,10 +26,14 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.order.OrderByMemberReferencePathImpl.OrderByMemberReferencePathBuilder;
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
+import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrOrderByMemberReferencePath
 	extends AntlrElement
@@ -96,6 +100,41 @@ public class AntlrOrderByMemberReferencePath
 	{
 		// TODO: ❗️ Redo context stack for error reporting
 		this.thisMemberReferencePath.reportErrors(compilerAnnotationHolder);
+		this.thisMemberReferencePath
+			.getAssociationEnds()
+			.forEachWithIndex((associationEnd, index) ->
+				this.reportToManyAssociationEnd(compilerAnnotationHolder, associationEnd, index)
+			);
+	}
+
+	private void reportToManyAssociationEnd(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrAssociationEnd associationEnd,
+		int index
+	)
+	{
+		if (!associationEnd.isToMany())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Association end '%s.%s' is to-many, but an order-by path may only go through to-one association ends.",
+			associationEnd.getOwningClassifier().getName(),
+			associationEnd.getName()
+		);
+		IdentifierContext reference = this.thisMemberReferencePath
+			.getElementContext()
+			.associationEndReference(index)
+			.identifier();
+		compilerAnnotationHolder.add(
+			"ERR_ORD_MNY",
+			message,
+			Lists.immutable.with(
+				Tuples.pair(this.thisMemberReferencePath, reference),
+				Tuples.pair(associationEnd, associationEnd.getElementContext().multiplicity())
+			)
+		);
 	}
 
 	@Nonnull

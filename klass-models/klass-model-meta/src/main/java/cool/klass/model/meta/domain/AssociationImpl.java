@@ -159,5 +159,10 @@ public final class AssociationImpl
 			AbstractCriteria criteria = this.criteriaBuilder.build();
 			this.element.setCriteria(criteria);
 		}
+
+		public void build2()
+		{
+			this.associationEndBuilders.each(AssociationEndBuilder::build2);
+		}
 	}
 }

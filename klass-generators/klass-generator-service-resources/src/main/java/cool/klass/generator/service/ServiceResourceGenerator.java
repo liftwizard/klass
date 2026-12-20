@@ -39,7 +39,9 @@ import cool.klass.model.meta.domain.api.order.OrderByDirectionDeclaration;
 import cool.klass.model.meta.domain.api.order.OrderByMemberReferencePath;
 import cool.klass.model.meta.domain.api.parameter.Parameter;
 import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.service.Service;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
 import cool.klass.model.meta.domain.api.service.ServiceMultiplicity;
@@ -1544,19 +1546,23 @@ public class ServiceResourceGenerator
 
 	private String getThisMemberReferencePathSourceCode(@Nonnull ThisMemberReferencePath thisMemberReferencePath)
 	{
-		if (thisMemberReferencePath.getAssociationEnds().notEmpty())
-		{
-			throw new AssertionError();
-		}
-
 		Klass klass = thisMemberReferencePath.getKlass();
-		DataTypeProperty property = thisMemberReferencePath.getProperty();
-		ImmutableList<Klass> superClassPath = this.getSuperClassPath(klass, property.getOwningClassifier());
-		String superClassPathSourceCode = superClassPath
+		var result = new StringBuilder(klass.getName() + "Finder");
+		for (AssociationEnd associationEnd : thisMemberReferencePath.getAssociationEnds())
+		{
+			result.append(this.getPropertySourceCode(klass, associationEnd));
+			klass = associationEnd.getType();
+		}
+		result.append(this.getPropertySourceCode(klass, thisMemberReferencePath.getProperty()));
+		return result.toString();
+	}
+
+	private String getPropertySourceCode(Klass klass, Property property)
+	{
+		String superClassPathSourceCode = this.getSuperClassPath(klass, property.getOwningClassifier())
 			.collect((each) -> "." + UPPER_TO_LOWER_CAMEL.convert(each.getName()) + "SuperClass()")
 			.makeString("");
-		String result = String.format("%sFinder%s.%s()", klass.getName(), superClassPathSourceCode, property.getName());
-		return result;
+		return "%s.%s()".formatted(superClassPathSourceCode, property.getName());
 	}
 
 	private ImmutableList<Klass> getSuperClassPath(Klass klass, Classifier owningClassifier)

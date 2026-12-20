@@ -224,6 +224,11 @@ public class AntlrAssociation
 		return this.associationBuilder;
 	}
 
+	public void build2()
+	{
+		this.associationEnds.each(AntlrAssociationEnd::build2);
+	}
+
 	@Nonnull
 	@Override
 	public AssociationBuilder getElementBuilder()

@@ -468,6 +468,7 @@ public abstract class AbstractClassifier
 				this.declaredAssociationEndSignatureBuilders
 					.<AssociationEndSignature>collect(AssociationEndSignatureBuilder::build)
 					.toImmutable();
+			this.declaredAssociationEndSignatureBuilders.each(AssociationEndSignatureBuilder::build2);
 			this.element.setDeclaredAssociationEndSignatures(declaredAssociationEndSignatures);
 
 			ImmutableList<ReferenceProperty> declaredReferenceProperties = this.declaredReferenceProperties

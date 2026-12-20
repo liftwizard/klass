@@ -172,8 +172,8 @@ class CoverageExampleApplicationTest
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
 		this.propertiesRequiredDeleteFirst();
 		this.propertiesOptionalPutNowAndInfinity();
-		// TODO: The targets come back in key order, not in the order of their category's rank, descending.
 		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1");
+		this.assertUrlReturns("orderByPathTarget.get", "orderByPathTarget");
 	}
 
 	/**

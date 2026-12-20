@@ -11,21 +11,21 @@
 		"value": "source value 1",
 		"targets": [
 			{
-				"key": "target key 1",
-				"value": "target value 1",
-				"category":
-				{
-					"key": "OrderByPathCategory key 1 ☝",
-					"rank": 1
-				}
-			},
-			{
 				"key": "target key 2",
 				"value": "target value 2",
 				"category":
 				{
 					"key": "OrderByPathCategory key 2 ✌",
 					"rank": 2
+				}
+			},
+			{
+				"key": "target key 1",
+				"value": "target value 1",
+				"category":
+				{
+					"key": "OrderByPathCategory key 1 ☝",
+					"rank": 1
 				}
 			}
 		]
