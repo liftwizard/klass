@@ -305,6 +305,7 @@ class PersistentWriterValidatorTest
 		this.validate(updatePropertiesOptional, "validate_good");
 		this.validate(updatePropertiesOptional, "validate_mutation_context");
 		this.validate(updatePropertiesOptional, "validate_wrong_version");
+		this.validate(updatePropertiesOptional, "validate_created_by_with_version");
 		this.validate(updatePropertiesOptional, "validate_extra_properties");
 		this.validate(updatePropertiesOptional, "validate_expected_primitive_actual_missing");
 		this.validate(updatePropertiesOptional, "validate_expected_primitive_actual_array");

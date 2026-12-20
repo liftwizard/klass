@@ -1,0 +1,15 @@
+{
+	propertiesOptionalId: 1,
+	version:
+	{
+		number: 1,
+	},
+	createdBy:
+	{
+		userId: "test user 1",
+		version:
+		{
+			number: 1,
+		},
+	},
+}

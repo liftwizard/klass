@@ -1,0 +1,3 @@
+[
+	"Warning at PropertiesOptional.createdBy. Didn't expect to receive value for version association end 'User.version: UserVersion[1..1]' but value was object: {\"number\":1}."
+]
