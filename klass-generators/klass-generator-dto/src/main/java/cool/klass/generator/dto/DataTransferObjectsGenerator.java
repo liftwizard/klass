@@ -112,7 +112,9 @@ public class DataTransferObjectsGenerator
 
 		String dataGettersSettersSourceCode = dataTypeProperties.collect(this::getDataGetterSetter).makeString("");
 
-		ImmutableList<AssociationEnd> associationEnds = klass.getDeclaredAssociationEnds();
+		ImmutableList<AssociationEnd> associationEnds = klass
+			.getDeclaredAssociationEnds()
+			.reject(AssociationEnd::isPrivate);
 
 		String referenceFieldsSourceCode = associationEnds.collect(this::getReferenceField).makeString("");
 
