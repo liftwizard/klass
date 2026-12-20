@@ -13,6 +13,7 @@ class Question
     lowestScore: Long? { min(this.votes.score) }
     highestScore: Long? { max(this.votes.score) }
     firstAnswerTitle: String? { min(this.answers.title) }
+    numberOfPositiveVotes: Long { count(this.positiveVotes) }
 
     // The new function names are still valid property names
     count: Integer;
@@ -46,4 +47,12 @@ association QuestionHasAnswers
 {
     question: Question[1..1];
     answers: Answer[0..*];
+}
+
+association QuestionHasPositiveVotes
+{
+    positivelyVotedQuestion: Question[0..1];
+    positiveVotes: Vote[0..*];
+
+    relationship this.id == Vote.questionId && Vote.score > 0
 }
