@@ -31,4 +31,10 @@ public interface EdgePointCriteria
 	{
 		visitor.visitEdgePoint(this);
 	}
+
+	@Override
+	default boolean filtersRows()
+	{
+		return false;
+	}
 }

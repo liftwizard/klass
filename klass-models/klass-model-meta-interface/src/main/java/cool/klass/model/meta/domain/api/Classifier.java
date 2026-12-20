@@ -29,10 +29,15 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
+import org.eclipse.collections.api.block.function.Function;
+import org.eclipse.collections.api.block.predicate.Predicate;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public interface Classifier
@@ -187,6 +192,49 @@ public interface Classifier
 		}
 
 		return foreignKeyConstraints;
+	}
+
+	// Association ends that share a foreign key are represented by the first declared end whose relationship only joins, or else by the first declared end.
+	@Nonnull
+	default <V> MutableList<
+		Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>>
+	> getForeignKeysDistinctBy(
+		Function<
+			? super Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>>,
+			? extends V
+		> function
+	)
+	{
+		return this.getForeignKeysDistinctBy((foreignKey) -> true, function);
+	}
+
+	@Nonnull
+	default <V> MutableList<
+		Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>>
+	> getForeignKeysDistinctBy(
+		Predicate<? super Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>>> predicate,
+		Function<
+			? super Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>>,
+			? extends V
+		> function
+	)
+	{
+		MutableList<Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>>> foreignKeys =
+			this.getForeignKeys().keyValuesView().select(predicate).toList();
+		MutableListMultimap<
+			V,
+			Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>>
+		> foreignKeysByFunction = foreignKeys.groupBy(function);
+		return foreignKeys
+			.collect(function)
+			.distinct()
+			.collect(foreignKeysByFunction::get)
+			.collect((shared) ->
+				shared.detectIfNone(
+					(foreignKey) -> !foreignKey.getOne().getOwningAssociation().getCriteria().filtersRows(),
+					shared::getFirst
+				)
+			);
 	}
 
 	Optional<PrimitiveProperty> getSystemProperty();

@@ -26,4 +26,10 @@ public interface AndCriteria
 	{
 		visitor.visitAnd(this);
 	}
+
+	@Override
+	default boolean filtersRows()
+	{
+		return this.getLeft().filtersRows() || this.getRight().filtersRows();
+	}
 }

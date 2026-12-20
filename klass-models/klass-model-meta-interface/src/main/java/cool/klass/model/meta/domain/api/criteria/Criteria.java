@@ -22,4 +22,6 @@ public interface Criteria
 	extends Element
 {
 	void visit(CriteriaVisitor visitor);
+
+	boolean filtersRows();
 }
