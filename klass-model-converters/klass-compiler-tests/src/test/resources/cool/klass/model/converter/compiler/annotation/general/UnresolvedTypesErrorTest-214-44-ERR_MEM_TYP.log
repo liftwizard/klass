@@ -1,0 +1,21 @@
+════════════════════════════════════════ [35mERR_MEM_TYP[m ════════════════════════════════════════
+[31mError: Cannot find class 'VoteDirection'.[m
+
+At (UnresolvedTypesErrorTest.klass:214:45)
+
+[39m  1║ [35mpackage [39mdummy
+[39m207║ [35mservice [39mVoteResource [35mon [39mVote
+[39m208║ [36m{
+[39m209║     [36m/[39mupVotes
+[39m210║         [32mGET
+[39m211║         [36m{
+[39m214║             [35mcriteria    [36m: [32mthis[36m.[39mdirection [35m== [39mVoteDirection[36m.[39mUP[36m;
+[39m   ║ [31m                                            ^^^^^^^^^^^^^
+[39m216║         [36m}
+[39m217║ [36m}
+[m
+[36mLocation:  [mUnresolvedTypesErrorTest.klass:214:45[m
+[36mFile:      [mUnresolvedTypesErrorTest.klass[m
+[36mLine:      [m214[m
+[36mCharacter: [m45
+═════════════════════════════════════════════════════════════════════════════════════════════

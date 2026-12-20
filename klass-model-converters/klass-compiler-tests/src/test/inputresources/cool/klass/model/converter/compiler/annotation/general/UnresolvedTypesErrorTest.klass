@@ -186,3 +186,32 @@ projection ProjectionWithUnresolvedQualifiers on Parent
     },
     FifthUnresolvedSubclass.otherReference: ParentProjection2,
 }
+
+enumeration VoteDirection
+{
+    UP("up"),
+    DOWN("down"),
+}
+
+class Vote
+{
+    key: String key;
+    direction: VoteDirection;
+}
+
+projection VoteProjection on Vote
+{
+    key: "Vote key",
+}
+
+service VoteResource on Vote
+{
+    /upVotes
+        GET
+        {
+            multiplicity: many;
+            // TODO: 'VoteDirection' is an enumeration that exists, so the error should not say that a class cannot be found
+            criteria    : this.direction == VoteDirection.UP;
+            projection  : VoteProjection;
+        }
+}
