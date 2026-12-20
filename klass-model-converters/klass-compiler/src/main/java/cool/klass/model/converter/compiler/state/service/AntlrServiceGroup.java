@@ -184,16 +184,6 @@ public class AntlrServiceGroup
 		}
 	}
 
-	public void reportDuplicateServiceGroupClass(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format(
-			"Multiple service groups for class: '%s.%s'.",
-			this.klass.getPackageName(),
-			this.klass.getName()
-		);
-		compilerAnnotationHolder.add("ERR_DUP_SVC", message, this);
-	}
-
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (!this.isForwardReference(this.klass))
