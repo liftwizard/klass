@@ -1,0 +1,25 @@
+drop view if exists QUESTION_AGGREGATES;
+
+create view QUESTION_AGGREGATES as
+select
+    owning.id,
+    (select count(*) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as number_of_votes,
+    cast((select count(*) from QUESTION_TAG aggregated where aggregated.question_id = owning.id) as integer) as number_of_tags,
+    (select count(*) > 0 from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as has_votes,
+    (select count(*) = 0 from QUESTION_TAG aggregated where aggregated.question_id = owning.id) as has_no_tags,
+    cast(coalesce((select sum(aggregated.score) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00'), 0) as bigint) as total_score,
+    cast(coalesce((select sum(aggregated.weight) from QUESTION_TAG aggregated where aggregated.question_id = owning.id), 0) as double precision) as total_weight,
+    (select avg(cast(aggregated.score as double precision)) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as average_score,
+    (select min(aggregated.score) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as lowest_score,
+    (select max(aggregated.score) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as highest_score,
+    cast(coalesce((select sum(aggregated.rank) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00'), 0) as bigint) as total_rank,
+    cast(coalesce((select sum(aggregated.confidence) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00'), 0) as double precision) as total_confidence,
+    (select avg(cast(aggregated.rank as double precision)) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as average_rank,
+    (select min(aggregated.rank) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as lowest_rank,
+    (select max(aggregated.confidence) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as highest_confidence,
+    (select max(aggregated.weight) from QUESTION_TAG aggregated where aggregated.question_id = owning.id) as heaviest_weight,
+    (select min(aggregated.voted_on) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as first_voted_on,
+    (select max(aggregated.effective_on) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as last_effective_on,
+    (select min(aggregated.name) from QUESTION_TAG aggregated where aggregated.question_id = owning.id) as first_tag_name
+from QUESTION owning
+where owning.system_to = timestamp '9999-12-01 23:59:00';

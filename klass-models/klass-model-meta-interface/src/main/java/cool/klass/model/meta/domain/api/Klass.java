@@ -21,6 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.modifier.Modifier;
+import cool.klass.model.meta.domain.api.property.Aggregation;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
@@ -66,6 +67,14 @@ public interface Klass
 	}
 
 	ImmutableList<AssociationEnd> getAssociationEnds();
+
+	@Nonnull
+	default ImmutableList<Aggregation> getAggregations()
+	{
+		return this.getDeclaredDataTypeProperties().flatCollect((property) ->
+			property.getAggregation().map(Lists.immutable::with).orElseGet(Lists.immutable::empty)
+		);
+	}
 
 	@Nonnull
 	Optional<AssociationEnd> findAssociationEndByName(String name);
