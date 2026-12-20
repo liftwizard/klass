@@ -38,7 +38,6 @@ import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.property.AbstractProperty.PropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -166,20 +165,21 @@ public abstract class AntlrProperty
 
 	private void reportDuplicateModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		MutableBag<String> duplicateModifiers = this.getModifiers()
-			.asLazy()
-			.collect(AntlrModifier::getKeyword)
-			.toBag()
-			.selectDuplicates();
-
-		for (AntlrModifier modifier : this.getModifiers())
-		{
-			if (duplicateModifiers.contains(modifier.getKeyword()))
+		this.getModifiers()
+			.groupBy(AntlrModifier::getKeyword)
+			.forEachKeyMultiValues((keyword, modifiersWithKeyword) ->
 			{
-				String message = String.format("Duplicate modifier '%s'.", modifier.getKeyword());
-				compilerAnnotationHolder.add("ERR_DUP_MOD", message, modifier);
-			}
-		}
+				ImmutableList<AntlrModifier> duplicates = Lists.immutable.withAll(modifiersWithKeyword);
+				if (duplicates.size() > 1)
+				{
+					compilerAnnotationHolder.add(
+						"ERR_DUP_MOD",
+						"Duplicate modifier '%s'.".formatted(keyword),
+						duplicates.getFirst(),
+						duplicates.collect(AntlrElement::getElementContext)
+					);
+				}
+			});
 	}
 
 	protected void reportDuplicateAuditModifiers(CompilerAnnotationHolder compilerAnnotationHolder)

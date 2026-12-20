@@ -6,8 +6,8 @@ At (DuplicateDataTypePropertyModifiersErrorTest.klass:5:14)
 [39m1║ [35mpackage [39mdummy
 [39m3║ [35mclass [39mDummy
 [39m4║ [36m{
-[39m5║     [39mid[36m: [35mLong [32mkey [32mkey[36m;
-[39m ║ [31m             ^^^
+[39m5║     [39mid[36m: [35mLong [32mkey [32mkey [32mkey[36m;
+[39m ║ [31m             ^^^ ^^^ ^^^
 [39m6║ [36m}
 [m
 [36mLocation:  [mDuplicateDataTypePropertyModifiersErrorTest.klass:5:14[m
