@@ -393,6 +393,22 @@ class PersistentWriterValidatorTest
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category_key");
 		this.validate(updateFinalReferenceKeySource, "validate_target_without_category");
 
+		Klass finalReferenceKeyTarget = this.domainModel.getClassByName("FinalReferenceKeyTarget");
+		ImmutableMap<DataTypeProperty, Object> finalReferenceKeyTargetKeys = Maps.immutable.with(
+			finalReferenceKeyTarget.getDataTypePropertyByName("sourceKey"),
+			"source 1",
+			finalReferenceKeyTarget.getDataTypePropertyByName("categoryKey"),
+			"category 1"
+		);
+		var updateFinalReferenceKeyTarget = new ValidationCase(
+			"Update_FinalReferenceKeyTarget",
+			finalReferenceKeyTarget,
+			OperationMode.REPLACE,
+			finalReferenceKeyTargetKeys,
+			this.reladomoDataStore.findByKey(finalReferenceKeyTarget, finalReferenceKeyTargetKeys)
+		);
+		this.validate(updateFinalReferenceKeyTarget, "validate_without_category");
+
 		ValidationCase updateOwnedNaturalOneToManySource = this.updateCase(
 			"Update_OwnedNaturalOneToManySource",
 			"OwnedNaturalOneToManySource",
