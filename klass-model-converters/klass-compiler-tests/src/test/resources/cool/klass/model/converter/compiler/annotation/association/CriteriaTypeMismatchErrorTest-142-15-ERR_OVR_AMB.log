@@ -1,7 +1,7 @@
 ════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
 [31mError: Class 'SuperClassWithUnrelatedInterfaces' inherits property 'unrelatedKey' from unrelated interfaces 'FirstUnrelatedInterface' and 'SecondUnrelatedInterface'. Expected 'SuperClassWithUnrelatedInterfaces' to declare it.[m
 
-At (CriteriaTypeMismatchErrorTest.klass:156:16)
+At (CriteriaTypeMismatchErrorTest.klass:142:16)
 
 [39m  1║ [35mpackage [39mdummy
 [39m 64║ [35minterface [39mFirstUnrelatedInterface
@@ -14,15 +14,15 @@ At (CriteriaTypeMismatchErrorTest.klass:156:16)
 [39m 71║     [39munrelatedKey[36m: [35mLong[36m?[36m;
 [39m   ║ [31m    ^^^^^^^^^^^^
 [39m 72║ [36m}
-[39m154║ [35mclass [39mSuperClassWithUnrelatedInterfaces
-[39m155║     [35mabstract
-[39m156║     [35mimplements [39mFirstUnrelatedInterface[36m, [39mSecondUnrelatedInterface
+[39m140║ [35mclass [39mSuperClassWithUnrelatedInterfaces
+[39m141║     [35mabstract
+[39m142║     [35mimplements [39mFirstUnrelatedInterface[36m, [39mSecondUnrelatedInterface
 [39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
-[39m157║ [36m{
-[39m159║ [36m}
+[39m143║ [36m{
+[39m145║ [36m}
 [m
-[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:156:16[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:142:16[m
 [36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
-[36mLine:      [m156[m
+[36mLine:      [m142[m
 [36mCharacter: [m16
 ═════════════════════════════════════════════════════════════════════════════════════════════
