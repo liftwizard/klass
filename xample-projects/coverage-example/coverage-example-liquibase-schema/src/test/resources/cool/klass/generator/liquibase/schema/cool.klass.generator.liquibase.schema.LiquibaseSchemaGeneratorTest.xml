@@ -1665,16 +1665,6 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-63-SHARED_NATURAL_FOREIGN_KEY_SAME_CLASS_SOURCE_FK_ACTIVE_TARGET">
-        <addForeignKeyConstraint
-                constraintName="SHARED_NATURAL_FOREIGN_KEY_SAME_CLASS_SOURCE_FK_ACTIVE_TARGET"
-                baseTableName="SHARED_NATURAL_FOREIGN_KEY_SAME_CLASS_SOURCE"
-                baseColumnNames="TARGET_KEY"
-                referencedTableName="SHARED_NATURAL_FOREIGN_KEY_TARGET"
-                referencedColumnNames="KEY"
-        />
-    </changeSet>
-
     <changeSet author="Klass" id="initial-foreign-key-66-CLASS_WITH_DERIVED_PROPERTY_FK_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY">
         <addForeignKeyConstraint
                 constraintName="CLASS_WITH_DERIVED_PROPERTY_FK_CLASS_OWNING_CLASS_WITH_DERIVED_PROPERTY"
@@ -2081,25 +2071,9 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-63-SHARED_NATURAL_FOREIGN_KEY_SAME_CLASS_SOURCE_IDX_ACTIVE_TARGET">
-        <createIndex
-                indexName="SHARED_NATURAL_FOREIGN_KEY_SAME_CLASS_SOURCE_IDX_ACTIVE_TARGET"
-                tableName="SHARED_NATURAL_FOREIGN_KEY_SAME_CLASS_SOURCE">
-            <column name="TARGET_KEY" />
-        </createIndex>
-    </changeSet>
-
     <changeSet author="Klass" id="initial-indices-64-SHARED_NATURAL_FOREIGN_KEY_TWO_SELF_IDX_SOURCE">
         <createIndex
                 indexName="SHARED_NATURAL_FOREIGN_KEY_TWO_SELF_IDX_SOURCE"
-                tableName="SHARED_NATURAL_FOREIGN_KEY_TWO_SELF">
-            <column name="SOURCE_KEY" />
-        </createIndex>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-indices-64-SHARED_NATURAL_FOREIGN_KEY_TWO_SELF_IDX_SOURCE_WHEN_ACTIVE">
-        <createIndex
-                indexName="SHARED_NATURAL_FOREIGN_KEY_TWO_SELF_IDX_SOURCE_WHEN_ACTIVE"
                 tableName="SHARED_NATURAL_FOREIGN_KEY_TWO_SELF">
             <column name="SOURCE_KEY" />
         </createIndex>
