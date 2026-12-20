@@ -28,6 +28,7 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.tuple.Pair;
 
 public class CompilerAnnotationHolder
 {
@@ -171,7 +172,54 @@ public class CompilerAnnotationHolder
 			throw new AssertionError("Expected " + snippetSource + " to annotate the compilation unit of " + element);
 		}
 		var snippet = new Snippet(snippetSource, offendingContexts, surroundingElements);
-		this.compilerAnnotations.add(new CompilerAnnotation(annotationCode, message, severity, snippet));
+		this.compilerAnnotations.add(
+			new CompilerAnnotation(annotationCode, message, severity, snippet, Lists.immutable.empty())
+		);
+	}
+
+	/**
+	 * Adds one annotation located at the first element, which draws the elements in other sources, such as a root macro's, after its own.
+	 */
+	public void add(
+		@Nonnull String annotationCode,
+		@Nonnull String message,
+		@Nonnull ListIterable<Pair<IAntlrElement, ParserRuleContext>> offendingElements,
+		@Nonnull AnnotationSeverity severity
+	)
+	{
+		ListIterable<CompilationUnit> rootCompilationUnits = offendingElements.collect((pair) ->
+			CompilerAnnotationHolder.getRootCompilationUnit(pair.getOne())
+		);
+		MutableList<Snippet> snippets = Lists.mutable.empty();
+		for (CompilationUnit rootCompilationUnit : rootCompilationUnits.distinct())
+		{
+			ListIterable<Pair<IAntlrElement, ParserRuleContext>> pairs = offendingElements
+				.zip(rootCompilationUnits)
+				.selectWith((pairWithRoot, root) -> pairWithRoot.getTwo() == root, rootCompilationUnit)
+				.collect(Pair::getOne);
+			ImmutableList<IAntlrElement> elements = pairs.collect(Pair::getOne).toImmutable();
+			var snippetSource = new SnippetSource(
+				rootCompilationUnit,
+				elements.getFirst().getCompilationUnit().orElseThrow(),
+				IAntlrElement.getCompilationUnits(elements).select(CompilationUnit::isGrafted).toImmutable()
+			);
+			snippets.add(
+				new Snippet(
+					snippetSource,
+					pairs.collect(Pair::getTwo).toImmutable(),
+					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
+				)
+			);
+		}
+		this.compilerAnnotations.add(
+			new CompilerAnnotation(
+				annotationCode,
+				message,
+				severity,
+				snippets.getFirst(),
+				snippets.drop(1).toImmutable()
+			)
+		);
 	}
 
 	/**
@@ -213,6 +261,17 @@ public class CompilerAnnotationHolder
 			compilationUnit,
 			Lists.immutable.with(compilationUnit)
 		);
+	}
+
+	/**
+	 * {@return the compilation unit the element is drawn in, which for an in-place macro's element is the one it is grafted into}
+	 */
+	@Nonnull
+	private static CompilationUnit getRootCompilationUnit(@Nonnull IAntlrElement element)
+	{
+		return IAntlrElement.getCompilationUnits(element.getSurroundingElements().newWith(element))
+			.reject(CompilationUnit::isGrafted)
+			.getOnly();
 	}
 
 	public ImmutableList<CompilerAnnotation> getCompilerAnnotations()

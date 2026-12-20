@@ -45,6 +45,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
@@ -53,6 +54,7 @@ import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrClass
 	extends AntlrClassifier
@@ -493,20 +495,25 @@ public class AntlrClass
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		MutableList<AntlrAssociationEnd> associationEnds = this.declaredAssociationEnds.select((associationEnd) ->
-			associationEnd.getOpposite().getModifiers().anySatisfyWith(AntlrModifier::is, modifier)
-		);
-		if (associationEnds.size() <= 1)
+		MutableList<AntlrModifier> modifiers = this.declaredAssociationEnds
+			.collectWith(
+				(associationEnd, keyword) ->
+					associationEnd.getOpposite().getModifiers().detectWith(AntlrModifier::is, keyword),
+				modifier
+			)
+			.reject(Objects::isNull);
+		if (modifiers.size() <= 1)
 		{
 			return;
 		}
 
-		for (AntlrAssociationEnd associationEnd : associationEnds)
-		{
-			associationEnd
-				.getOpposite()
-				.reportDuplicateOppositeWithModifier(compilerAnnotationHolder, this, modifier, severity);
-		}
+		String message = String.format("Multiple %s association ends point at '%s'.", modifier, this.getName());
+		compilerAnnotationHolder.add(
+			"ERR_DUP_END",
+			message,
+			modifiers.collect((each) -> Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getElementContext())),
+			severity
+		);
 	}
 
 	private void reportVersionErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

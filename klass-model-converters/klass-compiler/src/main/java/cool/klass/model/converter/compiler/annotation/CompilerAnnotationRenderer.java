@@ -74,8 +74,12 @@ public final class CompilerAnnotationRenderer
 			snippet.snippetSource().annotatedCompilationUnit() == snippet.snippetSource().rootCompilationUnit() ?
 				snippet :
 				snippet.getMacroCause().orElseThrow();
+		String otherSnippetsString = annotation
+			.getOtherSnippets()
+			.collect((otherSnippet) -> this.renderOtherSnippet(otherSnippet, caretColor))
+			.makeString("");
 		String locationMessage = CompilerAnnotationRenderer.getOptionalLocationMessage(locationSnippet);
-		String causeString = this.getCauseString(locationSnippet);
+		String causeString = this.getCauseString(locationSnippet, true);
 		String ideUrlMessage = this.getIdeUrlMessage(annotation);
 		String severityName = annotation.isError() ? "Error" : "Warning";
 
@@ -97,7 +101,7 @@ public final class CompilerAnnotationRenderer
 
 			At %s
 
-			%s%s%s%s
+			%s%s%s%s%s
 			═════════════════════════════════════════════════════════════════════════════════════════════
 			""";
 
@@ -107,18 +111,35 @@ public final class CompilerAnnotationRenderer
 			headlineString,
 			CompilerAnnotationRenderer.getShortLocationString(locationSnippet),
 			contextString,
+			otherSnippetsString,
 			locationMessage,
 			causeString,
 			ideUrlMessage
 		);
 	}
 
+	/**
+	 * Draws no location block, because the annotation is located at its first snippet.
+	 */
 	@Nonnull
-	private String renderCause(@Nonnull Snippet cause)
+	private String renderOtherSnippet(@Nonnull Snippet snippet, @Nonnull Color caretColor)
+	{
+		return (
+			"\n" +
+			"And at " +
+			CompilerAnnotationRenderer.getShortLocationString(snippet) +
+			"\n\n" +
+			this.getContextString(snippet, caretColor) +
+			this.getCauseString(snippet, false)
+		);
+	}
+
+	@Nonnull
+	private String renderCause(@Nonnull Snippet cause, boolean showLocation)
 	{
 		String contextString = this.getContextString(cause, Color.GREEN);
-		String locationMessage = CompilerAnnotationRenderer.getOptionalLocationMessage(cause);
-		String causeString = this.getCauseString(cause);
+		String locationMessage = showLocation ? CompilerAnnotationRenderer.getOptionalLocationMessage(cause) : "";
+		String causeString = this.getCauseString(cause, showLocation);
 
 		return (
 			"\n" +
@@ -142,9 +163,12 @@ public final class CompilerAnnotationRenderer
 	}
 
 	@Nonnull
-	private String getCauseString(@Nonnull Snippet snippet)
+	private String getCauseString(@Nonnull Snippet snippet, boolean showLocation)
 	{
-		return snippet.getMacroCause().map(this::renderCause).orElse("");
+		return snippet
+			.getMacroCause()
+			.map((cause) -> this.renderCause(cause, showLocation))
+			.orElse("");
 	}
 
 	private String getContextString(@Nonnull Snippet snippet, @Nonnull Color caretColor)
