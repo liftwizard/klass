@@ -1477,6 +1477,34 @@ projection FinalReferenceKeySourceProjection on FinalReferenceKeySource
     },
 }
 
+class PrivateReferenceTarget
+{
+    key: String key;
+    value: String;
+}
+
+class PrivateReferenceSource
+{
+    key: String key;
+    targetKey: String private;
+    value: String;
+}
+
+// A required private reference, which a request body can never carry.
+association PrivateReference
+{
+    sources: PrivateReferenceSource[0..*];
+    target: PrivateReferenceTarget[1..1] private;
+
+    relationship this.targetKey == PrivateReferenceTarget.key
+}
+
+projection PrivateReferenceSourceProjection on PrivateReferenceSource
+{
+    key  : "PrivateReferenceSource key",
+    value: "PrivateReferenceSource value",
+}
+
 class UnownedNaturalManyToOneTarget
 {
     key: String key;

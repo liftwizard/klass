@@ -155,6 +155,16 @@ id, sourceId, value
  1,     null, "OwnedSyntheticSelfOneToOneNode value 1 ☝"
  2,        1, "OwnedSyntheticSelfOneToOneNode value 2 ✌"
 
+class cool.klass.xample.coverage.PrivateReferenceSource
+key                             , targetKey                       , value
+"PrivateReferenceSource key 1 ☝", "PrivateReferenceTarget key 1 ☝", "PrivateReferenceSource value 1 ☝"
+"PrivateReferenceSource key 2 ✌", "PrivateReferenceTarget key 2 ✌", "PrivateReferenceSource value 2 ✌"
+
+class cool.klass.xample.coverage.PrivateReferenceTarget
+key                             , value
+"PrivateReferenceTarget key 1 ☝", "PrivateReferenceTarget value 1 ☝"
+"PrivateReferenceTarget key 2 ✌", "PrivateReferenceTarget value 2 ✌"
+
 class cool.klass.xample.coverage.PropertiesOptional
 systemFrom             , systemTo, propertiesOptionalId, createdById    , createdOn              , lastUpdatedById, optionalString                         , optionalInteger, optionalLong, optionalDouble, optionalFloat, optionalBoolean, optionalInstant        , optionalLocalDate
 "1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1", "PropertiesOptional optionalString 1 ☝",               1, 100000000000,   1.0123456789,     1.0123457,            true, "1999-12-31 23:59:00.0", "1999-12-31"
