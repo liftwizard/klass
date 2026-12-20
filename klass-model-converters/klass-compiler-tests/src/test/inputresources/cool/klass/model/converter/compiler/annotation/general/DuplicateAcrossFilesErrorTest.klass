@@ -1,0 +1,25 @@
+package dummy
+
+class DuplicateName
+{
+    id: Long key;
+}
+
+class Source
+{
+    id: Long key;
+    targetKey: Long?;
+}
+
+class Target
+{
+    id: Long key;
+}
+
+association FirstSourceHasTarget
+{
+    firstSources: Source[0..*];
+    firstTarget: Target[0..1];
+
+    relationship this.targetKey == Target.id
+}

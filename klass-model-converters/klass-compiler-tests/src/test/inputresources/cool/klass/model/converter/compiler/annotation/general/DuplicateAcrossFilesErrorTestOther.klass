@@ -1,0 +1,14 @@
+package dummy
+
+enumeration DuplicateName
+{
+    LITERAL,
+}
+
+association SecondSourceHasTarget
+{
+    secondSources: Source[0..*];
+    secondTarget: Target[0..1];
+
+    relationship this.targetKey == Target.id
+}
