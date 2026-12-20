@@ -483,6 +483,62 @@
 				"id": 35,
 				"klass":
 				{
+					"name": "EnumerationLiteralValue"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "enumerationName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 36,
+				"klass":
+				{
+					"name": "EnumerationLiteral"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "enumerationName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 37,
+				"klass":
+				{
+					"name": "EnumerationLiteralValue"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "enumerationLiteralName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 38,
+				"klass":
+				{
+					"name": "EnumerationLiteral"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 39,
+				"klass":
+				{
 					"name": "LiteralList"
 				},
 				"associationEnds": [],
@@ -494,7 +550,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 36,
+				"id": 40,
 				"klass":
 				{
 					"name": "LiteralListElement"
@@ -508,7 +564,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 37,
+				"id": 41,
 				"klass":
 				{
 					"name": "LiteralListElement"
@@ -522,7 +578,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 38,
+				"id": 42,
 				"klass":
 				{
 					"name": "LiteralValue"
@@ -536,7 +592,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 39,
+				"id": 43,
 				"klass":
 				{
 					"name": "ParameterReference"
@@ -550,7 +606,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 40,
+				"id": 44,
 				"klass":
 				{
 					"name": "Parameter"
@@ -564,7 +620,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 41,
+				"id": 45,
 				"klass":
 				{
 					"name": "Association"
@@ -578,7 +634,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 42,
+				"id": 46,
 				"klass":
 				{
 					"name": "AssociationEnd"
@@ -592,72 +648,16 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 43,
-				"klass":
-				{
-					"name": "Klass"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 44,
-				"klass":
-				{
-					"name": "AssociationEnd"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "owningClassName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 45,
-				"klass":
-				{
-					"name": "AssociationEnd"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "resultTypeName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 46,
-				"klass":
-				{
-					"name": "Klass"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
 				"id": 47,
 				"klass":
 				{
-					"name": "AssociationEnd"
+					"name": "Klass"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "owningClassName"
+					"name": "name"
 				}
 			},
 			{
@@ -665,7 +665,7 @@
 				"id": 48,
 				"klass":
 				{
-					"name": "AssociationEndModifier"
+					"name": "AssociationEnd"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -685,12 +685,68 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "name"
+					"name": "resultTypeName"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
 				"id": 50,
+				"klass":
+				{
+					"name": "Klass"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 51,
+				"klass":
+				{
+					"name": "AssociationEnd"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "owningClassName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 52,
+				"klass":
+				{
+					"name": "AssociationEndModifier"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "owningClassName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 53,
+				"klass":
+				{
+					"name": "AssociationEnd"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 54,
 				"klass":
 				{
 					"name": "AssociationEndModifier"
@@ -704,7 +760,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 51,
+				"id": 55,
 				"klass":
 				{
 					"name": "Association"
@@ -718,66 +774,10 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 52,
-				"klass":
-				{
-					"name": "Criteria"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "id"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 53,
-				"klass":
-				{
-					"name": "OperatorCriteria"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "sourceExpressionId"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 54,
-				"klass":
-				{
-					"name": "ExpressionValue"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "id"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 55,
-				"klass":
-				{
-					"name": "OperatorCriteria"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "targetExpressionId"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
 				"id": 56,
 				"klass":
 				{
-					"name": "ExpressionValue"
+					"name": "Criteria"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -791,13 +791,13 @@
 				"id": 57,
 				"klass":
 				{
-					"name": "EdgePointCriteria"
+					"name": "OperatorCriteria"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "memberReferencePathId"
+					"name": "sourceExpressionId"
 				}
 			},
 			{
@@ -805,7 +805,7 @@
 				"id": 58,
 				"klass":
 				{
-					"name": "MemberReferencePath"
+					"name": "ExpressionValue"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -819,6 +819,62 @@
 				"id": 59,
 				"klass":
 				{
+					"name": "OperatorCriteria"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "targetExpressionId"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 60,
+				"klass":
+				{
+					"name": "ExpressionValue"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "id"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 61,
+				"klass":
+				{
+					"name": "EdgePointCriteria"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "memberReferencePathId"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 62,
+				"klass":
+				{
+					"name": "MemberReferencePath"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "id"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 63,
+				"klass":
+				{
 					"name": "EnumerationParameter"
 				},
 				"associationEnds": [],
@@ -830,7 +886,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 60,
+				"id": 64,
 				"klass":
 				{
 					"name": "Enumeration"
@@ -844,7 +900,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 61,
+				"id": 65,
 				"klass":
 				{
 					"name": "MemberReferencePath"
@@ -858,7 +914,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 62,
+				"id": 66,
 				"klass":
 				{
 					"name": "Klass"
@@ -872,7 +928,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 63,
+				"id": 67,
 				"klass":
 				{
 					"name": "MemberReferencePath"
@@ -886,7 +942,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 64,
+				"id": 68,
 				"klass":
 				{
 					"name": "MemberReferencePathAssociationEndMapping"
@@ -900,7 +956,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 65,
+				"id": 69,
 				"klass":
 				{
 					"name": "MemberReferencePathAssociationEndMapping"
@@ -914,7 +970,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 66,
+				"id": 70,
 				"klass":
 				{
 					"name": "AssociationEnd"
@@ -928,7 +984,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 67,
+				"id": 71,
 				"klass":
 				{
 					"name": "MemberReferencePathAssociationEndMapping"
@@ -942,66 +998,10 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 68,
-				"klass":
-				{
-					"name": "AssociationEnd"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 69,
-				"klass":
-				{
-					"name": "MemberReferencePath"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "propertyClassName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 70,
-				"klass":
-				{
-					"name": "DataTypeProperty"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "classifierName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 71,
-				"klass":
-				{
-					"name": "MemberReferencePath"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "propertyName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
 				"id": 72,
 				"klass":
 				{
-					"name": "DataTypeProperty"
+					"name": "AssociationEnd"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -1015,6 +1015,62 @@
 				"id": 73,
 				"klass":
 				{
+					"name": "MemberReferencePath"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "propertyClassName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 74,
+				"klass":
+				{
+					"name": "DataTypeProperty"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "classifierName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 75,
+				"klass":
+				{
+					"name": "MemberReferencePath"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "propertyName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 76,
+				"klass":
+				{
+					"name": "DataTypeProperty"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 77,
+				"klass":
+				{
 					"name": "BinaryCriteria"
 				},
 				"associationEnds": [],
@@ -1026,7 +1082,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 74,
+				"id": 78,
 				"klass":
 				{
 					"name": "Criteria"
@@ -1040,7 +1096,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 75,
+				"id": 79,
 				"klass":
 				{
 					"name": "BinaryCriteria"
@@ -1054,7 +1110,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 76,
+				"id": 80,
 				"klass":
 				{
 					"name": "Criteria"
@@ -1068,66 +1124,10 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 77,
-				"klass":
-				{
-					"name": "Klass"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 78,
-				"klass":
-				{
-					"name": "ParameterizedProperty"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "owningClassName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 79,
-				"klass":
-				{
-					"name": "AssociationEnd"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "owningClassName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 80,
-				"klass":
-				{
-					"name": "AssociationEndOrderBy"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "associationEndClassName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
 				"id": 81,
 				"klass":
 				{
-					"name": "AssociationEnd"
+					"name": "Klass"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -1141,6 +1141,62 @@
 				"id": 82,
 				"klass":
 				{
+					"name": "ParameterizedProperty"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "owningClassName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 83,
+				"klass":
+				{
+					"name": "AssociationEnd"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "owningClassName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 84,
+				"klass":
+				{
+					"name": "AssociationEndOrderBy"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "associationEndClassName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 85,
+				"klass":
+				{
+					"name": "AssociationEnd"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 86,
+				"klass":
+				{
 					"name": "AssociationEndOrderBy"
 				},
 				"associationEnds": [],
@@ -1152,7 +1208,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 83,
+				"id": 87,
 				"klass":
 				{
 					"name": "AssociationEndOrderBy"
@@ -1166,7 +1222,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 84,
+				"id": 88,
 				"klass":
 				{
 					"name": "ThisMemberReferencePath"
@@ -1180,7 +1236,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 85,
+				"id": 89,
 				"klass":
 				{
 					"name": "ParameterizedProperty"
@@ -1194,66 +1250,10 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 86,
-				"klass":
-				{
-					"name": "Klass"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 87,
-				"klass":
-				{
-					"name": "ParameterizedProperty"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "owningClassName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 88,
-				"klass":
-				{
-					"name": "ParameterizedPropertyOrdering"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "owningClassName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 89,
-				"klass":
-				{
-					"name": "ParameterizedProperty"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
 				"id": 90,
 				"klass":
 				{
-					"name": "ParameterizedPropertyOrdering"
+					"name": "Klass"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -1281,13 +1281,13 @@
 				"id": 92,
 				"klass":
 				{
-					"name": "ParameterizedPropertyParameter"
+					"name": "ParameterizedPropertyOrdering"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "classifierName"
+					"name": "owningClassName"
 				}
 			},
 			{
@@ -1309,6 +1309,62 @@
 				"id": 94,
 				"klass":
 				{
+					"name": "ParameterizedPropertyOrdering"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 95,
+				"klass":
+				{
+					"name": "ParameterizedProperty"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "owningClassName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 96,
+				"klass":
+				{
+					"name": "ParameterizedPropertyParameter"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "classifierName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 97,
+				"klass":
+				{
+					"name": "ParameterizedProperty"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 98,
+				"klass":
+				{
 					"name": "ParameterizedPropertyParameter"
 				},
 				"associationEnds": [],
@@ -1320,7 +1376,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 95,
+				"id": 99,
 				"klass":
 				{
 					"name": "NamedProjection"
@@ -1334,7 +1390,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 96,
+				"id": 100,
 				"klass":
 				{
 					"name": "RootProjection"
@@ -1348,7 +1404,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 97,
+				"id": 101,
 				"klass":
 				{
 					"name": "ProjectionElement"
@@ -1362,7 +1418,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 98,
+				"id": 102,
 				"klass":
 				{
 					"name": "ProjectionElement"
@@ -1376,7 +1432,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 99,
+				"id": 103,
 				"klass":
 				{
 					"name": "ProjectionWithAssociationEnd"
@@ -1390,7 +1446,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 100,
+				"id": 104,
 				"klass":
 				{
 					"name": "AssociationEnd"
@@ -1404,7 +1460,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 101,
+				"id": 105,
 				"klass":
 				{
 					"name": "ProjectionWithAssociationEnd"
@@ -1418,7 +1474,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 102,
+				"id": 106,
 				"klass":
 				{
 					"name": "AssociationEnd"
@@ -1432,7 +1488,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 103,
+				"id": 107,
 				"klass":
 				{
 					"name": "ProjectionDataTypeProperty"
@@ -1446,7 +1502,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 104,
+				"id": 108,
 				"klass":
 				{
 					"name": "DataTypeProperty"
@@ -1460,7 +1516,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 105,
+				"id": 109,
 				"klass":
 				{
 					"name": "ProjectionDataTypeProperty"
@@ -1474,7 +1530,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 106,
+				"id": 110,
 				"klass":
 				{
 					"name": "DataTypeProperty"
@@ -1488,7 +1544,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 107,
+				"id": 111,
 				"klass":
 				{
 					"name": "ProjectionChild"
@@ -1502,66 +1558,10 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 108,
-				"klass":
-				{
-					"name": "Classifier"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 109,
-				"klass":
-				{
-					"name": "RootProjection"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "classifierName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 110,
-				"klass":
-				{
-					"name": "Classifier"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 111,
-				"klass":
-				{
-					"name": "ProjectionProjectionReference"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "projectionName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
 				"id": 112,
 				"klass":
 				{
-					"name": "NamedProjection"
+					"name": "Classifier"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -1575,13 +1575,13 @@
 				"id": 113,
 				"klass":
 				{
-					"name": "ServiceGroup"
+					"name": "RootProjection"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "className"
+					"name": "classifierName"
 				}
 			},
 			{
@@ -1589,7 +1589,7 @@
 				"id": 114,
 				"klass":
 				{
-					"name": "Klass"
+					"name": "Classifier"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -1603,175 +1603,7 @@
 				"id": 115,
 				"klass":
 				{
-					"name": "Url"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "serviceGroupName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 116,
-				"klass":
-				{
-					"name": "UrlParameter"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "serviceGroupName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 117,
-				"klass":
-				{
-					"name": "Url"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "url"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 118,
-				"klass":
-				{
-					"name": "UrlParameter"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "urlString"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 119,
-				"klass":
-				{
-					"name": "UrlParameter"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "parameterId"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 120,
-				"klass":
-				{
-					"name": "Parameter"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "id"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 121,
-				"klass":
-				{
-					"name": "ServiceGroup"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 122,
-				"klass":
-				{
-					"name": "Url"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "serviceGroupName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 123,
-				"klass":
-				{
-					"name": "Url"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "serviceGroupName"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 124,
-				"klass":
-				{
-					"name": "Service"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "serviceGroupName"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 125,
-				"klass":
-				{
-					"name": "Url"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "url"
-				}
-			},
-			{
-				"__typename": "TypeMemberReferencePath",
-				"id": 126,
-				"klass":
-				{
-					"name": "Service"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "urlString"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 127,
-				"klass":
-				{
-					"name": "Service"
+					"name": "ProjectionProjectionReference"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -1782,7 +1614,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 128,
+				"id": 116,
 				"klass":
 				{
 					"name": "NamedProjection"
@@ -1796,7 +1628,161 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 129,
+				"id": 117,
+				"klass":
+				{
+					"name": "ServiceGroup"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "className"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 118,
+				"klass":
+				{
+					"name": "Klass"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 119,
+				"klass":
+				{
+					"name": "Url"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceGroupName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 120,
+				"klass":
+				{
+					"name": "UrlParameter"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceGroupName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 121,
+				"klass":
+				{
+					"name": "Url"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "url"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 122,
+				"klass":
+				{
+					"name": "UrlParameter"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "urlString"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 123,
+				"klass":
+				{
+					"name": "UrlParameter"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "parameterId"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 124,
+				"klass":
+				{
+					"name": "Parameter"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "id"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 125,
+				"klass":
+				{
+					"name": "ServiceGroup"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "name"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 126,
+				"klass":
+				{
+					"name": "Url"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceGroupName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 127,
+				"klass":
+				{
+					"name": "Url"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceGroupName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 128,
 				"klass":
 				{
 					"name": "Service"
@@ -1805,7 +1791,21 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "queryCriteriaId"
+					"name": "serviceGroupName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 129,
+				"klass":
+				{
+					"name": "Url"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "url"
 				}
 			},
 			{
@@ -1813,13 +1813,13 @@
 				"id": 130,
 				"klass":
 				{
-					"name": "Criteria"
+					"name": "Service"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "id"
+					"name": "urlString"
 				}
 			},
 			{
@@ -1833,7 +1833,7 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "authorizeCriteriaId"
+					"name": "projectionName"
 				}
 			},
 			{
@@ -1841,13 +1841,13 @@
 				"id": 132,
 				"klass":
 				{
-					"name": "Criteria"
+					"name": "NamedProjection"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "id"
+					"name": "name"
 				}
 			},
 			{
@@ -1861,7 +1861,7 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "validateCriteriaId"
+					"name": "queryCriteriaId"
 				}
 			},
 			{
@@ -1889,7 +1889,7 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "conflictCriteriaId"
+					"name": "authorizeCriteriaId"
 				}
 			},
 			{
@@ -1917,7 +1917,7 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "serviceGroupName"
+					"name": "validateCriteriaId"
 				}
 			},
 			{
@@ -1925,13 +1925,13 @@
 				"id": 138,
 				"klass":
 				{
-					"name": "ServiceOrderBy"
+					"name": "Criteria"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "serviceGroupName"
+					"name": "id"
 				}
 			},
 			{
@@ -1945,12 +1945,68 @@
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "urlString"
+					"name": "conflictCriteriaId"
 				}
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
 				"id": 140,
+				"klass":
+				{
+					"name": "Criteria"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "id"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 141,
+				"klass":
+				{
+					"name": "Service"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceGroupName"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 142,
+				"klass":
+				{
+					"name": "ServiceOrderBy"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "serviceGroupName"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 143,
+				"klass":
+				{
+					"name": "Service"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "urlString"
+				}
+			},
+			{
+				"__typename": "TypeMemberReferencePath",
+				"id": 144,
 				"klass":
 				{
 					"name": "ServiceOrderBy"
@@ -1964,7 +2020,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 141,
+				"id": 145,
 				"klass":
 				{
 					"name": "Service"
@@ -1978,7 +2034,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 142,
+				"id": 146,
 				"klass":
 				{
 					"name": "ServiceOrderBy"
@@ -1992,7 +2048,7 @@
 			},
 			{
 				"__typename": "ThisMemberReferencePath",
-				"id": 143,
+				"id": 147,
 				"klass":
 				{
 					"name": "ServiceOrderBy"
@@ -2006,7 +2062,7 @@
 			},
 			{
 				"__typename": "TypeMemberReferencePath",
-				"id": 144,
+				"id": 148,
 				"klass":
 				{
 					"name": "ThisMemberReferencePath"
@@ -2016,52 +2072,6 @@
 				{
 					"__typename": "PrimitiveProperty",
 					"name": "id"
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 145,
-				"klass":
-				{
-					"name": "PackageableElement"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ParameterReference",
-				"id": 146,
-				"parameter":
-				{
-					"__typename": "PrimitiveParameter",
-					"id": 1
-				}
-			},
-			{
-				"__typename": "ThisMemberReferencePath",
-				"id": 147,
-				"klass":
-				{
-					"name": "PackageableElement"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "ParameterReference",
-				"id": 148,
-				"parameter":
-				{
-					"__typename": "PrimitiveParameter",
-					"id": 1
 				}
 			},
 			{
@@ -2092,7 +2102,7 @@
 				"id": 151,
 				"klass":
 				{
-					"name": "Enumeration"
+					"name": "PackageableElement"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2107,7 +2117,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 2
+					"id": 1
 				}
 			},
 			{
@@ -2115,7 +2125,7 @@
 				"id": 153,
 				"klass":
 				{
-					"name": "Enumeration"
+					"name": "PackageableElement"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2130,7 +2140,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 2
+					"id": 1
 				}
 			},
 			{
@@ -2161,7 +2171,7 @@
 				"id": 157,
 				"klass":
 				{
-					"name": "Interface"
+					"name": "Enumeration"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2176,7 +2186,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 3
+					"id": 2
 				}
 			},
 			{
@@ -2184,7 +2194,7 @@
 				"id": 159,
 				"klass":
 				{
-					"name": "Interface"
+					"name": "Enumeration"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2199,7 +2209,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 3
+					"id": 2
 				}
 			},
 			{
@@ -2230,7 +2240,7 @@
 				"id": 163,
 				"klass":
 				{
-					"name": "Klass"
+					"name": "Interface"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2245,7 +2255,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 4
+					"id": 3
 				}
 			},
 			{
@@ -2253,7 +2263,7 @@
 				"id": 165,
 				"klass":
 				{
-					"name": "Klass"
+					"name": "Interface"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2268,7 +2278,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 4
+					"id": 3
 				}
 			},
 			{
@@ -2299,7 +2309,7 @@
 				"id": 169,
 				"klass":
 				{
-					"name": "Classifier"
+					"name": "Klass"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2314,7 +2324,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 5
+					"id": 4
 				}
 			},
 			{
@@ -2322,7 +2332,7 @@
 				"id": 171,
 				"klass":
 				{
-					"name": "Classifier"
+					"name": "Klass"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2337,7 +2347,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 5
+					"id": 4
 				}
 			},
 			{
@@ -2368,7 +2378,7 @@
 				"id": 175,
 				"klass":
 				{
-					"name": "Association"
+					"name": "Classifier"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2383,7 +2393,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 6
+					"id": 5
 				}
 			},
 			{
@@ -2391,7 +2401,7 @@
 				"id": 177,
 				"klass":
 				{
-					"name": "Association"
+					"name": "Classifier"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2406,7 +2416,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 6
+					"id": 5
 				}
 			},
 			{
@@ -2437,7 +2447,7 @@
 				"id": 181,
 				"klass":
 				{
-					"name": "NamedProjection"
+					"name": "Association"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2452,7 +2462,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 7
+					"id": 6
 				}
 			},
 			{
@@ -2460,7 +2470,7 @@
 				"id": 183,
 				"klass":
 				{
-					"name": "NamedProjection"
+					"name": "Association"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2475,7 +2485,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 7
+					"id": 6
 				}
 			},
 			{
@@ -2506,7 +2516,7 @@
 				"id": 187,
 				"klass":
 				{
-					"name": "ServiceGroup"
+					"name": "NamedProjection"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2521,7 +2531,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 8
+					"id": 7
 				}
 			},
 			{
@@ -2529,7 +2539,7 @@
 				"id": 189,
 				"klass":
 				{
-					"name": "ServiceGroup"
+					"name": "NamedProjection"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2544,7 +2554,7 @@
 				"parameter":
 				{
 					"__typename": "PrimitiveParameter",
-					"id": 8
+					"id": 7
 				}
 			},
 			{
@@ -2575,27 +2585,22 @@
 				"id": 193,
 				"klass":
 				{
-					"name": "EnumerationLiteral"
+					"name": "ServiceGroup"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "ordinal"
+					"name": "name"
 				}
 			},
 			{
-				"__typename": "ThisMemberReferencePath",
+				"__typename": "ParameterReference",
 				"id": 194,
-				"klass":
+				"parameter":
 				{
-					"name": "ClassifierInterfaceMapping"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "ordinal"
+					"__typename": "PrimitiveParameter",
+					"id": 8
 				}
 			},
 			{
@@ -2603,27 +2608,22 @@
 				"id": 195,
 				"klass":
 				{
-					"name": "ClassifierModifier"
+					"name": "ServiceGroup"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
 					"__typename": "PrimitiveProperty",
-					"name": "ordinal"
+					"name": "name"
 				}
 			},
 			{
-				"__typename": "ThisMemberReferencePath",
+				"__typename": "ParameterReference",
 				"id": 196,
-				"klass":
+				"parameter":
 				{
-					"name": "DataTypeProperty"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"__typename": "PrimitiveProperty",
-					"name": "ordinal"
+					"__typename": "PrimitiveParameter",
+					"id": 8
 				}
 			},
 			{
@@ -2631,7 +2631,7 @@
 				"id": 197,
 				"klass":
 				{
-					"name": "PropertyModifier"
+					"name": "EnumerationLiteral"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2645,7 +2645,7 @@
 				"id": 198,
 				"klass":
 				{
-					"name": "LiteralListElement"
+					"name": "ClassifierInterfaceMapping"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2659,13 +2659,13 @@
 				"id": 199,
 				"klass":
 				{
-					"name": "AssociationEnd"
+					"name": "ClassifierModifier"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
-					"__typename": "EnumerationProperty",
-					"name": "direction"
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
 				}
 			},
 			{
@@ -2673,7 +2673,7 @@
 				"id": 200,
 				"klass":
 				{
-					"name": "AssociationEndModifier"
+					"name": "DataTypeProperty"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2687,7 +2687,7 @@
 				"id": 201,
 				"klass":
 				{
-					"name": "MemberReferencePathAssociationEndMapping"
+					"name": "PropertyModifier"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2701,7 +2701,7 @@
 				"id": 202,
 				"klass":
 				{
-					"name": "ParameterizedProperty"
+					"name": "LiteralListElement"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2715,13 +2715,13 @@
 				"id": 203,
 				"klass":
 				{
-					"name": "AssociationEndOrderBy"
+					"name": "AssociationEnd"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
 				{
-					"__typename": "PrimitiveProperty",
-					"name": "ordinal"
+					"__typename": "EnumerationProperty",
+					"name": "direction"
 				}
 			},
 			{
@@ -2729,7 +2729,7 @@
 				"id": 204,
 				"klass":
 				{
-					"name": "ParameterizedPropertyOrdering"
+					"name": "AssociationEndModifier"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2743,7 +2743,7 @@
 				"id": 205,
 				"klass":
 				{
-					"name": "ParameterizedPropertyParameter"
+					"name": "MemberReferencePathAssociationEndMapping"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2757,7 +2757,7 @@
 				"id": 206,
 				"klass":
 				{
-					"name": "ProjectionElement"
+					"name": "ParameterizedProperty"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2771,7 +2771,7 @@
 				"id": 207,
 				"klass":
 				{
-					"name": "UrlParameter"
+					"name": "AssociationEndOrderBy"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2785,7 +2785,7 @@
 				"id": 208,
 				"klass":
 				{
-					"name": "Url"
+					"name": "ParameterizedPropertyOrdering"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2799,7 +2799,7 @@
 				"id": 209,
 				"klass":
 				{
-					"name": "Service"
+					"name": "ParameterizedPropertyParameter"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2813,7 +2813,7 @@
 				"id": 210,
 				"klass":
 				{
-					"name": "ServiceOrderBy"
+					"name": "ProjectionElement"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2827,7 +2827,7 @@
 				"id": 211,
 				"klass":
 				{
-					"name": "PackageableElement"
+					"name": "UrlParameter"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2841,7 +2841,7 @@
 				"id": 212,
 				"klass":
 				{
-					"name": "Enumeration"
+					"name": "Url"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2855,7 +2855,7 @@
 				"id": 213,
 				"klass":
 				{
-					"name": "Interface"
+					"name": "Service"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2869,7 +2869,7 @@
 				"id": 214,
 				"klass":
 				{
-					"name": "Klass"
+					"name": "ServiceOrderBy"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2883,7 +2883,7 @@
 				"id": 215,
 				"klass":
 				{
-					"name": "Classifier"
+					"name": "PackageableElement"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2897,7 +2897,7 @@
 				"id": 216,
 				"klass":
 				{
-					"name": "Association"
+					"name": "Enumeration"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2911,7 +2911,7 @@
 				"id": 217,
 				"klass":
 				{
-					"name": "NamedProjection"
+					"name": "Interface"
 				},
 				"associationEnds": [],
 				"dataTypeProperty":
@@ -2923,6 +2923,62 @@
 			{
 				"__typename": "ThisMemberReferencePath",
 				"id": 218,
+				"klass":
+				{
+					"name": "Klass"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 219,
+				"klass":
+				{
+					"name": "Classifier"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 220,
+				"klass":
+				{
+					"name": "Association"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 221,
+				"klass":
+				{
+					"name": "NamedProjection"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"__typename": "PrimitiveProperty",
+					"name": "ordinal"
+				}
+			},
+			{
+				"__typename": "ThisMemberReferencePath",
+				"id": 222,
 				"klass":
 				{
 					"name": "ServiceGroup"

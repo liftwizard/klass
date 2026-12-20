@@ -2888,6 +2888,54 @@
 				}
 			},
 			{
+				"__typename": "ProjectionReferenceProperty",
+				"name": "enumerationLiteral",
+				"parent":
+				{
+					"name": "ExpressionValueProjection"
+				},
+				"associationEnd":
+				{
+					"owningClass":
+					{
+						"name": "EnumerationLiteralValue"
+					},
+					"name": "enumerationLiteral"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "enumerationName",
+				"parent":
+				{
+					"name": "enumerationLiteral"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "EnumerationLiteral"
+					},
+					"name": "enumerationName"
+				}
+			},
+			{
+				"__typename": "ProjectionDataTypeProperty",
+				"name": "name",
+				"parent":
+				{
+					"name": "enumerationLiteral"
+				},
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "NamedElement"
+					},
+					"name": "name"
+				}
+			},
+			{
 				"__typename": "ProjectionProjectionReference",
 				"name": "elements",
 				"parent":
