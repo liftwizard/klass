@@ -22,3 +22,43 @@ class ClassWithDerivedProperty
     derivedOptionalInstant     : Instant   ? derived;
     derivedOptionalLocalDate   : LocalDate ? derived;
 }
+
+class ClassWithAggregateProperty
+{
+    key                        : String key;
+
+    aggregateCount             : Long      { count(this.items) }
+    aggregateCountInteger      : Integer   { count(this.items) }
+    aggregateExists            : Boolean   { exists(this.items) }
+    aggregateNotExists         : Boolean   { notExists(this.items) }
+    aggregateSumOfInteger      : Long      { sum(this.items.size) }
+    aggregateSumOfLong         : Long      { sum(this.items.quantity) }
+    aggregateSumOfFloat        : Double    { sum(this.items.ratio) }
+    aggregateSumOfDouble       : Double    { sum(this.items.weight) }
+    aggregateAverage           : Double    ? { average(this.items.quantity) }
+    aggregateMinimumSize       : Integer   ? { min(this.items.size) }
+    aggregateMaximumQuantity   : Long      ? { max(this.items.quantity) }
+    aggregateMinimumRatio      : Float     ? { min(this.items.ratio) }
+    aggregateMaximumWeight     : Double    ? { max(this.items.weight) }
+    aggregateMinimumName       : String    ? { min(this.items.name) }
+    aggregateMaximumAddedOn    : Instant   ? { max(this.items.addedOn) }
+    aggregateMinimumDueOn      : LocalDate ? { min(this.items.dueOn) }
+}
+
+class Item
+{
+    classWithAggregatePropertyKey: String key;
+    name                       : String key;
+    size                       : Integer;
+    quantity                   : Long;
+    ratio                      : Float;
+    weight                     : Double;
+    addedOn                    : Instant;
+    dueOn                      : LocalDate;
+}
+
+association ClassWithAggregatePropertyHasItems
+{
+    classWithAggregateProperty: ClassWithAggregateProperty[1..1];
+    items: Item[0..*];
+}
