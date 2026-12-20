@@ -70,6 +70,20 @@ public class ContextStack
 		}
 	}
 
+	public void runWithIndex(int index, @Nonnull Runnable runnable)
+	{
+		ContextNode contextNode = this.delegate.pop();
+
+		try
+		{
+			this.runWithContext(contextNode.withIndex(index), runnable);
+		}
+		finally
+		{
+			this.delegate.push(contextNode);
+		}
+	}
+
 	public void addError(String message)
 	{
 		String error = String.format("Error at %s. %s", this, message);

@@ -42,6 +42,11 @@ public class ContextNode
 		this.index = Objects.requireNonNull(index);
 	}
 
+	public ContextNode withIndex(int index)
+	{
+		return new ContextNode(this.namedElement, index);
+	}
+
 	@Override
 	public String toString()
 	{
