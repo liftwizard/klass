@@ -26,4 +26,10 @@ public interface AllCriteria
 	{
 		visitor.visitAll(this);
 	}
+
+	@Override
+	default boolean filtersRows()
+	{
+		return false;
+	}
 }

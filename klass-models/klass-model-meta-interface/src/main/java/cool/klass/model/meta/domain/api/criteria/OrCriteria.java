@@ -26,4 +26,10 @@ public interface OrCriteria
 	{
 		visitor.visitOr(this);
 	}
+
+	@Override
+	default boolean filtersRows()
+	{
+		return true;
+	}
 }
