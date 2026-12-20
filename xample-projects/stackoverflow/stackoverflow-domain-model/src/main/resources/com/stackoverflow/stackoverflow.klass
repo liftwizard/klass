@@ -408,6 +408,20 @@ service QuestionVoteResource on QuestionVote
             multiplicity: one;
             projection  : QuestionVoteProjection;
         }
+    /question/{questionId: Long[1..1]}/upVotes
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.questionId == questionId && this.direction == VoteDirection.UP;
+            projection  : QuestionVoteProjection;
+        }
+    /question/{questionId: Long[1..1]}/downVotes
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.questionId == questionId && this.direction == VoteDirection.DOWN;
+            projection  : QuestionVoteProjection;
+        }
 }
 
 service TagResource on Tag
