@@ -1,17 +1,17 @@
 ════════════════════════════════════════ [35mERR_PRP_MOD[m ════════════════════════════════════════
-[31mError: Multiple properties on 'ExampleVersion' with modifiers [version].[m
+[31mError: Multiple properties on 'User' with modifiers [key, userId].[m
 
-At (MultipleIdPropertiesErrorTest.klass:13:22)
+At (MultiplePropertiesWithModifiersErrorTest.klass:19:21)
 
 [39m 1║ [35mpackage [39mexample
-[39m 9║ [35mclass [39mExampleVersion [32msystemTemporal
-[39m10║ [36m{
-[39m13║     [39mnumber2[36m: [35mInteger [32mversion[36m;
-[39m  ║ [31m                     ^^^^^^^
-[39m14║ [36m}
+[39m16║ [35muser [39mUser
+[39m17║ [36m{
+[39m19║     [39muserId2[36m: [35mString [32mkey [32muserId [32mmaximumLength[36m([34m256[36m)[36m;
+[39m  ║ [31m                    ^^^ ^^^^^^
+[39m20║ [36m}
 [m
-[36mLocation:  [mMultipleIdPropertiesErrorTest.klass:13:22[m
-[36mFile:      [mMultipleIdPropertiesErrorTest.klass[m
-[36mLine:      [m13[m
-[36mCharacter: [m22
+[36mLocation:  [mMultiplePropertiesWithModifiersErrorTest.klass:19:21[m
+[36mFile:      [mMultiplePropertiesWithModifiersErrorTest.klass[m
+[36mLine:      [m19[m
+[36mCharacter: [m21
 ═════════════════════════════════════════════════════════════════════════════════════════════
