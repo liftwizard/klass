@@ -306,7 +306,8 @@ public final class CompilerAnnotationRenderer
 		}
 		if (underlinedTokens.contains(token) || macroTokens.contains(token))
 		{
-			return "^".repeat(text.length());
+			// Underline a token in a generated line with plus signs too.
+			return (tokenLine.isGenerated() ? "+" : "^").repeat(text.length());
 		}
 		// Keep tabs so the carets line up under source lines indented with tabs.
 		return text.replaceAll("[^\t]", " ");

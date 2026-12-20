@@ -9,7 +9,7 @@ At (InferredRelationshipMissingForeignKeyErrorTest.klass:35:1)
 [39m36║ [36m{
 [39m  ║ [31;32m^[31m
 [39m +║     [35mrelationship [32mthis[36m.[39manswerId [35m== [39mAnswer[36m.[39mid
-[39m  ║ [31m                      ^^^^^^^^
+[39m  ║ [31m                      ++++++++
 [39m39║ [36m}
 [39m  ║ [31;32m^[31m
 [m

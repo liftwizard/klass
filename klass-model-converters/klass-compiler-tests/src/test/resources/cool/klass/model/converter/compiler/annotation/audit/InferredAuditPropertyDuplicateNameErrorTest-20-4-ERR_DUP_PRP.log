@@ -11,7 +11,7 @@ At (InferredAuditPropertyDuplicateNameErrorTest.klass:20:5)
 [39m20║     [39mcreatedOn[36m: [35mLong [32mkey[36m;
 [39m  ║ [31m    ^^^^^^^^^
 [39m +║     [39mcreatedOn[36m: [35mInstant [32mcreatedOn [32mfinal[36m;
-[39m  ║ [31m    ^^^^^^^^^
+[39m  ║ [31m    +++++++++
 [39m21║ [36m}
 [m
 [36mLocation:  [mInferredAuditPropertyDuplicateNameErrorTest.klass:20:5[m
