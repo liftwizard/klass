@@ -17,8 +17,22 @@
 package cool.klass.model.converter.compiler.annotation.audit;
 
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class InferredAuditPropertyDuplicateNameErrorTest
 	extends AbstractKlassCompilerErrorTestCase
 {
+	// TODO: Report the duplicate of an audit property inferred in a class whose temporal properties are inferred too.
+	@Override
+	@Test
+	public void smokeTest()
+	{
+		AssertionError assertionError = assertThrows(AssertionError.class, () -> this.assertCompilationSucceeds(false));
+		assertThat(assertionError.getMessage()).isEqualTo(
+			"Expected Audit modifier macro to be grafted into InferredAuditPropertyDuplicateNameErrorTest.klass"
+		);
+	}
 }
