@@ -17,6 +17,7 @@
 package com.stackoverflow;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
@@ -33,5 +34,66 @@ public class Question
 	public Question()
 	{
 		this(UtcInfinityTimestamp.getDefaultInfinity());
+	}
+
+	public long getNumberOfVotes()
+	{
+		// The database computes this property in a view, where an object that is not in the database yet has no row.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? 0 : aggregates.getNumberOfVotes();
+	}
+
+	public boolean isHasVotes()
+	{
+		// The database computes this property in a view, where an object that is not in the database yet has no row.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? false : aggregates.isHasVotes();
+	}
+
+	public Instant getFirstVotedOn()
+	{
+		// The database computes this property in a view, where min of no rows is null.
+		QuestionAggregates aggregates = this.getAggregates();
+		if (aggregates == null || aggregates.isFirstVotedOnNull())
+		{
+			return null;
+		}
+		return aggregates.getFirstVotedOn().toInstant();
+	}
+
+	public Instant getLastVotedOn()
+	{
+		// The database computes this property in a view, where max of no rows is null.
+		QuestionAggregates aggregates = this.getAggregates();
+		if (aggregates == null || aggregates.isLastVotedOnNull())
+		{
+			return null;
+		}
+		return aggregates.getLastVotedOn().toInstant();
+	}
+
+	public boolean isHasNoAnswers()
+	{
+		// The database computes this property in a view, where an object that is not in the database yet has no row.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? true : aggregates.isHasNoAnswers();
+	}
+
+	public long getTotalAnswerScore()
+	{
+		// The database computes this property in a view, where an object that is not in the database yet has no row.
+		QuestionAggregates aggregates = this.getAggregates();
+		return aggregates == null ? 0 : aggregates.getTotalAnswerScore();
+	}
+
+	public Double getAverageAnswerScore()
+	{
+		// The database computes this property in a view, where average of no rows is null.
+		QuestionAggregates aggregates = this.getAggregates();
+		if (aggregates == null || aggregates.isAverageAnswerScoreNull())
+		{
+			return null;
+		}
+		return aggregates.getAverageAnswerScore();
 	}
 }
