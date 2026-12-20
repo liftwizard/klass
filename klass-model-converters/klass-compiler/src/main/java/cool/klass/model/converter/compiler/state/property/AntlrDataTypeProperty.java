@@ -699,8 +699,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			.<AntlrDataTypeProperty<?>>flatCollect((keysOfEnd) -> keysOfEnd)
 			.toList()
 			.distinct();
-		// TODO: Report a foreign key property that a macro generates, such as an inferred audit property that a hand-written relationship matches to a second key.
-		if (keys.size() <= 1 || this.hasMacro())
+		// A hand-written association to a class that a macro generates, such as a version class, is reported as a duplicate of the generated one.
+		if (keys.size() <= 1 || this.owningClassifier.hasMacro())
 		{
 			return;
 		}
