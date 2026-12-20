@@ -10,3 +10,8 @@ class DummyClass systemTemporal versioned audited
     createdOn      : Instant createdOn;
     lastUpdatedById: String lastUpdatedBy maximumLength(256);
 }
+
+class User
+{
+    userId: String key userId maximumLength(256);
+}
