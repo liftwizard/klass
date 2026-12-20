@@ -159,6 +159,12 @@ public abstract class AbstractDataTypePropertyVisitor
 		@Nonnull RichIterable<AssociationEnd> associationEnds
 	)
 	{
+		if (keyProperty.isID())
+		{
+			// The data store generates an id, so its values are not numbered here.
+			return this.getIndex();
+		}
+
 		ImmutableList<Klass> concreteClasses = this.rowClasses.select((each) ->
 			each.getKeyProperties().contains(keyProperty)
 		);
@@ -204,6 +210,14 @@ public abstract class AbstractDataTypePropertyVisitor
 		return position * 2 + this.getIndex();
 	}
 
+	private int getKeyNumber(@Nonnull DataTypeProperty foreignKey)
+	{
+		RichIterable<Pair<AssociationEnd, DataTypeProperty>> pairs = foreignKey
+			.getKeysMatchingThisForeignKey()
+			.keyValuesView();
+		return this.getKeyNumber(foreignKey, pairs.getFirst().getTwo(), pairs.collect(Pair::getOne));
+	}
+
 	private static boolean isAcceptedByAll(@Nonnull Klass klass, @Nonnull RichIterable<AssociationEnd> associationEnds)
 	{
 		return associationEnds.allSatisfy((end) -> klass.isSubTypeOf(end.getType()));
@@ -220,7 +234,7 @@ public abstract class AbstractDataTypePropertyVisitor
 				this.result = this.getSelfReferentialParentIndex();
 				return;
 			}
-			this.result = this.getIndex();
+			this.result = this.getKeyNumber(primitiveProperty);
 		}
 		else
 		{
@@ -240,7 +254,7 @@ public abstract class AbstractDataTypePropertyVisitor
 				this.result = parentIndex == null ? null : (long) parentIndex;
 				return;
 			}
-			this.result = (long) this.getIndex();
+			this.result = (long) this.getKeyNumber(primitiveProperty);
 		}
 		else if (primitiveProperty.isKey())
 		{
@@ -264,7 +278,7 @@ public abstract class AbstractDataTypePropertyVisitor
 				this.result = parentIndex == null ? null : (double) parentIndex + 0.0123456789;
 				return;
 			}
-			this.result = (double) this.getIndex() + 0.0123456789;
+			this.result = (double) this.getKeyNumber(primitiveProperty) + 0.0123456789;
 		}
 		else
 		{
@@ -284,7 +298,7 @@ public abstract class AbstractDataTypePropertyVisitor
 				this.result = parentIndex == null ? null : (float) parentIndex + 0.01234567F;
 				return;
 			}
-			this.result = (float) this.getIndex() + 0.01234567F;
+			this.result = (float) this.getKeyNumber(primitiveProperty) + 0.01234567F;
 		}
 		else
 		{

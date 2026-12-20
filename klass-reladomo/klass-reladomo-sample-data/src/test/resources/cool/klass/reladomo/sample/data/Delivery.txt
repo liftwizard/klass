@@ -1,2 +1,2 @@
 deliveryId: required '1', optional '2'
-truckId: required '1', optional '2'
+truckId: required '3', optional '4'
