@@ -1,0 +1,22 @@
+query
+{
+	byProperty: privateReferenceSourceByFinder(operation: {targetKey: {eq: "PrivateReferenceTarget key 1 ☝"}})
+	{
+		key
+	}
+	byEnd: privateReferenceSourceByFinder(operation: {target: {value: {eq: "PrivateReferenceTarget value 1 ☝"}}})
+	{
+		key
+	}
+	byOperation: privateReferenceSourceByOperation(operation: "this.targetKey = \"PrivateReferenceTarget key 1 ☝\"")
+	{
+		key
+	}
+	ordered: privateReferenceSourceByFinder(
+		operation: {}
+		orderBy: [{attribute: {targetKey: {}}, direction: DESCENDING}]
+	)
+	{
+		key
+	}
+}

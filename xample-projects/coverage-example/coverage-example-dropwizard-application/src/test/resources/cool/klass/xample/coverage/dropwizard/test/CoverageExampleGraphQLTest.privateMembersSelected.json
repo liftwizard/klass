@@ -1,0 +1,44 @@
+{
+	"errors": [
+		{
+			"message": "Validation error (FieldUndefined@[privateReferenceSources/targetKey]) : Field 'targetKey' in type 'PrivateReferenceSource' is undefined",
+			"locations": [
+				{
+					"line": 6,
+					"column": 3
+				}
+			],
+			"extensions":
+			{
+				"classification": "ValidationError"
+			}
+		},
+		{
+			"message": "Validation error (FieldUndefined@[privateReferenceSources/target]) : Field 'target' in type 'PrivateReferenceSource' is undefined",
+			"locations": [
+				{
+					"line": 7,
+					"column": 3
+				}
+			],
+			"extensions":
+			{
+				"classification": "ValidationError"
+			}
+		},
+		{
+			"message": "Validation error (FieldUndefined@[privateReferenceTargets/sources/targetKey]) : Field 'targetKey' in type 'PrivateReferenceSource' is undefined",
+			"locations": [
+				{
+					"line": 16,
+					"column": 4
+				}
+			],
+			"extensions":
+			{
+				"classification": "ValidationError"
+			}
+		}
+	],
+	"data": null
+}

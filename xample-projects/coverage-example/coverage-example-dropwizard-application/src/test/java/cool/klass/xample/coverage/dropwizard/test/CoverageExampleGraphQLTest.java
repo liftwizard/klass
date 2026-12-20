@@ -44,6 +44,12 @@ class CoverageExampleGraphQLTest
 		// TODO: Order by key when a service gives no orderBy; the order now depends on the reads that ran earlier
 		this.assertGraphQL("unownedNaturalOneToManySourcesDescending");
 		this.assertUrlReturns("unownedNaturalOneToManySource.getAfterDescendingRead", "unownedNaturalOneToManySource");
+
+		this.assertGraphQL("privateMembersSelected");
+		this.assertGraphQL("privateMembersInType");
+		// TODO: Decide whether criteria and orderBy may name a private member; a query can find a private value by filtering on it
+		this.assertGraphQL("privateMembersInFinderInput");
+		this.assertGraphQL("privateMembersInCriteria");
 	}
 
 	private void assertGraphQL(String testName)
