@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionElementBuilder;
+import org.antlr.v4.runtime.ParserRuleContext;
 
 public interface AntlrProjectionElement
 	extends IAntlrElement
@@ -49,5 +50,6 @@ public interface AntlrProjectionElement
 
 	void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder);
 
-	void reportDuplicateMemberName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder);
+	@Nonnull
+	ParserRuleContext getNameContext();
 }

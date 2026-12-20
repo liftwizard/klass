@@ -258,13 +258,6 @@ public class AntlrProjectionDataTypeProperty
 	}
 
 	@Override
-	public void reportDuplicateMemberName(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		String message = String.format("Duplicate member: '%s'.", this.getName());
-		compilerAnnotationHolder.add("ERR_DUP_PRJ", message, this);
-	}
-
-	@Override
 	public void reportNameErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		// Intentionally blank. Reference to a named element that gets its name checked.
