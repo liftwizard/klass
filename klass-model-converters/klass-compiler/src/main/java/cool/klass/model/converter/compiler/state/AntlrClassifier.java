@@ -167,7 +167,7 @@ public abstract class AntlrClassifier
 	{
 		return this.<AntlrDataTypeProperty<?>>getNearestDeclaration(
 			this.declaredDataTypePropertiesByName.get(name),
-			(parent) -> parent.getDataTypePropertyByName(name),
+			(superClassifier) -> superClassifier.getDataTypePropertyByName(name),
 			AntlrEnumerationProperty.NOT_FOUND,
 			AntlrDataTypeProperty.AMBIGUOUS
 		);
@@ -175,7 +175,7 @@ public abstract class AntlrClassifier
 
 	/**
 	 * Returns the declaration that this classifier uses: its own, else what its superclass and interfaces each resolve with the given lookup.
-	 * Each parent stops at its own nearest declaration, so only the parents named in this classifier's header are compared.
+	 * Each superclassifier stops at its own nearest declaration, so only the superclassifiers named in this classifier's header are compared.
 	 * Among those, a class's declaration wins, then the interface declaration that overrides every other.
 	 * When unrelated interfaces declare it, returns the ambiguous sentinel, and reportAmbiguousInheritedProperties reports it once.
 	 * Inside an inheritance cycle it also returns the ambiguous sentinel, because the cycle is already reported and a not-found error would only follow from it.
@@ -207,11 +207,11 @@ public abstract class AntlrClassifier
 		Function<? super AntlrClassifier, ? extends T> lookup
 	)
 	{
-		return this.getDeclaredParents().<T>collect(lookup).reject(IAntlrElement::isNotFound).distinct();
+		return this.getDeclaredSuperClassifiers().<T>collect(lookup).reject(IAntlrElement::isNotFound).distinct();
 	}
 
 	/**
-	 * Returns a parent's ambiguous result if there is one, otherwise a class's declaration, otherwise the declaration whose interface extends every other declarer.
+	 * Returns a superclassifier's ambiguous result if there is one, otherwise a class's declaration, otherwise the declaration whose interface extends every other declarer.
 	 */
 	private static <T extends AntlrProperty> Optional<T> getMostSpecific(ImmutableList<T> inherited)
 	{
@@ -516,8 +516,8 @@ public abstract class AntlrClassifier
 			.collect(AntlrNamedElement::getName)
 			.reject(this.declaredDataTypePropertiesByName::containsKey)
 			.collect((name) ->
-				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((parent) ->
-					parent.getDataTypePropertyByName(name)
+				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((superClassifier) ->
+					superClassifier.getDataTypePropertyByName(name)
 				)
 			)
 			.select((inherited) -> getMostSpecific(inherited).isEmpty());
@@ -743,17 +743,17 @@ public abstract class AntlrClassifier
 	}
 
 	/**
-	 * Called by CircularInheritancePhase after it has detected every declared parent outside this classifier's inheritance cycle.
-	 * A detected parent's inheritsFromCycle already covers all of its own ancestors, so checking one level of parents covers the whole hierarchy.
+	 * Called by CircularInheritancePhase after it has detected every declared superclassifier outside this classifier's inheritance cycle.
+	 * A detected superclassifier's inheritsFromCycle already covers all of its own ancestors, so checking one level of superclassifiers covers the whole hierarchy.
 	 */
 	public void recordCircularInheritance(boolean inheritsFromItself)
 	{
 		this.inheritsFromItself = inheritsFromItself;
 		this.inheritsFromCycle =
-			this.inheritsFromItself || this.getDeclaredParents().anySatisfy((parent) -> parent.inheritsFromCycle);
+			this.inheritsFromItself || this.getDeclaredSuperClassifiers().anySatisfy((each) -> each.inheritsFromCycle);
 	}
 
-	public ImmutableList<AntlrClassifier> getDeclaredParents()
+	public ImmutableList<AntlrClassifier> getDeclaredSuperClassifiers()
 	{
 		return this.getSuperClass()
 			.<ImmutableList<AntlrClassifier>>map(Lists.immutable::with)
@@ -1006,7 +1006,7 @@ public abstract class AntlrClassifier
 		}
 		return LazyIterate.concatenate(
 			self,
-			this.getDeclaredParents().asLazy().flatCollect(AntlrClassifier::getHierarchy)
+			this.getDeclaredSuperClassifiers().asLazy().flatCollect(AntlrClassifier::getHierarchy)
 		).distinct();
 	}
 }
