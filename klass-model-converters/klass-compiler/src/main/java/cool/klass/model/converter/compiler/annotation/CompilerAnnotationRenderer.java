@@ -18,6 +18,7 @@ package cool.klass.model.converter.compiler.annotation;
 
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -62,7 +63,7 @@ public final class CompilerAnnotationRenderer
 		boolean enableIdeLinks
 	)
 	{
-		this.colorScheme = colorScheme;
+		this.colorScheme = Objects.requireNonNull(colorScheme);
 		this.ansiTokenColorizer = new AnsiTokenColorizer(colorScheme, tokenCategories);
 		this.enableIdeLinks = enableIdeLinks;
 	}
