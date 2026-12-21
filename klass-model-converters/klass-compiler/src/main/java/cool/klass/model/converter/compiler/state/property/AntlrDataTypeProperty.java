@@ -926,7 +926,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					classNames.getLast()
 				);
 		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
-		offendingElements.add(Tuples.pair(this, this.getNameContext()));
 		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
 			associationEnd
 				.getForeignKeyReferenceContexts(this)
@@ -935,6 +934,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 						Tuples.pair(associationEnd.getOwningAssociation().getRelationship(), referenceContext)
 					)
 				)
+		);
+		keys.forEach((key) ->
+			key
+				.getModifiersByName("key")
+				.forEach((modifier) -> offendingElements.add(Tuples.pair(key, modifier.getElementContext())))
 		);
 		String message = String.format(
 			"Foreign key '%s.%s' matches different keys: %s and %s. Give each key its own foreign key property%s.",
@@ -948,16 +952,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			"ERR_FOR_KEY",
 			message,
 			offendingElements,
-			keys
-				.flatCollect((key) ->
-					Lists.mutable
-						.<Pair<IAntlrElement, ParserRuleContext>>with(Tuples.pair(key, key.getNameContext()))
-						.withAll(
-							key
-								.getModifiersByName("key")
-								.collect((modifier) -> Tuples.pair(key, modifier.getElementContext()))
-						)
-				)
+			Lists.mutable
+				.<Pair<IAntlrElement, ParserRuleContext>>with(Tuples.pair(this, this.getNameContext()))
+				.withAll(keys.collect((key) -> Tuples.pair(key, key.getNameContext())))
 				.withAll(
 					this.keysMatchingThisForeignKey
 						.keysView()
