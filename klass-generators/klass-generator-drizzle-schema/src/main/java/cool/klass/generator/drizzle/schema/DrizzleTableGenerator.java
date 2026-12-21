@@ -71,7 +71,7 @@ public final class DrizzleTableGenerator
 		String tableName = TABLE_NAME_CONVERTER.convert(klass.getName());
 		String tableIdentifier = TABLE_IDENTIFIER_CONVERTER.convert(klass.getName());
 
-		ImmutableList<DataTypeProperty> properties = getColumnProperties(klass);
+		ImmutableList<DataTypeProperty> properties = klass.getStoredDataTypeProperties();
 
 		String columns = properties.collect((property) -> getColumn(property, sqliteCoreImports)).makeString("");
 		String generatedColumns = properties
@@ -99,14 +99,6 @@ public final class DrizzleTableGenerator
 			constraintsSourceCode +
 			");\n"
 		);
-	}
-
-	private static ImmutableList<DataTypeProperty> getColumnProperties(@Nonnull Klass klass)
-	{
-		return klass
-			.getDataTypePropertiesHeldAtThisLevel()
-			.reject(DataTypeProperty::isComputed)
-			.reject(DataTypeProperty::isTemporalRange);
 	}
 
 	private static String getColumn(DataTypeProperty property, MutableSortedSet<String> sqliteCoreImports)
