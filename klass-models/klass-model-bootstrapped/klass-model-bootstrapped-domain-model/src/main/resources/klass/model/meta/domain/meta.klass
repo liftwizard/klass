@@ -8,7 +8,9 @@ interface NamedElement
     implements Element
 {
     name: String key maximumLength(256);
-    ordinal: Integer private;
+
+    // TODO: Add a 'generated' modifier, for a value the server sets when the object is created and that is final afterwards. Ordinal is the highest existing ordinal plus one, and until the modifier exists nothing stops a request body from setting it.
+    ordinal: Integer;
 }
 
 class PackageableElement
