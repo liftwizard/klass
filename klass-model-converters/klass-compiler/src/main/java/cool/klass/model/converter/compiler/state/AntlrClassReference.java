@@ -24,7 +24,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 
 public class AntlrClassReference
-	extends AntlrClassifierReference
+	extends AbstractAntlrClassifierReference<ClassReferenceContext, AntlrClassReferenceOwner, AntlrClass>
 {
 	public AntlrClassReference(
 		@Nonnull ClassReferenceContext classReferenceContext,
@@ -36,26 +36,10 @@ public class AntlrClassReference
 		super(classReferenceContext, compilationUnit, classReferenceOwner, klass);
 	}
 
-	public AntlrClassReference(
-		@Nonnull ClassReferenceContext classReferenceContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull AntlrClass subClass,
-		@Nonnull AntlrClass superClass
-	)
-	{
-		super(classReferenceContext, compilationUnit, subClass, superClass);
-	}
-
 	@Nonnull
 	@Override
 	public ClassReferenceContext getElementContext()
 	{
 		return (ClassReferenceContext) super.getElementContext();
-	}
-
-	@Nonnull
-	public AntlrClass getKlass()
-	{
-		return (AntlrClass) this.getClassifier();
 	}
 }

@@ -554,9 +554,9 @@ public abstract class AntlrClassifier
 	/**
 	 * Returns the superclass and the interfaces that this classifier names in its header, each with its reference there.
 	 */
-	protected ImmutableList<AntlrClassifierReference> getOffendingSuperClassifierReferences()
+	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getOffendingSuperClassifierReferences()
 	{
-		return this.interfaceReferences.toImmutable();
+		return Lists.immutable.withAll(this.interfaceReferences);
 	}
 
 	private void reportDuplicatePropertyNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

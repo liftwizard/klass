@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
@@ -27,14 +26,8 @@ import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrClassifierReference
-	extends AntlrElement
+	extends AbstractAntlrClassifierReference<ParserRuleContext, AntlrClassifierReferenceOwner, AntlrClassifier>
 {
-	@Nonnull
-	private final AntlrClassifierReferenceOwner classifierReferenceOwner;
-
-	@Nonnull
-	private final AntlrClassifier classifier;
-
 	public AntlrClassifierReference(
 		@Nonnull ClassifierReferenceContext classifierReferenceContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
@@ -42,7 +35,7 @@ public class AntlrClassifierReference
 		@Nonnull AntlrClassifier classifier
 	)
 	{
-		this((ParserRuleContext) classifierReferenceContext, compilationUnit, classifierReferenceOwner, classifier);
+		super(classifierReferenceContext, compilationUnit, classifierReferenceOwner, classifier);
 	}
 
 	public AntlrClassifierReference(
@@ -52,31 +45,6 @@ public class AntlrClassifierReference
 		@Nonnull AntlrInterface iface
 	)
 	{
-		this((ParserRuleContext) interfaceReferenceContext, compilationUnit, implementingClassifier, iface);
-	}
-
-	protected AntlrClassifierReference(
-		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull AntlrClassifierReferenceOwner classifierReferenceOwner,
-		@Nonnull AntlrClassifier classifier
-	)
-	{
-		super(elementContext, compilationUnit);
-		this.classifierReferenceOwner = Objects.requireNonNull(classifierReferenceOwner);
-		this.classifier = Objects.requireNonNull(classifier);
-	}
-
-	@Nonnull
-	@Override
-	public Optional<IAntlrElement> getSurroundingElement()
-	{
-		return Optional.of(this.classifierReferenceOwner);
-	}
-
-	@Nonnull
-	public AntlrClassifier getClassifier()
-	{
-		return this.classifier;
+		super(interfaceReferenceContext, compilationUnit, implementingClassifier, iface);
 	}
 }

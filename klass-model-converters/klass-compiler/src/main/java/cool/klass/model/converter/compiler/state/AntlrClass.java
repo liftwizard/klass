@@ -55,6 +55,7 @@ import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrClass
 	extends AntlrClassifier
+	implements AntlrClassReferenceOwner
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrClass AMBIGUOUS = new AntlrClass(
@@ -345,6 +346,7 @@ public class AntlrClass
 		superClass.subClasses.add(this);
 	}
 
+	@Override
 	public void enterClassReference(@Nonnull AntlrClassReference classReference)
 	{
 		if (this.superClassReference != null)
@@ -671,14 +673,17 @@ public class AntlrClass
 	}
 
 	@Override
-	protected ImmutableList<AntlrClassifierReference> getOffendingSuperClassifierReferences()
+	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getOffendingSuperClassifierReferences()
 	{
-		ImmutableList<AntlrClassifierReference> interfaceReferences = super.getOffendingSuperClassifierReferences();
+		ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> interfaceReferences =
+			super.getOffendingSuperClassifierReferences();
 		if (this.superClassReference == null)
 		{
 			return interfaceReferences;
 		}
-		return Lists.immutable.<AntlrClassifierReference>with(this.superClassReference).newWithAll(interfaceReferences);
+		return Lists.immutable
+			.<AbstractAntlrClassifierReference<?, ?, ?>>with(this.superClassReference)
+			.newWithAll(interfaceReferences);
 	}
 
 	@Override
