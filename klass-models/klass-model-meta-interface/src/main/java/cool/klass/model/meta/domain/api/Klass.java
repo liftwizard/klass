@@ -287,16 +287,17 @@ public interface Klass
 
 	// A subclass row is joined to its superclass row by the key, so a class holds its keys and the properties its superclass does not have
 	@Nonnull
-	default ImmutableList<DataTypeProperty> getDataTypePropertiesHeldAtThisLevel()
+	default ImmutableList<DataTypeProperty> getStoredDataTypeProperties()
 	{
 		ImmutableList<String> superClassPropertyNames = this.getSuperClass()
 			.map(Classifier::getDataTypeProperties)
 			.orElseGet(Lists.immutable::empty)
 			.collect(NamedElement::getName);
 
-		return this.getDataTypeProperties().select(
-			(each) -> each.isKey() || !superClassPropertyNames.contains(each.getName())
-		);
+		return this.getDataTypeProperties()
+			.reject(DataTypeProperty::isComputed)
+			.reject(DataTypeProperty::isTemporalRange)
+			.select((each) -> each.isKey() || !superClassPropertyNames.contains(each.getName()));
 	}
 
 	default ImmutableList<Klass> getSuperClassChain()

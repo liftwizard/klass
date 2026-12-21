@@ -67,10 +67,8 @@ public final class TableGenerator
 	private static String getPropertiesSourceCode(@Nonnull Klass klass, String tableName)
 	{
 		return klass
-			.getDataTypePropertiesHeldAtThisLevel()
-			.reject(DataTypeProperty::isComputed)
-			.reject(DataTypeProperty::isTemporalRange)
-			.collect((dataTypeProperty) -> getPropertySourceCode(dataTypeProperty, tableName))
+			.getStoredDataTypeProperties()
+			.collectWith(TableGenerator::getPropertySourceCode, tableName)
 			.makeString("\n");
 	}
 
