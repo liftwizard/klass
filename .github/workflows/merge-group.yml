@@ -296,7 +296,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - uses: liftwizard/liftwizard/.github/actions/openrewrite-recipes@28b1facb3a623fced42c0b35d4c2db83bab131c9 # main after 2.1.54
+      - uses: liftwizard/liftwizard/.github/actions/openrewrite-recipes@9d060e75d5c790dde1b1cdff3b5026dea95b38a8 # main after 2.1.54
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
