@@ -8,7 +8,9 @@ interface NamedElement
     implements Element
 {
     name: String key maximumLength(256);
-    ordinal: Integer private;
+
+    // TODO: The server computes ordinal, as the highest existing ordinal plus one when the element is created, and it never changes afterwards. No modifier says that yet, so nothing stops a request body from setting it.
+    ordinal: Integer;
 }
 
 class PackageableElement

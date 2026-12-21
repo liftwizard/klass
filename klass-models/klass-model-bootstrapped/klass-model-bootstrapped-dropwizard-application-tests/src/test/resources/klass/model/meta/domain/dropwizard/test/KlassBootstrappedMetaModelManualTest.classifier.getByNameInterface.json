@@ -37,11 +37,7 @@
 			"optional": false,
 			"minLengthValidation": null,
 			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "private"
-				}
-			],
+			"propertyModifiers": [],
 			"primitiveType": "Integer",
 			"minValidation": null,
 			"maxValidation": null

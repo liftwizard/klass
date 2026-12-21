@@ -8,11 +8,13 @@ package klass.model.meta.domain.inference
 projection NamedElementProjection on NamedElement
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
 }
 
 projection PackageableElementProjection on PackageableElement
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     Enumeration.enumerationLiterals: EnumerationLiteralProjection,
     Classifier.superInterfaces: ClassifierInterfaceMappingProjection,
@@ -38,6 +40,7 @@ projection PackageableElementProjection on PackageableElement
 projection EnumerationProjection on Enumeration
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     enumerationLiterals: EnumerationLiteralProjection,
 }
@@ -45,12 +48,14 @@ projection EnumerationProjection on Enumeration
 projection EnumerationLiteralProjection on EnumerationLiteral
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     prettyName: "EnumerationLiteral prettyName",
 }
 
 projection ClassifierProjection on Classifier
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
@@ -68,6 +73,7 @@ projection ClassifierProjection on Classifier
 projection InterfaceProjection on Interface
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
@@ -90,6 +96,7 @@ projection ClassifierModifierProjection on ClassifierModifier
 projection KlassProjection on Klass
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     abstractClass: "Klass abstractClass",
     superInterfaces: ClassifierInterfaceMappingProjection,
@@ -107,6 +114,7 @@ projection KlassProjection on Klass
 projection DataTypePropertyProjection on DataTypeProperty
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     optional: "DataTypeProperty optional",
     minLengthValidation: MinLengthPropertyValidationProjection,
     maxLengthValidation: MaxLengthPropertyValidationProjection,
@@ -122,6 +130,7 @@ projection DataTypePropertyProjection on DataTypeProperty
 projection PrimitivePropertyProjection on PrimitiveProperty
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     optional: "DataTypeProperty optional",
     primitiveType: "PrimitiveProperty primitiveType",
     minLengthValidation: MinLengthPropertyValidationProjection,
@@ -134,6 +143,7 @@ projection PrimitivePropertyProjection on PrimitiveProperty
 projection EnumerationPropertyProjection on EnumerationProperty
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     optional: "DataTypeProperty optional",
     minLengthValidation: MinLengthPropertyValidationProjection,
     maxLengthValidation: MaxLengthPropertyValidationProjection,
@@ -176,6 +186,7 @@ projection PropertyModifierProjection on PropertyModifier
 projection ParameterProjection on Parameter
 {
     id: "Parameter id",
+    ordinal: "NamedElement ordinal",
     name: "Parameter name",
     multiplicity: "Parameter multiplicity",
     EnumerationParameter.enumeration: {
@@ -187,6 +198,7 @@ projection ParameterProjection on Parameter
 projection EnumerationParameterProjection on EnumerationParameter
 {
     id: "Parameter id",
+    ordinal: "NamedElement ordinal",
     name: "Parameter name",
     multiplicity: "Parameter multiplicity",
     enumeration: {
@@ -197,6 +209,7 @@ projection EnumerationParameterProjection on EnumerationParameter
 projection PrimitiveParameterProjection on PrimitiveParameter
 {
     id: "Parameter id",
+    ordinal: "NamedElement ordinal",
     name: "Parameter name",
     multiplicity: "Parameter multiplicity",
     primitiveType: "PrimitiveParameter primitiveType",
@@ -357,6 +370,7 @@ projection EdgePointCriteriaProjection on EdgePointCriteria
 projection AssociationProjection on Association
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     associationEnds: AssociationEndProjection,
     criteria: CriteriaProjection,
@@ -365,6 +379,7 @@ projection AssociationProjection on Association
 projection AssociationEndProjection on AssociationEnd
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     direction: "AssociationEnd direction",
     multiplicity: "AssociationEnd multiplicity",
     resultType: {
@@ -414,6 +429,7 @@ projection TypeMemberReferencePathProjection on TypeMemberReferencePath
 projection ParameterizedPropertyProjection on ParameterizedProperty
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     multiplicity: "ParameterizedProperty multiplicity",
     resultType: {
         name: "NamedElement name",
@@ -444,6 +460,7 @@ projection ParameterizedPropertyParameterProjection on ParameterizedPropertyPara
 projection ProjectionElementProjection on ProjectionElement
 {
     id: "ProjectionElement id",
+    ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
     parent: {
@@ -470,6 +487,7 @@ projection ProjectionElementProjection on ProjectionElement
 projection RootProjectionProjection on RootProjection
 {
     id: "ProjectionElement id",
+    ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
     parent: {
@@ -483,6 +501,7 @@ projection RootProjectionProjection on RootProjection
 projection NamedProjectionProjection on NamedProjection
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     rootProjection: RootProjectionProjection,
 }
@@ -490,6 +509,7 @@ projection NamedProjectionProjection on NamedProjection
 projection ProjectionChildProjection on ProjectionChild
 {
     id: "ProjectionElement id",
+    ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
     parent: {
@@ -513,6 +533,7 @@ projection ProjectionChildProjection on ProjectionChild
 projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEnd
 {
     id: "ProjectionElement id",
+    ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
     parent: {
@@ -532,6 +553,7 @@ projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEn
 projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
 {
     id: "ProjectionElement id",
+    ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
     parent: {
@@ -548,6 +570,7 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
 projection ProjectionProjectionReferenceProjection on ProjectionProjectionReference
 {
     id: "ProjectionElement id",
+    ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
     parent: {
@@ -567,6 +590,7 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
 projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
 {
     id: "ProjectionElement id",
+    ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     headerText: "ProjectionDataTypeProperty headerText",
     children: ProjectionElementProjection,
@@ -584,6 +608,7 @@ projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
 projection ServiceGroupProjection on ServiceGroup
 {
     name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
     packageName: "PackageableElement packageName",
     owningClass: {
         name: "NamedElement name",
