@@ -27,17 +27,17 @@ At (ForeignKeyMatchingDifferentKeysErrorTest.klass:53:5)
 [39m56║ [35massociation [39mDifferentClassesSourceHasFirstTarget
 [39m57║ [36m{
 [39m61║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mFirstTarget[36m.[39mfirstTargetId
-[39m  ║ [31m                      ^^^^^^^^
+[39m  ║ [31m                      ^^^^^^^^                [38;5;8m-------------[31m
 [39m62║ [36m}
 [39m64║ [35massociation [39mDifferentClassesSourceHasSecondTarget
 [39m65║ [36m{
 [39m69║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mSecondTarget[36m.[39msecondTargetId
-[39m  ║ [31m                      ^^^^^^^^
+[39m  ║ [31m                      ^^^^^^^^                 [38;5;8m--------------[31m
 [39m70║ [36m}
 [39m72║ [35massociation [39mDifferentClassesSourceHasThirdTarget
 [39m73║ [36m{
 [39m77║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mThirdTarget[36m.[39mthirdTargetId
-[39m  ║ [31m                      ^^^^^^^^
+[39m  ║ [31m                      ^^^^^^^^                [38;5;8m-------------[31m
 [39m78║ [36m}
 [m
 [36mLocation:  [mForeignKeyMatchingDifferentKeysErrorTest.klass:53:5[m

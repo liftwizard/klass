@@ -238,11 +238,15 @@ public class OperatorAntlrCriteria
 		ParserRuleContext foreignKeyReferenceContext = isTargetEnd ?
 			thisMemberReferencePath.getElementContext().dataTypePropertyReference().identifier() :
 			typeMemberReferencePath.getElementContext().dataTypePropertyReference().identifier();
+		ParserRuleContext keyReferenceContext = isTargetEnd ?
+			typeMemberReferencePath.getElementContext().dataTypePropertyReference().identifier() :
+			thisMemberReferencePath.getElementContext().dataTypePropertyReference().identifier();
 
 		endWithForeignKeys.addForeignKeyPropertyMatchingProperty(
 			foreignKeyProperty,
 			keyProperty,
-			foreignKeyReferenceContext
+			foreignKeyReferenceContext,
+			keyReferenceContext
 		);
 	}
 
