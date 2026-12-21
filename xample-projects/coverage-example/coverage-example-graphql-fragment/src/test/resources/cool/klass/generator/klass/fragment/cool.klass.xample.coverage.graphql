@@ -682,6 +682,10 @@ fragment FilteredSourceFragment on FilteredSource
 	{
 		key
 	}
+	inFilteredTargets
+	{
+		key
+	}
 }
 
 fragment OrFilteredTargetFragment on OrFilteredTarget
@@ -698,6 +702,14 @@ fragment EdgePointFilteredTargetFragment on EdgePointFilteredTarget
 	systemFrom
 	systemTo
 	value
+}
+
+fragment InFilteredTargetFragment on InFilteredTarget
+{
+	key
+	systemFrom
+	systemTo
+	rank
 }
 
 fragment SharedNaturalForeignKeyTargetFragment on SharedNaturalForeignKeyTarget
