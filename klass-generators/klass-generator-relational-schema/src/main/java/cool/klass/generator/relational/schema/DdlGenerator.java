@@ -69,12 +69,7 @@ public final class DdlGenerator
 	@Nonnull
 	private static String getPropertiesSourceCode(@Nonnull Klass klass)
 	{
-		return klass
-			.getDataTypePropertiesHeldAtThisLevel()
-			.reject(DataTypeProperty::isComputed)
-			.reject(DataTypeProperty::isTemporalRange)
-			.collect(DdlGenerator::getPropertySourceCode)
-			.makeString(",\n");
+		return klass.getStoredDataTypeProperties().collect(DdlGenerator::getPropertySourceCode).makeString(",\n");
 	}
 
 	private static String getPropertySourceCode(DataTypeProperty dataTypeProperty)

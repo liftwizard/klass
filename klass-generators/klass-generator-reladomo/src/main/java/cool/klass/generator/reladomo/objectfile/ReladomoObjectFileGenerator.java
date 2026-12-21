@@ -132,7 +132,7 @@ public class ReladomoObjectFileGenerator
 			.collect(this::convertToAsOfAttributePureType);
 
 		ImmutableList<AttributePureType> attributeTypes = klass
-			.getDataTypePropertiesHeldAtThisLevel()
+			.getStoredDataTypeProperties()
 			.collect((dataTypeProperty) -> this.convertToAttributePureType(klass, dataTypeProperty));
 
 		// TODO: Test that private properties are not included in Projections
@@ -163,9 +163,8 @@ public class ReladomoObjectFileGenerator
 			.collect(this::convertToAsOfAttributeType);
 
 		ImmutableList<AttributeType> attributeTypes = klass
-			.getDataTypePropertiesHeldAtThisLevel()
+			.getStoredDataTypeProperties()
 			.reject(DataTypeProperty::isTemporal)
-			.reject(DataTypeProperty::isComputed)
 			.collect((dataTypeProperty) -> this.convertToAttributeType(klass, dataTypeProperty));
 
 		mithraObject.setAsOfAttributes(asOfAttributeTypes.castToList());
