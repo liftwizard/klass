@@ -794,7 +794,7 @@
 			"name": "annotationRelated",
 			"style":
 			{
-				"foreground": "BLUE",
+				"foreground": 244,
 			},
 		},
 		{

@@ -130,7 +130,7 @@
 			"name": "annotationRelated",
 			"style":
 			{
-				"foreground": "BLUE",
+				"foreground": 8,
 			},
 		},
 		{
