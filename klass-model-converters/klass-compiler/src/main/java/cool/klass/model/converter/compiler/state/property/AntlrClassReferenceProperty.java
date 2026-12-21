@@ -59,6 +59,6 @@ public abstract class AntlrClassReferenceProperty
 	@Override
 	public AntlrClass getType()
 	{
-		return this.classReference.getKlass();
+		return this.classReference.getClassifier();
 	}
 }

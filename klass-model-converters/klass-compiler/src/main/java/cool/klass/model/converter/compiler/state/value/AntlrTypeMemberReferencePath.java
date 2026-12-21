@@ -33,7 +33,6 @@ import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBu
 import cool.klass.model.meta.domain.value.TypeMemberReferencePathImpl.TypeMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -142,12 +141,5 @@ public class AntlrTypeMemberReferencePath
 	public TypeMemberReferencePathContext getElementContext()
 	{
 		return (TypeMemberReferencePathContext) super.getElementContext();
-	}
-
-	@Nonnull
-	@Override
-	protected DataTypePropertyReferenceContext getDataTypePropertyReferenceContext()
-	{
-		return this.getElementContext().dataTypePropertyReference();
 	}
 }
