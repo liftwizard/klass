@@ -71,6 +71,8 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
+import org.eclipse.collections.api.factory.Stacks;
+import org.eclipse.collections.api.stack.MutableStack;
 
 public class CompilerWalkState
 {
@@ -78,6 +80,8 @@ public class CompilerWalkState
 
 	@Nullable
 	private CompilationUnit currentCompilationUnit;
+
+	private final MutableStack<CompilationUnit> outerCompilationUnits = Stacks.mutable.empty();
 
 	@Nullable
 	private AntlrCompilationUnit compilationUnit;
@@ -345,22 +349,23 @@ public class CompilerWalkState
 		this.packageNameContext = null;
 	}
 
-	public void withInPlaceCompilationUnit(CompilationUnit compilationUnit, Runnable runnable)
+	public void enterInPlaceCompilationUnit(@Nonnull CompilationUnit inPlaceCompilationUnit)
 	{
-		CompilationUnit oldCompilationUnit = this.currentCompilationUnit;
-		try
-		{
-			this.currentCompilationUnit = compilationUnit;
-			runnable.run();
-		}
-		finally
-		{
-			this.currentCompilationUnit = oldCompilationUnit;
-		}
+		this.outerCompilationUnits.push(this.currentCompilationUnit);
+		this.currentCompilationUnit = Objects.requireNonNull(inPlaceCompilationUnit);
+	}
+
+	public void exitInPlaceCompilationUnit()
+	{
+		this.currentCompilationUnit = this.outerCompilationUnits.pop();
 	}
 
 	public void assertEmpty()
 	{
+		if (this.outerCompilationUnits.notEmpty())
+		{
+			throw new AssertionError();
+		}
 		if (this.packageNameContext != null)
 		{
 			throw new AssertionError();

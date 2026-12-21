@@ -41,6 +41,12 @@ public final class RuleOnlyParseTreeWalker
 			return;
 		}
 
+		// An in-place macro's parse tree is a parse root, with no invoking state, that the macro attached under a rule
+		boolean inPlaceMacroRoot = ctx.invokingState == -1 && ctx.getParent() != null;
+		if (inPlaceMacroRoot)
+		{
+			listener.enterEveryRule(ctx);
+		}
 		ctx.enterRule(listener);
 		// Read children after enterRule, which may add an in-place macro expansion as a new child
 		List<ParseTree> children = ctx.children;
@@ -53,5 +59,9 @@ public final class RuleOnlyParseTreeWalker
 			}
 		}
 		ctx.exitRule(listener);
+		if (inPlaceMacroRoot)
+		{
+			listener.exitEveryRule(ctx);
+		}
 	}
 }

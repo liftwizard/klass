@@ -79,9 +79,7 @@ public class CompilerState
 		parserContext.setParent(inPlaceContext);
 		inPlaceContext.addChild(parserContext);
 
-		this.compilerWalk.withInPlaceCompilationUnit(compilationUnit, () ->
-			this.compilerInput.runInPlaceCompilerMacro(compilationUnit, Lists.immutable.with(listeners))
-		);
+		this.compilerInput.runInPlaceCompilerMacro(compilationUnit, Lists.immutable.with(listeners));
 	}
 
 	public void runRootCompilerMacro(
@@ -210,6 +208,27 @@ public class CompilerState
 		protected KlassListener getDelegate()
 		{
 			return CompilerState.this.compilerWalk.asListener();
+		}
+
+		@Override
+		public void enterEveryRule(ParserRuleContext ctx)
+		{
+			super.enterEveryRule(ctx);
+			this.getInPlaceCompilationUnit(ctx).ifPresent(CompilerState.this.compilerWalk::enterInPlaceCompilationUnit);
+		}
+
+		@Override
+		public void exitEveryRule(ParserRuleContext ctx)
+		{
+			this.getInPlaceCompilationUnit(ctx).ifPresent((each) ->
+				CompilerState.this.compilerWalk.exitInPlaceCompilationUnit()
+			);
+			super.exitEveryRule(ctx);
+		}
+
+		private Optional<CompilationUnit> getInPlaceCompilationUnit(ParserRuleContext ctx)
+		{
+			return CompilerState.this.compilerInput.getInPlaceCompilationUnitByContext(ctx);
 		}
 
 		@Override
