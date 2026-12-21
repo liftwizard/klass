@@ -106,6 +106,10 @@ public abstract class AntlrMemberReferencePath
 
 	public void enterDataTypePropertyReference(@Nonnull AntlrDataTypePropertyReference dataTypePropertyReference)
 	{
+		if (this.dataTypePropertyReference != null)
+		{
+			throw new AssertionError();
+		}
 		this.dataTypePropertyReference = Objects.requireNonNull(dataTypePropertyReference);
 	}
 

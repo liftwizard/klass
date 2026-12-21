@@ -176,6 +176,10 @@ public class AntlrParameter
 
 	public void enterDataTypeReference(@Nonnull AntlrDataTypeReference dataTypeReference)
 	{
+		if (this.dataTypeReference != null)
+		{
+			throw new AssertionError();
+		}
 		this.dataTypeReference = Objects.requireNonNull(dataTypeReference);
 	}
 
