@@ -35,8 +35,6 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.tuple.Pair;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 public abstract class AntlrMemberReferencePath
 	extends AntlrExpressionValue
@@ -98,11 +96,9 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	@Override
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingDataTypeReferences()
+	public ImmutableList<IAntlrElement> getOffendingDataTypeReferences()
 	{
-		return Lists.immutable
-			.<IAntlrElement>with(this.getDataTypePropertyReference(), this.dataTypeProperty.getDataTypeReference())
-			.collect((each) -> Tuples.pair(each, each.getElementContext()));
+		return Lists.immutable.with(this.getDataTypePropertyReference(), this.dataTypeProperty.getDataTypeReference());
 	}
 
 	public void enterDataTypePropertyReference(@Nonnull AntlrDataTypePropertyReference dataTypePropertyReference)

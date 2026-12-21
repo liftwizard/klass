@@ -31,7 +31,6 @@ import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrType;
-import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.property.AbstractProperty.PropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -42,7 +41,6 @@ import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 public abstract class AntlrProperty
 	extends AntlrIdentifierElement
@@ -259,13 +257,7 @@ public abstract class AntlrProperty
 			nearest.getOwningClassifier().getName(),
 			nearest.getName()
 		);
-		compilerAnnotationHolder.add(
-			errorCode,
-			message,
-			Lists.immutable
-				.with(this, nearest)
-				.collect((each) -> Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getNameContext()))
-		);
+		compilerAnnotationHolder.add(errorCode, message, Lists.immutable.with(this, nearest));
 	}
 
 	/**
@@ -312,10 +304,7 @@ public abstract class AntlrProperty
 		compilerAnnotationHolder.add(
 			"ERR_DUP_PRP",
 			message,
-			Lists.immutable
-				.<AntlrProperty>with(this)
-				.newWithAll(otherDuplicates)
-				.collect((each) -> Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getNameContext()))
+			Lists.immutable.<AntlrProperty>with(this).newWithAll(otherDuplicates)
 		);
 	}
 
