@@ -23,20 +23,17 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
-import cool.klass.model.converter.compiler.phase.criteria.CriteriaVisitor;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.meta.domain.api.PrimitiveType;
-import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
@@ -44,8 +41,6 @@ import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
-import cool.klass.model.meta.grammar.KlassVisitor;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public class ParameterizedPropertyPhase
@@ -58,9 +53,6 @@ public class ParameterizedPropertyPhase
 	private AntlrParameter parameter;
 
 	// TODO: Make better use of these Owner interfaces in shared compiler phases
-	@Nullable
-	private IAntlrElement criteriaOwner;
-
 	@Nullable
 	private AntlrParameterOwner parameterOwner;
 
@@ -79,10 +71,6 @@ public class ParameterizedPropertyPhase
 			throw new IllegalStateException();
 		}
 		if (this.parameterOwner != null)
-		{
-			throw new IllegalStateException();
-		}
-		if (this.criteriaOwner != null)
 		{
 			throw new IllegalStateException();
 		}
@@ -111,46 +99,25 @@ public class ParameterizedPropertyPhase
 		thisReference.enterParameterizedProperty(this.parameterizedProperty);
 
 		this.parameterOwner = this.parameterizedProperty;
-		this.criteriaOwner = this.parameterizedProperty;
 		this.classReferenceOwner = this.parameterizedProperty;
 		this.multiplicityOwner = this.parameterizedProperty;
 
 		this.handleClassReference(ctx.classReference());
 		this.handleMultiplicity(ctx.multiplicity());
 
-		KlassVisitor<AntlrCriteria> visitor = new CriteriaVisitor(this.compilerState, this.parameterizedProperty);
-
-		CriteriaExpressionContext criteriaExpressionContext = ctx.criteriaExpression();
-		AntlrCriteria criteria = visitor.visit(criteriaExpressionContext);
-		this.parameterizedProperty.setCriteria(criteria);
+		compilerWalk.enterExpressionValueOwner(this.parameterizedProperty);
 	}
 
 	@Override
 	public void exitParameterizedProperty(@Nonnull ParameterizedPropertyContext ctx)
 	{
+		this.compilerState.getCompilerWalk().exitExpressionValueOwner();
 		this.parameterizedProperty = null;
 		this.parameterOwner = null;
-		this.criteriaOwner = null;
 		this.classReferenceOwner = null;
 		this.multiplicityOwner = null;
 
 		super.exitParameterizedProperty(ctx);
-	}
-
-	// TODO: Should probably be moved to its own phase for consistency
-	@Override
-	public void enterRelationship(@Nonnull RelationshipContext ctx)
-	{
-		super.enterRelationship(ctx);
-
-		if (this.parameterizedProperty == null)
-		{
-			return;
-		}
-
-		KlassVisitor<AntlrCriteria> visitor = new CriteriaVisitor(this.compilerState, this.criteriaOwner);
-		AntlrCriteria criteria = visitor.visit(ctx.criteriaExpression());
-		this.parameterizedProperty.setCriteria(criteria);
 	}
 
 	@Override

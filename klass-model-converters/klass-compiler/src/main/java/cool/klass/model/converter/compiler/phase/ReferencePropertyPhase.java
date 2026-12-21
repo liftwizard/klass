@@ -32,7 +32,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
 
 public class ReferencePropertyPhase
-	extends AbstractCompilerPhase
+	extends AbstractCriteriaPhase
 {
 	@Nullable
 	protected AntlrClassReferenceOwner classReferenceOwner;

@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
@@ -38,7 +39,7 @@ import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 
 public class AntlrParameterizedProperty
 	extends AntlrClassReferenceProperty
-	implements AntlrParameterOwner
+	implements AntlrParameterOwner, AntlrCriteriaOwner
 {
 	public static final AntlrParameterizedProperty AMBIGUOUS = new AntlrParameterizedProperty(
 		new ParameterizedPropertyContext(AMBIGUOUS_PARENT, -1),
@@ -110,6 +111,7 @@ public class AntlrParameterizedProperty
 		return Objects.requireNonNull(this.criteria);
 	}
 
+	@Override
 	public void setCriteria(@Nonnull AntlrCriteria criteria)
 	{
 		if (this.criteria != null)

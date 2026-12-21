@@ -29,6 +29,7 @@ import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
@@ -71,6 +72,8 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
+import org.eclipse.collections.api.factory.Stacks;
+import org.eclipse.collections.api.stack.MutableStack;
 
 public class CompilerWalkState
 {
@@ -158,6 +161,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrParameterOwner parameterOwner;
+
+	// The criteria owner at the bottom, then each criteria and literal list that owns the next criteria or expression value
+	private final MutableStack<IAntlrElement> expressionValueOwners = Stacks.mutable.empty();
 
 	public CompilerWalkState(AntlrDomainModel domainModel)
 	{
@@ -323,6 +329,27 @@ public class CompilerWalkState
 		return this.parameterOwner;
 	}
 
+	public boolean hasExpressionValueOwner()
+	{
+		return this.expressionValueOwners.notEmpty();
+	}
+
+	@Nonnull
+	public IAntlrElement getExpressionValueOwner()
+	{
+		return this.expressionValueOwners.peek();
+	}
+
+	public void enterExpressionValueOwner(@Nonnull IAntlrElement expressionValueOwner)
+	{
+		this.expressionValueOwners.push(Objects.requireNonNull(expressionValueOwner));
+	}
+
+	public void exitExpressionValueOwner()
+	{
+		this.expressionValueOwners.pop();
+	}
+
 	public void enterCompilationUnit(CompilationUnit currentCompilationUnit)
 	{
 		this.currentCompilationUnit = currentCompilationUnit;
@@ -454,6 +481,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.parameterOwner != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.expressionValueOwners.notEmpty())
 		{
 			throw new AssertionError();
 		}
