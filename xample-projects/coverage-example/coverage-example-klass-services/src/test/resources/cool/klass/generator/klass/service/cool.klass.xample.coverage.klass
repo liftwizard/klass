@@ -940,6 +940,24 @@ service EdgePointFilteredTargetResource on EdgePointFilteredTarget
         }
 }
 
+service InFilteredTargetResource on InFilteredTarget
+{
+    /inFilteredTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InFilteredTargetProjection;
+        }
+    /inFilteredTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InFilteredTargetProjection;
+        }
+}
+
 service SharedNaturalForeignKeyTargetResource on SharedNaturalForeignKeyTarget
 {
     /sharedNaturalForeignKeyTarget/{key: String[1..1]}
