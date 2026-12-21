@@ -35,7 +35,6 @@ import org.eclipse.collections.api.list.MutableList;
  */
 record Snippet(
 	@Nonnull SnippetSource snippetSource,
-	// TODO: Change type of offendingContexts to also be SourceContexts
 	@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
 	@Nonnull ImmutableList<IAntlrElement> sourceContexts
 )
