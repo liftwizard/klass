@@ -399,10 +399,16 @@ public class CriteriaPhase
 		super.enterParameterReference(ctx);
 		if (this.isInExpressionValueOwner())
 		{
-			this.enterExpressionValue(
+			var parameterReference = new AntlrParameterReference(
 				ctx,
-				new AntlrParameterReference(ctx, this.getCompilationUnit(), ctx.identifier().getText(), this.getOwner())
+				this.getCompilationUnit(),
+				ctx.identifier().getText(),
+				this.getOwner()
 			);
+			Optional.ofNullable(this.compilerState.getCompilerWalk().getService()).ifPresent((service) ->
+				service.addParameterReference(parameterReference)
+			);
+			this.enterExpressionValue(ctx, parameterReference);
 		}
 	}
 
@@ -442,6 +448,7 @@ public class CriteriaPhase
 			ctx.dataTypePropertyReference(),
 			associationEnds
 		);
+		compilerState.getDomainModel().addReferencedDataTypeProperty(dataTypeProperty);
 
 		var memberReferencePath = new AntlrThisMemberReferencePath(
 			ctx,
@@ -495,6 +502,7 @@ public class CriteriaPhase
 			ctx.dataTypePropertyReference(),
 			associationEnds
 		);
+		domainModel.addReferencedDataTypeProperty(dataTypeProperty);
 
 		var memberReferencePath = new AntlrTypeMemberReferencePath(
 			ctx,

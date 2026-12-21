@@ -25,7 +25,6 @@ import javax.annotation.Nonnull;
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaVisitor;
 import cool.klass.model.converter.compiler.state.criteria.CriteriaEquivalenceKey;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
@@ -106,15 +105,6 @@ public class AntlrAssociation
 	)
 	{
 		super(elementContext, compilationUnitState, ordinal, nameContext);
-	}
-
-	public void visitCriteria(AntlrCriteriaVisitor criteriaVisitor)
-	{
-		if (this.relationship == null)
-		{
-			return;
-		}
-		this.relationship.getCriteria().visit(criteriaVisitor);
 	}
 
 	@Nonnull

@@ -154,9 +154,4 @@ public class AntlrOrderBy
 	{
 		return Objects.requireNonNull(this.elementBuilder);
 	}
-
-	public void visit(@Nonnull AntlrOrderByVisitor visitor)
-	{
-		visitor.visit(this);
-	}
 }
