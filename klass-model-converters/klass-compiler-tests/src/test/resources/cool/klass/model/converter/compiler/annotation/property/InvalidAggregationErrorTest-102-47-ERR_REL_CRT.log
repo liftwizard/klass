@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
+[31mError: Relationship in association 'PollHasUpVotes' cannot use the operator 'in'.[m
+
+At (InvalidAggregationErrorTest.klass:102:48)
+
+[39m  1║ [35mpackage [39mcool[36m.[39mklass[36m.[39mmodel[36m.[39mconverter[36m.[39mcompiler[36m.[39mannotation[36m.[39mproperty
+[39m 97║ [35massociation [39mPollHasUpVotes
+[39m 98║ [36m{
+[39m102║     [35mrelationship [32mthis[36m.[39mid [35m== [39mPollVote[36m.[39mpollId [35m&& [39mPollVote[36m.[39mdirection [35min [36m([34m"up"[36m, [34m"sideways"[36m)
+[39m   ║ [31m                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m103║ [36m}
+[m
+[36mLocation:  [mInvalidAggregationErrorTest.klass:102:48[m
+[36mFile:      [mInvalidAggregationErrorTest.klass[m
+[36mLine:      [m102[m
+[36mCharacter: [m48
+═════════════════════════════════════════════════════════════════════════════════════════════
