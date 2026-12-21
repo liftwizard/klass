@@ -162,8 +162,7 @@ public abstract class AbstractGenerateMojo
 			Lists.immutable.withAll(this.klassSourcePackages),
 			this.getClassLoader(),
 			this::logCompilerAnnotation,
-			ansiColorScheme,
-			false
+			ansiColorScheme
 		);
 		return loader.load();
 	}
@@ -243,8 +242,7 @@ public abstract class AbstractGenerateMojo
 		}
 		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
 			ansiColorScheme,
-			compilationResult.tokenCategories(),
-			false
+			compilationResult.tokenCategories()
 		);
 		for (CompilerAnnotation compilerAnnotation : compilationResult.compilerAnnotations())
 		{

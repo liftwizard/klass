@@ -40,8 +40,7 @@ class ReladomoMergeHookGeneratorTest
 			Lists.immutable.with("cool.klass.generator.reladomo.mergehook"),
 			Thread.currentThread().getContextClassLoader(),
 			DomainModelCompilerLoader::logCompilerError,
-			ColorSchemeProvider.getByName("dark"),
-			false
+			ColorSchemeProvider.getByName("dark")
 		);
 		DomainModelWithSourceCode domainModel = domainModelCompilerLoader.load();
 

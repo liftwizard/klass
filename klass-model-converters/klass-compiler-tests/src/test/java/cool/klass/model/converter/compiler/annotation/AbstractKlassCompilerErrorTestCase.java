@@ -79,8 +79,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult.compilerAnnotations();
 		var renderer = new CompilerAnnotationRenderer(
 			ColorSchemeProvider.getByName("dark"),
-			compilationResult.tokenCategories(),
-			false
+			compilationResult.tokenCategories()
 		);
 		MutableList<String> expectedLogFileNames = Lists.mutable.empty();
 

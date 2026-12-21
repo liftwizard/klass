@@ -48,8 +48,7 @@ class GraphQLSchemaGeneratorTest
 			Lists.immutable.with(CATALOG_PACKAGE, PEOPLE_PACKAGE),
 			Thread.currentThread().getContextClassLoader(),
 			DomainModelCompilerLoader::logCompilerError,
-			ColorSchemeProvider.getByName("dark"),
-			false
+			ColorSchemeProvider.getByName("dark")
 		);
 
 		DomainModelWithSourceCode domainModel = domainModelCompilerLoader.load();
