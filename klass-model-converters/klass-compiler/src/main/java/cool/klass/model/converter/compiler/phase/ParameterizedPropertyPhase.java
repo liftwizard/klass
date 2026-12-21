@@ -25,6 +25,7 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.phase.criteria.CriteriaVisitor;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
@@ -166,7 +167,7 @@ public class ParameterizedPropertyPhase
 		PrimitiveType primitiveType = PrimitiveType.byPrettyName(primitiveTypeName);
 		AntlrPrimitiveType primitiveTypeState = AntlrPrimitiveType.valueOf(primitiveType);
 
-		this.enterParameterDeclaration(ctx, primitiveTypeState, ctx.identifier());
+		this.enterParameterDeclaration(ctx, primitiveTypeState, ctx.primitiveType(), ctx.identifier());
 	}
 
 	@Override
@@ -191,7 +192,7 @@ public class ParameterizedPropertyPhase
 		String enumerationName = ctx.enumerationReference().getText();
 		AntlrEnumeration enumeration = this.compilerState.getDomainModel().getEnumerationByName(enumerationName);
 
-		this.enterParameterDeclaration(ctx, enumeration, ctx.identifier());
+		this.enterParameterDeclaration(ctx, enumeration, ctx.enumerationReference(), ctx.identifier());
 	}
 
 	@Override
@@ -263,6 +264,7 @@ public class ParameterizedPropertyPhase
 	private void enterParameterDeclaration(
 		@Nonnull ParserRuleContext ctx,
 		@Nonnull AntlrType typeState,
+		@Nonnull ParserRuleContext typeContext,
 		@Nonnull IdentifierContext identifierContext
 	)
 	{
@@ -278,6 +280,13 @@ public class ParameterizedPropertyPhase
 			identifierContext,
 			typeState,
 			(IAntlrElement) this.parameterOwner
+		);
+		this.parameter.enterDataTypeReference(
+			new AntlrDataTypeReference(
+				typeContext,
+				Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
+				this.parameter
+			)
 		);
 		this.multiplicityOwner = this.parameter;
 		this.parameterOwner.enterParameterDeclaration(this.parameter);

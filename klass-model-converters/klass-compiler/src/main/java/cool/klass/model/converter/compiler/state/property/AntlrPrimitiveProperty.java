@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
@@ -41,6 +42,8 @@ public class AntlrPrimitiveProperty
 {
 	@Nonnull
 	private final AntlrPrimitiveType antlrPrimitiveType;
+
+	private AntlrDataTypeReference primitiveTypeReference;
 
 	private PrimitivePropertyBuilder elementBuilder;
 
@@ -69,6 +72,22 @@ public class AntlrPrimitiveProperty
 	protected PrimitiveTypeContext getTypeParserRuleContext()
 	{
 		return this.getElementContext().primitiveType();
+	}
+
+	public void enterPrimitiveTypeReference(@Nonnull AntlrDataTypeReference primitiveTypeReference)
+	{
+		if (this.primitiveTypeReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.primitiveTypeReference = Objects.requireNonNull(primitiveTypeReference);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrDataTypeReference getDataTypeReference()
+	{
+		return this.primitiveTypeReference;
 	}
 
 	@Nonnull
