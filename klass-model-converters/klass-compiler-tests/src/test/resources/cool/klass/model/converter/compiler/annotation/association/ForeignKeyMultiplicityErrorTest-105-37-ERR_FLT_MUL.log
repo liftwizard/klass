@@ -9,7 +9,7 @@ At (ForeignKeyMultiplicityErrorTest.klass:105:38)
 [39m105║     [39mactiveTarget[36m: [39mDummyFilteredTarget[36m[[34m1[36m..[34m1[36m][36m;
 [39m   ║ [31m                                     ^^^^^^
 [39m107║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mDummyFilteredTarget[36m.[39mid [35m&& [39mDummyFilteredTarget[36m.[39mstatus [35m== [34m"active"
-[39m   ║ [31m                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m                                                            [34m-------------------[31;34m-[31;34m------[31;34m-[31;34m--[31;34m-[31;34m--------[31m
 [39m108║ [36m}
 [m
 [36mLocation:  [mForeignKeyMultiplicityErrorTest.klass:105:38[m

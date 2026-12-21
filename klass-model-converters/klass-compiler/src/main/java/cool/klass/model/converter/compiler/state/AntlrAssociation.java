@@ -25,7 +25,6 @@ import javax.annotation.Nonnull;
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaVisitor;
 import cool.klass.model.converter.compiler.state.criteria.CriteriaEquivalenceKey;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -444,16 +443,11 @@ public class AntlrAssociation
 		compilerAnnotationHolder.add(
 			"ERR_FLT_MUL",
 			message,
-			this,
-			Lists.immutable
-				.<IAntlrElement>with(associationEnd, this.relationship)
-				.newWithAll(this.getSurroundingElements())
-				.distinct(),
-			Lists.immutable
-				.<ParserRuleContext>with(associationEnd.getMultiplicity().getElementContext())
-				.newWithAll(
-					this.relationship.getCriteria().getFilterCriteria().collect(AntlrCriteria::getElementContext)
-				)
+			Lists.immutable.with(Tuples.pair(associationEnd, associationEnd.getMultiplicity().getElementContext())),
+			this.relationship
+				.getCriteria()
+				.getFilterCriteria()
+				.collect((each) -> Tuples.pair(this.relationship, each.getElementContext()))
 		);
 	}
 

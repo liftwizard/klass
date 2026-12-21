@@ -193,6 +193,13 @@ public final class CompilerAnnotationRenderer
 			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)
 			.into(SetAdapter.adapt(new LinkedHashSet<>()));
 
+		MutableSet<Token> relatedTokens = snippet
+			.relatedContexts()
+			.asLazy()
+			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)
+			.reject(underlinedTokens::contains)
+			.into(SetAdapter.adapt(new LinkedHashSet<>()));
+
 		ImmutableList<TokenLine> tokenLines = snippetSource.getTokenLines(contextTokens);
 		if (!tokenLines.flatCollect(TokenLine::getTokens).containsAll(underlinedTokens))
 		{
@@ -230,12 +237,18 @@ public final class CompilerAnnotationRenderer
 			if (
 				tokenLine
 					.getTokens()
-					.anySatisfy((token) -> underlinedTokens.contains(token) || macroTokens.contains(token))
+					.anySatisfy(
+						(token) ->
+							underlinedTokens.contains(token) ||
+							relatedTokens.contains(token) ||
+							macroTokens.contains(token)
+					)
 			)
 			{
 				String underline = CompilerAnnotationRenderer.getUnderline(
 					tokenLine,
 					underlinedTokens,
+					relatedTokens,
 					macroTokens,
 					caretColor
 				);
@@ -286,13 +299,20 @@ public final class CompilerAnnotationRenderer
 	private static String getUnderline(
 		TokenLine tokenLine,
 		MutableSet<Token> underlinedTokens,
+		MutableSet<Token> relatedTokens,
 		MutableSet<Token> macroTokens,
 		@Nonnull Color caretColor
 	)
 	{
 		ImmutableList<Token> tokens = tokenLine.getTokens();
 		ImmutableList<String> segments = tokens.collect((token) ->
-			CompilerAnnotationRenderer.getSpaceOrUnderline(tokenLine, token, underlinedTokens, macroTokens)
+			CompilerAnnotationRenderer.getSpaceOrUnderline(
+				tokenLine,
+				token,
+				underlinedTokens,
+				relatedTokens,
+				macroTokens
+			)
 		);
 		int remaining = segments.makeString("").stripTrailing().length();
 
@@ -302,7 +322,11 @@ public final class CompilerAnnotationRenderer
 			String segment = segments.get(i).substring(0, Math.min(remaining, segments.get(i).length()));
 			remaining -= segment.length();
 			Token token = tokens.get(i);
-			if (macroTokens.contains(token) && !underlinedTokens.contains(token))
+			if (relatedTokens.contains(token))
+			{
+				ansi.fg(Color.BLUE).a(segment).fg(caretColor);
+			}
+			else if (macroTokens.contains(token) && !underlinedTokens.contains(token))
 			{
 				ansi.fg(Color.GREEN).a(segment).fg(caretColor);
 			}
@@ -318,6 +342,7 @@ public final class CompilerAnnotationRenderer
 		TokenLine tokenLine,
 		Token token,
 		MutableSet<Token> underlinedTokens,
+		MutableSet<Token> relatedTokens,
 		MutableSet<Token> macroTokens
 	)
 	{
@@ -331,6 +356,10 @@ public final class CompilerAnnotationRenderer
 		{
 			// Underline a token in a generated line with plus signs too.
 			return (tokenLine.isGenerated() ? "+" : "^").repeat(text.length());
+		}
+		if (relatedTokens.contains(token))
+		{
+			return (tokenLine.isGenerated() ? "+" : "-").repeat(text.length());
 		}
 		// Keep tabs so the carets line up under source lines indented with tabs.
 		return text.replaceAll("[^\t]", " ");
