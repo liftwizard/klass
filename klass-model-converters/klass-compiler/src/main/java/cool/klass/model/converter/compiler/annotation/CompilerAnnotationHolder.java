@@ -28,7 +28,6 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.tuple.Pair;
 
 public class CompilerAnnotationHolder
 {
@@ -57,15 +56,15 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		Objects.requireNonNull(element);
-		if (element instanceof AntlrNamedElement namedElement)
-		{
-			this.add(annotationCode, message, element, namedElement.getNameContext(), severity);
-		}
-		else
-		{
-			this.add(annotationCode, message, element, element.getElementContext(), severity);
-		}
+		this.add(annotationCode, message, element, CompilerAnnotationHolder.getUnderlinedContext(element), severity);
+	}
+
+	@Nonnull
+	private static ParserRuleContext getUnderlinedContext(@Nonnull IAntlrElement element)
+	{
+		return element instanceof AntlrNamedElement namedElement ?
+			namedElement.getNameContext() :
+			element.getElementContext();
 	}
 
 	public void add(
@@ -183,29 +182,28 @@ public class CompilerAnnotationHolder
 	public void add(
 		@Nonnull String annotationCode,
 		@Nonnull String message,
-		@Nonnull ListIterable<Pair<IAntlrElement, ParserRuleContext>> offendingElements,
-		@Nonnull ListIterable<Pair<IAntlrElement, ParserRuleContext>> relatedElements,
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
 		@Nonnull AnnotationSeverity severity
 	)
 	{
 		ImmutableList<CompilationUnit> rootCompilationUnits = Lists.immutable
-			.withAll(offendingElements)
+			.<IAntlrElement>withAll(offendingElements)
 			.newWithAll(relatedElements)
-			.collect((pair) -> CompilerAnnotationHolder.getRootCompilationUnit(pair.getOne()))
+			.collect(CompilerAnnotationHolder::getRootCompilationUnit)
 			.distinct();
 		MutableList<Snippet> snippets = Lists.mutable.empty();
 		for (CompilationUnit rootCompilationUnit : rootCompilationUnits)
 		{
-			ListIterable<Pair<IAntlrElement, ParserRuleContext>> offendingPairs = offendingElements.select(
-				(pair) -> CompilerAnnotationHolder.getRootCompilationUnit(pair.getOne()) == rootCompilationUnit
+			ListIterable<? extends IAntlrElement> offending = offendingElements.select(
+				(element) -> CompilerAnnotationHolder.getRootCompilationUnit(element) == rootCompilationUnit
 			);
-			ListIterable<Pair<IAntlrElement, ParserRuleContext>> relatedPairs = relatedElements.select(
-				(pair) -> CompilerAnnotationHolder.getRootCompilationUnit(pair.getOne()) == rootCompilationUnit
+			ListIterable<? extends IAntlrElement> related = relatedElements.select(
+				(element) -> CompilerAnnotationHolder.getRootCompilationUnit(element) == rootCompilationUnit
 			);
 			ImmutableList<IAntlrElement> elements = Lists.immutable
-				.withAll(offendingPairs)
-				.newWithAll(relatedPairs)
-				.collect(Pair::getOne);
+				.<IAntlrElement>withAll(offending)
+				.newWithAll(related);
 			var snippetSource = new SnippetSource(
 				rootCompilationUnit,
 				elements.getFirst().getCompilationUnit().orElseThrow(),
@@ -214,8 +212,8 @@ public class CompilerAnnotationHolder
 			snippets.add(
 				new Snippet(
 					snippetSource,
-					offendingPairs.collect(Pair::getTwo).toImmutable(),
-					relatedPairs.collect(Pair::getTwo).toImmutable(),
+					offending.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
+					related.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
 					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
 				)
 			);
@@ -234,7 +232,7 @@ public class CompilerAnnotationHolder
 	public void add(
 		@Nonnull String annotationCode,
 		@Nonnull String message,
-		@Nonnull ListIterable<Pair<IAntlrElement, ParserRuleContext>> offendingElements,
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
 		@Nonnull AnnotationSeverity severity
 	)
 	{
@@ -244,8 +242,8 @@ public class CompilerAnnotationHolder
 	public void add(
 		@Nonnull String annotationCode,
 		@Nonnull String message,
-		@Nonnull ListIterable<Pair<IAntlrElement, ParserRuleContext>> offendingElements,
-		@Nonnull ListIterable<Pair<IAntlrElement, ParserRuleContext>> relatedElements
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements
 	)
 	{
 		this.add(annotationCode, message, offendingElements, relatedElements, AnnotationSeverity.ERROR);
@@ -254,7 +252,7 @@ public class CompilerAnnotationHolder
 	public void add(
 		@Nonnull String annotationCode,
 		@Nonnull String message,
-		@Nonnull ListIterable<Pair<IAntlrElement, ParserRuleContext>> offendingElements
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements
 	)
 	{
 		this.add(annotationCode, message, offendingElements, AnnotationSeverity.ERROR);

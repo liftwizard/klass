@@ -48,7 +48,6 @@ import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
-import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -544,17 +543,17 @@ public abstract class AntlrClassifier
 			this.getName(),
 			descriptions.size() == 1 ? "it" : "them"
 		);
-		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
-		this.getOffendingSuperClassifierReferences()
-			.select((each) ->
-				ambiguous.anySatisfy((inherited) ->
-					inherited.contains(each.getClassifier().getDataTypePropertyByName(inherited.getFirst().getName()))
+		ImmutableList<IAntlrElement> offendingElements = Lists.immutable
+			.<IAntlrElement>withAll(
+				this.getOffendingSuperClassifierReferences().select((each) ->
+					ambiguous.anySatisfy((inherited) ->
+						inherited.contains(
+							each.getClassifier().getDataTypePropertyByName(inherited.getFirst().getName())
+						)
+					)
 				)
 			)
-			.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getElementContext())));
-		ambiguous
-			.flatCollect((inherited) -> inherited)
-			.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getNameContext())));
+			.newWithAll(ambiguous.flatCollect((inherited) -> inherited));
 		compilerAnnotationHolder.add("ERR_OVR_AMB", message, offendingElements);
 	}
 

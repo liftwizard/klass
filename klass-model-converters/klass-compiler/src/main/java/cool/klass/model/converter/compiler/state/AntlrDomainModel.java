@@ -71,7 +71,6 @@ import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.factory.Sets;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrDomainModel
 {
@@ -456,9 +455,7 @@ public class AntlrDomainModel
 			compilerAnnotationHolder.add(
 				"ERR_DUP_USR",
 				"Only one 'user' class is allowed. Found %s.".formatted(userClassNames),
-				this.userClasses.collect((userClass) ->
-					Tuples.<IAntlrElement, ParserRuleContext>pair(userClass, userClass.getNameContext())
-				)
+				this.userClasses
 			);
 		}
 
@@ -494,15 +491,7 @@ public class AntlrDomainModel
 						klass.getPackageName(),
 						klass.getName()
 					);
-					compilerAnnotationHolder.add(
-						"ERR_DUP_SVC",
-						message,
-						Lists.immutable
-							.withAll(serviceGroupsOfClass)
-							.collect((each) ->
-								Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getNameContext())
-							)
-					);
+					compilerAnnotationHolder.add("ERR_DUP_SVC", message, Lists.immutable.withAll(serviceGroupsOfClass));
 				}
 			});
 
@@ -655,7 +644,7 @@ public class AntlrDomainModel
 			compilerAnnotationHolder.add(
 				"ERR_DUP_TOP",
 				"Duplicate top level item name: '%s'.".formatted(name),
-				duplicates.collect((each) -> Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getNameContext()))
+				duplicates
 			);
 		});
 	}

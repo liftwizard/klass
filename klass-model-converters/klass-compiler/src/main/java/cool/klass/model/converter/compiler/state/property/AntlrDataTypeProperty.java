@@ -63,7 +63,6 @@ import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
 
@@ -940,17 +939,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					classNames.take(classNames.size() - 1).makeString(),
 					classNames.getLast()
 				);
-		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
+		MutableList<IAntlrElement> offendingElements = Lists.mutable.empty();
 		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
-			associationEnd
-				.getForeignKeyReferences(this)
-				.forEach((reference) -> offendingElements.add(Tuples.pair(reference, reference.getElementContext())))
+			offendingElements.addAllIterable(associationEnd.getForeignKeyReferences(this))
 		);
-		keys.forEach((key) ->
-			key
-				.getModifiersByName("key")
-				.forEach((modifier) -> offendingElements.add(Tuples.pair(key, modifier.getElementContext())))
-		);
+		keys.forEach((key) -> offendingElements.addAllIterable(key.getModifiersByName("key")));
 		String message = String.format(
 			"Foreign key '%s.%s' matches different keys: %s and %s. Give each key its own foreign key property%s.",
 			this.owningClassifier.getName(),
@@ -964,21 +957,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			message,
 			offendingElements,
 			Lists.mutable
-				.<Pair<IAntlrElement, ParserRuleContext>>with(Tuples.pair(this, this.getNameContext()))
-				.withAll(keys.collect((key) -> Tuples.pair(key, key.getNameContext())))
+				.<IAntlrElement>with(this)
+				.withAll(keys)
 				.withAll(
 					this.keysMatchingThisForeignKey
 						.keysView()
-						.flatCollect((associationEnd) ->
-							associationEnd
-								.getKeyReferences(this)
-								.collect((reference) ->
-									Tuples.<IAntlrElement, ParserRuleContext>pair(
-										reference,
-										reference.getElementContext()
-									)
-								)
-						)
+						.flatCollect((associationEnd) -> associationEnd.getKeyReferences(this))
 				)
 		);
 	}
