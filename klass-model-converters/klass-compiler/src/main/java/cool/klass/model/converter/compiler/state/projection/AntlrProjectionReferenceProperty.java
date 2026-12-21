@@ -157,12 +157,6 @@ public class AntlrProjectionReferenceProperty
 		this.children.forEach(AntlrProjectionElement::build2);
 	}
 
-	@Override
-	public void visit(@Nonnull AntlrProjectionVisitor visitor)
-	{
-		visitor.visitReferenceProperty(this);
-	}
-
 	@Nonnull
 	@Override
 	public AbstractProjectionParentBuilder<? extends AbstractProjectionParent> getElementBuilder()
