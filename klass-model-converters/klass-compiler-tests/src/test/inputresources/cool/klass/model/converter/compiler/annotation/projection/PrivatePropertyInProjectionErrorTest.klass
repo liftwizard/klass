@@ -42,3 +42,15 @@ projection ProjectionReferenceOnPrivateAssociationEnd on ClassWithPrivatePropert
     id        : "id",
     privateEnd: RelatedClassProjection,
 }
+
+class TemporalClass
+    systemTemporal
+{
+    id: Long id;
+}
+
+projection ProjectionOnTemporalRange on TemporalClass
+{
+    id    : "id",
+    system: "system",
+}
