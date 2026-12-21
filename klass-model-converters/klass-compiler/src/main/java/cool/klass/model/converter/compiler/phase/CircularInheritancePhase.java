@@ -72,12 +72,12 @@ public class CircularInheritancePhase
 		this.stack.push(classifier);
 		int lowlink = Math.min(
 			index,
-			classifier.getDeclaredParents().collectInt(this::strongConnect).minIfEmpty(index)
+			classifier.getDeclaredSuperClassifiers().collectInt(this::strongConnect).minIfEmpty(index)
 		);
 		if (lowlink == index)
 		{
 			boolean inheritsFromItself =
-				this.stack.peek() != classifier || classifier.getDeclaredParents().contains(classifier);
+				this.stack.peek() != classifier || classifier.getDeclaredSuperClassifiers().contains(classifier);
 			AntlrClassifier member;
 			do
 			{
