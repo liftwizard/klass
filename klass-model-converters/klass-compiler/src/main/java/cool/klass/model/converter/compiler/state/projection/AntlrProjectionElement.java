@@ -33,8 +33,6 @@ public interface AntlrProjectionElement
 
 	void build2();
 
-	void visit(@Nonnull AntlrProjectionVisitor visitor);
-
 	@Nonnull
 	AntlrProjectionParent getParent();
 
