@@ -107,7 +107,7 @@ public abstract class AntlrOperator
 		compilerAnnotationHolder.add(
 			annotationCode,
 			message,
-			operands.flatCollect(AntlrExpressionValue::getOffendingTypeReferences),
+			operands.flatCollect(AntlrExpressionValue::getOffendingDataTypeReferences),
 			AnnotationSeverity.ERROR
 		);
 	}

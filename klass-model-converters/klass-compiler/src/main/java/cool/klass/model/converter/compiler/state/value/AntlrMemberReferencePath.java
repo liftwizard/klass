@@ -31,7 +31,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.value.AbstractMemberReferencePath.AbstractMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -50,6 +49,8 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	protected final AntlrDataTypeProperty<?> dataTypeProperty;
+
+	private AntlrDataTypePropertyReference dataTypePropertyReference;
 
 	protected AntlrMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
@@ -97,16 +98,27 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	@Override
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypeReferences()
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingDataTypeReferences()
 	{
-		return Lists.immutable.with(
-			Tuples.pair(this, this.getDataTypePropertyReferenceContext().identifier()),
-			this.dataTypeProperty.getOffendingTypeReference()
-		);
+		return Lists.immutable
+			.<IAntlrElement>with(this.getDataTypePropertyReference(), this.dataTypeProperty.getDataTypeReference())
+			.collect((each) -> Tuples.pair(each, each.getElementContext()));
+	}
+
+	public void enterDataTypePropertyReference(@Nonnull AntlrDataTypePropertyReference dataTypePropertyReference)
+	{
+		if (this.dataTypePropertyReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.dataTypePropertyReference = Objects.requireNonNull(dataTypePropertyReference);
 	}
 
 	@Nonnull
-	protected abstract DataTypePropertyReferenceContext getDataTypePropertyReferenceContext();
+	public AntlrDataTypePropertyReference getDataTypePropertyReference()
+	{
+		return this.dataTypePropertyReference;
+	}
 
 	@Nonnull
 	@Override

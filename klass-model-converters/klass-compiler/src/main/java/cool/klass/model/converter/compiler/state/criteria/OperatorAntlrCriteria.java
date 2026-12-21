@@ -46,7 +46,6 @@ import cool.klass.model.converter.compiler.state.value.literal.AntlrNullLiteral;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrStringLiteralValue;
 import cool.klass.model.meta.domain.criteria.OperatorCriteriaImpl.OperatorCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.map.OrderedMap;
@@ -235,18 +234,14 @@ public class OperatorAntlrCriteria
 		AntlrDataTypeProperty<?> foreignKeyProperty = isTargetEnd ? thisDataTypeProperty : typeDataTypeProperty;
 		AntlrDataTypeProperty<?> keyProperty = isTargetEnd ? typeDataTypeProperty : thisDataTypeProperty;
 		// TODO: Implement unique properties, and assert that the matched key property is EITHER key or unique
-		ParserRuleContext foreignKeyReferenceContext = isTargetEnd ?
-			thisMemberReferencePath.getElementContext().dataTypePropertyReference().identifier() :
-			typeMemberReferencePath.getElementContext().dataTypePropertyReference().identifier();
-		ParserRuleContext keyReferenceContext = isTargetEnd ?
-			typeMemberReferencePath.getElementContext().dataTypePropertyReference().identifier() :
-			thisMemberReferencePath.getElementContext().dataTypePropertyReference().identifier();
+		AntlrMemberReferencePath foreignKeyPath = isTargetEnd ? thisMemberReferencePath : typeMemberReferencePath;
+		AntlrMemberReferencePath keyPath = isTargetEnd ? typeMemberReferencePath : thisMemberReferencePath;
 
 		endWithForeignKeys.addForeignKeyPropertyMatchingProperty(
 			foreignKeyProperty,
 			keyProperty,
-			foreignKeyReferenceContext,
-			keyReferenceContext
+			foreignKeyPath.getDataTypePropertyReference(),
+			keyPath.getDataTypePropertyReference()
 		);
 	}
 

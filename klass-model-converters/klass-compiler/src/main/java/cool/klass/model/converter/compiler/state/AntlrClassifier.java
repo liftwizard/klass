@@ -57,7 +57,7 @@ import org.eclipse.collections.impl.utility.LazyIterate;
 
 public abstract class AntlrClassifier
 	extends AntlrPackageableElement
-	implements AntlrType, AntlrTopLevelElement
+	implements AntlrType, AntlrTopLevelElement, AntlrInterfaceReferenceOwner
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrClassifier AMBIGUOUS = new AntlrClassifier(
@@ -123,6 +123,7 @@ public abstract class AntlrClassifier
 	protected final MutableList<AntlrReferenceProperty<?>> declaredReferenceProperties = Lists.mutable.empty();
 	protected final MutableList<AntlrAssociationEndSignature> declaredAssociationEndSignatures = Lists.mutable.empty();
 	protected final MutableList<AntlrInterface> declaredInterfaces = Lists.mutable.empty();
+	protected final MutableList<AntlrInterfaceReference> interfaceReferences = Lists.mutable.empty();
 	// Whether this classifier is itself in an inheritance cycle, set by CircularInheritancePhase
 	protected boolean inheritsFromItself;
 	// Whether this classifier or anything it inherits from is in an inheritance cycle, set by CircularInheritancePhase before any phase looks up an inherited property
@@ -167,19 +168,12 @@ public abstract class AntlrClassifier
 	{
 		return this.<AntlrDataTypeProperty<?>>getNearestDeclaration(
 			this.declaredDataTypePropertiesByName.get(name),
-			(parent) -> parent.getDataTypePropertyByName(name),
+			(superClassifier) -> superClassifier.getDataTypePropertyByName(name),
 			AntlrEnumerationProperty.NOT_FOUND,
 			AntlrDataTypeProperty.AMBIGUOUS
 		);
 	}
 
-	/**
-	 * Returns the declaration that this classifier uses: its own, else what its superclass and interfaces each resolve with the given lookup.
-	 * Each parent stops at its own nearest declaration, so only the parents named in this classifier's header are compared.
-	 * Among those, a class's declaration wins, then the interface declaration that overrides every other.
-	 * When unrelated interfaces declare it, returns the ambiguous sentinel, and reportAmbiguousInheritedProperties reports it once.
-	 * Inside an inheritance cycle it also returns the ambiguous sentinel, because the cycle is already reported and a not-found error would only follow from it.
-	 */
 	private <T extends AntlrProperty> T getNearestDeclaration(
 		T declared,
 		Function<? super AntlrClassifier, ? extends T> lookup,
@@ -207,12 +201,9 @@ public abstract class AntlrClassifier
 		Function<? super AntlrClassifier, ? extends T> lookup
 	)
 	{
-		return this.getDeclaredParents().<T>collect(lookup).reject(IAntlrElement::isNotFound).distinct();
+		return this.getDeclaredSuperClassifiers().<T>collect(lookup).reject(IAntlrElement::isNotFound).distinct();
 	}
 
-	/**
-	 * Returns a parent's ambiguous result if there is one, otherwise a class's declaration, otherwise the declaration whose interface extends every other declarer.
-	 */
 	private static <T extends AntlrProperty> Optional<T> getMostSpecific(ImmutableList<T> inherited)
 	{
 		return inherited
@@ -447,6 +438,12 @@ public abstract class AntlrClassifier
 		this.declaredInterfaces.add(iface);
 	}
 
+	@Override
+	public void enterInterfaceReference(@Nonnull AntlrInterfaceReference interfaceReference)
+	{
+		this.interfaceReferences.add(Objects.requireNonNull(interfaceReference));
+	}
+
 	// <editor-fold desc="Report Compiler Errors">
 	@Override
 	@OverridingMethodsMustInvokeSuper
@@ -504,8 +501,8 @@ public abstract class AntlrClassifier
 			.collect(AntlrNamedElement::getName)
 			.reject(this.declaredDataTypePropertiesByName::containsKey)
 			.collect((name) ->
-				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((parent) ->
-					parent.getDataTypePropertyByName(name)
+				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((superClassifier) ->
+					superClassifier.getDataTypePropertyByName(name)
 				)
 			)
 			.select((inherited) -> getMostSpecific(inherited).isEmpty());
@@ -532,13 +529,13 @@ public abstract class AntlrClassifier
 			descriptions.size() == 1 ? "it" : "them"
 		);
 		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
-		this.getOffendingParentReferences()
-			.select((parent) ->
+		this.getOffendingSuperClassifierReferences()
+			.select((each) ->
 				ambiguous.anySatisfy((inherited) ->
-					inherited.contains(parent.getOne().getDataTypePropertyByName(inherited.getFirst().getName()))
+					inherited.contains(each.getClassifier().getDataTypePropertyByName(inherited.getFirst().getName()))
 				)
 			)
-			.forEach((parent) -> offendingElements.add(Tuples.pair(this, parent.getTwo())));
+			.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getElementContext())));
 		ambiguous
 			.flatCollect((inherited) -> inherited)
 			.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getNameContext())));
@@ -548,13 +545,9 @@ public abstract class AntlrClassifier
 	/**
 	 * Returns the superclass and the interfaces that this classifier names in its header, each with its reference there.
 	 */
-	protected ImmutableList<Pair<AntlrClassifier, ParserRuleContext>> getOffendingParentReferences()
+	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getOffendingSuperClassifierReferences()
 	{
-		return this.declaredInterfaces
-			.<Pair<AntlrClassifier, ParserRuleContext>>collectWithIndex((each, index) ->
-				Tuples.pair(each, this.getOffendingInterfaceReference(index))
-			)
-			.toImmutable();
+		return Lists.immutable.withAll(this.interfaceReferences);
 	}
 
 	private void reportDuplicatePropertyNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -734,18 +727,14 @@ public abstract class AntlrClassifier
 		);
 	}
 
-	/**
-	 * Called by CircularInheritancePhase after it has detected every declared parent outside this classifier's inheritance cycle.
-	 * A detected parent's inheritsFromCycle already covers all of its own ancestors, so checking one level of parents covers the whole hierarchy.
-	 */
 	public void recordCircularInheritance(boolean inheritsFromItself)
 	{
 		this.inheritsFromItself = inheritsFromItself;
 		this.inheritsFromCycle =
-			this.inheritsFromItself || this.getDeclaredParents().anySatisfy((parent) -> parent.inheritsFromCycle);
+			this.inheritsFromItself || this.getDeclaredSuperClassifiers().anySatisfy((each) -> each.inheritsFromCycle);
 	}
 
-	public ImmutableList<AntlrClassifier> getDeclaredParents()
+	public ImmutableList<AntlrClassifier> getDeclaredSuperClassifiers()
 	{
 		return this.getSuperClass()
 			.<ImmutableList<AntlrClassifier>>map(Lists.immutable::with)
@@ -998,7 +987,7 @@ public abstract class AntlrClassifier
 		}
 		return LazyIterate.concatenate(
 			self,
-			this.getDeclaredParents().asLazy().flatCollect(AntlrClassifier::getHierarchy)
+			this.getDeclaredSuperClassifiers().asLazy().flatCollect(AntlrClassifier::getHierarchy)
 		).distinct();
 	}
 }

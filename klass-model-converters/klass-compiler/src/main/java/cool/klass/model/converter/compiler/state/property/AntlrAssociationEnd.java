@@ -29,12 +29,12 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -116,10 +116,12 @@ public class AntlrAssociationEnd
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
 	private final MutableOrderedMap<
 		AntlrDataTypeProperty<?>,
-		MutableList<ParserRuleContext>
-	> foreignKeyReferenceContexts = OrderedMapAdapter.adapt(new LinkedHashMap<>());
-	private final MutableOrderedMap<AntlrDataTypeProperty<?>, MutableList<ParserRuleContext>> keyReferenceContexts =
-		OrderedMapAdapter.adapt(new LinkedHashMap<>());
+		MutableList<AntlrDataTypePropertyReference>
+	> foreignKeyReferences = OrderedMapAdapter.adapt(new LinkedHashMap<>());
+	private final MutableOrderedMap<
+		AntlrDataTypeProperty<?>,
+		MutableList<AntlrDataTypePropertyReference>
+	> keyReferences = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	public AntlrAssociationEnd(
 		@Nonnull AssociationEndContext elementContext,
@@ -394,17 +396,15 @@ public class AntlrAssociationEnd
 	public void addForeignKeyPropertyMatchingProperty(
 		@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty,
 		@Nonnull AntlrDataTypeProperty<?> keyProperty,
-		@Nonnull ParserRuleContext foreignKeyReferenceContext,
-		@Nonnull ParserRuleContext keyReferenceContext
+		@Nonnull AntlrDataTypePropertyReference foreignKeyReference,
+		@Nonnull AntlrDataTypePropertyReference keyReference
 	)
 	{
 		this.foreignKeys.put(foreignKeyProperty, keyProperty);
-		this.foreignKeyReferenceContexts
+		this.foreignKeyReferences
 			.computeIfAbsent(foreignKeyProperty, (ignored) -> Lists.mutable.empty())
-			.add(foreignKeyReferenceContext);
-		this.keyReferenceContexts
-			.computeIfAbsent(foreignKeyProperty, (ignored) -> Lists.mutable.empty())
-			.add(keyReferenceContext);
+			.add(foreignKeyReference);
+		this.keyReferences.computeIfAbsent(foreignKeyProperty, (ignored) -> Lists.mutable.empty()).add(keyReference);
 		foreignKeyProperty.setKeyMatchingThisForeignKey(this, keyProperty);
 		keyProperty.setForeignKeyMatchingThisKey(this, foreignKeyProperty);
 	}
@@ -412,16 +412,18 @@ public class AntlrAssociationEnd
 	/**
 	 * {@return every reference to the foreign key in this end's relationship, one for each key it is matched to}
 	 */
-	public ListIterable<ParserRuleContext> getForeignKeyReferenceContexts(
+	public ListIterable<AntlrDataTypePropertyReference> getForeignKeyReferences(
 		@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty
 	)
 	{
-		return this.foreignKeyReferenceContexts.get(foreignKeyProperty);
+		return this.foreignKeyReferences.get(foreignKeyProperty);
 	}
 
-	public ListIterable<ParserRuleContext> getKeyReferenceContexts(@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty)
+	public ListIterable<AntlrDataTypePropertyReference> getKeyReferences(
+		@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty
+	)
 	{
-		return this.keyReferenceContexts.get(foreignKeyProperty);
+		return this.keyReferences.get(foreignKeyProperty);
 	}
 
 	@Override

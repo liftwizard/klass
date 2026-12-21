@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.meta.domain.EnumerationImpl;
 import cool.klass.model.meta.domain.property.EnumerationPropertyImpl.EnumerationPropertyBuilder;
@@ -62,6 +63,8 @@ public class AntlrEnumerationProperty
 	@Nonnull
 	private final AntlrEnumeration enumeration;
 
+	private AntlrDataTypeReference enumerationReference;
+
 	private EnumerationPropertyBuilder elementBuilder;
 
 	public AntlrEnumerationProperty(
@@ -89,6 +92,22 @@ public class AntlrEnumerationProperty
 	protected ParserRuleContext getTypeParserRuleContext()
 	{
 		return this.getElementContext().enumerationReference();
+	}
+
+	public void enterEnumerationReference(@Nonnull AntlrDataTypeReference enumerationReference)
+	{
+		if (this.enumerationReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.enumerationReference = Objects.requireNonNull(enumerationReference);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrDataTypeReference getDataTypeReference()
+	{
+		return this.enumerationReference;
 	}
 
 	@Nonnull

@@ -25,6 +25,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
@@ -39,12 +40,9 @@ import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.tuple.Pair;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 // TODO: Specific subclasses for the specific antlr context types
 public class AntlrParameter
@@ -94,6 +92,8 @@ public class AntlrParameter
 
 	@Nullable
 	private AntlrMultiplicity multiplicity;
+
+	private AntlrDataTypeReference dataTypeReference;
 
 	@Nullable
 	private ParameterBuilder elementBuilder;
@@ -174,14 +174,19 @@ public class AntlrParameter
 
 	// </editor-fold>
 
-	@Nonnull
-	public Pair<IAntlrElement, ParserRuleContext> getOffendingTypeReference()
+	public void enterDataTypeReference(@Nonnull AntlrDataTypeReference dataTypeReference)
 	{
-		ParserRuleContext typeContext =
-			this.getElementContext() instanceof PrimitiveParameterDeclarationContext primitive ?
-				primitive.primitiveType() :
-				((EnumerationParameterDeclarationContext) this.getElementContext()).enumerationReference();
-		return Tuples.pair(this, typeContext);
+		if (this.dataTypeReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.dataTypeReference = Objects.requireNonNull(dataTypeReference);
+	}
+
+	@Nonnull
+	public AntlrDataTypeReference getDataTypeReference()
+	{
+		return this.dataTypeReference;
 	}
 
 	@Nonnull

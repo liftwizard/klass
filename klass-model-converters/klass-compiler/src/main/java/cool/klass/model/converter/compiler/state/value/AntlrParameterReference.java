@@ -24,6 +24,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -34,6 +35,7 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.tuple.Pair;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrParameterReference
 	extends AntlrExpressionValue
@@ -120,9 +122,12 @@ public class AntlrParameterReference
 
 	@Nonnull
 	@Override
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypeReferences()
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingDataTypeReferences()
 	{
-		return super.getOffendingTypeReferences().newWith(this.antlrParameter.getOffendingTypeReference());
+		AntlrDataTypeReference dataTypeReference = this.antlrParameter.getDataTypeReference();
+		return super
+			.getOffendingDataTypeReferences()
+			.newWith(Tuples.pair(dataTypeReference, dataTypeReference.getElementContext()));
 	}
 
 	@Override

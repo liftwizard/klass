@@ -17,13 +17,17 @@
 package cool.klass.model.converter.compiler.phase;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
+import cool.klass.model.converter.compiler.state.AntlrInterfaceReference;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ExtendsDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -48,8 +52,17 @@ public class InheritancePhase
 		String className = identifier.getText();
 		AntlrClass superClass = this.compilerState.getDomainModel().getClassByName(className);
 
-		AntlrClass klass = this.compilerState.getCompilerWalk().getKlass();
+		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
+		AntlrClass klass = compilerWalk.getKlass();
 		klass.enterExtendsDeclaration(superClass);
+		klass.enterClassReference(
+			new AntlrClassReference(
+				classReferenceContext,
+				Optional.of(compilerWalk.getCurrentCompilationUnit()),
+				klass,
+				superClass
+			)
+		);
 	}
 
 	@Override
@@ -57,7 +70,8 @@ public class InheritancePhase
 	{
 		super.enterImplementsDeclaration(ctx);
 
-		AntlrClassifier classifier = this.compilerState.getCompilerWalk().getClassifier();
+		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
+		AntlrClassifier classifier = compilerWalk.getClassifier();
 
 		List<InterfaceReferenceContext> interfaceReferenceContexts = ctx.interfaceReference();
 		for (InterfaceReferenceContext interfaceReferenceContext : interfaceReferenceContexts)
@@ -67,6 +81,14 @@ public class InheritancePhase
 			AntlrInterface iface = this.compilerState.getDomainModel().getInterfaceByName(interfaceName);
 
 			classifier.enterImplementsDeclaration(iface);
+			classifier.enterInterfaceReference(
+				new AntlrInterfaceReference(
+					interfaceReferenceContext,
+					Optional.of(compilerWalk.getCurrentCompilationUnit()),
+					classifier,
+					iface
+				)
+			);
 		}
 	}
 }
