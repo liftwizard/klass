@@ -89,3 +89,19 @@ service DummyClass6Service on DummyClass6
             criteria: this.id == id && this.createdById == createdById && this.lastUpdatedById == lastUpdatedById;
         }
 }
+
+class PrivateTemporalRange
+{
+    id        : Long id;
+    system    : TemporalRange? system private;
+    systemFrom: TemporalInstant? system from;
+    systemTo  : TemporalInstant? system to;
+}
+
+class PublicTemporalRange
+{
+    id        : Long id;
+    system    : TemporalRange? system;
+    systemFrom: TemporalInstant? system from;
+    systemTo  : TemporalInstant? system to;
+}
