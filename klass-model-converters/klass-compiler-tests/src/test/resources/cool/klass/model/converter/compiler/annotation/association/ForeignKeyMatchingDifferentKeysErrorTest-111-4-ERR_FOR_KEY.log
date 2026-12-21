@@ -7,12 +7,12 @@ At (ForeignKeyMatchingDifferentKeysErrorTest.klass:111:5)
 [39m  3║ [35muser [39mUser
 [39m  4║ [36m{
 [39m  5║     [39muserId[36m: [35mString [32mkey [32muserId[36m;
-[39m   ║ [31m    [38;5;8m------[31m
+[39m   ║ [31m    [38;5;8m------[31m         [38;5;8m---[31m
 [39m  6║ [36m}
 [39m100║ [35mclass [39mAuditTarget
 [39m101║ [36m{
 [39m102║     [39mauditTargetId[36m: [35mString [32mkey[36m;
-[39m   ║ [31m    [38;5;8m-------------[31m
+[39m   ║ [31m    [38;5;8m-------------[31m         [38;5;8m---[31m
 [39m103║ [36m}
 [39m105║ [35mclass [39mAuditedSource
 [39m106║     [32msystemTemporal

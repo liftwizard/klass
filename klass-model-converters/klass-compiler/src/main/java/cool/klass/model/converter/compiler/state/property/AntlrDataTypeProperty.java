@@ -948,7 +948,15 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			"ERR_FOR_KEY",
 			message,
 			offendingElements,
-			keys.collect((key) -> Tuples.pair(key, key.getNameContext()))
+			keys.flatCollect((key) ->
+				Lists.mutable
+					.<Pair<IAntlrElement, ParserRuleContext>>with(Tuples.pair(key, key.getNameContext()))
+					.withAll(
+						key
+							.getModifiersByName("key")
+							.collect((modifier) -> Tuples.pair(key, modifier.getElementContext()))
+					)
+			)
 		);
 	}
 
