@@ -57,7 +57,7 @@ import org.eclipse.collections.impl.utility.LazyIterate;
 
 public abstract class AntlrClassifier
 	extends AntlrPackageableElement
-	implements AntlrType, AntlrTopLevelElement
+	implements AntlrType, AntlrTopLevelElement, AntlrClassifierReferenceOwner
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrClassifier AMBIGUOUS = new AntlrClassifier(
@@ -123,6 +123,7 @@ public abstract class AntlrClassifier
 	protected final MutableList<AntlrReferenceProperty<?>> declaredReferenceProperties = Lists.mutable.empty();
 	protected final MutableList<AntlrAssociationEndSignature> declaredAssociationEndSignatures = Lists.mutable.empty();
 	protected final MutableList<AntlrInterface> declaredInterfaces = Lists.mutable.empty();
+	protected final MutableList<AntlrClassifierReference> interfaceReferences = Lists.mutable.empty();
 	// Whether this classifier is itself in an inheritance cycle, set by CircularInheritancePhase
 	protected boolean inheritsFromItself;
 	// Whether this classifier or anything it inherits from is in an inheritance cycle, set by CircularInheritancePhase before any phase looks up an inherited property
@@ -447,6 +448,12 @@ public abstract class AntlrClassifier
 		this.declaredInterfaces.add(iface);
 	}
 
+	@Override
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
+	{
+		this.interfaceReferences.add(Objects.requireNonNull(classifierReference));
+	}
+
 	// <editor-fold desc="Report Compiler Errors">
 	@Override
 	@OverridingMethodsMustInvokeSuper
@@ -532,13 +539,13 @@ public abstract class AntlrClassifier
 			descriptions.size() == 1 ? "it" : "them"
 		);
 		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
-		this.getOffendingParentReferences()
-			.select((parent) ->
+		this.getOffendingSuperClassifierReferences()
+			.select((each) ->
 				ambiguous.anySatisfy((inherited) ->
-					inherited.contains(parent.getOne().getDataTypePropertyByName(inherited.getFirst().getName()))
+					inherited.contains(each.getClassifier().getDataTypePropertyByName(inherited.getFirst().getName()))
 				)
 			)
-			.forEach((parent) -> offendingElements.add(Tuples.pair(this, parent.getTwo())));
+			.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getElementContext())));
 		ambiguous
 			.flatCollect((inherited) -> inherited)
 			.forEach((each) -> offendingElements.add(Tuples.pair(each, each.getNameContext())));
@@ -548,13 +555,9 @@ public abstract class AntlrClassifier
 	/**
 	 * Returns the superclass and the interfaces that this classifier names in its header, each with its reference there.
 	 */
-	protected ImmutableList<Pair<AntlrClassifier, ParserRuleContext>> getOffendingParentReferences()
+	protected ImmutableList<AntlrClassifierReference> getOffendingSuperClassifierReferences()
 	{
-		return this.declaredInterfaces
-			.<Pair<AntlrClassifier, ParserRuleContext>>collectWithIndex((each, index) ->
-				Tuples.pair(each, this.getOffendingInterfaceReference(index))
-			)
-			.toImmutable();
+		return this.interfaceReferences.toImmutable();
 	}
 
 	private void reportDuplicatePropertyNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

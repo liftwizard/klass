@@ -25,6 +25,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
@@ -43,8 +44,6 @@ import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationCo
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.tuple.Pair;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 // TODO: Specific subclasses for the specific antlr context types
 public class AntlrParameter
@@ -175,13 +174,13 @@ public class AntlrParameter
 	// </editor-fold>
 
 	@Nonnull
-	public Pair<IAntlrElement, ParserRuleContext> getOffendingTypeReference()
+	public AntlrDataTypeReference getOffendingDataTypeReference()
 	{
 		ParserRuleContext typeContext =
 			this.getElementContext() instanceof PrimitiveParameterDeclarationContext primitive ?
 				primitive.primitiveType() :
 				((EnumerationParameterDeclarationContext) this.getElementContext()).enumerationReference();
-		return Tuples.pair(this, typeContext);
+		return new AntlrDataTypeReference(typeContext, this.compilationUnit, this);
 	}
 
 	@Nonnull

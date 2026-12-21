@@ -97,11 +97,23 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	@Override
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingTypeReferences()
+	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingDataTypeReferences()
 	{
-		return Lists.immutable.with(
-			Tuples.pair(this, this.getDataTypePropertyReferenceContext().identifier()),
-			this.dataTypeProperty.getOffendingTypeReference()
+		return Lists.immutable
+			.<IAntlrElement>with(
+				this.getDataTypePropertyReference(),
+				this.dataTypeProperty.getOffendingDataTypeReference()
+			)
+			.collect((each) -> Tuples.pair(each, each.getElementContext()));
+	}
+
+	@Nonnull
+	public AntlrDataTypePropertyReference getDataTypePropertyReference()
+	{
+		return new AntlrDataTypePropertyReference(
+			this.getDataTypePropertyReferenceContext(),
+			this.compilationUnit,
+			this
 		);
 	}
 

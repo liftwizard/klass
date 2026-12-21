@@ -51,7 +51,6 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
 
@@ -164,6 +163,8 @@ public class AntlrClass
 
 	@Nonnull
 	private Optional<AntlrClass> superClass = Optional.empty();
+
+	private AntlrClassReference superClassReference;
 
 	@Nonnull
 	private final MutableList<AntlrClass> subClasses = Lists.mutable.empty();
@@ -343,6 +344,15 @@ public class AntlrClass
 		}
 		this.superClass = Optional.of(superClass);
 		superClass.subClasses.add(this);
+	}
+
+	public void enterClassReference(@Nonnull AntlrClassReference classReference)
+	{
+		if (this.superClassReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.superClassReference = Objects.requireNonNull(classReference);
 	}
 
 	@Nonnull
@@ -667,19 +677,14 @@ public class AntlrClass
 	}
 
 	@Override
-	protected ImmutableList<Pair<AntlrClassifier, ParserRuleContext>> getOffendingParentReferences()
+	protected ImmutableList<AntlrClassifierReference> getOffendingSuperClassifierReferences()
 	{
-		return this.superClass
-			.map((superClass) ->
-				Lists.immutable.<Pair<AntlrClassifier, ParserRuleContext>>with(
-					Tuples.pair(
-						superClass,
-						this.getElementContext().classHeader().extendsDeclaration().classReference()
-					)
-				)
-			)
-			.orElseGet(Lists.immutable::empty)
-			.newWithAll(super.getOffendingParentReferences());
+		ImmutableList<AntlrClassifierReference> interfaceReferences = super.getOffendingSuperClassifierReferences();
+		if (this.superClassReference == null)
+		{
+			return interfaceReferences;
+		}
+		return Lists.immutable.<AntlrClassifierReference>with(this.superClassReference).newWithAll(interfaceReferences);
 	}
 
 	@Override

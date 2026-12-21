@@ -23,6 +23,8 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrClassifierReference
 	extends AntlrElement
@@ -40,7 +42,27 @@ public class AntlrClassifierReference
 		@Nonnull AntlrClassifier classifier
 	)
 	{
-		super(classifierReferenceContext, compilationUnit);
+		this((ParserRuleContext) classifierReferenceContext, compilationUnit, classifierReferenceOwner, classifier);
+	}
+
+	public AntlrClassifierReference(
+		@Nonnull InterfaceReferenceContext interfaceReferenceContext,
+		@Nonnull Optional<CompilationUnit> compilationUnit,
+		@Nonnull AntlrClassifier implementingClassifier,
+		@Nonnull AntlrInterface iface
+	)
+	{
+		this((ParserRuleContext) interfaceReferenceContext, compilationUnit, implementingClassifier, iface);
+	}
+
+	protected AntlrClassifierReference(
+		@Nonnull ParserRuleContext elementContext,
+		@Nonnull Optional<CompilationUnit> compilationUnit,
+		@Nonnull AntlrClassifierReferenceOwner classifierReferenceOwner,
+		@Nonnull AntlrClassifier classifier
+	)
+	{
+		super(elementContext, compilationUnit);
 		this.classifierReferenceOwner = Objects.requireNonNull(classifierReferenceOwner);
 		this.classifier = Objects.requireNonNull(classifier);
 	}

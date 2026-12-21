@@ -30,6 +30,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
@@ -253,9 +254,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	protected abstract ParserRuleContext getTypeParserRuleContext();
 
 	@Nonnull
-	public Pair<IAntlrElement, ParserRuleContext> getOffendingTypeReference()
+	public AntlrDataTypeReference getOffendingDataTypeReference()
 	{
-		return Tuples.pair(this, this.getTypeParserRuleContext());
+		return new AntlrDataTypeReference(this.getTypeParserRuleContext(), this.compilationUnit, this);
 	}
 
 	public boolean isKey()
@@ -812,8 +813,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					.newWithAll(association.getSurroundingElements())
 					.distinct(),
 				Lists.immutable
-					.withAll(associationEnd.getForeignKeyReferenceContexts(this))
-					.newWithAll(oppositeEnd.getForeignKeyReferenceContexts(oppositeForeignKey))
+					.withAll(associationEnd.getForeignKeyReferences(this))
+					.newWithAll(oppositeEnd.getForeignKeyReferences(oppositeForeignKey))
+					.collect(AntlrElement::getElementContext)
 			);
 		}
 
@@ -928,12 +930,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		MutableList<Pair<IAntlrElement, ParserRuleContext>> offendingElements = Lists.mutable.empty();
 		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
 			associationEnd
-				.getForeignKeyReferenceContexts(this)
-				.forEach((referenceContext) ->
-					offendingElements.add(
-						Tuples.pair(associationEnd.getOwningAssociation().getRelationship(), referenceContext)
-					)
-				)
+				.getForeignKeyReferences(this)
+				.forEach((reference) -> offendingElements.add(Tuples.pair(reference, reference.getElementContext())))
 		);
 		keys.forEach((key) ->
 			key
@@ -960,11 +958,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 						.keysView()
 						.flatCollect((associationEnd) ->
 							associationEnd
-								.getKeyReferenceContexts(this)
-								.collect((referenceContext) ->
+								.getKeyReferences(this)
+								.collect((reference) ->
 									Tuples.<IAntlrElement, ParserRuleContext>pair(
-										associationEnd.getOwningAssociation().getRelationship(),
-										referenceContext
+										reference,
+										reference.getElementContext()
 									)
 								)
 						)

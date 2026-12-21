@@ -235,18 +235,14 @@ public class OperatorAntlrCriteria
 		AntlrDataTypeProperty<?> foreignKeyProperty = isTargetEnd ? thisDataTypeProperty : typeDataTypeProperty;
 		AntlrDataTypeProperty<?> keyProperty = isTargetEnd ? typeDataTypeProperty : thisDataTypeProperty;
 		// TODO: Implement unique properties, and assert that the matched key property is EITHER key or unique
-		ParserRuleContext foreignKeyReferenceContext = isTargetEnd ?
-			thisMemberReferencePath.getElementContext().dataTypePropertyReference().identifier() :
-			typeMemberReferencePath.getElementContext().dataTypePropertyReference().identifier();
-		ParserRuleContext keyReferenceContext = isTargetEnd ?
-			typeMemberReferencePath.getElementContext().dataTypePropertyReference().identifier() :
-			thisMemberReferencePath.getElementContext().dataTypePropertyReference().identifier();
+		AntlrMemberReferencePath foreignKeyPath = isTargetEnd ? thisMemberReferencePath : typeMemberReferencePath;
+		AntlrMemberReferencePath keyPath = isTargetEnd ? typeMemberReferencePath : thisMemberReferencePath;
 
 		endWithForeignKeys.addForeignKeyPropertyMatchingProperty(
 			foreignKeyProperty,
 			keyProperty,
-			foreignKeyReferenceContext,
-			keyReferenceContext
+			foreignKeyPath.getDataTypePropertyReference(),
+			keyPath.getDataTypePropertyReference()
 		);
 	}
 

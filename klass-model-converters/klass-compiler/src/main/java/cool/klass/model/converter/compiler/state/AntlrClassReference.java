@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
@@ -25,14 +24,8 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 
 public class AntlrClassReference
-	extends AntlrElement
+	extends AntlrClassifierReference
 {
-	@Nonnull
-	private final AntlrClassReferenceOwner classReferenceOwner;
-
-	@Nonnull
-	private final AntlrClass klass;
-
 	public AntlrClassReference(
 		@Nonnull ClassReferenceContext classReferenceContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
@@ -40,9 +33,17 @@ public class AntlrClassReference
 		@Nonnull AntlrClass klass
 	)
 	{
-		super(classReferenceContext, compilationUnit);
-		this.classReferenceOwner = Objects.requireNonNull(classReferenceOwner);
-		this.klass = Objects.requireNonNull(klass);
+		super(classReferenceContext, compilationUnit, classReferenceOwner, klass);
+	}
+
+	public AntlrClassReference(
+		@Nonnull ClassReferenceContext classReferenceContext,
+		@Nonnull Optional<CompilationUnit> compilationUnit,
+		@Nonnull AntlrClass subClass,
+		@Nonnull AntlrClass superClass
+	)
+	{
+		super(classReferenceContext, compilationUnit, subClass, superClass);
 	}
 
 	@Nonnull
@@ -53,15 +54,8 @@ public class AntlrClassReference
 	}
 
 	@Nonnull
-	@Override
-	public Optional<IAntlrElement> getSurroundingElement()
-	{
-		return Optional.of(this.classReferenceOwner);
-	}
-
-	@Nonnull
 	public AntlrClass getKlass()
 	{
-		return this.klass;
+		return (AntlrClass) this.getClassifier();
 	}
 }
