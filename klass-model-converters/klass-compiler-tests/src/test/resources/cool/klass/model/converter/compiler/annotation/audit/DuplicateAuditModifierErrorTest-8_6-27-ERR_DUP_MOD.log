@@ -6,7 +6,7 @@ At (Version class macro)
 [39m 1║ [35mpackage [39mcom[36m.[39merrors
 [39m 3║ [35mclass [39mDummyClassVersion [32msystemTemporal [32maudited
 [39m 4║ [36m{
-[39m 6║     [39msystem[36m: [35mTemporalRange[36m? [32msystem [32msystem [32mprivate[36m;
+[39m 6║     [39msystem[36m: [35mTemporalRange[36m? [32msystem [32msystem[36m;
 [39m  ║ [31m                           ^^^^^^ ^^^^^^
 [39m15║ [36m}
 [m

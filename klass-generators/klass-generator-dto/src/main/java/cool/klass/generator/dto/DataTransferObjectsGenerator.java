@@ -106,7 +106,8 @@ public class DataTransferObjectsGenerator
 		ImmutableList<DataTypeProperty> dataTypeProperties = klass
 			.getDataTypeProperties()
 			.select((each) -> each.getOwningClassifier() == klass || each.getOwningClassifier() instanceof Interface)
-			.reject(DataTypeProperty::isPrivate);
+			.reject(DataTypeProperty::isPrivate)
+			.reject(DataTypeProperty::isTemporalRange);
 		String dataFieldsSourceCode =
 			dataTypeProperties.collect(this::getDataField).makeString("") + (dataTypeProperties.isEmpty() ? "" : "\n");
 

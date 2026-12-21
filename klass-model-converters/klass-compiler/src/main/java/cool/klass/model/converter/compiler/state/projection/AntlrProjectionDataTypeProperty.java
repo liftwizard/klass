@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
+import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
@@ -236,6 +237,15 @@ public class AntlrProjectionDataTypeProperty
 				this.getName()
 			);
 			compilerAnnotationHolder.add("ERR_PRJ_PRV", message, this);
+		}
+		if (this.dataTypeProperty.getType() == AntlrPrimitiveType.TEMPORAL_RANGE)
+		{
+			String message = String.format(
+				"Projection includes temporal range property '%s.%s'.",
+				this.dataTypeProperty.getOwningClassifier().getName(),
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_PRJ_TMP", message, this);
 		}
 	}
 

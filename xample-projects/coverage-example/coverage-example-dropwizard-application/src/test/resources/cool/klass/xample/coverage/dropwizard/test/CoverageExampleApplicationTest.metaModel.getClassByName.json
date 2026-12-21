@@ -71,9 +71,6 @@
 			"propertyModifiers": [
 				{
 					"keyword": "system"
-				},
-				{
-					"keyword": "private"
 				}
 			],
 			"primitiveType": "TemporalRange",

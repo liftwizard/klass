@@ -160,6 +160,7 @@ public interface DataTypeProperty
 		return !this.isOptional();
 	}
 
+	@Override
 	boolean isTemporalRange();
 
 	boolean isTemporalInstant();

@@ -113,6 +113,7 @@ public class GraphQLElementToSchemaSourceVisitor
 			.getProperties()
 			.reject(Property::isComputed)
 			.reject(Property::isPrivate)
+			.reject(Property::isTemporalRange)
 			.collect(GraphQLElementToSchemaSourceVisitor::getPropertySourceCode)
 			.collect((name) -> "\t" + name + "\n")
 			.makeString("");

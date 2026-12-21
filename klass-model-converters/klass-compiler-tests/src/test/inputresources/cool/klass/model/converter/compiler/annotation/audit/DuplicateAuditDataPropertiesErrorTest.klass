@@ -12,8 +12,8 @@ class DummyClass
     versioned
 {
     id              : Long id;
-    system1         : TemporalRange? system private;
-    system2         : TemporalRange? system private;
+    system1         : TemporalRange? system;
+    system2         : TemporalRange? system;
     systemFrom1     : TemporalInstant? system from;
     systemFrom2     : TemporalInstant? system from;
     systemTo1       : TemporalInstant? system to;

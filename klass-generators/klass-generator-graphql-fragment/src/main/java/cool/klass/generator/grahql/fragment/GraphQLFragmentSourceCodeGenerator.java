@@ -121,6 +121,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 		return dataTypeProperties
 			.reject(DataTypeProperty::isPrivate)
+			.reject(DataTypeProperty::isTemporalRange)
 			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collectWith(GraphQLFragmentSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
