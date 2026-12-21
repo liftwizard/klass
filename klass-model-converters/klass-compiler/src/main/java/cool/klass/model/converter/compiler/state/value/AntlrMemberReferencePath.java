@@ -31,7 +31,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.value.AbstractMemberReferencePath.AbstractMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -48,6 +47,8 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	protected final AntlrDataTypeProperty<?> dataTypeProperty;
+
+	private AntlrDataTypePropertyReference dataTypePropertyReference;
 
 	protected AntlrMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
@@ -103,18 +104,16 @@ public abstract class AntlrMemberReferencePath
 		);
 	}
 
-	@Nonnull
-	public AntlrDataTypePropertyReference getDataTypePropertyReference()
+	public void enterDataTypePropertyReference(@Nonnull AntlrDataTypePropertyReference dataTypePropertyReference)
 	{
-		return new AntlrDataTypePropertyReference(
-			this.getDataTypePropertyReferenceContext(),
-			this.compilationUnit,
-			this
-		);
+		this.dataTypePropertyReference = Objects.requireNonNull(dataTypePropertyReference);
 	}
 
 	@Nonnull
-	protected abstract DataTypePropertyReferenceContext getDataTypePropertyReferenceContext();
+	public AntlrDataTypePropertyReference getDataTypePropertyReference()
+	{
+		return this.dataTypePropertyReference;
+	}
 
 	@Nonnull
 	@Override

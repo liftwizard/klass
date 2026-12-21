@@ -217,6 +217,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	protected final MutableList<AntlrMinPropertyValidation> minValidations = Lists.mutable.empty();
 	protected final MutableList<AntlrMaxPropertyValidation> maxValidations = Lists.mutable.empty();
 
+	private AntlrDataTypeReference dataTypeReference;
+
 	private final MutableOrderedMap<
 		AntlrAssociationEnd,
 		MutableList<AntlrDataTypeProperty<?>>
@@ -252,10 +254,15 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	protected abstract ParserRuleContext getTypeParserRuleContext();
 
+	public void enterDataTypeReference(@Nonnull AntlrDataTypeReference dataTypeReference)
+	{
+		this.dataTypeReference = Objects.requireNonNull(dataTypeReference);
+	}
+
 	@Nonnull
 	public AntlrDataTypeReference getOffendingDataTypeReference()
 	{
-		return new AntlrDataTypeReference(this.getTypeParserRuleContext(), this.compilationUnit, this);
+		return this.dataTypeReference;
 	}
 
 	public boolean isKey()

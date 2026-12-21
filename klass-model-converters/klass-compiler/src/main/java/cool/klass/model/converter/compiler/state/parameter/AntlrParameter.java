@@ -40,7 +40,6 @@ import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
@@ -93,6 +92,8 @@ public class AntlrParameter
 
 	@Nullable
 	private AntlrMultiplicity multiplicity;
+
+	private AntlrDataTypeReference dataTypeReference;
 
 	@Nullable
 	private ParameterBuilder elementBuilder;
@@ -173,14 +174,15 @@ public class AntlrParameter
 
 	// </editor-fold>
 
+	public void enterDataTypeReference(@Nonnull AntlrDataTypeReference dataTypeReference)
+	{
+		this.dataTypeReference = Objects.requireNonNull(dataTypeReference);
+	}
+
 	@Nonnull
 	public AntlrDataTypeReference getOffendingDataTypeReference()
 	{
-		ParserRuleContext typeContext =
-			this.getElementContext() instanceof PrimitiveParameterDeclarationContext primitive ?
-				primitive.primitiveType() :
-				((EnumerationParameterDeclarationContext) this.getElementContext()).enumerationReference();
-		return new AntlrDataTypeReference(typeContext, this.compilationUnit, this);
+		return this.dataTypeReference;
 	}
 
 	@Nonnull

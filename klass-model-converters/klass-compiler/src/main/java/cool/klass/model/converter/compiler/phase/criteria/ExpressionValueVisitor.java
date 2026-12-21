@@ -30,7 +30,9 @@ import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
+import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrParameterReference;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
@@ -159,7 +161,7 @@ public class ExpressionValueVisitor
 			associationEnds
 		);
 
-		return new AntlrThisMemberReferencePath(
+		var memberReferencePath = new AntlrThisMemberReferencePath(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			(AntlrClass) this.thisReference,
@@ -167,6 +169,8 @@ public class ExpressionValueVisitor
 			dataTypeProperty,
 			this.expressionValueOwner
 		);
+		this.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
+		return memberReferencePath;
 	}
 
 	@Nonnull
@@ -196,13 +200,29 @@ public class ExpressionValueVisitor
 			associationEnds
 		);
 
-		return new AntlrTypeMemberReferencePath(
+		var memberReferencePath = new AntlrTypeMemberReferencePath(
 			ctx,
 			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			klass,
 			associationEnds.toImmutable(),
 			dataTypeProperty,
 			this.expressionValueOwner
+		);
+		this.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
+		return memberReferencePath;
+	}
+
+	private void enterDataTypePropertyReference(
+		@Nonnull AntlrMemberReferencePath memberReferencePath,
+		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext
+	)
+	{
+		memberReferencePath.enterDataTypePropertyReference(
+			new AntlrDataTypePropertyReference(
+				dataTypePropertyReferenceContext,
+				Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
+				memberReferencePath
+			)
 		);
 	}
 
