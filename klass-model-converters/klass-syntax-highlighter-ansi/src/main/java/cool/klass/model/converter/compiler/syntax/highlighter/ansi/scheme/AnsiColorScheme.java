@@ -526,4 +526,16 @@ public interface AnsiColorScheme
 	{
 		this.invisibleToken(ansi);
 	}
+
+	void annotationCode(Ansi ansi);
+
+	void annotationError(Ansi ansi);
+
+	void annotationWarning(Ansi ansi);
+
+	void annotationMacro(Ansi ansi);
+
+	void annotationRelated(Ansi ansi);
+
+	void annotationLabel(Ansi ansi);
 }
