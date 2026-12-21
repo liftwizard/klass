@@ -72,8 +72,7 @@ class ServiceResourceGeneratorTest
 		{
 			var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
 				ColorSchemeProvider.getByName("dark"),
-				compilationResult.tokenCategories(),
-				false
+				compilationResult.tokenCategories()
 			);
 			String message = compilationResult
 				.compilerAnnotations()

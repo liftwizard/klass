@@ -63,21 +63,17 @@ public class DomainModelCompilerLoader
 	@Nonnull
 	private final AnsiColorScheme colorScheme;
 
-	private final boolean enableIdeLinks;
-
 	public DomainModelCompilerLoader(
 		@Nonnull ImmutableList<String> klassSourcePackages,
 		@Nonnull ClassLoader classLoader,
 		@Nonnull BiConsumer<CompilerAnnotation, CompilerAnnotationRenderer> compilerAnnotationHandler,
-		AnsiColorScheme colorScheme,
-		boolean enableIdeLinks
+		AnsiColorScheme colorScheme
 	)
 	{
 		this.klassSourcePackages = Objects.requireNonNull(klassSourcePackages);
 		this.classLoader = Objects.requireNonNull(classLoader);
 		this.compilerAnnotationHandler = Objects.requireNonNull(compilerAnnotationHandler);
 		this.colorScheme = Objects.requireNonNull(colorScheme);
-		this.enableIdeLinks = enableIdeLinks;
 	}
 
 	public static void logCompilerError(
@@ -166,8 +162,7 @@ public class DomainModelCompilerLoader
 	{
 		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
 			this.colorScheme,
-			compilationResult.tokenCategories(),
-			this.enableIdeLinks
+			compilationResult.tokenCategories()
 		);
 		ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult.compilerAnnotations();
 		for (CompilerAnnotation compilerAnnotation : compilerAnnotations)

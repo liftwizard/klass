@@ -42,8 +42,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Renders compiler annotations as text, with syntax-colored source snippets and optional IDE links.
- * Annotations are pure data, so the color scheme and the IDE-link setting live here instead, chosen by the caller and combined with the TokenCategories of the CompilationResult.
+ * Renders compiler annotations as text, with syntax-colored source snippets.
+ * Annotations are pure data, so the color scheme lives here instead, chosen by the caller and combined with the TokenCategories of the CompilationResult.
  */
 public final class CompilerAnnotationRenderer
 {
@@ -55,17 +55,10 @@ public final class CompilerAnnotationRenderer
 	@Nonnull
 	private final AnsiTokenColorizer ansiTokenColorizer;
 
-	private final boolean enableIdeLinks;
-
-	public CompilerAnnotationRenderer(
-		@Nonnull AnsiColorScheme colorScheme,
-		@Nonnull TokenCategories tokenCategories,
-		boolean enableIdeLinks
-	)
+	public CompilerAnnotationRenderer(@Nonnull AnsiColorScheme colorScheme, @Nonnull TokenCategories tokenCategories)
 	{
 		this.colorScheme = Objects.requireNonNull(colorScheme);
 		this.ansiTokenColorizer = new AnsiTokenColorizer(colorScheme, tokenCategories);
-		this.enableIdeLinks = enableIdeLinks;
 	}
 
 	@Nonnull
@@ -85,7 +78,6 @@ public final class CompilerAnnotationRenderer
 			.collect((otherSnippet) -> this.renderOtherSnippet(otherSnippet, caretColor))
 			.makeString("");
 		String locationMessage = this.getLocationMessage(CompilerAnnotationRenderer.getRootCause(locationSnippet));
-		String ideUrlMessage = this.getIdeUrlMessage(annotation);
 		String severityName = annotation.isError() ? "Error" : "Warning";
 
 		// Avoid Ansi.render(): Maven 3.10's org.fusesource.jansi compatibility shim ignores Ansi.isEnabled() there
@@ -105,7 +97,7 @@ public final class CompilerAnnotationRenderer
 
 			At %s
 
-			%s%s%s%s%s
+			%s%s%s%s
 			═════════════════════════════════════════════════════════════════════════════════════════════
 			""";
 
@@ -117,8 +109,7 @@ public final class CompilerAnnotationRenderer
 			contextString,
 			causeString,
 			otherSnippetsString,
-			locationMessage,
-			ideUrlMessage
+			locationMessage
 		);
 	}
 
@@ -419,32 +410,5 @@ public final class CompilerAnnotationRenderer
 	{
 		this.colorScheme.annotationLabel(ansi);
 		return ansi.a(label).reset();
-	}
-
-	@Nonnull
-	private String getIdeUrlMessage(@Nonnull CompilerAnnotation annotation)
-	{
-		if (!this.enableIdeLinks)
-		{
-			return "";
-		}
-
-		String absolutePath = annotation.getCompilationUnit().getSourceName();
-		int line = annotation.getLine();
-		int column = annotation.getCharPositionInLine() + 1;
-
-		String vscodeUrl = String.format("vscode://file/%s:%d:%d", absolutePath, line, column);
-		String jetbrainsUrl = String.format(
-			"jetbrains://idea/navigate/reference?project=&file=%s&line=%d&column=%d",
-			absolutePath,
-			line,
-			column
-		);
-
-		// @formatter:off
-		Ansi ansi = Ansi.ansi().a("\n");
-		this.label(ansi, "VS Code:   ").a(vscodeUrl).a("\n");
-		return this.label(ansi, "JetBrains: ").a(jetbrainsUrl).toString();
-		// @formatter:on
 	}
 }

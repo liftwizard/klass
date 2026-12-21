@@ -78,8 +78,7 @@ class DataTransferObjectGeneratorTest
 			ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult.compilerAnnotations();
 			var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
 				ColorSchemeProvider.getByName("dark"),
-				compilationResult.tokenCategories(),
-				false
+				compilationResult.tokenCategories()
 			);
 			String message = compilerAnnotations.collect(compilerAnnotationRenderer::render).makeString("\n");
 			fail(message);

@@ -44,8 +44,7 @@ public class DrizzleSchemaGeneratorTest
 			klassSourcePackages,
 			Thread.currentThread().getContextClassLoader(),
 			DomainModelCompilerLoader::logCompilerError,
-			ColorSchemeProvider.getByName("dark"),
-			false
+			ColorSchemeProvider.getByName("dark")
 		);
 
 		DomainModelWithSourceCode domainModel = domainModelCompilerLoader.load();

@@ -34,7 +34,6 @@ import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorS
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.loader.compiler.DomainModelCompilerLoader;
 import io.dropwizard.validation.ValidationMethod;
-import io.liftwizard.dropwizard.configuration.enabled.EnabledFactory;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.hibernate.validator.constraints.NotEmpty;
@@ -53,8 +52,6 @@ public class DomainModelCompilerFactory
 
 	@NotEmpty
 	private @NotNull String colorScheme;
-
-	private @Valid @NotNull EnabledFactory ideLinksFactory = new EnabledFactory();
 
 	private DomainModelWithSourceCode domainModel;
 
@@ -75,8 +72,7 @@ public class DomainModelCompilerFactory
 			klassSourcePackagesImmutable,
 			Thread.currentThread().getContextClassLoader(),
 			DomainModelCompilerLoader::logCompilerAnnotation,
-			ansiColorScheme,
-			this.ideLinksFactory.isEnabled()
+			ansiColorScheme
 		);
 		this.domainModel = domainModelLoader.load();
 		return this.domainModel;
@@ -104,18 +100,6 @@ public class DomainModelCompilerFactory
 	public void setColorScheme(String colorScheme)
 	{
 		this.colorScheme = colorScheme;
-	}
-
-	@JsonProperty("ideLinks")
-	public EnabledFactory getIdeLinksFactory()
-	{
-		return this.ideLinksFactory;
-	}
-
-	@JsonProperty("ideLinks")
-	public void setIdeLinksFactory(EnabledFactory ideLinksFactory)
-	{
-		this.ideLinksFactory = ideLinksFactory;
 	}
 
 	@ValidationMethod(message = "Invalid color scheme. Valid options include 'dark', 'light', 'dark-cube', 'dark-rgb'.")
