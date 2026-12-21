@@ -121,12 +121,6 @@ public class AntlrProjectionDataTypeProperty
 	}
 
 	@Override
-	public void visit(@Nonnull AntlrProjectionVisitor visitor)
-	{
-		visitor.visitDataTypeProperty(this);
-	}
-
-	@Override
 	@Nonnull
 	public ProjectionPrimitiveMemberContext getElementContext()
 	{
