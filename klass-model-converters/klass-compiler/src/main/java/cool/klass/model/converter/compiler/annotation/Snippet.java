@@ -36,6 +36,7 @@ import org.eclipse.collections.api.list.MutableList;
 record Snippet(
 	@Nonnull SnippetSource snippetSource,
 	@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
+	@Nonnull ImmutableList<ParserRuleContext> relatedContexts,
 	@Nonnull ImmutableList<IAntlrElement> sourceContexts
 )
 {
@@ -43,13 +44,15 @@ record Snippet(
 	{
 		Objects.requireNonNull(snippetSource);
 		Objects.requireNonNull(offendingContexts);
+		Objects.requireNonNull(relatedContexts);
 		sourceContexts = Objects.requireNonNull(sourceContexts).select(IAntlrElement::isContext);
 
-		if (offendingContexts.isEmpty())
+		ImmutableList<ParserRuleContext> underlinedContexts = offendingContexts.newWithAll(relatedContexts);
+		if (underlinedContexts.isEmpty())
 		{
 			throw new AssertionError();
 		}
-		if (offendingContexts.anySatisfy((offendingContext) -> offendingContext.getStart() == null))
+		if (underlinedContexts.anySatisfy((underlinedContext) -> underlinedContext.getStart() == null))
 		{
 			throw new AssertionError();
 		}
@@ -67,6 +70,7 @@ record Snippet(
 				new Snippet(
 					new SnippetSource(macroElement.getCompilationUnit().get()),
 					Lists.immutable.with(macroElement.getElementContext()),
+					Lists.immutable.empty(),
 					macroElement.getSurroundingElements()
 				)
 			);
@@ -90,7 +94,7 @@ record Snippet(
 
 	private Token getOffendingToken()
 	{
-		return this.offendingContexts.getFirst().getStart();
+		return this.offendingContexts.newWithAll(this.relatedContexts).getFirst().getStart();
 	}
 
 	/**
