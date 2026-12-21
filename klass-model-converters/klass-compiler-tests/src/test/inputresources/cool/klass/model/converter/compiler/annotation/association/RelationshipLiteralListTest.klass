@@ -1,0 +1,21 @@
+package dummy
+
+class Survey
+{
+    id: Long key;
+}
+
+class SurveyAnswer
+{
+    surveyId: Long key;
+    respondentId: String key;
+    choice: String;
+}
+
+association SurveyHasDecidedAnswers
+{
+    decidedAnswerSurvey: Survey[0..1];
+    decidedAnswers: SurveyAnswer[0..*];
+
+    relationship this.id == SurveyAnswer.surveyId && SurveyAnswer.choice in ("yes", "no")
+}
