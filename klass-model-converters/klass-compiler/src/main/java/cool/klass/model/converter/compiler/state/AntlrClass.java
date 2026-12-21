@@ -52,7 +52,6 @@ import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrClass
 	extends AntlrClassifier
@@ -517,12 +516,7 @@ public class AntlrClass
 		}
 
 		String message = String.format("Multiple %s association ends point at '%s'.", modifier, this.getName());
-		compilerAnnotationHolder.add(
-			"ERR_DUP_END",
-			message,
-			modifiers.collect((each) -> Tuples.<IAntlrElement, ParserRuleContext>pair(each, each.getElementContext())),
-			severity
-		);
+		compilerAnnotationHolder.add("ERR_DUP_END", message, modifiers, severity);
 	}
 
 	private void reportVersionErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

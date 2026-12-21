@@ -42,7 +42,6 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 public class AntlrAssociation
 	extends AntlrPackageableElement
@@ -378,12 +377,7 @@ public class AntlrAssociation
 		compilerAnnotationHolder.add(
 			"ERR_ASO_DUP",
 			message,
-			duplicateAssociations.collect((association) ->
-				Tuples.<IAntlrElement, ParserRuleContext>pair(
-					association.relationship,
-					association.relationship.getElementContext().criteriaExpression()
-				)
-			)
+			duplicateAssociations.collect((association) -> association.relationship.getCriteria())
 		);
 	}
 
@@ -443,11 +437,8 @@ public class AntlrAssociation
 		compilerAnnotationHolder.add(
 			"ERR_FLT_MUL",
 			message,
-			Lists.immutable.with(Tuples.pair(associationEnd, associationEnd.getMultiplicity().getElementContext())),
-			this.relationship
-				.getCriteria()
-				.getFilterCriteria()
-				.collect((each) -> Tuples.pair(this.relationship, each.getElementContext()))
+			Lists.immutable.with(associationEnd.getMultiplicity()),
+			this.relationship.getCriteria().getFilterCriteria()
 		);
 	}
 

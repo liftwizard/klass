@@ -32,8 +32,6 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
-import org.eclipse.collections.impl.tuple.Tuples;
 
 public abstract class AntlrExpressionValue
 	extends AntlrElement
@@ -73,9 +71,9 @@ public abstract class AntlrExpressionValue
 	public abstract String getKindAndName();
 
 	@Nonnull
-	public ImmutableList<Pair<IAntlrElement, ParserRuleContext>> getOffendingDataTypeReferences()
+	public ImmutableList<IAntlrElement> getOffendingDataTypeReferences()
 	{
-		return Lists.immutable.with(Tuples.pair(this, this.getElementContext()));
+		return Lists.immutable.with(this);
 	}
 
 	public void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName)
