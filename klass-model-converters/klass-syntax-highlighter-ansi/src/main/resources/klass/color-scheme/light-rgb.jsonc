@@ -427,5 +427,47 @@
 				"foreground": "#080808",
 			},
 		},
+		{
+			"name": "annotationCode",
+			"style":
+			{
+				"foreground": "MAGENTA",
+			},
+		},
+		{
+			"name": "annotationError",
+			"style":
+			{
+				"foreground": "RED",
+			},
+		},
+		{
+			"name": "annotationWarning",
+			"style":
+			{
+				"foreground": "YELLOW",
+			},
+		},
+		{
+			"name": "annotationMacro",
+			"style":
+			{
+				"foreground": "GREEN",
+			},
+		},
+		{
+			"name": "annotationRelated",
+			"style":
+			{
+				"foreground": "BLUE",
+			},
+		},
+		{
+			"name": "annotationLabel",
+			"style":
+			{
+				"foreground": "CYAN",
+			},
+		},
 	],
 }

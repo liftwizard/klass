@@ -218,6 +218,13 @@ public class JsonAnsiColorScheme
 		// Special case: dotDot fallbacks to dot
 		fallbacks.put("dotDot", "dot");
 
+		fallbacks.put("annotationCode", "foreground");
+		fallbacks.put("annotationError", "foreground");
+		fallbacks.put("annotationWarning", "foreground");
+		fallbacks.put("annotationMacro", "foreground");
+		fallbacks.put("annotationRelated", "foreground");
+		fallbacks.put("annotationLabel", "foreground");
+
 		return fallbacks.toImmutable();
 	}
 
@@ -719,5 +726,41 @@ public class JsonAnsiColorScheme
 	public void urlConstant(Ansi ansi)
 	{
 		this.applyRule("urlConstant", ansi);
+	}
+
+	@Override
+	public void annotationCode(Ansi ansi)
+	{
+		this.applyRule("annotationCode", ansi);
+	}
+
+	@Override
+	public void annotationError(Ansi ansi)
+	{
+		this.applyRule("annotationError", ansi);
+	}
+
+	@Override
+	public void annotationWarning(Ansi ansi)
+	{
+		this.applyRule("annotationWarning", ansi);
+	}
+
+	@Override
+	public void annotationMacro(Ansi ansi)
+	{
+		this.applyRule("annotationMacro", ansi);
+	}
+
+	@Override
+	public void annotationRelated(Ansi ansi)
+	{
+		this.applyRule("annotationRelated", ansi);
+	}
+
+	@Override
+	public void annotationLabel(Ansi ansi)
+	{
+		this.applyRule("annotationLabel", ansi);
 	}
 }
