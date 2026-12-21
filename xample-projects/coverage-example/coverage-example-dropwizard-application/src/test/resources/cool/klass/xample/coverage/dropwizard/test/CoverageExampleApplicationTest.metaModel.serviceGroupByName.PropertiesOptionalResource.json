@@ -423,8 +423,55 @@
 			]
 		},
 		{
-			"url": "/propertiesOptional",
+			"url": "/propertiesOptional/escapedLiterals",
 			"ordinal": 2,
+			"parameters": [],
+			"services": [
+				{
+					"verb": "GET",
+					"ordinal": 0,
+					"serviceMultiplicity": "many",
+					"projection":
+					{
+						"name": "PropertiesOptionalProjection"
+					},
+					"queryCriteria":
+					{
+						"__typename": "klass.model.meta.domain.OperatorCriteria",
+						"operator": "==",
+						"sourceExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+							"klass":
+							{
+								"name": "PropertiesOptional"
+							},
+							"associationEnds": [],
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "PropertiesOptional"
+								},
+								"name": "optionalString"
+							}
+						},
+						"targetExpressionValue":
+						{
+							"__typename": "klass.model.meta.domain.StringLiteral",
+							"value": "quote \\\" backslash \\\\ unicode \\u261D"
+						}
+					},
+					"authorizeCriteria": null,
+					"validateCriteria": null,
+					"conflictCriteria": null,
+					"orderBys": []
+				}
+			]
+		},
+		{
+			"url": "/propertiesOptional",
+			"ordinal": 3,
 			"parameters": [],
 			"services": [
 				{
@@ -445,7 +492,7 @@
 		},
 		{
 			"url": "/propertiesOptional/{propertiesOptionalId}",
-			"ordinal": 3,
+			"ordinal": 4,
 			"parameters": [
 				{
 					"type": "path",
