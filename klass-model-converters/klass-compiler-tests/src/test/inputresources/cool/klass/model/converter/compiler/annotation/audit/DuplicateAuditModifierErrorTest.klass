@@ -8,8 +8,8 @@ user User systemTemporal versioned
 class DummyClass systemTemporal versioned audited
 {
     id             : Long id;
-    system         : TemporalRange?   system system private;
-    range          : TemporalRange? system valid private;
+    system         : TemporalRange?   system system;
+    range          : TemporalRange? system valid;
     systemFromTo   : TemporalInstant? system from to;
     systemFrom     : TemporalInstant? system from from;
     systemTo       : TemporalInstant? system to;

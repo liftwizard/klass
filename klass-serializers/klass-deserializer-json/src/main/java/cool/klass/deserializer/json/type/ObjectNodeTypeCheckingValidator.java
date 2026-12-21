@@ -122,7 +122,12 @@ public final class ObjectNodeTypeCheckingValidator
 			this.klass,
 			childFieldName,
 			childJsonNode,
-			this.klass.getProperties().reject(Property::isPrivate).collect(NamedElement::getName).makeString()
+			this.klass
+				.getProperties()
+				.reject(Property::isPrivate)
+				.reject(Property::isTemporalRange)
+				.collect(NamedElement::getName)
+				.makeString()
 		);
 		this.contextStack.addError(error);
 	}

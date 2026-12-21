@@ -263,16 +263,17 @@ public class AntlrPrimitiveProperty
 			return;
 		}
 
-		if (this.isPrivate())
+		if (!this.isPrivate())
 		{
 			return;
 		}
 
 		String message = String.format(
-			"Primitive properties with type %s must be private.",
+			"Primitive properties with type %s may not be private.",
 			primitiveType.getPrettyName()
 		);
-		compilerAnnotationHolder.add("ERR_REQ_PRV", message, this, this.getTypeParserRuleContext());
+		AntlrModifier privateModifier = this.getModifiers().detect(AntlrModifier::isPrivate);
+		compilerAnnotationHolder.add("ERR_TMP_PRV", message, this, privateModifier.getElementContext());
 	}
 
 	private void reportInvalidStringValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

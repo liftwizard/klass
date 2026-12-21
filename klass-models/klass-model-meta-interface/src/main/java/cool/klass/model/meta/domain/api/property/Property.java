@@ -42,5 +42,7 @@ public interface Property
 
 	boolean isPrivate();
 
+	boolean isTemporalRange();
+
 	void visit(PropertyVisitor visitor);
 }

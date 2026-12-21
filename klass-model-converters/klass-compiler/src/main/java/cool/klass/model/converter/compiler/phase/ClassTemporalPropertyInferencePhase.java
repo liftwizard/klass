@@ -61,7 +61,7 @@ public class ClassTemporalPropertyInferencePhase
 			var sourceCodeText = new StringBuilder();
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isValidRange))
 			{
-				sourceCodeText.append("    valid: TemporalRange? valid private;\n");
+				sourceCodeText.append("    valid: TemporalRange? valid;\n");
 			}
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isValidFrom))
 			{
@@ -80,7 +80,7 @@ public class ClassTemporalPropertyInferencePhase
 			var sourceCodeText = new StringBuilder();
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isSystemRange))
 			{
-				sourceCodeText.append("    system: TemporalRange? system private;\n");
+				sourceCodeText.append("    system: TemporalRange? system;\n");
 			}
 			if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isSystemFrom))
 			{

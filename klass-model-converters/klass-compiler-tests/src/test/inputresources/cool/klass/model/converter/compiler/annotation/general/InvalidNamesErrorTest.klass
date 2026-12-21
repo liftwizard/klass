@@ -21,7 +21,7 @@ class badClass
         this.BadPrimitiveProperty == BadParameter
     }
 
-    badTemporalProperty   : TemporalRange? private;
+    badTemporalProperty   : TemporalRange?;
     badTemporalFrom       : TemporalInstant?;
     badTemporalTo         : TemporalInstant?;
     valid                 : String;

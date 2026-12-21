@@ -92,6 +92,12 @@ public interface ReferenceProperty
 		return this.getModifiers().anySatisfy(Modifier::isPrivate);
 	}
 
+	@Override
+	default boolean isTemporalRange()
+	{
+		return false;
+	}
+
 	default boolean isToSelf()
 	{
 		return this.getOwningClassifier().equals(this.getType());

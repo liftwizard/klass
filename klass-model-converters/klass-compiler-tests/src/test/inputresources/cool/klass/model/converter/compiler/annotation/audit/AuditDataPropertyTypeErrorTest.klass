@@ -27,7 +27,7 @@ class DummyClass2
     createdById    : String createdBy;
     createdOn      : Instant createdOn;
     lastUpdatedById: String lastUpdatedBy final;
-    system         : TemporalRange? private;
+    system         : TemporalRange?;
     systemFrom     : TemporalInstant? from;
     systemTo       : TemporalInstant? to;
 }
@@ -35,7 +35,7 @@ class DummyClass2
 class DummyClass3
 {
     id             : Long id;
-    system         : TemporalRange system private;
+    system         : TemporalRange system;
     systemFrom     : TemporalInstant system from;
     systemTo       : TemporalInstant system to;
 }

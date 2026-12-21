@@ -47,7 +47,7 @@ class TemporalInstantId
 
 class TemporalRangeId
 {
-    temporalRangeId: TemporalRange? id private;
+    temporalRangeId: TemporalRange? id;
 }
 
 enumeration ExampleEnumeration

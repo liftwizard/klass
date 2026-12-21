@@ -1,5 +1,5 @@
-════════════════════════════════════════ [35mERR_PRJ_PRV[m ════════════════════════════════════════
-[31mError: Projection includes private property 'TemporalClass.system'.[m
+════════════════════════════════════════ [35mERR_PRJ_TMP[m ════════════════════════════════════════
+[31mError: Projection includes temporal range property 'TemporalClass.system'.[m
 
 At (PrivatePropertyInProjectionErrorTest.klass:55:5)
 

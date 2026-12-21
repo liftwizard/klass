@@ -118,6 +118,7 @@ public final class KlassProjectionSourceCodeGenerator
 
 		return dataTypeProperties
 			.reject(DataTypeProperty::isPrivate)
+			.reject(DataTypeProperty::isTemporalRange)
 			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collectWith(KlassProjectionSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
