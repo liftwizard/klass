@@ -3,6 +3,9 @@ default_target := env('MVN_TARGET', "verify")
 default_flags := env('MVN_FLAGS', "--threads 2C")
 skip_tests_flags := default_flags + " -DskipTests"
 
+# The Jacoco version in the jacoco-maven-plugin profile of liftwizard-profile-parent.
+jacoco_version := "0.8.16"
+
 default_verify_profiles := env('MVN_VERIFY_PROFILES', "spotless-preserve-cache,errorprone-strict,maven-enforcer-plugin,maven-dependency-plugin,maven-javadoc-plugin")
 default_checkstyle_profiles := env('MVN_CHECKSTYLE_PROFILES', "checkstyle-semantics,checkstyle-semantics-strict")
 default_spotless_profiles := env('MVN_SPOTLESS_PROFILES', "spotless-apply,spotless-formats,spotless-java,spotless-java-unused-imports,spotless-java-cleanthat,spotless-sql,spotless-pom")
@@ -88,6 +91,13 @@ javadoc MVN=default_mvn: (mvn MVN "verify" "--activate-profiles maven-javadoc-pl
 [arg("MVN", long="mvn", help="Maven binary to use")]
 [group('test')]
 coverage MVN=default_mvn: (mvn MVN "verify" "--activate-profiles jacoco-maven-plugin" default_flags)
+
+# Merge the coverage of every module into target/coverage-report, after `just coverage`
+[arg("MVN", long="mvn", help="Maven binary to use")]
+[group('test')]
+coverage-report MVN=default_mvn:
+    {{ MVN }} --quiet --non-recursive dependency:copy -Dartifact=org.jacoco:org.jacoco.cli:{{ jacoco_version }}:jar:nodeps -DoutputDirectory=target/jacoco-cli -Dmdep.stripVersion=true
+    .just/scripts/coverage-report.sh target/jacoco-cli/org.jacoco.cli-nodeps.jar target/coverage-report
 
 # `mvn` with errorprone
 [arg("MVN", long="mvn", help="Maven binary to use")]
