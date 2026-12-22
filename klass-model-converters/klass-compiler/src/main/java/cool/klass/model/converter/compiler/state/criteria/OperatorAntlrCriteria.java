@@ -17,12 +17,10 @@
 package cool.klass.model.converter.compiler.state.criteria;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
@@ -59,13 +57,9 @@ public class OperatorAntlrCriteria
 	private AntlrExpressionValue targetValue;
 	private OperatorCriteriaBuilder elementBuilder;
 
-	public OperatorAntlrCriteria(
-		@Nonnull CriteriaOperatorContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull IAntlrElement criteriaOwner
-	)
+	public OperatorAntlrCriteria(@Nonnull CriteriaOperatorContext elementContext, @Nonnull IAntlrElement criteriaOwner)
 	{
-		super(elementContext, compilationUnit, criteriaOwner);
+		super(elementContext, criteriaOwner);
 	}
 
 	public void enterOperator(@Nonnull AntlrOperator operator)

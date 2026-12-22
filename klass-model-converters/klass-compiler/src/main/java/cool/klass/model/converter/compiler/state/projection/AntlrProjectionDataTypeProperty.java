@@ -17,13 +17,11 @@
 package cool.klass.model.converter.compiler.state.projection;
 
 import java.util.Objects;
-import java.util.Optional;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
@@ -59,7 +57,6 @@ public class AntlrProjectionDataTypeProperty
 
 	public AntlrProjectionDataTypeProperty(
 		@Nonnull ProjectionPrimitiveMemberContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull HeaderContext headerContext,
@@ -69,7 +66,7 @@ public class AntlrProjectionDataTypeProperty
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.headerText = Objects.requireNonNull(headerText);
 		this.headerContext = Objects.requireNonNull(headerContext);

@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -39,11 +38,10 @@ public abstract class AbstractAntlrPropertyValidation
 
 	protected AbstractAntlrPropertyValidation(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
 	}
 

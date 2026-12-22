@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
@@ -41,7 +40,6 @@ public class AntlrAssociationEndSignature
 {
 	public static final AntlrAssociationEndSignature AMBIGUOUS = new AntlrAssociationEndSignature(
 		new AssociationEndSignatureContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrClassifier.AMBIGUOUS
@@ -64,13 +62,12 @@ public class AntlrAssociationEndSignature
 
 	public AntlrAssociationEndSignature(
 		@Nonnull AssociationEndSignatureContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.owningClassifier = Objects.requireNonNull(owningClassifier);
 	}
 

@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
@@ -49,7 +48,6 @@ public class AntlrPrimitiveProperty
 
 	public AntlrPrimitiveProperty(
 		@Nonnull PrimitivePropertyContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
@@ -57,7 +55,7 @@ public class AntlrPrimitiveProperty
 		@Nonnull AntlrPrimitiveType primitiveType
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext, owningClassifier, isOptional);
+		super(elementContext, ordinal, nameContext, owningClassifier, isOptional);
 		this.antlrPrimitiveType = Objects.requireNonNull(primitiveType);
 	}
 

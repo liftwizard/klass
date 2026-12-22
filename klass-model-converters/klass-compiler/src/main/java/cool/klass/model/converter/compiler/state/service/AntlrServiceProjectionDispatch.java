@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
@@ -46,12 +45,11 @@ public class AntlrServiceProjectionDispatch
 
 	public AntlrServiceProjectionDispatch(
 		@Nonnull ServiceProjectionDispatchContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrService service,
 		@Nonnull AntlrProjection projection
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.service = Objects.requireNonNull(service);
 		this.projection = Objects.requireNonNull(projection);
 	}

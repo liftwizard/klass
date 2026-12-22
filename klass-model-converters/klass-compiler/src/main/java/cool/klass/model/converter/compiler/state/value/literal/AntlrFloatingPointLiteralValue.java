@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.value.literal;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
@@ -40,12 +38,11 @@ public final class AntlrFloatingPointLiteralValue
 
 	public AntlrFloatingPointLiteralValue(
 		@Nonnull FloatingPointLiteralContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		double value,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
 		this.value = value;
 	}
 

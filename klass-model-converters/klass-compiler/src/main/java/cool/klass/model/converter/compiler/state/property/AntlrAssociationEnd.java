@@ -23,7 +23,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
@@ -58,7 +57,6 @@ public class AntlrAssociationEnd
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrAssociationEnd AMBIGUOUS = new AntlrAssociationEnd(
 		new AssociationEndContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrAssociation.AMBIGUOUS
@@ -82,7 +80,6 @@ public class AntlrAssociationEnd
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrAssociationEnd NOT_FOUND = new AntlrAssociationEnd(
 		new AssociationEndContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrAssociation.NOT_FOUND
@@ -125,13 +122,12 @@ public class AntlrAssociationEnd
 
 	public AntlrAssociationEnd(
 		@Nonnull AssociationEndContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrAssociation owningAssociation
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.owningAssociation = Objects.requireNonNull(owningAssociation);
 	}
 

@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -45,12 +44,11 @@ public class AntlrServiceCriteria
 
 	public AntlrServiceCriteria(
 		@Nonnull ServiceCriteriaDeclarationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull String serviceCriteriaKeyword,
 		@Nonnull AntlrService service
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.serviceCriteriaKeyword = Objects.requireNonNull(serviceCriteriaKeyword);
 		this.service = Objects.requireNonNull(service);
 	}

@@ -16,11 +16,8 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public abstract class AntlrOrdinalElement
@@ -28,13 +25,9 @@ public abstract class AntlrOrdinalElement
 {
 	protected final int ordinal;
 
-	protected AntlrOrdinalElement(
-		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		int ordinal
-	)
+	protected AntlrOrdinalElement(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.ordinal = ordinal;
 	}
 

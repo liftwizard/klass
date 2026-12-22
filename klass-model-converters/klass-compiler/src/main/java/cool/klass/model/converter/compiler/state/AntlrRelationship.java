@@ -49,13 +49,9 @@ public class AntlrRelationship
 
 	private ImmutableList<StringLiteralContext> stringLiteralsOutsideAscii = Lists.immutable.empty();
 
-	public AntlrRelationship(
-		@Nonnull RelationshipContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		AntlrAssociation association
-	)
+	public AntlrRelationship(@Nonnull RelationshipContext elementContext, AntlrAssociation association)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.association = Objects.requireNonNull(association);
 	}
 

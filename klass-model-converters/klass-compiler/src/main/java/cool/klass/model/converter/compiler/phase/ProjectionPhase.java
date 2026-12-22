@@ -17,7 +17,6 @@
 package cool.klass.model.converter.compiler.phase;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -94,7 +93,6 @@ public class ProjectionPhase
 
 		var projectionPrimitiveMemberState = new AntlrProjectionDataTypeProperty(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			projectionParent.getNumChildren() + 1,
 			nameContext,
 			header,
@@ -126,7 +124,6 @@ public class ProjectionPhase
 
 		var projectionReferenceProperty = new AntlrProjectionReferenceProperty(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			projectionParent.getNumChildren() + 1,
 			nameContext,
 			referenceProperty.getType(),
@@ -170,7 +167,6 @@ public class ProjectionPhase
 
 		var projectionProjectionReference = new AntlrProjectionProjectionReference(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			projectionParent.getNumChildren() + 1,
 			nameContext,
 			referenceProperty.getType(),

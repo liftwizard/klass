@@ -46,15 +46,14 @@ public abstract class AntlrElement
 	@Nonnull
 	protected final Optional<CompilationUnit> compilationUnit;
 
-	protected AntlrElement(
-		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit
-	)
+	protected AntlrElement(@Nonnull ParserRuleContext elementContext)
 	{
 		this.elementContext = Objects.requireNonNull(elementContext);
-		this.compilationUnit = Objects.requireNonNull(compilationUnit);
+		this.compilationUnit = CompilationUnit.getByContext(elementContext);
 
-		compilationUnit.ifPresent((cu) -> AntlrElement.assertContextContains(cu.getParserContext(), elementContext));
+		this.compilationUnit.ifPresent((cu) ->
+			AntlrElement.assertContextContains(cu.getParserContext(), elementContext)
+		);
 	}
 
 	private static void assertContextContains(ParserRuleContext parentContext, ParserRuleContext childContext)

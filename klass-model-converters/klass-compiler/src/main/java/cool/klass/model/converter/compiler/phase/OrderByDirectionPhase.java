@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
@@ -41,11 +39,7 @@ public class OrderByDirectionPhase
 	{
 		super.enterOrderByDirection(ctx);
 
-		var orderByDirection = new AntlrOrderByDirection(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			OrderByDirectionPhase.getOrderByDirection(ctx)
-		);
+		var orderByDirection = new AntlrOrderByDirection(ctx, OrderByDirectionPhase.getOrderByDirection(ctx));
 
 		AntlrOrderByMemberReferencePath orderByMemberReferencePath = this.compilerState
 			.getCompilerWalk()

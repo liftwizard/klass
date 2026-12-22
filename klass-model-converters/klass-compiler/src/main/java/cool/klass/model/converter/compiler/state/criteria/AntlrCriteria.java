@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -38,13 +37,9 @@ public abstract class AntlrCriteria
 	@Nonnull
 	private final IAntlrElement criteriaOwner;
 
-	protected AntlrCriteria(
-		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull IAntlrElement criteriaOwner
-	)
+	protected AntlrCriteria(@Nonnull ParserRuleContext elementContext, @Nonnull IAntlrElement criteriaOwner)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.criteriaOwner = Objects.requireNonNull(criteriaOwner);
 	}
 

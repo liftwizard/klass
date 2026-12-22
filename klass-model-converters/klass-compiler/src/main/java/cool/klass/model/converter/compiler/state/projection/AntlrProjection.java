@@ -22,7 +22,6 @@ import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
@@ -42,7 +41,6 @@ public class AntlrProjection
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrProjection AMBIGUOUS = new AntlrProjection(
 		new ProjectionDeclarationContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrCompilationUnit.AMBIGUOUS,
@@ -61,7 +59,6 @@ public class AntlrProjection
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrProjection NOT_FOUND = new AntlrProjection(
 		new ProjectionDeclarationContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrCompilationUnit.NOT_FOUND,
@@ -87,7 +84,6 @@ public class AntlrProjection
 
 	public AntlrProjection(
 		@Nonnull ProjectionDeclarationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
@@ -95,7 +91,7 @@ public class AntlrProjection
 		String packageName
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext, classifier);
+		super(elementContext, ordinal, nameContext, classifier);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 		this.packageName = Objects.requireNonNull(packageName);
 	}

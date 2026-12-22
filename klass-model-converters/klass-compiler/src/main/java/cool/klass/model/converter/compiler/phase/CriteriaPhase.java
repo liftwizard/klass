@@ -18,12 +18,10 @@ package cool.klass.model.converter.compiler.phase;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
@@ -177,7 +175,7 @@ public class CriteriaPhase
 	public void enterCriteriaExpressionAnd(@Nonnull CriteriaExpressionAndContext ctx)
 	{
 		super.enterCriteriaExpressionAnd(ctx);
-		this.enterCriteriaElement((owner) -> new AntlrAndCriteria(ctx, this.getCompilationUnit(), owner), true);
+		this.enterCriteriaElement((owner) -> new AntlrAndCriteria(ctx, owner), true);
 	}
 
 	@Override
@@ -191,7 +189,7 @@ public class CriteriaPhase
 	public void enterCriteriaExpressionOr(@Nonnull CriteriaExpressionOrContext ctx)
 	{
 		super.enterCriteriaExpressionOr(ctx);
-		this.enterCriteriaElement((owner) -> new AntlrOrCriteria(ctx, this.getCompilationUnit(), owner), true);
+		this.enterCriteriaElement((owner) -> new AntlrOrCriteria(ctx, owner), true);
 	}
 
 	@Override
@@ -205,21 +203,21 @@ public class CriteriaPhase
 	public void enterCriteriaAll(@Nonnull CriteriaAllContext ctx)
 	{
 		super.enterCriteriaAll(ctx);
-		this.enterCriteriaElement((owner) -> new AllAntlrCriteria(ctx, this.getCompilationUnit(), owner), false);
+		this.enterCriteriaElement((owner) -> new AllAntlrCriteria(ctx, owner), false);
 	}
 
 	@Override
 	public void enterCriteriaNative(@Nonnull CriteriaNativeContext ctx)
 	{
 		super.enterCriteriaNative(ctx);
-		this.enterCriteriaElement((owner) -> new NativeAntlrCriteria(ctx, this.getCompilationUnit(), owner), false);
+		this.enterCriteriaElement((owner) -> new NativeAntlrCriteria(ctx, owner), false);
 	}
 
 	@Override
 	public void enterCriteriaEdgePoint(@Nonnull CriteriaEdgePointContext ctx)
 	{
 		super.enterCriteriaEdgePoint(ctx);
-		this.enterCriteriaElement((owner) -> new EdgePointAntlrCriteria(ctx, this.getCompilationUnit(), owner), true);
+		this.enterCriteriaElement((owner) -> new EdgePointAntlrCriteria(ctx, owner), true);
 	}
 
 	@Override
@@ -233,7 +231,7 @@ public class CriteriaPhase
 	public void enterCriteriaOperator(@Nonnull CriteriaOperatorContext ctx)
 	{
 		super.enterCriteriaOperator(ctx);
-		this.enterCriteriaElement((owner) -> new OperatorAntlrCriteria(ctx, this.getCompilationUnit(), owner), true);
+		this.enterCriteriaElement((owner) -> new OperatorAntlrCriteria(ctx, owner), true);
 	}
 
 	@Override
@@ -248,7 +246,7 @@ public class CriteriaPhase
 	{
 		super.enterEqualityOperator(ctx);
 		OperatorAntlrCriteria criteria = this.getOperatorCriteria();
-		criteria.enterOperator(new AntlrEqualityOperator(ctx, this.getCompilationUnit(), ctx.getText(), criteria));
+		criteria.enterOperator(new AntlrEqualityOperator(ctx, ctx.getText(), criteria));
 	}
 
 	@Override
@@ -256,7 +254,7 @@ public class CriteriaPhase
 	{
 		super.enterInequalityOperator(ctx);
 		OperatorAntlrCriteria criteria = this.getOperatorCriteria();
-		criteria.enterOperator(new AntlrInequalityOperator(ctx, this.getCompilationUnit(), ctx.getText(), criteria));
+		criteria.enterOperator(new AntlrInequalityOperator(ctx, ctx.getText(), criteria));
 	}
 
 	@Override
@@ -264,7 +262,7 @@ public class CriteriaPhase
 	{
 		super.enterInOperator(ctx);
 		OperatorAntlrCriteria criteria = this.getOperatorCriteria();
-		criteria.enterOperator(new AntlrInOperator(ctx, this.getCompilationUnit(), ctx.getText(), criteria));
+		criteria.enterOperator(new AntlrInOperator(ctx, ctx.getText(), criteria));
 	}
 
 	@Override
@@ -272,7 +270,7 @@ public class CriteriaPhase
 	{
 		super.enterStringOperator(ctx);
 		OperatorAntlrCriteria criteria = this.getOperatorCriteria();
-		criteria.enterOperator(new AntlrStringOperator(ctx, this.getCompilationUnit(), ctx.getText(), criteria));
+		criteria.enterOperator(new AntlrStringOperator(ctx, ctx.getText(), criteria));
 	}
 
 	@Override
@@ -283,7 +281,7 @@ public class CriteriaPhase
 		{
 			return;
 		}
-		var literalListValue = new AntlrLiteralListValue(ctx, this.getCompilationUnit(), this.getOwner());
+		var literalListValue = new AntlrLiteralListValue(ctx, this.getOwner());
 		this.enterExpressionValue(ctx, literalListValue);
 		this.compilerState.getCompilerWalk().enterExpressionValueOwner(literalListValue);
 	}
@@ -302,17 +300,15 @@ public class CriteriaPhase
 	public void enterIntegerLiteral(@Nonnull IntegerLiteralContext ctx)
 	{
 		super.enterIntegerLiteral(ctx);
-		this.enterLiteralValue(ctx, (cu, owner) ->
-			new AntlrIntegerLiteralValue(ctx, cu, Long.parseLong(ctx.getText()), owner)
-		);
+		this.enterLiteralValue(ctx, (owner) -> new AntlrIntegerLiteralValue(ctx, Long.parseLong(ctx.getText()), owner));
 	}
 
 	@Override
 	public void enterFloatingPointLiteral(@Nonnull FloatingPointLiteralContext ctx)
 	{
 		super.enterFloatingPointLiteral(ctx);
-		this.enterLiteralValue(ctx, (cu, owner) ->
-			new AntlrFloatingPointLiteralValue(ctx, cu, Double.parseDouble(ctx.getText()), owner)
+		this.enterLiteralValue(ctx, (owner) ->
+			new AntlrFloatingPointLiteralValue(ctx, Double.parseDouble(ctx.getText()), owner)
 		);
 	}
 
@@ -320,8 +316,8 @@ public class CriteriaPhase
 	public void enterBooleanLiteral(@Nonnull BooleanLiteralContext ctx)
 	{
 		super.enterBooleanLiteral(ctx);
-		this.enterLiteralValue(ctx, (cu, owner) ->
-			new AntlrBooleanLiteralValue(ctx, cu, Boolean.parseBoolean(ctx.getText()), owner)
+		this.enterLiteralValue(ctx, (owner) ->
+			new AntlrBooleanLiteralValue(ctx, Boolean.parseBoolean(ctx.getText()), owner)
 		);
 	}
 
@@ -329,7 +325,7 @@ public class CriteriaPhase
 	public void enterCharacterLiteral(@Nonnull CharacterLiteralContext ctx)
 	{
 		super.enterCharacterLiteral(ctx);
-		this.enterLiteralValue(ctx, (cu, owner) ->
+		this.enterLiteralValue(ctx, (owner) ->
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".enterCharacterLiteral() not implemented yet"
@@ -342,8 +338,8 @@ public class CriteriaPhase
 	{
 		super.enterStringLiteral(ctx);
 		String quotedText = ctx.getText();
-		this.enterLiteralValue(ctx, (cu, owner) ->
-			new AntlrStringLiteralValue(ctx, cu, quotedText.substring(1, quotedText.length() - 1), owner)
+		this.enterLiteralValue(ctx, (owner) ->
+			new AntlrStringLiteralValue(ctx, quotedText.substring(1, quotedText.length() - 1), owner)
 		);
 	}
 
@@ -351,21 +347,18 @@ public class CriteriaPhase
 	public void enterNullLiteral(@Nonnull NullLiteralContext ctx)
 	{
 		super.enterNullLiteral(ctx);
-		this.enterLiteralValue(ctx, (cu, owner) -> new AntlrNullLiteral(ctx, cu, owner));
+		this.enterLiteralValue(ctx, (owner) -> new AntlrNullLiteral(ctx, owner));
 	}
 
 	private void enterLiteralValue(
 		@Nonnull ParserRuleContext ctx,
-		@Nonnull BiFunction<Optional<CompilationUnit>, IAntlrElement, AbstractAntlrLiteralValue> literalValueFactory
+		@Nonnull Function<IAntlrElement, AbstractAntlrLiteralValue> literalValueFactory
 	)
 	{
 		if (this.isInExpressionValueOwner())
 		{
 			var literalContext = (ParserRuleContext) ctx.getParent();
-			this.enterExpressionValue(
-				literalContext,
-				literalValueFactory.apply(this.getCompilationUnit(), this.getOwner())
-			);
+			this.enterExpressionValue(literalContext, literalValueFactory.apply(this.getOwner()));
 		}
 	}
 
@@ -384,12 +377,7 @@ public class CriteriaPhase
 		}
 		this.enterExpressionValue(
 			ctx,
-			new AntlrUserLiteral(
-				ctx,
-				this.getCompilationUnit(),
-				this.getOwner(),
-				this.compilerState.getDomainModel().getUserClass()
-			)
+			new AntlrUserLiteral(ctx, this.getOwner(), this.compilerState.getDomainModel().getUserClass())
 		);
 	}
 
@@ -399,12 +387,7 @@ public class CriteriaPhase
 		super.enterParameterReference(ctx);
 		if (this.isInExpressionValueOwner())
 		{
-			var parameterReference = new AntlrParameterReference(
-				ctx,
-				this.getCompilationUnit(),
-				ctx.identifier().getText(),
-				this.getOwner()
-			);
+			var parameterReference = new AntlrParameterReference(ctx, ctx.identifier().getText(), this.getOwner());
 			Optional.ofNullable(this.compilerState.getCompilerWalk().getService()).ifPresent((service) ->
 				service.addParameterReference(parameterReference)
 			);
@@ -439,7 +422,6 @@ public class CriteriaPhase
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		var compilationUnit = Optional.of(compilerState.getCompilerWalk().getCurrentCompilationUnit());
 		var thisReference = (AntlrClass) compilerState.getCompilerWalk().getThisReference();
 		MutableList<AntlrAssociationEnd> associationEnds = Lists.mutable.empty();
 		AntlrDataTypeProperty<?> dataTypeProperty = CriteriaPhase.resolveMemberReference(
@@ -452,28 +434,22 @@ public class CriteriaPhase
 
 		var memberReferencePath = new AntlrThisMemberReferencePath(
 			ctx,
-			compilationUnit,
 			thisReference,
 			associationEnds.toImmutable(),
 			dataTypeProperty,
 			expressionValueOwner
 		);
-		CriteriaPhase.enterDataTypePropertyReference(
-			memberReferencePath,
-			ctx.dataTypePropertyReference(),
-			compilationUnit
-		);
+		CriteriaPhase.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
 		return memberReferencePath;
 	}
 
 	private static void enterDataTypePropertyReference(
 		@Nonnull AntlrMemberReferencePath memberReferencePath,
-		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit
+		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext
 	)
 	{
 		memberReferencePath.enterDataTypePropertyReference(
-			new AntlrDataTypePropertyReference(dataTypePropertyReferenceContext, compilationUnit, memberReferencePath)
+			new AntlrDataTypePropertyReference(dataTypePropertyReferenceContext, memberReferencePath)
 		);
 	}
 
@@ -487,7 +463,6 @@ public class CriteriaPhase
 			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
 			return new AntlrEnumerationLiteralValue(
 				ctx,
-				this.getCompilationUnit(),
 				enumeration,
 				enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
 				this.getOwner()
@@ -506,17 +481,12 @@ public class CriteriaPhase
 
 		var memberReferencePath = new AntlrTypeMemberReferencePath(
 			ctx,
-			this.getCompilationUnit(),
 			klass,
 			associationEnds.toImmutable(),
 			dataTypeProperty,
 			this.getOwner()
 		);
-		CriteriaPhase.enterDataTypePropertyReference(
-			memberReferencePath,
-			ctx.dataTypePropertyReference(),
-			this.getCompilationUnit()
-		);
+		CriteriaPhase.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
 		return memberReferencePath;
 	}
 
@@ -610,12 +580,6 @@ public class CriteriaPhase
 	private IAntlrElement getOwner()
 	{
 		return this.compilerState.getCompilerWalk().getExpressionValueOwner();
-	}
-
-	@Nonnull
-	private Optional<CompilationUnit> getCompilationUnit()
-	{
-		return Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit());
 	}
 
 	@Nonnull

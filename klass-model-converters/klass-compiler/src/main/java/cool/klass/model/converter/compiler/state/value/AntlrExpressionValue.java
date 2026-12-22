@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrType;
@@ -40,11 +39,10 @@ public abstract class AntlrExpressionValue
 
 	protected AntlrExpressionValue(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.expressionValueOwner = Objects.requireNonNull(expressionValueOwner);
 	}
 

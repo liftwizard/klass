@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
@@ -56,14 +55,13 @@ public class AntlrAggregation
 
 	public AntlrAggregation(
 		@Nonnull AggregationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty,
 		@Nonnull AggregateFunction function,
 		@Nonnull AntlrAssociationEnd associationEnd,
 		@Nonnull Optional<AntlrDataTypeProperty<?>> aggregatedProperty
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
 		this.function = Objects.requireNonNull(function);
 		this.associationEnd = Objects.requireNonNull(associationEnd);

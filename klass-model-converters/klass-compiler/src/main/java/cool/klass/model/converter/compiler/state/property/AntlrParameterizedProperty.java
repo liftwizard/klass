@@ -22,7 +22,6 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -43,7 +42,6 @@ public class AntlrParameterizedProperty
 {
 	public static final AntlrParameterizedProperty AMBIGUOUS = new AntlrParameterizedProperty(
 		new ParameterizedPropertyContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrClass.AMBIGUOUS
@@ -63,13 +61,12 @@ public class AntlrParameterizedProperty
 
 	public AntlrParameterizedProperty(
 		@Nonnull ParameterizedPropertyContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClass owningClass
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.owningClass = Objects.requireNonNull(owningClass);
 	}
 

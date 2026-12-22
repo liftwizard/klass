@@ -18,12 +18,10 @@ package cool.klass.model.converter.compiler.state.value;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -52,14 +50,13 @@ public abstract class AntlrMemberReferencePath
 
 	protected AntlrMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrClass klass,
 		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnds,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
 		this.klass = Objects.requireNonNull(klass);
 		this.associationEnds = Objects.requireNonNull(associationEnds);
 		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);

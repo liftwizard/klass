@@ -80,11 +80,6 @@ public class CompilerWalkState
 	private final AntlrDomainModel domainModel;
 
 	@Nullable
-	private CompilationUnit currentCompilationUnit;
-
-	private final MutableStack<CompilationUnit> outerCompilationUnits = Stacks.mutable.empty();
-
-	@Nullable
 	private AntlrCompilationUnit compilationUnit;
 
 	@Nullable
@@ -185,12 +180,6 @@ public class CompilerWalkState
 		{
 			throw new IllegalStateException("Expected 0 but was " + number);
 		}
-	}
-
-	@Nonnull
-	public CompilationUnit getCurrentCompilationUnit()
-	{
-		return Objects.requireNonNull(this.currentCompilationUnit);
 	}
 
 	@Nullable
@@ -351,45 +340,8 @@ public class CompilerWalkState
 		this.expressionValueOwners.pop();
 	}
 
-	public void enterCompilationUnit(CompilationUnit currentCompilationUnit)
-	{
-		this.currentCompilationUnit = currentCompilationUnit;
-
-		if (this.compilationUnit == null)
-		{
-			return;
-		}
-
-		if (this.compilationUnit.getElementContext() != this.currentCompilationUnit.getParserContext())
-		{
-			throw new AssertionError();
-		}
-	}
-
-	public void exitCompilationUnit()
-	{
-		this.currentCompilationUnit = null;
-		this.packageName = null;
-		this.packageNameContext = null;
-	}
-
-	public void enterInPlaceCompilationUnit(@Nonnull CompilationUnit inPlaceCompilationUnit)
-	{
-		this.outerCompilationUnits.push(this.currentCompilationUnit);
-		this.currentCompilationUnit = Objects.requireNonNull(inPlaceCompilationUnit);
-	}
-
-	public void exitInPlaceCompilationUnit()
-	{
-		this.currentCompilationUnit = this.outerCompilationUnits.pop();
-	}
-
 	public void assertEmpty()
 	{
-		if (this.outerCompilationUnits.notEmpty())
-		{
-			throw new AssertionError();
-		}
 		if (this.packageNameContext != null)
 		{
 			throw new AssertionError();
@@ -495,10 +447,6 @@ public class CompilerWalkState
 	public void assertEquals(@Nonnull CompilerWalkState other)
 	{
 		if (!Objects.equals(this.domainModel, other.domainModel))
-		{
-			throw new AssertionError();
-		}
-		if (this.currentCompilationUnit != other.currentCompilationUnit)
 		{
 			throw new AssertionError();
 		}
@@ -630,6 +578,8 @@ public class CompilerWalkState
 		public void exitCompilationUnit(CompilationUnitContext ctx)
 		{
 			CompilerWalkState.this.compilationUnit = null;
+			CompilerWalkState.this.packageName = null;
+			CompilerWalkState.this.packageNameContext = null;
 		}
 
 		@Override

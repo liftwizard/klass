@@ -23,7 +23,6 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -58,7 +57,6 @@ public class AntlrService
 {
 	public static final AntlrService AMBIGUOUS = new AntlrService(
 		new ServiceDeclarationContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		AntlrUrl.AMBIGUOUS,
 		AntlrVerb.AMBIGUOUS
 	);
@@ -97,12 +95,11 @@ public class AntlrService
 
 	public AntlrService(
 		@Nonnull ServiceDeclarationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrUrl url,
 		@Nonnull AntlrVerb verb
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.url = Objects.requireNonNull(url);
 		this.verb = Objects.requireNonNull(verb);
 	}

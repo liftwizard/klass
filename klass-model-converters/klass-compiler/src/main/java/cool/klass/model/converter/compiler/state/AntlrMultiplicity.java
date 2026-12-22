@@ -22,7 +22,6 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
 
@@ -38,13 +37,9 @@ public class AntlrMultiplicity
 	@Nullable
 	private final AntlrMultiplicityOwner multiplicityOwner;
 
-	public AntlrMultiplicity(
-		@Nonnull MultiplicityContext context,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull AntlrMultiplicityOwner multiplicityOwner
-	)
+	public AntlrMultiplicity(@Nonnull MultiplicityContext context, @Nonnull AntlrMultiplicityOwner multiplicityOwner)
 	{
-		super(context, compilationUnit);
+		super(context);
 		this.lowerBoundText = context.multiplicityBody().lowerBound.getText();
 		this.upperBoundText = context.multiplicityBody().upperBound.getText();
 

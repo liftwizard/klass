@@ -22,7 +22,6 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.AntlrOrdinalElement;
@@ -40,14 +39,12 @@ public class AntlrModifier
 {
 	public static final AntlrModifier AMBIGUOUS = new AntlrModifier(
 		new ClassifierModifierContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AntlrClassifier.AMBIGUOUS
 	);
 
 	public static final AntlrModifier NOT_FOUND = new AntlrModifier(
 		new ClassifierModifierContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AntlrClassifier.NOT_FOUND
 	);
@@ -67,12 +64,11 @@ public class AntlrModifier
 
 	public AntlrModifier(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull AntlrNamedElement surroundingElement
 	)
 	{
-		super(elementContext, compilationUnit, ordinal);
+		super(elementContext, ordinal);
 		this.surroundingElement = surroundingElement;
 	}
 

@@ -22,7 +22,6 @@ import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -32,7 +31,6 @@ public class AntlrEnumerationLiteral
 {
 	public static final AntlrEnumerationLiteral AMBIGUOUS = new AntlrEnumerationLiteral(
 		new EnumerationLiteralContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		Optional.empty(),
@@ -41,7 +39,6 @@ public class AntlrEnumerationLiteral
 
 	public static final AntlrEnumerationLiteral NOT_FOUND = new AntlrEnumerationLiteral(
 		new EnumerationLiteralContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
 		Optional.empty(),
@@ -58,14 +55,13 @@ public class AntlrEnumerationLiteral
 
 	public AntlrEnumerationLiteral(
 		@Nonnull EnumerationLiteralContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull Optional<String> prettyName,
 		@Nonnull AntlrEnumeration owningEnumeration
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.prettyName = prettyName;
 		this.owningEnumeration = Objects.requireNonNull(owningEnumeration);
 	}

@@ -16,47 +16,30 @@
 
 package cool.klass.model.converter.compiler;
 
-import java.util.IdentityHashMap;
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
 import org.eclipse.collections.api.collection.ImmutableCollection;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.MutableMap;
-import org.eclipse.collections.impl.map.mutable.MapAdapter;
 
 public class CompilerInputState
 {
 	@Nonnull
 	private final MutableList<CompilationUnit> compilationUnits;
 
-	private final MutableMap<ParserRuleContext, CompilationUnit> compilationUnitsByContext;
-
 	private final MutableList<CompilationUnit> inPlaceCompilationUnits = Lists.mutable.empty();
-
-	private final MutableMap<ParserRuleContext, CompilationUnit> inPlaceCompilationUnitsByContext = MapAdapter.adapt(
-		new IdentityHashMap<>()
-	);
 
 	public CompilerInputState(@Nonnull ImmutableCollection<CompilationUnit> compilationUnits)
 	{
 		this.compilationUnits = compilationUnits.toList();
-		this.compilationUnitsByContext = compilationUnits.groupByUniqueKey(
-			CompilationUnit::getParserContext,
-			MapAdapter.adapt(new IdentityHashMap<>())
-		);
 	}
 
 	private void addCompilationUnit(@Nonnull CompilationUnit compilationUnit)
 	{
 		this.compilationUnits.add(compilationUnit);
-		this.compilationUnitsByContext.put(compilationUnit.getParserContext(), compilationUnit);
 	}
 
 	public void runCompilerMacro(
@@ -78,7 +61,6 @@ public class CompilerInputState
 	)
 	{
 		this.inPlaceCompilationUnits.add(compilationUnit);
-		this.inPlaceCompilationUnitsByContext.put(compilationUnit.getParserContext(), compilationUnit);
 		var parseTreeWalker = new ParseTreeWalker();
 		for (ParseTreeListener listener : listeners)
 		{
@@ -94,15 +76,5 @@ public class CompilerInputState
 	public MutableList<CompilationUnit> getCompilationUnits()
 	{
 		return this.compilationUnits.asUnmodifiable();
-	}
-
-	public CompilationUnit getCompilationUnitByContext(ParserRuleContext ctx)
-	{
-		return this.compilationUnitsByContext.get(ctx);
-	}
-
-	public Optional<CompilationUnit> getInPlaceCompilationUnitByContext(ParserRuleContext ctx)
-	{
-		return Optional.ofNullable(this.inPlaceCompilationUnitsByContext.get(ctx));
 	}
 }

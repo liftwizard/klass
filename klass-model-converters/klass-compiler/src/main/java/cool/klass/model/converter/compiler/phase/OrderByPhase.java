@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
@@ -74,7 +72,6 @@ public class OrderByPhase
 			this.serviceOrderByDeclarationContext == null ? ctx : this.serviceOrderByDeclarationContext;
 		this.orderBy = new AntlrOrderBy(
 			orderByContext,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.compilerState.getCompilerWalk().getThisReference(),
 			this.compilerState.getCompilerWalk().getOrderByOwner()
 		);
@@ -115,7 +112,6 @@ public class OrderByPhase
 
 		return new AntlrOrderByMemberReferencePath(
 			orderByMemberReferencePathContext,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.orderBy,
 			this.orderBy.getNumProperties(),
 			thisMemberReferencePath
