@@ -155,7 +155,7 @@ public class OperatorAntlrCriteria
 
 	private void reportJoinInsideOr(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isJoin() || this.getSurroundingElement(AntlrOrCriteria.class).isEmpty())
+		if (!this.isJoin() || !this.isInsideOr())
 		{
 			return;
 		}
@@ -168,6 +168,11 @@ public class OperatorAntlrCriteria
 		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
 			relationship.reportUnsupported(compilerAnnotationHolder, "ERR_REL_CRT", this, problem)
 		);
+	}
+
+	private boolean isInsideOr()
+	{
+		return this.getSurroundingElement(AntlrOrCriteria.class).isPresent();
 	}
 
 	@Override
@@ -205,6 +210,20 @@ public class OperatorAntlrCriteria
 	public boolean isMissingJoin()
 	{
 		return !this.isJoin();
+	}
+
+	@Override
+	public boolean allowsForeignKeys()
+	{
+		// TODO: check time ranges against time instants
+		// TODO: Not sure if a literal should count. But the example is:
+		// this.key == Comment.blueprintKey
+		//         && Comment.replyToId == null
+		return (
+			this.sourceValue.allowsForeignKeys() &&
+			this.targetValue.allowsForeignKeys() &&
+			(!this.isJoin() || ("==".equals(this.operator.getOperatorText()) && !this.isInsideOr()))
+		);
 	}
 
 	@Override

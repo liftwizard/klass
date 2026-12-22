@@ -22,6 +22,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -125,6 +126,17 @@ public class AntlrTypeMemberReferencePath
 	{
 		AntlrType type = this.dataTypeProperty.getType();
 		return type.isError() ? Lists.immutable.empty() : Lists.immutable.with(type);
+	}
+
+	@Override
+	public boolean allowsForeignKeys()
+	{
+		AntlrAssociation association = this.getSurroundingElement(AntlrAssociation.class).get();
+		return (
+			this.associationEnds.isEmpty() &&
+			this.klass == association.getTargetEnd().getType() &&
+			!this.klass.isError()
+		);
 	}
 
 	@Override

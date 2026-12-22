@@ -128,6 +128,12 @@ public class EdgePointAntlrCriteria
 	}
 
 	@Override
+	public boolean allowsForeignKeys()
+	{
+		return this.memberExpressionValue.allowsForeignKeys();
+	}
+
+	@Override
 	public void addForeignKeys()
 	{
 		// An equalsEdgePoint criteria only filters rows, so it has no foreign keys to add

@@ -91,6 +91,12 @@ public abstract class AntlrBinaryCriteria
 	}
 
 	@Override
+	public final boolean allowsForeignKeys()
+	{
+		return this.left.allowsForeignKeys() && this.right.allowsForeignKeys();
+	}
+
+	@Override
 	public final void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName)
 	{
 		this.left.resolveServiceVariables(formalParametersByName);
