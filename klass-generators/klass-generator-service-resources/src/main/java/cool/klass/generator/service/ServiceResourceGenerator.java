@@ -221,6 +221,7 @@ public class ServiceResourceGenerator
 				+ objectMapperImports
 				+ "\n"
 				+ "import org.eclipse.collections.api.factory.Maps;\n"
+				+ "import org.eclipse.collections.api.factory.Sets;\n"
 				+ "import org.eclipse.collections.api.list.MutableList;\n"
 				+ "import org.eclipse.collections.api.map.MapIterable;\n"
 				+ "import org.eclipse.collections.impl.factory.Lists;\n"

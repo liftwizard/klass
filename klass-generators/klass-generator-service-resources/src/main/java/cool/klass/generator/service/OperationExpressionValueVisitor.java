@@ -178,7 +178,7 @@ public class OperationExpressionValueVisitor
 	{
 		if (type == PrimitiveType.STRING || type instanceof Enumeration)
 		{
-			return "UnifiedSet.newSetWith";
+			return "Sets.mutable.with";
 		}
 		if (type == PrimitiveType.INTEGER)
 		{

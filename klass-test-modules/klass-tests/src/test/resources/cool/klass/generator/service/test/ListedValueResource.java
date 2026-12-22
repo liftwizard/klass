@@ -26,6 +26,7 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 
 import org.eclipse.collections.api.factory.Maps;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.impl.factory.Lists;
@@ -86,7 +87,7 @@ public class ListedValueResource
     {
         // ListedValue
 
-        Operation queryOperation     = ListedValueFinder.name().in(UnifiedSet.newSetWith("first", "second"));
+        Operation queryOperation     = ListedValueFinder.name().in(Sets.mutable.with("first", "second"));
 
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection

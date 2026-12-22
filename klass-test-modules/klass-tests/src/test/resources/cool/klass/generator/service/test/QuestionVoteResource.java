@@ -34,6 +34,7 @@ import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
 
 import org.eclipse.collections.api.factory.Maps;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.impl.factory.Lists;
@@ -324,7 +325,7 @@ public class QuestionVoteResource
         // QuestionVote
 
         Operation queryOperation     = QuestionVoteFinder.questionId().eq(questionId)
-                .and(QuestionVoteFinder.direction().in(UnifiedSet.newSetWith("up", "down")));
+                .and(QuestionVoteFinder.direction().in(Sets.mutable.with("up", "down")));
 
         QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
         // Deep fetch using projection QuestionVoteProjection
