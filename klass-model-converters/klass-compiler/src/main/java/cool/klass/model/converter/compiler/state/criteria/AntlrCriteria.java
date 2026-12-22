@@ -68,6 +68,11 @@ public abstract class AntlrCriteria
 		return false;
 	}
 
+	public boolean allowsForeignKeys()
+	{
+		return false;
+	}
+
 	public void addForeignKeys()
 	{
 		throw new UnsupportedOperationException(

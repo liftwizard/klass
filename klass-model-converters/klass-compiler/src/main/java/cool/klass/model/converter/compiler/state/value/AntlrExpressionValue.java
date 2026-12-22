@@ -74,6 +74,11 @@ public abstract class AntlrExpressionValue
 		return Lists.immutable.with(this);
 	}
 
+	public boolean allowsForeignKeys()
+	{
+		return true;
+	}
+
 	public void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName)
 	{
 		// Intentionally blank

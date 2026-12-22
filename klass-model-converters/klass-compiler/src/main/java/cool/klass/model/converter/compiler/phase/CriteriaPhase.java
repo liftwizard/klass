@@ -27,7 +27,6 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
-import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.criteria.AllAntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrAndCriteria;
@@ -86,7 +85,6 @@ import cool.klass.model.meta.grammar.KlassParser.StringOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.antlr.v4.runtime.tree.ParseTreeWalker;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.MutableList;
@@ -106,18 +104,10 @@ public class CriteriaPhase
 	public void exitRelationship(@Nonnull RelationshipContext ctx)
 	{
 		AntlrAssociation association = this.compilerState.getCompilerWalk().getAssociation();
-		AntlrRelationship relationship = association.getRelationship();
-		if (association.getAssociationEnds().size() == 2 && !association.isManyToMany())
+		AntlrCriteria criteria = association.getRelationship().getCriteria();
+		if (association.getAssociationEnds().size() == 2 && !association.isManyToMany() && criteria.allowsForeignKeys())
 		{
-			var listener = new PossibleJoinCriteriaListener(
-				this.compilerState.getDomainModel(),
-				association.getTargetEnd().getType()
-			);
-			new ParseTreeWalker().walk(listener, ctx);
-			if (listener.hasForeignKeys())
-			{
-				relationship.getCriteria().addForeignKeys();
-			}
+			criteria.addForeignKeys();
 		}
 
 		super.exitRelationship(ctx);
