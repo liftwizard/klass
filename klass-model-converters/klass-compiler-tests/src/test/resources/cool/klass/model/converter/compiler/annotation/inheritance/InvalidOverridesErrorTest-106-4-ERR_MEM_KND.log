@@ -1,5 +1,5 @@
-════════════════════════════════════════ [35mERR_OVR_PPR[m ════════════════════════════════════════
-[31mError: Parameterized property 'SubClassWithChainedName.chainedName' has the same name as inherited data type property 'SuperClassWithChainedName.chainedName'.[m
+════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
+[31mError: Class 'SubClassWithChainedName' has members named 'chainedName' of different kinds: parameterized property 'SubClassWithChainedName.chainedName' and inherited data type property 'SuperClassWithChainedName.chainedName'.[m
 
 At (InvalidOverridesErrorTest.klass:106:5)
 
@@ -13,6 +13,7 @@ At (InvalidOverridesErrorTest.klass:106:5)
 [39m102║ [35mclass [39mSubClassWithChainedName
 [39m103║     [35mabstract
 [39m104║     [35mextends [39mSuperClassWithChainedName
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m105║ [36m{
 [39m106║     [39mchainedName[36m([39mkey[36m: [35mLong[36m[[34m1[36m..[34m1[36m][36m)[36m: [39mTarget[36m[[34m0[36m..[34m*[36m]
 [39m   ║ [31m    ^^^^^^^^^^^
