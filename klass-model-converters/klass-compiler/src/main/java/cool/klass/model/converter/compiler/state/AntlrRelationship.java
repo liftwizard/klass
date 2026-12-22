@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.LinkedHashMap;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -27,13 +26,7 @@ import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
-import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
-import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
-import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrRelationship
 	extends AntlrElement
@@ -42,12 +35,6 @@ public class AntlrRelationship
 	private final AntlrAssociation association;
 
 	private AntlrCriteria criteria;
-
-	private OrderedMap<CriteriaExpressionContext, String> unsupportedCriteria = OrderedMapAdapter.adapt(
-		new LinkedHashMap<>()
-	);
-
-	private ImmutableList<StringLiteralContext> stringLiteralsOutsideAscii = Lists.immutable.empty();
 
 	public AntlrRelationship(@Nonnull RelationshipContext elementContext, AntlrAssociation association)
 	{
@@ -70,19 +57,6 @@ public class AntlrRelationship
 			throw new IllegalStateException();
 		}
 		this.criteria = Objects.requireNonNull(criteria);
-	}
-
-	/**
-	 * Sets each criteria that this relationship cannot use, with the problem, as found by the phase that walks the criteria.
-	 */
-	public void setUnsupportedCriteria(@Nonnull OrderedMap<CriteriaExpressionContext, String> unsupportedCriteria)
-	{
-		this.unsupportedCriteria = Objects.requireNonNull(unsupportedCriteria);
-	}
-
-	public void setStringLiteralsOutsideAscii(@Nonnull ImmutableList<StringLiteralContext> stringLiteralsOutsideAscii)
-	{
-		this.stringLiteralsOutsideAscii = Objects.requireNonNull(stringLiteralsOutsideAscii);
 	}
 
 	public AntlrCriteria getCriteria()
@@ -113,43 +87,37 @@ public class AntlrRelationship
 	public void reportErrors(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportInferredRelationship(compilerAnnotationHolder);
-		this.reportUnsupportedCriteria(compilerAnnotationHolder);
-		this.reportStringLiteralsOutsideAscii(compilerAnnotationHolder);
+		this.reportMissingJoin(compilerAnnotationHolder);
 		this.criteria.reportErrors(compilerAnnotationHolder);
 	}
 
-	private void reportStringLiteralsOutsideAscii(CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportMissingJoin(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		for (StringLiteralContext stringLiteral : this.stringLiteralsOutsideAscii)
+		if (this.criteria.isMissingJoin())
 		{
-			String message =
-				"Relationship in association '%s' compares with string literal %s, but a string literal in a relationship can only hold ASCII characters.".formatted(
-					this.association.getName(),
-					stringLiteral.getText()
-				);
-			compilerAnnotationHolder.add("ERR_REL_STR", message, this.criteria, stringLiteral);
+			this.reportUnsupported(
+				compilerAnnotationHolder,
+				"ERR_REL_CRT",
+				this.criteria,
+				"needs a join between a property of 'this' and a property of '%s'".formatted(
+					this.association.getTargetEnd().getType().getName()
+				)
+			);
 		}
 	}
 
-	private void reportUnsupportedCriteria(CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		this.unsupportedCriteria.forEachKeyValue((offendingContext, problem) ->
-			this.reportUnsupportedCriteria(compilerAnnotationHolder, offendingContext, problem)
-		);
-	}
-
-	private void reportUnsupportedCriteria(
-		CompilerAnnotationHolder compilerAnnotationHolder,
-		CriteriaExpressionContext offendingContext,
-		String problem
+	public void reportUnsupported(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull IAntlrElement element,
+		@Nonnull String problem
 	)
 	{
-		compilerAnnotationHolder.add(
-			"ERR_REL_CRT",
-			"Relationship in association '%s' %s.".formatted(this.association.getName(), problem),
-			this.criteria,
-			offendingContext
-		);
+		if (!this.association.isManyToMany())
+		{
+			String message = "Relationship in association '%s' %s.".formatted(this.association.getName(), problem);
+			compilerAnnotationHolder.add(annotationCode, message, element);
+		}
 	}
 
 	private void reportInferredRelationship(CompilerAnnotationHolder compilerAnnotationHolder)

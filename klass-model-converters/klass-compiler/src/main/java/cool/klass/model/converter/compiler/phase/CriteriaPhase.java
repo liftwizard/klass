@@ -114,9 +114,6 @@ public class CriteriaPhase
 				association.getTargetEnd().getType()
 			);
 			new ParseTreeWalker().walk(listener, ctx);
-			relationship.setUnsupportedCriteria(listener.getUnsupportedCriteria());
-			relationship.setStringLiteralsOutsideAscii(listener.getStringLiteralsOutsideAscii());
-
 			if (listener.hasForeignKeys())
 			{
 				relationship.getCriteria().addForeignKeys();

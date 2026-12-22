@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -28,21 +27,12 @@ import cool.klass.model.meta.grammar.KlassBaseListener;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
-import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionOrContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.ExpressionValueContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
-import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
-import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
-import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class PossibleJoinCriteriaListener
 	extends KlassBaseListener
@@ -53,12 +43,7 @@ public class PossibleJoinCriteriaListener
 	@Nonnull
 	private final AntlrClass targetType;
 
-	private final MutableOrderedMap<CriteriaExpressionContext, String> unsupportedCriteria = OrderedMapAdapter.adapt(
-		new LinkedHashMap<>()
-	);
-
-	private final MutableList<StringLiteralContext> stringLiteralsOutsideAscii = Lists.mutable.empty();
-
+	private boolean allCriteriaSupported = true;
 	private boolean criteriaNativeUsed;
 	private boolean allEqualityOperators = true;
 	private boolean hasJoin;
@@ -73,19 +58,10 @@ public class PossibleJoinCriteriaListener
 		this.targetType = Objects.requireNonNull(targetType);
 	}
 
-	/**
-	 * Returns each criteria that a relationship cannot use, with the problem, for AntlrRelationship to report as a compiler error.
-	 */
-	@Nonnull
-	public OrderedMap<CriteriaExpressionContext, String> getUnsupportedCriteria()
-	{
-		return this.unsupportedCriteria.asUnmodifiable();
-	}
-
 	public boolean hasForeignKeys()
 	{
 		return (
-			this.unsupportedCriteria.isEmpty() &&
+			this.allCriteriaSupported &&
 			!this.criteriaNativeUsed &&
 			this.allEqualityOperators &&
 			this.hasJoin &&
@@ -105,7 +81,7 @@ public class PossibleJoinCriteriaListener
 	@Override
 	public void enterCriteriaAll(@Nonnull CriteriaAllContext ctx)
 	{
-		this.unsupportedCriteria.put(ctx, "cannot use 'all'");
+		this.allCriteriaSupported = false;
 	}
 
 	@Override
@@ -128,13 +104,7 @@ public class PossibleJoinCriteriaListener
 
 		if (this.orDepth > 0)
 		{
-			this.unsupportedCriteria.put(
-				ctx,
-				"compares '%s' with '%s' inside '||', which can only combine filters that compare a property with a literal or null".formatted(
-					source.getText(),
-					target.getText()
-				)
-			);
+			this.allCriteriaSupported = false;
 			return;
 		}
 
@@ -165,18 +135,6 @@ public class PossibleJoinCriteriaListener
 	}
 
 	@Override
-	public void exitRelationship(@Nonnull RelationshipContext ctx)
-	{
-		if (!this.hasJoin && this.unsupportedCriteria.isEmpty() && !this.criteriaNativeUsed)
-		{
-			this.unsupportedCriteria.put(
-				ctx.criteriaExpression(),
-				"needs a join between a property of 'this' and a property of '%s'".formatted(this.targetType.getName())
-			);
-		}
-	}
-
-	@Override
 	public void enterTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
 		super.enterTypeMemberReferencePath(ctx);
@@ -202,31 +160,6 @@ public class PossibleJoinCriteriaListener
 		else if (klass.isError())
 		{
 			this.allReferencesResolve = false;
-		}
-	}
-
-	/**
-	 * Returns each string literal that a relationship cannot use, for AntlrRelationship to report as a compiler error.
-	 */
-	@Nonnull
-	public ImmutableList<StringLiteralContext> getStringLiteralsOutsideAscii()
-	{
-		return this.stringLiteralsOutsideAscii.toImmutable();
-	}
-
-	@Override
-	public void enterStringLiteral(@Nonnull StringLiteralContext ctx)
-	{
-		super.enterStringLiteral(ctx);
-
-		if (
-			ctx
-				.getText()
-				.chars()
-				.anyMatch((character) -> character > 127)
-		)
-		{
-			this.stringLiteralsOutsideAscii.add(ctx);
 		}
 	}
 

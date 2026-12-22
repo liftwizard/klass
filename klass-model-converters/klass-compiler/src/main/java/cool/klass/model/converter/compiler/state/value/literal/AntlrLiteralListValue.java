@@ -84,6 +84,7 @@ public class AntlrLiteralListValue
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		this.literals.forEachWith(AntlrExpressionValue::reportErrors, compilerAnnotationHolder);
 		if (this.getPossibleTypes().isEmpty())
 		{
 			// TODO: Cover this with a test

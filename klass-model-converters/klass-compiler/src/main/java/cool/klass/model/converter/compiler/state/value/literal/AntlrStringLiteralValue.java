@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
@@ -49,6 +50,19 @@ public final class AntlrStringLiteralValue
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		String text = this.getElementContext().getText();
+		if (text.chars().allMatch((character) -> character <= 127))
+		{
+			return;
+		}
+
+		String problem =
+			"compares with string literal %s, but a string literal in a relationship can only hold ASCII characters".formatted(
+				text
+			);
+		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
+			relationship.reportUnsupported(compilerAnnotationHolder, "ERR_REL_STR", this, problem)
+		);
 	}
 
 	@Nonnull
