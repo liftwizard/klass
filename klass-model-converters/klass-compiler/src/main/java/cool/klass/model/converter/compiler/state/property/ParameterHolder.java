@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
-import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -32,7 +31,6 @@ import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public final class ParameterHolder
-	implements AntlrParameterOwner
 {
 	private final MutableList<AntlrParameter> parameters = Lists.mutable.empty();
 	private final MutableOrderedMap<String, AntlrParameter> parametersByName = OrderedMapAdapter.adapt(
@@ -42,13 +40,11 @@ public final class ParameterHolder
 		new LinkedHashMap<>()
 	);
 
-	@Override
 	public int getNumParameters()
 	{
 		return this.parameters.size();
 	}
 
-	@Override
 	public void enterParameterDeclaration(@Nonnull AntlrParameter parameter)
 	{
 		this.parameters.add(parameter);
@@ -62,7 +58,6 @@ public final class ParameterHolder
 		}
 	}
 
-	@Override
 	public AntlrParameter getParameterByContext(@Nonnull ParameterDeclarationContext ctx)
 	{
 		return this.parametersByContext.get(ctx);

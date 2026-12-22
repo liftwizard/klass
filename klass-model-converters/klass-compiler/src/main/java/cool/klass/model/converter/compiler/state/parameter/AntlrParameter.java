@@ -79,7 +79,7 @@ public class AntlrParameter
 	};
 
 	@Nonnull
-	private final IAntlrElement parameterOwner;
+	private final AntlrParameterOwner parameterOwner;
 
 	@Nonnull
 	private final AntlrType type;
@@ -100,7 +100,7 @@ public class AntlrParameter
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrType type,
-		@Nonnull IAntlrElement parameterOwner
+		@Nonnull AntlrParameterOwner parameterOwner
 	)
 	{
 		super(elementContext, ordinal, nameContext);

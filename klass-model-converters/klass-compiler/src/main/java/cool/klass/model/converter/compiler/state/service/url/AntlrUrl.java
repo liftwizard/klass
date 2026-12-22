@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
+import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.property.ParameterHolder;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
@@ -36,6 +37,7 @@ import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
 import cool.klass.model.meta.domain.service.ServiceImpl.ServiceBuilder;
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
+import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -47,6 +49,7 @@ import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrUrl
 	extends AntlrElement
+	implements AntlrParameterOwner
 {
 	public static final AntlrUrl AMBIGUOUS = new AntlrUrl(
 		new UrlDeclarationContext(AMBIGUOUS_PARENT, -1),
@@ -67,6 +70,8 @@ public class AntlrUrl
 	private final ParameterHolder urlParameters = new ParameterHolder();
 	private final ParameterHolder pathParameters = new ParameterHolder();
 	private final ParameterHolder queryParameters = new ParameterHolder();
+
+	private boolean inQueryParameterList;
 
 	private final MutableList<AntlrService> services = Lists.mutable.empty();
 	private final MutableOrderedMap<Verb, AntlrService> servicesByVerb = OrderedMapAdapter.adapt(new LinkedHashMap<>());
@@ -124,9 +129,10 @@ public class AntlrUrl
 		return this.urlPathSegments.size();
 	}
 
-	public int getNumQueryParameters()
+	@Override
+	public int getNextParameterOrdinal()
 	{
-		return this.queryParameters.getNumParameters();
+		return 1 + (this.inQueryParameterList ? this.queryParameters.getNumParameters() : this.getNumPathSegments());
 	}
 
 	public void enterUrlConstant(AntlrUrlConstant antlrUrlConstant)
@@ -134,17 +140,30 @@ public class AntlrUrl
 		this.urlPathSegments.add(antlrUrlConstant);
 	}
 
-	public void enterPathParameterDeclaration(@Nonnull AntlrParameter pathParameter)
+	public void enterQueryParameterList()
 	{
-		this.urlPathSegments.add(pathParameter);
-		this.urlParameters.enterParameterDeclaration(pathParameter);
-		this.pathParameters.enterParameterDeclaration(pathParameter);
+		this.inQueryParameterList = true;
 	}
 
-	public void enterQueryParameterDeclaration(@Nonnull AntlrParameter queryParameter)
+	@Override
+	public void enterParameterDeclaration(@Nonnull AntlrParameter parameter)
 	{
-		this.urlParameters.enterParameterDeclaration(queryParameter);
-		this.queryParameters.enterParameterDeclaration(queryParameter);
+		this.urlParameters.enterParameterDeclaration(parameter);
+		if (this.inQueryParameterList)
+		{
+			this.queryParameters.enterParameterDeclaration(parameter);
+		}
+		else
+		{
+			this.urlPathSegments.add(parameter);
+			this.pathParameters.enterParameterDeclaration(parameter);
+		}
+	}
+
+	@Override
+	public AntlrParameter getParameterByContext(@Nonnull ParameterDeclarationContext ctx)
+	{
+		return this.urlParameters.getParameterByContext(ctx);
 	}
 
 	public void exitServiceDeclaration(@Nonnull AntlrService antlrService)

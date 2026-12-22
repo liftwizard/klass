@@ -795,17 +795,20 @@ public class CompilerWalkState
 		public void enterUrlDeclaration(@Nonnull UrlDeclarationContext ctx)
 		{
 			CompilerWalkState.assertNull(CompilerWalkState.this.url);
+			CompilerWalkState.assertNull(CompilerWalkState.this.parameterOwner);
 			if (CompilerWalkState.this.serviceGroup == null)
 			{
 				return;
 			}
 			CompilerWalkState.this.url = CompilerWalkState.this.serviceGroup.getUrlByContext(ctx);
+			CompilerWalkState.this.parameterOwner = CompilerWalkState.this.url;
 		}
 
 		@Override
 		public void exitUrlDeclaration(@Nonnull UrlDeclarationContext ctx)
 		{
 			CompilerWalkState.this.url = null;
+			CompilerWalkState.this.parameterOwner = null;
 		}
 
 		@Override
