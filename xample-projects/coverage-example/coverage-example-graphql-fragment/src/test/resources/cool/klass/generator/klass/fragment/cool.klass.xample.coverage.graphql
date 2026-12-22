@@ -832,6 +832,32 @@ fragment InheritedPropertiesSecondSubclassFragment on InheritedPropertiesSecondS
 	secondRequiredString
 }
 
+fragment OrderByPathCategoryFragment on OrderByPathCategory
+{
+	key
+	rank
+}
+
+fragment OrderByPathSourceFragment on OrderByPathSource
+{
+	key
+	value
+	targets
+	{
+		...OrderByPathTargetFragment
+	}
+}
+
+fragment OrderByPathTargetFragment on OrderByPathTarget
+{
+	key
+	value
+	category
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

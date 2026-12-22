@@ -173,6 +173,8 @@ class CoverageExampleApplicationTest
 		this.propertiesRequiredDeleteFirst();
 		this.propertiesOptionalPutNowAndInfinity();
 		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists");
+		// TODO: The targets come back in key order, not in the order of their category's rank, descending.
+		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1");
 	}
 
 	/**

@@ -695,6 +695,28 @@ projection InheritedPropertiesSecondSubclassProjection on InheritedPropertiesSec
     secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
 }
 
+projection OrderByPathCategoryProjection on OrderByPathCategory
+{
+    key: "OrderByPathCategory key",
+    rank: "OrderByPathCategory rank",
+}
+
+projection OrderByPathSourceProjection on OrderByPathSource
+{
+    key: "OrderByPathSource key",
+    value: "OrderByPathSource value",
+    targets: OrderByPathTargetProjection,
+}
+
+projection OrderByPathTargetProjection on OrderByPathTarget
+{
+    key: "OrderByPathTarget key",
+    value: "OrderByPathTarget value",
+    category: {
+        key: "OrderByPathCategory key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
