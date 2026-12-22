@@ -201,24 +201,22 @@ public class CompilerAnnotationHolder
 			.with(locatedElement)
 			.newWithAll(offendingElements)
 			.newWithAll(relatedElements)
-			.collect(CompilerAnnotationHolder::getRootCompilationUnit)
+			.collect(IAntlrElement::getRootCompilationUnit)
 			.distinct();
 		MutableList<Snippet> snippets = Lists.mutable.empty();
 		for (CompilationUnit rootCompilationUnit : rootCompilationUnits)
 		{
 			ListIterable<? extends IAntlrElement> offending = offendingElements.select(
-				(element) -> CompilerAnnotationHolder.getRootCompilationUnit(element) == rootCompilationUnit
+				(element) -> element.getRootCompilationUnit() == rootCompilationUnit
 			);
 			ListIterable<? extends IAntlrElement> related = relatedElements.select(
-				(element) -> CompilerAnnotationHolder.getRootCompilationUnit(element) == rootCompilationUnit
+				(element) -> element.getRootCompilationUnit() == rootCompilationUnit
 			);
 			ImmutableList<IAntlrElement> elements = Lists.immutable
 				.<IAntlrElement>withAll(offending)
 				.newWithAll(related);
 			IAntlrElement located =
-				CompilerAnnotationHolder.getRootCompilationUnit(locatedElement) == rootCompilationUnit ?
-					locatedElement :
-					elements.getFirst();
+				locatedElement.getRootCompilationUnit() == rootCompilationUnit ? locatedElement : elements.getFirst();
 			var snippetSource = new SnippetSource(
 				rootCompilationUnit,
 				located.getCompilationUnit().orElseThrow(),
@@ -321,17 +319,6 @@ public class CompilerAnnotationHolder
 			compilationUnit,
 			Lists.immutable.with(compilationUnit)
 		);
-	}
-
-	/**
-	 * {@return the compilation unit the element is drawn in, which for an in-place macro's element is the one it is grafted into}
-	 */
-	@Nonnull
-	private static CompilationUnit getRootCompilationUnit(@Nonnull IAntlrElement element)
-	{
-		return IAntlrElement.getCompilationUnits(element.getSurroundingElements().newWith(element))
-			.reject(CompilationUnit::isGrafted)
-			.getOnly();
 	}
 
 	public ImmutableList<CompilerAnnotation> getCompilerAnnotations()
