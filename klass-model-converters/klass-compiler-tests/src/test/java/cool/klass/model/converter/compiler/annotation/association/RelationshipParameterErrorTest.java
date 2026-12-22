@@ -17,20 +17,8 @@
 package cool.klass.model.converter.compiler.annotation.association;
 
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
-import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class RelationshipParameterErrorTest
 	extends AbstractKlassCompilerErrorTestCase
 {
-	// TODO: Report a compiler error for a relationship that refers to a parameter
-	@Test
-	@Override
-	public void smokeTest()
-	{
-		assertThatThrownBy(super::smokeTest)
-			.isInstanceOf(NullPointerException.class)
-			.hasMessageContaining("\"this.antlrParameter\" is null");
-	}
 }
