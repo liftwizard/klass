@@ -23,6 +23,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.AntlrUtils;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -542,18 +543,21 @@ public abstract class AntlrClassifier
 			this.getName(),
 			descriptions.size() == 1 ? "it" : "them"
 		);
-		ImmutableList<IAntlrElement> offendingElements = Lists.immutable
-			.<IAntlrElement>withAll(
-				this.getOffendingSuperClassifierReferences().select((each) ->
-					ambiguous.anySatisfy((inherited) ->
-						inherited.contains(
-							each.getClassifier().getDataTypePropertyByName(inherited.getFirst().getName())
-						)
-					)
+		ImmutableList<IAntlrElement> relatedElements = Lists.immutable.<IAntlrElement>withAll(
+			this.getSuperClassifierReferences().select((each) ->
+				ambiguous.anySatisfy((inherited) ->
+					inherited.contains(each.getClassifier().getDataTypePropertyByName(inherited.getFirst().getName()))
 				)
 			)
-			.newWithAll(ambiguous.flatCollect((inherited) -> inherited));
-		compilerAnnotationHolder.add("ERR_OVR_AMB", message, offendingElements);
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OVR_AMB",
+			message,
+			relatedElements.getFirst(),
+			ambiguous.flatCollect((inherited) -> inherited),
+			relatedElements,
+			AnnotationSeverity.ERROR
+		);
 	}
 
 	private ImmutableList<String> getMixedMemberNames()
@@ -625,18 +629,18 @@ public abstract class AntlrClassifier
 				descriptions.getLast()
 			);
 			ImmutableList<AntlrClassifier> inheritedOwners = inherited.collect(AntlrProperty::getOwningClassifier);
+			ImmutableList<IAntlrElement> parentReferences = Lists.immutable.withAll(
+				this.getSuperClassifierReferences().select((each) ->
+					each.getClassifier().getHierarchy().anySatisfy(inheritedOwners::contains)
+				)
+			);
 			compilerAnnotationHolder.add(
 				"ERR_MEM_KND",
 				message,
-				Lists.immutable
-					.<IAntlrElement>withAll(declared)
-					.newWithAll(
-						this.getOffendingSuperClassifierReferences().select((each) ->
-							each.getClassifier().getHierarchy().anySatisfy(inheritedOwners::contains)
-						)
-					)
-					.newWithAll(inherited),
-				members.flatCollect(AntlrProperty::getOwnerReferences)
+				declared.isEmpty() ? parentReferences.getFirst() : declared.getFirst(),
+				members,
+				parentReferences.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences)),
+				AnnotationSeverity.ERROR
 			);
 		}
 	}
@@ -644,7 +648,7 @@ public abstract class AntlrClassifier
 	/**
 	 * Returns the superclass and the interfaces that this classifier names in its header, each with its reference there.
 	 */
-	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getOffendingSuperClassifierReferences()
+	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getSuperClassifierReferences()
 	{
 		return Lists.immutable.withAll(this.interfaceReferences);
 	}

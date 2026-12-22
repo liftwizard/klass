@@ -17,7 +17,7 @@ At (CriteriaTypeMismatchErrorTest.klass:142:16)
 [39m140║ [35mclass [39mSuperClassWithUnrelatedInterfaces
 [39m141║     [35mabstract
 [39m142║     [35mimplements [39mFirstUnrelatedInterface[36m, [39mSecondUnrelatedInterface
-[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m               [38;5;8m-----------------------[31m  [38;5;8m------------------------[31m
 [39m143║ [36m{
 [39m145║ [36m}
 [m

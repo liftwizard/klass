@@ -672,10 +672,10 @@ public class AntlrClass
 	}
 
 	@Override
-	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getOffendingSuperClassifierReferences()
+	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getSuperClassifierReferences()
 	{
 		ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> interfaceReferences =
-			super.getOffendingSuperClassifierReferences();
+			super.getSuperClassifierReferences();
 		if (this.superClassReference == null)
 		{
 			return interfaceReferences;

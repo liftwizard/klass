@@ -24,7 +24,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -35,6 +34,7 @@ import org.eclipse.collections.api.list.MutableList;
  */
 record Snippet(
 	@Nonnull SnippetSource snippetSource,
+	@Nonnull ParserRuleContext locatedContext,
 	@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
 	@Nonnull ImmutableList<ParserRuleContext> relatedContexts,
 	@Nonnull ImmutableList<IAntlrElement> sourceContexts
@@ -43,6 +43,7 @@ record Snippet(
 	Snippet
 	{
 		Objects.requireNonNull(snippetSource);
+		Objects.requireNonNull(locatedContext);
 		Objects.requireNonNull(offendingContexts);
 		Objects.requireNonNull(relatedContexts);
 		sourceContexts = Objects.requireNonNull(sourceContexts).select(IAntlrElement::isContext);
@@ -69,6 +70,7 @@ record Snippet(
 			.map((macroElement) ->
 				new Snippet(
 					new SnippetSource(macroElement.getCompilationUnit().get()),
+					macroElement.getElementContext(),
 					Lists.immutable.with(macroElement.getElementContext()),
 					Lists.immutable.empty(),
 					macroElement.getSurroundingElements()
@@ -84,17 +86,12 @@ record Snippet(
 
 	int getLine()
 	{
-		return this.getOffendingToken().getLine();
+		return this.locatedContext.getStart().getLine();
 	}
 
 	int getCharPositionInLine()
 	{
-		return this.getOffendingToken().getCharPositionInLine();
-	}
-
-	private Token getOffendingToken()
-	{
-		return this.offendingContexts.newWithAll(this.relatedContexts).getFirst().getStart();
+		return this.locatedContext.getStart().getCharPositionInLine();
 	}
 
 	/**
