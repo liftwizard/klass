@@ -1,0 +1,23 @@
+════════════════════════════════════════ [35mERR_OVR_END[m ════════════════════════════════════════
+[31mError: Association end 'SubClassWithFourKinds.fourKinds' has the same name as inherited data type property 'SuperClassWithFourKinds.fourKinds'.[m
+
+At (InvalidOverridesErrorTest.klass:293:5)
+
+[39m  1║ [35mpackage [39mexample
+[39m266║ [35mclass [39mSuperClassWithFourKinds
+[39m267║     [35mabstract
+[39m268║ [36m{
+[39m270║     [39mfourKinds[36m: [35mString[36m;
+[39m   ║ [31m    ^^^^^^^^^
+[39m271║ [36m}
+[39m290║ [35massociation [39mSubClassWithFourKindsHasTarget
+[39m291║ [36m{
+[39m293║     [39mfourKinds[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m    ^^^^^^^^^
+[39m296║ [36m}
+[m
+[36mLocation:  [mInvalidOverridesErrorTest.klass:293:5[m
+[36mFile:      [mInvalidOverridesErrorTest.klass[m
+[36mLine:      [m293[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
