@@ -185,7 +185,15 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		this.add(annotationCode, message, offendingElements.getFirst(), offendingElements, relatedElements, severity);
+		this.add(
+			annotationCode,
+			message,
+			offendingElements.getFirst(),
+			offendingElements,
+			relatedElements,
+			Lists.immutable.empty(),
+			severity
+		);
 	}
 
 	public void add(
@@ -194,6 +202,47 @@ public class CompilerAnnotationHolder
 		@Nonnull IAntlrElement locatedElement,
 		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
 		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
+		@Nonnull AnnotationSeverity severity
+	)
+	{
+		this.add(
+			annotationCode,
+			message,
+			locatedElement,
+			offendingElements,
+			relatedElements,
+			Lists.immutable.empty(),
+			severity
+		);
+	}
+
+	public void add(
+		@Nonnull String annotationCode,
+		@Nonnull String message,
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
+		@Nonnull ListIterable<? extends IAntlrElement> contextElements,
+		@Nonnull AnnotationSeverity severity
+	)
+	{
+		this.add(
+			annotationCode,
+			message,
+			offendingElements.getFirst(),
+			offendingElements,
+			relatedElements,
+			contextElements,
+			severity
+		);
+	}
+
+	public void add(
+		@Nonnull String annotationCode,
+		@Nonnull String message,
+		@Nonnull IAntlrElement locatedElement,
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
+		@Nonnull ListIterable<? extends IAntlrElement> contextElements,
 		@Nonnull AnnotationSeverity severity
 	)
 	{
@@ -228,7 +277,12 @@ public class CompilerAnnotationHolder
 					CompilerAnnotationHolder.getUnderlinedContext(located),
 					offending.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
 					related.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
-					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
+					elements
+						.newWithAll(
+							contextElements.select((element) -> element.getRootCompilationUnit() == rootCompilationUnit)
+						)
+						.flatCollect(IAntlrElement::getSurroundingElements)
+						.distinct()
 				)
 			);
 		}

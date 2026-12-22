@@ -63,6 +63,7 @@ import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
 
@@ -780,6 +781,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	private void reportInvalidForeignKeyProperties(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportForeignKeyMatchingDifferentKeys(compilerAnnotationHolder);
+		this.reportForeignKeySharedByExclusiveRequiredEnds(compilerAnnotationHolder);
 		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
 			this.reportInvalidForeignKeyProperties(compilerAnnotationHolder, associationEnd)
 		);
@@ -956,6 +958,60 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 						.keysView()
 						.flatCollect((associationEnd) -> associationEnd.getKeyReferences(this))
 				)
+		);
+	}
+
+	private void reportForeignKeySharedByExclusiveRequiredEnds(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder
+	)
+	{
+		ImmutableSet<AntlrDataTypeProperty<?>> keys = this.keysMatchingThisForeignKey
+			.valuesView()
+			.<AntlrDataTypeProperty<?>>flatCollect((keysOfEnd) -> keysOfEnd)
+			.toImmutableSet();
+		// TODO: Report compound foreign keys too, which identify an object only when all their properties are shared.
+		ImmutableList<AntlrAssociationEnd> requiredEnds = this.keysMatchingThisForeignKey
+			.keysView()
+			.select((end) -> end.isToOneRequired() && end.getForeignKeys().keysView().size() == 1)
+			.toImmutableList();
+		ImmutableList<AntlrAssociationEnd> exclusiveEnds = requiredEnds.select((end) ->
+			requiredEnds.anySatisfyWith(AntlrAssociationEnd::isExclusiveWith, end)
+		);
+		// A foreign key that matches different keys is reported as ERR_FOR_KEY.
+		if (keys.size() > 1 || exclusiveEnds.isEmpty())
+		{
+			return;
+		}
+
+		AntlrDataTypeProperty<?> key = keys.getOnly();
+		ImmutableList<String> endNames = exclusiveEnds.collect((end) ->
+			"'%s.%s'".formatted(end.getOwningClassifier().getName(), end.getName())
+		);
+		ImmutableList<AntlrClass> types = exclusiveEnds.collect(AntlrAssociationEnd::getType).distinct();
+		ImmutableList<String> typeNames = types.collect((type) -> "'%s'".formatted(type.getName()));
+		String message = String.format(
+			"Foreign key '%s.%s' cannot be shared by required association ends %s and %s. Each value matches the inherited key '%s.%s' of a single object, which cannot belong to classes %s and %s at the same time.",
+			this.owningClassifier.getName(),
+			this.getName(),
+			endNames.take(endNames.size() - 1).makeString(),
+			endNames.getLast(),
+			key.getOwningClassifier().getName(),
+			key.getName(),
+			typeNames.take(typeNames.size() - 1).makeString(),
+			typeNames.getLast()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_FOR_REQ",
+			message,
+			exclusiveEnds.flatCollectWith(AntlrAssociationEnd::getKeyReferences, this),
+			Lists.mutable
+				.<IAntlrElement>with(this, key)
+				.withAll(types.flatCollectWith(AntlrClass::getSuperClassifierReferencesTo, key.getOwningClassifier()))
+				.withAll(exclusiveEnds.collect((end) -> end.getOwningAssociation().getSourceEnd().classReference))
+				.withAll(exclusiveEnds.flatCollectWith(AntlrAssociationEnd::getForeignKeyReferences, this))
+				.distinct(),
+			exclusiveEnds.flatCollect((end) -> end.getOwningAssociation().getAssociationEnds()),
+			AnnotationSeverity.ERROR
 		);
 	}
 

@@ -49,6 +49,11 @@ class SecondSubTarget
 {
 }
 
+class ThirdSubTarget
+    extends SuperTarget
+{
+}
+
 // Every FirstSubTarget is a SuperTarget, so one value satisfies both required ends.
 class SuperAndSubSource
 {
@@ -116,6 +121,82 @@ association RequiredAndOptionalSiblingsSourceHasSecondSubTargetOK
     secondSubTarget                                    : SecondSubTarget[0..1];
 
     relationship this.targetId == SecondSubTarget.id && SecondSubTarget.status == "active"
+}
+
+// No source has both ends, because each end belongs to a different subclass.
+class SiblingSource
+    abstract
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+class FirstSubSource
+    extends SiblingSource
+{
+}
+
+class SecondSubSource
+    extends SiblingSource
+{
+}
+
+association FirstSubSourceHasFirstSubTargetOK
+{
+    firstSubSources: FirstSubSource[0..*];
+    firstSubTarget : FirstSubTarget[1..1];
+
+    relationship this.targetId == FirstSubTarget.id
+}
+
+association SecondSubSourceHasSecondSubTargetOK
+{
+    secondSubSources: SecondSubSource[0..*];
+    secondSubTarget : SecondSubTarget[1..1];
+
+    relationship this.targetId == SecondSubTarget.id
+}
+
+class CompoundSuperTarget
+    abstract
+{
+    groupId : Long key;
+    memberId: Long key;
+}
+
+class FirstCompoundSubTarget
+    extends CompoundSuperTarget
+{
+}
+
+class SecondCompoundSubTarget
+    extends CompoundSuperTarget
+{
+}
+
+// The targets share a group but are different members of it.
+class SharedGroupSource
+{
+    id            : Long key;
+    groupId       : Long private;
+    firstMemberId : Long private;
+    secondMemberId: Long private;
+}
+
+association SharedGroupSourceHasFirstCompoundSubTargetOK
+{
+    sharedGroupSourcesOfFirstSubTarget: SharedGroupSource[0..*];
+    firstSubTarget                    : FirstCompoundSubTarget[1..1];
+
+    relationship this.groupId == FirstCompoundSubTarget.groupId && this.firstMemberId == FirstCompoundSubTarget.memberId
+}
+
+association SharedGroupSourceHasSecondCompoundSubTargetOK
+{
+    sharedGroupSourcesOfSecondSubTarget: SharedGroupSource[0..*];
+    secondSubTarget                    : SecondCompoundSubTarget[1..1];
+
+    relationship this.groupId == SecondCompoundSubTarget.groupId && this.secondMemberId == SecondCompoundSubTarget.memberId
 }
 
 class FirstTarget
@@ -236,7 +317,6 @@ association VersionedSourceVersionHasUser
     relationship this.versionedSourceId == User.userId
 }
 
-// TODO: Report a foreign key whose required association ends are typed as classes that share no concrete class with a compiler error
 class RequiredSiblingsSource
 {
     id      : Long key;
@@ -265,4 +345,72 @@ association RequiredSiblingsSourceHasSuperTarget
     superTarget                         : SuperTarget[1..1];
 
     relationship this.targetId == SuperTarget.id
+}
+
+class ThreeRequiredSiblingsSource
+{
+    id      : Long key;
+    targetId: Long private;
+}
+
+association ThreeRequiredSiblingsSourceHasFirstSubTarget
+{
+    threeRequiredSiblingsSourcesOfFirstSubTarget: ThreeRequiredSiblingsSource[0..*];
+    firstSubTarget                              : FirstSubTarget[1..1];
+
+    relationship this.targetId == FirstSubTarget.id
+}
+
+association ThreeRequiredSiblingsSourceHasSecondSubTarget
+{
+    threeRequiredSiblingsSourcesOfSecondSubTarget: ThreeRequiredSiblingsSource[0..*];
+    secondSubTarget                              : SecondSubTarget[1..1];
+
+    relationship this.targetId == SecondSubTarget.id
+}
+
+association ThreeRequiredSiblingsSourceHasThirdSubTarget
+{
+    threeRequiredSiblingsSourcesOfThirdSubTarget: ThreeRequiredSiblingsSource[0..*];
+    thirdSubTarget                              : ThirdSubTarget[1..1];
+
+    relationship this.targetId == ThirdSubTarget.id
+}
+
+interface Identified
+{
+    id: Long key;
+}
+
+class FirstIdentifiedTarget
+    implements Identified
+{
+}
+
+class SecondIdentifiedTarget
+    implements Identified
+{
+}
+
+// TODO: Report a foreign key that matches a key inherited from one interface by unrelated classes as ERR_FOR_KEY
+class IdentifiedTargetsSource
+{
+    sourceId: Long key;
+    targetId: Long private;
+}
+
+association IdentifiedTargetsSourceHasFirstIdentifiedTarget
+{
+    identifiedTargetsSourcesOfFirstTarget: IdentifiedTargetsSource[0..*];
+    firstTarget                          : FirstIdentifiedTarget[1..1];
+
+    relationship this.targetId == FirstIdentifiedTarget.id
+}
+
+association IdentifiedTargetsSourceHasSecondIdentifiedTarget
+{
+    identifiedTargetsSourcesOfSecondTarget: IdentifiedTargetsSource[0..*];
+    secondTarget                          : SecondIdentifiedTarget[1..1];
+
+    relationship this.targetId == SecondIdentifiedTarget.id
 }

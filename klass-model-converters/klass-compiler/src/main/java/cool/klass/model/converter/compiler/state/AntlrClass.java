@@ -706,6 +706,16 @@ public class AntlrClass
 		return superClass.isSubClassOf(klass);
 	}
 
+	public boolean canShareObjectsWith(@Nonnull AntlrClass other)
+	{
+		return this.getHierarchy().contains(other) || other.getHierarchy().contains(this);
+	}
+
+	public boolean hasCommonSuperClassWith(@Nonnull AntlrClass other)
+	{
+		return this.getHierarchy().selectInstancesOf(AntlrClass.class).anySatisfy(other.getHierarchy()::contains);
+	}
+
 	@Override
 	public Optional<AntlrClass> getSuperClass()
 	{

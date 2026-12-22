@@ -428,6 +428,15 @@ public class AntlrAssociationEnd
 		return this.keyReferences.get(foreignKeyProperty);
 	}
 
+	public boolean isExclusiveWith(@Nonnull AntlrAssociationEnd other)
+	{
+		return (
+			this.owningClass.canShareObjectsWith(other.owningClass) &&
+			!this.getType().canShareObjectsWith(other.getType()) &&
+			this.getType().hasCommonSuperClassWith(other.getType())
+		);
+	}
+
 	@Override
 	protected String getKindName()
 	{
