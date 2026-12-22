@@ -136,11 +136,7 @@ public class AntlrProjectionParameterizedProperty
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		String message = String.format(
-			"Projection includes parameterized property '%s'. Projections with parameterized properties are not supported yet.",
-			this.getName()
-		);
-		compilerAnnotationHolder.add("ERR_PRJ_PPR", message, this, this.getNameContext());
+		this.reportParameterizedProperty(compilerAnnotationHolder);
 	}
 
 	@Nonnull

@@ -54,6 +54,20 @@ public interface AntlrProjectionChild
 		compilerAnnotationHolder.add("ERR_PRJ_QNF", message, this, classifierReferenceContext);
 	}
 
+	default boolean isParameterizedProperty()
+	{
+		return this.getDeclaringClassifier().hasParameterizedProperty(this.getName());
+	}
+
+	default void reportParameterizedProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format(
+			"Projection includes parameterized property '%s'. Projections with parameterized properties are not supported yet.",
+			this.getName()
+		);
+		compilerAnnotationHolder.add("ERR_PRJ_PPR", message, this, this.getNameContext());
+	}
+
 	default void reportRedundantClassifierQualifier(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nullable ClassifierReferenceContext classifierReferenceContext,

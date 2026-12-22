@@ -222,6 +222,13 @@ public abstract class AntlrClassifier
 			);
 	}
 
+	public boolean hasParameterizedProperty(@Nonnull String name)
+	{
+		return this.getHierarchy()
+			.flatCollectWith(AntlrClassifier::getDeclaredPropertiesNamed, name)
+			.anySatisfy(AntlrParameterizedProperty.class::isInstance);
+	}
+
 	public AntlrModifier getModifierByName(String name)
 	{
 		return this.getHierarchy()

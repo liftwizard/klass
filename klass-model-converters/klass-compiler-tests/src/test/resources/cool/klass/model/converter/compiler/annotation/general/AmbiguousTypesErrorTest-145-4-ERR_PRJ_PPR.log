@@ -1,5 +1,5 @@
-════════════════════════════════════════ [35mERR_PRJ_DTP[m ════════════════════════════════════════
-[31mError: Cannot find member 'GoodClass.goodParameterizedProperty2'.[m
+════════════════════════════════════════ [35mERR_PRJ_PPR[m ════════════════════════════════════════
+[31mError: Projection includes parameterized property 'goodParameterizedProperty2'. Projections with parameterized properties are not supported yet.[m
 
 At (AmbiguousTypesErrorTest.klass:145:5)
 
