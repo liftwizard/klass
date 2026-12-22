@@ -49,6 +49,7 @@ import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
+import org.eclipse.collections.impl.utility.Iterate;
 import org.eclipse.collections.impl.utility.LazyIterate;
 
 public abstract class AntlrClassifier
@@ -492,19 +493,26 @@ public abstract class AntlrClassifier
 		if (!this.inheritsFromCycle)
 		{
 			this.reportRedundantInterface(compilerAnnotationHolder);
-			this.reportAmbiguousInheritedProperties(compilerAnnotationHolder);
+			MutableListMultimap<String, AntlrProperty> inheritedNameConflicts = this.getInheritedNameConflicts();
+			this.reportAmbiguousInheritedProperties(compilerAnnotationHolder, inheritedNameConflicts);
+			this.reportInheritedNameConflicts(compilerAnnotationHolder, inheritedNameConflicts);
 			this.reportForwardReference(compilerAnnotationHolder);
 		}
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
 		this.reportRedundantTemporalModifiers(compilerAnnotationHolder);
 	}
 
-	private void reportAmbiguousInheritedProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportAmbiguousInheritedProperties(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull MutableListMultimap<String, AntlrProperty> inheritedNameConflicts
+	)
 	{
 		// Each element lists the unrelated declarations of one name.
 		ImmutableList<ImmutableList<AntlrDataTypeProperty<?>>> ambiguous = this.getAllDataTypeProperties()
 			.collect(AntlrNamedElement::getName)
 			.reject(this.declaredDataTypePropertiesByName::containsKey)
+			// ERR_OVR_INH already lists every inherited definition of this name.
+			.reject(inheritedNameConflicts::containsKey)
 			.collect((name) ->
 				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((superClassifier) ->
 					superClassifier.getDataTypePropertyByName(name)
@@ -545,6 +553,84 @@ public abstract class AntlrClassifier
 			)
 			.newWithAll(ambiguous.flatCollect((inherited) -> inherited));
 		compilerAnnotationHolder.add("ERR_OVR_AMB", message, offendingElements);
+	}
+
+	private MutableListMultimap<String, AntlrProperty> getInheritedNameConflicts()
+	{
+		// TODO: Simplify this and isNewInheritedNameConflict, which may be possible once every kind of property, such as parameterized properties, is handled consistently, and the inheritance rules match Java's for every kind of property.
+		MutableListMultimap<String, AntlrProperty> result = Multimaps.mutable.list.empty();
+		this.getHierarchy()
+			.reject((each) -> each == this)
+			.flatCollect((each) -> each.declaredProperties)
+			.reject(AntlrAssociationEndSignature.class::isInstance)
+			.reject((each) -> this.declaredPropertiesByName.containsKey(each.getName()))
+			.groupBy(AntlrNamedElement::getName)
+			.forEachKeyMultiValues((name, properties) ->
+				result.putAll(
+					name,
+					Iterate.select(properties, (each) ->
+						Iterate.anySatisfy(properties, (other) -> this.isNewInheritedNameConflict(each, other))
+					)
+				)
+			);
+		return result;
+	}
+
+	private void reportInheritedNameConflicts(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull MutableListMultimap<String, AntlrProperty> inheritedNameConflicts
+	)
+	{
+		inheritedNameConflicts.forEachKeyMultiValues((name, properties) ->
+		{
+			ImmutableList<AntlrProperty> conflicting = Lists.immutable.withAll(properties);
+			ImmutableList<String> descriptions = conflicting.collect((each) ->
+				String.format(
+					"%s '%s.%s'",
+					AntlrProperty.getPropertyKind(each),
+					each.getOwningClassifier().getName(),
+					name
+				)
+			);
+			String message = String.format(
+				"%s '%s' inherits %s and %s with the same name.",
+				this instanceof AntlrClass ? "Class" : "Interface",
+				this.getName(),
+				descriptions.take(descriptions.size() - 1).makeString(", "),
+				descriptions.getLast()
+			);
+			ImmutableList<AntlrClassifier> owners = conflicting.collect(AntlrProperty::getOwningClassifier);
+			ImmutableList<IAntlrElement> offendingElements = Lists.immutable
+				.<IAntlrElement>withAll(
+					this.getOffendingSuperClassifierReferences().select((each) ->
+						each.getClassifier().getHierarchy().anySatisfy(owners::contains)
+					)
+				)
+				.newWithAll(conflicting);
+			compilerAnnotationHolder.add(
+				"ERR_OVR_INH",
+				message,
+				offendingElements,
+				conflicting.flatCollect(AntlrProperty::getOwnerReferences)
+			);
+		});
+	}
+
+	private boolean isNewInheritedNameConflict(@Nonnull AntlrProperty property, @Nonnull AntlrProperty other)
+	{
+		AntlrClassifier propertyClassifier = property.getOwningClassifier();
+		AntlrClassifier otherClassifier = other.getOwningClassifier();
+		return (
+			property != other &&
+			!property.mayShareNameWith(other) &&
+			!propertyClassifier.isSubTypeOf(otherClassifier) &&
+			!otherClassifier.isSubTypeOf(propertyClassifier) &&
+			this.getDeclaredSuperClassifiers()
+				.collect(AntlrClassifier::getHierarchy)
+				.noneSatisfy(
+					(hierarchy) -> hierarchy.contains(propertyClassifier) && hierarchy.contains(otherClassifier)
+				)
+		);
 	}
 
 	/**

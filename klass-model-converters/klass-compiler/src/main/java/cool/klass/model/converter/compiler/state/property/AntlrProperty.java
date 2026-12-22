@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrType;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.property.AbstractProperty.PropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -83,6 +84,11 @@ public abstract class AntlrProperty
 
 	@Nonnull
 	public abstract AntlrClassifier getOwningClassifier();
+
+	public ImmutableList<IAntlrElement> getOwnerReferences()
+	{
+		return Lists.immutable.empty();
+	}
 
 	public boolean isVersion()
 	{
@@ -214,7 +220,7 @@ public abstract class AntlrProperty
 	/**
 	 * Returns whether this property may have the name of the given property that its class inherits.
 	 */
-	protected abstract boolean mayShareNameWith(@Nonnull AntlrProperty inherited);
+	public abstract boolean mayShareNameWith(@Nonnull AntlrProperty inherited);
 
 	protected final void reportInheritedName(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
@@ -276,7 +282,7 @@ public abstract class AntlrProperty
 			.toImmutable();
 	}
 
-	private static String getPropertyKind(@Nonnull AntlrProperty property)
+	public static String getPropertyKind(@Nonnull AntlrProperty property)
 	{
 		return switch (property)
 		{

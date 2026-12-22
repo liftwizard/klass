@@ -205,7 +205,7 @@ public class AntlrAssociationEnd
 	}
 
 	@Override
-	protected boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
+	public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
 	{
 		return false;
 	}
@@ -343,6 +343,12 @@ public class AntlrAssociationEnd
 	public AntlrClass getOwningClassifier()
 	{
 		return Objects.requireNonNull(this.owningClass);
+	}
+
+	@Override
+	public ImmutableList<IAntlrElement> getOwnerReferences()
+	{
+		return Lists.immutable.with(this.opposite.classReference);
 	}
 
 	public void setOwningClass(@Nonnull AntlrClass owningClass)
