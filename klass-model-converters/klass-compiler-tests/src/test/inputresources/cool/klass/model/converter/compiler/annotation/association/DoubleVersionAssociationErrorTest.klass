@@ -16,8 +16,8 @@ class ExampleTarget
 
 association DoubleVersionAssociation
 {
-    source: ExampleSource[1..1] version owned;
-    target: ExampleTarget[1..1] version owned;
+    source: ExampleSource[1..1] version;
+    target: ExampleTarget[1..1] version;
 
     relationship this.id == ExampleTarget.id
 }

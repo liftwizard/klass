@@ -260,12 +260,7 @@ public class AntlrAssociation
 			compilerAnnotationHolder.add(
 				"ERR_ASO_OWN",
 				message,
-				this,
-				Lists.immutable
-					.<IAntlrElement>with(this.getTargetEnd())
-					.newWithAll(this.getSourceEnd().getSurroundingElements())
-					.distinct(),
-				Lists.immutable.with(sourceOwnedModifier.getElementContext(), targetOwnedModifier.getElementContext())
+				Lists.immutable.with(sourceOwnedModifier, targetOwnedModifier)
 			);
 		}
 		else if (this.getSourceEnd().isToMany() && this.getTargetEnd().isToOne() && this.getTargetEnd().isOwned())

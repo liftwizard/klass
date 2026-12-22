@@ -13,7 +13,7 @@ class NotVersion systemTemporal
 association ExampleClassHasVersion
 {
     exampleClass: ExampleClass[1..1];
-    notVersion: NotVersion[1..1] owned version;
+    notVersion: NotVersion[1..1] version;
 
     relationship this.id == NotVersion.id
 }
