@@ -662,6 +662,16 @@ public abstract class AntlrClassifier
 		return Lists.immutable.withAll(this.interfaceReferences);
 	}
 
+	public ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getSuperClassifierReferencesTo(
+		@Nonnull AntlrClassifier superClassifier
+	)
+	{
+		return this.getHierarchy()
+			.flatCollect(AntlrClassifier::getSuperClassifierReferences)
+			.select((each) -> each.getClassifier().getHierarchy().contains(superClassifier))
+			.toImmutableList();
+	}
+
 	private void reportDuplicatePropertyNames(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull ImmutableList<String> mixedMemberNames
