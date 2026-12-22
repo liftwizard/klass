@@ -138,7 +138,7 @@ public class PossibleJoinCriteriaListener
 			return;
 		}
 
-		if (ctx.operator().equalityOperator() == null)
+		if (!"==".equals(ctx.operator().getText()))
 		{
 			this.allEqualityOperators = false;
 		}
