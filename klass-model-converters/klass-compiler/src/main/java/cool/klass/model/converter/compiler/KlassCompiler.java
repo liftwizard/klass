@@ -40,6 +40,7 @@ import cool.klass.model.converter.compiler.phase.InheritancePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionInferencePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionPhase;
 import cool.klass.model.converter.compiler.phase.OrderByPhase;
+import cool.klass.model.converter.compiler.phase.ParameterPhase;
 import cool.klass.model.converter.compiler.phase.ParameterizedPropertyPhase;
 import cool.klass.model.converter.compiler.phase.ProjectionDeclarationPhase;
 import cool.klass.model.converter.compiler.phase.ProjectionPhase;
@@ -52,7 +53,6 @@ import cool.klass.model.converter.compiler.phase.ServiceMultiplicityInferencePha
 import cool.klass.model.converter.compiler.phase.ServiceMultiplicityPhase;
 import cool.klass.model.converter.compiler.phase.ServicePhase;
 import cool.klass.model.converter.compiler.phase.TopLevelElementsPhase;
-import cool.klass.model.converter.compiler.phase.UrlParameterPhase;
 import cool.klass.model.converter.compiler.phase.VariableResolutionPhase;
 import cool.klass.model.converter.compiler.phase.VersionAssociationInferencePhase;
 import cool.klass.model.converter.compiler.phase.VersionClassInferencePhase;
@@ -91,7 +91,7 @@ public class KlassCompiler
 			ServicePhase::new,
 			ServiceMultiplicityPhase::new,
 			ServiceMultiplicityInferencePhase::new,
-			UrlParameterPhase::new,
+			ParameterPhase::new,
 			ServiceCriteriaPhase::new,
 			ServiceCriteriaInferencePhase::new,
 			CriteriaPhase::new,

@@ -22,37 +22,17 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
-import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
-import cool.klass.model.converter.compiler.state.AntlrEnumeration;
-import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
-import cool.klass.model.converter.compiler.state.AntlrType;
-import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
-import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
-import cool.klass.model.meta.domain.api.PrimitiveType;
-import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
-import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyModifierContext;
-import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 
 public class ParameterizedPropertyPhase
 	extends ReferencePropertyPhase
 {
 	@Nullable
 	private AntlrParameterizedProperty parameterizedProperty;
-
-	@Nullable
-	private AntlrParameter parameter;
-
-	// TODO: Make better use of these Owner interfaces in shared compiler phases
-	@Nullable
-	private AntlrParameterOwner parameterOwner;
 
 	public ParameterizedPropertyPhase(@Nonnull CompilerState compilerState)
 	{
@@ -65,10 +45,6 @@ public class ParameterizedPropertyPhase
 		super.enterParameterizedProperty(ctx);
 
 		if (this.parameterizedProperty != null)
-		{
-			throw new IllegalStateException();
-		}
-		if (this.parameterOwner != null)
 		{
 			throw new IllegalStateException();
 		}
@@ -95,7 +71,6 @@ public class ParameterizedPropertyPhase
 
 		thisReference.enterParameterizedProperty(this.parameterizedProperty);
 
-		this.parameterOwner = this.parameterizedProperty;
 		this.classReferenceOwner = this.parameterizedProperty;
 		this.multiplicityOwner = this.parameterizedProperty;
 
@@ -107,62 +82,10 @@ public class ParameterizedPropertyPhase
 	public void exitParameterizedProperty(@Nonnull ParameterizedPropertyContext ctx)
 	{
 		this.parameterizedProperty = null;
-		this.parameterOwner = null;
 		this.classReferenceOwner = null;
 		this.multiplicityOwner = null;
 
 		super.exitParameterizedProperty(ctx);
-	}
-
-	@Override
-	public void enterPrimitiveParameterDeclaration(@Nonnull PrimitiveParameterDeclarationContext ctx)
-	{
-		super.enterPrimitiveParameterDeclaration(ctx);
-
-		if (this.parameterizedProperty == null)
-		{
-			return;
-		}
-
-		String primitiveTypeName = ctx.primitiveType().getText();
-		PrimitiveType primitiveType = PrimitiveType.byPrettyName(primitiveTypeName);
-		AntlrPrimitiveType primitiveTypeState = AntlrPrimitiveType.valueOf(primitiveType);
-
-		this.enterParameterDeclaration(ctx, primitiveTypeState, ctx.primitiveType(), ctx.identifier());
-	}
-
-	@Override
-	public void exitPrimitiveParameterDeclaration(@Nonnull PrimitiveParameterDeclarationContext ctx)
-	{
-		this.parameter = null;
-		this.multiplicityOwner = null;
-
-		super.exitPrimitiveParameterDeclaration(ctx);
-	}
-
-	@Override
-	public void enterEnumerationParameterDeclaration(@Nonnull EnumerationParameterDeclarationContext ctx)
-	{
-		super.enterEnumerationParameterDeclaration(ctx);
-
-		if (this.parameterizedProperty == null)
-		{
-			return;
-		}
-
-		String enumerationName = ctx.enumerationReference().getText();
-		AntlrEnumeration enumeration = this.compilerState.getDomainModel().getEnumerationByName(enumerationName);
-
-		this.enterParameterDeclaration(ctx, enumeration, ctx.enumerationReference(), ctx.identifier());
-	}
-
-	@Override
-	public void exitEnumerationParameterDeclaration(@Nonnull EnumerationParameterDeclarationContext ctx)
-	{
-		this.parameter = null;
-		this.multiplicityOwner = null;
-
-		super.exitEnumerationParameterDeclaration(ctx);
 	}
 
 	@Override
@@ -200,43 +123,5 @@ public class ParameterizedPropertyPhase
 			this.parameterizedProperty
 		);
 		this.parameterizedProperty.enterModifier(modifier);
-	}
-
-	@Override
-	public void enterParameterModifier(@Nonnull ParameterModifierContext ctx)
-	{
-		super.enterParameterModifier(ctx);
-		if (this.parameterizedProperty == null && this.parameter == null)
-		{
-			return;
-		}
-
-		int ordinal = this.parameter.getNumModifiers();
-		var modifier = new AntlrModifier(ctx, ordinal, this.parameter);
-		this.parameter.enterModifier(modifier);
-	}
-
-	private void enterParameterDeclaration(
-		@Nonnull ParserRuleContext ctx,
-		@Nonnull AntlrType typeState,
-		@Nonnull ParserRuleContext typeContext,
-		@Nonnull IdentifierContext identifierContext
-	)
-	{
-		if (this.parameter != null)
-		{
-			throw new IllegalStateException();
-		}
-
-		this.parameter = new AntlrParameter(
-			ctx,
-			this.parameterOwner.getNumParameters() + 1,
-			identifierContext,
-			typeState,
-			(IAntlrElement) this.parameterOwner
-		);
-		this.parameter.enterDataTypeReference(new AntlrDataTypeReference(typeContext, this.parameter));
-		this.multiplicityOwner = this.parameter;
-		this.parameterOwner.enterParameterDeclaration(this.parameter);
 	}
 }

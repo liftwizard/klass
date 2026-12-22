@@ -85,9 +85,9 @@ public class AntlrParameterizedProperty
 	}
 
 	@Override
-	public int getNumParameters()
+	public int getNextParameterOrdinal()
 	{
-		return this.parameterHolder.getNumParameters();
+		return this.parameterHolder.getNumParameters() + 1;
 	}
 
 	@Override

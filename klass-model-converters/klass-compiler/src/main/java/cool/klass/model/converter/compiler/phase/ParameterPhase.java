@@ -23,10 +23,10 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
-import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
+import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrlConstant;
@@ -34,42 +34,22 @@ import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
+import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.QueryParameterListContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlConstantContext;
-import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 
-public class UrlParameterPhase
+public class ParameterPhase
 	extends AbstractCompilerPhase
 {
 	@Nullable
-	private Boolean inQueryParameterList;
-
-	@Nullable
 	private AntlrParameter parameter;
 
-	@Nullable
-	private AntlrMultiplicityOwner multiplicityOwner;
-
-	public UrlParameterPhase(@Nonnull CompilerState compilerState)
+	public ParameterPhase(@Nonnull CompilerState compilerState)
 	{
 		super(compilerState);
-	}
-
-	@Override
-	public void enterUrlDeclaration(@Nonnull UrlDeclarationContext ctx)
-	{
-		super.enterUrlDeclaration(ctx);
-		this.inQueryParameterList = false;
-	}
-
-	@Override
-	public void exitUrlDeclaration(@Nonnull UrlDeclarationContext ctx)
-	{
-		this.inQueryParameterList = null;
-		super.exitUrlDeclaration(ctx);
 	}
 
 	@Override
@@ -86,18 +66,13 @@ public class UrlParameterPhase
 	public void enterQueryParameterList(@Nonnull QueryParameterListContext ctx)
 	{
 		super.enterQueryParameterList(ctx);
-		this.inQueryParameterList = true;
+		this.compilerState.getCompilerWalk().getUrl().enterQueryParameterList();
 	}
 
 	@Override
 	public void enterPrimitiveParameterDeclaration(@Nonnull PrimitiveParameterDeclarationContext ctx)
 	{
 		super.enterPrimitiveParameterDeclaration(ctx);
-
-		if (this.compilerState.getCompilerWalk().getUrl() == null)
-		{
-			return;
-		}
 
 		String primitiveTypeName = ctx.primitiveType().getText();
 		PrimitiveType primitiveType = PrimitiveType.byPrettyName(primitiveTypeName);
@@ -107,23 +82,9 @@ public class UrlParameterPhase
 	}
 
 	@Override
-	public void exitPrimitiveParameterDeclaration(@Nonnull PrimitiveParameterDeclarationContext ctx)
-	{
-		this.parameter = null;
-		this.multiplicityOwner = null;
-
-		super.exitPrimitiveParameterDeclaration(ctx);
-	}
-
-	@Override
 	public void enterEnumerationParameterDeclaration(@Nonnull EnumerationParameterDeclarationContext ctx)
 	{
 		super.enterEnumerationParameterDeclaration(ctx);
-
-		if (this.compilerState.getCompilerWalk().getUrl() == null)
-		{
-			return;
-		}
 
 		String enumerationName = ctx.enumerationReference().getText();
 		AntlrEnumeration enumeration = this.compilerState.getDomainModel().getEnumerationByName(enumerationName);
@@ -132,12 +93,10 @@ public class UrlParameterPhase
 	}
 
 	@Override
-	public void exitEnumerationParameterDeclaration(@Nonnull EnumerationParameterDeclarationContext ctx)
+	public void exitParameterDeclaration(@Nonnull ParameterDeclarationContext ctx)
 	{
 		this.parameter = null;
-		this.multiplicityOwner = null;
-
-		super.exitEnumerationParameterDeclaration(ctx);
+		super.exitParameterDeclaration(ctx);
 	}
 
 	@Override
@@ -145,10 +104,10 @@ public class UrlParameterPhase
 	{
 		super.enterParameterModifier(ctx);
 
-		// TODO: Check if parameter is non null?
-		int ordinal = this.parameter.getNumModifiers();
-		var modifier = new AntlrModifier(ctx, ordinal, this.parameter);
-		this.parameter.enterModifier(modifier);
+		if (this.parameter != null)
+		{
+			this.parameter.enterModifier(new AntlrModifier(ctx, this.parameter.getNumModifiers(), this.parameter));
+		}
 	}
 
 	private void enterParameterDeclaration(
@@ -158,26 +117,21 @@ public class UrlParameterPhase
 		@Nonnull IdentifierContext identifierContext
 	)
 	{
-		if (this.parameter != null)
+		AntlrParameterOwner parameterOwner = this.compilerState.getCompilerWalk().getParameterOwner();
+		if (parameterOwner == null)
 		{
-			throw new AssertionError();
+			return;
 		}
 
-		AntlrUrl url = this.compilerState.getCompilerWalk().getUrl();
-		int ordinal = this.inQueryParameterList ? url.getNumQueryParameters() + 1 : url.getNumPathSegments() + 1;
-
-		this.parameter = new AntlrParameter(ctx, ordinal, identifierContext, type, url);
+		this.parameter = new AntlrParameter(
+			ctx,
+			parameterOwner.getNextParameterOrdinal(),
+			identifierContext,
+			type,
+			parameterOwner
+		);
 		this.parameter.enterDataTypeReference(new AntlrDataTypeReference(typeContext, this.parameter));
-		this.multiplicityOwner = this.parameter;
-
-		if (this.inQueryParameterList)
-		{
-			url.enterQueryParameterDeclaration(this.parameter);
-		}
-		else
-		{
-			url.enterPathParameterDeclaration(this.parameter);
-		}
+		parameterOwner.enterParameterDeclaration(this.parameter);
 	}
 
 	@Override
@@ -185,11 +139,9 @@ public class UrlParameterPhase
 	{
 		super.enterMultiplicity(ctx);
 
-		if (this.multiplicityOwner != null)
+		if (this.parameter != null)
 		{
-			var multiplicity = new AntlrMultiplicity(ctx, this.multiplicityOwner);
-
-			this.multiplicityOwner.enterMultiplicity(multiplicity);
+			this.parameter.enterMultiplicity(new AntlrMultiplicity(ctx, this.parameter));
 		}
 	}
 }

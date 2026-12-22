@@ -19,8 +19,6 @@ package cool.klass.model.converter.compiler.annotation.property;
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 class ParameterModifierTest
 	extends AbstractKlassCompilerErrorTestCase
 {
@@ -28,11 +26,6 @@ class ParameterModifierTest
 	@Override
 	public void smokeTest()
 	{
-		assertThatThrownBy(() -> this.assertCompilationSucceeds(true))
-			.isInstanceOf(RuntimeException.class)
-			.hasMessage(
-				"Exception in compiler during phase: UrlParameterPhase for compilation unit: ParameterModifierTest.klass"
-			)
-			.hasRootCauseInstanceOf(NullPointerException.class);
+		this.assertCompilationSucceeds(true);
 	}
 }
