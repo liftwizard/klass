@@ -69,3 +69,52 @@ association ToManyPath
 
     relationship this.key == ToManyPathTarget.sourceKey
 }
+
+class TwoToManyPathsSource
+{
+    key: String key;
+}
+
+class TwoToManyPathsTarget
+{
+    key: String key;
+    sourceKey: String private;
+}
+
+class TwoToManyPathsTag
+{
+    key: String key;
+    targetKey: String private;
+}
+
+class TwoToManyPathsLabel
+{
+    key: String key;
+    tagKey: String private;
+    rank: Integer;
+}
+
+association TwoToManyPathsTargetHasTags
+{
+    target: TwoToManyPathsTarget[1..1];
+    tags: TwoToManyPathsTag[0..*];
+
+    relationship this.key == TwoToManyPathsTag.targetKey
+}
+
+association TwoToManyPathsTagHasLabels
+{
+    tag: TwoToManyPathsTag[1..1];
+    labels: TwoToManyPathsLabel[0..*];
+
+    relationship this.key == TwoToManyPathsLabel.tagKey
+}
+
+association TwoToManyPaths
+{
+    source: TwoToManyPathsSource[1..1];
+    targets: TwoToManyPathsTarget[0..*]
+        orderBy: this.tags.labels.rank ascending;
+
+    relationship this.key == TwoToManyPathsTarget.sourceKey
+}
