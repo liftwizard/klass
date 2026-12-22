@@ -30,6 +30,7 @@ import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
@@ -169,6 +170,7 @@ public class ExpressionValueVisitor
 			dataTypeProperty,
 			this.expressionValueOwner
 		);
+		this.enterAssociationEndReferences(memberReferencePath, ctx.associationEndReference());
 		this.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
 		return memberReferencePath;
 	}
@@ -208,8 +210,28 @@ public class ExpressionValueVisitor
 			dataTypeProperty,
 			this.expressionValueOwner
 		);
+		this.enterAssociationEndReferences(memberReferencePath, ctx.associationEndReference());
 		this.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
 		return memberReferencePath;
+	}
+
+	private void enterAssociationEndReferences(
+		@Nonnull AntlrMemberReferencePath memberReferencePath,
+		@Nonnull List<AssociationEndReferenceContext> associationEndReferenceContexts
+	)
+	{
+		memberReferencePath
+			.getAssociationEnds()
+			.forEachWithIndex((associationEnd, index) ->
+				memberReferencePath.enterAssociationEndReference(
+					new AntlrAssociationEndReference(
+						associationEndReferenceContexts.get(index),
+						Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
+						memberReferencePath,
+						associationEnd
+					)
+				)
+			);
 	}
 
 	private void enterDataTypePropertyReference(

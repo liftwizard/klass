@@ -64,6 +64,7 @@ import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
+import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.visitor.AssertObjectMatchesDataTypePropertyVisitor;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import org.eclipse.collections.api.factory.Lists;
@@ -779,8 +780,6 @@ public class ReladomoDataStore
 			.map((orderBy) -> orderBy.getOrderByMemberReferencePaths())
 			.orElseGet(Lists.immutable::empty)
 			.reject((each) -> each.getThisMemberReferencePath().getProperty().isDerived())
-			// TODO: Order by paths through association ends, like (question.title asc), not only by properties, like (title asc)
-			.select((each) -> each.getThisMemberReferencePath().getAssociationEnds().isEmpty())
 			.collectWith(this::getOrderBy, klass)
 			.newWith(this.getKeyOrderBy(klass))
 			.reduce(OrderBy::and)
@@ -789,10 +788,22 @@ public class ReladomoDataStore
 
 	private OrderBy getOrderBy(@Nonnull OrderByMemberReferencePath orderByMemberReferencePath, @Nonnull Klass klass)
 	{
-		DataTypeProperty property = orderByMemberReferencePath.getThisMemberReferencePath().getProperty();
+		ThisMemberReferencePath thisMemberReferencePath = orderByMemberReferencePath.getThisMemberReferencePath();
+		RelatedFinder<?> finder = this.getRelatedFinder(klass);
+		Klass eachKlass = klass;
+		for (AssociationEnd associationEnd : thisMemberReferencePath.getAssociationEnds())
+		{
+			finder = ReladomoDataStore.getSuperClassFinderWith(
+				finder,
+				eachKlass,
+				associationEnd
+			).getRelationshipFinderByName(associationEnd.getName());
+			eachKlass = associationEnd.getType();
+		}
+		DataTypeProperty property = thisMemberReferencePath.getProperty();
 		Attribute<?, ?> attribute = ReladomoDataStore.getSuperClassFinderWith(
-			this.getRelatedFinder(klass),
-			klass,
+			finder,
+			eachKlass,
 			property
 		).getAttributeByName(property.getName());
 		return switch (orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection())

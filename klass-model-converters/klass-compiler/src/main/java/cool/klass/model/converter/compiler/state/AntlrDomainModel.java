@@ -777,6 +777,7 @@ public class AntlrDomainModel
 		ImmutableList<AssociationBuilder> associationBuilders = this.associations
 			.collect(AntlrAssociation::build)
 			.toImmutable();
+		this.associations.each(AntlrAssociation::build2);
 		this.interfaces.each(AntlrInterface::build2);
 		this.klasses.each(AntlrClass::build2);
 

@@ -2351,14 +2351,6 @@ class OrderByPathTarget
     value: String;
 }
 
-association OrderByPathTargetHasCategory
-{
-    targets: OrderByPathTarget[0..*];
-    category: OrderByPathCategory[1..1];
-
-    relationship this.categoryKey == OrderByPathCategory.key
-}
-
 // The targets are ordered by a property of their category, which each target reaches through a to-one association end.
 association OrderByPathSourceHasTargets
 {
@@ -2367,6 +2359,14 @@ association OrderByPathSourceHasTargets
         orderBy: this.category.rank descending;
 
     relationship this.key == OrderByPathTarget.sourceKey
+}
+
+association OrderByPathTargetHasCategory
+{
+    targets: OrderByPathTarget[0..*];
+    category: OrderByPathCategory[1..1];
+
+    relationship this.categoryKey == OrderByPathCategory.key
 }
 
 projection OrderByPathSourceProjection on OrderByPathSource
@@ -2399,5 +2399,28 @@ service OrderByPathSourceResource on OrderByPathSource
             multiplicity: one;
             criteria    : this.key == key;
             projection  : OrderByPathSourceProjection;
+        }
+}
+
+projection OrderByPathTargetProjection on OrderByPathTarget
+{
+    key     : "OrderByPathTarget key",
+    value   : "OrderByPathTarget value",
+    category:
+    {
+        key : "OrderByPathCategory key",
+        rank: "OrderByPathCategory rank",
+    },
+}
+
+service OrderByPathTargetResource on OrderByPathTarget
+{
+    /orderByPathTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OrderByPathTargetProjection;
+            orderBy     : this.category.rank descending;
         }
 }
