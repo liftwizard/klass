@@ -223,7 +223,7 @@ public abstract class AntlrProperty
 	 */
 	protected final void reportInferredModifiers(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull Function<String, ImmutableList<String>> getImpliedKeywords,
+		@Nonnull Function<String, ? extends ImmutableList<String>> getImpliedKeywords,
 		@Nonnull String propertyKind
 	)
 	{
