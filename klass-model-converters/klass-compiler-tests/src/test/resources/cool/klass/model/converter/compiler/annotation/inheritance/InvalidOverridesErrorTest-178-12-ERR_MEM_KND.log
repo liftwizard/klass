@@ -1,0 +1,32 @@
+════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
+[31mError: Class 'SubClassInheritingUnrelatedName' has members named 'unrelatedName' of different kinds: inherited association end 'SuperClassWithUnrelatedName.unrelatedName' and inherited data type property 'InterfaceWithUnrelatedName.unrelatedName'.[m
+
+At (InvalidOverridesErrorTest.klass:178:13)
+
+[39m  1║ [35mpackage [39mexample
+[39m163║ [35massociation [39mSuperClassWithUnrelatedNameHasTarget
+[39m164║ [36m{
+[39m165║     [39msuperClassesWithUnrelatedName[36m: [39mSuperClassWithUnrelatedName[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m                                   [38;5;8m---------------------------[31m
+[39m166║     [39munrelatedName[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m    ^^^^^^^^^^^^^
+[39m169║ [36m}
+[39m171║ [35minterface [39mInterfaceWithUnrelatedName
+[39m172║ [36m{
+[39m173║     [39munrelatedName[36m: [35mString[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^^
+[39m174║ [36m}
+[39m176║ [35mclass [39mSubClassInheritingUnrelatedName
+[39m177║     [35mabstract
+[39m178║     [35mextends [39mSuperClassWithUnrelatedName
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m179║     [35mimplements [39mInterfaceWithUnrelatedName
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m180║ [36m{
+[39m181║ [36m}
+[m
+[36mLocation:  [mInvalidOverridesErrorTest.klass:178:13[m
+[36mFile:      [mInvalidOverridesErrorTest.klass[m
+[36mLine:      [m178[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════

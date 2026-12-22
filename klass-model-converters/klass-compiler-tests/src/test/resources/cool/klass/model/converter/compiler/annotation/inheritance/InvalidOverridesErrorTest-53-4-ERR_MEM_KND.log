@@ -1,5 +1,5 @@
-════════════════════════════════════════ [35mERR_OVR_END[m ════════════════════════════════════════
-[31mError: Association end 'SubClassWithAssociationEnds.inheritedDataTypeProperty' has the same name as inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'.[m
+════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
+[31mError: Class 'SubClassWithAssociationEnds' has members named 'inheritedDataTypeProperty' of different kinds: association end 'SubClassWithAssociationEnds.inheritedDataTypeProperty' and inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'.[m
 
 At (InvalidOverridesErrorTest.klass:53:5)
 
@@ -10,8 +10,15 @@ At (InvalidOverridesErrorTest.klass:53:5)
 [39m26║     [39minheritedDataTypeProperty[36m: [35mString[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m32║ [36m}
+[39m42║ [35mclass [39mSubClassWithAssociationEnds
+[39m43║     [35mextends [39mSuperClassWithMembers
+[39m  ║ [31m            ^^^^^^^^^^^^^^^^^^^^^
+[39m44║ [36m{
+[39m48║ [36m}
 [39m50║ [35massociation [39mSubClassWithAssociationEndsHasInheritedDataTypeProperty
 [39m51║ [36m{
+[39m52║     [39msubClassesWithInheritedDataTypeProperty[36m: [39mSubClassWithAssociationEnds[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m                                             [38;5;8m---------------------------[31m
 [39m53║     [39minheritedDataTypeProperty[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m56║ [36m}

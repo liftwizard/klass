@@ -1,5 +1,5 @@
-════════════════════════════════════════ [35mERR_OVR_PPR[m ════════════════════════════════════════
-[31mError: Parameterized property 'SubClassWithParameterizedProperties.inheritedDataTypeProperty' has the same name as inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'.[m
+════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
+[31mError: Class 'SubClassWithParameterizedProperties' has members named 'inheritedDataTypeProperty' of different kinds: parameterized property 'SubClassWithParameterizedProperties.inheritedDataTypeProperty' and inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'.[m
 
 At (InvalidOverridesErrorTest.klass:89:5)
 
@@ -12,6 +12,7 @@ At (InvalidOverridesErrorTest.klass:89:5)
 [39m32║ [36m}
 [39m81║ [35mclass [39mSubClassWithParameterizedProperties
 [39m82║     [35mextends [39mSuperClassWithMembers
+[39m  ║ [31m            ^^^^^^^^^^^^^^^^^^^^^
 [39m83║ [36m{
 [39m89║     [39minheritedDataTypeProperty[36m([39mkey[36m: [35mLong[36m[[34m1[36m..[34m1[36m][36m)[36m: [39mTarget[36m[[34m0[36m..[34m*[36m]
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^
