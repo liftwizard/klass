@@ -42,6 +42,7 @@ import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLen
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinLengthPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinPropertyValidation;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder;
@@ -244,6 +245,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	> foreignKeysMatchingThisKey = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	@Nullable
+	private AntlrOptionalMarker optionalMarker;
+
+	@Nullable
 	private Optional<AntlrAggregation> aggregation = Optional.empty();
 
 	protected AntlrDataTypeProperty(
@@ -295,6 +299,15 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	public boolean isOptional()
 	{
 		return this.isOptional;
+	}
+
+	public void enterOptionalMarker(@Nonnull AntlrOptionalMarker optionalMarker)
+	{
+		if (this.optionalMarker != null)
+		{
+			throw new AssertionError();
+		}
+		this.optionalMarker = Objects.requireNonNull(optionalMarker);
 	}
 
 	public boolean isSystem()
@@ -568,8 +581,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add(
 				"ERR_MOD_INF",
 				message,
-				this,
-				declaredModifiers.collect(AntlrElement::getElementContext),
+				declaredModifiers,
+				Lists.immutable.with(modifier),
 				AnnotationSeverity.WARNING
 			);
 		}
@@ -825,6 +838,14 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			);
 		}
 
+		// An inferred relationship is drawn by underlining its whole association, which would hide the conflicting parts.
+		ListIterable<AntlrDataTypePropertyReference> foreignKeyReferences = associationEnd
+			.getForeignKeyReferences(this)
+			.reject(AntlrElement::hasMacro);
+		ImmutableList<IAntlrElement> foreignKeyDeclarationAndReferences = Lists.immutable
+			.<IAntlrElement>with(this)
+			.newWithAll(foreignKeyReferences);
+
 		if (this.isOptional && associationEnd.isToOneRequired())
 		{
 			String message = String.format(
@@ -835,8 +856,18 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				this.owningClassifier.getName(),
 				this.getName()
 			);
-			compilerAnnotationHolder.add("ERR_FOR_MUL", message, this, this.getTypeParserRuleContext());
-			compilerAnnotationHolder.add("ERR_FOR_MUL", message, associationEnd.getMultiplicity());
+			compilerAnnotationHolder.add(
+				"ERR_FOR_MUL",
+				message,
+				Lists.immutable.with(this.optionalMarker, associationEnd.getMultiplicity()),
+				foreignKeyDeclarationAndReferences
+			);
+			compilerAnnotationHolder.add(
+				"ERR_FOR_MUL",
+				message,
+				Lists.immutable.with(associationEnd.getMultiplicity(), this.optionalMarker),
+				foreignKeyDeclarationAndReferences
+			);
 		}
 
 		if (
@@ -857,8 +888,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add(
 				"ERR_FOR_MUL",
 				message,
-				this,
-				this.getTypeParserRuleContext(),
+				Lists.immutable.with(this.getDataTypeReference(), associationEnd.getMultiplicity()),
+				foreignKeyDeclarationAndReferences,
 				AnnotationSeverity.WARNING
 			);
 		}
@@ -878,10 +909,21 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				this.owningClassifier.getName(),
 				this.getName()
 			);
-			compilerAnnotationHolder.add("ERR_FOR_FIN", message, this);
-			for (AntlrModifier modifier : associationEnd.getModifiersByName("final"))
+			ImmutableList<AntlrModifier> modifiers = associationEnd.getModifiersByName("final");
+			compilerAnnotationHolder.add(
+				"ERR_FOR_FIN",
+				message,
+				Lists.immutable.<IAntlrElement>with(this).newWithAll(modifiers),
+				foreignKeyReferences
+			);
+			for (AntlrModifier modifier : modifiers)
 			{
-				compilerAnnotationHolder.add("ERR_FOR_FIN", message, modifier);
+				compilerAnnotationHolder.add(
+					"ERR_FOR_FIN",
+					message,
+					Lists.immutable.with(modifier, this),
+					foreignKeyReferences
+				);
 			}
 		}
 
@@ -898,9 +940,19 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			ImmutableList<AntlrModifier> modifiers = this.getModifiersByName("final");
 			for (AntlrModifier modifier : modifiers)
 			{
-				compilerAnnotationHolder.add("ERR_FOR_FIN", message, modifier);
+				compilerAnnotationHolder.add(
+					"ERR_FOR_FIN",
+					message,
+					Lists.immutable.with(modifier, associationEnd),
+					foreignKeyDeclarationAndReferences
+				);
 			}
-			compilerAnnotationHolder.add("ERR_FOR_FIN", message, associationEnd);
+			compilerAnnotationHolder.add(
+				"ERR_FOR_FIN",
+				message,
+				Lists.immutable.<IAntlrElement>with(associationEnd).newWithAll(modifiers),
+				foreignKeyDeclarationAndReferences
+			);
 		}
 	}
 

@@ -36,6 +36,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSig
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.property.AntlrOptionalMarker;
 import cool.klass.model.converter.compiler.state.property.AntlrPrimitiveProperty;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLengthPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxPropertyValidation;
@@ -53,6 +54,7 @@ import cool.klass.model.meta.grammar.KlassParser.MaxValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinLengthValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
+import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 
 public class PropertyPhase
@@ -251,6 +253,17 @@ public class PropertyPhase
 		);
 
 		this.multiplicityOwner.enterMultiplicity(multiplicity);
+	}
+
+	@Override
+	public void enterOptionalMarker(@Nonnull OptionalMarkerContext ctx)
+	{
+		super.enterOptionalMarker(ctx);
+		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
+		AntlrDataTypeProperty<?> dataTypeProperty = compilerWalk.getDataTypeProperty();
+		dataTypeProperty.enterOptionalMarker(
+			new AntlrOptionalMarker(ctx, Optional.of(compilerWalk.getCurrentCompilationUnit()), dataTypeProperty)
+		);
 	}
 
 	@Override

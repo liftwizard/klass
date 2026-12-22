@@ -48,4 +48,6 @@ association QuestionHasAnswer2
     question               : Question2[1..1];
     answers                : Answer2[0..*]
         orderBy: this.id ascending;
+
+    relationship this.id == Answer2.question2Id
 }
