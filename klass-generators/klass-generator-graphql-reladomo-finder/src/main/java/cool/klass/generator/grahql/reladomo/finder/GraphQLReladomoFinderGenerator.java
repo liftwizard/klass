@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import cool.klass.generator.perpackage.AbstractPerPackageGenerator;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 
 public class GraphQLReladomoFinderGenerator
@@ -84,7 +85,11 @@ public class GraphQLReladomoFinderGenerator
 			"    recursiveNotExists: _" +
 			classifierName +
 			"Finder\n" +
-			classifier.getProperties().collect(this::getSourceCode).makeString("") +
+			classifier
+				.getProperties()
+				.reject(GraphQLReladomoFinderGenerator::isPrivateValue)
+				.collect(this::getSourceCode)
+				.makeString("") +
 			"}\n" +
 			"\n"
 		);
@@ -95,5 +100,14 @@ public class GraphQLReladomoFinderGenerator
 		var visitor = new PropertySourceCodeVisitor();
 		property.visit(visitor);
 		return visitor.getSourceCode();
+	}
+
+	// The private temporal range is the as-of filter, and its bounds are public properties
+	private static boolean isPrivateValue(Property property)
+	{
+		return (
+			property.isPrivate() &&
+			!(property instanceof DataTypeProperty dataTypeProperty && dataTypeProperty.isTemporalRange())
+		);
 	}
 }
