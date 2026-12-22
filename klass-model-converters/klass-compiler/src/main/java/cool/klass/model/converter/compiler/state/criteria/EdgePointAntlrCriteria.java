@@ -122,6 +122,12 @@ public class EdgePointAntlrCriteria
 	}
 
 	@Override
+	public boolean isMissingJoin()
+	{
+		return true;
+	}
+
+	@Override
 	public void addForeignKeys()
 	{
 		// An equalsEdgePoint criteria only filters rows, so it has no foreign keys to add

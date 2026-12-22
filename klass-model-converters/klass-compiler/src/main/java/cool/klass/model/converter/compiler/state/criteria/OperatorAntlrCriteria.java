@@ -24,6 +24,7 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.operator.AntlrEqualityOperator;
@@ -144,11 +145,29 @@ public class OperatorAntlrCriteria
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		this.reportJoinInsideOr(compilerAnnotationHolder);
 		this.sourceValue.reportErrors(compilerAnnotationHolder);
 		this.targetValue.reportErrors(compilerAnnotationHolder);
 		ListIterable<AntlrType> sourceTypes = this.sourceValue.getPossibleTypes();
 		ListIterable<AntlrType> targetTypes = this.targetValue.getPossibleTypes();
 		this.operator.checkTypes(compilerAnnotationHolder, sourceTypes, targetTypes);
+	}
+
+	private void reportJoinInsideOr(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (!this.isJoin() || this.getSurroundingElement(AntlrOrCriteria.class).isEmpty())
+		{
+			return;
+		}
+
+		String problem =
+			"compares '%s' with '%s' inside '||', which can only combine filters that compare a property with a literal or null".formatted(
+				this.sourceValue.getElementContext().getText(),
+				this.targetValue.getElementContext().getText()
+			);
+		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
+			relationship.reportUnsupported(compilerAnnotationHolder, "ERR_REL_CRT", this, problem)
+		);
 	}
 
 	@Override
@@ -180,6 +199,12 @@ public class OperatorAntlrCriteria
 			}
 			literalValue.setInferredType(sourcePossibleTypes.getOnly());
 		}
+	}
+
+	@Override
+	public boolean isMissingJoin()
+	{
+		return !this.isJoin();
 	}
 
 	@Override

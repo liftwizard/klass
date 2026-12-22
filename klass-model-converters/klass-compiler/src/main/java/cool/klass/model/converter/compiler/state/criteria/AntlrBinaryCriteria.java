@@ -85,6 +85,12 @@ public abstract class AntlrBinaryCriteria
 	}
 
 	@Override
+	public final boolean isMissingJoin()
+	{
+		return this.left.isMissingJoin() && this.right.isMissingJoin();
+	}
+
+	@Override
 	public final void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName)
 	{
 		this.left.resolveServiceVariables(formalParametersByName);

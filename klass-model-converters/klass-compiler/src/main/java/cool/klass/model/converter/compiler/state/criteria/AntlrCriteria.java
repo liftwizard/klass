@@ -63,6 +63,11 @@ public abstract class AntlrCriteria
 
 	public abstract void resolveTypes();
 
+	public boolean isMissingJoin()
+	{
+		return false;
+	}
+
 	public void addForeignKeys()
 	{
 		throw new UnsupportedOperationException(
