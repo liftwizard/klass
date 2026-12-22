@@ -23,9 +23,8 @@ import com.google.common.base.Stopwatch;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.AnsiTokenColorizer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
-import cool.klass.model.converter.compiler.token.categories.TokenCategories;
-import cool.klass.model.converter.compiler.token.categories.TokenCategory;
-import cool.klass.model.converter.compiler.token.categorizing.lexer.LexerBasedTokenCategorizer;
+import cool.klass.model.converter.compiler.token.categories.KlassToken;
+import cool.klass.model.converter.compiler.token.categorizing.lexer.KlassTokenFactory;
 import cool.klass.model.converter.compiler.token.categorizing.parser.ParserBasedTokenCategorizer;
 import cool.klass.model.meta.grammar.KlassLexer;
 import cool.klass.model.meta.grammar.KlassParser;
@@ -37,12 +36,11 @@ import org.antlr.v4.runtime.CodePointCharStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.RecognitionException;
 import org.antlr.v4.runtime.Recognizer;
-import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.MapIterable;
+import org.eclipse.collections.impl.list.mutable.ListAdapter;
 import org.fusesource.jansi.Ansi;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -94,17 +92,14 @@ class SyntaxHighlighterListenerTest
 			"id: Long[0..1]; // note\n/* doc */ (x != 42 && true) { \"Alice\", 'c' }\n"
 		);
 		var lexer = new KlassLexer(charStream);
+		lexer.setTokenFactory(new KlassTokenFactory());
 		var tokenStream = new CommonTokenStream(lexer);
 		tokenStream.fill();
 
-		MapIterable<Token, TokenCategory> tokenCategories = LexerBasedTokenCategorizer.findTokenCategoriesFromLexer(
-			tokenStream
-		);
-
-		ImmutableList<String> actual = tokenCategories
-			.keyValuesView()
-			.collect((pair) -> pair.getOne().getText().replace("\n", "\\n") + " -> " + pair.getTwo())
-			.toList()
+		ImmutableList<String> actual = ListAdapter.adapt(tokenStream.getTokens())
+			.selectInstancesOf(KlassToken.class)
+			.select((token) -> token.getTokenCategory().isPresent())
+			.collect((token) -> token.getText().replace("\n", "\\n") + " -> " + token.getTokenCategory().orElseThrow())
 			.toImmutable();
 
 		assertThat(actual).isEqualTo(
@@ -157,6 +152,7 @@ class SyntaxHighlighterListenerTest
 		var sourceName = "example.klass";
 		CodePointCharStream charStream = CharStreams.fromString(sourceCodeText, sourceName);
 		var lexer = new KlassLexer(charStream);
+		lexer.setTokenFactory(new KlassTokenFactory());
 		lexer.addErrorListener(THROWING_ERROR_LISTENER);
 		var tokenStream = new CommonTokenStream(lexer);
 		lexerStopwatch.stop();
@@ -173,19 +169,13 @@ class SyntaxHighlighterListenerTest
 		LOGGER.info("elapsedParser = {}", elapsedParser);
 
 		Stopwatch tokenCategorizerStopwatch = Stopwatch.createStarted();
-		MapIterable<Token, TokenCategory> tokenCategoriesFromLexer =
-			LexerBasedTokenCategorizer.findTokenCategoriesFromLexer(tokenStream);
-		MapIterable<Token, TokenCategory> tokenCategoriesFromParser =
-			ParserBasedTokenCategorizer.findTokenCategoriesFromParser(parseTree);
+		ParserBasedTokenCategorizer.categorizeTokens(parseTree);
 		tokenCategorizerStopwatch.stop();
 		Duration elapsedTokenCategorizer = tokenCategorizerStopwatch.elapsed();
 		LOGGER.info("elapsedTokenCategorizer = {}", elapsedTokenCategorizer);
 
 		Stopwatch rewriteStopwatch = Stopwatch.createStarted();
-		var ansiTokenColorizer = new AnsiTokenColorizer(
-			colorScheme,
-			new TokenCategories(tokenCategoriesFromLexer, tokenCategoriesFromParser)
-		);
+		var ansiTokenColorizer = new AnsiTokenColorizer(colorScheme);
 
 		Ansi ansi = Ansi.ansi();
 		colorScheme.background(ansi);

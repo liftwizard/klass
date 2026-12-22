@@ -16,10 +16,9 @@
 
 package cool.klass.model.converter.compiler.token.categorizing.parser;
 
-import java.util.LinkedHashMap;
-
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.token.categories.KlassToken;
 import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import cool.klass.model.meta.grammar.KlassBaseListener;
 import cool.klass.model.meta.grammar.KlassParser.AbstractDeclarationContext;
@@ -82,38 +81,15 @@ import cool.klass.model.meta.grammar.KlassParser.UrlConstantContext;
 import cool.klass.model.meta.grammar.KlassParser.VerbContext;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
-import org.antlr.v4.runtime.tree.ParseTreeListener;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
-import org.eclipse.collections.api.map.MapIterable;
-import org.eclipse.collections.api.map.MutableMapIterable;
-import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class ParserBasedTokenCategorizer
 	extends KlassBaseListener
 {
-	@Nonnull
-	private final MutableMapIterable<Token, TokenCategory> tokenCategories = OrderedMapAdapter.adapt(
-		new LinkedHashMap<>()
-	);
-
-	@Nonnull
-	public MutableMapIterable<Token, TokenCategory> getTokenCategories()
-	{
-		return this.tokenCategories.asUnmodifiable();
-	}
-
-	@Nonnull
-	public static MapIterable<Token, TokenCategory> findTokenCategoriesFromParser(@Nonnull ParseTree parseTree)
-	{
-		var listener = new ParserBasedTokenCategorizer();
-		findTokenCategoriesFromParser(parseTree, listener);
-		return listener.tokenCategories.asUnmodifiable();
-	}
-
-	public static void findTokenCategoriesFromParser(ParseTree parseTree, ParseTreeListener listener)
+	public static void categorizeTokens(@Nonnull ParseTree parseTree)
 	{
 		var parseTreeWalker = new ParseTreeWalker();
-		parseTreeWalker.walk(listener, parseTree);
+		parseTreeWalker.walk(new ParserBasedTokenCategorizer(), parseTree);
 	}
 
 	@Override
@@ -522,10 +498,6 @@ public class ParserBasedTokenCategorizer
 
 	private void put(Token token, TokenCategory tokenCategory)
 	{
-		TokenCategory duplicate = this.tokenCategories.put(token, tokenCategory);
-		if (duplicate != null)
-		{
-			throw new RuntimeException("Duplicate token: " + token.getText());
-		}
+		((KlassToken) token).setTokenCategory(tokenCategory);
 	}
 }

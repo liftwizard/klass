@@ -29,7 +29,6 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.AnsiTokenColorizer;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
-import cool.klass.model.converter.compiler.token.categories.TokenCategories;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
@@ -41,10 +40,6 @@ import org.fusesource.jansi.Ansi;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Renders compiler annotations as text, with syntax-colored source snippets.
- * Annotations are pure data, so the color scheme lives here instead, chosen by the caller and combined with the TokenCategories of the CompilationResult.
- */
 public final class CompilerAnnotationRenderer
 {
 	private static final Logger LOGGER = LoggerFactory.getLogger(CompilerAnnotationRenderer.class);
@@ -55,10 +50,10 @@ public final class CompilerAnnotationRenderer
 	@Nonnull
 	private final AnsiTokenColorizer ansiTokenColorizer;
 
-	public CompilerAnnotationRenderer(@Nonnull AnsiColorScheme colorScheme, @Nonnull TokenCategories tokenCategories)
+	public CompilerAnnotationRenderer(@Nonnull AnsiColorScheme colorScheme)
 	{
 		this.colorScheme = Objects.requireNonNull(colorScheme);
-		this.ansiTokenColorizer = new AnsiTokenColorizer(colorScheme, tokenCategories);
+		this.ansiTokenColorizer = new AnsiTokenColorizer(colorScheme);
 	}
 
 	@Nonnull

@@ -240,10 +240,7 @@ public abstract class AbstractGenerateMojo
 		{
 			this.getLog().info("No color scheme configured, using default");
 		}
-		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
-			ansiColorScheme,
-			compilationResult.tokenCategories()
-		);
+		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(ansiColorScheme);
 		for (CompilerAnnotation compilerAnnotation : compilationResult.compilerAnnotations())
 		{
 			this.logCompilerAnnotation(compilerAnnotation, compilerAnnotationRenderer);

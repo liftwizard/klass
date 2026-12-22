@@ -27,6 +27,7 @@ import javax.annotation.Nullable;
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.generator.file.AbstractFileGenerator;
+import cool.klass.model.converter.compiler.token.categories.KlassToken;
 import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.NamedElement;
@@ -64,7 +65,7 @@ public class KlassSourceCodeHtmlGenerator
 		Optional<String> memberNameToHighlight
 	)
 	{
-		Optional<TokenCategory> maybeTokenCategory = domainModel.getTokenCategory(token);
+		Optional<TokenCategory> maybeTokenCategory = ((KlassToken) token).getTokenCategory();
 		Optional<ElementWithSourceCode> maybeElementByReference = domainModel.getElementByReference(token);
 		Optional<ElementWithSourceCode> maybeElementByDeclaration = domainModel.getElementByDeclaration(token);
 

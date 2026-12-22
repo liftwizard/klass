@@ -32,7 +32,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
-import cool.klass.model.converter.compiler.token.categories.TokenCategories;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
 import cool.klass.model.meta.domain.DomainModelImpl.DomainModelBuilder;
@@ -681,7 +680,7 @@ public class AntlrDomainModel
 	// </editor-fold>
 
 	@Nonnull
-	public DomainModelBuilder build(ImmutableList<CompilationUnit> compilationUnits, TokenCategories tokenCategories)
+	public DomainModelBuilder build(ImmutableList<CompilationUnit> compilationUnits)
 	{
 		ImmutableList<SourceCodeBuilderImpl> sourceCodeBuilders = compilationUnits.collect(CompilationUnit::build);
 		ImmutableList<EnumerationBuilder> enumerationBuilders = this.enumerations
@@ -726,8 +725,7 @@ public class AntlrDomainModel
 			classBuilders,
 			associationBuilders,
 			projectionBuilders,
-			serviceGroupBuilders,
-			tokenCategories
+			serviceGroupBuilders
 		);
 	}
 }

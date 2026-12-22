@@ -21,8 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.token.categories.TokenCategories;
-import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
 import cool.klass.model.meta.domain.EnumerationImpl.EnumerationBuilder;
@@ -59,9 +57,6 @@ public final class DomainModelImpl
 {
 	@Nonnull
 	private final ImmutableList<SourceCode> sourceCodes;
-
-	@Nonnull
-	private final TokenCategories tokenCategories;
 
 	@Nonnull
 	private final DomainModelDeclarations domainModelDeclarations;
@@ -106,7 +101,6 @@ public final class DomainModelImpl
 
 	private DomainModelImpl(
 		@Nonnull ImmutableList<SourceCode> sourceCodes,
-		@Nonnull TokenCategories tokenCategories,
 		@Nonnull DomainModelDeclarations domainModelDeclarations,
 		@Nonnull DomainModelReferences domainModelReferences,
 		@Nonnull ImmutableList<TopLevelElement> topLevelElements,
@@ -120,7 +114,6 @@ public final class DomainModelImpl
 	)
 	{
 		this.sourceCodes = Objects.requireNonNull(sourceCodes);
-		this.tokenCategories = Objects.requireNonNull(tokenCategories);
 		this.domainModelDeclarations = Objects.requireNonNull(domainModelDeclarations);
 		this.domainModelReferences = Objects.requireNonNull(domainModelReferences);
 		this.topLevelElements = Objects.requireNonNull(topLevelElements);
@@ -147,12 +140,6 @@ public final class DomainModelImpl
 	public ImmutableList<SourceCode> getSourceCodes()
 	{
 		return this.sourceCodes;
-	}
-
-	@Override
-	public Optional<TokenCategory> getTokenCategory(Token token)
-	{
-		return this.tokenCategories.getTokenCategory(token);
 	}
 
 	@Override
@@ -385,9 +372,6 @@ public final class DomainModelImpl
 		@Nonnull
 		private final ImmutableList<ServiceGroupBuilder> serviceGroupBuilders;
 
-		@Nonnull
-		private final TokenCategories tokenCategories;
-
 		public DomainModelBuilder(
 			@Nonnull ImmutableList<SourceCodeBuilderImpl> sourceCodeBuilders,
 			@Nonnull ImmutableList<TopLevelElementBuilder> topLevelElementBuilders,
@@ -397,8 +381,7 @@ public final class DomainModelImpl
 			@Nonnull ImmutableList<KlassBuilder> classBuilders,
 			@Nonnull ImmutableList<AssociationBuilder> associationBuilders,
 			@Nonnull ImmutableList<ProjectionBuilder> projectionBuilders,
-			@Nonnull ImmutableList<ServiceGroupBuilder> serviceGroupBuilders,
-			@Nonnull TokenCategories tokenCategories
+			@Nonnull ImmutableList<ServiceGroupBuilder> serviceGroupBuilders
 		)
 		{
 			this.sourceCodeBuilders = Objects.requireNonNull(sourceCodeBuilders);
@@ -410,7 +393,6 @@ public final class DomainModelImpl
 			this.associationBuilders = Objects.requireNonNull(associationBuilders);
 			this.projectionBuilders = Objects.requireNonNull(projectionBuilders);
 			this.serviceGroupBuilders = Objects.requireNonNull(serviceGroupBuilders);
-			this.tokenCategories = Objects.requireNonNull(tokenCategories);
 		}
 
 		@Nonnull
@@ -454,7 +436,6 @@ public final class DomainModelImpl
 
 			return new DomainModelImpl(
 				sourceCodes,
-				this.tokenCategories,
 				domainModelDeclarations,
 				domainModelReferences,
 				topLevelElements,

@@ -18,13 +18,10 @@ package cool.klass.model.converter.compiler.benchmarks;
 
 import java.util.concurrent.TimeUnit;
 
-import cool.klass.model.converter.compiler.token.categories.TokenCategory;
-import cool.klass.model.converter.compiler.token.categorizing.lexer.LexerBasedTokenCategorizer;
+import cool.klass.model.converter.compiler.token.categorizing.lexer.KlassTokenFactory;
 import cool.klass.model.meta.grammar.KlassLexer;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.Token;
-import org.eclipse.collections.api.map.MapIterable;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -32,13 +29,9 @@ import org.openjdk.jmh.annotations.Measurement;
 import org.openjdk.jmh.annotations.Mode;
 import org.openjdk.jmh.annotations.OutputTimeUnit;
 import org.openjdk.jmh.annotations.Scope;
-import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
 
-/**
- * Measures lexer-based token categorization alone, over a token stream that is lexed once up front.
- */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
@@ -47,19 +40,13 @@ import org.openjdk.jmh.annotations.Warmup;
 @Fork(3)
 public class LexerTokenCategorizerBenchmark
 {
-	private CommonTokenStream tokenStream;
-
-	@Setup
-	public void setUp(KlassSourceState source)
+	@Benchmark
+	public CommonTokenStream categorizeTokens(KlassSourceState source)
 	{
 		var lexer = new KlassLexer(CharStreams.fromString(source.getSourceCodeText(), source.getSourceName()));
-		this.tokenStream = new CommonTokenStream(lexer);
-		this.tokenStream.fill();
-	}
-
-	@Benchmark
-	public MapIterable<Token, TokenCategory> categorizeTokens()
-	{
-		return LexerBasedTokenCategorizer.findTokenCategoriesFromLexer(this.tokenStream);
+		lexer.setTokenFactory(new KlassTokenFactory());
+		var tokenStream = new CommonTokenStream(lexer);
+		tokenStream.fill();
+		return tokenStream;
 	}
 }

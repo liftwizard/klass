@@ -16,64 +16,48 @@
 
 package cool.klass.model.converter.compiler.token.categorizing.lexer;
 
-import java.util.LinkedHashMap;
-
+import cool.klass.model.converter.compiler.token.categories.KlassToken;
 import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import cool.klass.model.meta.grammar.KlassLexer;
-import org.antlr.v4.runtime.BufferedTokenStream;
+import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.Token;
-import org.eclipse.collections.api.map.MapIterable;
-import org.eclipse.collections.api.map.MutableMapIterable;
-import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.antlr.v4.runtime.TokenFactory;
+import org.antlr.v4.runtime.TokenSource;
+import org.antlr.v4.runtime.misc.Pair;
 
-public final class LexerBasedTokenCategorizer
+public final class KlassTokenFactory
+	implements TokenFactory<KlassToken>
 {
 	private static final TokenCategory[] TOKEN_CATEGORIES_BY_TYPE = buildTokenCategoriesByType();
 
-	private LexerBasedTokenCategorizer()
-	{
-		throw new AssertionError("Suppress default constructor for noninstantiability");
-	}
-
-	public static MapIterable<Token, TokenCategory> findTokenCategoriesFromLexer(BufferedTokenStream tokenStream)
-	{
-		MutableMapIterable<Token, TokenCategory> tokenCategories = OrderedMapAdapter.adapt(new LinkedHashMap<>());
-		findTokenCategoriesFromLexer(tokenStream, tokenCategories);
-		return tokenCategories.asUnmodifiable();
-	}
-
-	public static void findTokenCategoriesFromLexer(
-		BufferedTokenStream tokenStream,
-		MutableMapIterable<Token, TokenCategory> tokenCategories
+	@Override
+	public KlassToken create(
+		Pair<TokenSource, CharStream> source,
+		int type,
+		String text,
+		int channel,
+		int start,
+		int stop,
+		int line,
+		int charPositionInLine
 	)
 	{
-		for (Token token : tokenStream.getTokens())
-		{
-			LexerBasedTokenCategorizer.findTokenCategoriesFromLexer(token, tokenCategories);
-		}
+		TokenCategory tokenCategory = KlassTokenFactory.getTokenCategory(type, channel);
+		var token = new KlassToken(source, type, channel, start, stop, tokenCategory);
+		token.setLine(line);
+		token.setCharPositionInLine(charPositionInLine);
+		token.setText(text);
+		return token;
 	}
 
-	private static void findTokenCategoriesFromLexer(
-		Token token,
-		MutableMapIterable<Token, TokenCategory> tokenCategories
-	)
+	@Override
+	public KlassToken create(int type, String text)
 	{
-		TokenCategory tokenCategory = LexerBasedTokenCategorizer.getTokenCategory(token);
-		if (tokenCategory == null)
-		{
-			return;
-		}
-
-		TokenCategory duplicate = tokenCategories.put(token, tokenCategory);
-		if (duplicate != null)
-		{
-			throw new AssertionError(token);
-		}
+		return this.create(new Pair<>(null, null), type, text, Token.DEFAULT_CHANNEL, 0, 0, 0, -1);
 	}
 
-	private static TokenCategory getTokenCategory(Token token)
+	private static TokenCategory getTokenCategory(int tokenType, int channel)
 	{
-		int channel = token.getChannel();
 		if (channel == KlassLexer.COMMENTS_CHANNEL)
 		{
 			return TokenCategory.BLOCK_COMMENT;
@@ -83,7 +67,6 @@ public final class LexerBasedTokenCategorizer
 			return TokenCategory.LINE_COMMENT;
 		}
 
-		int tokenType = token.getType();
 		if (tokenType == Token.EOF)
 		{
 			return TokenCategory.END_OF_FILE;
@@ -101,7 +84,7 @@ public final class LexerBasedTokenCategorizer
 			String symbolicName = KlassLexer.VOCABULARY.getSymbolicName(tokenType);
 			if (symbolicName != null)
 			{
-				result[tokenType] = LexerBasedTokenCategorizer.getTokenCategoryBySymbolicName(symbolicName);
+				result[tokenType] = KlassTokenFactory.getTokenCategoryBySymbolicName(symbolicName);
 			}
 		}
 		return result;

@@ -32,6 +32,7 @@ import com.google.common.base.Splitter;
 import cool.klass.model.converter.compiler.parser.ThrowingErrorListener;
 import cool.klass.model.converter.compiler.phase.AbstractCompilerPhase;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.token.categorizing.lexer.KlassTokenFactory;
 import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
 import cool.klass.model.meta.domain.SourceCodeImpl.SourceCodeBuilderImpl;
 import cool.klass.model.meta.grammar.KlassLexer;
@@ -299,6 +300,7 @@ public final class CompilationUnit
 	)
 	{
 		var lexer = new CompilationUnitLexer(charStream);
+		lexer.setTokenFactory(new KlassTokenFactory());
 		lexer.addErrorListener(errorListener);
 		return lexer;
 	}
