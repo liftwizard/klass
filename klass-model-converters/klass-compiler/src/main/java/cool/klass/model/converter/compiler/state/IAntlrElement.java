@@ -113,6 +113,17 @@ public interface IAntlrElement
 			.distinct();
 	}
 
+	/**
+	 * {@return the compilation unit this element is drawn in, which for an in-place macro's element is the one it is grafted into}
+	 */
+	@Nonnull
+	default CompilationUnit getRootCompilationUnit()
+	{
+		return IAntlrElement.getCompilationUnits(this.getSurroundingElements().newWith(this))
+			.reject(CompilationUnit::isGrafted)
+			.getOnly();
+	}
+
 	default TokenRange getContextBefore()
 	{
 		throw new UnsupportedOperationException(
