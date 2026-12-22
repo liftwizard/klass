@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
@@ -34,11 +33,10 @@ public class AntlrDataTypePropertyReference
 
 	public AntlrDataTypePropertyReference(
 		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrMemberReferencePath memberReferencePath
 	)
 	{
-		super(dataTypePropertyReferenceContext, compilationUnit);
+		super(dataTypePropertyReferenceContext);
 		this.memberReferencePath = Objects.requireNonNull(memberReferencePath);
 	}
 

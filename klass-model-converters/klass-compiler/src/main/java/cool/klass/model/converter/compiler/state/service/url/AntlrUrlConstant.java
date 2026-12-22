@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrOrdinalElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -33,13 +32,9 @@ public class AntlrUrlConstant
 {
 	private UrlConstantBuilder elementBuilder;
 
-	public AntlrUrlConstant(
-		@Nonnull UrlConstantContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		int ordinal
-	)
+	public AntlrUrlConstant(@Nonnull UrlConstantContext elementContext, int ordinal)
 	{
-		super(elementContext, compilationUnit, ordinal);
+		super(elementContext, ordinal);
 	}
 
 	@Nonnull

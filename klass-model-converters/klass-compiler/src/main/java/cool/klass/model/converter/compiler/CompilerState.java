@@ -33,7 +33,6 @@ import cool.klass.model.meta.domain.DomainModelImpl.DomainModelBuilder;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.grammar.KlassListener;
 import cool.klass.model.meta.grammar.KlassParser;
-import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
@@ -79,9 +78,7 @@ public class CompilerState
 		parserContext.setParent(inPlaceContext);
 		inPlaceContext.addChild(parserContext);
 
-		this.compilerWalk.enterInPlaceCompilationUnit(compilationUnit);
 		this.compilerInput.runInPlaceCompilerMacro(compilationUnit, Lists.immutable.with(listeners));
-		this.compilerWalk.exitInPlaceCompilationUnit();
 	}
 
 	public void runRootCompilerMacro(
@@ -210,21 +207,6 @@ public class CompilerState
 		protected KlassListener getDelegate()
 		{
 			return CompilerState.this.compilerWalk.asListener();
-		}
-
-		@Override
-		public void enterCompilationUnit(@Nonnull CompilationUnitContext ctx)
-		{
-			super.enterCompilationUnit(ctx);
-			CompilationUnit currentCompilationUnit = CompilerState.this.compilerInput.getCompilationUnitByContext(ctx);
-			CompilerState.this.compilerWalk.enterCompilationUnit(currentCompilationUnit);
-		}
-
-		@Override
-		public void exitCompilationUnit(@Nonnull CompilationUnitContext ctx)
-		{
-			super.exitCompilationUnit(ctx);
-			CompilerState.this.compilerWalk.exitCompilationUnit();
 		}
 	}
 }

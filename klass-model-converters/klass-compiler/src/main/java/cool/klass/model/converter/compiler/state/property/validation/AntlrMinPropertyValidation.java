@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.property.validation;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.property.validation.MinPropertyValidationImpl.MinPropertyValidationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.MinValidationContext;
@@ -34,12 +32,11 @@ public class AntlrMinPropertyValidation
 
 	public AntlrMinPropertyValidation(
 		@Nonnull MinValidationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty,
 		int number
 	)
 	{
-		super(elementContext, compilationUnit, owningProperty, number);
+		super(elementContext, owningProperty, number);
 	}
 
 	@Override

@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -38,12 +37,11 @@ public class AntlrAssociationEndReference
 
 	public AntlrAssociationEndReference(
 		@Nonnull AssociationEndReferenceContext associationEndReferenceContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrMemberReferencePath memberReferencePath,
 		@Nonnull AntlrAssociationEnd associationEnd
 	)
 	{
-		super(associationEndReferenceContext, compilationUnit);
+		super(associationEndReferenceContext);
 		this.memberReferencePath = Objects.requireNonNull(memberReferencePath);
 		this.associationEnd = Objects.requireNonNull(associationEnd);
 	}

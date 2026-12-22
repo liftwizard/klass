@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -84,7 +82,6 @@ public class AssociationPhase
 
 		var associationEnd = new AntlrAssociationEnd(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.association.getNumAssociationEnds() + 1,
 			ctx.identifier(),
 			this.association
@@ -120,12 +117,7 @@ public class AssociationPhase
 			return;
 		}
 
-		var antlrAssociationEndModifier = new AntlrModifier(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			associationEnd.getNumModifiers() + 1,
-			associationEnd
-		);
+		var antlrAssociationEndModifier = new AntlrModifier(ctx, associationEnd.getNumModifiers() + 1, associationEnd);
 		associationEnd.enterModifier(antlrAssociationEndModifier);
 	}
 }

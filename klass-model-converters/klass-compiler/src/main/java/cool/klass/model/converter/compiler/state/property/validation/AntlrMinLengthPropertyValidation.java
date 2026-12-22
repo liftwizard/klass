@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.property.validation;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.property.validation.MinLengthPropertyValidationImpl.MinLengthPropertyValidationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.MinLengthValidationContext;
@@ -34,12 +32,11 @@ public class AntlrMinLengthPropertyValidation
 
 	public AntlrMinLengthPropertyValidation(
 		@Nonnull MinLengthValidationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty,
 		int number
 	)
 	{
-		super(elementContext, compilationUnit, owningProperty, number);
+		super(elementContext, owningProperty, number);
 	}
 
 	@Override

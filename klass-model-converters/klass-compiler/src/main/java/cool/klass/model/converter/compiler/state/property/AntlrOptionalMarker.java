@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
@@ -34,11 +33,10 @@ public class AntlrOptionalMarker
 
 	public AntlrOptionalMarker(
 		@Nonnull OptionalMarkerContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
 	}
 

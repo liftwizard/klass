@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.criteria;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -35,13 +33,9 @@ public abstract class AntlrBinaryCriteria
 	protected AntlrCriteria left;
 	protected AntlrCriteria right;
 
-	protected AntlrBinaryCriteria(
-		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull IAntlrElement criteriaOwner
-	)
+	protected AntlrBinaryCriteria(@Nonnull ParserRuleContext elementContext, @Nonnull IAntlrElement criteriaOwner)
 	{
-		super(elementContext, compilationUnit, criteriaOwner);
+		super(elementContext, criteriaOwner);
 	}
 
 	@Nonnull

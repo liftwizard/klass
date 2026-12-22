@@ -23,7 +23,6 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.TokenRange;
@@ -55,7 +54,6 @@ public class AntlrProjectionReferenceProperty
 
 	public AntlrProjectionReferenceProperty(
 		@Nonnull ProjectionReferencePropertyContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier classifier,
@@ -64,7 +62,7 @@ public class AntlrProjectionReferenceProperty
 		@Nonnull AntlrReferenceProperty<?> referenceProperty
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext, classifier);
+		super(elementContext, ordinal, nameContext, classifier);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
 		this.referenceProperty = Objects.requireNonNull(referenceProperty);

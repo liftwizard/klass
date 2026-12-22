@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
@@ -44,12 +43,11 @@ public class AntlrUserLiteral
 
 	public AntlrUserLiteral(
 		@Nonnull NativeLiteralContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull IAntlrElement expressionValueOwner,
 		@Nonnull Optional<AntlrClass> userClass
 	)
 	{
-		super(elementContext, compilationUnit, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
 		this.userClass = Objects.requireNonNull(userClass);
 	}
 

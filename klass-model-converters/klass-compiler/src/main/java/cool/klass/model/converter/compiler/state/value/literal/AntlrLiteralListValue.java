@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.value.literal;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -42,11 +40,10 @@ public class AntlrLiteralListValue
 
 	public AntlrLiteralListValue(
 		@Nonnull LiteralListContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
 	}
 
 	public void enterLiteral(@Nonnull AbstractAntlrLiteralValue literal)

@@ -22,7 +22,6 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -53,13 +52,12 @@ public class AntlrOrderByMemberReferencePath
 
 	public AntlrOrderByMemberReferencePath(
 		@Nonnull OrderByMemberReferencePathContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrOrderBy orderBy,
 		int ordinal,
 		@Nonnull AntlrThisMemberReferencePath thisMemberReferencePath
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.orderBy = Objects.requireNonNull(orderBy);
 		this.ordinal = ordinal;
 		this.thisMemberReferencePath = Objects.requireNonNull(thisMemberReferencePath);

@@ -22,7 +22,6 @@ import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 
@@ -33,13 +32,12 @@ public class AntlrPackage
 
 	public AntlrPackage(
 		@Nonnull PackageDeclarationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull ParserRuleContext nameContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 	}
 

@@ -17,7 +17,6 @@
 package cool.klass.model.converter.compiler.phase;
 
 import java.util.List;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -55,14 +54,7 @@ public class InheritancePhase
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
 		AntlrClass klass = compilerWalk.getKlass();
 		klass.enterExtendsDeclaration(superClass);
-		klass.enterClassReference(
-			new AntlrClassReference(
-				classReferenceContext,
-				Optional.of(compilerWalk.getCurrentCompilationUnit()),
-				klass,
-				superClass
-			)
-		);
+		klass.enterClassReference(new AntlrClassReference(classReferenceContext, klass, superClass));
 	}
 
 	@Override
@@ -81,12 +73,7 @@ public class InheritancePhase
 			AntlrInterface iface = this.compilerState.getDomainModel().getInterfaceByName(interfaceName);
 
 			classifier.enterInterfaceReference(
-				new AntlrInterfaceReference(
-					interfaceReferenceContext,
-					Optional.of(compilerWalk.getCurrentCompilationUnit()),
-					classifier,
-					iface
-				)
+				new AntlrInterfaceReference(interfaceReferenceContext, classifier, iface)
 			);
 		}
 	}

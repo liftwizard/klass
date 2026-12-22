@@ -23,7 +23,6 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
@@ -51,7 +50,6 @@ public class AntlrParameter
 {
 	public static final AntlrParameter AMBIGUOUS = new AntlrParameter(
 		new ParserRuleContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrEnumeration.AMBIGUOUS,
@@ -67,7 +65,6 @@ public class AntlrParameter
 
 	public static final AntlrParameter NOT_FOUND = new AntlrParameter(
 		new ParserRuleContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrEnumeration.NOT_FOUND,
@@ -100,14 +97,13 @@ public class AntlrParameter
 
 	public AntlrParameter(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrType type,
 		@Nonnull IAntlrElement parameterOwner
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.type = Objects.requireNonNull(type);
 		this.parameterOwner = Objects.requireNonNull(parameterOwner);
 	}

@@ -16,11 +16,8 @@
 
 package cool.klass.model.converter.compiler.state.criteria;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -35,13 +32,9 @@ import org.eclipse.collections.api.map.OrderedMap;
 public class NativeAntlrCriteria
 	extends AntlrCriteria
 {
-	public NativeAntlrCriteria(
-		@Nonnull CriteriaNativeContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull IAntlrElement criteriaOwner
-	)
+	public NativeAntlrCriteria(@Nonnull CriteriaNativeContext elementContext, @Nonnull IAntlrElement criteriaOwner)
 	{
-		super(elementContext, compilationUnit, criteriaOwner);
+		super(elementContext, criteriaOwner);
 	}
 
 	@Nonnull

@@ -74,7 +74,6 @@ public class EnumerationsPhase
 
 		var enumerationLiteral = new AntlrEnumerationLiteral(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.enumeration.getNumLiterals() + 1,
 			ctx.identifier(),
 			prettyName,

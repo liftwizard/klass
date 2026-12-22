@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public abstract class AbstractAntlrClassifierReference<
@@ -39,12 +38,11 @@ public abstract class AbstractAntlrClassifierReference<
 
 	protected AbstractAntlrClassifierReference(
 		@Nonnull ContextType elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull OwnerType owner,
 		@Nonnull ClassifierType classifier
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.owner = Objects.requireNonNull(owner);
 		this.classifier = Objects.requireNonNull(classifier);
 	}

@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.criteria;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.criteria.AndCriteriaImpl.AndCriteriaBuilder;
@@ -33,13 +31,9 @@ public class AntlrAndCriteria
 {
 	private AndCriteriaBuilder elementBuilder;
 
-	public AntlrAndCriteria(
-		@Nonnull CriteriaExpressionAndContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull IAntlrElement criteriaOwner
-	)
+	public AntlrAndCriteria(@Nonnull CriteriaExpressionAndContext elementContext, @Nonnull IAntlrElement criteriaOwner)
 	{
-		super(elementContext, compilationUnit, criteriaOwner);
+		super(elementContext, criteriaOwner);
 	}
 
 	@Nonnull

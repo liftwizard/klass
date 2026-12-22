@@ -22,7 +22,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
@@ -51,7 +50,6 @@ public class AntlrUrl
 {
 	public static final AntlrUrl AMBIGUOUS = new AntlrUrl(
 		new UrlDeclarationContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		AntlrServiceGroup.AMBIGUOUS
 	);
 
@@ -80,13 +78,9 @@ public class AntlrUrl
 
 	private UrlBuilder elementBuilder;
 
-	public AntlrUrl(
-		@Nonnull UrlDeclarationContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull AntlrServiceGroup serviceGroup
-	)
+	public AntlrUrl(@Nonnull UrlDeclarationContext elementContext, @Nonnull AntlrServiceGroup serviceGroup)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.serviceGroup = Objects.requireNonNull(serviceGroup);
 	}
 

@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -90,7 +88,6 @@ public class ParameterizedPropertyPhase
 
 		this.parameterizedProperty = new AntlrParameterizedProperty(
 			ctx,
-			Optional.of(compilerWalk.getCurrentCompilationUnit()),
 			compilerWalk.getNumClassifierMembers(),
 			ctx.identifier(),
 			thisReference
@@ -199,7 +196,6 @@ public class ParameterizedPropertyPhase
 
 		var modifier = new AntlrModifier(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.parameterizedProperty.getNumModifiers() + 1,
 			this.parameterizedProperty
 		);
@@ -216,12 +212,7 @@ public class ParameterizedPropertyPhase
 		}
 
 		int ordinal = this.parameter.getNumModifiers();
-		var modifier = new AntlrModifier(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			ordinal,
-			this.parameter
-		);
+		var modifier = new AntlrModifier(ctx, ordinal, this.parameter);
 		this.parameter.enterModifier(modifier);
 	}
 
@@ -239,19 +230,12 @@ public class ParameterizedPropertyPhase
 
 		this.parameter = new AntlrParameter(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.parameterOwner.getNumParameters() + 1,
 			identifierContext,
 			typeState,
 			(IAntlrElement) this.parameterOwner
 		);
-		this.parameter.enterDataTypeReference(
-			new AntlrDataTypeReference(
-				typeContext,
-				Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-				this.parameter
-			)
-		);
+		this.parameter.enterDataTypeReference(new AntlrDataTypeReference(typeContext, this.parameter));
 		this.multiplicityOwner = this.parameter;
 		this.parameterOwner.enterParameterDeclaration(this.parameter);
 	}

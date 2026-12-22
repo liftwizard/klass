@@ -17,13 +17,11 @@
 package cool.klass.model.converter.compiler.state;
 
 import java.util.Objects;
-import java.util.Optional;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -106,12 +104,11 @@ public abstract class AntlrNamedElement
 
 	protected AntlrNamedElement(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull ParserRuleContext nameContext
 	)
 	{
-		super(elementContext, compilationUnit, ordinal);
+		super(elementContext, ordinal);
 		this.nameContext = Objects.requireNonNull(nameContext);
 	}
 

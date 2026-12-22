@@ -40,7 +40,7 @@ public abstract class AntlrPackageableElement
 		@Nonnull IdentifierContext nameContext
 	)
 	{
-		super(elementContext, compilationUnitState.getCompilationUnit(), ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 	}
 
