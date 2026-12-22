@@ -17,6 +17,7 @@
 package cool.klass.model.converter.compiler;
 
 import java.util.IdentityHashMap;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -38,6 +39,10 @@ public class CompilerInputState
 	private final MutableMap<ParserRuleContext, CompilationUnit> compilationUnitsByContext;
 
 	private final MutableList<CompilationUnit> inPlaceCompilationUnits = Lists.mutable.empty();
+
+	private final MutableMap<ParserRuleContext, CompilationUnit> inPlaceCompilationUnitsByContext = MapAdapter.adapt(
+		new IdentityHashMap<>()
+	);
 
 	public CompilerInputState(@Nonnull ImmutableCollection<CompilationUnit> compilationUnits)
 	{
@@ -73,6 +78,7 @@ public class CompilerInputState
 	)
 	{
 		this.inPlaceCompilationUnits.add(compilationUnit);
+		this.inPlaceCompilationUnitsByContext.put(compilationUnit.getParserContext(), compilationUnit);
 		var parseTreeWalker = new ParseTreeWalker();
 		for (ParseTreeListener listener : listeners)
 		{
@@ -93,5 +99,10 @@ public class CompilerInputState
 	public CompilationUnit getCompilationUnitByContext(ParserRuleContext ctx)
 	{
 		return this.compilationUnitsByContext.get(ctx);
+	}
+
+	public Optional<CompilationUnit> getInPlaceCompilationUnitByContext(ParserRuleContext ctx)
+	{
+		return Optional.ofNullable(this.inPlaceCompilationUnitsByContext.get(ctx));
 	}
 }

@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
+import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
 import cool.klass.model.meta.domain.operator.EqualityOperatorImpl.EqualityOperatorBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EqualityOperatorContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -37,10 +38,11 @@ public class AntlrEqualityOperator
 	public AntlrEqualityOperator(
 		@Nonnull EqualityOperatorContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull String operatorText
+		@Nonnull String operatorText,
+		@Nonnull OperatorAntlrCriteria owningOperatorAntlrCriteria
 	)
 	{
-		super(elementContext, compilationUnit, operatorText);
+		super(elementContext, compilationUnit, operatorText, owningOperatorAntlrCriteria);
 	}
 
 	@Nonnull

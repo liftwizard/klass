@@ -21,16 +21,9 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
-import cool.klass.model.converter.compiler.phase.criteria.CriteriaVisitor;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
-import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
-import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
-import cool.klass.model.meta.grammar.KlassVisitor;
-import org.antlr.v4.runtime.tree.ParseTreeWalker;
-import org.eclipse.collections.api.list.MutableList;
 
 public class RelationshipPhase
 	extends AbstractCompilerPhase
@@ -53,35 +46,5 @@ public class RelationshipPhase
 			association
 		);
 		association.setRelationship(relationship);
-
-		KlassVisitor<AntlrCriteria> visitor = new CriteriaVisitor(this.compilerState, relationship);
-
-		CriteriaExpressionContext criteriaExpressionContext = ctx.criteriaExpression();
-		AntlrCriteria criteria = visitor.visit(criteriaExpressionContext);
-		relationship.setCriteria(criteria);
-
-		MutableList<AntlrAssociationEnd> associationEnds = association.getAssociationEnds();
-		if (associationEnds.size() != 2)
-		{
-			return;
-		}
-
-		if (association.isManyToMany())
-		{
-			return;
-		}
-
-		var listener = new PossibleJoinCriteriaListener(
-			this.compilerState.getDomainModel(),
-			association.getTargetEnd().getType()
-		);
-		new ParseTreeWalker().walk(listener, ctx);
-		relationship.setUnsupportedCriteria(listener.getUnsupportedCriteria());
-		relationship.setStringLiteralsOutsideAscii(listener.getStringLiteralsOutsideAscii());
-
-		if (listener.hasForeignKeys())
-		{
-			criteria.addForeignKeys();
-		}
 	}
 }

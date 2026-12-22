@@ -29,6 +29,7 @@ import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
@@ -71,6 +72,8 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
+import org.eclipse.collections.api.factory.Stacks;
+import org.eclipse.collections.api.stack.MutableStack;
 
 public class CompilerWalkState
 {
@@ -78,6 +81,8 @@ public class CompilerWalkState
 
 	@Nullable
 	private CompilationUnit currentCompilationUnit;
+
+	private final MutableStack<CompilationUnit> outerCompilationUnits = Stacks.mutable.empty();
 
 	@Nullable
 	private AntlrCompilationUnit compilationUnit;
@@ -158,6 +163,8 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrParameterOwner parameterOwner;
+
+	private final MutableStack<IAntlrElement> expressionValueOwners = Stacks.mutable.empty();
 
 	public CompilerWalkState(AntlrDomainModel domainModel)
 	{
@@ -323,6 +330,27 @@ public class CompilerWalkState
 		return this.parameterOwner;
 	}
 
+	public boolean hasExpressionValueOwner()
+	{
+		return this.expressionValueOwners.notEmpty();
+	}
+
+	@Nonnull
+	public IAntlrElement getExpressionValueOwner()
+	{
+		return this.expressionValueOwners.peek();
+	}
+
+	public void enterExpressionValueOwner(@Nonnull IAntlrElement expressionValueOwner)
+	{
+		this.expressionValueOwners.push(Objects.requireNonNull(expressionValueOwner));
+	}
+
+	public void exitExpressionValueOwner()
+	{
+		this.expressionValueOwners.pop();
+	}
+
 	public void enterCompilationUnit(CompilationUnit currentCompilationUnit)
 	{
 		this.currentCompilationUnit = currentCompilationUnit;
@@ -345,22 +373,23 @@ public class CompilerWalkState
 		this.packageNameContext = null;
 	}
 
-	public void withInPlaceCompilationUnit(CompilationUnit compilationUnit, Runnable runnable)
+	public void enterInPlaceCompilationUnit(@Nonnull CompilationUnit inPlaceCompilationUnit)
 	{
-		CompilationUnit oldCompilationUnit = this.currentCompilationUnit;
-		try
-		{
-			this.currentCompilationUnit = compilationUnit;
-			runnable.run();
-		}
-		finally
-		{
-			this.currentCompilationUnit = oldCompilationUnit;
-		}
+		this.outerCompilationUnits.push(this.currentCompilationUnit);
+		this.currentCompilationUnit = Objects.requireNonNull(inPlaceCompilationUnit);
+	}
+
+	public void exitInPlaceCompilationUnit()
+	{
+		this.currentCompilationUnit = this.outerCompilationUnits.pop();
 	}
 
 	public void assertEmpty()
 	{
+		if (this.outerCompilationUnits.notEmpty())
+		{
+			throw new AssertionError();
+		}
 		if (this.packageNameContext != null)
 		{
 			throw new AssertionError();
@@ -454,6 +483,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.parameterOwner != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.expressionValueOwners.notEmpty())
 		{
 			throw new AssertionError();
 		}

@@ -21,10 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
-import cool.klass.model.converter.compiler.phase.criteria.CriteriaVisitor;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceCriteria;
-import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaKeywordContext;
 
@@ -51,13 +48,6 @@ public class ServiceCriteriaPhase
 			serviceCriteriaKeyword,
 			this.compilerState.getCompilerWalk().getService()
 		);
-
-		CriteriaExpressionContext criteriaExpressionContext = ctx.criteriaExpression();
-
-		var criteriaVisitor = new CriteriaVisitor(this.compilerState, serviceCriteria);
-
-		AntlrCriteria antlrCriteria = criteriaVisitor.visit(criteriaExpressionContext);
-		serviceCriteria.setCriteria(antlrCriteria);
 
 		this.compilerState.getCompilerWalk().getService().enterServiceCriteriaDeclaration(serviceCriteria);
 	}

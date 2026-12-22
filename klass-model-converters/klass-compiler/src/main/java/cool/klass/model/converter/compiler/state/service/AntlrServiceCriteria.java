@@ -27,11 +27,13 @@ import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrServiceCriteria
 	extends AntlrElement
+	implements AntlrCriteriaOwner
 {
 	@Nonnull
 	private final String serviceCriteriaKeyword;
@@ -78,6 +80,7 @@ public class AntlrServiceCriteria
 		return Objects.requireNonNull(this.antlrCriteria);
 	}
 
+	@Override
 	public void setCriteria(@Nonnull AntlrCriteria antlrCriteria)
 	{
 		this.antlrCriteria = Objects.requireNonNull(antlrCriteria);

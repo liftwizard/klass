@@ -23,7 +23,6 @@ import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.CompilerState;
-import cool.klass.model.converter.compiler.phase.criteria.ExpressionValueVisitor;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
@@ -31,7 +30,6 @@ import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferenceP
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceOrderByDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public class OrderByPhase
@@ -129,15 +127,10 @@ public class OrderByPhase
 		@Nonnull OrderByMemberReferencePathContext orderByMemberReferencePathContext
 	)
 	{
-		var expressionValueVisitor = new ExpressionValueVisitor(
+		return CriteriaPhase.newThisMemberReferencePath(
 			this.compilerState,
-			this.compilerState.getCompilerWalk().getThisReference(),
+			orderByMemberReferencePathContext.thisMemberReferencePath(),
 			this.orderBy
 		);
-
-		ThisMemberReferencePathContext thisMemberReferencePathContext =
-			orderByMemberReferencePathContext.thisMemberReferencePath();
-
-		return expressionValueVisitor.visitThisMemberReferencePath(thisMemberReferencePathContext);
 	}
 }

@@ -25,6 +25,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
+import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.meta.domain.operator.StringOperatorImpl.StringOperatorBuilder;
 import cool.klass.model.meta.grammar.KlassParser.StringOperatorContext;
@@ -40,10 +41,11 @@ public class AntlrStringOperator
 	public AntlrStringOperator(
 		@Nonnull StringOperatorContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull String operatorText
+		@Nonnull String operatorText,
+		@Nonnull OperatorAntlrCriteria owningOperatorAntlrCriteria
 	)
 	{
-		super(elementContext, compilationUnit, operatorText);
+		super(elementContext, compilationUnit, operatorText, owningOperatorAntlrCriteria);
 	}
 
 	@Nonnull

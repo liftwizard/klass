@@ -38,27 +38,24 @@ public abstract class AntlrOperator
 	extends AntlrElement
 {
 	protected final String operatorText;
-	protected OperatorAntlrCriteria owningOperatorAntlrCriteria;
+	protected final OperatorAntlrCriteria owningOperatorAntlrCriteria;
 
 	protected AntlrOperator(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull String operatorText
+		@Nonnull String operatorText,
+		@Nonnull OperatorAntlrCriteria owningOperatorAntlrCriteria
 	)
 	{
 		super(elementContext, compilationUnit);
 		this.operatorText = Objects.requireNonNull(operatorText);
+		this.owningOperatorAntlrCriteria = Objects.requireNonNull(owningOperatorAntlrCriteria);
 	}
 
 	@Nonnull
 	public String getOperatorText()
 	{
 		return this.operatorText;
-	}
-
-	public void setOwningOperatorAntlrCriteria(OperatorAntlrCriteria operatorAntlrCriteria)
-	{
-		this.owningOperatorAntlrCriteria = Objects.requireNonNull(operatorAntlrCriteria);
 	}
 
 	@Nonnull
