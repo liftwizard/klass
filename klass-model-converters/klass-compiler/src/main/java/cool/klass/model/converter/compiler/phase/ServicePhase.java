@@ -121,11 +121,6 @@ public class ServicePhase
 		String projectionName = projectionReferenceContext.identifier().getText();
 		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
 
-		if (ctx.argumentList() != null && !ctx.argumentList().argument().isEmpty())
-		{
-			throw new AssertionError();
-		}
-
 		var projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service, projection);
 
 		this.service.enterServiceProjectionDispatch(projectionDispatch);

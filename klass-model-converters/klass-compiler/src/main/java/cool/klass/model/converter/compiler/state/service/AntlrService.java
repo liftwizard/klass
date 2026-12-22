@@ -204,6 +204,11 @@ public class AntlrService
 
 	private void reportUnreferencedUrlParameters(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		if (this.serviceProjectionDispatch.filter(AntlrServiceProjectionDispatch::hasArguments).isPresent())
+		{
+			return;
+		}
+
 		ImmutableList<AntlrParameter> urlParameters = this.url.getFormalParametersByName().toImmutableList();
 
 		MutableSet<AntlrParameter> referencedParameters = this.parameterReferences

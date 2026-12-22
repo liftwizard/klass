@@ -29,6 +29,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.ServiceProjectionDispatchBuilder;
+import cool.klass.model.meta.grammar.KlassParser.ArgumentListContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
 
@@ -123,6 +124,7 @@ public class AntlrServiceProjectionDispatch
 		}
 
 		this.reportForwardReference(compilerAnnotationHolder);
+		this.reportArguments(compilerAnnotationHolder);
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -141,6 +143,25 @@ public class AntlrServiceProjectionDispatch
 			this.projection.getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().projectionReference());
+	}
+
+	public boolean hasArguments()
+	{
+		ArgumentListContext argumentList = this.getElementContext().argumentList();
+		return argumentList != null && !argumentList.argument().isEmpty();
+	}
+
+	// TODO: Support projections with parameters
+	private void reportArguments(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.hasArguments())
+		{
+			String message = String.format(
+				"Service passes arguments to projection '%s'. Projections with parameters are not supported yet.",
+				this.projection.getName()
+			);
+			compilerAnnotationHolder.add("ERR_SRV_ARG", message, this, this.getElementContext().argumentList());
+		}
 	}
 
 	// </editor-fold>
