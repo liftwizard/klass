@@ -17,20 +17,8 @@
 package cool.klass.model.converter.compiler.annotation.service;
 
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
-import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ServiceProjectionArgumentErrorTest
 	extends AbstractKlassCompilerErrorTestCase
 {
-	@Test
-	@Override
-	public void smokeTest()
-	{
-		assertThatThrownBy(super::smokeTest)
-			.isExactlyInstanceOf(AssertionError.class)
-			.hasMessage(null)
-			.hasStackTraceContaining("ServicePhase.enterServiceProjectionDispatch");
-	}
 }
