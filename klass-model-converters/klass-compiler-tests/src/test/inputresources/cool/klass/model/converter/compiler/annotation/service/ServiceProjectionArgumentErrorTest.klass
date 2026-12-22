@@ -1,0 +1,31 @@
+package dummy
+
+class Question
+{
+    id: Long key;
+    title: String;
+}
+
+projection QuestionProjection on Question
+{
+    title: "Question title",
+}
+
+service QuestionResource on Question
+{
+    /question/emptyArgumentsOK/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria: this.id == id;
+            projection: QuestionProjection();
+        }
+
+    /question/{id: Long[1..1]}/{substring: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria: this.id == id;
+            projection: QuestionProjection(substring, 100);
+        }
+}
