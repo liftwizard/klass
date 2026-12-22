@@ -62,10 +62,7 @@ class ReladomoReadableInterfaceGeneratorTest
 		if (compilationResult.domainModelWithSourceCode().isEmpty())
 		{
 			ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult.compilerAnnotations();
-			var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
-				ColorSchemeProvider.getByName("dark"),
-				compilationResult.tokenCategories()
-			);
+			var compilerAnnotationRenderer = new CompilerAnnotationRenderer(ColorSchemeProvider.getByName("dark"));
 			String message = compilerAnnotations.collect(compilerAnnotationRenderer::render).makeString("\n");
 			fail(message);
 		}

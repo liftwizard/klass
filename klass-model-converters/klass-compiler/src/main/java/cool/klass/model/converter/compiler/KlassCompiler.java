@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler;
 
-import java.util.LinkedHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
@@ -57,17 +56,10 @@ import cool.klass.model.converter.compiler.phase.UrlParameterPhase;
 import cool.klass.model.converter.compiler.phase.VariableResolutionPhase;
 import cool.klass.model.converter.compiler.phase.VersionAssociationInferencePhase;
 import cool.klass.model.converter.compiler.phase.VersionClassInferencePhase;
-import cool.klass.model.converter.compiler.token.categories.TokenCategories;
-import cool.klass.model.converter.compiler.token.categories.TokenCategory;
-import cool.klass.model.converter.compiler.token.categorizing.lexer.LexerBasedTokenCategorizer;
 import cool.klass.model.converter.compiler.token.categorizing.parser.ParserBasedTokenCategorizer;
 import cool.klass.model.meta.grammar.KlassListener;
-import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.MapIterable;
-import org.eclipse.collections.api.map.MutableMapIterable;
-import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -177,41 +169,18 @@ public class KlassCompiler
 
 		CompilerInputState compilerInputState = this.compilerState.getCompilerInput();
 		ImmutableList<CompilationUnit> compilationUnits = compilerInputState.getCompilationUnits().toImmutable();
-		MapIterable<Token, TokenCategory> tokenCategoriesFromLexer = this.getTokenCategoriesFromLexer(
-			compilationUnits.newWithAll(compilerInputState.getInPlaceCompilationUnits())
-		);
 		// No in-place compilation units here: CompilerState.runInPlaceCompilerMacro grafts each macro's parse tree into its surrounding compilation unit, so walking that unit reaches the macro's rules too
-		MapIterable<Token, TokenCategory> tokenCategoriesFromParser = this.getTokenCategoriesFromParser(
-			compilationUnits
-		);
-
-		var tokenCategories = new TokenCategories(tokenCategoriesFromLexer, tokenCategoriesFromParser);
+		this.categorizeTokens(compilationUnits);
 
 		this.compilerState.reportErrors();
 		ImmutableList<CompilerAnnotation> compilerAnnotations = this.compilerState
 			.getCompilerAnnotationHolder()
 			.getCompilerAnnotations();
 
-		return this.compilerState.getCompilationResult(compilerAnnotations, tokenCategories);
+		return this.compilerState.getCompilationResult(compilerAnnotations);
 	}
 
-	private MapIterable<Token, TokenCategory> getTokenCategoriesFromLexer(
-		ImmutableList<CompilationUnit> compilationUnits
-	)
-	{
-		long numTokens = compilationUnits.sumOfInt((compilationUnit) -> compilationUnit.getTokenStream().size());
-		MutableMapIterable<Token, TokenCategory> tokenCategoriesFromLexer = OrderedMapAdapter.adapt(
-			LinkedHashMap.newLinkedHashMap(Math.toIntExact(numTokens))
-		);
-		compilationUnits
-			.collect(CompilationUnit::getTokenStream)
-			.forEachWith(LexerBasedTokenCategorizer::findTokenCategoriesFromLexer, tokenCategoriesFromLexer);
-		return tokenCategoriesFromLexer.asUnmodifiable();
-	}
-
-	private MapIterable<Token, TokenCategory> getTokenCategoriesFromParser(
-		ImmutableList<CompilationUnit> compilationUnits
-	)
+	private void categorizeTokens(ImmutableList<CompilationUnit> compilationUnits)
 	{
 		var listener = new ParserBasedTokenCategorizer();
 
@@ -221,6 +190,5 @@ public class KlassCompiler
 		{
 			parseTreeWalker.walk(listener, compilationUnit.getParserContext());
 		}
-		return listener.getTokenCategories();
 	}
 }

@@ -82,10 +82,7 @@ class KlassCompilerTest
 			.compilerAnnotations()
 			.select(CompilerAnnotation::isError);
 
-		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
-			colorScheme,
-			compilationResult.tokenCategories()
-		);
+		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(colorScheme);
 		String message = compilerAnnotations.collect(compilerAnnotationRenderer::render).makeString("\n");
 		assertThat(compilerAnnotations).as(message).isEqualTo(Lists.immutable.empty());
 

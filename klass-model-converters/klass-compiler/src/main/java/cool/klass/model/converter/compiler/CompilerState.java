@@ -28,7 +28,6 @@ import cool.klass.model.converter.compiler.parser.DelegatingKlassListener;
 import cool.klass.model.converter.compiler.phase.AbstractCompilerPhase;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrElement;
-import cool.klass.model.converter.compiler.token.categories.TokenCategories;
 import cool.klass.model.meta.domain.DomainModelImpl.DomainModelBuilder;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.grammar.KlassListener;
@@ -124,21 +123,18 @@ public class CompilerState
 	}
 
 	@Nonnull
-	public CompilationResult getCompilationResult(
-		ImmutableList<CompilerAnnotation> compilerAnnotations,
-		TokenCategories tokenCategories
-	)
+	public CompilationResult getCompilationResult(ImmutableList<CompilerAnnotation> compilerAnnotations)
 	{
 		if (compilerAnnotations.anySatisfy(CompilerAnnotation::isError))
 		{
-			return new CompilationResult(compilerAnnotations, tokenCategories, Optional.empty());
+			return new CompilationResult(compilerAnnotations, Optional.empty());
 		}
-		DomainModelWithSourceCode domainModel = this.buildDomainModel(tokenCategories);
-		return new CompilationResult(compilerAnnotations, tokenCategories, Optional.of(domainModel));
+		DomainModelWithSourceCode domainModel = this.buildDomainModel();
+		return new CompilationResult(compilerAnnotations, Optional.of(domainModel));
 	}
 
 	@Nonnull
-	private DomainModelWithSourceCode buildDomainModel(TokenCategories tokenCategories)
+	private DomainModelWithSourceCode buildDomainModel()
 	{
 		ImmutableList<CompilerAnnotation> compilerAnnotations = this.compilerAnnotationHolder.getCompilerAnnotations();
 
@@ -148,7 +144,7 @@ public class CompilerState
 		}
 
 		ImmutableList<CompilationUnit> compilationUnits = this.compilerInput.getCompilationUnits().toImmutable();
-		DomainModelBuilder domainModelBuilder = this.domainModel.build(compilationUnits, tokenCategories);
+		DomainModelBuilder domainModelBuilder = this.domainModel.build(compilationUnits);
 		return domainModelBuilder.build();
 	}
 

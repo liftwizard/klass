@@ -160,10 +160,7 @@ public class DomainModelCompilerLoader
 	@Nonnull
 	private DomainModelWithSourceCode handleResult(@Nonnull CompilationResult compilationResult)
 	{
-		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
-			this.colorScheme,
-			compilationResult.tokenCategories()
-		);
+		var compilerAnnotationRenderer = new CompilerAnnotationRenderer(this.colorScheme);
 		ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult.compilerAnnotations();
 		for (CompilerAnnotation compilerAnnotation : compilerAnnotations)
 		{

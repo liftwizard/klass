@@ -21,7 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.AnsiColorScheme;
-import cool.klass.model.converter.compiler.token.categories.TokenCategories;
+import cool.klass.model.converter.compiler.token.categories.KlassToken;
 import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import org.antlr.v4.runtime.Token;
 import org.fusesource.jansi.Ansi;
@@ -31,19 +31,15 @@ public final class AnsiTokenColorizer
 	@Nonnull
 	private final AnsiColorScheme colorScheme;
 
-	@Nonnull
-	private final TokenCategories tokenCategories;
-
-	public AnsiTokenColorizer(@Nonnull AnsiColorScheme colorScheme, @Nonnull TokenCategories tokenCategories)
+	public AnsiTokenColorizer(@Nonnull AnsiColorScheme colorScheme)
 	{
 		this.colorScheme = Objects.requireNonNull(colorScheme);
-		this.tokenCategories = Objects.requireNonNull(tokenCategories);
 	}
 
 	public void colorizeText(Ansi ansi, Token token)
 	{
-		TokenCategory tokenCategory = this.tokenCategories
-			.getTokenCategory(token)
+		TokenCategory tokenCategory = ((KlassToken) token)
+			.getTokenCategory()
 			.orElseThrow(() -> new AssertionError("Expected token category for " + token.getText()));
 		TokenCategoryToAnsiColor.applyColor(tokenCategory, ansi, this.colorScheme);
 		ansi.a(token.getText());

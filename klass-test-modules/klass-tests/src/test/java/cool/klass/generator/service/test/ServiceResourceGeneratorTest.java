@@ -70,10 +70,7 @@ class ServiceResourceGeneratorTest
 
 		if (compilationResult.domainModelWithSourceCode().isEmpty())
 		{
-			var compilerAnnotationRenderer = new CompilerAnnotationRenderer(
-				ColorSchemeProvider.getByName("dark"),
-				compilationResult.tokenCategories()
-			);
+			var compilerAnnotationRenderer = new CompilerAnnotationRenderer(ColorSchemeProvider.getByName("dark"));
 			String message = compilationResult
 				.compilerAnnotations()
 				.collect(compilerAnnotationRenderer::render)
