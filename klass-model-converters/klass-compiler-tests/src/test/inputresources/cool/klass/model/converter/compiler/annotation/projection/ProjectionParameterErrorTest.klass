@@ -1,0 +1,12 @@
+package dummy
+
+class Question
+{
+    id: Long key;
+    title: String;
+}
+
+projection QuestionProjection(userId: String[1..1] userId, substring: String[0..1]) on Question
+{
+    title: "Question title",
+}
