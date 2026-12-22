@@ -22,11 +22,9 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
-import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -305,7 +303,11 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		super.reportErrors(compilerAnnotationHolder);
 
 		this.reportToOneOrderBy(compilerAnnotationHolder);
-		this.reportInferredModifiers(compilerAnnotationHolder);
+		this.reportInferredModifiers(
+			compilerAnnotationHolder,
+			AntlrAssociationEnd::getImpliedModifierKeywords,
+			"association end"
+		);
 		this.reportNonUserAuditProperty(compilerAnnotationHolder);
 	}
 
@@ -369,36 +371,6 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			Lists.immutable.with(this.orderBy.get()),
 			Lists.immutable.with(this.multiplicity)
 		);
-	}
-
-	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		for (AntlrModifier modifier : this.getModifiers())
-		{
-			for (String impliedKeyword : AntlrAssociationEnd.getImpliedModifierKeywords(modifier.getKeyword()))
-			{
-				ImmutableList<AntlrModifier> declaredModifiers = this.getModifiersByName(impliedKeyword).reject(
-					AntlrElement::hasMacro
-				);
-				for (AntlrModifier declaredModifier : declaredModifiers)
-				{
-					String message = String.format(
-						"Modifier '%s' on %s association end '%s.%s' is inferred and can be removed.",
-						impliedKeyword,
-						modifier.getKeyword(),
-						this.getOwningClassifier().getName(),
-						this.getName()
-					);
-					compilerAnnotationHolder.add(
-						"ERR_MOD_INF",
-						message,
-						Lists.immutable.with(declaredModifier),
-						Lists.immutable.with(modifier),
-						AnnotationSeverity.WARNING
-					);
-				}
-			}
-		}
 	}
 
 	// </editor-fold>

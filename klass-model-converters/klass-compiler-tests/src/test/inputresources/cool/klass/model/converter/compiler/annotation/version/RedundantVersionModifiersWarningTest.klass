@@ -18,3 +18,22 @@ association ExampleAssociation
 
     relationship this.id == ExampleVersion.id
 }
+
+class ExampleUserVersionedClass
+{
+    userId: String key;
+}
+
+user ExampleUserVersion
+{
+    userId: String key userId;
+    number: Integer version;
+}
+
+association ExampleUserVersionAssociation
+{
+    exampleUserVersionedClass: ExampleUserVersionedClass[1..1];
+    exampleUserVersion: ExampleUserVersion[0..1] owned final version createdBy;
+
+    relationship this.userId == ExampleUserVersion.userId
+}

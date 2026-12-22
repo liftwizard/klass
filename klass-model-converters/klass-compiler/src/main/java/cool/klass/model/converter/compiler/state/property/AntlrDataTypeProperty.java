@@ -527,7 +527,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
-		this.reportInferredModifiers(compilerAnnotationHolder);
+		this.reportInferredModifiers(
+			compilerAnnotationHolder,
+			AntlrDataTypeProperty::getImpliedModifierKeywords,
+			"property"
+		);
 		this.aggregation.ifPresent((aggregation) ->
 			this.reportInvalidAggregation(compilerAnnotationHolder, aggregation)
 		);
@@ -552,40 +556,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			keyModifier.getElementContext()
 		);
 		compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
-	}
-
-	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		for (AntlrModifier modifier : this.getModifiers())
-		{
-			ImmutableList<AntlrModifier> declaredModifiers = AntlrDataTypeProperty.getImpliedModifierKeywords(
-				modifier.getKeyword()
-			)
-				.flatCollect(this::getModifiersByName)
-				.reject(AntlrElement::hasMacro);
-			if (declaredModifiers.isEmpty())
-			{
-				continue;
-			}
-
-			ImmutableList<String> keywords = declaredModifiers.collect(AntlrModifier::getKeyword);
-			String message = String.format(
-				keywords.size() == 1 ?
-					"Modifier '%s' on %s property '%s.%s' is inferred and can be removed." :
-					"Modifiers %s on %s property '%s.%s' are inferred and can be removed.",
-				keywords.size() == 1 ? keywords.getOnly() : keywords,
-				modifier.getKeyword(),
-				this.owningClassifier.getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_MOD_INF",
-				message,
-				declaredModifiers,
-				Lists.immutable.with(modifier),
-				AnnotationSeverity.WARNING
-			);
-		}
 	}
 
 	private void reportInvalidAggregation(

@@ -36,6 +36,7 @@ import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.property.AbstractProperty.PropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -215,6 +216,58 @@ public abstract class AntlrProperty
 			String message = String.format("Expected lastUpdatedBy property '%s' to not be final.", this);
 			compilerAnnotationHolder.add("ERR_LUB_NFI", message, this, parserRuleContexts);
 		}
+	}
+
+	/**
+	 * Reports every modifier that is written on this property even though its other modifiers imply it, as one warning.
+	 */
+	protected final void reportInferredModifiers(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull Function<String, ImmutableList<String>> getImpliedKeywords,
+		@Nonnull String propertyKind
+	)
+	{
+		ImmutableList<AntlrModifier> writtenModifiers = this.getModifiers()
+			.reject(AntlrElement::hasMacro)
+			.toImmutable();
+		ImmutableList<AntlrModifier> impliedBy = this.getModifiers()
+			.select((modifier) ->
+				getImpliedKeywords
+					.valueOf(modifier.getKeyword())
+					.anySatisfy((keyword) -> writtenModifiers.anySatisfy((each) -> each.getKeyword().equals(keyword)))
+			)
+			.toImmutable();
+		if (impliedBy.isEmpty())
+		{
+			return;
+		}
+
+		ImmutableList<String> impliedKeywords = impliedBy.flatCollect((modifier) ->
+			getImpliedKeywords.valueOf(modifier.getKeyword())
+		);
+		ImmutableList<AntlrModifier> redundantModifiers = writtenModifiers.select((modifier) ->
+			impliedKeywords.contains(modifier.getKeyword())
+		);
+		ImmutableList<String> redundantKeywords = redundantModifiers.collect(AntlrModifier::getKeyword).distinct();
+		boolean singular = redundantKeywords.size() == 1;
+		String message = String.format(
+			"%s %s on %s %s '%s.%s' %s inferred and can be removed.",
+			singular ? "Modifier" : "Modifiers",
+			joinWithAnd(redundantKeywords.collect("'%s'"::formatted)),
+			joinWithAnd(impliedBy.collect(AntlrModifier::getKeyword).distinct()),
+			propertyKind,
+			this.getOwningClassifier().getName(),
+			this.getName(),
+			singular ? "is" : "are"
+		);
+		compilerAnnotationHolder.add("ERR_MOD_INF", message, redundantModifiers, impliedBy, AnnotationSeverity.WARNING);
+	}
+
+	private static String joinWithAnd(@Nonnull ImmutableList<String> words)
+	{
+		return words.size() <= 2 ?
+			words.makeString(" and ") :
+			words.take(words.size() - 1).makeString(", ") + ", and " + words.getLast();
 	}
 
 	public static String getPropertyKind(@Nonnull AntlrProperty property)
