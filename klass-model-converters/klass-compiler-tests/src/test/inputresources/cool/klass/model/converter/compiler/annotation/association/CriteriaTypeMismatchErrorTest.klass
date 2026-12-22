@@ -271,3 +271,19 @@ association PostHasVotesWithLiteralForString
 
     relationship this.id == PostVote.postId && PostVote.comment == VoteDirection.UP
 }
+
+projection PostProjection on Post
+{
+    id: "Post id",
+}
+
+service PostResource on Post
+{
+    /post/{postId: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == postId;
+            projection  : PostProjection;
+        }
+}

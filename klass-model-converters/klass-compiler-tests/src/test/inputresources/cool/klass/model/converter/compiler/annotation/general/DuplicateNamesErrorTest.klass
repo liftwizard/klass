@@ -52,7 +52,7 @@ projection DuplicateTopLevelElement on DuplicateTopLevelElement
 
 service DuplicateTopLevelElement on DuplicateTopLevelElement
 {
-    /duplicate/duplicate/{duplicate: String[1..1]}/{duplicate: String[1..1]}
+    /duplicate/duplicate/{duplicate: String[1..1]}/{duplicate: Long[0..*]}
         GET
         {
             projection  : DuplicateTopLevelElement;
