@@ -602,18 +602,15 @@ public abstract class AntlrClassifier
 				descriptions.getLast()
 			);
 			ImmutableList<AntlrClassifier> owners = conflicting.collect(AntlrProperty::getOwningClassifier);
-			ImmutableList<IAntlrElement> offendingElements = Lists.immutable
-				.<IAntlrElement>withAll(
-					this.getOffendingSuperClassifierReferences().select((each) ->
-						each.getClassifier().getHierarchy().anySatisfy(owners::contains)
-					)
-				)
-				.newWithAll(conflicting);
 			compilerAnnotationHolder.add(
 				"ERR_OVR_INH",
 				message,
-				offendingElements,
-				conflicting.flatCollect(AntlrProperty::getOwnerReferences)
+				this.getOffendingSuperClassifierReferences().select((each) ->
+					each.getClassifier().getHierarchy().anySatisfy(owners::contains)
+				),
+				Lists.immutable
+					.<IAntlrElement>withAll(conflicting)
+					.newWithAll(conflicting.flatCollect(AntlrProperty::getOwnerReferences))
 			);
 		});
 	}
