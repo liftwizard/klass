@@ -20,7 +20,7 @@ At (CriteriaTypeMismatchErrorTest.klass:178:16)
 [39m175║ [36m}
 [39m177║ [35minterface [39mInterfaceWithTwoAmbiguousKeys
 [39m178║     [35mimplements [39mFirstInterfaceWithTwoKeys[36m, [39mSecondInterfaceWithTwoKeys
-[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m               [38;5;8m-------------------------[31m  [38;5;8m--------------------------[31m
 [39m179║ [36m{
 [39m180║ [36m}
 [m

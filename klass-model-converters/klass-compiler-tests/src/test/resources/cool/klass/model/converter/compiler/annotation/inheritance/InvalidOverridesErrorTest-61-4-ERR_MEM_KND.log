@@ -13,7 +13,7 @@ At (InvalidOverridesErrorTest.klass:61:5)
 [39m40║ [36m}
 [39m42║ [35mclass [39mSubClassWithAssociationEnds
 [39m43║     [35mextends [39mSuperClassWithMembers
-[39m  ║ [31m            ^^^^^^^^^^^^^^^^^^^^^
+[39m  ║ [31m            [38;5;8m---------------------[31m
 [39m44║ [36m{
 [39m48║ [36m}
 [39m58║ [35massociation [39mSubClassWithAssociationEndsHasInheritedAssociationEnd

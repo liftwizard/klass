@@ -19,9 +19,9 @@ At (InvalidOverridesErrorTest.klass:178:13)
 [39m176║ [35mclass [39mSubClassInheritingUnrelatedName
 [39m177║     [35mabstract
 [39m178║     [35mextends [39mSuperClassWithUnrelatedName
-[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m            [38;5;8m---------------------------[31m
 [39m179║     [35mimplements [39mInterfaceWithUnrelatedName
-[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m               [38;5;8m--------------------------[31m
 [39m180║ [36m{
 [39m181║ [36m}
 [m

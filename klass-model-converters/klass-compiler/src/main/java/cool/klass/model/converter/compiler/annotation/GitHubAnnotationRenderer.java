@@ -72,7 +72,10 @@ public final class GitHubAnnotationRenderer
 
 	private static TokenRange getTokenRange(@Nonnull Snippet snippet)
 	{
-		MutableSet<Token> contextTokens = Sets.mutable.empty();
+		MutableSet<Token> contextTokens = Sets.mutable.with(
+			snippet.locatedContext().getStart(),
+			snippet.locatedContext().getStop()
+		);
 		snippet.offendingContexts().asLazy().collect(ParserRuleContext::getStart).into(contextTokens);
 		snippet.offendingContexts().asLazy().collect(ParserRuleContext::getStop).into(contextTokens);
 

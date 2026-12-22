@@ -17,9 +17,9 @@ At (InvalidOverridesErrorTest.klass:235:5)
 [39m223║ [36m}
 [39m225║ [35mclass [39mSubClassWithAssociationEndNamedInBothParents
 [39m226║     [35mextends [39mSuperClassWithSharedDataTypeProperty
-[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m            [38;5;8m------------------------------------[31m
 [39m227║     [35mimplements [39mInterfaceWithSharedDataTypeProperty
-[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m               [38;5;8m-----------------------------------[31m
 [39m228║ [36m{
 [39m230║ [36m}
 [39m232║ [35massociation [39mSubClassWithAssociationEndNamedInBothParentsHasSharedDataTypeProperty

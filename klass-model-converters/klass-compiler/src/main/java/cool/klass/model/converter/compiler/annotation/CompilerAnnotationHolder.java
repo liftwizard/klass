@@ -162,7 +162,13 @@ public class CompilerAnnotationHolder
 		{
 			throw new AssertionError("Expected " + snippetSource + " to annotate the compilation unit of " + element);
 		}
-		var snippet = new Snippet(snippetSource, offendingContexts, Lists.immutable.empty(), surroundingElements);
+		var snippet = new Snippet(
+			snippetSource,
+			offendingContexts.getFirst(),
+			offendingContexts,
+			Lists.immutable.empty(),
+			surroundingElements
+		);
 		this.compilerAnnotations.add(
 			new CompilerAnnotation(annotationCode, message, severity, snippet, Lists.immutable.empty())
 		);
@@ -179,8 +185,21 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
+		this.add(annotationCode, message, offendingElements.getFirst(), offendingElements, relatedElements, severity);
+	}
+
+	public void add(
+		@Nonnull String annotationCode,
+		@Nonnull String message,
+		@Nonnull IAntlrElement locatedElement,
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
+		@Nonnull AnnotationSeverity severity
+	)
+	{
 		ImmutableList<CompilationUnit> rootCompilationUnits = Lists.immutable
-			.<IAntlrElement>withAll(offendingElements)
+			.with(locatedElement)
+			.newWithAll(offendingElements)
 			.newWithAll(relatedElements)
 			.collect(CompilerAnnotationHolder::getRootCompilationUnit)
 			.distinct();
@@ -196,14 +215,19 @@ public class CompilerAnnotationHolder
 			ImmutableList<IAntlrElement> elements = Lists.immutable
 				.<IAntlrElement>withAll(offending)
 				.newWithAll(related);
+			IAntlrElement located =
+				CompilerAnnotationHolder.getRootCompilationUnit(locatedElement) == rootCompilationUnit ?
+					locatedElement :
+					elements.getFirst();
 			var snippetSource = new SnippetSource(
 				rootCompilationUnit,
-				elements.getFirst().getCompilationUnit().orElseThrow(),
+				located.getCompilationUnit().orElseThrow(),
 				IAntlrElement.getCompilationUnits(elements).select(CompilationUnit::isGrafted).toImmutable()
 			);
 			snippets.add(
 				new Snippet(
 					snippetSource,
+					CompilerAnnotationHolder.getUnderlinedContext(located),
 					offending.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
 					related.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
 					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
