@@ -17,3 +17,16 @@ association ExampleClassHasVersion
 
     relationship this.id == NotVersion.id
 }
+
+class ExampleClass2 systemTemporal
+{
+    id: Long id;
+}
+
+association ExampleClass2HasUndeclaredVersion
+{
+    exampleClass2: ExampleClass2[1..1];
+    undeclaredVersion: UndeclaredVersion[1..1] version;
+
+    relationship this.id == UndeclaredVersion.id
+}

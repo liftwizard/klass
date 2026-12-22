@@ -209,6 +209,11 @@ public class AntlrAssociationEnd
 
 	private void reportNonVersionEnd(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		if (this.getType() == AntlrClass.NOT_FOUND || this.getType() == AntlrClass.AMBIGUOUS)
+		{
+			return;
+		}
+
 		if (this.isVersion() && !this.getType().isVersion())
 		{
 			String message = String.format(
@@ -220,7 +225,8 @@ public class AntlrAssociationEnd
 			compilerAnnotationHolder.add(
 				"ERR_VER_END",
 				message,
-				Lists.immutable.<IAntlrElement>with(this.classReference).newWithAll(this.getModifiersByName("version"))
+				Lists.immutable.<IAntlrElement>with(this.classReference).newWithAll(this.getModifiersByName("version")),
+				Lists.immutable.with(this.getType())
 			);
 		}
 		if (
