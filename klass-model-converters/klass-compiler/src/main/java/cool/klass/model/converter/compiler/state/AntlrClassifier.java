@@ -560,8 +560,13 @@ public abstract class AntlrClassifier
 
 	protected AntlrProperty getPropertyByName(String name)
 	{
-		AntlrDataTypeProperty<?> dataTypeProperty = this.getDataTypePropertyByName(name);
-		return dataTypeProperty.isNotFound() ? this.getReferencePropertyByName(name) : dataTypeProperty;
+		ImmutableList<AntlrProperty> declared = this.getDeclaredPropertiesNamed(name);
+		return this.<AntlrProperty>getNearestDeclaration(
+			declared.size() > 1 ? AntlrReferenceProperty.AMBIGUOUS : declared.getFirst(),
+			(superClassifier) -> superClassifier.getPropertyByName(name),
+			AntlrReferenceProperty.NOT_FOUND,
+			AntlrReferenceProperty.AMBIGUOUS
+		);
 	}
 
 	private ImmutableList<String> getMixedMemberNames()
