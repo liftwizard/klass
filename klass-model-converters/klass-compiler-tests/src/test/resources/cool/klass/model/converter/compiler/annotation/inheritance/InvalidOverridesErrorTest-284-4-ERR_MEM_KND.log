@@ -8,12 +8,12 @@ At (InvalidOverridesErrorTest.klass:284:5)
 [39m267║     [35mabstract
 [39m268║ [36m{
 [39m270║     [39mfourKinds[36m: [35mString[36m;
-[39m   ║ [31m    ^^^^^^^^^
+[39m   ║ [31m    [38;5;8m---------[31m
 [39m271║ [36m}
 [39m273║ [35minterface [39mInterfaceWithFourKinds
 [39m274║ [36m{
 [39m275║     [39mfourKinds[36m: [39mTarget[36m[[34m0[36m..[34m*[36m][36m;
-[39m   ║ [31m    ^^^^^^^^^
+[39m   ║ [31m    [38;5;8m---------[31m
 [39m276║ [36m}
 [39m278║ [35mclass [39mSubClassWithFourKinds
 [39m279║     [35mextends [39mSuperClassWithFourKinds

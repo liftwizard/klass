@@ -8,7 +8,7 @@ At (InvalidOverridesErrorTest.klass:89:5)
 [39m22║     [35mabstract
 [39m23║ [36m{
 [39m26║     [39minheritedDataTypeProperty[36m: [35mString[36m;
-[39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m  ║ [31m    [38;5;8m-------------------------[31m
 [39m32║ [36m}
 [39m81║ [35mclass [39mSubClassWithParameterizedProperties
 [39m82║     [35mextends [39mSuperClassWithMembers

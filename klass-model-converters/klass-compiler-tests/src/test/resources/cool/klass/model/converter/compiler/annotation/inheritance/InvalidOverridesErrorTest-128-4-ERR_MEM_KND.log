@@ -7,7 +7,7 @@ At (InvalidOverridesErrorTest.klass:128:5)
 [39m118║ [35minterface [39mInterfaceWithDataTypeProperty
 [39m119║ [36m{
 [39m120║     [39minterfaceDataTypeProperty[36m: [35mString[36m;
-[39m   ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m    [38;5;8m-------------------------[31m
 [39m121║ [36m}
 [39m123║ [35mclass [39mClassWithParameterizedProperty
 [39m124║     [35mimplements [39mInterfaceWithDataTypeProperty

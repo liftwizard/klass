@@ -635,9 +635,10 @@ public abstract class AntlrClassifier
 						this.getOffendingSuperClassifierReferences().select((each) ->
 							each.getClassifier().getHierarchy().anySatisfy(inheritedOwners::contains)
 						)
-					)
-					.newWithAll(inherited),
-				members.flatCollect(AntlrProperty::getOwnerReferences)
+					),
+				Lists.immutable
+					.<IAntlrElement>withAll(inherited)
+					.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences))
 			);
 		}
 	}
