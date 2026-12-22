@@ -34,7 +34,7 @@ class MiscErrorTest
 			this.assertCompilationSucceeds(false)
 		);
 		assertThat(runtimeException.getMessage()).isEqualTo(
-			"Exception in compiler during phase: ParameterizedPropertyPhase for compilation unit: MiscErrorTest.klass"
+			"Exception in compiler during phase: ProjectionPhase for compilation unit: MiscErrorTest.klass"
 		);
 	}
 }
