@@ -16,11 +16,8 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 
 public class AntlrInterfaceReference
@@ -28,11 +25,10 @@ public class AntlrInterfaceReference
 {
 	public AntlrInterfaceReference(
 		@Nonnull InterfaceReferenceContext interfaceReferenceContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrInterfaceReferenceOwner interfaceReferenceOwner,
 		@Nonnull AntlrInterface iface
 	)
 	{
-		super(interfaceReferenceContext, compilationUnit, interfaceReferenceOwner, iface);
+		super(interfaceReferenceContext, interfaceReferenceOwner, iface);
 	}
 }

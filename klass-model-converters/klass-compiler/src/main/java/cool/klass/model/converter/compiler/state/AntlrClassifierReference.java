@@ -16,11 +16,8 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 
 public class AntlrClassifierReference
@@ -28,11 +25,10 @@ public class AntlrClassifierReference
 {
 	public AntlrClassifierReference(
 		@Nonnull ClassifierReferenceContext classifierReferenceContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrClassifierReferenceOwner classifierReferenceOwner,
 		@Nonnull AntlrClassifier classifier
 	)
 	{
-		super(classifierReferenceContext, compilationUnit, classifierReferenceOwner, classifier);
+		super(classifierReferenceContext, classifierReferenceOwner, classifier);
 	}
 }

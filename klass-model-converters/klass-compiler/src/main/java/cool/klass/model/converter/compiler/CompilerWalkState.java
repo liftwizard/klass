@@ -74,14 +74,10 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
-import org.eclipse.collections.api.factory.Stacks;
-import org.eclipse.collections.api.stack.MutableStack;
 
 public class CompilerWalkState
 {
 	private final AntlrDomainModel domainModel;
-
-	private final MutableStack<CompilationUnit> compilationUnits = Stacks.mutable.empty();
 
 	@Nullable
 	private AntlrCompilationUnit compilationUnit;
@@ -185,12 +181,6 @@ public class CompilerWalkState
 		{
 			throw new IllegalStateException("Expected 0 but was " + number);
 		}
-	}
-
-	@Nonnull
-	public CompilationUnit getCurrentCompilationUnit()
-	{
-		return this.compilationUnits.peek();
 	}
 
 	@Nullable
@@ -336,44 +326,8 @@ public class CompilerWalkState
 		return this.criteriaOwner;
 	}
 
-	public void enterCompilationUnit(CompilationUnit currentCompilationUnit)
-	{
-		this.compilationUnits.push(Objects.requireNonNull(currentCompilationUnit));
-
-		if (this.compilationUnit == null)
-		{
-			return;
-		}
-
-		if (this.compilationUnit.getElementContext() != currentCompilationUnit.getParserContext())
-		{
-			throw new AssertionError();
-		}
-	}
-
-	public void exitCompilationUnit()
-	{
-		this.compilationUnits.pop();
-		this.packageName = null;
-		this.packageNameContext = null;
-	}
-
-	public void enterInPlaceCompilationUnit(@Nonnull CompilationUnit inPlaceCompilationUnit)
-	{
-		this.compilationUnits.push(Objects.requireNonNull(inPlaceCompilationUnit));
-	}
-
-	public void exitInPlaceCompilationUnit()
-	{
-		this.compilationUnits.pop();
-	}
-
 	public void assertEmpty()
 	{
-		if (this.compilationUnits.notEmpty())
-		{
-			throw new AssertionError();
-		}
 		if (this.packageNameContext != null)
 		{
 			throw new AssertionError();
@@ -479,10 +433,6 @@ public class CompilerWalkState
 	public void assertEquals(@Nonnull CompilerWalkState other)
 	{
 		if (!Objects.equals(this.domainModel, other.domainModel))
-		{
-			throw new AssertionError();
-		}
-		if (!this.compilationUnits.equals(other.compilationUnits))
 		{
 			throw new AssertionError();
 		}
@@ -618,6 +568,8 @@ public class CompilerWalkState
 		public void exitCompilationUnit(CompilationUnitContext ctx)
 		{
 			CompilerWalkState.this.compilationUnit = null;
+			CompilerWalkState.this.packageName = null;
+			CompilerWalkState.this.packageNameContext = null;
 		}
 
 		@Override

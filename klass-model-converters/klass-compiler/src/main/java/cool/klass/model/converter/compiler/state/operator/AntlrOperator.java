@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
@@ -42,12 +41,11 @@ public abstract class AntlrOperator
 
 	protected AntlrOperator(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull String operatorText,
 		@Nonnull OperatorAntlrCriteria owningOperatorAntlrCriteria
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.operatorText = Objects.requireNonNull(operatorText);
 		this.owningOperatorAntlrCriteria = Objects.requireNonNull(owningOperatorAntlrCriteria);
 	}

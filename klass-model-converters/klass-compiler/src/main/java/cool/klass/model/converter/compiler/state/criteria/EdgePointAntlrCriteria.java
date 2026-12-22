@@ -17,12 +17,10 @@
 package cool.klass.model.converter.compiler.state.criteria;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -44,11 +42,10 @@ public class EdgePointAntlrCriteria
 
 	public EdgePointAntlrCriteria(
 		@Nonnull CriteriaEdgePointContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull IAntlrElement criteriaOwner
 	)
 	{
-		super(elementContext, compilationUnit, criteriaOwner);
+		super(elementContext, criteriaOwner);
 	}
 
 	@Nonnull

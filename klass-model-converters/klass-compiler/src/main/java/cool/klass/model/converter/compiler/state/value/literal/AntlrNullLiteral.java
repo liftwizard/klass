@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.value.literal;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
@@ -37,13 +35,9 @@ public class AntlrNullLiteral
 {
 	private NullLiteralBuilder elementBuilder;
 
-	public AntlrNullLiteral(
-		@Nonnull NullLiteralContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull IAntlrElement expressionValueOwner
-	)
+	public AntlrNullLiteral(@Nonnull NullLiteralContext elementContext, @Nonnull IAntlrElement expressionValueOwner)
 	{
-		super(elementContext, compilationUnit, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
 	}
 
 	@Override

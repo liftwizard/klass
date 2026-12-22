@@ -22,7 +22,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
@@ -62,12 +61,11 @@ public class AntlrOrderBy
 
 	public AntlrOrderBy(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrClassifier thisContext,
 		@Nonnull AntlrOrderByOwner orderByOwner
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.thisContext = Objects.requireNonNull(thisContext);
 		this.orderByOwner = Objects.requireNonNull(orderByOwner);
 	}

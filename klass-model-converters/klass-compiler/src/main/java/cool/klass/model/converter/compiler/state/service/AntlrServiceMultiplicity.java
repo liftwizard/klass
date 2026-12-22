@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.api.service.ServiceMultiplicity;
@@ -35,11 +34,10 @@ public class AntlrServiceMultiplicity
 
 	public AntlrServiceMultiplicity(
 		@Nonnull ServiceMultiplicityContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull ServiceMultiplicity serviceMultiplicity
 	)
 	{
-		super(elementContext, compilationUnit);
+		super(elementContext);
 		this.serviceMultiplicity = Objects.requireNonNull(serviceMultiplicity);
 	}
 

@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -56,12 +54,7 @@ public class ReferencePropertyPhase
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
 		AntlrClass klass = domainModel.getClassByName(className);
 
-		var classReference = new AntlrClassReference(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.classReferenceOwner,
-			klass
-		);
+		var classReference = new AntlrClassReference(ctx, this.classReferenceOwner, klass);
 
 		this.classReferenceOwner.enterClassReference(classReference);
 	}
@@ -73,11 +66,7 @@ public class ReferencePropertyPhase
 			return;
 		}
 
-		var multiplicity = new AntlrMultiplicity(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.multiplicityOwner
-		);
+		var multiplicity = new AntlrMultiplicity(ctx, this.multiplicityOwner);
 
 		this.multiplicityOwner.enterMultiplicity(multiplicity);
 	}

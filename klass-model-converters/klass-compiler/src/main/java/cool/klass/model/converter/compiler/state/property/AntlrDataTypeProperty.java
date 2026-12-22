@@ -24,7 +24,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
@@ -88,7 +87,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrDataTypeProperty AMBIGUOUS = new AntlrDataTypeProperty(
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
-		Optional.empty(),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrClassifier.AMBIGUOUS,
@@ -155,7 +153,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrDataTypeProperty NOT_FOUND = new AntlrDataTypeProperty(
 		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrClassifier.NOT_FOUND,
@@ -252,14 +249,13 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	protected AntlrDataTypeProperty(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
 		boolean isOptional
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext);
+		super(elementContext, ordinal, nameContext);
 		this.isOptional = isOptional;
 		this.owningClassifier = Objects.requireNonNull(owningClassifier);
 	}

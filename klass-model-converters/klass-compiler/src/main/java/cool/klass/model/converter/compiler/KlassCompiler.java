@@ -133,7 +133,7 @@ public class KlassCompiler
 			.getCompilationUnits()
 			.toImmutable();
 
-		var parseTreeWalker = new RuleOnlyParseTreeWalker(this.compilerState);
+		var parseTreeWalker = new RuleOnlyParseTreeWalker();
 		for (CompilationUnit compilationUnit : immutableCompilationUnits)
 		{
 			try
@@ -216,7 +216,7 @@ public class KlassCompiler
 		var listener = new ParserBasedTokenCategorizer();
 
 		// The categorizer only listens to rule events, so it can skip terminals like the compiler phases do
-		var parseTreeWalker = new RuleOnlyParseTreeWalker(this.compilerState);
+		var parseTreeWalker = new RuleOnlyParseTreeWalker();
 		for (CompilationUnit compilationUnit : compilationUnits)
 		{
 			parseTreeWalker.walk(listener, compilationUnit.getParserContext());

@@ -18,11 +18,9 @@ package cool.klass.model.converter.compiler.state.value;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrType;
@@ -45,14 +43,13 @@ public class AntlrTypeMemberReferencePath
 
 	public AntlrTypeMemberReferencePath(
 		@Nonnull TypeMemberReferencePathContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrClass klass,
 		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnds,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit, klass, associationEnds, dataTypeProperty, expressionValueOwner);
+		super(elementContext, klass, associationEnds, dataTypeProperty, expressionValueOwner);
 	}
 
 	@Nonnull

@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.property;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
@@ -42,7 +40,6 @@ public class AntlrEnumerationProperty
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrEnumerationProperty NOT_FOUND = new AntlrEnumerationProperty(
 		new EnumerationPropertyContext(NOT_FOUND_PARENT, -1),
-		Optional.empty(),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrClassifier.NOT_FOUND,
@@ -69,7 +66,6 @@ public class AntlrEnumerationProperty
 
 	public AntlrEnumerationProperty(
 		@Nonnull EnumerationPropertyContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
@@ -77,7 +73,7 @@ public class AntlrEnumerationProperty
 		@Nonnull AntlrEnumeration enumeration
 	)
 	{
-		super(elementContext, compilationUnit, ordinal, nameContext, owningClassifier, isOptional);
+		super(elementContext, ordinal, nameContext, owningClassifier, isOptional);
 		this.enumeration = Objects.requireNonNull(enumeration);
 	}
 

@@ -16,12 +16,9 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
@@ -47,10 +44,8 @@ public class ProjectionDeclarationPhase
 		String classifierName = ctx.classifierReference().identifier().getText();
 		AntlrClassifier classifier = this.compilerState.getDomainModel().getClassifierByName(classifierName);
 		IdentifierContext nameContext = ctx.identifier();
-		CompilationUnit currentCompilationUnit = this.compilerState.getCompilerWalk().getCurrentCompilationUnit();
 		this.projection = new AntlrProjection(
 			ctx,
-			Optional.of(currentCompilationUnit),
 			this.compilerState.getOrdinal(ctx),
 			nameContext,
 			this.compilerState.getCompilerWalk().getCompilationUnit(),

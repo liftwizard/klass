@@ -64,7 +64,7 @@ public final class AntlrPrimitiveType
 
 	private AntlrPrimitiveType(PrimitiveType primitiveType)
 	{
-		super(new ParserRuleContext(), Optional.empty());
+		super(new ParserRuleContext());
 		this.primitiveType = primitiveType;
 	}
 

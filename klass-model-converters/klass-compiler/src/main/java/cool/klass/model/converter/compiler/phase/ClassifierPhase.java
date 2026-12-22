@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -113,12 +111,7 @@ public class ClassifierPhase
 
 		int ordinal = this.classifier.getNumClassifierModifiers();
 
-		var modifier = new AntlrModifier(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			ordinal + 1,
-			this.classifier
-		);
+		var modifier = new AntlrModifier(ctx, ordinal + 1, this.classifier);
 
 		this.classifier.enterModifier(modifier);
 	}

@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
@@ -40,11 +38,7 @@ public class RelationshipPhase
 
 		AntlrAssociation association = this.compilerState.getCompilerWalk().getAssociation();
 
-		var relationship = new AntlrRelationship(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			association
-		);
+		var relationship = new AntlrRelationship(ctx, association);
 		association.setRelationship(relationship);
 	}
 }

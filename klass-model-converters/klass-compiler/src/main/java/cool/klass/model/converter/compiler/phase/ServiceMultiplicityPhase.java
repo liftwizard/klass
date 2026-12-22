@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
@@ -43,7 +41,6 @@ public class ServiceMultiplicityPhase
 
 		var serviceMultiplicity = new AntlrServiceMultiplicity(
 			multiplicityContext,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			this.getServiceMultiplicity(multiplicityContext)
 		);
 

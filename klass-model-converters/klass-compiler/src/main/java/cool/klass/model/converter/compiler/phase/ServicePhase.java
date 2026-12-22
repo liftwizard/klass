@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -85,11 +83,7 @@ public class ServicePhase
 	public void enterUrlDeclaration(@Nonnull UrlDeclarationContext ctx)
 	{
 		super.enterUrlDeclaration(ctx);
-		this.url = new AntlrUrl(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.serviceGroup
-		);
+		this.url = new AntlrUrl(ctx, this.serviceGroup);
 		this.serviceGroup.enterUrlDeclaration(this.url);
 	}
 
@@ -105,18 +99,9 @@ public class ServicePhase
 	{
 		super.enterServiceDeclaration(ctx);
 		VerbContext verb = ctx.verb();
-		var antlrVerb = new AntlrVerb(
-			verb,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			Verb.valueOf(verb.getText())
-		);
+		var antlrVerb = new AntlrVerb(verb, Verb.valueOf(verb.getText()));
 
-		this.service = new AntlrService(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.url,
-			antlrVerb
-		);
+		this.service = new AntlrService(ctx, this.url, antlrVerb);
 	}
 
 	@Override
@@ -141,12 +126,7 @@ public class ServicePhase
 			throw new AssertionError();
 		}
 
-		var projectionDispatch = new AntlrServiceProjectionDispatch(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.service,
-			projection
-		);
+		var projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service, projection);
 
 		this.service.enterServiceProjectionDispatch(projectionDispatch);
 	}

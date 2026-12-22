@@ -17,11 +17,9 @@
 package cool.klass.model.converter.compiler.state.value.literal;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrEnumerationLiteral;
@@ -48,13 +46,12 @@ public final class AntlrEnumerationLiteralValue
 
 	public AntlrEnumerationLiteralValue(
 		@Nonnull TypeMemberReferencePathContext elementContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull AntlrEnumeration enumeration,
 		@Nonnull AntlrEnumerationLiteral enumerationLiteral,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, compilationUnit, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
 		this.enumeration = Objects.requireNonNull(enumeration);
 		this.enumerationLiteral = Objects.requireNonNull(enumerationLiteral);
 	}

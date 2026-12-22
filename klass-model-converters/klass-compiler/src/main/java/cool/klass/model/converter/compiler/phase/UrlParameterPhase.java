@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -80,11 +78,7 @@ public class UrlParameterPhase
 		super.enterUrlConstant(ctx);
 
 		AntlrUrl url = this.compilerState.getCompilerWalk().getUrl();
-		var antlrUrlConstant = new AntlrUrlConstant(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			url.getNumPathSegments() + 1
-		);
+		var antlrUrlConstant = new AntlrUrlConstant(ctx, url.getNumPathSegments() + 1);
 		url.enterUrlConstant(antlrUrlConstant);
 	}
 
@@ -153,12 +147,7 @@ public class UrlParameterPhase
 
 		// TODO: Check if parameter is non null?
 		int ordinal = this.parameter.getNumModifiers();
-		var modifier = new AntlrModifier(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			ordinal,
-			this.parameter
-		);
+		var modifier = new AntlrModifier(ctx, ordinal, this.parameter);
 		this.parameter.enterModifier(modifier);
 	}
 
@@ -177,21 +166,8 @@ public class UrlParameterPhase
 		AntlrUrl url = this.compilerState.getCompilerWalk().getUrl();
 		int ordinal = this.inQueryParameterList ? url.getNumQueryParameters() + 1 : url.getNumPathSegments() + 1;
 
-		this.parameter = new AntlrParameter(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			ordinal,
-			identifierContext,
-			type,
-			url
-		);
-		this.parameter.enterDataTypeReference(
-			new AntlrDataTypeReference(
-				typeContext,
-				Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-				this.parameter
-			)
-		);
+		this.parameter = new AntlrParameter(ctx, ordinal, identifierContext, type, url);
+		this.parameter.enterDataTypeReference(new AntlrDataTypeReference(typeContext, this.parameter));
 		this.multiplicityOwner = this.parameter;
 
 		if (this.inQueryParameterList)
@@ -211,11 +187,7 @@ public class UrlParameterPhase
 
 		if (this.multiplicityOwner != null)
 		{
-			var multiplicity = new AntlrMultiplicity(
-				ctx,
-				Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-				this.multiplicityOwner
-			);
+			var multiplicity = new AntlrMultiplicity(ctx, this.multiplicityOwner);
 
 			this.multiplicityOwner.enterMultiplicity(multiplicity);
 		}

@@ -269,17 +269,36 @@ public final class CompilationUnit
 	{
 		ANTLRErrorListener errorListener = new ThrowingErrorListener(sourceName, sourceCodeText);
 		CodePointCharStream charStream = CharStreams.fromString(sourceCodeText, sourceName);
-		KlassLexer lexer = CompilationUnit.getKlassLexer(errorListener, charStream);
+		CompilationUnitLexer lexer = CompilationUnit.getKlassLexer(errorListener, charStream);
 		var tokenStream = new CommonTokenStream(lexer);
 		KlassParser parser = CompilationUnit.getParser(errorListener, tokenStream);
 		ParserRuleContext parserRuleContext = parserRule.apply(parser);
-		return new CompilationUnit(ordinal, macroElement, sourceName, sourceCodeText, tokenStream, parserRuleContext);
+		lexer.compilationUnit = new CompilationUnit(
+			ordinal,
+			macroElement,
+			sourceName,
+			sourceCodeText,
+			tokenStream,
+			parserRuleContext
+		);
+		return lexer.compilationUnit;
 	}
 
 	@Nonnull
-	private static KlassLexer getKlassLexer(@Nonnull ANTLRErrorListener errorListener, CodePointCharStream charStream)
+	public static Optional<CompilationUnit> getByContext(@Nonnull ParserRuleContext ctx)
 	{
-		var lexer = new KlassLexer(charStream);
+		return Optional.ofNullable(ctx.getStart()).map(
+			(token) -> ((CompilationUnitLexer) token.getTokenSource()).compilationUnit
+		);
+	}
+
+	@Nonnull
+	private static CompilationUnitLexer getKlassLexer(
+		@Nonnull ANTLRErrorListener errorListener,
+		CodePointCharStream charStream
+	)
+	{
+		var lexer = new CompilationUnitLexer(charStream);
 		lexer.addErrorListener(errorListener);
 		return lexer;
 	}
@@ -348,5 +367,16 @@ public final class CompilationUnit
 			this.parserContext,
 			macroSourceCodeBuilder
 		);
+	}
+
+	private static final class CompilationUnitLexer
+		extends KlassLexer
+	{
+		private CompilationUnit compilationUnit;
+
+		private CompilationUnitLexer(@Nonnull CodePointCharStream charStream)
+		{
+			super(charStream);
+		}
 	}
 }

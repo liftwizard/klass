@@ -17,13 +17,7 @@
 package cool.klass.model.converter.compiler.parser;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 
-import javax.annotation.Nonnull;
-
-import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.CompilerState;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
@@ -39,14 +33,6 @@ import org.antlr.v4.runtime.tree.ParseTreeWalker;
 public final class RuleOnlyParseTreeWalker
 	extends ParseTreeWalker
 {
-	@Nonnull
-	private final CompilerState compilerState;
-
-	public RuleOnlyParseTreeWalker(@Nonnull CompilerState compilerState)
-	{
-		this.compilerState = Objects.requireNonNull(compilerState);
-	}
-
 	@Override
 	public void walk(ParseTreeListener listener, ParseTree tree)
 	{
@@ -55,10 +41,6 @@ public final class RuleOnlyParseTreeWalker
 			return;
 		}
 
-		Optional<CompilationUnit> inPlaceCompilationUnit = this.compilerState
-			.getCompilerInput()
-			.getInPlaceCompilationUnitByContext(ctx);
-		inPlaceCompilationUnit.ifPresent(this.compilerState.getCompilerWalk()::enterInPlaceCompilationUnit);
 		ctx.enterRule(listener);
 		// Read children after enterRule, which may add an in-place macro expansion as a new child
 		List<ParseTree> children = ctx.children;
@@ -71,6 +53,5 @@ public final class RuleOnlyParseTreeWalker
 			}
 		}
 		ctx.exitRule(listener);
-		inPlaceCompilationUnit.ifPresent((each) -> this.compilerState.getCompilerWalk().exitInPlaceCompilationUnit());
 	}
 }

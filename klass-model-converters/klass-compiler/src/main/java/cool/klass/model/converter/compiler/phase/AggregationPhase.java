@@ -54,7 +54,6 @@ public class AggregationPhase
 		).map((reference) -> associationEnd.getType().getDataTypePropertyByName(reference.getText()));
 		var aggregation = new AntlrAggregation(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			dataTypeProperty,
 			AggregateFunction.byPrettyName(ctx.aggregateFunction().getText()),
 			associationEnd,

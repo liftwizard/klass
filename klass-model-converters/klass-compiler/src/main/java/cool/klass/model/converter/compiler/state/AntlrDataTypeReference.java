@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrDataTypeReference
@@ -32,11 +31,10 @@ public class AntlrDataTypeReference
 
 	public AntlrDataTypeReference(
 		@Nonnull ParserRuleContext dataTypeReferenceContext,
-		@Nonnull Optional<CompilationUnit> compilationUnit,
 		@Nonnull IAntlrElement dataTypeReferenceOwner
 	)
 	{
-		super(dataTypeReferenceContext, compilationUnit);
+		super(dataTypeReferenceContext);
 		this.dataTypeReferenceOwner = Objects.requireNonNull(dataTypeReferenceOwner);
 	}
 

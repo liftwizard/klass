@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -86,7 +84,6 @@ public class PropertyPhase
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
 		var associationEndSignature = new AntlrAssociationEndSignature(
 			ctx,
-			Optional.of(compilerWalk.getCurrentCompilationUnit()),
 			compilerWalk.getNumClassifierMembers(),
 			ctx.identifier(),
 			this.getClassifier()
@@ -117,7 +114,6 @@ public class PropertyPhase
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
 		var primitiveProperty = new AntlrPrimitiveProperty(
 			ctx,
-			Optional.of(compilerWalk.getCurrentCompilationUnit()),
 			compilerWalk.getNumClassifierMembers(),
 			ctx.identifier(),
 			this.getClassifier(),
@@ -126,11 +122,7 @@ public class PropertyPhase
 		);
 
 		primitiveProperty.enterPrimitiveTypeReference(
-			new AntlrDataTypeReference(
-				ctx.primitiveType(),
-				Optional.of(compilerWalk.getCurrentCompilationUnit()),
-				primitiveProperty
-			)
+			new AntlrDataTypeReference(ctx.primitiveType(), primitiveProperty)
 		);
 		this.getClassifier().enterDataTypeProperty(primitiveProperty);
 
@@ -148,7 +140,6 @@ public class PropertyPhase
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
 		var enumerationProperty = new AntlrEnumerationProperty(
 			ctx,
-			Optional.of(compilerWalk.getCurrentCompilationUnit()),
 			compilerWalk.getNumClassifierMembers(),
 			ctx.identifier(),
 			this.getClassifier(),
@@ -157,11 +148,7 @@ public class PropertyPhase
 		);
 
 		enumerationProperty.enterEnumerationReference(
-			new AntlrDataTypeReference(
-				ctx.enumerationReference(),
-				Optional.of(compilerWalk.getCurrentCompilationUnit()),
-				enumerationProperty
-			)
+			new AntlrDataTypeReference(ctx.enumerationReference(), enumerationProperty)
 		);
 		this.getClassifier().enterDataTypeProperty(enumerationProperty);
 
@@ -176,12 +163,7 @@ public class PropertyPhase
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int length = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var minLengthValidation = new AntlrMinLengthPropertyValidation(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			dataTypeProperty,
-			length
-		);
+		var minLengthValidation = new AntlrMinLengthPropertyValidation(ctx, dataTypeProperty, length);
 		dataTypeProperty.addMinLengthValidation(minLengthValidation);
 	}
 
@@ -193,12 +175,7 @@ public class PropertyPhase
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int length = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var maxLengthValidation = new AntlrMaxLengthPropertyValidation(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			dataTypeProperty,
-			length
-		);
+		var maxLengthValidation = new AntlrMaxLengthPropertyValidation(ctx, dataTypeProperty, length);
 		dataTypeProperty.addMaxLengthValidation(maxLengthValidation);
 	}
 
@@ -210,12 +187,7 @@ public class PropertyPhase
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int minimum = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var minValidation = new AntlrMinPropertyValidation(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			dataTypeProperty,
-			minimum
-		);
+		var minValidation = new AntlrMinPropertyValidation(ctx, dataTypeProperty, minimum);
 		dataTypeProperty.addMinValidation(minValidation);
 	}
 
@@ -227,12 +199,7 @@ public class PropertyPhase
 		IntegerLiteralContext integerLiteralContext = ctx.integerValidationParameter().integerLiteral();
 		int maximum = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var maxValidation = new AntlrMaxPropertyValidation(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			dataTypeProperty,
-			maximum
-		);
+		var maxValidation = new AntlrMaxPropertyValidation(ctx, dataTypeProperty, maximum);
 		dataTypeProperty.addMaxValidation(maxValidation);
 	}
 
@@ -246,11 +213,7 @@ public class PropertyPhase
 			return;
 		}
 
-		var multiplicity = new AntlrMultiplicity(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.multiplicityOwner
-		);
+		var multiplicity = new AntlrMultiplicity(ctx, this.multiplicityOwner);
 
 		this.multiplicityOwner.enterMultiplicity(multiplicity);
 	}
@@ -259,11 +222,8 @@ public class PropertyPhase
 	public void enterOptionalMarker(@Nonnull OptionalMarkerContext ctx)
 	{
 		super.enterOptionalMarker(ctx);
-		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
-		AntlrDataTypeProperty<?> dataTypeProperty = compilerWalk.getDataTypeProperty();
-		dataTypeProperty.enterOptionalMarker(
-			new AntlrOptionalMarker(ctx, Optional.of(compilerWalk.getCurrentCompilationUnit()), dataTypeProperty)
-		);
+		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
+		dataTypeProperty.enterOptionalMarker(new AntlrOptionalMarker(ctx, dataTypeProperty));
 	}
 
 	@Override
@@ -271,12 +231,7 @@ public class PropertyPhase
 	{
 		super.enterDataTypePropertyModifier(ctx);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var modifier = new AntlrModifier(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			dataTypeProperty.getNumModifiers() + 1,
-			dataTypeProperty
-		);
+		var modifier = new AntlrModifier(ctx, dataTypeProperty.getNumModifiers() + 1, dataTypeProperty);
 		dataTypeProperty.enterModifier(modifier);
 	}
 
@@ -295,7 +250,6 @@ public class PropertyPhase
 
 		var antlrAssociationEndModifier = new AntlrModifier(
 			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
 			associationEndSignature.getNumModifiers() + 1,
 			associationEndSignature
 		);
@@ -315,12 +269,7 @@ public class PropertyPhase
 		String classifierName = ctx.identifier().getText();
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
 		AntlrClassifier classifier = domainModel.getClassifierByName(classifierName);
-		var classifierReference = new AntlrClassifierReference(
-			ctx,
-			Optional.of(this.compilerState.getCompilerWalk().getCurrentCompilationUnit()),
-			this.classifierReferenceOwner,
-			classifier
-		);
+		var classifierReference = new AntlrClassifierReference(ctx, this.classifierReferenceOwner, classifier);
 
 		this.classifierReferenceOwner.enterClassifierReference(classifierReference);
 	}
