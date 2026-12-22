@@ -249,21 +249,33 @@ public abstract class AntlrProperty
 			return;
 		}
 
-		if (this.mayShareNameWith(nearest))
+		ImmutableList<AntlrProperty> clashing = inheritedProperties.reject(this::mayShareNameWith);
+		if (clashing.isEmpty())
 		{
 			return;
 		}
 
 		String message = String.format(
-			"%s '%s.%s' has the same name as inherited %s '%s.%s'.",
+			"%s '%s.%s' has the same name as %s.",
 			kind,
 			this.getOwningClassifier().getName(),
 			this.getName(),
-			getPropertyKind(nearest),
-			nearest.getOwningClassifier().getName(),
-			nearest.getName()
+			clashing
+				.collect((each) ->
+					String.format(
+						"inherited %s '%s.%s'",
+						AntlrProperty.getPropertyKind(each),
+						each.getOwningClassifier().getName(),
+						each.getName()
+					)
+				)
+				.makeString(" and ")
 		);
-		compilerAnnotationHolder.add(errorCode, message, Lists.immutable.with(this, nearest));
+		compilerAnnotationHolder.add(
+			errorCode,
+			message,
+			Lists.immutable.<AntlrProperty>with(this).newWithAll(clashing)
+		);
 	}
 
 	/**
