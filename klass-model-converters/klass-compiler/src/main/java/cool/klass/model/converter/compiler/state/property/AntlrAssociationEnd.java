@@ -54,7 +54,7 @@ public class AntlrAssociationEnd
 		"createdBy",
 		Lists.immutable.with("final"),
 		"version",
-		Lists.immutable.with("owned")
+		Lists.immutable.with("owned", "final")
 	);
 
 	// <editor-fold desc="AMBIGUOUS">
