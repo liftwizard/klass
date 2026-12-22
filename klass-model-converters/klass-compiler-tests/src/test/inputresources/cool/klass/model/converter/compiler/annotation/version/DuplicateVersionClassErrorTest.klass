@@ -19,7 +19,7 @@ class SecondClassVersion systemTemporal
 association ExampleClassHasVersion
 {
     exampleClass: ExampleClass[1..1];
-    version: SecondClassVersion[1..1] owned version;
+    version: SecondClassVersion[1..1] version;
 
     relationship this.id == SecondClassVersion.id
 }
