@@ -20,7 +20,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
@@ -39,8 +38,8 @@ public class AntlrParameterReference
 	@Nonnull
 	private final String variableName;
 
-	@Nullable
-	private AntlrParameter antlrParameter;
+	@Nonnull
+	private AntlrParameter antlrParameter = AntlrParameter.NOT_FOUND;
 
 	private ParameterReferenceBuilder elementBuilder;
 
@@ -55,7 +54,7 @@ public class AntlrParameterReference
 		this.variableName = Objects.requireNonNull(variableName);
 	}
 
-	@Nullable
+	@Nonnull
 	public AntlrParameter getAntlrParameter()
 	{
 		return this.antlrParameter;
@@ -104,7 +103,6 @@ public class AntlrParameterReference
 	@Override
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
-		Objects.requireNonNull(this.antlrParameter);
 		AntlrType type = this.antlrParameter.getType();
 		return type.isError() ? Lists.immutable.empty() : type.getPotentialWiderTypes();
 	}
