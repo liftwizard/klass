@@ -86,6 +86,7 @@ public abstract class AntlrProjectionParent
 		MutableSet<AntlrProjectionChild> duplicates = Sets.mutable.empty();
 		MutableListMultimap<String, AntlrProjectionChild> byName = this.children
 			.reject(AntlrProjectionChild::isClassifierQualifierNotFound)
+			.reject(AntlrProjectionParameterizedProperty.class::isInstance)
 			.groupBy(AntlrProjectionElement::getName);
 
 		byName.forEachKeyMultiValues((name, members) ->

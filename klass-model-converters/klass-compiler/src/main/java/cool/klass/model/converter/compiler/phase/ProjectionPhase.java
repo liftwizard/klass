@@ -24,6 +24,7 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionDataTypeProperty;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParameterizedProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParent;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionProjectionReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceProperty;
@@ -189,15 +190,32 @@ public class ProjectionPhase
 	public void enterProjectionParameterizedProperty(@Nonnull ProjectionParameterizedPropertyContext ctx)
 	{
 		super.enterProjectionParameterizedProperty(ctx);
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".enterProjectionParameterizedProperty() not implemented yet"
+
+		AntlrProjectionParent projectionParent = this.elementStack.peek();
+
+		ClassifierReferenceContext classifierReferenceContext = ctx.classifierReference();
+		AntlrClassifier classifier =
+			classifierReferenceContext == null ?
+				projectionParent.getClassifier() :
+				this.compilerState.getDomainModel().getClassifierByName(classifierReferenceContext.getText());
+
+		var projectionParameterizedProperty = new AntlrProjectionParameterizedProperty(
+			ctx,
+			projectionParent.getNumChildren() + 1,
+			ctx.identifier(),
+			projectionParent,
+			classifier
 		);
+
+		projectionParent.enterAntlrProjectionMember(projectionParameterizedProperty);
+
+		this.elementStack.push(projectionParameterizedProperty);
 	}
 
 	@Override
 	public void exitProjectionParameterizedProperty(@Nonnull ProjectionParameterizedPropertyContext ctx)
 	{
+		this.elementStack.pop();
 		super.exitProjectionParameterizedProperty(ctx);
-		throw new UnsupportedOperationException(this.getClass().getSimpleName());
 	}
 }

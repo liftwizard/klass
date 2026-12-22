@@ -17,22 +17,8 @@
 package cool.klass.model.converter.compiler.annotation.projection;
 
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
-import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ProjectionParameterizedPropertyErrorTest
 	extends AbstractKlassCompilerErrorTestCase
 {
-	@Test
-	@Override
-	public void smokeTest()
-	{
-		assertThatThrownBy(super::smokeTest)
-			.isInstanceOf(RuntimeException.class)
-			.hasMessage(
-				"Exception in compiler during phase: ProjectionPhase for compilation unit: ProjectionParameterizedPropertyErrorTest.klass"
-			)
-			.hasRootCauseInstanceOf(UnsupportedOperationException.class);
-	}
 }
