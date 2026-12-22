@@ -19,7 +19,6 @@ package cool.klass.model.converter.compiler.state.parameter;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 
 public interface AntlrParameterOwner
 	extends IAntlrElement
@@ -27,6 +26,4 @@ public interface AntlrParameterOwner
 	int getNextParameterOrdinal();
 
 	void enterParameterDeclaration(@Nonnull AntlrParameter parameter);
-
-	AntlrParameter getParameterByContext(@Nonnull ParameterDeclarationContext ctx);
 }

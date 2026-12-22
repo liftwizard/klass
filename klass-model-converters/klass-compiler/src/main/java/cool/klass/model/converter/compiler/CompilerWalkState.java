@@ -34,7 +34,6 @@ import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
-import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -64,7 +63,6 @@ import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageNameContext;
-import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
@@ -137,9 +135,6 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrParameterizedProperty parameterizedProperty;
-
-	@Nullable
-	private AntlrParameter parameter;
 
 	@Nullable
 	private AntlrModifier classifierModifier;
@@ -396,10 +391,6 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.parameter != null)
-		{
-			throw new AssertionError();
-		}
 		if (this.classifierModifier != null)
 		{
 			throw new AssertionError();
@@ -509,10 +500,6 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.parameterizedProperty != other.parameterizedProperty)
-		{
-			throw new AssertionError();
-		}
-		if (this.parameter != other.parameter)
 		{
 			throw new AssertionError();
 		}
@@ -942,25 +929,6 @@ public class CompilerWalkState
 			CompilerWalkState.this.orderByOwner = null;
 			CompilerWalkState.this.parameterOwner = null;
 			CompilerWalkState.this.criteriaOwner = null;
-		}
-
-		@Override
-		public void enterParameterDeclaration(@Nonnull ParameterDeclarationContext ctx)
-		{
-			CompilerWalkState.assertNull(CompilerWalkState.this.parameter);
-
-			if (CompilerWalkState.this.parameterOwner == null)
-			{
-				return;
-			}
-
-			CompilerWalkState.this.parameter = CompilerWalkState.this.parameterOwner.getParameterByContext(ctx);
-		}
-
-		@Override
-		public void exitParameterDeclaration(@Nonnull ParameterDeclarationContext ctx)
-		{
-			CompilerWalkState.this.parameter = null;
 		}
 
 		@Override

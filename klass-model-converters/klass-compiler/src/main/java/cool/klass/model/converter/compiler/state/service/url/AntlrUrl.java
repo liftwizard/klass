@@ -37,7 +37,6 @@ import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
 import cool.klass.model.meta.domain.service.ServiceImpl.ServiceBuilder;
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -158,12 +157,6 @@ public class AntlrUrl
 			this.urlPathSegments.add(parameter);
 			this.pathParameters.enterParameterDeclaration(parameter);
 		}
-	}
-
-	@Override
-	public AntlrParameter getParameterByContext(@Nonnull ParameterDeclarationContext ctx)
-	{
-		return this.urlParameters.getParameterByContext(ctx);
 	}
 
 	public void exitServiceDeclaration(@Nonnull AntlrService antlrService)
