@@ -197,7 +197,7 @@ At (stackoverflow.klass:158)
 155║ association QuestionHasAnswer
 156║ {
 158║     answer                : Answer[0..*]
-   ║     ^^^^^^
+   ║     ^^^^^^                  ------------
 159║         orderBy: this.id ascending;
 160║ }
 

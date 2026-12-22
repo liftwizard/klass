@@ -148,9 +148,9 @@ public class AntlrAssociationEndSignature
 	}
 
 	@Override
-	protected IdentifierContext getTypeIdentifier()
+	protected AntlrClassifierReference getTypeReference()
 	{
-		return this.getElementContext().classifierReference().identifier();
+		return this.classifierReference;
 	}
 
 	@Nonnull

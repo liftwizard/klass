@@ -756,4 +756,11 @@ public class AntlrClass
 	{
 		return this.declaredDataTypeProperties.anySatisfy(AntlrDataTypeProperty::isVersion);
 	}
+
+	public ImmutableList<AntlrModifier> getVersionModifiers()
+	{
+		return this.declaredDataTypeProperties
+			.flatCollect((property) -> property.getModifiersByName("version"))
+			.toImmutable();
+	}
 }

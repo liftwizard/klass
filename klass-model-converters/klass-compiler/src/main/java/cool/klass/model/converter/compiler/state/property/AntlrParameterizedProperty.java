@@ -163,12 +163,6 @@ public class AntlrParameterizedProperty
 		return "parameterized property";
 	}
 
-	@Override
-	protected IdentifierContext getTypeIdentifier()
-	{
-		return this.getElementContext().classReference().identifier();
-	}
-
 	@Nonnull
 	@Override
 	public AntlrClass getOwningClassifier()

@@ -7,7 +7,9 @@ At (InferredRelationshipMissingForeignKeyErrorTest.klass:106:24)
 [39m104║ [35massociation [39mDraftHasComments
 [39m105║ [36m{
 [39m106║     [39mdraft[36m: [39mDraft[36m[[34m0[36m..[34m1[36m] [32mowned[36m;
-[39m   ║ [31m                ^^^^^^ ^^^^^
+[39m   ║ [31m                [38;5;8m-[31;38;5;8m-[31;38;5;8m--[31;38;5;8m-[31;38;5;8m-[31m ^^^^^
+[39m107║     [39mcomments[36m: [39mDraftComment[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m                          ^^^^^^
 [39m110║ [36m}
 [m
 [36mLocation:  [mInferredRelationshipMissingForeignKeyErrorTest.klass:106:24[m

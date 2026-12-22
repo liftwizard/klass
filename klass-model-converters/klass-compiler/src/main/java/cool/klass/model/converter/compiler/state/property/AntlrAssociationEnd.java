@@ -215,7 +215,12 @@ public class AntlrAssociationEnd
 				this.getOwningClassifier().getName(),
 				this.getName()
 			);
-			compilerAnnotationHolder.add("ERR_VER_OWN", message, this, this.nameContext);
+			compilerAnnotationHolder.add(
+				"ERR_VER_OWN",
+				message,
+				Lists.immutable.with(this),
+				this.getModifiersByName("version")
+			);
 		}
 	}
 
@@ -229,7 +234,11 @@ public class AntlrAssociationEnd
 				this.getName(),
 				this.getType().getName()
 			);
-			compilerAnnotationHolder.add("ERR_VER_END", message, this, this.nameContext);
+			compilerAnnotationHolder.add(
+				"ERR_VER_END",
+				message,
+				Lists.immutable.<IAntlrElement>with(this.classReference).newWithAll(this.getModifiersByName("version"))
+			);
 		}
 		if (
 			!this.getOwningClassifier().isUser() &&
@@ -248,8 +257,8 @@ public class AntlrAssociationEnd
 			compilerAnnotationHolder.add(
 				"ERR_VER_TYP",
 				message,
-				this,
-				Lists.immutable.with(this.nameContext, this.getElementContext().classReference())
+				Lists.immutable.<IAntlrElement>with(this).newWithAll(this.getType().getVersionModifiers()),
+				Lists.immutable.with(this.classReference)
 			);
 		}
 	}
@@ -273,7 +282,12 @@ public class AntlrAssociationEnd
 						this.getName(),
 						this.classReference.getElementContext().identifier().getText()
 					);
-				compilerAnnotationHolder.add("ERR_ASS_PLU", message, this, this.nameContext);
+				compilerAnnotationHolder.add(
+					"ERR_ASS_PLU",
+					message,
+					Lists.immutable.with(this),
+					Lists.immutable.with(this.classReference, this.multiplicity)
+				);
 			}
 		}
 	}
@@ -441,12 +455,6 @@ public class AntlrAssociationEnd
 	protected String getKindName()
 	{
 		return "association end";
-	}
-
-	@Override
-	protected IdentifierContext getTypeIdentifier()
-	{
-		return this.getElementContext().classReference().identifier();
 	}
 
 	public boolean isSourceEnd()

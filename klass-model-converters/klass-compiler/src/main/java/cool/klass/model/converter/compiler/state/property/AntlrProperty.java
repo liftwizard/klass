@@ -246,7 +246,8 @@ public abstract class AntlrProperty
 		compilerAnnotationHolder.add(
 			"ERR_DUP_PRP",
 			message,
-			Lists.immutable.<AntlrProperty>with(this).newWithAll(otherDuplicates)
+			Lists.immutable.<AntlrProperty>with(this).newWithAll(otherDuplicates),
+			this.getOwnerReferences().newWithAll(otherDuplicates.flatCollect(AntlrProperty::getOwnerReferences))
 		);
 	}
 

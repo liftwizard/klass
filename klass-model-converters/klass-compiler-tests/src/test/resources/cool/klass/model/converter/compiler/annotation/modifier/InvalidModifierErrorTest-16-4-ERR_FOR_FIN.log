@@ -11,6 +11,11 @@ At (InvalidModifierErrorTest.klass:16:5)
 [39m16║     [39mquestion1Id[36m: [35mLong [32mprivate[36m;
 [39m  ║ [31m    ^^^^^^^^^^^
 [39m19║ [36m}
+[39m21║ [35massociation [39mQuestionHasAnswer1
+[39m22║ [36m{
+[39m23║     [39mquestion               [36m: [39mQuestion1[36m[[34m1[36m..[34m1[36m] [32mfinal[36m;
+[39m  ║ [31m                                             ^^^^^
+[39m26║ [36m}
 [m
 [36mLocation:  [mInvalidModifierErrorTest.klass:16:5[m
 [36mFile:      [mInvalidModifierErrorTest.klass[m

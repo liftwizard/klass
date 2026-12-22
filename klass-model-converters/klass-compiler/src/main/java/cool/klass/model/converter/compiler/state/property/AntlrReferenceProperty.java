@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
@@ -89,10 +90,10 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 
 		@Override
-		protected IdentifierContext getTypeIdentifier()
+		protected AbstractAntlrClassifierReference<?, ?, ?> getTypeReference()
 		{
 			throw new UnsupportedOperationException(
-				this.getClass().getSimpleName() + ".getTypeIdentifier() not implemented yet"
+				this.getClass().getSimpleName() + ".getTypeReference() not implemented yet"
 			);
 		}
 
@@ -180,10 +181,10 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 
 		@Override
-		protected IdentifierContext getTypeIdentifier()
+		protected AbstractAntlrClassifierReference<?, ?, ?> getTypeReference()
 		{
 			throw new UnsupportedOperationException(
-				this.getClass().getSimpleName() + ".getTypeIdentifier() not implemented yet"
+				this.getClass().getSimpleName() + ".getTypeReference() not implemented yet"
 			);
 		}
 	};
@@ -328,8 +329,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			compilerAnnotationHolder.add(
 				"ERR_AUD_USR",
 				message,
-				this,
-				Lists.immutable.with(this.getTypeIdentifier(), modifier.getElementContext())
+				Lists.immutable.with(this.getTypeReference(), modifier)
 			);
 		}
 	}
@@ -341,9 +341,8 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			return;
 		}
 
-		IdentifierContext offendingToken = this.getTypeIdentifier();
-		String message = String.format("Cannot find class '%s'.", offendingToken.getText());
-		compilerAnnotationHolder.add("ERR_REF_TYP", message, this, offendingToken);
+		String message = String.format("Cannot find class '%s'.", this.getTypeName());
+		compilerAnnotationHolder.add("ERR_REF_TYP", message, this.getTypeReference());
 	}
 
 	public void reportToOneOrderBy(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -364,7 +363,12 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			this.getOwningClassifier().getName(),
 			this.getName()
 		);
-		compilerAnnotationHolder.add("ERR_REF_ORD", message, this.orderBy.get());
+		compilerAnnotationHolder.add(
+			"ERR_REF_ORD",
+			message,
+			Lists.immutable.with(this.orderBy.get()),
+			Lists.immutable.with(this.multiplicity)
+		);
 	}
 
 	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -385,7 +389,13 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 						this.getOwningClassifier().getName(),
 						this.getName()
 					);
-					compilerAnnotationHolder.add("ERR_MOD_INF", message, declaredModifier, AnnotationSeverity.WARNING);
+					compilerAnnotationHolder.add(
+						"ERR_MOD_INF",
+						message,
+						Lists.immutable.with(declaredModifier),
+						Lists.immutable.with(modifier),
+						AnnotationSeverity.WARNING
+					);
 				}
 			}
 		}
@@ -393,7 +403,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 
 	// </editor-fold>
 
-	protected abstract IdentifierContext getTypeIdentifier();
+	protected abstract AbstractAntlrClassifierReference<?, ?, ?> getTypeReference();
 
 	/**
 	 * {@return how this kind of property is named in compiler errors, such as "association end"}
@@ -406,6 +416,6 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	@Override
 	public String getTypeName()
 	{
-		return this.getTypeIdentifier().getText();
+		return this.getTypeReference().getElementContext().getText();
 	}
 }

@@ -279,11 +279,8 @@ public class AntlrAssociation
 			compilerAnnotationHolder.add(
 				"ERR_OWN_ONE",
 				message,
-				ownedModifier,
-				Lists.immutable.with(
-					ownedModifier.getElementContext(),
-					this.getElementContext().associationBlock().associationBody().associationEnd(1).multiplicity()
-				)
+				Lists.immutable.with(ownedModifier, this.getSourceEnd().getMultiplicity()),
+				Lists.immutable.with(this.getTargetEnd().getMultiplicity())
 			);
 		}
 		else if (this.getSourceEnd().isToOne() && this.getTargetEnd().isToMany() && this.getSourceEnd().isOwned())
@@ -297,11 +294,8 @@ public class AntlrAssociation
 			compilerAnnotationHolder.add(
 				"ERR_OWN_ONE",
 				message,
-				ownedModifier,
-				Lists.immutable.with(
-					ownedModifier.getElementContext(),
-					this.getElementContext().associationBlock().associationBody().associationEnd(0).multiplicity()
-				)
+				Lists.immutable.with(ownedModifier, this.getTargetEnd().getMultiplicity()),
+				Lists.immutable.with(this.getSourceEnd().getMultiplicity())
 			);
 		}
 		else if (
