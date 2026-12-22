@@ -173,7 +173,7 @@ public abstract class AntlrClassifier
 		);
 	}
 
-	private <T extends AntlrProperty> T getNearestDeclaration(
+	protected <T extends AntlrProperty> T getNearestDeclaration(
 		T declared,
 		Function<? super AntlrClassifier, ? extends T> lookup,
 		T notFound,
@@ -510,17 +510,15 @@ public abstract class AntlrClassifier
 	)
 	{
 		// Each element lists the unrelated declarations of one name.
-		ImmutableList<ImmutableList<AntlrDataTypeProperty<?>>> ambiguous = this.getAllDataTypeProperties()
+		ImmutableList<ImmutableList<AntlrProperty>> ambiguous = this.getAllProperties()
 			.collect(AntlrNamedElement::getName)
-			.reject(this.declaredDataTypePropertiesByName::containsKey)
+			.reject(this.declaredPropertiesByName::containsKey)
 			// ERR_MEM_KND already lists every inherited definition of this name.
 			.reject(mixedMemberNames::contains)
 			.collect((name) ->
-				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((superClassifier) ->
-					superClassifier.getDataTypePropertyByName(name)
-				)
+				this.getInheritedDeclarations((superClassifier) -> superClassifier.getPropertyByName(name))
 			)
-			.select((inherited) -> getMostSpecific(inherited).isEmpty());
+			.select((inherited) -> inherited.notEmpty() && getMostSpecific(inherited).isEmpty());
 		if (ambiguous.isEmpty())
 		{
 			return;
@@ -546,7 +544,7 @@ public abstract class AntlrClassifier
 		ImmutableList<IAntlrElement> relatedElements = Lists.immutable.<IAntlrElement>withAll(
 			this.getSuperClassifierReferences().select((each) ->
 				ambiguous.anySatisfy((inherited) ->
-					inherited.contains(each.getClassifier().getDataTypePropertyByName(inherited.getFirst().getName()))
+					inherited.contains(each.getClassifier().getPropertyByName(inherited.getFirst().getName()))
 				)
 			)
 		);
@@ -558,6 +556,12 @@ public abstract class AntlrClassifier
 			relatedElements,
 			AnnotationSeverity.ERROR
 		);
+	}
+
+	protected AntlrProperty getPropertyByName(String name)
+	{
+		AntlrDataTypeProperty<?> dataTypeProperty = this.getDataTypePropertyByName(name);
+		return dataTypeProperty.isNotFound() ? this.getReferencePropertyByName(name) : dataTypeProperty;
 	}
 
 	private ImmutableList<String> getMixedMemberNames()
