@@ -175,10 +175,13 @@ public class AntlrAssociationEnd
 
 		this.associationEnd.setModifiers(modifiers);
 
+		return this.associationEnd;
+	}
+
+	public void build2()
+	{
 		Optional<OrderByBuilder> orderBy = this.orderBy.map(AntlrOrderBy::build);
 		this.associationEnd.setOrderBy(orderBy);
-
-		return this.associationEnd;
 	}
 
 	@Nonnull

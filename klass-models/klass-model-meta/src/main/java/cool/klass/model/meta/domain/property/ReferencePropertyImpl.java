@@ -142,7 +142,10 @@ public abstract class ReferencePropertyImpl<T extends ClassifierWithSourceCode>
 		{
 			ImmutableList<Modifier> modifiers = this.modifier.collect(ModifierBuilder::build);
 			this.element.setModifiers(modifiers);
+		}
 
+		public final void build2()
+		{
 			Optional<OrderBy> orderBy = this.orderBy.map(OrderByBuilder::build);
 			this.element.setOrderBy(orderBy);
 		}

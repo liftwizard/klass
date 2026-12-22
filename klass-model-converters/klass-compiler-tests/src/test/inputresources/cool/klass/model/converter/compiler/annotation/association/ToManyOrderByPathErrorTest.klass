@@ -1,0 +1,71 @@
+package cool.klass.model.converter.compiler.annotation.test
+
+class ToOnePathCategory
+{
+    key: String key;
+    rank: Integer;
+}
+
+class ToOnePathSource
+{
+    key: String key;
+}
+
+class ToOnePathTarget
+{
+    key: String key;
+    sourceKey: String private;
+    categoryKey: String private;
+}
+
+association ToOnePathTargetHasCategory
+{
+    targets: ToOnePathTarget[0..*];
+    category: ToOnePathCategory[1..1];
+
+    relationship this.categoryKey == ToOnePathCategory.key
+}
+
+association ToOnePathOK
+{
+    source: ToOnePathSource[1..1];
+    targets: ToOnePathTarget[0..*]
+        orderBy: this.category.rank ascending;
+
+    relationship this.key == ToOnePathTarget.sourceKey
+}
+
+class ToManyPathSource
+{
+    key: String key;
+}
+
+class ToManyPathTarget
+{
+    key: String key;
+    sourceKey: String private;
+}
+
+class ToManyPathTag
+{
+    key: String key;
+    targetKey: String private;
+    rank: Integer;
+}
+
+association ToManyPathTargetHasTags
+{
+    target: ToManyPathTarget[1..1];
+    tags: ToManyPathTag[0..*];
+
+    relationship this.key == ToManyPathTag.targetKey
+}
+
+association ToManyPath
+{
+    source: ToManyPathSource[1..1];
+    targets: ToManyPathTarget[0..*]
+        orderBy: this.tags.rank ascending;
+
+    relationship this.key == ToManyPathTarget.sourceKey
+}

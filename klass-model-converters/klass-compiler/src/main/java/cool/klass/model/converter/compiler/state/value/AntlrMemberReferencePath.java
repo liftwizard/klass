@@ -35,6 +35,8 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.ListIterable;
+import org.eclipse.collections.api.list.MutableList;
 
 public abstract class AntlrMemberReferencePath
 	extends AntlrExpressionValue
@@ -47,6 +49,8 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	protected final AntlrDataTypeProperty<?> dataTypeProperty;
+
+	private final MutableList<AntlrAssociationEndReference> associationEndReferences = Lists.mutable.empty();
 
 	private AntlrDataTypePropertyReference dataTypePropertyReference;
 
@@ -99,6 +103,17 @@ public abstract class AntlrMemberReferencePath
 	public ImmutableList<IAntlrElement> getOffendingDataTypeReferences()
 	{
 		return Lists.immutable.with(this.getDataTypePropertyReference(), this.dataTypeProperty.getDataTypeReference());
+	}
+
+	public void enterAssociationEndReference(@Nonnull AntlrAssociationEndReference associationEndReference)
+	{
+		this.associationEndReferences.add(Objects.requireNonNull(associationEndReference));
+	}
+
+	@Nonnull
+	public ListIterable<AntlrAssociationEndReference> getAssociationEndReferences()
+	{
+		return this.associationEndReferences.asUnmodifiable();
 	}
 
 	public void enterDataTypePropertyReference(@Nonnull AntlrDataTypePropertyReference dataTypePropertyReference)

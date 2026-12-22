@@ -26,10 +26,13 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
+import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.order.OrderByMemberReferencePathImpl.OrderByMemberReferencePathBuilder;
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
+import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrOrderByMemberReferencePath
 	extends AntlrElement
@@ -96,6 +99,29 @@ public class AntlrOrderByMemberReferencePath
 	{
 		// TODO: ❗️ Redo context stack for error reporting
 		this.thisMemberReferencePath.reportErrors(compilerAnnotationHolder);
+		this.thisMemberReferencePath
+			.getAssociationEndReferences()
+			.select((each) -> each.getAssociationEnd().isToMany())
+			.forEach((each) -> this.reportToManyAssociationEnd(compilerAnnotationHolder, each));
+	}
+
+	private void reportToManyAssociationEnd(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrAssociationEndReference associationEndReference
+	)
+	{
+		AntlrAssociationEnd associationEnd = associationEndReference.getAssociationEnd();
+		String message = String.format(
+			"Association end '%s.%s' is to-many, but an order-by path may only go through to-one association ends.",
+			associationEnd.getOwningClassifier().getName(),
+			associationEnd.getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_ORD_MNY",
+			message,
+			Lists.immutable.with(associationEndReference, associationEnd.getMultiplicity()),
+			associationEnd.getOwnerReferences()
+		);
 	}
 
 	@Nonnull
