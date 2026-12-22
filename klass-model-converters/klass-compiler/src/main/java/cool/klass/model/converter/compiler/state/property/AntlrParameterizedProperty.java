@@ -33,7 +33,6 @@ import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
 import cool.klass.model.meta.domain.property.ParameterizedPropertyImpl.ParameterizedPropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 
 public class AntlrParameterizedProperty
@@ -94,12 +93,6 @@ public class AntlrParameterizedProperty
 	public void enterParameterDeclaration(@Nonnull AntlrParameter parameter)
 	{
 		this.parameterHolder.enterParameterDeclaration(parameter);
-	}
-
-	@Override
-	public AntlrParameter getParameterByContext(@Nonnull ParameterDeclarationContext ctx)
-	{
-		return this.parameterHolder.getParameterByContext(ctx);
 	}
 
 	@Nonnull
