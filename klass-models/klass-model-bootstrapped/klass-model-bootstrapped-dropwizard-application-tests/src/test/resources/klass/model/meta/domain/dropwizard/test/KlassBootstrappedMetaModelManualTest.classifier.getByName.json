@@ -42,12 +42,6 @@
 	},
 	"associationEnds": [
 		{
-			"name": "subClasses"
-		},
-		{
-			"name": "superClass"
-		},
-		{
 			"name": "associationEnds"
 		},
 		{
@@ -64,6 +58,12 @@
 		},
 		{
 			"name": "serviceGroups"
+		},
+		{
+			"name": "subClasses"
+		},
+		{
+			"name": "superClass"
 		}
 	],
 	"parameterizedProperties": []

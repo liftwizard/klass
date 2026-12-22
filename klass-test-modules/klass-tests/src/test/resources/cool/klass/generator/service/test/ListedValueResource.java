@@ -71,6 +71,8 @@ public class ListedValueResource
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
 
+        result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
+
         return result;
     }
 
@@ -88,6 +90,8 @@ public class ListedValueResource
 
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
+
+        result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
 
         return result;
     }
@@ -107,6 +111,8 @@ public class ListedValueResource
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
 
+        result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
+
         return result;
     }
 
@@ -125,6 +131,8 @@ public class ListedValueResource
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
 
+        result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
+
         return result;
     }
 
@@ -142,6 +150,8 @@ public class ListedValueResource
 
         ListedValueList result = ListedValueFinder.findMany(queryOperation);
         // Deep fetch using projection ListedValueProjection
+
+        result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
 
         return result;
     }
