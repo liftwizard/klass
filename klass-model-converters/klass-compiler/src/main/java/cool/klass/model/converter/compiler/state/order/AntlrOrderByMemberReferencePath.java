@@ -42,8 +42,7 @@ public class AntlrOrderByMemberReferencePath
 
 	private final int ordinal;
 
-	@Nonnull
-	private final AntlrThisMemberReferencePath thisMemberReferencePath;
+	private AntlrThisMemberReferencePath thisMemberReferencePath;
 
 	@Nullable
 	private AntlrOrderByDirection orderByDirection;
@@ -53,14 +52,12 @@ public class AntlrOrderByMemberReferencePath
 	public AntlrOrderByMemberReferencePath(
 		@Nonnull OrderByMemberReferencePathContext elementContext,
 		@Nonnull AntlrOrderBy orderBy,
-		int ordinal,
-		@Nonnull AntlrThisMemberReferencePath thisMemberReferencePath
+		int ordinal
 	)
 	{
 		super(elementContext);
 		this.orderBy = Objects.requireNonNull(orderBy);
 		this.ordinal = ordinal;
-		this.thisMemberReferencePath = Objects.requireNonNull(thisMemberReferencePath);
 	}
 
 	@Nonnull
@@ -92,6 +89,15 @@ public class AntlrOrderByMemberReferencePath
 	public AntlrThisMemberReferencePath getThisMemberReferencePath()
 	{
 		return this.thisMemberReferencePath;
+	}
+
+	public void setThisMemberReferencePath(@Nonnull AntlrThisMemberReferencePath thisMemberReferencePath)
+	{
+		if (this.thisMemberReferencePath != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.thisMemberReferencePath = Objects.requireNonNull(thisMemberReferencePath);
 	}
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
