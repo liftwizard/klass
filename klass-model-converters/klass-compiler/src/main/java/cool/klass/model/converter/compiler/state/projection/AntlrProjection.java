@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -182,6 +183,7 @@ public class AntlrProjection
 		}
 
 		this.reportForwardReference(compilerAnnotationHolder);
+		this.reportParameters(compilerAnnotationHolder);
 
 		for (AntlrProjectionChild child : this.children)
 		{
@@ -202,6 +204,20 @@ public class AntlrProjection
 				this.classifier.getElementContext().getStart().getLine()
 			);
 			compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().classifierReference());
+		}
+	}
+
+	// TODO: Support projections with parameters
+	private void reportParameters(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ParameterDeclarationListContext parameterDeclarationList = this.getElementContext().parameterDeclarationList();
+		if (parameterDeclarationList != null)
+		{
+			String message = String.format(
+				"Projection '%s' has parameters. Projections with parameters are not supported yet.",
+				this.getName()
+			);
+			compilerAnnotationHolder.add("ERR_PRJ_PAR", message, this, parameterDeclarationList);
 		}
 	}
 	// </editor-fold>

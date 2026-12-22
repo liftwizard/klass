@@ -24,7 +24,6 @@ import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
-import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyModifierContext;
 
@@ -86,24 +85,6 @@ public class ParameterizedPropertyPhase
 		this.multiplicityOwner = null;
 
 		super.exitParameterizedProperty(ctx);
-	}
-
-	@Override
-	public void enterParameterDeclarationList(@Nonnull ParameterDeclarationListContext ctx)
-	{
-		super.enterParameterDeclarationList(ctx);
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".enterParameterDeclarationList() not implemented yet"
-		);
-	}
-
-	@Override
-	public void exitParameterDeclarationList(@Nonnull ParameterDeclarationListContext ctx)
-	{
-		super.exitParameterDeclarationList(ctx);
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".exitParameterDeclarationList() not implemented yet"
-		);
 	}
 
 	@Override
