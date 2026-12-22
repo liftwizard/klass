@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
+import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
 import cool.klass.model.meta.domain.operator.InequalityOperatorImpl.InequalityOperatorBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.InequalityOperatorContext;
@@ -37,10 +38,11 @@ public class AntlrInequalityOperator
 	public AntlrInequalityOperator(
 		@Nonnull InequalityOperatorContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull String operatorText
+		@Nonnull String operatorText,
+		@Nonnull OperatorAntlrCriteria owningOperatorAntlrCriteria
 	)
 	{
-		super(elementContext, compilationUnit, operatorText);
+		super(elementContext, compilationUnit, operatorText, owningOperatorAntlrCriteria);
 	}
 
 	@Nonnull
