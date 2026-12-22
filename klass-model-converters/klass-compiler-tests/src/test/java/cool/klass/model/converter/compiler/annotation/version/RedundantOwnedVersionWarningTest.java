@@ -17,8 +17,15 @@
 package cool.klass.model.converter.compiler.annotation.version;
 
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
+import org.junit.jupiter.api.Test;
 
-public class UnownedVersionErrorTest
+class RedundantOwnedVersionWarningTest
 	extends AbstractKlassCompilerErrorTestCase
 {
+	@Override
+	@Test
+	public void smokeTest()
+	{
+		this.assertCompilationSucceeds(true);
+	}
 }

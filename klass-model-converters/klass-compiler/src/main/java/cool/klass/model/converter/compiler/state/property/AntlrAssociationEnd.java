@@ -52,7 +52,9 @@ public class AntlrAssociationEnd
 	 */
 	private static final ImmutableMap<String, ImmutableList<String>> IMPLIED_MODIFIER_KEYWORDS = Maps.immutable.of(
 		"createdBy",
-		Lists.immutable.with("final")
+		Lists.immutable.with("final"),
+		"version",
+		Lists.immutable.with("owned")
 	);
 
 	// <editor-fold desc="AMBIGUOUS">
@@ -199,29 +201,10 @@ public class AntlrAssociationEnd
 		this.orderBy.ifPresent((o) -> o.reportErrors(compilerAnnotationHolder));
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
-		this.reportVersionEndUnowned(compilerAnnotationHolder);
 		this.reportNonVersionEnd(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
-	}
-
-	private void reportVersionEndUnowned(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (this.isVersion() && !this.isOwned())
-		{
-			String message = String.format(
-				"Expected version association end '%s.%s' to be owned.",
-				this.getOwningClassifier().getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_VER_OWN",
-				message,
-				Lists.immutable.with(this),
-				this.getModifiersByName("version")
-			);
-		}
 	}
 
 	private void reportNonVersionEnd(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -301,13 +284,6 @@ public class AntlrAssociationEnd
 
 		if (this.foreignKeys.isEmpty())
 		{
-			return;
-		}
-
-		if (this.isVersion())
-		{
-			// We reach here in the case of a version association end that is not owned
-			// This will trigger a different error: ERR_VER_OWN
 			return;
 		}
 
