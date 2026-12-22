@@ -243,6 +243,8 @@ public class AnswerResource
         result.deepFetch(AnswerFinder.createdBy());
         result.deepFetch(AnswerFinder.lastUpdatedBy());
 
+        result.setOrderBy(AnswerFinder.id().ascendingOrderBy());
+
         return result;
     }
 

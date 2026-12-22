@@ -257,13 +257,13 @@
 	"superClass": null,
 	"associationEnds": [
 		{
-			"name": "version"
-		},
-		{
 			"name": "createdBy"
 		},
 		{
 			"name": "lastUpdatedBy"
+		},
+		{
+			"name": "version"
 		}
 	],
 	"parameterizedProperties": []

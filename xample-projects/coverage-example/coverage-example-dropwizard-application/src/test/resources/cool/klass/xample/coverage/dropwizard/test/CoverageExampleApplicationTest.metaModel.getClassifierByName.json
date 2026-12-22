@@ -122,13 +122,16 @@
 	"superClass": null,
 	"associationEnds": [
 		{
-			"name": "version"
+			"name": "everyTypeKeyPropertyCreatedBy"
 		},
 		{
-			"name": "propertiesRequiredCreatedBy"
+			"name": "everyTypeKeyPropertyLastUpdatedBy"
 		},
 		{
-			"name": "propertiesRequiredLastUpdatedBy"
+			"name": "everyTypeKeyPropertyVersionCreatedBy"
+		},
+		{
+			"name": "everyTypeKeyPropertyVersionLastUpdatedBy"
 		},
 		{
 			"name": "propertiesOptionalCreatedBy"
@@ -137,16 +140,16 @@
 			"name": "propertiesOptionalLastUpdatedBy"
 		},
 		{
-			"name": "everyTypeKeyPropertyCreatedBy"
+			"name": "propertiesOptionalVersionCreatedBy"
 		},
 		{
-			"name": "everyTypeKeyPropertyLastUpdatedBy"
+			"name": "propertiesOptionalVersionLastUpdatedBy"
 		},
 		{
-			"name": "versionedOwnedSourceCreatedBy"
+			"name": "propertiesRequiredCreatedBy"
 		},
 		{
-			"name": "versionedOwnedSourceLastUpdatedBy"
+			"name": "propertiesRequiredLastUpdatedBy"
 		},
 		{
 			"name": "propertiesRequiredVersionCreatedBy"
@@ -155,16 +158,13 @@
 			"name": "propertiesRequiredVersionLastUpdatedBy"
 		},
 		{
-			"name": "propertiesOptionalVersionCreatedBy"
+			"name": "version"
 		},
 		{
-			"name": "propertiesOptionalVersionLastUpdatedBy"
+			"name": "versionedOwnedSourceCreatedBy"
 		},
 		{
-			"name": "everyTypeKeyPropertyVersionCreatedBy"
-		},
-		{
-			"name": "everyTypeKeyPropertyVersionLastUpdatedBy"
+			"name": "versionedOwnedSourceLastUpdatedBy"
 		},
 		{
 			"name": "versionedOwnedSourceVersionCreatedBy"

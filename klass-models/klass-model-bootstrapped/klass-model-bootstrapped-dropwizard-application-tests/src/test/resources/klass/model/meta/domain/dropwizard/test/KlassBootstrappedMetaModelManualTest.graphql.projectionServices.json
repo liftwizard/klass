@@ -5,11 +5,11 @@
 		{
 			"services": [
 				{
-					"urlString": "/meta/class/{name}",
+					"urlString": "/meta/class",
 					"verb": "GET"
 				},
 				{
-					"urlString": "/meta/class",
+					"urlString": "/meta/class/{name}",
 					"verb": "GET"
 				}
 			]

@@ -137,6 +137,8 @@ public class TagResource
         TagList result = TagFinder.findMany(queryOperation);
         // Deep fetch using projection TagProjection
 
+        result.setOrderBy(TagFinder.name().ascendingOrderBy());
+
         return result;
     }
 
