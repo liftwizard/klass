@@ -124,6 +124,7 @@ public abstract class AntlrClassifier
 		Multimaps.mutable.list.empty();
 	// Whether this classifier is itself in an inheritance cycle, set by CircularInheritancePhase
 	protected boolean inheritsFromItself;
+	protected AntlrClassifier stronglyConnectedComponentRoot;
 	// Whether this classifier or anything it inherits from is in an inheritance cycle, set by CircularInheritancePhase before any phase looks up an inherited property
 	protected boolean inheritsFromCycle;
 
@@ -844,9 +845,13 @@ public abstract class AntlrClassifier
 		);
 	}
 
-	public void recordCircularInheritance(boolean inheritsFromItself)
+	public void recordCircularInheritance(
+		boolean inheritsFromItself,
+		@Nonnull AntlrClassifier stronglyConnectedComponentRoot
+	)
 	{
 		this.inheritsFromItself = inheritsFromItself;
+		this.stronglyConnectedComponentRoot = Objects.requireNonNull(stronglyConnectedComponentRoot);
 		this.inheritsFromCycle =
 			this.inheritsFromItself || this.getDeclaredSuperClassifiers().anySatisfy((each) -> each.inheritsFromCycle);
 	}

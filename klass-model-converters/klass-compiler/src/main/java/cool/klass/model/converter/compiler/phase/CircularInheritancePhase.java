@@ -82,7 +82,7 @@ public class CircularInheritancePhase
 			do
 			{
 				member = this.stack.pop();
-				member.recordCircularInheritance(inheritsFromItself);
+				member.recordCircularInheritance(inheritsFromItself, classifier);
 				this.indexes.put(member, Integer.MAX_VALUE);
 			}
 			while (member != classifier);

@@ -36,9 +36,7 @@ import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferenceProp
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
-import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.set.MutableSet;
 
 public class AntlrInterface
 	extends AntlrClassifier
@@ -264,7 +262,8 @@ public class AntlrInterface
 
 		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			if (interfaceReference.getClassifier().extendsInterface(this, Sets.mutable.empty()))
+			AntlrInterface iface = interfaceReference.getClassifier();
+			if (iface.stronglyConnectedComponentRoot == this.stronglyConnectedComponentRoot)
 			{
 				String message = String.format(
 					"Circular inheritance '%s'.",
@@ -276,24 +275,6 @@ public class AntlrInterface
 	}
 
 	// </editor-fold>
-
-	private boolean extendsInterface(AntlrInterface iface, @Nonnull MutableSet<AntlrInterface> visitedInterfaces)
-	{
-		if (this.getDeclaredInterfaces().contains(iface))
-		{
-			return true;
-		}
-
-		if (visitedInterfaces.contains(this))
-		{
-			return false;
-		}
-
-		visitedInterfaces.add(this);
-		return this.getDeclaredInterfaces().anySatisfy((eachSuperInterface) ->
-			eachSuperInterface.extendsInterface(iface, visitedInterfaces)
-		);
-	}
 
 	@Override
 	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
