@@ -126,3 +126,16 @@ projection OwnerOfSpecificItemsProjection on OwnerOfSpecificItems
 {
     items: SpecialItemProjection,
 }
+
+class SuperClassInheritingItems
+    abstract
+    implements FirstInterfaceWithItems
+{
+    key: String key;
+}
+
+class SubClassInheritingUnrelatedItems
+    extends SuperClassInheritingItems
+    implements SecondInterfaceWithItems
+{
+}
