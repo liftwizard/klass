@@ -168,6 +168,12 @@ public class AntlrProjectionProjectionReference
 
 		if (this.referenceProperty.isNotFound())
 		{
+			if (this.isParameterizedProperty())
+			{
+				this.reportParameterizedProperty(compilerAnnotationHolder);
+				return;
+			}
+
 			AntlrDataTypeProperty<?> dataTypeProperty = parentClassifier.getDataTypePropertyByName(this.getName());
 			if (dataTypeProperty.isNotFound())
 			{

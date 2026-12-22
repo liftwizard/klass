@@ -1,5 +1,5 @@
-════════════════════════════════════════ [35mERR_PRP_NFD[m ════════════════════════════════════════
-[31mError: Cannot find member 'ClassWithUnresolved.unresolvedParameterizedProperty'.[m
+════════════════════════════════════════ [35mERR_PRJ_PPR[m ════════════════════════════════════════
+[31mError: Projection includes parameterized property 'unresolvedParameterizedProperty'. Projections with parameterized properties are not supported yet.[m
 
 At (UnresolvedTypesErrorTest.klass:39:5)
 
