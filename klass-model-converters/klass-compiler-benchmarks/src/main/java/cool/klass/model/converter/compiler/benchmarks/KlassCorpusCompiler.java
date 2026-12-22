@@ -19,7 +19,6 @@ package cool.klass.model.converter.compiler.benchmarks;
 import java.util.Optional;
 
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -52,7 +51,7 @@ final class KlassCorpusCompiler
 
 	private CompilationResult compile(String sourceName, String sourceCodeText)
 	{
-		ParseResult parseResult = CompilationUnit.createFromText(0, Optional.empty(), sourceName, sourceCodeText);
+		ParseResult parseResult = ParseResult.createFromText(0, Optional.empty(), sourceName, sourceCodeText);
 		CompilationResult result = parseResult.compile();
 		if (result.compilerAnnotations().anySatisfy(CompilerAnnotation::isError))
 		{

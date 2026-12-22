@@ -26,7 +26,6 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
@@ -60,7 +59,7 @@ class SyntaxErrorTest
 		for (String sourceName : sourceNames)
 		{
 			String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
-			ParseResult parseResult = CompilationUnit.createFromText(0, Optional.empty(), sourceName, sourceCodeText);
+			ParseResult parseResult = ParseResult.createFromText(0, Optional.empty(), sourceName, sourceCodeText);
 			CompilationResult compilationResult = parseResult.compile();
 			assertThat(compilationResult.domainModelWithSourceCode()).as(sourceName).isEmpty();
 			assertThat(compilationResult.compilerAnnotations()).as(sourceName).hasSize(1);

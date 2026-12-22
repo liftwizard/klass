@@ -28,7 +28,6 @@ import javax.annotation.Nonnull;
 import com.google.common.base.Splitter;
 import com.google.common.collect.Comparators;
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
@@ -153,7 +152,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 	protected void assertCompilationSucceeds(boolean expectDomainModel)
 	{
 		ImmutableList<ParseResult> parseResults = this.getSourceNames().collectWithIndex((sourceName, index) ->
-			CompilationUnit.createFromText(
+			ParseResult.createFromText(
 				index,
 				Optional.empty(),
 				sourceName,

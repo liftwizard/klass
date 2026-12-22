@@ -16,18 +16,111 @@
 
 package cool.klass.model.converter.compiler;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.Scanner;
+
+import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.RecoveredParseTreeWalker;
 import cool.klass.model.converter.compiler.parser.SyntaxError;
+import cool.klass.model.converter.compiler.parser.SyntaxErrorListener;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.token.categorizing.parser.ParserBasedTokenCategorizer;
+import cool.klass.model.meta.grammar.KlassParser;
 import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public record ParseResult(ImmutableList<CompilationUnit> compilationUnits, ImmutableList<SyntaxError> syntaxErrors)
 {
+	@Nonnull
+	public static ParseResult createFromFile(int ordinal, @Nonnull File file)
+	{
+		String sourceCodeText = ParseResult.slurp(file);
+		String sourceName = file.getAbsolutePath();
+		return ParseResult.createFromText(ordinal, Optional.empty(), sourceName, sourceCodeText);
+	}
+
+	@Nonnull
+	public static ParseResult createFromClasspathLocation(
+		int ordinal,
+		@Nonnull String classpathLocation,
+		@Nonnull ClassLoader classLoader
+	)
+	{
+		String sourceCodeText = ParseResult.slurp(classpathLocation, classLoader);
+		URL resource = classLoader.getResource(classpathLocation);
+		String file = resource.getFile();
+		String sourceName = classpathLocation.contains("jar!/") ? classpathLocation : file;
+		return ParseResult.createFromText(ordinal, Optional.empty(), sourceName, sourceCodeText);
+	}
+
+	@Nonnull
+	public static ParseResult createFromClasspathLocation(int ordinal, @Nonnull String classpathLocation)
+	{
+		return ParseResult.createFromClasspathLocation(ordinal, classpathLocation, ParseResult.class.getClassLoader());
+	}
+
+	@Nonnull
+	private static String slurp(File file)
+	{
+		try (Scanner scanner = new Scanner(file, StandardCharsets.UTF_8).useDelimiter("\\A"))
+		{
+			return scanner.hasNext() ? scanner.next() : "";
+		}
+		catch (IOException e)
+		{
+			throw new RuntimeException(e);
+		}
+	}
+
+	@Nonnull
+	private static String slurp(@Nonnull String classpathLocation, @Nonnull ClassLoader classLoader)
+	{
+		InputStream inputStream = classLoader.getResourceAsStream(classpathLocation);
+		Objects.requireNonNull(inputStream);
+		return ParseResult.slurp(inputStream);
+	}
+
+	@Nonnull
+	private static String slurp(@Nonnull InputStream inputStream)
+	{
+		try (Scanner scanner = new Scanner(inputStream, StandardCharsets.UTF_8).useDelimiter("\\A"))
+		{
+			return scanner.hasNext() ? scanner.next() : "";
+		}
+	}
+
+	@Nonnull
+	public static ParseResult createFromText(
+		int ordinal,
+		@Nonnull Optional<AntlrElement> macroElement,
+		@Nonnull String sourceName,
+		@Nonnull String sourceCodeText
+	)
+	{
+		var syntaxErrorListener = new SyntaxErrorListener();
+		CompilationUnit compilationUnit = CompilationUnit.parse(
+			ordinal,
+			macroElement,
+			sourceName,
+			sourceCodeText,
+			KlassParser::compilationUnit,
+			syntaxErrorListener
+		);
+		return syntaxErrorListener
+			.getFirstSyntaxError(compilationUnit)
+			.map((syntaxError) -> new ParseResult(Lists.immutable.empty(), Lists.immutable.with(syntaxError)))
+			.orElseGet(() -> new ParseResult(Lists.immutable.with(compilationUnit), Lists.immutable.empty()));
+	}
+
 	public static ParseResult combine(RichIterable<ParseResult> parseResults)
 	{
 		return new ParseResult(

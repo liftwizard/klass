@@ -34,7 +34,6 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
@@ -286,7 +285,7 @@ public abstract class AbstractGenerateMojo
 		{
 			String path = file.getAbsolutePath();
 			String content = this.cachedFileContents.get(path);
-			return CompilationUnit.createFromText(index, Optional.empty(), path, content);
+			return ParseResult.createFromText(index, Optional.empty(), path, content);
 		});
 
 		return ParseResult.combine(parseResults);

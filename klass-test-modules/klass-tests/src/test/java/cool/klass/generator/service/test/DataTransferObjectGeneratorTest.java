@@ -20,7 +20,6 @@ import java.util.Optional;
 
 import cool.klass.generator.dto.DataTransferObjectsGenerator;
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
@@ -64,7 +63,7 @@ class DataTransferObjectGeneratorTest
 	{
 		String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
 
-		ParseResult parseResult = CompilationUnit.createFromText(0, Optional.empty(), "example.klass", sourceCodeText);
+		ParseResult parseResult = ParseResult.createFromText(0, Optional.empty(), "example.klass", sourceCodeText);
 		CompilationResult compilationResult = parseResult.compile();
 
 		if (compilationResult.domainModelWithSourceCode().isEmpty())
