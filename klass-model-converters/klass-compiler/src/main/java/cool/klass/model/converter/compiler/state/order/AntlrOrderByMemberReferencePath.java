@@ -33,6 +33,7 @@ import cool.klass.model.meta.domain.order.OrderByMemberReferencePathImpl.OrderBy
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrOrderByMemberReferencePath
 	extends AntlrElement
@@ -99,28 +100,44 @@ public class AntlrOrderByMemberReferencePath
 	{
 		// TODO: ❗️ Redo context stack for error reporting
 		this.thisMemberReferencePath.reportErrors(compilerAnnotationHolder);
-		this.thisMemberReferencePath
-			.getAssociationEndReferences()
-			.select((each) -> each.getAssociationEnd().isToMany())
-			.forEach((each) -> this.reportToManyAssociationEnd(compilerAnnotationHolder, each));
+		this.reportToManyAssociationEnds(compilerAnnotationHolder);
 	}
 
-	private void reportToManyAssociationEnd(
-		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull AntlrAssociationEndReference associationEndReference
-	)
+	private void reportToManyAssociationEnds(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AntlrAssociationEnd associationEnd = associationEndReference.getAssociationEnd();
-		String message = String.format(
-			"Association end '%s.%s' is to-many, but an order-by path may only go through to-one association ends.",
-			associationEnd.getOwningClassifier().getName(),
-			associationEnd.getName()
+		ImmutableList<AntlrAssociationEndReference> toManyReferences = this.thisMemberReferencePath
+			.getAssociationEndReferences()
+			.select((each) -> each.getAssociationEnd().isToMany())
+			.toImmutableList();
+		if (toManyReferences.isEmpty())
+		{
+			return;
+		}
+
+		ImmutableList<AntlrAssociationEnd> toManyEnds = toManyReferences
+			.collect(AntlrAssociationEndReference::getAssociationEnd)
+			.distinct();
+		ImmutableList<String> names = toManyEnds.collect((each) ->
+			String.format("'%s.%s'", each.getOwningClassifier().getName(), each.getName())
 		);
+		String message =
+			names.size() == 1 ?
+				String.format(
+					"Association end %s is to-many, but an order-by path may only go through to-one association ends.",
+					names.getOnly()
+				) :
+				String.format(
+					"Association ends %s and %s are to-many, but an order-by path may only go through to-one association ends.",
+					names.take(names.size() - 1).makeString(),
+					names.getLast()
+				);
 		compilerAnnotationHolder.add(
 			"ERR_ORD_MNY",
 			message,
-			Lists.immutable.with(associationEndReference, associationEnd.getMultiplicity()),
-			associationEnd.getOwnerReferences()
+			Lists.immutable
+				.<IAntlrElement>withAll(toManyReferences)
+				.newWithAll(toManyEnds.collect(AntlrAssociationEnd::getMultiplicity)),
+			toManyEnds.flatCollect(AntlrAssociationEnd::getOwnerReferences)
 		);
 	}
 
