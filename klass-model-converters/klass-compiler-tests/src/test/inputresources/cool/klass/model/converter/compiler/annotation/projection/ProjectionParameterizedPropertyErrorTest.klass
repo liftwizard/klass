@@ -47,3 +47,32 @@ projection QuestionProjection on Question
         body: "Second answer body",
     },
 }
+
+projection AnswerProjection on Answer
+{
+    body: "Answer body",
+}
+
+class Survey
+    abstract
+{
+    id: Long key;
+
+    surveyAnswers(): Answer[0..*]
+    {
+        this.id == Answer.questionId
+    }
+}
+
+class CustomerSurvey
+    extends Survey
+{
+    id: Long key;
+    customerName: String;
+}
+
+projection CustomerSurveyProjection on CustomerSurvey
+{
+    customerName: "Customer name",
+    surveyAnswers: AnswerProjection,
+}
