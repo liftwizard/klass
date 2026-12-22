@@ -23,6 +23,7 @@ import java.util.function.Function;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
@@ -342,12 +343,16 @@ public class CriteriaPhase
 	public void enterThisMemberReferencePath(@Nonnull ThisMemberReferencePathContext ctx)
 	{
 		super.enterThisMemberReferencePath(ctx);
+		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
 		if (!(ctx.getParent() instanceof OrderByMemberReferencePathContext))
 		{
-			this.enterExpressionValue(
-				ctx,
-				CriteriaPhase.newThisMemberReferencePath(this.compilerState, ctx, this.getOwner())
-			);
+			this.enterExpressionValue(ctx, this.newThisMemberReferencePath(ctx, this.getOwner()));
+		}
+		else if (compilerWalk.getOrderByMemberReferencePath() != null)
+		{
+			compilerWalk
+				.getOrderByMemberReferencePath()
+				.setThisMemberReferencePath(this.newThisMemberReferencePath(ctx, compilerWalk.getOrderBy()));
 		}
 	}
 
@@ -359,13 +364,12 @@ public class CriteriaPhase
 	}
 
 	@Nonnull
-	public static AntlrThisMemberReferencePath newThisMemberReferencePath(
-		@Nonnull CompilerState compilerState,
+	private AntlrThisMemberReferencePath newThisMemberReferencePath(
 		@Nonnull ThisMemberReferencePathContext ctx,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		var thisReference = (AntlrClass) compilerState.getCompilerWalk().getThisReference();
+		var thisReference = (AntlrClass) this.compilerState.getCompilerWalk().getThisReference();
 		MutableList<AntlrAssociationEnd> associationEnds = Lists.mutable.empty();
 		AntlrDataTypeProperty<?> dataTypeProperty = CriteriaPhase.resolveMemberReference(
 			thisReference,
@@ -373,7 +377,7 @@ public class CriteriaPhase
 			ctx.dataTypePropertyReference(),
 			associationEnds
 		);
-		compilerState.getDomainModel().addReferencedDataTypeProperty(dataTypeProperty);
+		this.compilerState.getDomainModel().addReferencedDataTypeProperty(dataTypeProperty);
 
 		var memberReferencePath = new AntlrThisMemberReferencePath(
 			ctx,

@@ -24,7 +24,6 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
-import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceOrderByDeclarationContext;
@@ -97,36 +96,8 @@ public class OrderByPhase
 			return;
 		}
 
-		AntlrOrderByMemberReferencePath orderByMemberReferencePath = this.convertOrderByMemberReferencePath(ctx);
-		this.orderBy.enterOrderByMemberReferencePath(orderByMemberReferencePath);
-	}
-
-	@Nonnull
-	private AntlrOrderByMemberReferencePath convertOrderByMemberReferencePath(
-		@Nonnull OrderByMemberReferencePathContext orderByMemberReferencePathContext
-	)
-	{
-		AntlrThisMemberReferencePath thisMemberReferencePath = this.getAntlrThisMemberReferencePath(
-			orderByMemberReferencePathContext
-		);
-
-		return new AntlrOrderByMemberReferencePath(
-			orderByMemberReferencePathContext,
-			this.orderBy,
-			this.orderBy.getNumProperties(),
-			thisMemberReferencePath
-		);
-	}
-
-	@Nonnull
-	private AntlrThisMemberReferencePath getAntlrThisMemberReferencePath(
-		@Nonnull OrderByMemberReferencePathContext orderByMemberReferencePathContext
-	)
-	{
-		return CriteriaPhase.newThisMemberReferencePath(
-			this.compilerState,
-			orderByMemberReferencePathContext.thisMemberReferencePath(),
-			this.orderBy
+		this.orderBy.enterOrderByMemberReferencePath(
+			new AntlrOrderByMemberReferencePath(ctx, this.orderBy, this.orderBy.getNumProperties())
 		);
 	}
 }

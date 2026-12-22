@@ -94,9 +94,9 @@ public class KlassCompiler
 			ParameterPhase::new,
 			ServiceCriteriaPhase::new,
 			ServiceCriteriaInferencePhase::new,
+			OrderByPhase::new,
 			CriteriaPhase::new,
 			VariableResolutionPhase::new,
-			OrderByPhase::new,
 			OrderByDirectionPhase::new,
 			OrderByDirectionInferencePhase::new
 		);
