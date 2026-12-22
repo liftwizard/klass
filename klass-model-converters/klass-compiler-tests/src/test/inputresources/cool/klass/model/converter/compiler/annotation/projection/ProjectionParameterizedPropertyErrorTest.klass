@@ -1,0 +1,49 @@
+package dummy
+
+class Author
+{
+    id: Long key;
+    name: String;
+}
+
+class Answer
+{
+    id: Long key;
+    authorId: Long;
+    questionId: Long;
+    body: String;
+}
+
+class Question
+{
+    id: Long key;
+    title: String;
+
+    answersByAuthor(authorId: Long[1..1]): Answer[0..*]
+    {
+        this.id == Answer.questionId && Answer.authorId == authorId
+    }
+}
+
+association AnswerHasAuthor
+{
+    answers: Answer[0..*];
+    author: Author[1..1];
+}
+
+projection QuestionProjection on Question
+{
+    title: "Question title",
+    answersByAuthor(100):
+    {
+        body: "First answer body",
+        author:
+        {
+            name: "First author name",
+        },
+    },
+    answersByAuthor(200):
+    {
+        body: "Second answer body",
+    },
+}
