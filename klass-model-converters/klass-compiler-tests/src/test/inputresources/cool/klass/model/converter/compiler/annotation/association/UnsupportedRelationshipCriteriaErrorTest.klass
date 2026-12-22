@@ -85,3 +85,11 @@ association EnumerationLiteralSourceHasTargets
 
     relationship this.direction == Direction.UP
 }
+
+association ParenthesizedFilterSourceHasTargets
+{
+    parenthesizedFilterSource: EnumerationLiteralSource[0..1];
+    parenthesizedFilterTargets: EnumerationLiteralTarget[0..*];
+
+    relationship (this.key == "a")
+}
