@@ -26,18 +26,10 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.AntlrUtils;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaVisitor;
-import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
-import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
-import cool.klass.model.converter.compiler.state.order.AntlrOrderByVisitor;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
-import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
-import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
-import cool.klass.model.converter.compiler.state.service.AntlrServiceCriteria;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.converter.compiler.token.categories.TokenCategories;
@@ -63,13 +55,13 @@ import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.factory.Multimaps;
-import org.eclipse.collections.impl.factory.Sets;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrDomainModel
@@ -84,6 +76,8 @@ public class AntlrDomainModel
 	private final MutableList<AntlrAssociation> associations = Lists.mutable.empty();
 	private final MutableList<AntlrProjection> projections = Lists.mutable.empty();
 	private final MutableList<AntlrServiceGroup> serviceGroups = Lists.mutable.empty();
+
+	private final MutableSet<AntlrDataTypeProperty<?>> referencedDataTypeProperties = Sets.mutable.empty();
 
 	private final MutableOrderedMap<CompilationUnitContext, AntlrCompilationUnit> compilationUnitsByContext =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
@@ -651,84 +645,12 @@ public class AntlrDomainModel
 
 	private void reportUnreferencedPrivateProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		var criteriaVisitor = new ReferencedPropertiesCriteriaVisitor();
-		var orderByVisitor = new ReferencedPropertiesOrderByVisitor();
-
-		this.visitCriteria(criteriaVisitor);
-		this.visitOrderBy(orderByVisitor);
-
-		MutableSet<AntlrDataTypeProperty<?>> dataTypePropertiesReferenced = Sets.union(
-			criteriaVisitor.getDataTypePropertiesReferencedByCriteria(),
-			orderByVisitor.getDataTypePropertiesReferencedByOrderBy()
-		);
-		this.reportUnreferencedPrivateProperty(compilerAnnotationHolder, dataTypePropertiesReferenced);
+		this.reportUnreferencedPrivateProperty(compilerAnnotationHolder, this.referencedDataTypeProperties);
 	}
 
-	private void visitCriteria(AntlrCriteriaVisitor criteriaVisitor)
+	public void addReferencedDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> dataTypeProperty)
 	{
-		for (AntlrClassifier classifier : this.classifiers)
-		{
-			for (AntlrProperty property : classifier.getAllProperties())
-			{
-				if (property instanceof AntlrParameterizedProperty parameterizedProperty)
-				{
-					AntlrCriteria criteria = parameterizedProperty.getCriteria();
-					criteria.visit(criteriaVisitor);
-				}
-			}
-		}
-
-		for (AntlrAssociation association : this.associations)
-		{
-			association.visitCriteria(criteriaVisitor);
-		}
-
-		for (AntlrServiceGroup serviceGroup : this.serviceGroups)
-		{
-			for (AntlrUrl url : serviceGroup.getUrls())
-			{
-				for (AntlrService service : url.getServices())
-				{
-					for (AntlrServiceCriteria serviceCriteria : service.getServiceCriterias())
-					{
-						serviceCriteria.getCriteria().visit(criteriaVisitor);
-					}
-				}
-			}
-		}
-	}
-
-	private void visitOrderBy(AntlrOrderByVisitor orderByVisitor)
-	{
-		for (AntlrClassifier classifier : this.classifiers)
-		{
-			for (AntlrProperty property : classifier.getAllProperties())
-			{
-				if (property instanceof AntlrOrderByOwner orderByOwner)
-				{
-					ImmutableList<AntlrOrderBy> orderBys = orderByOwner.getOrderBys();
-					for (AntlrOrderBy orderBy : orderBys)
-					{
-						orderBy.visit(orderByVisitor);
-					}
-				}
-			}
-		}
-
-		for (AntlrServiceGroup serviceGroup : this.serviceGroups)
-		{
-			for (AntlrUrl url : serviceGroup.getUrls())
-			{
-				for (AntlrService service : url.getServices())
-				{
-					ImmutableList<AntlrOrderBy> orderBys = service.getOrderBys();
-					for (AntlrOrderBy orderBy : orderBys)
-					{
-						orderBy.visit(orderByVisitor);
-					}
-				}
-			}
-		}
+		this.referencedDataTypeProperties.add(dataTypeProperty);
 	}
 
 	private void reportUnreferencedPrivateProperty(

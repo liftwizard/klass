@@ -19,7 +19,6 @@ package cool.klass.model.converter.compiler.state.service;
 import java.util.LinkedHashMap;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -28,13 +27,13 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.ReferencedPropertiesCriteriaVisitor;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
+import cool.klass.model.converter.compiler.state.value.AntlrParameterReference;
 import cool.klass.model.meta.domain.api.service.ServiceMultiplicity;
 import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
@@ -46,7 +45,6 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
-import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
@@ -80,6 +78,8 @@ public class AntlrService
 	private final AntlrVerb verb;
 
 	private final MutableList<AntlrServiceCriteria> serviceCriterias = Lists.mutable.empty();
+
+	private final MutableList<AntlrParameterReference> parameterReferences = Lists.mutable.empty();
 
 	private final MutableOrderedMap<ServiceCriteriaDeclarationContext, AntlrServiceCriteria> serviceCriteriaByContext =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
@@ -149,6 +149,11 @@ public class AntlrService
 		return this.serviceMultiplicity;
 	}
 
+	public void addParameterReference(@Nonnull AntlrParameterReference parameterReference)
+	{
+		this.parameterReferences.add(parameterReference);
+	}
+
 	public MutableList<AntlrServiceCriteria> getServiceCriterias()
 	{
 		return this.serviceCriterias.asUnmodifiable();
@@ -204,17 +209,9 @@ public class AntlrService
 	{
 		ImmutableList<AntlrParameter> urlParameters = this.url.getFormalParametersByName().toImmutableList();
 
-		MutableSet<AntlrParameter> referencedParameters = Sets.mutable.empty();
-
-		for (AntlrServiceCriteria serviceCriteria : this.serviceCriterias)
-		{
-			AntlrCriteria criteria = serviceCriteria.getCriteria();
-			var visitor = new ReferencedPropertiesCriteriaVisitor();
-			criteria.visit(visitor);
-
-			Set<AntlrParameter> parametersReferencedByCriteria = visitor.getParametersReferencedByCriteria();
-			referencedParameters.addAll(parametersReferencedByCriteria);
-		}
+		MutableSet<AntlrParameter> referencedParameters = this.parameterReferences
+			.collect(AntlrParameterReference::getAntlrParameter)
+			.toSet();
 
 		for (AntlrParameter parameter : urlParameters)
 		{
