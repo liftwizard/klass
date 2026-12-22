@@ -262,3 +262,35 @@ class SubClassWithParameterizedPropertyNamedInBothParents
         Target.key == key
     }
 }
+
+class SuperClassWithFourKinds
+    abstract
+{
+    key: Long key;
+    fourKinds: String;
+}
+
+interface InterfaceWithFourKinds
+{
+    fourKinds: Target[0..*];
+}
+
+class SubClassWithFourKinds
+    extends SuperClassWithFourKinds
+    implements InterfaceWithFourKinds
+{
+    fourKindsTargetKey: Long private;
+
+    fourKinds(key: Long[1..1]): Target[0..*]
+    {
+        Target.key == key
+    }
+}
+
+association SubClassWithFourKindsHasTarget
+{
+    subClassesWithFourKinds: SubClassWithFourKinds[0..*];
+    fourKinds: Target[1..1];
+
+    relationship this.fourKindsTargetKey == Target.key
+}
