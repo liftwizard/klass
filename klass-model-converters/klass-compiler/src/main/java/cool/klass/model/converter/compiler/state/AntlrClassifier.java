@@ -25,6 +25,7 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.AntlrUtils;
+import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
@@ -49,7 +50,6 @@ import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.factory.Multimaps;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
-import org.eclipse.collections.impl.utility.Iterate;
 import org.eclipse.collections.impl.utility.LazyIterate;
 
 public abstract class AntlrClassifier
@@ -455,7 +455,10 @@ public abstract class AntlrClassifier
 	@OverridingMethodsMustInvokeSuper
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.reportDuplicatePropertyNames(compilerAnnotationHolder);
+		ImmutableList<String> mixedMemberNames = this.getMixedMemberNames();
+		this.reportMembersOfDifferentKinds(compilerAnnotationHolder, mixedMemberNames);
+		// TODO: Report a data type property that overrides an inherited property with a different type.
+		this.reportDuplicatePropertyNames(compilerAnnotationHolder, mixedMemberNames);
 		this.reportMultiplePropertiesWithModifiers(compilerAnnotationHolder, this.declaredDataTypeProperties, "id");
 		this.reportMultiplePropertiesWithModifiers(
 			compilerAnnotationHolder,
@@ -493,9 +496,7 @@ public abstract class AntlrClassifier
 		if (!this.inheritsFromCycle)
 		{
 			this.reportRedundantInterface(compilerAnnotationHolder);
-			MutableListMultimap<String, AntlrProperty> inheritedNameConflicts = this.getInheritedNameConflicts();
-			this.reportAmbiguousInheritedProperties(compilerAnnotationHolder, inheritedNameConflicts);
-			this.reportInheritedNameConflicts(compilerAnnotationHolder, inheritedNameConflicts);
+			this.reportAmbiguousInheritedProperties(compilerAnnotationHolder, mixedMemberNames);
 			this.reportForwardReference(compilerAnnotationHolder);
 		}
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
@@ -504,15 +505,15 @@ public abstract class AntlrClassifier
 
 	private void reportAmbiguousInheritedProperties(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull MutableListMultimap<String, AntlrProperty> inheritedNameConflicts
+		@Nonnull ImmutableList<String> mixedMemberNames
 	)
 	{
 		// Each element lists the unrelated declarations of one name.
 		ImmutableList<ImmutableList<AntlrDataTypeProperty<?>>> ambiguous = this.getAllDataTypeProperties()
 			.collect(AntlrNamedElement::getName)
 			.reject(this.declaredDataTypePropertiesByName::containsKey)
-			// ERR_OVR_INH already lists every inherited definition of this name.
-			.reject(inheritedNameConflicts::containsKey)
+			// ERR_MEM_KND already lists every inherited definition of this name.
+			.reject(mixedMemberNames::contains)
 			.collect((name) ->
 				this.<AntlrDataTypeProperty<?>>getInheritedDeclarations((superClassifier) ->
 					superClassifier.getDataTypePropertyByName(name)
@@ -555,82 +556,88 @@ public abstract class AntlrClassifier
 		compilerAnnotationHolder.add("ERR_OVR_AMB", message, offendingElements);
 	}
 
-	private MutableListMultimap<String, AntlrProperty> getInheritedNameConflicts()
+	private ImmutableList<String> getMixedMemberNames()
 	{
-		// TODO: Simplify this and isNewInheritedNameConflict, which may be possible once every kind of property, such as parameterized properties, is handled consistently, and the inheritance rules match Java's for every kind of property.
-		MutableListMultimap<String, AntlrProperty> result = Multimaps.mutable.list.empty();
-		this.getHierarchy()
-			.reject((each) -> each == this)
+		return this.getHierarchy()
 			.flatCollect((each) -> each.declaredProperties)
-			.reject(AntlrAssociationEndSignature.class::isInstance)
-			.reject((each) -> this.declaredPropertiesByName.containsKey(each.getName()))
-			.groupBy(AntlrNamedElement::getName)
-			.forEachKeyMultiValues((name, properties) ->
-				result.putAll(
-					name,
-					Iterate.select(properties, (each) ->
-						Iterate.anySatisfy(properties, (other) -> this.isNewInheritedNameConflict(each, other))
-					)
-				)
-			);
-		return result;
+			.collect(AntlrNamedElement::getName)
+			.distinct()
+			.select(this::hasMembersOfDifferentKinds)
+			// A parent that has the same mix already reports it.
+			.reject((name) ->
+				this.getDeclaredSuperClassifiers().anySatisfyWith(AntlrClassifier::hasMembersOfDifferentKinds, name)
+			)
+			.toImmutableList();
 	}
 
-	private void reportInheritedNameConflicts(
+	private boolean hasMembersOfDifferentKinds(String name)
+	{
+		// TODO: Report an association end signature that shares its name with a member it may not share it with.
+		ImmutableList<AntlrProperty> members = this.getMembersNamed(name).reject(
+			AntlrAssociationEndSignature.class::isInstance
+		);
+		return (
+			members.collect(AntlrProperty::getPropertyKind).distinct().size() > 1 ||
+			members
+				.selectInstancesOf(AntlrAssociationEnd.class)
+				.collect(AntlrAssociationEnd::getOwningClassifier)
+				.distinct()
+				.size() > 1
+		);
+	}
+
+	private ImmutableList<AntlrProperty> getMembersNamed(String name)
+	{
+		return this.getHierarchy()
+			.flatCollect((each) -> each.getDeclaredPropertiesNamed(name))
+			.toImmutableList();
+	}
+
+	private void reportMembersOfDifferentKinds(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull MutableListMultimap<String, AntlrProperty> inheritedNameConflicts
+		@Nonnull ImmutableList<String> mixedMemberNames
 	)
 	{
-		inheritedNameConflicts.forEachKeyMultiValues((name, properties) ->
+		for (String name : mixedMemberNames)
 		{
-			ImmutableList<AntlrProperty> conflicting = Lists.immutable.withAll(properties);
-			ImmutableList<String> descriptions = conflicting.collect((each) ->
+			ImmutableList<AntlrProperty> members = this.getMembersNamed(name);
+			ImmutableList<AntlrProperty> declared = this.getDeclaredPropertiesNamed(name);
+			ImmutableList<AntlrProperty> inherited = members.reject(declared::contains);
+			ImmutableList<String> descriptions = members.collect((each) ->
 				String.format(
-					"%s '%s.%s'",
+					"%s%s '%s.%s'",
+					inherited.contains(each) ? "inherited " : "",
 					AntlrProperty.getPropertyKind(each),
 					each.getOwningClassifier().getName(),
 					name
 				)
 			);
+			boolean isMixOfKinds = members.collect(AntlrProperty::getPropertyKind).distinct().size() > 1;
 			String message = String.format(
-				"%s '%s' inherits %s and %s with the same name.",
+				isMixOfKinds ?
+					"%s '%s' has members named '%s' of different kinds: %s and %s." :
+					"%s '%s' has multiple association ends named '%s': %s and %s.",
 				this instanceof AntlrClass ? "Class" : "Interface",
 				this.getName(),
-				descriptions.take(descriptions.size() - 1).makeString(", "),
+				name,
+				descriptions.take(descriptions.size() - 1).makeString(),
 				descriptions.getLast()
 			);
-			ImmutableList<AntlrClassifier> owners = conflicting.collect(AntlrProperty::getOwningClassifier);
-			ImmutableList<IAntlrElement> offendingElements = Lists.immutable
-				.<IAntlrElement>withAll(
-					this.getOffendingSuperClassifierReferences().select((each) ->
-						each.getClassifier().getHierarchy().anySatisfy(owners::contains)
-					)
-				)
-				.newWithAll(conflicting);
+			ImmutableList<AntlrClassifier> inheritedOwners = inherited.collect(AntlrProperty::getOwningClassifier);
 			compilerAnnotationHolder.add(
-				"ERR_OVR_INH",
+				"ERR_MEM_KND",
 				message,
-				offendingElements,
-				conflicting.flatCollect(AntlrProperty::getOwnerReferences)
+				Lists.immutable
+					.<IAntlrElement>withAll(declared)
+					.newWithAll(
+						this.getOffendingSuperClassifierReferences().select((each) ->
+							each.getClassifier().getHierarchy().anySatisfy(inheritedOwners::contains)
+						)
+					)
+					.newWithAll(inherited),
+				members.flatCollect(AntlrProperty::getOwnerReferences)
 			);
-		});
-	}
-
-	private boolean isNewInheritedNameConflict(@Nonnull AntlrProperty property, @Nonnull AntlrProperty other)
-	{
-		AntlrClassifier propertyClassifier = property.getOwningClassifier();
-		AntlrClassifier otherClassifier = other.getOwningClassifier();
-		return (
-			property != other &&
-			!property.mayShareNameWith(other) &&
-			!propertyClassifier.isSubTypeOf(otherClassifier) &&
-			!otherClassifier.isSubTypeOf(propertyClassifier) &&
-			this.getDeclaredSuperClassifiers()
-				.collect(AntlrClassifier::getHierarchy)
-				.noneSatisfy(
-					(hierarchy) -> hierarchy.contains(propertyClassifier) && hierarchy.contains(otherClassifier)
-				)
-		);
+		}
 	}
 
 	/**
@@ -641,7 +648,10 @@ public abstract class AntlrClassifier
 		return Lists.immutable.withAll(this.interfaceReferences);
 	}
 
-	private void reportDuplicatePropertyNames(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportDuplicatePropertyNames(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull ImmutableList<String> mixedMemberNames
+	)
 	{
 		Bag<String> duplicatePropertyNames = this.getDuplicatePropertyNames();
 		// TODO: Report duplicate names and errors of parameterized properties here, instead of only their errors in AntlrClass.reportErrors.
@@ -650,6 +660,7 @@ public abstract class AntlrClassifier
 			.toImmutable();
 		declaredProperties
 			.select((property) -> duplicatePropertyNames.contains(property.getName()))
+			.reject((property) -> mixedMemberNames.contains(property.getName()))
 			// A duplicate generated by an in-place macro lives in another compilation unit grafted into the same parse tree, so it counts as the same file.
 			.groupBy((property) ->
 				Tuples.pair(property.getName(), AntlrUtils.getRootContext(property.getElementContext()))

@@ -113,14 +113,6 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 				this.getClass().getSimpleName() + ".getSurroundingElement() not implemented yet"
 			);
 		}
-
-		@Override
-		public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
-		{
-			throw new UnsupportedOperationException(
-				this.getClass().getSimpleName() + ".mayShareNameWith() not implemented yet"
-			);
-		}
 	};
 	// </editor-fold>
 
@@ -192,14 +184,6 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".getTypeIdentifier() not implemented yet"
-			);
-		}
-
-		@Override
-		public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
-		{
-			throw new UnsupportedOperationException(
-				this.getClass().getSimpleName() + ".mayShareNameWith() not implemented yet"
 			);
 		}
 	};

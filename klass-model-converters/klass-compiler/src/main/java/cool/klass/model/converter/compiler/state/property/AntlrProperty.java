@@ -217,89 +217,13 @@ public abstract class AntlrProperty
 		}
 	}
 
-	/**
-	 * Returns whether this property may have the name of the given property that its class inherits.
-	 */
-	public abstract boolean mayShareNameWith(@Nonnull AntlrProperty inherited);
-
-	protected final void reportInheritedName(
-		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull String errorCode,
-		@Nonnull String kind
-	)
-	{
-		ImmutableList<AntlrProperty> inheritedProperties = this.getInheritedPropertiesWithSameName();
-		if (inheritedProperties.isEmpty())
-		{
-			return;
-		}
-
-		AntlrProperty nearest = inheritedProperties.getFirst();
-		// When two inherited properties with this name may not share it, and one inherits the other, the error is reported higher in the inheritance graph.
-		if (
-			inheritedProperties
-				.drop(1)
-				.anySatisfy(
-					(each) ->
-						!nearest.mayShareNameWith(each) &&
-						nearest.getOwningClassifier().isSubTypeOf(each.getOwningClassifier())
-				)
-		)
-		{
-			return;
-		}
-
-		ImmutableList<AntlrProperty> clashing = inheritedProperties.reject(this::mayShareNameWith);
-		if (clashing.isEmpty())
-		{
-			return;
-		}
-
-		String message = String.format(
-			"%s '%s.%s' has the same name as %s.",
-			kind,
-			this.getOwningClassifier().getName(),
-			this.getName(),
-			clashing
-				.collect((each) ->
-					String.format(
-						"inherited %s '%s.%s'",
-						AntlrProperty.getPropertyKind(each),
-						each.getOwningClassifier().getName(),
-						each.getName()
-					)
-				)
-				.makeString(" and ")
-		);
-		compilerAnnotationHolder.add(
-			errorCode,
-			message,
-			Lists.immutable.<AntlrProperty>with(this).newWithAll(clashing)
-		);
-	}
-
-	/**
-	 * Returns the properties with this property's name that its class inherits, nearest first.
-	 */
-	private ImmutableList<AntlrProperty> getInheritedPropertiesWithSameName()
-	{
-		AntlrClassifier owningClassifier = this.getOwningClassifier();
-		return owningClassifier
-			.getHierarchy()
-			.reject((each) -> each == owningClassifier)
-			.flatCollect((each) -> each.getDeclaredPropertiesNamed(this.getName()))
-			// TODO: Include association end signatures once they report the same inherited-name errors as association ends.
-			.reject(AntlrAssociationEndSignature.class::isInstance)
-			.toList()
-			.toImmutable();
-	}
-
 	public static String getPropertyKind(@Nonnull AntlrProperty property)
 	{
 		return switch (property)
 		{
 			case AntlrDataTypeProperty<?> ignored -> "data type property";
 			case AntlrAssociationEnd ignored -> "association end";
+			case AntlrAssociationEndSignature ignored -> "association end signature";
 			case AntlrParameterizedProperty ignored -> "parameterized property";
 			default -> throw new AssertionError(property);
 		};

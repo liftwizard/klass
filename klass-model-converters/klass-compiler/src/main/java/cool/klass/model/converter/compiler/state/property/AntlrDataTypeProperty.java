@@ -514,17 +514,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
 		this.reportInferredModifiers(compilerAnnotationHolder);
-		// TODO: Report a data type property that overrides an inherited property with a different type.
-		this.reportInheritedName(compilerAnnotationHolder, "ERR_OVR_PRP", "Data type property");
 		this.aggregation.ifPresent((aggregation) ->
 			this.reportInvalidAggregation(compilerAnnotationHolder, aggregation)
 		);
-	}
-
-	@Override
-	public boolean mayShareNameWith(@Nonnull AntlrProperty inherited)
-	{
-		return inherited instanceof AntlrDataTypeProperty<?>;
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
