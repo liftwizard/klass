@@ -1,0 +1,19 @@
+════════════════════════════════════════ [35mERR_PRJ_PPR[m ════════════════════════════════════════
+[31mError: Projection includes parameterized property 'answersByAuthor'. Projections with parameterized properties are not supported yet.[m
+
+At (ProjectionParameterizedPropertyErrorTest.klass:45:5)
+
+[39m 1║ [35mpackage [39mdummy
+[39m34║ [35mprojection [39mQuestionProjection [35mon [39mQuestion
+[39m35║ [36m{
+[39m45║     [39manswersByAuthor[36m([34m200[36m)[36m:
+[39m  ║ [31m    ^^^^^^^^^^^^^^^
+[39m46║     [36m{
+[39m48║     [36m}[36m,
+[39m49║ [36m}
+[m
+[36mLocation:  [mProjectionParameterizedPropertyErrorTest.klass:45:5[m
+[36mFile:      [mProjectionParameterizedPropertyErrorTest.klass[m
+[36mLine:      [m45[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
