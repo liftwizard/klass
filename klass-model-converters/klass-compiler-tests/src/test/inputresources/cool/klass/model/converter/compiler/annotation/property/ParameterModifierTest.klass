@@ -1,0 +1,18 @@
+package dummy
+
+class Question
+{
+    id: Long key;
+
+    voteBy(userId: String[1..1] userId): QuestionVote[0..1]
+    {
+        this.id == QuestionVote.questionId && QuestionVote.userId == userId
+    }
+}
+
+class QuestionVote
+{
+    questionId: Long key;
+    userId: String key;
+    direction: String;
+}
