@@ -19,7 +19,7 @@ package cool.klass.model.converter.compiler.annotation.version;
 import cool.klass.model.converter.compiler.annotation.AbstractKlassCompilerErrorTestCase;
 import org.junit.jupiter.api.Test;
 
-class RedundantOwnedVersionWarningTest
+class RedundantVersionModifiersWarningTest
 	extends AbstractKlassCompilerErrorTestCase
 {
 	@Override

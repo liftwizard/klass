@@ -14,7 +14,7 @@ class ExampleVersion
 association ExampleAssociation
 {
     exampleClass: ExampleClass[1..1];
-    exampleClassVersion: ExampleVersion[0..1] owned version;
+    exampleClassVersion: ExampleVersion[0..1] owned final version;
 
     relationship this.id == ExampleVersion.id
 }
