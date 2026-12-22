@@ -144,15 +144,12 @@ public class AntlrInterface
 	@Override
 	public AntlrReferenceProperty<?> getReferencePropertyByName(@Nonnull String name)
 	{
-		AntlrReferenceProperty<?> declaredProperty = this.declaredReferencePropertiesByName.get(name);
-		if (declaredProperty != null)
-		{
-			return declaredProperty;
-		}
-
-		return this.getDeclaredInterfaces()
-			.collectWith(AntlrInterface::getReferencePropertyByName, name)
-			.detectIfNone(Objects::nonNull, () -> AntlrReferenceProperty.NOT_FOUND);
+		return this.<AntlrReferenceProperty<?>>getNearestDeclaration(
+			this.declaredReferencePropertiesByName.get(name),
+			(superClassifier) -> superClassifier.getReferencePropertyByName(name),
+			AntlrReferenceProperty.NOT_FOUND,
+			AntlrReferenceProperty.AMBIGUOUS
+		);
 	}
 
 	public void build2()
