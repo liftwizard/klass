@@ -274,7 +274,11 @@ public abstract class AntlrProperty
 		compilerAnnotationHolder.add(
 			errorCode,
 			message,
-			Lists.immutable.<AntlrProperty>with(this).newWithAll(clashing)
+			Lists.immutable.with(this),
+			Lists.immutable
+				.<IAntlrElement>withAll(clashing)
+				.newWithAll(this.getOwnerReferences())
+				.newWithAll(clashing.flatCollect(AntlrProperty::getOwnerReferences))
 		);
 	}
 

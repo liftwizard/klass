@@ -6,11 +6,15 @@ At (InvalidOverridesErrorTest.klass:61:5)
 [39m 1║ [35mpackage [39mexample
 [39m34║ [35massociation [39mSuperClassWithMembersHasInheritedAssociationEnd
 [39m35║ [36m{
+[39m36║     [39msuperClassesWithMembers[36m: [39mSuperClassWithMembers[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m                             [38;5;8m---------------------[31m
 [39m37║     [39minheritedAssociationEnd[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
-[39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^
+[39m  ║ [31m    [38;5;8m-----------------------[31m
 [39m40║ [36m}
 [39m58║ [35massociation [39mSubClassWithAssociationEndsHasInheritedAssociationEnd
 [39m59║ [36m{
+[39m60║     [39msubClassesWithInheritedAssociationEnd[36m: [39mSubClassWithAssociationEnds[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m                                           [38;5;8m---------------------------[31m
 [39m61║     [39minheritedAssociationEnd[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^
 [39m64║ [36m}
