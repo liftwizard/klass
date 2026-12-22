@@ -106,3 +106,22 @@ association RequiredFilteredSourceHasActiveTarget
 
     relationship this.targetId == DummyFilteredTarget.id && DummyFilteredTarget.status == "active"
 }
+
+class DummyNotEqualSource
+{
+    id: Long key;
+}
+
+class DummyNotEqualTarget
+{
+    id: Long key;
+    sourceId: Long private;
+}
+
+association NotEqualJoinOK
+{
+    notEqualSource: DummyNotEqualSource[0..1];
+    notEqualTargets: DummyNotEqualTarget[0..*];
+
+    relationship this.id != DummyNotEqualTarget.sourceId
+}
