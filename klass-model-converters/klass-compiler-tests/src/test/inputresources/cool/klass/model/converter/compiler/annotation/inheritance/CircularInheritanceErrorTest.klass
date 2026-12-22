@@ -56,3 +56,26 @@ class SubClassOfCircularClass
 {
     key: Long key;
 }
+
+interface InterfaceOutsideCycle
+{
+    key: Long key;
+}
+
+interface InterfaceInCycle1
+    implements InterfaceOutsideCycle, InterfaceInCycle2
+{
+    key: Long key;
+}
+
+interface InterfaceInCycle2
+    implements InterfaceInCycle3
+{
+    key: Long key;
+}
+
+interface InterfaceInCycle3
+    implements InterfaceInCycle1
+{
+    key: Long key;
+}
