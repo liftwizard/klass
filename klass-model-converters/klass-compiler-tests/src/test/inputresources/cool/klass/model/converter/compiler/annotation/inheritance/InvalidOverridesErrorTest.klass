@@ -174,10 +174,10 @@ interface InterfaceWithUnrelatedName
 }
 
 class SubClassInheritingUnrelatedName
+    abstract
     extends SuperClassWithUnrelatedName
     implements InterfaceWithUnrelatedName
 {
-    // TODO: Report a class that inherits an association end and a data type property with the same name with a compiler error
 }
 
 class SubClassRedeclaringUnrelatedName
@@ -185,4 +185,27 @@ class SubClassRedeclaringUnrelatedName
     implements InterfaceWithUnrelatedName
 {
     unrelatedName: String;
+}
+
+interface OtherInterfaceWithUnrelatedName
+{
+    unrelatedName: String;
+}
+
+class SubClassInheritingUnrelatedNameThreeTimes
+    extends SuperClassWithUnrelatedName
+    implements InterfaceWithUnrelatedName, OtherInterfaceWithUnrelatedName
+{
+}
+
+interface InterfaceExtendingInterfaceWithUnrelatedName
+    implements InterfaceWithUnrelatedName
+{
+}
+
+// SubClassInheritingUnrelatedName already reports this conflict, and it inherits both members, so the conflict is not reported again here.
+class SubClassOfClassInheritingUnrelatedNameOK
+    extends SubClassInheritingUnrelatedName
+    implements InterfaceExtendingInterfaceWithUnrelatedName
+{
 }
