@@ -80,7 +80,6 @@ public class InheritancePhase
 			String interfaceName = identifier.getText();
 			AntlrInterface iface = this.compilerState.getDomainModel().getInterfaceByName(interfaceName);
 
-			classifier.enterImplementsDeclaration(iface);
 			classifier.enterInterfaceReference(
 				new AntlrInterfaceReference(
 					interfaceReferenceContext,
