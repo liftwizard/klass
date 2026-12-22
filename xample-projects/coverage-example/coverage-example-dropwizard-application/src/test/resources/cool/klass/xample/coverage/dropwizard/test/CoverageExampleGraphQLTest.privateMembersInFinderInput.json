@@ -23,13 +23,7 @@
 					"name": "key"
 				},
 				{
-					"name": "targetKey"
-				},
-				{
 					"name": "value"
-				},
-				{
-					"name": "target"
 				}
 			]
 		}
