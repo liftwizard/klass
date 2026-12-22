@@ -53,8 +53,7 @@ import org.eclipse.collections.api.map.OrderedMap;
 public class OperatorAntlrCriteria
 	extends AntlrCriteria
 {
-	@Nonnull
-	private final AntlrOperator operator;
+	private AntlrOperator operator;
 
 	private AntlrExpressionValue sourceValue;
 	private AntlrExpressionValue targetValue;
@@ -63,11 +62,18 @@ public class OperatorAntlrCriteria
 	public OperatorAntlrCriteria(
 		@Nonnull CriteriaOperatorContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull IAntlrElement criteriaOwner,
-		@Nonnull AntlrOperator operator
+		@Nonnull IAntlrElement criteriaOwner
 	)
 	{
 		super(elementContext, compilationUnit, criteriaOwner);
+	}
+
+	public void enterOperator(@Nonnull AntlrOperator operator)
+	{
+		if (this.operator != null)
+		{
+			throw new AssertionError();
+		}
 		this.operator = Objects.requireNonNull(operator);
 	}
 

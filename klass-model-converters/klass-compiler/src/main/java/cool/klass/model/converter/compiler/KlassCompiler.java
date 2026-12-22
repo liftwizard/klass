@@ -34,6 +34,7 @@ import cool.klass.model.converter.compiler.phase.CircularInheritancePhase;
 import cool.klass.model.converter.compiler.phase.ClassTemporalPropertyInferencePhase;
 import cool.klass.model.converter.compiler.phase.ClassifierPhase;
 import cool.klass.model.converter.compiler.phase.CompilationUnitPhase;
+import cool.klass.model.converter.compiler.phase.CriteriaPhase;
 import cool.klass.model.converter.compiler.phase.DataTypePropertyModifierInferencePhase;
 import cool.klass.model.converter.compiler.phase.EnumerationsPhase;
 import cool.klass.model.converter.compiler.phase.InheritancePhase;
@@ -101,6 +102,7 @@ public class KlassCompiler
 			UrlParameterPhase::new,
 			ServiceCriteriaPhase::new,
 			ServiceCriteriaInferencePhase::new,
+			CriteriaPhase::new,
 			VariableResolutionPhase::new,
 			OrderByPhase::new,
 			OrderByDirectionPhase::new,
@@ -131,7 +133,7 @@ public class KlassCompiler
 			.getCompilationUnits()
 			.toImmutable();
 
-		var parseTreeWalker = new RuleOnlyParseTreeWalker();
+		var parseTreeWalker = new RuleOnlyParseTreeWalker(this.compilerState);
 		for (CompilationUnit compilationUnit : immutableCompilationUnits)
 		{
 			try
@@ -214,7 +216,7 @@ public class KlassCompiler
 		var listener = new ParserBasedTokenCategorizer();
 
 		// The categorizer only listens to rule events, so it can skip terminals like the compiler phases do
-		var parseTreeWalker = new RuleOnlyParseTreeWalker();
+		var parseTreeWalker = new RuleOnlyParseTreeWalker(this.compilerState);
 		for (CompilationUnit compilationUnit : compilationUnits)
 		{
 			parseTreeWalker.walk(listener, compilationUnit.getParserContext());

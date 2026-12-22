@@ -21,6 +21,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
@@ -435,9 +436,10 @@ public class AntlrAssociation
 		);
 	}
 
+	@Nullable
 	public AntlrRelationship getRelationship()
 	{
-		return Objects.requireNonNull(this.relationship);
+		return this.relationship;
 	}
 
 	public void setRelationship(@Nonnull AntlrRelationship relationship)

@@ -30,12 +30,14 @@ import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisit
 import cool.klass.model.meta.domain.value.literal.AbstractLiteralValue.AbstractLiteralValueBuilder;
 import cool.klass.model.meta.domain.value.literal.LiteralListValueImpl.LiteralListValueBuilder;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 
 public class AntlrLiteralListValue
 	extends AbstractAntlrLiteralValue
 {
-	private ImmutableList<AbstractAntlrLiteralValue> literals;
+	private final MutableList<AbstractAntlrLiteralValue> literals = Lists.mutable.empty();
 	private LiteralListValueBuilder elementBuilder;
 
 	public AntlrLiteralListValue(
@@ -47,13 +49,9 @@ public class AntlrLiteralListValue
 		super(elementContext, compilationUnit, expressionValueOwner);
 	}
 
-	public void setLiterals(ImmutableList<AbstractAntlrLiteralValue> literals)
+	public void enterLiteral(@Nonnull AbstractAntlrLiteralValue literal)
 	{
-		if (this.literals != null)
-		{
-			throw new IllegalStateException();
-		}
-		this.literals = Objects.requireNonNull(literals);
+		this.literals.add(Objects.requireNonNull(literal));
 	}
 
 	@Nonnull

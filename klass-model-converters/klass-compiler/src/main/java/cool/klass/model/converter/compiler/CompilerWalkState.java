@@ -28,7 +28,9 @@ import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
@@ -67,17 +69,19 @@ import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
+import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
+import org.eclipse.collections.api.factory.Stacks;
+import org.eclipse.collections.api.stack.MutableStack;
 
 public class CompilerWalkState
 {
 	private final AntlrDomainModel domainModel;
 
-	@Nullable
-	private CompilationUnit currentCompilationUnit;
+	private final MutableStack<CompilationUnit> compilationUnits = Stacks.mutable.empty();
 
 	@Nullable
 	private AntlrCompilationUnit compilationUnit;
@@ -159,6 +163,9 @@ public class CompilerWalkState
 	@Nullable
 	private AntlrParameterOwner parameterOwner;
 
+	@Nullable
+	private AntlrCriteriaOwner criteriaOwner;
+
 	public CompilerWalkState(AntlrDomainModel domainModel)
 	{
 		this.domainModel = domainModel;
@@ -183,7 +190,7 @@ public class CompilerWalkState
 	@Nonnull
 	public CompilationUnit getCurrentCompilationUnit()
 	{
-		return Objects.requireNonNull(this.currentCompilationUnit);
+		return this.compilationUnits.peek();
 	}
 
 	@Nullable
@@ -323,16 +330,22 @@ public class CompilerWalkState
 		return this.parameterOwner;
 	}
 
+	@Nullable
+	public AntlrCriteriaOwner getCriteriaOwner()
+	{
+		return this.criteriaOwner;
+	}
+
 	public void enterCompilationUnit(CompilationUnit currentCompilationUnit)
 	{
-		this.currentCompilationUnit = currentCompilationUnit;
+		this.compilationUnits.push(Objects.requireNonNull(currentCompilationUnit));
 
 		if (this.compilationUnit == null)
 		{
 			return;
 		}
 
-		if (this.compilationUnit.getElementContext() != this.currentCompilationUnit.getParserContext())
+		if (this.compilationUnit.getElementContext() != currentCompilationUnit.getParserContext())
 		{
 			throw new AssertionError();
 		}
@@ -340,27 +353,27 @@ public class CompilerWalkState
 
 	public void exitCompilationUnit()
 	{
-		this.currentCompilationUnit = null;
+		this.compilationUnits.pop();
 		this.packageName = null;
 		this.packageNameContext = null;
 	}
 
-	public void withInPlaceCompilationUnit(CompilationUnit compilationUnit, Runnable runnable)
+	public void enterInPlaceCompilationUnit(@Nonnull CompilationUnit inPlaceCompilationUnit)
 	{
-		CompilationUnit oldCompilationUnit = this.currentCompilationUnit;
-		try
-		{
-			this.currentCompilationUnit = compilationUnit;
-			runnable.run();
-		}
-		finally
-		{
-			this.currentCompilationUnit = oldCompilationUnit;
-		}
+		this.compilationUnits.push(Objects.requireNonNull(inPlaceCompilationUnit));
+	}
+
+	public void exitInPlaceCompilationUnit()
+	{
+		this.compilationUnits.pop();
 	}
 
 	public void assertEmpty()
 	{
+		if (this.compilationUnits.notEmpty())
+		{
+			throw new AssertionError();
+		}
 		if (this.packageNameContext != null)
 		{
 			throw new AssertionError();
@@ -457,6 +470,10 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.criteriaOwner != null)
+		{
+			throw new AssertionError();
+		}
 	}
 
 	public void assertEquals(@Nonnull CompilerWalkState other)
@@ -465,7 +482,7 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
-		if (this.currentCompilationUnit != other.currentCompilationUnit)
+		if (!this.compilationUnits.equals(other.compilationUnits))
 		{
 			throw new AssertionError();
 		}
@@ -570,6 +587,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.parameterOwner != other.parameterOwner)
+		{
+			throw new AssertionError();
+		}
+		if (this.criteriaOwner != other.criteriaOwner)
 		{
 			throw new AssertionError();
 		}
@@ -755,6 +776,7 @@ public class CompilerWalkState
 		public void enterRelationship(@Nonnull RelationshipContext ctx)
 		{
 			CompilerWalkState.assertNull(CompilerWalkState.this.thisReference);
+			CompilerWalkState.assertNull(CompilerWalkState.this.criteriaOwner);
 
 			if (CompilerWalkState.this.association == null)
 			{
@@ -766,12 +788,20 @@ public class CompilerWalkState
 				.getFirstOptional()
 				.map(AntlrAssociationEnd::getType)
 				.orElse(AntlrClass.NOT_FOUND);
+
+			AntlrRelationship relationship = CompilerWalkState.this.association.getRelationship();
+			if (relationship != null && relationship.getElementContext() != ctx)
+			{
+				throw new AssertionError();
+			}
+			CompilerWalkState.this.criteriaOwner = relationship;
 		}
 
 		@Override
 		public void exitRelationship(@Nonnull RelationshipContext ctx)
 		{
 			CompilerWalkState.this.thisReference = null;
+			CompilerWalkState.this.criteriaOwner = null;
 		}
 
 		@Override
@@ -852,6 +882,24 @@ public class CompilerWalkState
 		}
 
 		@Override
+		public void enterServiceCriteriaDeclaration(@Nonnull ServiceCriteriaDeclarationContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.criteriaOwner);
+
+			if (CompilerWalkState.this.service == null)
+			{
+				return;
+			}
+			CompilerWalkState.this.criteriaOwner = CompilerWalkState.this.service.getServiceCriteriaByContext(ctx);
+		}
+
+		@Override
+		public void exitServiceCriteriaDeclaration(@Nonnull ServiceCriteriaDeclarationContext ctx)
+		{
+			CompilerWalkState.this.criteriaOwner = null;
+		}
+
+		@Override
 		public void enterInterfaceMember(InterfaceMemberContext ctx)
 		{
 			CompilerWalkState.this.numClassifierMembers++;
@@ -919,6 +967,7 @@ public class CompilerWalkState
 			CompilerWalkState.assertNull(CompilerWalkState.this.parameterizedProperty);
 			CompilerWalkState.assertNull(CompilerWalkState.this.orderByOwner);
 			CompilerWalkState.assertNull(CompilerWalkState.this.parameterOwner);
+			CompilerWalkState.assertNull(CompilerWalkState.this.criteriaOwner);
 
 			if (CompilerWalkState.this.klass == null)
 			{
@@ -928,6 +977,7 @@ public class CompilerWalkState
 				CompilerWalkState.this.klass.getParameterizedPropertyByContext(ctx);
 			CompilerWalkState.this.orderByOwner = CompilerWalkState.this.parameterizedProperty;
 			CompilerWalkState.this.parameterOwner = CompilerWalkState.this.parameterizedProperty;
+			CompilerWalkState.this.criteriaOwner = CompilerWalkState.this.parameterizedProperty;
 		}
 
 		@Override
@@ -936,6 +986,7 @@ public class CompilerWalkState
 			CompilerWalkState.this.parameterizedProperty = null;
 			CompilerWalkState.this.orderByOwner = null;
 			CompilerWalkState.this.parameterOwner = null;
+			CompilerWalkState.this.criteriaOwner = null;
 		}
 
 		@Override

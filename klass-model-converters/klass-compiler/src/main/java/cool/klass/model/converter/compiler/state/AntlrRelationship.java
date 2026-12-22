@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
@@ -36,6 +37,7 @@ import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrRelationship
 	extends AntlrElement
+	implements AntlrCriteriaOwner
 {
 	private final AntlrAssociation association;
 
@@ -64,7 +66,8 @@ public class AntlrRelationship
 		return (RelationshipContext) super.getElementContext();
 	}
 
-	public void setCriteria(AntlrCriteria criteria)
+	@Override
+	public void setCriteria(@Nonnull AntlrCriteria criteria)
 	{
 		if (this.criteria != null)
 		{

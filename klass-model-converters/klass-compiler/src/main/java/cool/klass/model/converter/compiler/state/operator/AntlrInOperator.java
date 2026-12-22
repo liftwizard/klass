@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
+import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
 import cool.klass.model.meta.domain.operator.InOperatorImpl.InOperatorBuilder;
 import cool.klass.model.meta.grammar.KlassParser.InOperatorContext;
 import org.eclipse.collections.api.list.ListIterable;
@@ -36,10 +37,11 @@ public class AntlrInOperator
 	public AntlrInOperator(
 		@Nonnull InOperatorContext elementContext,
 		@Nonnull Optional<CompilationUnit> compilationUnit,
-		@Nonnull String operatorText
+		@Nonnull String operatorText,
+		@Nonnull OperatorAntlrCriteria owningOperatorAntlrCriteria
 	)
 	{
-		super(elementContext, compilationUnit, operatorText);
+		super(elementContext, compilationUnit, operatorText, owningOperatorAntlrCriteria);
 	}
 
 	@Nonnull

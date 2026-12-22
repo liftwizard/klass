@@ -79,9 +79,9 @@ public class CompilerState
 		parserContext.setParent(inPlaceContext);
 		inPlaceContext.addChild(parserContext);
 
-		this.compilerWalk.withInPlaceCompilationUnit(compilationUnit, () ->
-			this.compilerInput.runInPlaceCompilerMacro(compilationUnit, Lists.immutable.with(listeners))
-		);
+		this.compilerWalk.enterInPlaceCompilationUnit(compilationUnit);
+		this.compilerInput.runInPlaceCompilerMacro(compilationUnit, Lists.immutable.with(listeners));
+		this.compilerWalk.exitInPlaceCompilationUnit();
 	}
 
 	public void runRootCompilerMacro(

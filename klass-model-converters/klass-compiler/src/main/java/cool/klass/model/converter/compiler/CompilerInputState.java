@@ -16,7 +16,8 @@
 
 package cool.klass.model.converter.compiler;
 
-import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -27,24 +28,27 @@ import org.eclipse.collections.api.collection.ImmutableCollection;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
-import org.eclipse.collections.api.map.MutableMap;
-import org.eclipse.collections.impl.map.mutable.MapAdapter;
+import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class CompilerInputState
 {
 	@Nonnull
 	private final MutableList<CompilationUnit> compilationUnits;
 
-	private final MutableMap<ParserRuleContext, CompilationUnit> compilationUnitsByContext;
+	private final MutableOrderedMap<ParserRuleContext, CompilationUnit> compilationUnitsByContext;
 
 	private final MutableList<CompilationUnit> inPlaceCompilationUnits = Lists.mutable.empty();
+
+	private final MutableOrderedMap<ParserRuleContext, CompilationUnit> inPlaceCompilationUnitsByContext =
+		OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	public CompilerInputState(@Nonnull ImmutableCollection<CompilationUnit> compilationUnits)
 	{
 		this.compilationUnits = compilationUnits.toList();
 		this.compilationUnitsByContext = compilationUnits.groupByUniqueKey(
 			CompilationUnit::getParserContext,
-			MapAdapter.adapt(new IdentityHashMap<>())
+			OrderedMapAdapter.adapt(new LinkedHashMap<>())
 		);
 	}
 
@@ -73,6 +77,7 @@ public class CompilerInputState
 	)
 	{
 		this.inPlaceCompilationUnits.add(compilationUnit);
+		this.inPlaceCompilationUnitsByContext.put(compilationUnit.getParserContext(), compilationUnit);
 		var parseTreeWalker = new ParseTreeWalker();
 		for (ParseTreeListener listener : listeners)
 		{
@@ -93,5 +98,10 @@ public class CompilerInputState
 	public CompilationUnit getCompilationUnitByContext(ParserRuleContext ctx)
 	{
 		return this.compilationUnitsByContext.get(ctx);
+	}
+
+	public Optional<CompilationUnit> getInPlaceCompilationUnitByContext(ParserRuleContext ctx)
+	{
+		return Optional.ofNullable(this.inPlaceCompilationUnitsByContext.get(ctx));
 	}
 }
