@@ -20,7 +20,6 @@ import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
@@ -46,7 +45,7 @@ public class KlassCompilerBenchmark
 	@Benchmark
 	public CompilationResult compile(KlassSourceState source)
 	{
-		ParseResult parseResult = CompilationUnit.createFromText(
+		ParseResult parseResult = ParseResult.createFromText(
 			0,
 			Optional.empty(),
 			source.getSourceName(),

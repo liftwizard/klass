@@ -19,7 +19,6 @@ package cool.klass.generator.reladomo.readable;
 import java.util.Optional;
 
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
@@ -50,7 +49,7 @@ class ReladomoReadableInterfaceGeneratorTest
 
 		String klassSourceCode = FileSlurper.slurp(klassSourceCodeName, this.getClass());
 
-		ParseResult parseResult = CompilationUnit.createFromText(0, Optional.empty(), "example.klass", klassSourceCode);
+		ParseResult parseResult = ParseResult.createFromText(0, Optional.empty(), "example.klass", klassSourceCode);
 		CompilationResult compilationResult = parseResult.compile();
 
 		if (compilationResult.domainModelWithSourceCode().isEmpty())

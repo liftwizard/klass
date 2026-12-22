@@ -27,7 +27,6 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationResult;
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.ParseResult;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotation;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationRenderer;
@@ -143,7 +142,7 @@ public class DomainModelCompilerLoader
 		LOGGER.debug("Found source files on classpath: {}", klassLocations);
 
 		ImmutableList<ParseResult> parseResults = klassLocations.collectWithIndex((each, index) ->
-			CompilationUnit.createFromClasspathLocation(index, each)
+			ParseResult.createFromClasspathLocation(index, each)
 		);
 
 		if (parseResults.isEmpty())
