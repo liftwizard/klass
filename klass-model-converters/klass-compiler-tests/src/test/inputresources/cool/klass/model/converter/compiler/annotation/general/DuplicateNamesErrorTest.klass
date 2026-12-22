@@ -200,3 +200,10 @@ service ThirdDuplicateServiceGroupResource on DuplicateServiceGroupClass
             projection  : DuplicateServiceGroupProjection;
         }
 }
+
+enumeration PrettyNameClashesWithName
+{
+    CLASHING_PRETTY_NAME("CLASHING_NAME"),
+    CLASHING_NAME,
+    SAME_AS_PRETTY_NAME("SAME_AS_PRETTY_NAME"),
+}

@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrEnumerationLiteral
 	extends AntlrIdentifierElement
@@ -94,6 +95,21 @@ public class AntlrEnumerationLiteral
 	public Optional<String> getPrettyName()
 	{
 		return this.prettyName;
+	}
+
+	/**
+	 * {@return the text that represents this literal in the database and in JSON}
+	 */
+	@Nonnull
+	public String getStoredValue()
+	{
+		return this.prettyName.orElseGet(this::getName);
+	}
+
+	@Nonnull
+	public ParserRuleContext getStoredValueContext()
+	{
+		return this.prettyName.isPresent() ? this.getElementContext().enumerationPrettyName() : this.getNameContext();
 	}
 
 	@Nonnull

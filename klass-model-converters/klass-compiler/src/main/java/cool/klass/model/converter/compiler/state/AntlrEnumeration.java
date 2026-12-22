@@ -27,7 +27,6 @@ import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBui
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -160,7 +159,7 @@ public class AntlrEnumeration
 	public void reportErrors(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.logDuplicateLiteralNames(compilerAnnotationHolder);
-		this.logDuplicatePrettyNames(compilerAnnotationHolder);
+		this.logDuplicateStoredValues(compilerAnnotationHolder);
 	}
 
 	// </editor-fold>
@@ -183,25 +182,31 @@ public class AntlrEnumeration
 		});
 	}
 
-	public void logDuplicatePrettyNames(CompilerAnnotationHolder compilerAnnotationHolder)
+	private void logDuplicateStoredValues(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.enumerationLiterals
-			.groupByEach((each) -> each.getPrettyName().stream().toList())
-			.forEachKeyMultiValues((prettyName, literalsWithPrettyName) ->
+			.groupBy(AntlrEnumerationLiteral::getStoredValue)
+			.forEachKeyMultiValues((storedValue, literalsWithStoredValue) ->
 			{
-				if (literalsWithPrettyName.size() > 1)
+				ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literalsWithStoredValue);
+				int numPrettyNames = duplicates.count((each) -> each.getPrettyName().isPresent());
+				// Literals that clash only because they have the same name are reported by logDuplicateLiteralNames
+				if (numPrettyNames <= 1 && duplicates.collect(AntlrNamedElement::getName).distinct().size() == 1)
 				{
-					ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literalsWithPrettyName);
-					compilerAnnotationHolder.add(
-						"ERR_DUP_LIT",
-						"Duplicate enumeration pretty name: '%s'.".formatted(prettyName),
-						duplicates.getFirst(),
-						duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-						duplicates.<ParserRuleContext>collect((each) ->
-							each.getElementContext().enumerationPrettyName()
-						)
-					);
+					return;
 				}
+
+				String message =
+					numPrettyNames == duplicates.size() ?
+						"Duplicate enumeration pretty name: '%s'." :
+						"Enumeration pretty name '%s' is also the name of another literal.";
+				compilerAnnotationHolder.add(
+					"ERR_DUP_LIT",
+					message.formatted(storedValue),
+					duplicates.getFirst(),
+					duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
+					duplicates.collect(AntlrEnumerationLiteral::getStoredValueContext)
+				);
 			});
 	}
 
