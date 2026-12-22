@@ -1,0 +1,27 @@
+════════════════════════════════════════ [35mERR_OVR_PPR[m ════════════════════════════════════════
+[31mError: Parameterized property 'SubClassWithParameterizedPropertyNamedInBothParents.sharedParameterizedProperty' has the same name as inherited data type property 'InterfaceWithSharedParameterizedPropertyName.sharedParameterizedProperty'.[m
+
+At (InvalidOverridesErrorTest.klass:260:5)
+
+[39m  1║ [35mpackage [39mexample
+[39m251║ [35minterface [39mInterfaceWithSharedParameterizedPropertyName
+[39m252║ [36m{
+[39m253║     [39msharedParameterizedProperty[36m: [35mString[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m254║ [36m}
+[39m256║ [35mclass [39mSubClassWithParameterizedPropertyNamedInBothParents
+[39m257║     [35mextends [39mSuperClassWithSharedParameterizedProperty
+[39m258║     [35mimplements [39mInterfaceWithSharedParameterizedPropertyName
+[39m259║ [36m{
+[39m260║     [39msharedParameterizedProperty[36m([39mkey[36m: [35mLong[36m[[34m1[36m..[34m1[36m][36m)[36m: [39mTarget[36m[[34m0[36m..[34m*[36m]
+[39m   ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m261║     [36m{
+[39m262║         [39mTarget[36m.[39mkey [35m== [39mkey
+[39m263║     [36m}
+[39m264║ [36m}
+[m
+[36mLocation:  [mInvalidOverridesErrorTest.klass:260:5[m
+[36mFile:      [mInvalidOverridesErrorTest.klass[m
+[36mLine:      [m260[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
