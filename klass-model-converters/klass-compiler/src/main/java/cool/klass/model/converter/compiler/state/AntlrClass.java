@@ -43,7 +43,6 @@ import cool.klass.model.meta.grammar.KlassParser.ClassBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -203,9 +202,9 @@ public class AntlrClass
 			.map(AntlrClass::getAllProperties)
 			.orElseGet(Lists.immutable::empty);
 
-		ImmutableList<AntlrProperty> interfaceProperties = this.declaredInterfaces
+		ImmutableList<AntlrProperty> interfaceProperties = this.getDeclaredInterfaces()
 			.flatCollect(AntlrClassifier::getAllProperties)
-			.toImmutable();
+			.toImmutableList();
 
 		return superClassProperties.newWithAll(interfaceProperties).distinctBy(AntlrNamedElement::getName);
 	}
@@ -222,9 +221,9 @@ public class AntlrClass
 			.map(AntlrClass::getAllDataTypeProperties)
 			.orElseGet(Lists.immutable::empty);
 
-		ImmutableList<AntlrDataTypeProperty<?>> interfaceProperties = this.declaredInterfaces
+		ImmutableList<AntlrDataTypeProperty<?>> interfaceProperties = this.getDeclaredInterfaces()
 			.flatCollect(AntlrClassifier::getAllDataTypeProperties)
-			.toImmutable();
+			.toImmutableList();
 
 		return superClassProperties.newWithAll(interfaceProperties).distinctBy(AntlrNamedElement::getName);
 	}
@@ -241,9 +240,9 @@ public class AntlrClass
 			.map(AntlrClass::getAllModifiers)
 			.orElseGet(Lists.immutable::empty);
 
-		ImmutableList<AntlrModifier> interfaceModifiers = this.declaredInterfaces
+		ImmutableList<AntlrModifier> interfaceModifiers = this.getDeclaredInterfaces()
 			.flatCollect(AntlrClassifier::getAllModifiers)
-			.toImmutable();
+			.toImmutableList();
 
 		return superClassModifiers.newWithAll(interfaceModifiers).distinctBy(AntlrModifier::getKeyword);
 	}
@@ -435,9 +434,9 @@ public class AntlrClass
 
 		this.declaredDataTypeProperties.each(AntlrDataTypeProperty::build2);
 
-		ImmutableList<InterfaceBuilder> declaredInterfaces = this.declaredInterfaces
+		ImmutableList<InterfaceBuilder> declaredInterfaces = this.getDeclaredInterfaces()
 			.collect(AntlrInterface::getElementBuilder)
-			.toImmutable();
+			.toImmutableList();
 		this.klassBuilder.setDeclaredInterfaces(declaredInterfaces);
 
 		Optional<KlassBuilder> superClass = this.superClass.map(AntlrClass::getElementBuilder);
@@ -663,11 +662,12 @@ public class AntlrClass
 	}
 
 	@Override
-	protected boolean isInterfaceRedundant(int index, @Nonnull AntlrInterface iface)
+	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
 		return (
-			(this.superClass.isPresent() && this.superClass.get().implementsInterface(iface)) ||
-			this.interfaceNotAtIndexImplements(index, iface)
+			(this.superClass.isPresent() &&
+				this.superClass.get().implementsInterface(interfaceReference.getClassifier())) ||
+			this.anotherInterfaceImplements(interfaceReference)
 		);
 	}
 
@@ -683,12 +683,6 @@ public class AntlrClass
 		return Lists.immutable
 			.<AbstractAntlrClassifierReference<?, ?, ?>>with(this.superClassReference)
 			.newWithAll(interfaceReferences);
-	}
-
-	@Override
-	protected InterfaceReferenceContext getOffendingInterfaceReference(int index)
-	{
-		return this.getElementContext().classHeader().implementsDeclaration().interfaceReference().get(index);
 	}
 
 	public boolean isSubClassOf(AntlrClass klass)

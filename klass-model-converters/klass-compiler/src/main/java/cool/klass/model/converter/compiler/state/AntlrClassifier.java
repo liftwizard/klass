@@ -36,20 +36,17 @@ import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.LazyIterable;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.factory.Multimaps;
-import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
 import org.eclipse.collections.impl.utility.LazyIterate;
@@ -121,8 +118,9 @@ public abstract class AntlrClassifier
 	protected final MutableList<AntlrDataTypeProperty<?>> declaredDataTypeProperties = Lists.mutable.empty();
 	protected final MutableList<AntlrReferenceProperty<?>> declaredReferenceProperties = Lists.mutable.empty();
 	protected final MutableList<AntlrAssociationEndSignature> declaredAssociationEndSignatures = Lists.mutable.empty();
-	protected final MutableList<AntlrInterface> declaredInterfaces = Lists.mutable.empty();
 	protected final MutableList<AntlrInterfaceReference> interfaceReferences = Lists.mutable.empty();
+	protected final MutableListMultimap<String, AntlrInterfaceReference> interfaceReferencesByName =
+		Multimaps.mutable.list.empty();
 	// Whether this classifier is itself in an inheritance cycle, set by CircularInheritancePhase
 	protected boolean inheritsFromItself;
 	// Whether this classifier or anything it inherits from is in an inheritance cycle, set by CircularInheritancePhase before any phase looks up an inherited property
@@ -200,7 +198,11 @@ public abstract class AntlrClassifier
 		Function<? super AntlrClassifier, ? extends T> lookup
 	)
 	{
-		return this.getDeclaredSuperClassifiers().<T>collect(lookup).reject(IAntlrElement::isNotFound).distinct();
+		return this.getDeclaredSuperClassifiers()
+			.<T>collect(lookup)
+			.reject(IAntlrElement::isNotFound)
+			.distinct()
+			.toImmutableList();
 	}
 
 	private static <T extends AntlrProperty> Optional<T> getMostSpecific(ImmutableList<T> inherited)
@@ -265,10 +267,10 @@ public abstract class AntlrClassifier
 			return Lists.immutable.empty();
 		}
 
-		return this.declaredInterfaces
+		return this.getDeclaredInterfaces()
 			.flatCollect(AntlrClassifier::getAllProperties)
-			.distinctBy(AntlrNamedElement::getName)
-			.toImmutable();
+			.toImmutableList()
+			.distinctBy(AntlrNamedElement::getName);
 	}
 
 	public final ImmutableList<AntlrDataTypeProperty<?>> getAllDataTypeProperties()
@@ -289,10 +291,10 @@ public abstract class AntlrClassifier
 			return Lists.immutable.empty();
 		}
 
-		return this.declaredInterfaces
+		return this.getDeclaredInterfaces()
 			.flatCollect(AntlrClassifier::getAllDataTypeProperties)
-			.distinctBy(AntlrNamedElement::getName)
-			.toImmutable();
+			.toImmutableList()
+			.distinctBy(AntlrNamedElement::getName);
 	}
 
 	protected ImmutableList<AntlrModifier> getAllModifiers()
@@ -313,10 +315,10 @@ public abstract class AntlrClassifier
 			return Lists.immutable.empty();
 		}
 
-		return this.declaredInterfaces
+		return this.getDeclaredInterfaces()
 			.flatCollect(AntlrClassifier::getAllModifiers)
-			.distinctBy(AntlrModifier::getKeyword)
-			.toImmutable();
+			.toImmutableList()
+			.distinctBy(AntlrModifier::getKeyword);
 	}
 
 	public boolean isUser()
@@ -431,16 +433,20 @@ public abstract class AntlrClassifier
 		return this.declaredModifiers.size();
 	}
 
-	public void enterImplementsDeclaration(@Nonnull AntlrInterface iface)
+	protected LazyIterable<AntlrInterface> getDeclaredInterfaces()
 	{
-		Objects.requireNonNull(iface);
-		this.declaredInterfaces.add(iface);
+		return this.interfaceReferences.asLazy().collect(AntlrInterfaceReference::getClassifier);
 	}
 
 	@Override
 	public void enterInterfaceReference(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
 		this.interfaceReferences.add(Objects.requireNonNull(interfaceReference));
+		AntlrInterface iface = interfaceReference.getClassifier();
+		if (!iface.isNotFound())
+		{
+			this.interfaceReferencesByName.put(iface.getName(), interfaceReference);
+		}
 	}
 
 	// <editor-fold desc="Report Compiler Errors">
@@ -639,14 +645,15 @@ public abstract class AntlrClassifier
 
 	private void reportInterfaceNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		for (var i = 0; i < this.declaredInterfaces.size(); i++)
+		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			AntlrInterface iface = this.declaredInterfaces.get(i);
-			if (iface.isNotFound())
+			if (interfaceReference.getClassifier().isNotFound())
 			{
-				InterfaceReferenceContext offendingToken = this.getOffendingInterfaceReference(i);
-				String message = String.format("Cannot find interface '%s'.", offendingToken.getText());
-				compilerAnnotationHolder.add("ERR_IMP_INT", message, this, offendingToken);
+				String message = String.format(
+					"Cannot find interface '%s'.",
+					interfaceReference.getElementContext().getText()
+				);
+				compilerAnnotationHolder.add("ERR_IMP_INT", message, interfaceReference);
 			}
 		}
 	}
@@ -664,38 +671,29 @@ public abstract class AntlrClassifier
 
 	private void reportRedundantInterface(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		MutableSet<AntlrInterface> visitedInterfaces = Sets.mutable.empty();
-
-		for (var i = 0; i < this.declaredInterfaces.size(); i++)
+		this.interfaceReferencesByName.forEachKeyMultiValues((interfaceName, references) ->
 		{
-			AntlrInterface iface = this.declaredInterfaces.get(i);
-			if (iface.isNotFound())
+			if (references.size() > 1)
 			{
-				continue;
+				String message = String.format(
+					"Interface '%s' appears more than once in the implements clause of '%s'.",
+					interfaceName,
+					this.getName()
+				);
+				compilerAnnotationHolder.add("ERR_DUP_INT", message, references.toList());
 			}
+		});
 
-			if (visitedInterfaces.add(iface))
+		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
+		{
+			AntlrInterface iface = interfaceReference.getClassifier();
+			if (!iface.isNotFound() && this.isInterfaceRedundant(interfaceReference))
 			{
-				ImmutableList<ParserRuleContext> references = Interval.fromTo(i, this.declaredInterfaces.size() - 1)
-					.select((each) -> this.declaredInterfaces.get(each) == iface)
-					.<ParserRuleContext>collect(this::getOffendingInterfaceReference)
-					.toImmutableList();
-				if (references.size() > 1)
-				{
-					String message = String.format(
-						"Interface '%s' appears more than once in the implements clause of '%s'.",
-						iface.getName(),
-						this.getName()
-					);
-					compilerAnnotationHolder.add("ERR_DUP_INT", message, this, references);
-				}
-			}
-
-			if (this.isInterfaceRedundant(i, iface))
-			{
-				InterfaceReferenceContext offendingToken = this.getOffendingInterfaceReference(i);
-				String message = String.format("Redundant interface '%s'.", offendingToken.getText());
-				compilerAnnotationHolder.add("ERR_RED_INT", message, this, offendingToken);
+				String message = String.format(
+					"Redundant interface '%s'.",
+					interfaceReference.getElementContext().getText()
+				);
+				compilerAnnotationHolder.add("ERR_RED_INT", message, interfaceReference);
 			}
 		}
 	}
@@ -733,12 +731,13 @@ public abstract class AntlrClassifier
 			this.inheritsFromItself || this.getDeclaredSuperClassifiers().anySatisfy((each) -> each.inheritsFromCycle);
 	}
 
-	public ImmutableList<AntlrClassifier> getDeclaredSuperClassifiers()
+	public LazyIterable<AntlrClassifier> getDeclaredSuperClassifiers()
 	{
 		return this.getSuperClass()
 			.<ImmutableList<AntlrClassifier>>map(Lists.immutable::with)
 			.orElseGet(Lists.immutable::empty)
-			.newWithAll(this.declaredInterfaces);
+			.asLazy()
+			.concatenate(this.interfaceReferences.asLazy().collect(AntlrInterfaceReference::getClassifier));
 	}
 
 	protected void reportCircularInheritance(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -867,9 +866,9 @@ public abstract class AntlrClassifier
 
 	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		for (var i = 0; i < this.declaredInterfaces.size(); i++)
+		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			AntlrInterface iface = this.declaredInterfaces.get(i);
+			AntlrInterface iface = interfaceReference.getClassifier();
 			if (this.isForwardReference(iface))
 			{
 				String message = String.format(
@@ -880,34 +879,27 @@ public abstract class AntlrClassifier
 					this.getCompilationUnit().get().getSourceName(),
 					iface.getElementContext().getStart().getLine()
 				);
-				compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getOffendingInterfaceReference(i));
+				compilerAnnotationHolder.add("ERR_FWD_REF", message, interfaceReference);
 			}
 		}
 	}
 
 	// </editor-fold>
 
-	protected boolean isInterfaceRedundant(int index, @Nonnull AntlrInterface iface)
+	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
 		throw new UnsupportedOperationException(
 			this.getClass().getSimpleName() + ".isInterfaceRedundant() not implemented yet"
 		);
 	}
 
-	protected boolean interfaceNotAtIndexImplements(int index, @Nonnull AntlrInterface iface)
+	protected boolean anotherInterfaceImplements(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
-		return Interval.zeroTo(this.declaredInterfaces.size() - 1)
+		return this.interfaceReferences
 			.asLazy()
-			.reject((i) -> i == index)
-			.collect(this.declaredInterfaces::get)
-			.anySatisfyWith(AntlrClassifier::implementsInterface, iface);
-	}
-
-	protected InterfaceReferenceContext getOffendingInterfaceReference(int index)
-	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".getOffendingInterfaceReference() not implemented yet"
-		);
+			.reject(interfaceReference::equals)
+			.collect(AntlrInterfaceReference::getClassifier)
+			.anySatisfyWith(AntlrClassifier::implementsInterface, interfaceReference.getClassifier());
 	}
 
 	protected Bag<String> getDuplicatePropertyNames()
@@ -940,8 +932,8 @@ public abstract class AntlrClassifier
 	public boolean implementsInterface(AntlrInterface iface)
 	{
 		return (
-			this.declaredInterfaces.contains(iface) ||
-			this.declaredInterfaces.anySatisfyWith(AntlrClassifier::implementsInterface, iface)
+			this.getDeclaredInterfaces().contains(iface) ||
+			this.getDeclaredInterfaces().anySatisfyWith(AntlrClassifier::implementsInterface, iface)
 		);
 	}
 
@@ -986,7 +978,7 @@ public abstract class AntlrClassifier
 		}
 		return LazyIterate.concatenate(
 			self,
-			this.getDeclaredSuperClassifiers().asLazy().flatCollect(AntlrClassifier::getHierarchy)
+			this.getDeclaredSuperClassifiers().flatCollect(AntlrClassifier::getHierarchy)
 		).distinct();
 	}
 }

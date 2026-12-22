@@ -36,7 +36,6 @@ import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferenceProp
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.set.MutableSet;
@@ -151,8 +150,7 @@ public class AntlrInterface
 			return declaredProperty;
 		}
 
-		return this.declaredInterfaces
-			.asLazy()
+		return this.getDeclaredInterfaces()
 			.collectWith(AntlrInterface::getReferencePropertyByName, name)
 			.detectIfNone(Objects::nonNull, () -> AntlrReferenceProperty.NOT_FOUND);
 	}
@@ -180,9 +178,9 @@ public class AntlrInterface
 			.toImmutable();
 		this.interfaceBuilder.setDeclaredProperties(declaredProperties);
 
-		ImmutableList<InterfaceBuilder> declaredInterfaces = this.declaredInterfaces
+		ImmutableList<InterfaceBuilder> declaredInterfaces = this.getDeclaredInterfaces()
 			.collect(AntlrInterface::getElementBuilder)
-			.toImmutable();
+			.toImmutableList();
 		this.interfaceBuilder.setDeclaredInterfaces(declaredInterfaces);
 	}
 
@@ -267,16 +265,16 @@ public class AntlrInterface
 			return;
 		}
 
-		for (var i = 0; i < this.declaredInterfaces.size(); i++)
+		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			AntlrInterface iface = this.declaredInterfaces.get(i);
-			if (!iface.extendsInterface(this, Sets.mutable.empty()))
+			if (interfaceReference.getClassifier().extendsInterface(this, Sets.mutable.empty()))
 			{
-				continue;
+				String message = String.format(
+					"Circular inheritance '%s'.",
+					interfaceReference.getElementContext().getText()
+				);
+				compilerAnnotationHolder.add("ERR_IMP_SLF", message, interfaceReference);
 			}
-			InterfaceReferenceContext offendingToken = this.getOffendingInterfaceReference(i);
-			String message = String.format("Circular inheritance '%s'.", offendingToken.getText());
-			compilerAnnotationHolder.add("ERR_IMP_SLF", message, this, offendingToken);
 		}
 	}
 
@@ -284,7 +282,7 @@ public class AntlrInterface
 
 	private boolean extendsInterface(AntlrInterface iface, @Nonnull MutableSet<AntlrInterface> visitedInterfaces)
 	{
-		if (this.declaredInterfaces.contains(iface))
+		if (this.getDeclaredInterfaces().contains(iface))
 		{
 			return true;
 		}
@@ -295,21 +293,15 @@ public class AntlrInterface
 		}
 
 		visitedInterfaces.add(this);
-		return this.declaredInterfaces.anySatisfy((eachSuperInterface) ->
+		return this.getDeclaredInterfaces().anySatisfy((eachSuperInterface) ->
 			eachSuperInterface.extendsInterface(iface, visitedInterfaces)
 		);
 	}
 
 	@Override
-	protected InterfaceReferenceContext getOffendingInterfaceReference(int index)
+	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
-		return this.getElementContext().interfaceHeader().implementsDeclaration().interfaceReference().get(index);
-	}
-
-	@Override
-	protected boolean isInterfaceRedundant(int index, @Nonnull AntlrInterface iface)
-	{
-		return this.interfaceNotAtIndexImplements(index, iface);
+		return this.anotherInterfaceImplements(interfaceReference);
 	}
 
 	@Nonnull
