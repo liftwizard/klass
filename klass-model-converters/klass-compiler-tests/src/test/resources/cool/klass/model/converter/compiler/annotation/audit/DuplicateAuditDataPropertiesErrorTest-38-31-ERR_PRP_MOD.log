@@ -9,6 +9,11 @@ At (DuplicateAuditDataPropertiesErrorTest.klass:38:32)
 [39m38║     [39mlastUpdatedBy1[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mlastUpdatedBy[36m;
 [39m  ║ [31m                               ^^^^^^^^^^^^^
 [39m41║ [36m}
+[39m51║ [35massociation [39mDummyClassHasLastUpdatedBy2
+[39m52║ [36m{
+[39m54║     [39mlastUpdatedBy2[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mlastUpdatedBy[36m;
+[39m  ║ [31m                               ^^^^^^^^^^^^^
+[39m57║ [36m}
 [m
 [36mLocation:  [mDuplicateAuditDataPropertiesErrorTest.klass:38:32[m
 [36mFile:      [mDuplicateAuditDataPropertiesErrorTest.klass[m
