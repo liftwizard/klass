@@ -8,7 +8,7 @@ At (UnreferencedPrivatePropertiesTest.klass:18:5)
 [39m10║ [36m{
 [39m18║     [39mprivateUnreferenced[36m: [35mInteger [32mprivate[36m;
 [39m  ║ [33m    ^^^^^^^^^^^^^^^^^^^
-[39m19║ [36m}
+[39m21║ [36m}
 [m
 [36mLocation:  [mUnreferencedPrivatePropertiesTest.klass:18:5[m
 [36mFile:      [mUnreferencedPrivatePropertiesTest.klass[m

@@ -54,6 +54,15 @@ public interface DataTypeProperty
 
 	OrderedMap<AssociationEnd, DataTypeProperty> getForeignKeysMatchingThisKey();
 
+	default boolean isObjectStorage()
+	{
+		return this.getModifiers().anySatisfy(Modifier::isObjectStorage);
+	}
+
+	Optional<DataTypeProperty> getObjectStorageDigestProperty();
+
+	Optional<String> getObjectStorageAlgorithm();
+
 	default boolean isKey()
 	{
 		return this.getModifiers().anySatisfy(Modifier::isKey);

@@ -44,3 +44,10 @@ class DuplicateObjectStorage
     digest : String minLength(64) maxLength(64);
     content: String objectStorage(this.digest, "sha256") objectStorage(this.digest, "sha256");
 }
+
+// An unresolved digest reports the general missing-member error
+class MissingDigest
+{
+    id     : Long id;
+    content: String objectStorage(this.missing, "sha256");
+}
