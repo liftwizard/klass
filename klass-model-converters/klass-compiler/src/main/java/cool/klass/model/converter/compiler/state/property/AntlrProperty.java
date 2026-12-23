@@ -209,14 +209,23 @@ public abstract class AntlrProperty
 			return;
 		}
 
-		if (this.isLastUpdatedBy() && this.isFinal())
+		if (this.isLastUpdatedBy() && (this.isFinal() || this.getModifiers().anySatisfy(AntlrModifier::isKey)))
 		{
-			ImmutableList<ParserRuleContext> parserRuleContexts = this.getModifiers()
-				.select((antlrModifier) -> antlrModifier.isLastUpdatedBy() || antlrModifier.isFinal())
-				.collect(AntlrElement::getElementContext)
-				.toImmutable();
-			String message = String.format("Expected lastUpdatedBy property '%s' to not be final.", this);
-			compilerAnnotationHolder.add("ERR_LUB_NFI", message, this, parserRuleContexts);
+			AntlrModifier finalModifier = this.getModifiers()
+				.detectOptional((modifier) -> modifier.isId() || modifier.isKey())
+				.orElseGet(() -> this.getModifiers().detect(AntlrModifier::isFinal));
+			AntlrModifier lastUpdatedByModifier = this.getModifiers().detect(AntlrModifier::isLastUpdatedBy);
+			String message = String.format(
+				"The lastUpdatedBy property '%s.%s' changes on every update, so it may not have modifier '%s'.",
+				this.getOwningClassifier().getName(),
+				this.getName(),
+				finalModifier.getKeyword()
+			);
+			compilerAnnotationHolder.add(
+				"ERR_LUB_NFI",
+				message,
+				Lists.immutable.with(lastUpdatedByModifier, finalModifier)
+			);
 		}
 	}
 

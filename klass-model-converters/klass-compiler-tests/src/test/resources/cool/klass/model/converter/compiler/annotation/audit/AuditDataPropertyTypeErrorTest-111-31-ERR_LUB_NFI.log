@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_LUB_NFI[m ════════════════════════════════════════
+[31mError: The lastUpdatedBy property 'IdLastUpdatedBy.lastUpdatedById' changes on every update, so it may not have modifier 'id'.[m
+
+At (AuditDataPropertyTypeErrorTest.klass:111:32)
+
+[39m  1║ [35mpackage [39mcom[36m.[39merrors
+[39m109║ [35mclass [39mIdLastUpdatedBy
+[39m110║ [36m{
+[39m111║     [39mlastUpdatedById[36m: [35mString [32mid [32mlastUpdatedBy [32mmaximumLength[36m([34m256[36m)[36m;
+[39m   ║ [31m                            ^^ ^^^^^^^^^^^^^
+[39m112║ [36m}
+[m
+[36mLocation:  [mAuditDataPropertyTypeErrorTest.klass:111:32[m
+[36mFile:      [mAuditDataPropertyTypeErrorTest.klass[m
+[36mLine:      [m111[m
+[36mCharacter: [m32
+═════════════════════════════════════════════════════════════════════════════════════════════

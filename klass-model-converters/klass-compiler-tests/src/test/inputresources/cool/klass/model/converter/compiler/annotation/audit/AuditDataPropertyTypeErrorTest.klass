@@ -105,3 +105,34 @@ class PublicTemporalRange
     systemFrom: TemporalInstant? system from;
     systemTo  : TemporalInstant? system to;
 }
+
+class IdLastUpdatedBy
+{
+    lastUpdatedById: String id lastUpdatedBy maximumLength(256);
+}
+
+class KeyCreatedByAndCreatedOnOK
+{
+    createdById: String key createdBy maximumLength(256);
+    createdOn  : Instant key createdOn;
+}
+
+service IdLastUpdatedByService on IdLastUpdatedBy
+{
+    /idLastUpdatedBy/{lastUpdatedById: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria: this.lastUpdatedById == lastUpdatedById;
+        }
+}
+
+service KeyCreatedByAndCreatedOnOKService on KeyCreatedByAndCreatedOnOK
+{
+    /keyCreatedByAndCreatedOnOK/{createdById: String[1..1]}
+        DELETE
+        {
+            multiplicity: many;
+            criteria: this.createdById == createdById;
+        }
+}

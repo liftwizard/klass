@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_LUB_NFI[m ════════════════════════════════════════
-[31mError: Expected lastUpdatedBy property 'DummyClass.lastUpdatedBy: NotUserClass lastUpdatedBy final' to not be final.[m
+[31mError: The lastUpdatedBy property 'DummyClass.lastUpdatedBy' changes on every update, so it may not have modifier 'final'.[m
 
 At (AuditAssociationTypeErrorTest.klass:26:39)
 
