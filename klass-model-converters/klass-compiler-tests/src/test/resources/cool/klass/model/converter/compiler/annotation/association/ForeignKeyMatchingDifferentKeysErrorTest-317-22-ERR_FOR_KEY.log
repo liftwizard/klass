@@ -18,6 +18,9 @@ At (ForeignKeyMatchingDifferentKeysErrorTest.klass:317:23)
 [39m310║ [36m}
 [39m312║ [35massociation [39mVersionedSourceVersionHasUser
 [39m313║ [36m{
+[39m314║     [39mversionedSourceVersions[36m: [39mVersionedSourceVersion[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m                             [38;5;8m----------------------[31m
+[39m315║     [39muser                   [36m: [39mUser[36m[[34m1[36m..[34m1[36m][36m;
 [39m317║     [35mrelationship [32mthis[36m.[39mversionedSourceId [35m== [39mUser[36m.[39muserId
 [39m   ║ [31m                      ^^^^^^^^^^^^^^^^^         [38;5;8m------[31m
 [39m318║ [36m}
@@ -27,6 +30,9 @@ And at (Version association macro)
 [39m1║ [35mpackage [39mdummy
 [39m3║ [35massociation [39mVersionedSourceHasVersion
 [39m4║ [36m{
+[39m5║     [39mversionedSource[36m: [39mVersionedSource[36m[[34m1[36m..[34m1[36m][36m;
+[39m ║ [31m                     [38;5;8m---------------[31m
+[39m6║     [39mversion[36m: [39mVersionedSourceVersion[36m[[34m1[36m..[34m1[36m] [32mowned [32mversion[36m;
 [39m8║     [35mrelationship [32mthis[36m.[39mversionedSourceId [35m== [39mVersionedSourceVersion[36m.[39mversionedSourceId
 [39m ║ [31m                      [38;5;8m-----------------[31m                           ^^^^^^^^^^^^^^^^^
 [39m9║ [36m}

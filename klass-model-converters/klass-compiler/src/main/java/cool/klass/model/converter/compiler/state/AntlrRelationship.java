@@ -59,6 +59,11 @@ public class AntlrRelationship
 		this.criteria = Objects.requireNonNull(criteria);
 	}
 
+	public AntlrAssociation getAssociation()
+	{
+		return this.association;
+	}
+
 	public AntlrCriteria getCriteria()
 	{
 		return this.criteria;

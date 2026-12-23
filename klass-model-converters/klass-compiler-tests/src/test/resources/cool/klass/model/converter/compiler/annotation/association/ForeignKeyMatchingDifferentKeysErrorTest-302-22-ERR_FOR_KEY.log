@@ -25,6 +25,9 @@ At (ForeignKeyMatchingDifferentKeysErrorTest.klass:302:23)
 [39m295║ [36m}
 [39m297║ [35massociation [39mInferredAuditedSourceHasAuditTarget
 [39m298║ [36m{
+[39m299║     [39minferredAuditedSources[36m: [39mInferredAuditedSource[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m                            [38;5;8m---------------------[31m
+[39m300║     [39mauditTarget           [36m: [39mAuditTarget[36m[[34m1[36m..[34m1[36m] [32mfinal[36m;
 [39m302║     [35mrelationship [32mthis[36m.[39mcreatedById [35m== [39mAuditTarget[36m.[39mauditTargetId
 [39m   ║ [31m                      ^^^^^^^^^^^                [38;5;8m-------------[31m
 [39m303║ [36m}
@@ -34,6 +37,9 @@ And at (Audit association macro)
 [39m1║ [35mpackage [39mdummy
 [39m3║ [35massociation [39mInferredAuditedSourceHasCreatedBy
 [39m4║ [36m{
+[39m5║     [39minferredAuditedSourceCreatedBy[36m: [39mInferredAuditedSource[36m[[34m0[36m..[34m*[36m][36m;
+[39m ║ [31m                                    [38;5;8m---------------------[31m
+[39m6║     [39mcreatedBy[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy [32mfinal[36m;
 [39m8║     [35mrelationship [32mthis[36m.[39mcreatedById [35m== [39mUser[36m.[39muserId
 [39m ║ [31m                      ^^^^^^^^^^^         [38;5;8m------[31m
 [39m9║ [36m}
