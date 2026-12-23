@@ -41,6 +41,19 @@ class ReladomoObjectFileGeneratorTest
 	void relationshipWithEnumerationLiteral(@TempDir Path outputPath)
 		throws IOException
 	{
+		this.assertObjectFiles(outputPath, "relationshipWithEnumerationLiteral", "Poll", "PollVote");
+	}
+
+	@Test
+	void relationshipWithLiteralList(@TempDir Path outputPath)
+		throws IOException
+	{
+		this.assertObjectFiles(outputPath, "relationshipWithLiteralList", "Survey", "SurveyAnswer");
+	}
+
+	private void assertObjectFiles(Path outputPath, String testName, String... objectNames)
+		throws IOException
+	{
 		var domainModelCompilerLoader = new DomainModelCompilerLoader(
 			Lists.immutable.with("cool.klass.generator.reladomo.objectfile"),
 			Thread.currentThread().getContextClassLoader(),
@@ -51,10 +64,10 @@ class ReladomoObjectFileGeneratorTest
 
 		new ReladomoObjectFileGenerator(domainModel).writeObjectFiles(outputPath);
 
-		for (String objectName : Lists.immutable.with("Poll", "PollVote"))
+		for (String objectName : objectNames)
 		{
 			this.fileMatchExtension.assertFileContents(
-				this.getClass().getSimpleName() + ".relationshipWithEnumerationLiteral." + objectName + ".xml",
+				this.getClass().getSimpleName() + "." + testName + "." + objectName + ".xml",
 				Files.readString(outputPath.resolve(objectName + ".xml"))
 			);
 		}

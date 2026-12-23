@@ -296,6 +296,10 @@ class CoverageExampleApplicationTest
 			"association/FilteredSourceHasEdgePointFilteredTargets"
 		);
 		this.assertMetaUrlReturns(
+			"metaModel.associationByName.FilteredSourceHasInFilteredTargets",
+			"association/FilteredSourceHasInFilteredTargets"
+		);
+		this.assertMetaUrlReturns(
 			"metaModel.associationByName.PropertiesRequiredHasCreatedBy",
 			"association/PropertiesRequiredHasCreatedBy"
 		);

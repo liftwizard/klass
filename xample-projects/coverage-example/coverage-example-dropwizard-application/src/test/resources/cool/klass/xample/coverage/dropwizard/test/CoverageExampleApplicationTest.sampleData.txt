@@ -80,6 +80,11 @@ sourceKey                        , categoryKey                        , value
 "FinalReferenceKeySource key 1 ☝", "FinalReferenceKeyCategory key 1 ☝", "FinalReferenceKeyTarget value 1 ☝"
 "FinalReferenceKeySource key 2 ✌", "FinalReferenceKeyCategory key 2 ✌", "FinalReferenceKeyTarget value 2 ✌"
 
+class cool.klass.xample.coverage.InFilteredTarget
+systemFrom             , systemTo, key                       , sourceKey               , rank
+"1999-12-31 23:59:00.0", null    , "InFilteredTarget key 1 ☝", "FilteredSource key 1 ☝",    1
+"1999-12-31 23:59:00.0", null    , "InFilteredTarget key 2 ✌", "FilteredSource key 2 ✌",    2
+
 class cool.klass.xample.coverage.InheritedPropertiesFirstSubclass
 key                                  , firstRequiredString                                       , firstOptionalString
 "AbstractInheritedProperties key 1 ☝", "InheritedPropertiesFirstSubclass firstRequiredString 1 ☝", "InheritedPropertiesFirstSubclass firstOptionalString 1 ☝"

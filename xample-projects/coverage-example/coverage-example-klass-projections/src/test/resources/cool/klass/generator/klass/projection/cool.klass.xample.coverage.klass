@@ -567,6 +567,9 @@ projection FilteredSourceProjection on FilteredSource
     edgePointFilteredTargets: {
         key: "EdgePointFilteredTarget key",
     },
+    inFilteredTargets: {
+        key: "InFilteredTarget key",
+    },
 }
 
 projection OrFilteredTargetProjection on OrFilteredTarget
@@ -583,6 +586,14 @@ projection EdgePointFilteredTargetProjection on EdgePointFilteredTarget
     systemFrom: "EdgePointFilteredTarget systemFrom",
     systemTo: "EdgePointFilteredTarget systemTo",
     value: "EdgePointFilteredTarget value",
+}
+
+projection InFilteredTargetProjection on InFilteredTarget
+{
+    key: "InFilteredTarget key",
+    systemFrom: "InFilteredTarget systemFrom",
+    systemTo: "InFilteredTarget systemTo",
+    rank: "InFilteredTarget rank",
 }
 
 projection SharedNaturalForeignKeyTargetProjection on SharedNaturalForeignKeyTarget
