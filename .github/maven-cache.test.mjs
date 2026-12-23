@@ -132,6 +132,15 @@ test("every Maven cache restores only main's keys", () =>
 	);
 });
 
+test("Dependabot pull requests are not merged with GITHUB_TOKEN, since that merge starts no push run", () =>
+{
+	const pullRequest = readFileSync(new URL("pull-request.yml", workflowsDirectory), "utf8");
+	const [, automerge] = pullRequest.split(/^ {2}automerge-dependabot:$/m);
+	const [job] = automerge.split(/^ {2}\S/m);
+	assert.match(job, /GITHUB_TOKEN: \$\{\{ secrets\.AUTOMERGE_TOKEN \}\}/);
+	assert.doesNotMatch(job, /secrets\.GITHUB_TOKEN/);
+});
+
 test("push.yml warms up only on a cache miss, since a hit was saved by the same warm-up from the same POMs", () =>
 {
 	const push = readFileSync(new URL("push.yml", workflowsDirectory), "utf8");
