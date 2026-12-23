@@ -89,6 +89,14 @@ public class AntlrStringOperator
 		ImmutableList<AntlrExpressionValue> operands = Lists.immutable
 			.with(this.owningOperatorAntlrCriteria.getSourceValue(), this.owningOperatorAntlrCriteria.getTargetValue())
 			.reject((operand) -> operand.getPossibleTypes().contains(AntlrPrimitiveType.STRING));
-		this.reportIncomparableOperands(compilerAnnotationHolder, "ERR_OPR_STR", "strings", operands);
+		this.reportIncomparableOperands(
+			compilerAnnotationHolder,
+			"ERR_OPR_STR",
+			"strings",
+			operands,
+			operands.flatCollect((operand) ->
+				operand.getMismatchedTypeElements(Lists.immutable.with(AntlrPrimitiveType.STRING))
+			)
+		);
 	}
 }
