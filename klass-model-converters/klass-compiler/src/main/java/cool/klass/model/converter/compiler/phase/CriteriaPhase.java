@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -86,15 +85,16 @@ import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.StringOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
-import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
-import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.stack.MutableStack;
 
 public class CriteriaPhase
 	extends AbstractCompilerPhase
 {
 	private final MutableStack<IAntlrElement> expressionValueOwners = Stacks.mutable.empty();
+
+	@Nullable
+	private AntlrMemberReferencePath memberReferencePath;
 
 	public CriteriaPhase(@Nonnull CompilerState compilerState)
 	{
@@ -353,128 +353,87 @@ public class CriteriaPhase
 		super.enterThisMemberReferencePath(ctx);
 		if (this.isInExpressionValueOwner())
 		{
-			this.enterExpressionValue(this.newThisMemberReferencePath(ctx));
+			this.memberReferencePath = new AntlrThisMemberReferencePath(
+				ctx,
+				(AntlrClass) this.compilerState.getCompilerWalk().getThisReference(),
+				this.getOwner()
+			);
+			this.enterExpressionValue(this.memberReferencePath);
 		}
+	}
+
+	@Override
+	public void exitThisMemberReferencePath(@Nonnull ThisMemberReferencePathContext ctx)
+	{
+		this.memberReferencePath = null;
+		super.exitThisMemberReferencePath(ctx);
 	}
 
 	@Override
 	public void enterTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
 		super.enterTypeMemberReferencePath(ctx);
-		this.enterExpressionValue(this.newTypeMemberReferencePath(ctx));
-	}
-
-	@Nonnull
-	private AntlrThisMemberReferencePath newThisMemberReferencePath(@Nonnull ThisMemberReferencePathContext ctx)
-	{
-		var thisReference = (AntlrClass) this.compilerState.getCompilerWalk().getThisReference();
-		MutableList<AntlrAssociationEnd> associationEnds = Lists.mutable.empty();
-		AntlrDataTypeProperty<?> dataTypeProperty = CriteriaPhase.resolveMemberReference(
-			thisReference,
-			ctx.associationEndReference(),
-			ctx.dataTypePropertyReference(),
-			associationEnds
-		);
-		this.compilerState.getDomainModel().addReferencedDataTypeProperty(dataTypeProperty);
-
-		var memberReferencePath = new AntlrThisMemberReferencePath(
-			ctx,
-			thisReference,
-			associationEnds.toImmutable(),
-			dataTypeProperty,
-			this.getOwner()
-		);
-		CriteriaPhase.enterAssociationEndReferences(memberReferencePath, ctx.associationEndReference());
-		CriteriaPhase.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
-		return memberReferencePath;
-	}
-
-	private static void enterAssociationEndReferences(
-		@Nonnull AntlrMemberReferencePath memberReferencePath,
-		@Nonnull List<AssociationEndReferenceContext> associationEndReferenceContexts
-	)
-	{
-		memberReferencePath
-			.getAssociationEnds()
-			.forEachWithIndex((associationEnd, index) ->
-				memberReferencePath.enterAssociationEndReference(
-					new AntlrAssociationEndReference(
-						associationEndReferenceContexts.get(index),
-						memberReferencePath,
-						associationEnd
-					)
-				)
-			);
-	}
-
-	private static void enterDataTypePropertyReference(
-		@Nonnull AntlrMemberReferencePath memberReferencePath,
-		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext
-	)
-	{
-		memberReferencePath.enterDataTypePropertyReference(
-			new AntlrDataTypePropertyReference(dataTypePropertyReferenceContext, memberReferencePath)
-		);
-	}
-
-	@Nonnull
-	private AntlrExpressionValue newTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
-	{
 		String className = ctx.classReference().identifier().getText();
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
 		if (this.getOwner() instanceof AntlrLiteralListValue || domainModel.isEnumerationLiteral(ctx))
 		{
 			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
-			return new AntlrEnumerationLiteralValue(
-				ctx,
-				enumeration,
-				enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
-				this.getOwner()
+			this.enterExpressionValue(
+				new AntlrEnumerationLiteralValue(
+					ctx,
+					enumeration,
+					enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
+					this.getOwner()
+				)
 			);
+			return;
 		}
 
-		AntlrClass klass = domainModel.getClassByName(className);
-		MutableList<AntlrAssociationEnd> associationEnds = Lists.mutable.empty();
-		AntlrDataTypeProperty<?> dataTypeProperty = CriteriaPhase.resolveMemberReference(
-			klass,
-			ctx.associationEndReference(),
-			ctx.dataTypePropertyReference(),
-			associationEnds
-		);
-		domainModel.addReferencedDataTypeProperty(dataTypeProperty);
-
-		var memberReferencePath = new AntlrTypeMemberReferencePath(
+		this.memberReferencePath = new AntlrTypeMemberReferencePath(
 			ctx,
-			klass,
-			associationEnds.toImmutable(),
-			dataTypeProperty,
+			domainModel.getClassByName(className),
 			this.getOwner()
 		);
-		CriteriaPhase.enterAssociationEndReferences(memberReferencePath, ctx.associationEndReference());
-		CriteriaPhase.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
-		return memberReferencePath;
+		this.enterExpressionValue(this.memberReferencePath);
 	}
 
-	@Nonnull
-	private static AntlrDataTypeProperty<?> resolveMemberReference(
-		@Nonnull AntlrClass startClass,
-		@Nonnull List<AssociationEndReferenceContext> associationEndReferenceContexts,
-		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext,
-		@Nonnull MutableList<AntlrAssociationEnd> associationEnds
-	)
+	@Override
+	public void exitTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
-		AntlrClass currentClass = startClass;
-		for (AssociationEndReferenceContext associationEndReferenceContext : associationEndReferenceContexts)
+		this.memberReferencePath = null;
+		super.exitTypeMemberReferencePath(ctx);
+	}
+
+	@Override
+	public void enterAssociationEndReference(@Nonnull AssociationEndReferenceContext ctx)
+	{
+		super.enterAssociationEndReference(ctx);
+		if (this.memberReferencePath != null)
 		{
 			// TODO: Or parameterizedPropertyName?
-			String associationEndName = associationEndReferenceContext.identifier().getText();
-			AntlrAssociationEnd associationEnd = currentClass.getAssociationEndByName(associationEndName);
-			associationEnds.add(associationEnd);
-			currentClass = associationEnd.getType();
+			AntlrAssociationEnd associationEnd = this.memberReferencePath
+				.getReferencedClass()
+				.getAssociationEndByName(ctx.identifier().getText());
+			this.memberReferencePath.enterAssociationEndReference(
+				new AntlrAssociationEndReference(ctx, this.memberReferencePath, associationEnd)
+			);
 		}
+	}
 
-		String memberName = dataTypePropertyReferenceContext.identifier().getText();
-		return currentClass.getDataTypePropertyByName(memberName);
+	@Override
+	public void enterDataTypePropertyReference(@Nonnull DataTypePropertyReferenceContext ctx)
+	{
+		super.enterDataTypePropertyReference(ctx);
+		if (this.memberReferencePath != null)
+		{
+			AntlrDataTypeProperty<?> dataTypeProperty = this.memberReferencePath
+				.getReferencedClass()
+				.getDataTypePropertyByName(ctx.identifier().getText());
+			this.compilerState.getDomainModel().addReferencedDataTypeProperty(dataTypeProperty);
+			this.memberReferencePath.enterDataTypePropertyReference(
+				new AntlrDataTypePropertyReference(ctx, this.memberReferencePath, dataTypeProperty)
+			);
+		}
 	}
 
 	private void enterCriteriaElement(
