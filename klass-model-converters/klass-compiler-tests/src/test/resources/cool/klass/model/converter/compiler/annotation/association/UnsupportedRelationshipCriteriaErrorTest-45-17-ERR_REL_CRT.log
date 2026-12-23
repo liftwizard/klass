@@ -7,7 +7,6 @@ At (UnsupportedRelationshipCriteriaErrorTest.klass:45:18)
 [39m40║ [35massociation [39mSourceHasAllTargets
 [39m41║ [36m{
 [39m42║     [39msource[36m: [39mSource[36m[[34m1[36m..[34m1[36m][36m;
-[39m  ║ [31m            [38;5;8m------[31m
 [39m43║     [39mallTargets[36m: [39mAllTarget[36m[[34m0[36m..[34m*[36m][36m;
 [39m45║     [35mrelationship [35mall
 [39m  ║ [31m                 ^^^

@@ -7,7 +7,6 @@ At (RelationshipStringLiteralErrorTest.klass:36:80)
 [39m31║ [35massociation [39mLabeledSourceHasPointingTargets
 [39m32║ [36m{
 [39m33║     [39mpointingSource[36m: [39mLabeledSource[36m[[34m0[36m..[34m1[36m][36m;
-[39m  ║ [31m                    [38;5;8m-------------[31m
 [39m34║     [39mpointingTargets[36m: [39mLabeledTarget[36m[[34m0[36m..[34m*[36m][36m;
 [39m36║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mLabeledTarget[36m.[39msourceKey [35m&& [39mLabeledTarget[36m.[39mlabel [35m== [34m"pointing ☝"
 [39m  ║ [31m                                                                               ^^^^^^^^^^^^

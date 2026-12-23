@@ -21,7 +21,6 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -283,18 +282,26 @@ public class CompilerAnnotationHolder
 		@Nonnull ImmutableList<IAntlrElement> surroundingElements
 	)
 	{
-		ImmutableList<AntlrAssociation> associations = surroundingElements
+		ImmutableList<AntlrRelationship> relationships = surroundingElements
 			.selectInstancesOf(AntlrRelationship.class)
-			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted())
-			.collect(AntlrRelationship::getAssociation);
+			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted());
+		ImmutableList<ParserRuleContext> underlinedContexts = offendingContexts.newWithAll(relatedContexts);
 		return new Snippet(
 			snippetSource,
 			locatedContext,
 			offendingContexts,
 			relatedContexts.newWithAll(
-				associations.collect((association) -> association.getSourceEnd().getElementContext().classReference())
+				relationships
+					.select((relationship) -> underlinedContexts.anySatisfy(relationship::isThisReferencedIn))
+					.collect((relationship) ->
+						relationship.getAssociation().getSourceEnd().getElementContext().classReference()
+					)
 			),
-			surroundingElements.newWithAll(associations.flatCollect(AntlrAssociation::getAssociationEnds)).distinct()
+			surroundingElements
+				.newWithAll(
+					relationships.flatCollect((relationship) -> relationship.getAssociation().getAssociationEnds())
+				)
+				.distinct()
 		);
 	}
 
