@@ -39,3 +39,13 @@ class IdWithKey
 {
     idWithKey: Long id key;
 }
+
+class IdWithFinal
+{
+    idWithFinal: Long id final;
+}
+
+class KeyWithFinal
+{
+    keyWithFinal: Long key final;
+}
