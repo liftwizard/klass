@@ -1,0 +1,21 @@
+════════════════════════════════════════ [35mERR_OPR_IN[m ════════════════════════════════════════
+[31mError: Incompatible types: 'String' and 'Integer'.[m
+
+At (CriteriaTypeMismatchErrorTest.klass:308:37)
+
+[39m  1║ [35mpackage [39mdummy
+[39m302║ [35mservice [39mNamedClassResource [35mon [39mNamedClass
+[39m303║ [36m{
+[39m304║     [36m/[39mnamedClass
+[39m305║         [32mGET
+[39m306║         [36m{
+[39m308║             [35mcriteria    [36m: [32mthis[36m.[39mname [35min [36m([34m1[36m, [34m2[36m)[36m;
+[39m   ║ [31m                                    ^^
+[39m310║         [36m}
+[39m311║ [36m}
+[m
+[36mLocation:  [mCriteriaTypeMismatchErrorTest.klass:308:37[m
+[36mFile:      [mCriteriaTypeMismatchErrorTest.klass[m
+[36mLine:      [m308[m
+[36mCharacter: [m37
+═════════════════════════════════════════════════════════════════════════════════════════════
