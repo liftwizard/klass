@@ -309,3 +309,23 @@ service NamedClassResource on NamedClass
             projection  : NamedClassProjection;
         }
 }
+
+class FilterSource
+{
+    id: Long key;
+}
+
+class ListMismatchTarget
+{
+    id: Long key;
+    sourceId: Long private;
+    name: String;
+}
+
+association FilterSourceHasListMismatchTargets
+{
+    listMismatchSource: FilterSource[0..1];
+    listMismatchTargets: ListMismatchTarget[0..*];
+
+    relationship this.id == ListMismatchTarget.sourceId && ListMismatchTarget.name in (1, 2)
+}
