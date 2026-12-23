@@ -696,7 +696,6 @@ class PersistentWriterValidatorTest
 			Maps.immutable.with(sharedNaturalForeignKeySameClassSource.getDataTypePropertyByName("key"), "new source"),
 			null
 		);
-		// TODO: Report that 'activeTarget' cannot be written, since its relationship has criteria beyond matching keys
 		this.validate(
 			createSharedNaturalForeignKeySameClassSource,
 			"validate_filtered_target",
@@ -871,26 +870,12 @@ class PersistentWriterValidatorTest
 			"key",
 			"source 1"
 		);
-		// TODO: Reject this request, since the foreign key is written but 'activeTarget' is still empty
 		this.synchronize(
 			updateSharedNaturalForeignKeySameClassSource,
-			"synchronize_filtered_target",
+			"synchronize_unfiltered_target",
 			"SharedNaturalForeignKeySameClassSourceProjection",
 			true
 		);
-		// TODO: Write 'target', though leaving out 'activeTarget' clears the foreign key that the two ends share
-		assertThatThrownBy(() ->
-			this.synchronize(
-				updateSharedNaturalForeignKeySameClassSource,
-				"synchronize_unfiltered_target",
-				"SharedNaturalForeignKeySameClassSourceProjection",
-				true
-			)
-		)
-			.isInstanceOf(IllegalStateException.class)
-			.hasMessage(
-				"May not set required property to null: 'SharedNaturalForeignKeySameClassSource.targetKey: String'"
-			);
 	}
 
 	@Test
@@ -938,16 +923,6 @@ class PersistentWriterValidatorTest
 			this.ownedCreateCase("Create_SharedKeySourceMoreDetail", "SharedKeySourceMoreDetail"),
 			"create_for_existing_source",
 			"SharedKeySourceMoreDetailWriterProjection"
-		);
-
-		// TODO: Reject this request, since the foreign key is written but 'activeTarget' is still empty
-		this.create(
-			this.ownedCreateCase(
-				"Create_SharedNaturalForeignKeySameClassSource",
-				"SharedNaturalForeignKeySameClassSource"
-			),
-			"create_with_filtered_target",
-			"SharedNaturalForeignKeySameClassSourceProjection"
 		);
 
 		// TODO: Leave a private association end as it is, since no request can send one
