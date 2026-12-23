@@ -45,7 +45,9 @@ import cool.klass.reladomo.persistent.writer.IncomingCreateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.MutationContext;
 import cool.klass.reladomo.persistent.writer.PersistentCreator;
+import cool.klass.reladomo.persistent.writer.PersistentPatcher;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
+import cool.klass.reladomo.persistent.writer.PersistentSynchronizer;
 import cool.klass.serialization.jackson.response.KlassResponseMetadata;
 import cool.klass.serialization.jackson.response.reladomo.ReladomoContextJsonSerializer;
 import io.dropwizard.jackson.Jackson;
@@ -396,21 +398,15 @@ class PersistentWriterValidatorTest
 		this.validate(updateFinalReferenceKeySource, "validate_target_with_category_key");
 		this.validate(updateFinalReferenceKeySource, "validate_target_without_category");
 
-		Klass finalReferenceKeyTarget = this.domainModel.getClassByName("FinalReferenceKeyTarget");
-		ImmutableMap<DataTypeProperty, Object> finalReferenceKeyTargetKeys = Maps.immutable.with(
-			finalReferenceKeyTarget.getDataTypePropertyByName("sourceKey"),
-			"source 1",
-			finalReferenceKeyTarget.getDataTypePropertyByName("categoryKey"),
-			"category 1"
-		);
-		var updateFinalReferenceKeyTarget = new ValidationCase(
+		ValidationCase updateFinalReferenceKeyTarget = this.finalReferenceKeyTargetCase(
 			"Update_FinalReferenceKeyTarget",
-			finalReferenceKeyTarget,
-			OperationMode.REPLACE,
-			finalReferenceKeyTargetKeys,
-			this.reladomoDataStore.findByKey(finalReferenceKeyTarget, finalReferenceKeyTargetKeys)
+			OperationMode.REPLACE
 		);
 		this.validate(updateFinalReferenceKeyTarget, "validate_without_category");
+		// TODO: Report a changed reference that is final or part of the key
+		this.validate(updateFinalReferenceKeyTarget, "changed_category");
+		this.validate(updateFinalReferenceKeyTarget, "changed_source");
+		this.validate(updateFinalReferenceKeyTarget, "without_source");
 
 		// TODO: Skip a private association end that is missing, since no request can send one, and report one that is sent as an error
 		Klass privateReferenceSource = this.domainModel.getClassByName("PrivateReferenceSource");
@@ -494,6 +490,14 @@ class PersistentWriterValidatorTest
 			"Update_FinalReferenceKeySource"
 		);
 		this.validate(patchFinalReferenceKeySource, "validate_target_without_category");
+
+		ValidationCase patchFinalReferenceKeyTarget = this.finalReferenceKeyTargetCase(
+			"Patch_FinalReferenceKeyTarget",
+			OperationMode.PATCH
+		);
+		this.validate(patchFinalReferenceKeyTarget, "changed_category", "Update_FinalReferenceKeyTarget");
+		this.validate(patchFinalReferenceKeyTarget, "changed_source", "Update_FinalReferenceKeyTarget");
+		this.validate(patchFinalReferenceKeyTarget, "without_source", "Update_FinalReferenceKeyTarget");
 
 		ValidationCase patchOwnedNaturalOneToManySource = this.patchCase(
 			"Patch_OwnedNaturalOneToManySource",
@@ -772,6 +776,33 @@ class PersistentWriterValidatorTest
 			true
 		);
 
+		for (OperationMode mode : List.of(OperationMode.REPLACE, OperationMode.PATCH))
+		{
+			ValidationCase changedReference = this.finalReferenceKeyTargetCase("Update_FinalReferenceKeyTarget", mode);
+			assertThatThrownBy(() ->
+				this.synchronize(changedReference, "changed_category", "FinalReferenceKeySourceProjection", true)
+			)
+				.isInstanceOf(MithraBusinessException.class)
+				.hasRootCauseInstanceOf(AssertionError.class);
+			assertThatThrownBy(() ->
+				this.synchronize(changedReference, "changed_source", "FinalReferenceKeySourceProjection", true)
+			)
+				.isInstanceOf(MithraBusinessException.class)
+				.hasMessage("cannot change a readonly or primary key attribute which is already persisted in database");
+		}
+		assertThatThrownBy(() ->
+			this.synchronize(
+				this.finalReferenceKeyTargetCase("Update_FinalReferenceKeyTarget", OperationMode.REPLACE),
+				"without_source",
+				"FinalReferenceKeySourceProjection",
+				true
+			)
+		)
+			.isInstanceOf(IllegalStateException.class)
+			.hasMessage(
+				"May not set required property to null: 'FinalReferenceKeyTarget.sourceKey: String key private final'"
+			);
+
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
 		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true);
 
@@ -956,6 +987,20 @@ class PersistentWriterValidatorTest
 		return new ValidationCase(caseName, klass, operationMode, keys, persistentInstance);
 	}
 
+	@Nonnull
+	private ValidationCase finalReferenceKeyTargetCase(String caseName, OperationMode operationMode)
+	{
+		Klass klass = this.domainModel.getClassByName("FinalReferenceKeyTarget");
+		ImmutableMap<DataTypeProperty, Object> keys = Maps.immutable.with(
+			klass.getDataTypePropertyByName("sourceKey"),
+			"source 1",
+			klass.getDataTypePropertyByName("categoryKey"),
+			"category 1"
+		);
+		Object persistentInstance = this.reladomoDataStore.findByKey(klass, keys);
+		return new ValidationCase(caseName, klass, operationMode, keys, persistentInstance);
+	}
+
 	private void validate(ValidationCase validationCase, String testName)
 		throws JsonProcessingException
 	{
@@ -1004,11 +1049,14 @@ class PersistentWriterValidatorTest
 			Instant.parse("1999-12-31T23:59:59.999Z"),
 			validationCase.propertyDataFromUrl()
 		);
-		var persistentReplacer = new PersistentReplacer(mutationContext, this.reladomoDataStore);
+		PersistentSynchronizer persistentSynchronizer =
+			validationCase.mode() == OperationMode.PATCH ?
+				new PersistentPatcher(mutationContext, this.reladomoDataStore) :
+				new PersistentReplacer(mutationContext, this.reladomoDataStore);
 		Klass klass = validationCase.klass();
 		Object persistentInstance = validationCase.persistentInstance();
 		boolean mutationOccurred = this.reladomoDataStore.runInTransaction((transaction) ->
-			persistentReplacer.synchronize(klass, persistentInstance, incomingInstance)
+			persistentSynchronizer.synchronize(klass, persistentInstance, incomingInstance)
 		);
 		assertThat(mutationOccurred).as(prefix).isEqualTo(expectedMutationOccurred);
 
