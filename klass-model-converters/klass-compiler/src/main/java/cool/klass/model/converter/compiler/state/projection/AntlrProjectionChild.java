@@ -21,8 +21,12 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public interface AntlrProjectionChild
 	extends AntlrProjectionElement
@@ -54,9 +58,14 @@ public interface AntlrProjectionChild
 		compilerAnnotationHolder.add("ERR_PRJ_QNF", message, this, classifierReferenceContext);
 	}
 
+	default ImmutableList<AntlrParameterizedProperty> getParameterizedProperties()
+	{
+		return this.getDeclaringClassifier().getParameterizedPropertiesByName(this.getName());
+	}
+
 	default boolean isParameterizedProperty()
 	{
-		return this.getDeclaringClassifier().hasParameterizedProperty(this.getName());
+		return this.getParameterizedProperties().notEmpty();
 	}
 
 	default void reportParameterizedProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -65,7 +74,35 @@ public interface AntlrProjectionChild
 			"Projection includes parameterized property '%s'. Projections with parameterized properties are not supported yet.",
 			this.getName()
 		);
-		compilerAnnotationHolder.add("ERR_PRJ_PPR", message, this, this.getNameContext());
+		compilerAnnotationHolder.add(
+			"ERR_PRJ_PPR",
+			message,
+			Lists.immutable.with(this),
+			this.getParameterizedProperties()
+		);
+	}
+
+	default void reportPrivateProperty(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrProperty property
+	)
+	{
+		if (!property.isPrivate())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Projection includes private property '%s.%s'.",
+			property.getOwningClassifier().getName(),
+			this.getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_PRJ_PRV",
+			message,
+			Lists.immutable.with(this),
+			property.getQualifiedNameElements().newWithAll(property.getModifiersByName("private"))
+		);
 	}
 
 	default void reportRedundantClassifierQualifier(

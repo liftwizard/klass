@@ -25,6 +25,7 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -34,6 +35,7 @@ import cool.klass.model.meta.domain.projection.ProjectionProjectionReferenceImpl
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
+import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrProjectionProjectionReference
 	extends AntlrIdentifierElement
@@ -195,7 +197,15 @@ public class AntlrProjectionProjectionReference
 						dataTypeProperty.getTypeName()
 					);
 
-				compilerAnnotationHolder.add("ERR_PPR_TYP", message, this);
+				compilerAnnotationHolder.add(
+					"ERR_PPR_TYP",
+					message,
+					Lists.immutable.with(this),
+					dataTypeProperty
+						.getQualifiedNameElements()
+						.newWith(dataTypeProperty.getDataTypeReference())
+						.newWithAll(Lists.immutable.with(this.referencedProjection).reject(IAntlrElement::isNotFound))
+				);
 			}
 		}
 		else if (this.referencedProjection.isNotFound())
@@ -209,7 +219,7 @@ public class AntlrProjectionProjectionReference
 		else
 		{
 			this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
-			this.reportPrivateProperty(compilerAnnotationHolder);
+			this.reportPrivateProperty(compilerAnnotationHolder, this.referenceProperty);
 			this.reportTypeMismatch(compilerAnnotationHolder);
 			this.reportForwardReference(compilerAnnotationHolder);
 		}
@@ -224,19 +234,6 @@ public class AntlrProjectionProjectionReference
 			this.getElementContext().classifierReference(),
 			parentResolvedProperty == this.referenceProperty
 		);
-	}
-
-	private void reportPrivateProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (this.referenceProperty.isPrivate())
-		{
-			String message = String.format(
-				"Projection includes private property '%s.%s'.",
-				this.referenceProperty.getOwningClassifier().getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add("ERR_PRJ_PRV", message, this);
-		}
 	}
 
 	private void reportTypeMismatch(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -256,7 +253,16 @@ public class AntlrProjectionProjectionReference
 			this.referencedProjection.getName(),
 			this.referencedProjection.getClassifier().getName()
 		);
-		compilerAnnotationHolder.add("ERR_PRR_KLS", message, this);
+		compilerAnnotationHolder.add(
+			"ERR_PRR_KLS",
+			message,
+			Lists.immutable.with(this),
+			Lists.immutable.with(
+				this.referenceProperty,
+				this.referenceProperty.getTypeReference(),
+				this.referencedProjection
+			)
+		);
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)

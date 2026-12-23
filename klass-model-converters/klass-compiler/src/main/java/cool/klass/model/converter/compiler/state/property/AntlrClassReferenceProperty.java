@@ -60,7 +60,7 @@ public abstract class AntlrClassReferenceProperty
 	}
 
 	@Override
-	protected AntlrClassReference getTypeReference()
+	public AntlrClassReference getTypeReference()
 	{
 		return this.classReference;
 	}

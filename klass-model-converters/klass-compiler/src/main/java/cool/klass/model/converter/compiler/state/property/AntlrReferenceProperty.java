@@ -88,7 +88,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 
 		@Override
-		protected AbstractAntlrClassifierReference<?, ?, ?> getTypeReference()
+		public AbstractAntlrClassifierReference<?, ?, ?> getTypeReference()
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".getTypeReference() not implemented yet"
@@ -178,7 +178,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 
 		@Override
-		protected AbstractAntlrClassifierReference<?, ?, ?> getTypeReference()
+		public AbstractAntlrClassifierReference<?, ?, ?> getTypeReference()
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".getTypeReference() not implemented yet"
@@ -399,7 +399,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 
 	// </editor-fold>
 
-	protected abstract AbstractAntlrClassifierReference<?, ?, ?> getTypeReference();
+	public abstract AbstractAntlrClassifierReference<?, ?, ?> getTypeReference();
 
 	/**
 	 * {@return how this kind of property is named in compiler errors, such as "association end"}

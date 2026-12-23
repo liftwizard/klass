@@ -145,7 +145,7 @@ public class AntlrAssociationEndSignature
 	}
 
 	@Override
-	protected AntlrClassifierReference getTypeReference()
+	public AntlrClassifierReference getTypeReference()
 	{
 		return this.classifierReference;
 	}

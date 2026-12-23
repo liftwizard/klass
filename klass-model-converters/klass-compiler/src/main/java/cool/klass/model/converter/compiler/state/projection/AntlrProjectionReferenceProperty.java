@@ -35,6 +35,7 @@ import cool.klass.model.meta.domain.projection.ProjectionReferencePropertyImpl.P
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrProjectionReferenceProperty
@@ -214,7 +215,12 @@ public class AntlrProjectionReferenceProperty
 						this.getName(),
 						dataTypeProperty.getTypeName()
 					);
-				compilerAnnotationHolder.add("ERR_PRP_TYP", message, this);
+				compilerAnnotationHolder.add(
+					"ERR_PRP_TYP",
+					message,
+					Lists.immutable.with(this),
+					dataTypeProperty.getQualifiedNameElements().newWith(dataTypeProperty.getDataTypeReference())
+				);
 			}
 
 			return;
@@ -226,7 +232,7 @@ public class AntlrProjectionReferenceProperty
 		}
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
-		this.reportPrivateProperty(compilerAnnotationHolder);
+		this.reportPrivateProperty(compilerAnnotationHolder, this.referenceProperty);
 		this.reportForwardReference(compilerAnnotationHolder);
 
 		for (AntlrProjectionChild child : this.children)
@@ -244,19 +250,6 @@ public class AntlrProjectionReferenceProperty
 			this.getElementContext().classifierReference(),
 			parentResolvedProperty == this.referenceProperty
 		);
-	}
-
-	private void reportPrivateProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (this.referenceProperty.isPrivate())
-		{
-			String message = String.format(
-				"Projection includes private property '%s.%s'.",
-				this.referenceProperty.getOwningClassifier().getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add("ERR_PRJ_PRV", message, this);
-		}
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
