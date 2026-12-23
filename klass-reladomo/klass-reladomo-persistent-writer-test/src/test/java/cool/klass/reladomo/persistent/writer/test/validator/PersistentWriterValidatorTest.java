@@ -130,7 +130,9 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.OwnedSyntheticOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.SharedKeySource.csv",
 		"test-data/cool.klass.xample.coverage.SharedKeySourceDetail.csv",
-		"test-data/cool.klass.xample.coverage.SharedKeySourceMoreDetail.csv"
+		"test-data/cool.klass.xample.coverage.SharedKeySourceMoreDetail.csv",
+		"test-data/cool.klass.xample.coverage.SharedNaturalForeignKeyTarget.csv",
+		"test-data/cool.klass.xample.coverage.SharedNaturalForeignKeySameClassSource.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -683,6 +685,42 @@ class PersistentWriterValidatorTest
 			"validate_target_without_id",
 			"Update_UnownedSyntheticOneToOneSource"
 		);
+
+		Klass sharedNaturalForeignKeySameClassSource = this.domainModel.getClassByName(
+			"SharedNaturalForeignKeySameClassSource"
+		);
+		var createSharedNaturalForeignKeySameClassSource = new ValidationCase(
+			"Create_SharedNaturalForeignKeySameClassSource",
+			sharedNaturalForeignKeySameClassSource,
+			OperationMode.CREATE,
+			Maps.immutable.with(sharedNaturalForeignKeySameClassSource.getDataTypePropertyByName("key"), "new source"),
+			null
+		);
+		// TODO: Report that 'activeTarget' cannot be written, since its relationship has criteria beyond matching keys
+		this.validate(
+			createSharedNaturalForeignKeySameClassSource,
+			"validate_filtered_target",
+			"Update_SharedNaturalForeignKeySameClassSource"
+		);
+		this.validate(
+			this.updateCase(
+				"Update_SharedNaturalForeignKeySameClassSource",
+				"SharedNaturalForeignKeySameClassSource",
+				"key",
+				"source 1"
+			),
+			"validate_filtered_target"
+		);
+		this.validate(
+			this.patchCase(
+				"Patch_SharedNaturalForeignKeySameClassSource",
+				"SharedNaturalForeignKeySameClassSource",
+				"key",
+				"source 1"
+			),
+			"validate_filtered_target",
+			"Update_SharedNaturalForeignKeySameClassSource"
+		);
 	}
 
 	@Test
@@ -826,6 +864,33 @@ class PersistentWriterValidatorTest
 			.hasRootCauseMessage(
 				"Expected value for required unowned association end 'PrivateReferenceSource.target: PrivateReferenceTarget[1..1]' but value was missing. cool.klass.deserializer.json.RequiredPropertiesValidator must run first, and its errors must stop the request."
 			);
+
+		ValidationCase updateSharedNaturalForeignKeySameClassSource = this.updateCase(
+			"Update_SharedNaturalForeignKeySameClassSource",
+			"SharedNaturalForeignKeySameClassSource",
+			"key",
+			"source 1"
+		);
+		// TODO: Reject this request, since the foreign key is written but 'activeTarget' is still empty
+		this.synchronize(
+			updateSharedNaturalForeignKeySameClassSource,
+			"synchronize_filtered_target",
+			"SharedNaturalForeignKeySameClassSourceProjection",
+			true
+		);
+		// TODO: Write 'target', though leaving out 'activeTarget' clears the foreign key that the two ends share
+		assertThatThrownBy(() ->
+			this.synchronize(
+				updateSharedNaturalForeignKeySameClassSource,
+				"synchronize_unfiltered_target",
+				"SharedNaturalForeignKeySameClassSourceProjection",
+				true
+			)
+		)
+			.isInstanceOf(IllegalStateException.class)
+			.hasMessage(
+				"May not set required property to null: 'SharedNaturalForeignKeySameClassSource.targetKey: String'"
+			);
 	}
 
 	@Test
@@ -873,6 +938,16 @@ class PersistentWriterValidatorTest
 			this.ownedCreateCase("Create_SharedKeySourceMoreDetail", "SharedKeySourceMoreDetail"),
 			"create_for_existing_source",
 			"SharedKeySourceMoreDetailWriterProjection"
+		);
+
+		// TODO: Reject this request, since the foreign key is written but 'activeTarget' is still empty
+		this.create(
+			this.ownedCreateCase(
+				"Create_SharedNaturalForeignKeySameClassSource",
+				"SharedNaturalForeignKeySameClassSource"
+			),
+			"create_with_filtered_target",
+			"SharedNaturalForeignKeySameClassSourceProjection"
 		);
 
 		// TODO: Leave a private association end as it is, since no request can send one
