@@ -261,22 +261,6 @@ public abstract class AntlrProperty
 		this.reportAuditErrors(compilerAnnotationHolder, this.modifiers, this);
 	}
 
-	public void reportDuplicatePropertyWithModifiers(
-		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		ImmutableList<String> modifierStrings
-	)
-	{
-		ImmutableList<AntlrModifier> modifiers = modifierStrings.flatCollect(this::getModifiersByName);
-
-		String message = String.format(
-			"Multiple properties on '%s' with modifiers %s.",
-			this.getOwningClassifier().getName(),
-			modifierStrings
-		);
-
-		compilerAnnotationHolder.add("ERR_PRP_MOD", message, this, modifiers.collect(AntlrElement::getElementContext));
-	}
-
 	public void reportUnreferencedPrivateProperty(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		boolean isAudit = this.isCreatedBy() || this.isLastUpdatedBy();

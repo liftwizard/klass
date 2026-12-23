@@ -8,6 +8,8 @@ At (MultiplePropertiesWithModifiersErrorTest.klass:12:22)
 [39m10║ [36m{
 [39m12║     [39mnumber1[36m: [35mInteger [32mversion[36m;
 [39m  ║ [31m                     ^^^^^^^
+[39m13║     [39mnumber2[36m: [35mInteger [32mversion[36m;
+[39m  ║ [31m                     ^^^^^^^
 [39m14║ [36m}
 [m
 [36mLocation:  [mMultiplePropertiesWithModifiersErrorTest.klass:12:22[m

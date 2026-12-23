@@ -730,10 +730,14 @@ public abstract class AntlrClassifier
 			return;
 		}
 
-		for (AntlrProperty property : duplicatePropertyWithModifiers)
-		{
-			property.reportDuplicatePropertyWithModifiers(compilerAnnotationHolder, modifiers);
-		}
+		String message = String.format("Multiple properties on '%s' with modifiers %s.", this.getName(), modifiers);
+		compilerAnnotationHolder.add(
+			"ERR_PRP_MOD",
+			message,
+			duplicatePropertyWithModifiers.flatCollect((property) ->
+				modifiers.flatCollect(property::getModifiersByName)
+			)
+		);
 	}
 
 	private void reportIdAndKeyProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
