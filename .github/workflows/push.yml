@@ -47,6 +47,11 @@ jobs:
         if: steps.maven-cache.outputs.cache-hit != 'true'
         run: just mvn --target "clean verify artifact:check-buildplan" --profiles "--activate-profiles errorprone,spotbugs-maven-plugin,jacoco-maven-plugin" -- -DskipTests
 
+      # Loads the Jacoco command line jar that the coverage job uses to merge its reports.
+      - name: Warm up the coverage report
+        if: steps.maven-cache.outputs.cache-hit != 'true'
+        run: just coverage-report
+
       # Loads the plugins of the deploy-github-pages job in docs.yml.
       - name: Warm up the plugins of the docs job
         if: steps.maven-cache.outputs.cache-hit != 'true'
