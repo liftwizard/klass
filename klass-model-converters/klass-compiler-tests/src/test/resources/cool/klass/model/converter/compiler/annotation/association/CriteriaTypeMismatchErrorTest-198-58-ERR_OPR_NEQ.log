@@ -7,7 +7,6 @@ At (CriteriaTypeMismatchErrorTest.klass:198:59)
 [39m193║ [35massociation [39mInequalityMismatchOwnerHasInequalityMismatches
 [39m194║ [36m{
 [39m195║     [39mowner[36m: [39mInequalityMismatchOwner[36m[[34m0[36m..[34m1[36m][36m;
-[39m   ║ [31m           [38;5;8m-----------------------[31m
 [39m196║     [39minequalityMismatches[36m: [39mInequalityMismatch[36m[[34m0[36m..[34m*[36m][36m;
 [39m198║     [35mrelationship [32mthis[36m.[39mid [35m== [39mInequalityMismatch[36m.[39mownerId [35m&& [39mInequalityMismatch[36m.[39mname [35m> [34m5
 [39m   ║ [31m                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^

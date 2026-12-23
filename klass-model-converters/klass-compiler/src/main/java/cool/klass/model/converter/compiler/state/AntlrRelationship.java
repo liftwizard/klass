@@ -26,7 +26,10 @@ import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
+import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
+import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.tree.Trees;
 
 public class AntlrRelationship
 	extends AntlrElement
@@ -67,6 +70,15 @@ public class AntlrRelationship
 	public AntlrCriteria getCriteria()
 	{
 		return this.criteria;
+	}
+
+	public boolean isThisReferencedIn(@Nonnull ParserRuleContext context)
+	{
+		return Trees.findAllRuleNodes(this.elementContext, KlassParser.RULE_thisMemberReferencePath)
+			.stream()
+			.anyMatch(
+				(path) -> path == context || Trees.isAncestorOf(path, context) || Trees.isAncestorOf(context, path)
+			);
 	}
 
 	@Nonnull
