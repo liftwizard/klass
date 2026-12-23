@@ -191,7 +191,8 @@ dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'v
       | inOperator | stringOperator
       ) {notifyErrorListeners(_input.LT(-1), "Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText(), null);};
 // content stored outside the database under the digest held in another property of the same class
-objectStorageModifier: objectStorageKeyword '(' thisMemberReferencePath ',' digestAlgorithm ')';
+objectStorageModifier: objectStorageKeyword '(' thisMemberReferencePath ',' digestAlgorithm ')'
+    | objectStorageKeyword ('(' digestAlgorithm? ')')? {notifyErrorListeners($start, "objectStorage needs its digest property and algorithm in parentheses, for example objectStorage(this.digest, \"algorithm\").", null);};
 objectStorageKeyword: 'objectStorage';
 digestAlgorithm: StringLiteral;
 associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'final' | 'private'
