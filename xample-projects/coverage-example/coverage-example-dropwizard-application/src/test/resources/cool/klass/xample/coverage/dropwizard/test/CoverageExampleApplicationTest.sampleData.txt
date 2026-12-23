@@ -5,6 +5,13 @@ key                                  , inheritedRequiredString                  
 "AbstractInheritedProperties key 3 ☝", "AbstractInheritedProperties inheritedRequiredString 3 ☝", "AbstractInheritedProperties inheritedOptionalString 3 ☝"
 "AbstractInheritedProperties key 4 ✌", "AbstractInheritedProperties inheritedRequiredString 4 ✌", null
 
+class cool.klass.xample.coverage.AbstractPolymorphicChild
+key                               , ownerKey                  , value
+"AbstractPolymorphicChild key 1 ☝", "PolymorphicOwner key 1 ☝", "AbstractPolymorphicChild value 1 ☝"
+"AbstractPolymorphicChild key 2 ✌", "PolymorphicOwner key 2 ✌", "AbstractPolymorphicChild value 2 ✌"
+"AbstractPolymorphicChild key 3 ☝", "PolymorphicOwner key 1 ☝", "AbstractPolymorphicChild value 3 ☝"
+"AbstractPolymorphicChild key 4 ✌", "PolymorphicOwner key 2 ✌", "AbstractPolymorphicChild value 4 ✌"
+
 class cool.klass.xample.coverage.AbstractSuperclassAssociationSource
 key                                          , targetKey                            , value
 "AbstractSuperclassAssociationSource key 1 ☝", "SuperclassAssociationTarget key 1 ☝", "AbstractSuperclassAssociationSource value 1 ☝"
@@ -179,6 +186,21 @@ class cool.klass.xample.coverage.OwnedSyntheticSelfOneToOneNode
 id, sourceId, value
  1,     null, "OwnedSyntheticSelfOneToOneNode value 1 ☝"
  2,        1, "OwnedSyntheticSelfOneToOneNode value 2 ✌"
+
+class cool.klass.xample.coverage.PolymorphicFirstChild
+key                               , firstValue
+"AbstractPolymorphicChild key 1 ☝", "PolymorphicFirstChild firstValue 1 ☝"
+"AbstractPolymorphicChild key 2 ✌", "PolymorphicFirstChild firstValue 2 ✌"
+
+class cool.klass.xample.coverage.PolymorphicOwner
+key                       , value
+"PolymorphicOwner key 1 ☝", "PolymorphicOwner value 1 ☝"
+"PolymorphicOwner key 2 ✌", "PolymorphicOwner value 2 ✌"
+
+class cool.klass.xample.coverage.PolymorphicSecondChild
+key                               , secondValue
+"AbstractPolymorphicChild key 3 ☝", "PolymorphicSecondChild secondValue 1 ☝"
+"AbstractPolymorphicChild key 4 ✌", "PolymorphicSecondChild secondValue 2 ✌"
 
 class cool.klass.xample.coverage.PrivateReferenceSource
 key                             , targetKey                       , value
