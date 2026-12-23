@@ -1,6 +1,0 @@
-package dummy
-
-projection ParentProjection on Parent
-{
-    ambiguousAssociationEnd: "Children",
-}

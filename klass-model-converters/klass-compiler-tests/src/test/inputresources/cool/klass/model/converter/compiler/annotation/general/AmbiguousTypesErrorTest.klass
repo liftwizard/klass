@@ -211,3 +211,16 @@ service AmbiguousClassResource on AmbiguousClass
             projection  : EmptyProjection;
         }
 }
+
+projection ProjectionWithGoodClass3 on GoodClass
+{
+    ambiguousDataProperty: {
+        irrelevantProperty: "Header",
+    },
+    ambiguousAssociationEnd: "Header",
+}
+
+projection ProjectionWithGoodClass4 on GoodClass
+{
+    ambiguousDataProperty: ProjectionWithGoodClass2,
+}

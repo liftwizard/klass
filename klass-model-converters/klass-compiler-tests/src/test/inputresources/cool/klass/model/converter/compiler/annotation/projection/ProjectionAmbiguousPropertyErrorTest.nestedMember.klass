@@ -1,9 +1,0 @@
-package dummy
-
-projection ParentProjection on Parent
-{
-    ambiguousDataTypeProperty:
-    {
-        key: "Child key",
-    },
-}
