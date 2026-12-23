@@ -1,0 +1,11 @@
+{
+	value: "source value 1",
+	target:
+	{
+		key: "inactive target",
+	},
+	activeTarget:
+	{
+		key: "inactive target",
+	},
+}

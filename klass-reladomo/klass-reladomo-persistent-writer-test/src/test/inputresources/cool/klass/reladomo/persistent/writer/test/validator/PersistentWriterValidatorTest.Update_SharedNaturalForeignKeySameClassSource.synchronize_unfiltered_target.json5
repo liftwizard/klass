@@ -1,0 +1,7 @@
+{
+	value: "source value 1",
+	target:
+	{
+		key: "inactive target",
+	},
+}

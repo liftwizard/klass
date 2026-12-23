@@ -1,0 +1,12 @@
+{
+	"key": "new source",
+	"targetKey": "inactive target",
+	"value": "new source value",
+	"target":
+	{
+		"key": "inactive target",
+		"status": "inactive",
+		"value": "target value 2"
+	},
+	"activeTarget": null
+}
