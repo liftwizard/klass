@@ -162,8 +162,12 @@ primitiveType: 'Boolean' | 'Integer' | 'Long' | 'Double' | 'Float' | 'String' | 
 // modifiers
 classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized Classifier modifier: " + _input.LT(-1).getText(), null);};
-dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | 'final' | 'private'
+dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | objectStorageModifier | 'final' | 'private'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized DataTypeProperty modifier: " + _input.LT(-1).getText(), null);};
+// content stored outside the database under the digest held in another property of the same class
+objectStorageModifier: objectStorageKeyword '(' thisMemberReferencePath ',' digestAlgorithm ')';
+objectStorageKeyword: 'objectStorage';
+digestAlgorithm: StringLiteral;
 associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'final' | 'private'
     | identifier {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
@@ -239,7 +243,7 @@ keywordValidAsIdentifier
     // classifierModifier
     | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
     // dataTypePropertyModifier
-    | 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | 'final' | 'private'
+    | 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | 'objectStorage' | 'final' | 'private'
     // associationEndModifier
     | 'owned'
     | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'

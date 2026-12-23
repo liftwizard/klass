@@ -1,0 +1,46 @@
+package cool.klass.model.converter.compiler.annotation.property
+
+// Valid
+
+class KeyDigest
+{
+    digest : String key minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256") final;
+}
+
+// A digest that isn't a key needs no final
+class NonKeyDigest
+{
+    id     : Long id;
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class OptionalDigestOptionalContent
+{
+    id     : Long id;
+    digest : String? minLength(64) maxLength(64);
+    content: String? objectStorage(this.digest, "sha256");
+}
+
+class AbstractDigested
+    abstract
+{
+    digest: String key minLength(64) maxLength(64);
+}
+
+class InheritedDigest
+    extends AbstractDigested
+{
+    content: String objectStorage(this.digest, "sha256") final;
+}
+
+// Invalid
+
+// A second objectStorage(...) on one property is a duplicate modifier
+class DuplicateObjectStorage
+{
+    id     : Long id;
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256") objectStorage(this.digest, "sha256");
+}
