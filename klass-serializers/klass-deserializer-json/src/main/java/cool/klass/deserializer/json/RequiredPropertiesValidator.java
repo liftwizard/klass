@@ -506,6 +506,8 @@ public class RequiredPropertiesValidator
 
 	protected void handleAssociationEnd(AssociationEnd associationEnd)
 	{
+		this.handleFilteredAssociationEnd(associationEnd);
+
 		if (this.isBackward(associationEnd))
 		{
 			this.handleIfPresent(associationEnd, "opposite");
@@ -526,6 +528,30 @@ public class RequiredPropertiesValidator
 		{
 			this.handleAssociationEndOutsideComposite(associationEnd);
 		}
+	}
+
+	private void handleFilteredAssociationEnd(@Nonnull AssociationEnd associationEnd)
+	{
+		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION || this.isBackward(associationEnd))
+		{
+			return;
+		}
+
+		JsonNode jsonNode = this.objectNode.path(associationEnd.getName());
+		if (jsonNode.isMissingNode() || jsonNode.isNull())
+		{
+			return;
+		}
+
+		associationEnd.getUnfilteredEndWithSameForeignKey().ifPresent((unfilteredEnd) ->
+		{
+			String error = String.format(
+				"Didn't expect to receive value for association end '%s' because its relationship has criteria beyond matching keys. Set association end '%s' instead, which has the same foreign key.",
+				associationEnd,
+				unfilteredEnd.getName()
+			);
+			this.addError(error);
+		});
 	}
 
 	public void handleToOne(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)
