@@ -1,12 +1,12 @@
 ════════════════════════════════════════ [35mERR_SYNTAX[m ════════════════════════════════════════
-[31mError: no viable alternative at input 'name: String maxLength(64 comment'[m
+[31mError: missing ')' at 'comment'[m
 
 At (ValidationMissingClosingParenthesisNoModifier.klass:6:31)
 
 [39m1║ [35mpackage [39mtest
 [39m3║ [35mclass [39mExample
 [39m4║ [36m{
-[39m6║     [39mname[36m: [39mString [39mmaxLength[36m([34m64 [39mcomment[36m;
+[39m6║     [39mname[36m: [35mString [32mmaxLength[36m([34m64 [39mcomment[36m;
 [39m ║ [31m                              ^^^^^^^
 [39m7║ [36m}
 [m
