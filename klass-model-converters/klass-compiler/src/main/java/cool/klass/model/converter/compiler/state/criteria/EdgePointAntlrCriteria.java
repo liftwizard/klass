@@ -25,6 +25,8 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.criteria.EdgePointCriteriaImpl.EdgePointCriteriaBuilder;
@@ -34,6 +36,7 @@ import org.eclipse.collections.api.map.OrderedMap;
 
 public class EdgePointAntlrCriteria
 	extends AntlrCriteria
+	implements AntlrExpressionValueOwner
 {
 	@Nullable
 	private AntlrMemberReferencePath memberExpressionValue;
@@ -61,13 +64,14 @@ public class EdgePointAntlrCriteria
 		return Objects.requireNonNull(this.memberExpressionValue);
 	}
 
-	public void setMemberExpressionValue(@Nullable AntlrMemberReferencePath memberExpressionValue)
+	@Override
+	public void enterExpressionValue(@Nonnull AntlrExpressionValue expressionValue)
 	{
 		if (this.memberExpressionValue != null)
 		{
 			throw new IllegalStateException();
 		}
-		this.memberExpressionValue = Objects.requireNonNull(memberExpressionValue);
+		this.memberExpressionValue = (AntlrMemberReferencePath) Objects.requireNonNull(expressionValue);
 	}
 
 	@Nonnull

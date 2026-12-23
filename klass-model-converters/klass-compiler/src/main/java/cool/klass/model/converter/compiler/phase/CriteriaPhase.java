@@ -21,9 +21,9 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
-import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
@@ -47,6 +47,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrParameterReference;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
@@ -76,7 +77,6 @@ import cool.klass.model.meta.grammar.KlassParser.InOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.InequalityOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.IntegerLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
-import cool.klass.model.meta.grammar.KlassParser.LiteralListElementContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
@@ -86,7 +86,6 @@ import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.StringOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.MutableList;
@@ -226,7 +225,7 @@ public class CriteriaPhase
 			return;
 		}
 		var literalListValue = new AntlrLiteralListValue(ctx, this.getOwner());
-		this.enterExpressionValue(ctx, literalListValue);
+		this.enterExpressionValue(literalListValue);
 		this.expressionValueOwners.push(literalListValue);
 	}
 
@@ -244,14 +243,14 @@ public class CriteriaPhase
 	public void enterIntegerLiteral(@Nonnull IntegerLiteralContext ctx)
 	{
 		super.enterIntegerLiteral(ctx);
-		this.enterLiteralValue(ctx, (owner) -> new AntlrIntegerLiteralValue(ctx, Long.parseLong(ctx.getText()), owner));
+		this.enterLiteralValue((owner) -> new AntlrIntegerLiteralValue(ctx, Long.parseLong(ctx.getText()), owner));
 	}
 
 	@Override
 	public void enterFloatingPointLiteral(@Nonnull FloatingPointLiteralContext ctx)
 	{
 		super.enterFloatingPointLiteral(ctx);
-		this.enterLiteralValue(ctx, (owner) ->
+		this.enterLiteralValue((owner) ->
 			new AntlrFloatingPointLiteralValue(ctx, Double.parseDouble(ctx.getText()), owner)
 		);
 	}
@@ -260,7 +259,7 @@ public class CriteriaPhase
 	public void enterBooleanLiteral(@Nonnull BooleanLiteralContext ctx)
 	{
 		super.enterBooleanLiteral(ctx);
-		this.enterLiteralValue(ctx, (owner) ->
+		this.enterLiteralValue((owner) ->
 			new AntlrBooleanLiteralValue(ctx, Boolean.parseBoolean(ctx.getText()), owner)
 		);
 	}
@@ -269,7 +268,7 @@ public class CriteriaPhase
 	public void enterCharacterLiteral(@Nonnull CharacterLiteralContext ctx)
 	{
 		super.enterCharacterLiteral(ctx);
-		this.enterLiteralValue(ctx, (owner) ->
+		this.enterLiteralValue((owner) ->
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".enterCharacterLiteral() not implemented yet"
@@ -282,7 +281,7 @@ public class CriteriaPhase
 	{
 		super.enterStringLiteral(ctx);
 		String quotedText = ctx.getText();
-		this.enterLiteralValue(ctx, (owner) ->
+		this.enterLiteralValue((owner) ->
 			new AntlrStringLiteralValue(ctx, quotedText.substring(1, quotedText.length() - 1), owner)
 		);
 	}
@@ -291,18 +290,14 @@ public class CriteriaPhase
 	public void enterNullLiteral(@Nonnull NullLiteralContext ctx)
 	{
 		super.enterNullLiteral(ctx);
-		this.enterLiteralValue(ctx, (owner) -> new AntlrNullLiteral(ctx, owner));
+		this.enterLiteralValue((owner) -> new AntlrNullLiteral(ctx, owner));
 	}
 
-	private void enterLiteralValue(
-		@Nonnull ParserRuleContext ctx,
-		@Nonnull Function<IAntlrElement, AbstractAntlrLiteralValue> literalValueFactory
-	)
+	private void enterLiteralValue(@Nonnull Function<IAntlrElement, AbstractAntlrLiteralValue> literalValueFactory)
 	{
 		if (this.isInExpressionValueOwner())
 		{
-			var literalContext = (ParserRuleContext) ctx.getParent();
-			this.enterExpressionValue(literalContext, literalValueFactory.apply(this.getOwner()));
+			this.enterExpressionValue(literalValueFactory.apply(this.getOwner()));
 		}
 	}
 
@@ -320,7 +315,6 @@ public class CriteriaPhase
 			throw new AssertionError(keyword);
 		}
 		this.enterExpressionValue(
-			ctx,
 			new AntlrUserLiteral(ctx, this.getOwner(), this.compilerState.getDomainModel().getUserClass())
 		);
 	}
@@ -335,24 +329,31 @@ public class CriteriaPhase
 			Optional.ofNullable(this.compilerState.getCompilerWalk().getService()).ifPresent((service) ->
 				service.addParameterReference(parameterReference)
 			);
-			this.enterExpressionValue(ctx, parameterReference);
+			this.enterExpressionValue(parameterReference);
 		}
+	}
+
+	@Override
+	public void enterOrderByMemberReferencePath(@Nonnull OrderByMemberReferencePathContext ctx)
+	{
+		super.enterOrderByMemberReferencePath(ctx);
+		this.expressionValueOwners.push(this.compilerState.getCompilerWalk().getOrderByMemberReferencePath());
+	}
+
+	@Override
+	public void exitOrderByMemberReferencePath(@Nonnull OrderByMemberReferencePathContext ctx)
+	{
+		this.expressionValueOwners.pop();
+		super.exitOrderByMemberReferencePath(ctx);
 	}
 
 	@Override
 	public void enterThisMemberReferencePath(@Nonnull ThisMemberReferencePathContext ctx)
 	{
 		super.enterThisMemberReferencePath(ctx);
-		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
-		if (!(ctx.getParent() instanceof OrderByMemberReferencePathContext))
+		if (this.isInExpressionValueOwner())
 		{
-			this.enterExpressionValue(ctx, this.newThisMemberReferencePath(ctx, this.getOwner()));
-		}
-		else if (compilerWalk.getOrderByMemberReferencePath() != null)
-		{
-			compilerWalk
-				.getOrderByMemberReferencePath()
-				.setThisMemberReferencePath(this.newThisMemberReferencePath(ctx, compilerWalk.getOrderBy()));
+			this.enterExpressionValue(this.newThisMemberReferencePath(ctx));
 		}
 	}
 
@@ -360,14 +361,11 @@ public class CriteriaPhase
 	public void enterTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
 		super.enterTypeMemberReferencePath(ctx);
-		this.enterExpressionValue(ctx, this.newTypeMemberReferencePath(ctx));
+		this.enterExpressionValue(this.newTypeMemberReferencePath(ctx));
 	}
 
 	@Nonnull
-	private AntlrThisMemberReferencePath newThisMemberReferencePath(
-		@Nonnull ThisMemberReferencePathContext ctx,
-		@Nonnull IAntlrElement expressionValueOwner
-	)
+	private AntlrThisMemberReferencePath newThisMemberReferencePath(@Nonnull ThisMemberReferencePathContext ctx)
 	{
 		var thisReference = (AntlrClass) this.compilerState.getCompilerWalk().getThisReference();
 		MutableList<AntlrAssociationEnd> associationEnds = Lists.mutable.empty();
@@ -384,7 +382,7 @@ public class CriteriaPhase
 			thisReference,
 			associationEnds.toImmutable(),
 			dataTypeProperty,
-			expressionValueOwner
+			this.getOwner()
 		);
 		CriteriaPhase.enterAssociationEndReferences(memberReferencePath, ctx.associationEndReference());
 		CriteriaPhase.enterDataTypePropertyReference(memberReferencePath, ctx.dataTypePropertyReference());
@@ -424,7 +422,7 @@ public class CriteriaPhase
 	{
 		String className = ctx.classReference().identifier().getText();
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
-		if (ctx.getParent() instanceof LiteralListElementContext || domainModel.isEnumerationLiteral(ctx))
+		if (this.getOwner() instanceof AntlrLiteralListValue || domainModel.isEnumerationLiteral(ctx))
 		{
 			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
 			return new AntlrEnumerationLiteralValue(
@@ -508,36 +506,17 @@ public class CriteriaPhase
 		}
 	}
 
-	private void enterExpressionValue(@Nonnull ParserRuleContext ctx, @Nonnull AntlrExpressionValue expressionValue)
+	private void enterExpressionValue(@Nonnull AntlrExpressionValue expressionValue)
 	{
-		IAntlrElement owner = this.getOwner();
-		if (owner instanceof OperatorAntlrCriteria operatorCriteria)
-		{
-			if (ctx.getParent() == operatorCriteria.getElementContext().source)
-			{
-				operatorCriteria.setSourceValue(expressionValue);
-			}
-			else
-			{
-				operatorCriteria.setTargetValue(expressionValue);
-			}
-		}
-		else if (owner instanceof EdgePointAntlrCriteria edgePointCriteria)
-		{
-			edgePointCriteria.setMemberExpressionValue((AntlrMemberReferencePath) expressionValue);
-		}
-		else
-		{
-			((AntlrLiteralListValue) owner).enterLiteral((AbstractAntlrLiteralValue) expressionValue);
-		}
+		((AntlrExpressionValueOwner) this.getOwner()).enterExpressionValue(expressionValue);
 	}
 
 	private boolean isInExpressionValueOwner()
 	{
-		return this.compilerState.getCompilerWalk().getCriteriaOwner() != null;
+		return this.getOwner() != null;
 	}
 
-	@Nonnull
+	@Nullable
 	private IAntlrElement getOwner()
 	{
 		return this.expressionValueOwners.isEmpty() ?

@@ -34,6 +34,7 @@ import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
@@ -51,6 +52,7 @@ import org.eclipse.collections.api.map.OrderedMap;
 
 public class OperatorAntlrCriteria
 	extends AntlrCriteria
+	implements AntlrExpressionValueOwner
 {
 	private AntlrOperator operator;
 
@@ -91,28 +93,27 @@ public class OperatorAntlrCriteria
 		return Objects.requireNonNull(this.sourceValue);
 	}
 
-	public void setSourceValue(@Nonnull AntlrExpressionValue sourceValue)
+	@Override
+	public void enterExpressionValue(@Nonnull AntlrExpressionValue expressionValue)
 	{
-		if (this.sourceValue != null)
+		if (this.sourceValue == null)
 		{
-			throw new IllegalArgumentException(this.sourceValue.toString());
+			this.sourceValue = Objects.requireNonNull(expressionValue);
 		}
-		this.sourceValue = Objects.requireNonNull(sourceValue);
+		else if (this.targetValue == null)
+		{
+			this.targetValue = Objects.requireNonNull(expressionValue);
+		}
+		else
+		{
+			throw new IllegalStateException(this.targetValue.toString());
+		}
 	}
 
 	@Nullable
 	public AntlrExpressionValue getTargetValue()
 	{
 		return Objects.requireNonNull(this.targetValue);
-	}
-
-	public void setTargetValue(@Nonnull AntlrExpressionValue targetValue)
-	{
-		if (this.targetValue != null)
-		{
-			throw new IllegalArgumentException(this.targetValue.toString());
-		}
-		this.targetValue = Objects.requireNonNull(targetValue);
 	}
 
 	@Nonnull
