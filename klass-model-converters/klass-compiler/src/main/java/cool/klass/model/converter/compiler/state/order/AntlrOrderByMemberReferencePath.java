@@ -27,6 +27,8 @@ import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.order.OrderByMemberReferencePathImpl.OrderByMemberReferencePathBuilder;
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
@@ -36,6 +38,7 @@ import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrOrderByMemberReferencePath
 	extends AntlrElement
+	implements AntlrExpressionValueOwner
 {
 	@Nonnull
 	private final AntlrOrderBy orderBy;
@@ -64,9 +67,7 @@ public class AntlrOrderByMemberReferencePath
 	@Override
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".getSurroundingContext() not implemented yet"
-		);
+		return Optional.of(this.orderBy);
 	}
 
 	public int getOrdinal()
@@ -91,13 +92,14 @@ public class AntlrOrderByMemberReferencePath
 		return this.thisMemberReferencePath;
 	}
 
-	public void setThisMemberReferencePath(@Nonnull AntlrThisMemberReferencePath thisMemberReferencePath)
+	@Override
+	public void enterExpressionValue(@Nonnull AntlrExpressionValue expressionValue)
 	{
 		if (this.thisMemberReferencePath != null)
 		{
 			throw new IllegalStateException();
 		}
-		this.thisMemberReferencePath = Objects.requireNonNull(thisMemberReferencePath);
+		this.thisMemberReferencePath = (AntlrThisMemberReferencePath) Objects.requireNonNull(expressionValue);
 	}
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

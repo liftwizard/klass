@@ -24,6 +24,8 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.operator.AntlrOperator;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
+import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
 import cool.klass.model.meta.domain.value.literal.AbstractLiteralValue.AbstractLiteralValueBuilder;
 import cool.klass.model.meta.domain.value.literal.LiteralListValueImpl.LiteralListValueBuilder;
@@ -35,6 +37,7 @@ import org.eclipse.collections.api.list.MutableList;
 
 public class AntlrLiteralListValue
 	extends AbstractAntlrLiteralValue
+	implements AntlrExpressionValueOwner
 {
 	private final MutableList<AbstractAntlrLiteralValue> literals = Lists.mutable.empty();
 	private LiteralListValueBuilder elementBuilder;
@@ -47,9 +50,10 @@ public class AntlrLiteralListValue
 		super(elementContext, expressionValueOwner);
 	}
 
-	public void enterLiteral(@Nonnull AbstractAntlrLiteralValue literal)
+	@Override
+	public void enterExpressionValue(@Nonnull AntlrExpressionValue expressionValue)
 	{
-		this.literals.add(Objects.requireNonNull(literal));
+		this.literals.add((AbstractAntlrLiteralValue) Objects.requireNonNull(expressionValue));
 	}
 
 	@Nonnull
