@@ -676,8 +676,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		// TODO: Reading a subclass through a projection on its superclass fails with a ClassCastException, because the subclass's Reladomo object is serialized as an object of the projection's class.
-		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.BAD_REQUEST, 2, () ->
+		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, 5, () ->
 			client
 				.target("http://localhost:{port}/api/inheritedPropertiesSecondSubclass")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
