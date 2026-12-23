@@ -1,0 +1,6 @@
+package dummy
+
+projection ParentProjection on Parent
+{
+    ambiguousDataTypeProperty: ChildProjection,
+}

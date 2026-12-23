@@ -1,0 +1,36 @@
+package dummy
+
+class Parent
+{
+    key: Long key;
+    ambiguousDataTypeProperty: String;
+    ambiguousDataTypeProperty: String;
+}
+
+class Child
+{
+    key: Long key;
+    parentKey: Long;
+    otherParentKey: Long;
+}
+
+association ParentHasChildren
+{
+    parent: Parent[1..1];
+    ambiguousAssociationEnd: Child[0..*];
+
+    relationship this.key == Child.parentKey
+}
+
+association OtherParentHasChildren
+{
+    otherParent: Parent[1..1];
+    ambiguousAssociationEnd: Child[0..*];
+
+    relationship this.key == Child.otherParentKey
+}
+
+projection ChildProjection on Child
+{
+    key: "Child key",
+}
