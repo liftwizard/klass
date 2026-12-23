@@ -287,3 +287,25 @@ service PostResource on Post
             projection  : PostProjection;
         }
 }
+
+class NamedClass
+{
+    id: Long key;
+    name: String;
+}
+
+projection NamedClassProjection on NamedClass
+{
+    name: "NamedClass name",
+}
+
+service NamedClassResource on NamedClass
+{
+    /namedClass
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.name in (1, 2);
+            projection  : NamedClassProjection;
+        }
+}

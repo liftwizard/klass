@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
 import cool.klass.model.meta.domain.value.literal.AbstractLiteralValue.AbstractLiteralValueBuilder;
 import cool.klass.model.meta.domain.value.literal.LiteralListValueImpl.LiteralListValueBuilder;
@@ -98,12 +97,9 @@ public class AntlrLiteralListValue
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
 		return this.literals
-			.flatCollect(AntlrExpressionValue::getPossibleTypes)
-			.toBag()
-			.selectByOccurrences((occurrences) -> occurrences == this.literals.size())
-			.toList()
-			.distinct()
-			.toImmutable();
+			.getFirst()
+			.getPossibleTypes()
+			.select((type) -> this.literals.allSatisfy((literal) -> literal.getPossibleTypes().contains(type)));
 	}
 
 	@Override
