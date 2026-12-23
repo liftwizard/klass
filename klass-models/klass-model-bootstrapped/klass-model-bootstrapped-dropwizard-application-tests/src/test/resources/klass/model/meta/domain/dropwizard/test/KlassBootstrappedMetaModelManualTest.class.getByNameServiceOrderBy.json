@@ -19,6 +19,9 @@
 				},
 				{
 					"keyword": "private"
+				},
+				{
+					"keyword": "final"
 				}
 			],
 			"primitiveType": "String",
@@ -40,6 +43,9 @@
 				},
 				{
 					"keyword": "private"
+				},
+				{
+					"keyword": "final"
 				}
 			],
 			"primitiveType": "String",
@@ -58,6 +64,9 @@
 				},
 				{
 					"keyword": "private"
+				},
+				{
+					"keyword": "final"
 				}
 			],
 			"enumeration":
@@ -77,6 +86,9 @@
 				},
 				{
 					"keyword": "private"
+				},
+				{
+					"keyword": "final"
 				}
 			],
 			"primitiveType": "Long",

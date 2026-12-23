@@ -49,3 +49,8 @@ class KeyWithFinal
 {
     keyWithFinal: Long key final;
 }
+
+class IdWithKeyAndFinal
+{
+    idWithKeyAndFinal: Long id key final;
+}

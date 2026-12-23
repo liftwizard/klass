@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_USR_DTP[m ════════════════════════════════════════
-[31mError: Expected type 'String' but was 'Instant' for 'userId' property 'User.userId: Instant key userId'.[m
+[31mError: Expected type 'String' but was 'Instant' for 'userId' property 'User.userId: Instant key userId final'.[m
 
 At (UserIdTypeErrorTest.klass:7:35)
 

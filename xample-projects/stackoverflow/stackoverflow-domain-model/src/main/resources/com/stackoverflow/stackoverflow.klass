@@ -190,7 +190,7 @@ class QuestionVote
     systemTemporal
     audited
 {
-    questionId             : Long key final;
+    questionId             : Long key;
     createdById            : String key createdBy;
 }
 
@@ -241,8 +241,8 @@ class Tag
 class QuestionTagMapping
     systemTemporal
 {
-    questionId             : Long key private final;
-    tagName                : String key private final;
+    questionId             : Long key private;
+    tagName                : String key private;
 }
 
 association QuestionHasTagMappings

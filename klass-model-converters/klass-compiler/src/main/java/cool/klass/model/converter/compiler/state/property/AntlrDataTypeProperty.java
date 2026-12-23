@@ -72,19 +72,13 @@ import org.eclipse.collections.impl.tuple.Tuples;
 public abstract class AntlrDataTypeProperty<T extends DataType>
 	extends AntlrProperty
 {
-	/**
-	 * The modifiers that each modifier implies on a data type property, in the order they are inferred when not written.
-	 */
-	private static final ImmutableMap<String, ImmutableList<String>> IMPLIED_MODIFIER_KEYWORDS = Maps.immutable.of(
-		"id",
-		Lists.immutable.with("key"),
-		"createdBy",
-		Lists.immutable.with("userId", "final", "private"),
-		"lastUpdatedBy",
-		Lists.immutable.with("userId", "private"),
-		"createdOn",
-		Lists.immutable.with("final")
-	);
+	private static final ImmutableMap<String, ImmutableList<String>> IMPLIED_MODIFIER_KEYWORDS = Maps.immutable
+		.<String, ImmutableList<String>>empty()
+		.newWithKeyValue("key", Lists.immutable.with("final"))
+		.newWithKeyValue("id", Lists.immutable.with("key", "final"))
+		.newWithKeyValue("createdBy", Lists.immutable.with("userId", "final", "private"))
+		.newWithKeyValue("lastUpdatedBy", Lists.immutable.with("userId", "private"))
+		.newWithKeyValue("createdOn", Lists.immutable.with("final"));
 
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrDataTypeProperty AMBIGUOUS = new AntlrDataTypeProperty(
@@ -928,7 +922,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			}
 		}
 
-		if (this.isFinal() && !associationEnd.isFinal())
+		if (this.isFinal() && !this.isKey() && !associationEnd.isFinal())
 		{
 			String message = String.format(
 				"Association end '%s.%s' is not final [%s] but foreign key '%s.%s' is final. The two properties must match.",

@@ -2,7 +2,7 @@ package com.stackoverflow
 
 class QuestionVersion systemTemporal audited
 {
-    id: Long key;
+    id: Long key final;
     system: TemporalRange? system;
     systemFrom: TemporalInstant? system from;
     systemTo: TemporalInstant? system to;

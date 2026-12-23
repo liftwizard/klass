@@ -26,6 +26,9 @@
 				},
 				{
 					"keyword": "key"
+				},
+				{
+					"keyword": "final"
 				}
 			],
 			"primitiveType": "Long",

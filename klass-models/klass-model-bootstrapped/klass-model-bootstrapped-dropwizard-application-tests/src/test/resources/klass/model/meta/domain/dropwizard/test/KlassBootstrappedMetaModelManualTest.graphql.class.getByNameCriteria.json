@@ -28,6 +28,9 @@
 						},
 						{
 							"keyword": "key"
+						},
+						{
+							"keyword": "final"
 						}
 					],
 					"primitiveType": "LONG",

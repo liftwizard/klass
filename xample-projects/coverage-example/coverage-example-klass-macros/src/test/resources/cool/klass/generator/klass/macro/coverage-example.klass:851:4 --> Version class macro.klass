@@ -2,6 +2,6 @@ package cool.klass.xample.coverage
 
 class VersionedOwnedSourceVersion systemTemporal audited
 {
-    key: String key;
+    key: String key final;
     number: Integer version;
 }

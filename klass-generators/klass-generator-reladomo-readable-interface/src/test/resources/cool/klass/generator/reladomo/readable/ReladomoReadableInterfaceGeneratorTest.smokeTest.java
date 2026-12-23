@@ -9,7 +9,7 @@ import java.time.*;
  */
 public interface ReladomoReadableClassWithDerivedProperty
 {
-    // key
+    // key, final
     @Nonnull
     String getKey();
 

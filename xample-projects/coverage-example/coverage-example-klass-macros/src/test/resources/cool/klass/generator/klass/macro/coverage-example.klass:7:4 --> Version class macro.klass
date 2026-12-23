@@ -2,6 +2,6 @@ package cool.klass.xample.coverage
 
 class UserVersion systemTemporal
 {
-    userId: String key userId;
+    userId: String key userId final;
     number: Integer version;
 }

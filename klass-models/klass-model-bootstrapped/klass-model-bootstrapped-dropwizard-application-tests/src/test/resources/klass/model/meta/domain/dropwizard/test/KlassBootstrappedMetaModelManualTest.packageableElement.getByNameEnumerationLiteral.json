@@ -25,6 +25,9 @@
 			"propertyModifiers": [
 				{
 					"keyword": "key"
+				},
+				{
+					"keyword": "final"
 				}
 			],
 			"primitiveType": "String",

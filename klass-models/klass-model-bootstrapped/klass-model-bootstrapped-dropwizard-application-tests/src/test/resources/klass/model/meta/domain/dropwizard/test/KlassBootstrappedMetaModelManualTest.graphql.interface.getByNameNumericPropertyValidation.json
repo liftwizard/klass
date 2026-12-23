@@ -27,6 +27,9 @@
 					"propertyModifiers": [
 						{
 							"keyword": "key"
+						},
+						{
+							"keyword": "final"
 						}
 					],
 					"primitiveType": "STRING",
@@ -45,6 +48,9 @@
 					"propertyModifiers": [
 						{
 							"keyword": "key"
+						},
+						{
+							"keyword": "final"
 						}
 					],
 					"primitiveType": "STRING",
