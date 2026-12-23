@@ -51,3 +51,21 @@ association QuestionHasAnswer2
 
     relationship this.id == Answer2.question2Id
 }
+
+class Question3
+{
+    id: Long id;
+    title: String;
+}
+
+class QuestionVote3
+{
+    question3Id: Long key private;
+    voterId: Long key;
+}
+
+association QuestionHasVotes3
+{
+    question: Question3[1..1] final;
+    votes: QuestionVote3[0..*];
+}
