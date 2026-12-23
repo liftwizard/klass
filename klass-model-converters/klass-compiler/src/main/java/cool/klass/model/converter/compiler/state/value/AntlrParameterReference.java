@@ -28,6 +28,7 @@ import cool.klass.model.meta.domain.value.ParameterReferenceImpl.ParameterRefere
 import cool.klass.model.meta.grammar.KlassParser.ParameterReferenceContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.map.OrderedMap;
 
 public class AntlrParameterReference
@@ -113,9 +114,16 @@ public class AntlrParameterReference
 
 	@Nonnull
 	@Override
-	public ImmutableList<IAntlrElement> getOffendingDataTypeReferences()
+	public ImmutableList<IAntlrElement> getReferences()
 	{
-		return super.getOffendingDataTypeReferences().newWith(this.antlrParameter.getDataTypeReference());
+		return Lists.immutable.with(this);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
+	{
+		return Lists.immutable.with(this.antlrParameter.getDataTypeReference());
 	}
 
 	@Override

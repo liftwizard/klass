@@ -23,12 +23,14 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.operator.AntlrOperator;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
 import cool.klass.model.meta.domain.value.literal.AbstractLiteralValue.AbstractLiteralValueBuilder;
 import cool.klass.model.meta.domain.value.literal.LiteralListValueImpl.LiteralListValueBuilder;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 
 public class AntlrLiteralListValue
@@ -100,6 +102,16 @@ public class AntlrLiteralListValue
 			.getFirst()
 			.getPossibleTypes()
 			.select((type) -> this.literals.allSatisfy((literal) -> literal.getPossibleTypes().contains(type)));
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
+	{
+		MutableList<AbstractAntlrLiteralValue> mismatchedLiterals = this.literals.reject((literal) ->
+			AntlrOperator.areCompatible(literal.getPossibleTypes(), expectedTypes)
+		);
+		return Lists.immutable.withAll(mismatchedLiterals.isEmpty() ? this.literals : mismatchedLiterals);
 	}
 
 	@Override

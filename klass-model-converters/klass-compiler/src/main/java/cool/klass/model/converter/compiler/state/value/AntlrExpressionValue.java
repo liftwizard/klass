@@ -30,6 +30,7 @@ import cool.klass.model.meta.domain.value.AbstractExpressionValue.AbstractExpres
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.map.OrderedMap;
 
 public abstract class AntlrExpressionValue
@@ -69,7 +70,16 @@ public abstract class AntlrExpressionValue
 	public abstract String getKindAndName();
 
 	@Nonnull
-	public ImmutableList<IAntlrElement> getOffendingDataTypeReferences()
+	public ImmutableList<IAntlrElement> getReferences()
+	{
+		return Lists.immutable.empty();
+	}
+
+	/**
+	 * The declared type of a reference, or the literals that don't have any of the expected types.
+	 */
+	@Nonnull
+	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
 	{
 		return Lists.immutable.with(this);
 	}

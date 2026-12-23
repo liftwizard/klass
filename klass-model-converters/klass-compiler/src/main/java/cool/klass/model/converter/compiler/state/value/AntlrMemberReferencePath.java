@@ -24,6 +24,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -97,9 +98,16 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	@Override
-	public ImmutableList<IAntlrElement> getOffendingDataTypeReferences()
+	public ImmutableList<IAntlrElement> getReferences()
 	{
-		return Lists.immutable.with(this.getDataTypePropertyReference(), this.dataTypeProperty.getDataTypeReference());
+		return Lists.immutable.with(this.getDataTypePropertyReference());
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
+	{
+		return Lists.immutable.with(this.dataTypeProperty.getDataTypeReference());
 	}
 
 	public void enterAssociationEndReference(@Nonnull AntlrAssociationEndReference associationEndReference)
