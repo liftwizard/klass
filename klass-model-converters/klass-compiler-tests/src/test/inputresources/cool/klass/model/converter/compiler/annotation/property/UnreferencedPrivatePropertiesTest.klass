@@ -16,6 +16,8 @@ class ExampleClass
     privateUsedInAssociationOrderBy: Integer private;
     privateUsedInServiceOrderBy: Integer private;
     privateUnreferenced: Integer private;
+    privateUsedInObjectStorage: String private minLength(64) maxLength(64);
+    content: String objectStorage(this.privateUsedInObjectStorage, "sha256");
 }
 
 association ExampleToRelated

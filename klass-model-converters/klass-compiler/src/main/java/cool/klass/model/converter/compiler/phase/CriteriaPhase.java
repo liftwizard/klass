@@ -78,6 +78,7 @@ import cool.klass.model.meta.grammar.KlassParser.IntegerLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
+import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
@@ -331,6 +332,20 @@ public class CriteriaPhase
 			);
 			this.enterExpressionValue(parameterReference);
 		}
+	}
+
+	@Override
+	public void enterObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
+	{
+		super.enterObjectStorageModifier(ctx);
+		this.expressionValueOwners.push(this.compilerState.getCompilerWalk().getObjectStorage());
+	}
+
+	@Override
+	public void exitObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
+	{
+		this.expressionValueOwners.pop();
+		super.exitObjectStorageModifier(ctx);
 	}
 
 	@Override

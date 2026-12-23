@@ -38,6 +38,7 @@ import cool.klass.model.converter.compiler.phase.DataTypePropertyModifierInferen
 import cool.klass.model.converter.compiler.phase.EnumerationsPhase;
 import cool.klass.model.converter.compiler.phase.InheritancePhase;
 import cool.klass.model.converter.compiler.phase.KeyAssociationEndModifierInferencePhase;
+import cool.klass.model.converter.compiler.phase.ObjectStoragePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionInferencePhase;
 import cool.klass.model.converter.compiler.phase.OrderByDirectionPhase;
 import cool.klass.model.converter.compiler.phase.OrderByPhase;
@@ -87,6 +88,7 @@ public class KlassCompiler
 			RelationshipPhase::new,
 			RelationshipInferencePhase::new,
 			AggregationPhase::new,
+			ObjectStoragePhase::new,
 			ProjectionDeclarationPhase::new,
 			ProjectionPhase::new,
 			ServicePhase::new,

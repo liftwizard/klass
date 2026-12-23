@@ -41,6 +41,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSig
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.property.AntlrObjectStorage;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrPrimitiveProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
@@ -59,6 +60,7 @@ import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceMemberContext;
+import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
@@ -132,6 +134,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrEnumerationProperty enumerationProperty;
+
+	@Nullable
+	private AntlrObjectStorage objectStorage;
 
 	@Nullable
 	private AntlrParameterizedProperty parameterizedProperty;
@@ -280,6 +285,12 @@ public class CompilerWalkState
 	}
 
 	@Nullable
+	public AntlrObjectStorage getObjectStorage()
+	{
+		return this.objectStorage;
+	}
+
+	@Nullable
 	public AntlrModifier getClassifierModifier()
 	{
 		return this.classifierModifier;
@@ -384,6 +395,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.enumerationProperty != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.objectStorage != null)
 		{
 			throw new AssertionError();
 		}
@@ -496,6 +511,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.enumerationProperty != other.enumerationProperty)
+		{
+			throw new AssertionError();
+		}
+		if (this.objectStorage != other.objectStorage)
 		{
 			throw new AssertionError();
 		}
@@ -901,6 +920,27 @@ public class CompilerWalkState
 		{
 			CompilerWalkState.this.dataTypeProperty = null;
 			CompilerWalkState.this.enumerationProperty = null;
+		}
+
+		@Override
+		public void enterObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.objectStorage);
+
+			if (CompilerWalkState.this.dataTypeProperty == null)
+			{
+				return;
+			}
+
+			CompilerWalkState.this.objectStorage = CompilerWalkState.this.dataTypeProperty.getObjectStorageByContext(
+				ctx
+			);
+		}
+
+		@Override
+		public void exitObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
+		{
+			CompilerWalkState.this.objectStorage = null;
 		}
 
 		@Override

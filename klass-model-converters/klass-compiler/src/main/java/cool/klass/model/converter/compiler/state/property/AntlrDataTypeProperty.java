@@ -52,6 +52,7 @@ import cool.klass.model.meta.domain.property.validation.MinLengthPropertyValidat
 import cool.klass.model.meta.domain.property.validation.MinPropertyValidationImpl.MinPropertyValidationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -225,6 +226,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	protected final MutableList<AntlrMinPropertyValidation> minValidations = Lists.mutable.empty();
 	protected final MutableList<AntlrMaxPropertyValidation> maxValidations = Lists.mutable.empty();
 
+	private final MutableList<AntlrObjectStorage> objectStorages = Lists.mutable.empty();
+
 	private final MutableOrderedMap<
 		AntlrAssociationEnd,
 		MutableList<AntlrDataTypeProperty<?>>
@@ -264,6 +267,22 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	@Nonnull
 	public abstract AntlrDataTypeReference getDataTypeReference();
+
+	public void addObjectStorage(@Nonnull AntlrObjectStorage objectStorage)
+	{
+		this.objectStorages.add(objectStorage);
+	}
+
+	public ListIterable<AntlrObjectStorage> getObjectStorages()
+	{
+		return this.objectStorages;
+	}
+
+	@Nullable
+	public AntlrObjectStorage getObjectStorageByContext(@Nonnull ObjectStorageModifierContext ctx)
+	{
+		return this.objectStorages.detect((each) -> each.getElementContext() == ctx);
+	}
 
 	public boolean isKey()
 	{
@@ -497,6 +516,16 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.getElementBuilder().setForeignKeyBuildersMatchingThisKey(foreignKeysMatchingThisKey.asUnmodifiable());
 
 		this.getElementBuilder().setAggregationBuilder(this.aggregation.map(AntlrAggregation::build));
+		// A second objectStorage(...) on one property is reported as ERR_DUP_MOD
+		Optional<AntlrObjectStorage> objectStorage = this.objectStorages.getFirstOptional();
+		this.getElementBuilder().setObjectStorageDigestPropertyBuilder(
+			objectStorage
+				.map(AntlrObjectStorage::getDigest)
+				.<DataTypePropertyBuilder<?, ?, ?>>map(AntlrDataTypeProperty::getElementBuilder)
+		);
+		this.getElementBuilder().setObjectStorageAlgorithm(
+			objectStorage.map(AntlrObjectStorage::getAlgorithm).map(AntlrDigestAlgorithm::getName)
+		);
 	}
 
 	// </editor-fold>
@@ -529,6 +558,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.aggregation.ifPresent((aggregation) ->
 			this.reportInvalidAggregation(compilerAnnotationHolder, aggregation)
 		);
+		// A second objectStorage(...) on one property is reported as ERR_DUP_MOD
+		this.objectStorages
+			.getFirstOptional()
+			.ifPresent((objectStorage) -> objectStorage.reportErrors(compilerAnnotationHolder));
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
