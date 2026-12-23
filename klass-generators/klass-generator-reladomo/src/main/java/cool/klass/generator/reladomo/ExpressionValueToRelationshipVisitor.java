@@ -122,9 +122,13 @@ class ExpressionValueToRelationshipVisitor
 	@Override
 	public void visitLiteralList(@Nonnull LiteralListValue literalListValue)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".visitLiteralList() not implemented yet"
-		);
+		this.stringBuilder.append('(');
+		literalListValue.getLiteralValues().forEachWithIndex((literalValue, index) ->
+		{
+			this.stringBuilder.append(index == 0 ? "" : ", ");
+			literalValue.visit(this);
+		});
+		this.stringBuilder.append(')');
 	}
 
 	@Override
