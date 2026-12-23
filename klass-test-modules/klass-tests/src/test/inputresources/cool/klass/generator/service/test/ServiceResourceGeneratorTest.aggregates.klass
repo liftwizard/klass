@@ -1,0 +1,74 @@
+package cool.klass.generator.service.test
+
+class Shelf
+{
+    id                  : Long key;
+    name                : String;
+
+    numberOfBooks       : Long      { count(this.books) }
+    numberOfBooksInteger: Integer   { count(this.books) }
+    hasBooks            : Boolean   { exists(this.books) }
+    hasNoBooks          : Boolean   { notExists(this.books) }
+    totalPages          : Long      { sum(this.books.pages) }
+    totalWeight         : Double    { sum(this.books.weight) }
+    averagePages        : Double    ? { average(this.books.pages) }
+    fewestPages         : Integer   ? { min(this.books.pages) }
+    highestRating       : Float     ? { max(this.books.rating) }
+    firstTitle          : String    ? { min(this.books.title) }
+    lastAddedOn         : Instant   ? { max(this.books.addedOn) }
+    firstPublishedOn    : LocalDate ? { min(this.books.publishedOn) }
+}
+
+class Book
+{
+    shelfId             : Long key;
+    title               : String key;
+    pages               : Integer;
+    weight              : Double;
+    rating              : Float;
+    addedOn             : Instant;
+    publishedOn         : LocalDate;
+}
+
+association ShelfHasBooks
+{
+    shelf               : Shelf[1..1];
+    books               : Book[0..*];
+}
+
+projection ShelfNameProjection on Shelf
+{
+    id                  : "Shelf id",
+    name                : "Shelf name",
+}
+
+service ShelfResource on Shelf
+{
+    /shelvesOrderedByAggregates
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ShelfNameProjection;
+            orderBy     : this.numberOfBooks descending, this.numberOfBooksInteger descending, this.hasBooks descending, this.hasNoBooks ascending, this.totalPages descending, this.totalWeight descending, this.averagePages descending, this.fewestPages ascending, this.highestRating descending, this.firstTitle ascending, this.lastAddedOn descending, this.firstPublishedOn ascending, this.id ascending;
+        }
+    /shelvesFilteredByAggregates?{minimumBooks: Long[1..1]}&{minimumBooksInteger: Integer[1..1]}&{minimumWeight: Double[1..1]}&{minimumRating: Float[1..1]}&{firstTitle: String[1..1]}&{addedSince: Instant[1..1]}&{publishedSince: LocalDate[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.numberOfBooks >= minimumBooks
+                && this.numberOfBooksInteger >= minimumBooksInteger
+                && this.hasBooks == true
+                && this.hasNoBooks == false
+                && this.totalPages >= minimumBooks
+                && this.totalWeight >= minimumWeight
+                && this.averagePages >= minimumWeight
+                && this.fewestPages >= minimumBooksInteger
+                && this.highestRating >= minimumRating
+                && this.firstTitle == firstTitle
+                && this.lastAddedOn >= addedSince
+                && this.firstPublishedOn >= publishedSince;
+            projection  : ShelfNameProjection;
+            orderBy     : this.id ascending;
+        }
+}

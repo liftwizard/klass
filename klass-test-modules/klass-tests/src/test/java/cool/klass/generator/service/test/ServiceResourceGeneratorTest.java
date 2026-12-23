@@ -54,6 +54,12 @@ class ServiceResourceGeneratorTest
 		this.assertServiceResources(this.getClass().getSimpleName() + ".literalLists.klass");
 	}
 
+	@Test
+	void aggregates()
+	{
+		this.assertServiceResources(this.getClass().getSimpleName() + ".aggregates.klass");
+	}
+
 	private void assertServiceResources(String sourceName)
 	{
 		String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
