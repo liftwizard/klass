@@ -32,6 +32,9 @@
 				"propertyModifiers": [
 					{
 						"keyword": "key"
+					},
+					{
+						"keyword": "final"
 					}
 				],
 				"primitiveType": "String",
@@ -77,6 +80,9 @@
 				"propertyModifiers": [
 					{
 						"keyword": "key"
+					},
+					{
+						"keyword": "final"
 					}
 				],
 				"primitiveType": "String",
@@ -95,6 +101,9 @@
 				"propertyModifiers": [
 					{
 						"keyword": "key"
+					},
+					{
+						"keyword": "final"
 					}
 				],
 				"primitiveType": "String",

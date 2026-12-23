@@ -23,6 +23,9 @@
 				},
 				{
 					"keyword": "userId"
+				},
+				{
+					"keyword": "final"
 				}
 			],
 			"primitiveType": "String",

@@ -1,12 +1,12 @@
 ════════════════════════════════════════ [35mERR_USR_DTP[m ════════════════════════════════════════
-[31mError: Expected type 'String' but was 'DummyEnumeration' for 'userId' property 'UserVersion.id: DummyEnumeration key userId maximumLength(256)'.[m
+[31mError: Expected type 'String' but was 'DummyEnumeration' for 'userId' property 'UserVersion.id: DummyEnumeration key userId final maximumLength(256)'.[m
 
 At (Version class macro)
 
 [39m1║ [35mpackage [39mcom[36m.[39merrors
 [39m3║ [35mclass [39mUserVersion [32msystemTemporal
 [39m4║ [36m{
-[39m5║     [39mid[36m: [39mDummyEnumeration [32mkey [32muserId [32mmaximumLength[36m([34m256[36m)[36m;
+[39m5║     [39mid[36m: [39mDummyEnumeration [32mkey [32muserId [32mfinal [32mmaximumLength[36m([34m256[36m)[36m;
 [39m ║ [31m        ^^^^^^^^^^^^^^^^     ^^^^^^
 [39m7║ [36m}
 [m

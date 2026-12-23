@@ -1442,7 +1442,7 @@ class FinalReferenceKeySource
 class FinalReferenceKeyTarget
 {
     sourceKey: String key private;
-    categoryKey: String key final;
+    categoryKey: String key;
     value: String;
 }
 
