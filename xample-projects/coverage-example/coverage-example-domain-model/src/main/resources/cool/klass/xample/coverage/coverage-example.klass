@@ -1448,7 +1448,7 @@ class FinalReferenceKeyTarget
 
 association FinalReferenceKeySourceHasTargets
 {
-    source: FinalReferenceKeySource[1..1];
+    source: FinalReferenceKeySource[0..1];
     targets: FinalReferenceKeyTarget[0..*] owned;
 
     relationship this.key == FinalReferenceKeyTarget.sourceKey
