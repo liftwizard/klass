@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 
 public class AntlrDataTypePropertyReference
@@ -31,13 +32,24 @@ public class AntlrDataTypePropertyReference
 	@Nonnull
 	private final AntlrMemberReferencePath memberReferencePath;
 
+	@Nonnull
+	private final AntlrDataTypeProperty<?> dataTypeProperty;
+
 	public AntlrDataTypePropertyReference(
 		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext,
-		@Nonnull AntlrMemberReferencePath memberReferencePath
+		@Nonnull AntlrMemberReferencePath memberReferencePath,
+		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty
 	)
 	{
 		super(dataTypePropertyReferenceContext);
 		this.memberReferencePath = Objects.requireNonNull(memberReferencePath);
+		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
+	}
+
+	@Nonnull
+	public AntlrDataTypeProperty<?> getDataTypeProperty()
+	{
+		return this.dataTypeProperty;
 	}
 
 	@Nonnull

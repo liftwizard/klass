@@ -43,12 +43,6 @@ public abstract class AntlrMemberReferencePath
 	@Nonnull
 	protected final AntlrClass klass;
 
-	@Nonnull
-	protected final ImmutableList<AntlrAssociationEnd> associationEnds;
-
-	@Nonnull
-	protected final AntlrDataTypeProperty<?> dataTypeProperty;
-
 	private final MutableList<AntlrAssociationEndReference> associationEndReferences = Lists.mutable.empty();
 
 	private AntlrDataTypePropertyReference dataTypePropertyReference;
@@ -56,15 +50,11 @@ public abstract class AntlrMemberReferencePath
 	protected AntlrMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull AntlrClass klass,
-		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnds,
-		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
 		super(elementContext, expressionValueOwner);
 		this.klass = Objects.requireNonNull(klass);
-		this.associationEnds = Objects.requireNonNull(associationEnds);
-		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
 	}
 
 	@Nonnull
@@ -76,13 +66,21 @@ public abstract class AntlrMemberReferencePath
 	@Nonnull
 	public ImmutableList<AntlrAssociationEnd> getAssociationEnds()
 	{
-		return this.associationEnds;
+		return this.associationEndReferences.collect(AntlrAssociationEndReference::getAssociationEnd).toImmutable();
 	}
 
 	@Nonnull
 	public AntlrDataTypeProperty<?> getDataTypeProperty()
 	{
-		return this.dataTypeProperty;
+		return this.dataTypePropertyReference.getDataTypeProperty();
+	}
+
+	@Nonnull
+	public AntlrClass getReferencedClass()
+	{
+		return this.associationEndReferences.isEmpty() ?
+			this.klass :
+			this.associationEndReferences.getLast().getAssociationEnd().getType();
 	}
 
 	@Nonnull
@@ -91,8 +89,8 @@ public abstract class AntlrMemberReferencePath
 	{
 		return String.format(
 			"property '%s.%s'",
-			this.dataTypeProperty.getOwningClassifier().getName(),
-			this.dataTypeProperty.getName()
+			this.getDataTypeProperty().getOwningClassifier().getName(),
+			this.getDataTypeProperty().getName()
 		);
 	}
 
@@ -107,7 +105,7 @@ public abstract class AntlrMemberReferencePath
 	@Override
 	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
 	{
-		return Lists.immutable.with(this.dataTypeProperty.getDataTypeReference());
+		return Lists.immutable.with(this.getDataTypeProperty().getDataTypeReference());
 	}
 
 	public void enterAssociationEndReference(@Nonnull AntlrAssociationEndReference associationEndReference)
@@ -147,9 +145,9 @@ public abstract class AntlrMemberReferencePath
 	)
 	{
 		AntlrClass currentClass = this.klass;
-		for (var i = 0; i < this.associationEnds.size(); i++)
+		for (var i = 0; i < this.associationEndReferences.size(); i++)
 		{
-			AntlrAssociationEnd associationEnd = this.associationEnds.get(i);
+			AntlrAssociationEnd associationEnd = this.associationEndReferences.get(i).getAssociationEnd();
 			if (associationEnd.isNotFound())
 			{
 				IdentifierContext identifier = associationEndReferenceContexts.get(i).identifier();
