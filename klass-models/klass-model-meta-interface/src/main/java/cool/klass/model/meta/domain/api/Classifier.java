@@ -31,6 +31,7 @@ import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.block.predicate.Predicate;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
@@ -100,6 +101,53 @@ public interface Classifier
 	ImmutableList<ReferenceProperty> getDeclaredReferenceProperties();
 
 	ImmutableList<ReferenceProperty> getReferenceProperties();
+
+	default boolean isKeyReference(@Nonnull ReferenceProperty referenceProperty)
+	{
+		return (
+			referenceProperty instanceof AssociationEnd associationEnd &&
+			this.getKeyProperties().anySatisfy(
+				(keyProperty) ->
+					keyProperty.isForeignKeyToAnotherClass() && associationEnd.getOpposite().hasForeignKey(keyProperty)
+			)
+		);
+	}
+
+	@Nonnull
+	default ImmutableList<ReferenceProperty> getGeneratedProjectionReferenceProperties(boolean subClassMode)
+	{
+		ImmutableList<ReferenceProperty> properties = subClassMode ?
+			this.getDeclaredReferenceProperties() :
+			this.getReferenceProperties();
+
+		return properties
+			.select(
+				(referenceProperty) ->
+					referenceProperty.isIncludedInGeneratedProjection() ||
+					(!subClassMode && this.isKeyReference(referenceProperty))
+			)
+			.reject(ReferenceProperty::isPrivate);
+	}
+
+	@Nonnull
+	default ImmutableList<Optional<AssociationEnd>> getGeneratedProjectionForms()
+	{
+		return Lists.immutable
+			.with(Optional.<AssociationEnd>empty())
+			.newWithAll(this.getEndsExcludedByParents().collect(Optional::of));
+	}
+
+	@Nonnull
+	default ImmutableList<AssociationEnd> getEndsExcludedByParents()
+	{
+		return this.getGeneratedProjectionReferenceProperties(false)
+			.selectInstancesOf(AssociationEnd.class)
+			.select(
+				(associationEnd) ->
+					associationEnd.getOpposite().getType() == this &&
+					associationEnd.getOpposite().isNamedInGeneratedProjection()
+			);
+	}
 
 	boolean isUniquelyOwned();
 
