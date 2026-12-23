@@ -122,6 +122,12 @@ public abstract class AntlrProperty
 		return this.getModifiers().anySatisfy(AntlrModifier::isDerived);
 	}
 
+	@Nonnull
+	public ImmutableList<IAntlrElement> getQualifiedNameElements()
+	{
+		return Lists.immutable.with(this);
+	}
+
 	public int getNumModifiers()
 	{
 		return this.modifiers.size();

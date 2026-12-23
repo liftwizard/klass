@@ -34,6 +34,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
+import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrProjectionDataTypeProperty
 	extends AntlrIdentifierElement
@@ -204,12 +205,18 @@ public class AntlrProjectionDataTypeProperty
 						referenceProperty.getName(),
 						referenceProperty.getTypeName()
 					);
-				compilerAnnotationHolder.add("ERR_PRJ_TYP", message, this);
+				compilerAnnotationHolder.add(
+					"ERR_PRJ_TYP",
+					message,
+					Lists.immutable.with(this),
+					referenceProperty.getQualifiedNameElements().newWith(referenceProperty.getTypeReference())
+				);
 			}
 		}
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
-		this.reportPrivateProperty(compilerAnnotationHolder);
+		this.reportPrivateProperty(compilerAnnotationHolder, this.dataTypeProperty);
+		this.reportTemporalRangeProperty(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 	}
 
@@ -224,17 +231,8 @@ public class AntlrProjectionDataTypeProperty
 		);
 	}
 
-	private void reportPrivateProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportTemporalRangeProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.dataTypeProperty.isPrivate())
-		{
-			String message = String.format(
-				"Projection includes private property '%s.%s'.",
-				this.dataTypeProperty.getOwningClassifier().getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add("ERR_PRJ_PRV", message, this);
-		}
 		if (this.dataTypeProperty.getType() == AntlrPrimitiveType.TEMPORAL_RANGE)
 		{
 			String message = String.format(
@@ -242,7 +240,12 @@ public class AntlrProjectionDataTypeProperty
 				this.dataTypeProperty.getOwningClassifier().getName(),
 				this.getName()
 			);
-			compilerAnnotationHolder.add("ERR_PRJ_TMP", message, this);
+			compilerAnnotationHolder.add(
+				"ERR_PRJ_TMP",
+				message,
+				Lists.immutable.with(this),
+				this.dataTypeProperty.getQualifiedNameElements().newWith(this.dataTypeProperty.getDataTypeReference())
+			);
 		}
 	}
 

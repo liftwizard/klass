@@ -54,3 +54,21 @@ projection ProjectionOnTemporalRange on TemporalClass
     id    : "id",
     system: "system",
 }
+
+user User
+{
+    userId: String key userId;
+}
+
+class AuditedClass
+    systemTemporal
+    audited
+{
+    id: Long id;
+}
+
+projection ProjectionOnInferredPrivateProperty on AuditedClass
+{
+    id         : "id",
+    createdById: "createdById",
+}

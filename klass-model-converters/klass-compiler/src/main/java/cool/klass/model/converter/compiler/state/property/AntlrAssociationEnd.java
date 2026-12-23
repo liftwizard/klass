@@ -358,6 +358,13 @@ public class AntlrAssociationEnd
 		return this.opposite;
 	}
 
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getQualifiedNameElements()
+	{
+		return Lists.immutable.with(this.opposite.getTypeReference(), this);
+	}
+
 	public void setOpposite(@Nonnull AntlrAssociationEnd opposite)
 	{
 		this.opposite = Objects.requireNonNull(opposite);

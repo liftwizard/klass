@@ -50,3 +50,18 @@ projection Projection2 on Parent
     enumPropertyToUnresolvedEnumeration: ChildProjection,
     key: ChildProjection,
 }
+
+projection ParentProjection on Parent
+{
+    key: "Header",
+}
+
+projection Projection3 on Parent
+{
+    children: ParentProjection,
+}
+
+projection Projection4 on Parent
+{
+    key: UnresolvedProjection,
+}
