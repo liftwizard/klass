@@ -25,7 +25,6 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
-import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -186,6 +185,10 @@ public class AntlrProjectionProjectionReference
 					this.getNameContext()
 				);
 			}
+			else if (this.referencedProjection.isNotFound())
+			{
+				this.reportProjectionNotFound(compilerAnnotationHolder);
+			}
 			else
 			{
 				String message =
@@ -204,17 +207,13 @@ public class AntlrProjectionProjectionReference
 					dataTypeProperty
 						.getQualifiedNameElements()
 						.newWith(dataTypeProperty.getDataTypeReference())
-						.newWithAll(Lists.immutable.with(this.referencedProjection).reject(IAntlrElement::isNotFound))
+						.newWith(this.referencedProjection)
 				);
 			}
 		}
 		else if (this.referencedProjection.isNotFound())
 		{
-			String message = String.format(
-				"Not found: '%s'.",
-				this.getElementContext().projectionReference().getText()
-			);
-			compilerAnnotationHolder.add("ERR_PPR_NFD", message, this, this.getElementContext().projectionReference());
+			this.reportProjectionNotFound(compilerAnnotationHolder);
 		}
 		else
 		{
@@ -223,6 +222,12 @@ public class AntlrProjectionProjectionReference
 			this.reportTypeMismatch(compilerAnnotationHolder);
 			this.reportForwardReference(compilerAnnotationHolder);
 		}
+	}
+
+	private void reportProjectionNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format("Not found: '%s'.", this.getElementContext().projectionReference().getText());
+		compilerAnnotationHolder.add("ERR_PPR_NFD", message, this, this.getElementContext().projectionReference());
 	}
 
 	private void reportRedundantClassifierQualifier(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
