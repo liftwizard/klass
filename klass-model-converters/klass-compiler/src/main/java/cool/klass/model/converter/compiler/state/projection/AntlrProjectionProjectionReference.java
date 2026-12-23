@@ -189,7 +189,7 @@ public class AntlrProjectionProjectionReference
 			{
 				this.reportProjectionNotFound(compilerAnnotationHolder);
 			}
-			else
+			else if (!dataTypeProperty.isAmbiguous())
 			{
 				String message =
 					"Projection reference '%s' requires a reference property with type '%s', but found a data type property '%s.%s' with type '%s'.".formatted(

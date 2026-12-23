@@ -197,7 +197,7 @@ public class AntlrProjectionDataTypeProperty
 					this.getNameContext()
 				);
 			}
-			else
+			else if (!referenceProperty.isAmbiguous())
 			{
 				String message =
 					"Leaf projection nodes require a data type property, but found a reference property '%s.%s' with type '%s'".formatted(
