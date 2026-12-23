@@ -21,7 +21,9 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -162,7 +164,7 @@ public class CompilerAnnotationHolder
 		{
 			throw new AssertionError("Expected " + snippetSource + " to annotate the compilation unit of " + element);
 		}
-		var snippet = new Snippet(
+		Snippet snippet = CompilerAnnotationHolder.createSnippet(
 			snippetSource,
 			offendingContexts.getFirst(),
 			offendingContexts,
@@ -185,15 +187,7 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		this.add(
-			annotationCode,
-			message,
-			offendingElements.getFirst(),
-			offendingElements,
-			relatedElements,
-			Lists.immutable.empty(),
-			severity
-		);
+		this.add(annotationCode, message, offendingElements.getFirst(), offendingElements, relatedElements, severity);
 	}
 
 	public void add(
@@ -202,47 +196,6 @@ public class CompilerAnnotationHolder
 		@Nonnull IAntlrElement locatedElement,
 		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
 		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
-		@Nonnull AnnotationSeverity severity
-	)
-	{
-		this.add(
-			annotationCode,
-			message,
-			locatedElement,
-			offendingElements,
-			relatedElements,
-			Lists.immutable.empty(),
-			severity
-		);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
-		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
-		@Nonnull ListIterable<? extends IAntlrElement> contextElements,
-		@Nonnull AnnotationSeverity severity
-	)
-	{
-		this.add(
-			annotationCode,
-			message,
-			offendingElements.getFirst(),
-			offendingElements,
-			relatedElements,
-			contextElements,
-			severity
-		);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement locatedElement,
-		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
-		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
-		@Nonnull ListIterable<? extends IAntlrElement> contextElements,
 		@Nonnull AnnotationSeverity severity
 	)
 	{
@@ -272,17 +225,12 @@ public class CompilerAnnotationHolder
 				IAntlrElement.getCompilationUnits(elements).select(CompilationUnit::isGrafted).toImmutable()
 			);
 			snippets.add(
-				new Snippet(
+				CompilerAnnotationHolder.createSnippet(
 					snippetSource,
 					CompilerAnnotationHolder.getUnderlinedContext(located),
 					offending.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
 					related.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
-					elements
-						.newWithAll(
-							contextElements.select((element) -> element.getRootCompilationUnit() == rootCompilationUnit)
-						)
-						.flatCollect(IAntlrElement::getSurroundingElements)
-						.distinct()
+					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
 				)
 			);
 		}
@@ -324,6 +272,30 @@ public class CompilerAnnotationHolder
 	)
 	{
 		this.add(annotationCode, message, offendingElements, AnnotationSeverity.ERROR);
+	}
+
+	@Nonnull
+	private static Snippet createSnippet(
+		@Nonnull SnippetSource snippetSource,
+		@Nonnull ParserRuleContext locatedContext,
+		@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
+		@Nonnull ImmutableList<ParserRuleContext> relatedContexts,
+		@Nonnull ImmutableList<IAntlrElement> surroundingElements
+	)
+	{
+		ImmutableList<AntlrAssociation> associations = surroundingElements
+			.selectInstancesOf(AntlrRelationship.class)
+			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted())
+			.collect(AntlrRelationship::getAssociation);
+		return new Snippet(
+			snippetSource,
+			locatedContext,
+			offendingContexts,
+			relatedContexts.newWithAll(
+				associations.collect((association) -> association.getSourceEnd().getElementContext().classReference())
+			),
+			surroundingElements.newWithAll(associations.flatCollect(AntlrAssociation::getAssociationEnds)).distinct()
+		);
 	}
 
 	@Nonnull

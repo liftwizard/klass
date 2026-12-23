@@ -1055,11 +1055,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			Lists.mutable
 				.<IAntlrElement>with(this, key)
 				.withAll(types.flatCollectWith(AntlrClass::getSuperClassifierReferencesTo, key.getOwningClassifier()))
-				.withAll(exclusiveEnds.collect((end) -> end.getOwningAssociation().getSourceEnd().classReference))
 				.withAll(exclusiveEnds.flatCollectWith(AntlrAssociationEnd::getForeignKeyReferences, this))
-				.distinct(),
-			exclusiveEnds.flatCollect((end) -> end.getOwningAssociation().getAssociationEnds()),
-			AnnotationSeverity.ERROR
+				.distinct()
 		);
 	}
 

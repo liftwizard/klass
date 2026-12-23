@@ -16,6 +16,9 @@ At (CriteriaTypeMismatchErrorTest.klass:19:23)
 [39m12║ [36m}
 [39m14║ [35massociation [39mDoubleOwnedAssociation
 [39m15║ [36m{
+[39m16║     [39msource[36m: [39mExampleClass1[36m[[34m1[36m..[34m1[36m][36m;
+[39m  ║ [31m            [38;5;8m-------------[31m
+[39m17║     [39mtarget[36m: [39mExampleClass2[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
 [39m19║     [35mrelationship [32mthis[36m.[39mlongKey [35m== [39mExampleClass2[36m.[39mstringForeignKey
 [39m  ║ [31m                      ^^^^^^^                  ^^^^^^^^^^^^^^^^
 [39m20║ [36m}

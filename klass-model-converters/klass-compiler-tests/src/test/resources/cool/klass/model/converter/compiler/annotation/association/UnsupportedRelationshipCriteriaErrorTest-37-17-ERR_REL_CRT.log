@@ -6,6 +6,9 @@ At (UnsupportedRelationshipCriteriaErrorTest.klass:37:18)
 [39m 1║ [35mpackage [39mdummy
 [39m32║ [35massociation [39mSourceHasOrTargets
 [39m33║ [36m{
+[39m34║     [39msource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m  ║ [31m            [38;5;8m------[31m
+[39m35║     [39morTargets[36m: [39mOrTarget[36m[[34m0[36m..[34m*[36m][36m;
 [39m37║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mOrTarget[36m.[39msourceKey [35m|| [32mthis[36m.[39mkey [35m== [39mOrTarget[36m.[39motherSourceKey
 [39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m38║ [36m}

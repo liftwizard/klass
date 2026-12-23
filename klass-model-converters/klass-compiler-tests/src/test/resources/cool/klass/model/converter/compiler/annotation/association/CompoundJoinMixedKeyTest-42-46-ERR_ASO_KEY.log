@@ -6,6 +6,9 @@ At (CompoundJoinMixedKeyTest.klass:42:47)
 [39m 1║ [35mpackage [39mdummy
 [39m35║ [35massociation [39mRepeatedMatchJoin
 [39m36║ [36m{
+[39m37║     [39mrepeatedMatchSource[36m: [39mRepeatedMatchSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m  ║ [31m                         [38;5;8m-------------------[31m
+[39m38║     [39mrepeatedMatchTarget[36m: [39mRepeatedMatchTarget[36m[[34m0[36m..[34m1[36m] [32mowned[36m;
 [39m40║     [35mrelationship [32mthis[36m.[39mtargetId [35m== [39mRepeatedMatchTarget[36m.[39mid
 [39m  ║ [31m                      ^^^^^^^^
 [39m41║             [35m&& [32mthis[36m.[39mtargetId [35m== [39mRepeatedMatchTarget[36m.[39mid

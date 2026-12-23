@@ -6,11 +6,17 @@ At (Audit association macro)
 [39m 1║ [35mpackage [39mcom[36m.[39merrors
 [39m 3║ [35massociation [39mDummyClass2HasCreatedBy
 [39m 4║ [36m{
+[39m 5║     [39mdummyClass2CreatedBy[36m: [39mDummyClass2[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m                          [38;5;8m-----------[31m
+[39m 6║     [39mcreatedBy[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mcreatedBy [32mfinal[36m;
 [39m 8║     [35mrelationship [32mthis[36m.[39mcreatedById [35m== [39mUser[36m.[39mid
 [39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m 9║ [36m}
 [39m11║ [35massociation [39mDummyClass2HasLastUpdatedBy
 [39m12║ [36m{
+[39m13║     [39mdummyClass2LastUpdatedBy[36m: [39mDummyClass2[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m                              [38;5;8m-----------[31m
+[39m14║     [39mlastUpdatedBy[36m: [39mUser[36m[[34m1[36m..[34m1[36m] [32mlastUpdatedBy[36m;
 [39m16║     [35mrelationship [32mthis[36m.[39mcreatedById [35m== [39mUser[36m.[39mid
 [39m  ║ [31m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m17║ [36m}
