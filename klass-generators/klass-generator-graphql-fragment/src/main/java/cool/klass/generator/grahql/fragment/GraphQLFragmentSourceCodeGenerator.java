@@ -66,7 +66,8 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 	private static String getClassifierSourceCode(Classifier classifier, SetIterable<String> emptyFormNames)
 	{
-		return GraphQLFragmentSourceCodeGenerator.getForms(classifier)
+		return classifier
+			.getGeneratedProjectionForms()
 			.collect((excludedEnd) ->
 				GraphQLFragmentSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd, emptyFormNames)
 			)
@@ -80,7 +81,8 @@ public final class GraphQLFragmentSourceCodeGenerator
 		while (true)
 		{
 			ImmutableList<String> newlyEmpty = classifiers.flatCollect((classifier) ->
-				GraphQLFragmentSourceCodeGenerator.getForms(classifier)
+				classifier
+					.getGeneratedProjectionForms()
 					.select((excludedEnd) ->
 						GraphQLFragmentSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd, result).isEmpty()
 					)
@@ -95,24 +97,6 @@ public final class GraphQLFragmentSourceCodeGenerator
 			}
 			result.addAllIterable(newlyEmpty);
 		}
-	}
-
-	private static ImmutableList<Optional<AssociationEnd>> getForms(Classifier classifier)
-	{
-		return Lists.immutable
-			.with(Optional.<AssociationEnd>empty())
-			.newWithAll(GraphQLFragmentSourceCodeGenerator.getEndsExcludedByParents(classifier).collect(Optional::of));
-	}
-
-	private static ImmutableList<AssociationEnd> getEndsExcludedByParents(Classifier classifier)
-	{
-		return GraphQLFragmentSourceCodeGenerator.getSelectedReferenceProperties(classifier, false)
-			.selectInstancesOf(AssociationEnd.class)
-			.select(
-				(associationEnd) ->
-					associationEnd.getOpposite().getType() == classifier &&
-					GraphQLFragmentSourceCodeGenerator.isNamedFragment(associationEnd.getOpposite())
-			);
 	}
 
 	private static String getFormSourceCode(
@@ -230,7 +214,8 @@ public final class GraphQLFragmentSourceCodeGenerator
 		SetIterable<String> emptyFormNames
 	)
 	{
-		return GraphQLFragmentSourceCodeGenerator.getSelectedReferenceProperties(classifier, subClassMode)
+		return classifier
+			.getGeneratedProjectionReferenceProperties(subClassMode)
 			.reject((referenceProperty) -> Optional.of(referenceProperty).equals(excludedEnd))
 			.collect((referenceProperty) ->
 				GraphQLFragmentSourceCodeGenerator.getReferencePropertySourceCode(
@@ -239,38 +224,6 @@ public final class GraphQLFragmentSourceCodeGenerator
 					emptyFormNames
 				)
 			);
-	}
-
-	private static ImmutableList<ReferenceProperty> getSelectedReferenceProperties(
-		Classifier classifier,
-		boolean subClassMode
-	)
-	{
-		ImmutableList<ReferenceProperty> properties = subClassMode ?
-			classifier.getDeclaredReferenceProperties() :
-			classifier.getReferenceProperties();
-
-		return properties
-			.select(
-				(referenceProperty) ->
-					GraphQLFragmentSourceCodeGenerator.includeInProjection(referenceProperty) ||
-					(!subClassMode && GraphQLFragmentSourceCodeGenerator.isKeyReference(classifier, referenceProperty))
-			)
-			.reject(ReferenceProperty::isPrivate);
-	}
-
-	private static boolean isKeyReference(Classifier classifier, ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			classifier
-				.getKeyProperties()
-				.anySatisfy(
-					(keyProperty) ->
-						keyProperty.isForeignKeyToAnotherClass() &&
-						associationEnd.getOpposite().hasForeignKey(keyProperty)
-				)
-		);
 	}
 
 	private static String getReferencePropertySourceCode(
@@ -311,7 +264,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 	{
 		String indentation = subClassMode ? "\t" : "";
 
-		if (GraphQLFragmentSourceCodeGenerator.isNamedFragment(referenceProperty))
+		if (referenceProperty.isNamedInGeneratedProjection())
 		{
 			String fragmentName = GraphQLFragmentSourceCodeGenerator.getUsedFragmentName(referenceProperty);
 			return emptyFormNames.contains(fragmentName) ? "" : indentation + "\t\t..." + fragmentName + "\n";
@@ -331,29 +284,15 @@ public final class GraphQLFragmentSourceCodeGenerator
 	}
 
 	/**
-	 * Returns whether the reference is selected by naming the fragment of its type, rather than by selecting its key.
+	 * Returns the name of the fragment that the reference uses.
+	 * When the fragment of the reference's type selects the way back, the reference uses the form without it.
 	 */
-	private static boolean isNamedFragment(ReferenceProperty referenceProperty)
-	{
-		return (
-			!referenceProperty.isPrivate() &&
-			GraphQLFragmentSourceCodeGenerator.includeInProjection(referenceProperty) &&
-			(referenceProperty.isOwned() ||
-				GraphQLFragmentSourceCodeGenerator.isOneRequiredToOneOptional(referenceProperty))
-		);
-	}
-
 	private static String getUsedFragmentName(ReferenceProperty referenceProperty)
 	{
-		Classifier type = referenceProperty.getType();
-		Optional<AssociationEnd> wayBack =
-			referenceProperty instanceof AssociationEnd associationEnd ?
-				Optional.of(associationEnd.getOpposite()) :
-				Optional.empty();
-		Optional<AssociationEnd> excludedEnd = wayBack.filter((end) ->
-			GraphQLFragmentSourceCodeGenerator.getSelectedReferenceProperties(type, false).contains(end)
+		return GraphQLFragmentSourceCodeGenerator.getFragmentName(
+			referenceProperty.getType(),
+			referenceProperty.getEndExcludedFromGeneratedProjection()
 		);
-		return GraphQLFragmentSourceCodeGenerator.getFragmentName(type, excludedEnd);
 	}
 
 	private static String getKeysSourceCode(Classifier type, ReferenceProperty reachedThrough, String indentation)
@@ -392,26 +331,6 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 		return (
 			indentation + associationEnd.getName() + "\n" + indentation + "{\n" + keysSourceCode + indentation + "}\n"
-		);
-	}
-
-	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			associationEnd.getMultiplicity().isToOne() &&
-			!associationEnd.getMultiplicity().isRequired() &&
-			associationEnd.getOpposite().getMultiplicity().isToOne() &&
-			associationEnd.getOpposite().getMultiplicity().isRequired()
-		);
-	}
-
-	private static boolean includeInProjection(ReferenceProperty referenceProperty)
-	{
-		return (
-			!(referenceProperty instanceof AssociationEnd associationEnd) ||
-			associationEnd.getOwningAssociation().getTargetAssociationEnd() == associationEnd ||
-			(associationEnd.isToSelf() && associationEnd.getMultiplicity().isToOne())
 		);
 	}
 }
