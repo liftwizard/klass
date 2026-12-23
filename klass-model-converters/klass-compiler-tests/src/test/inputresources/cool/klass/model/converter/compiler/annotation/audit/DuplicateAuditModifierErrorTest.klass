@@ -21,7 +21,7 @@ class DummyClass systemTemporal versioned audited
 class DummyClass2 systemTemporal versioned audited
 {
     id             : Long id;
-    createdById    : String createdBy lastUpdatedBy maximumLength(256);
+    createdById    : String createdBy lastUpdatedBy userId maximumLength(256);
 }
 
 association CreatedBy
