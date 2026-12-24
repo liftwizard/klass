@@ -22,6 +22,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
 
@@ -82,6 +83,13 @@ public class AntlrMultiplicity
 	public MultiplicityContext getElementContext()
 	{
 		return (MultiplicityContext) super.getElementContext();
+	}
+
+	@Nonnull
+	@Override
+	public ElementBuilder<?> getElementBuilder()
+	{
+		return this.multiplicityOwner.getElementBuilder();
 	}
 
 	@Nullable

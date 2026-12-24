@@ -905,7 +905,10 @@ class PersistentWriterValidatorTest
 				this.synchronize(changedReference, "changed_source", "FinalReferenceKeySourceProjection", true)
 			)
 				.isInstanceOf(MithraBusinessException.class)
-				.hasMessage("cannot change a readonly or primary key attribute which is already persisted in database");
+				.hasRootCauseInstanceOf(AssertionError.class)
+				.hasRootCauseMessage(
+					"Expected no change to final association end 'FinalReferenceKeyTarget.source: FinalReferenceKeySource[0..1]'. cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator must run first, and its errors must stop the request."
+				);
 		}
 		assertThatThrownBy(() ->
 			this.synchronize(

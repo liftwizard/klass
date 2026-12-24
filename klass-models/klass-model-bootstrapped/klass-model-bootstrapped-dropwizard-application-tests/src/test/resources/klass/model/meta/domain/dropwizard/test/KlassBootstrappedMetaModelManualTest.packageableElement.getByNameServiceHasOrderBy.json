@@ -11,7 +11,11 @@
 			{
 				"name": "Service"
 			},
-			"associationEndModifiers": [],
+			"associationEndModifiers": [
+				{
+					"keyword": "final"
+				}
+			],
 			"orderBys": []
 		},
 		{

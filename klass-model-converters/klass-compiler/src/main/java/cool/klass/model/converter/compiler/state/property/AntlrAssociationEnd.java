@@ -421,7 +421,9 @@ public class AntlrAssociationEnd
 		boolean endIsFinal = this.isFinal();
 		ImmutableList<AntlrDataTypeProperty<?>> mismatchedForeignKeys = endIsFinal ?
 			nonAuditForeignKeys.reject(AntlrProperty::isFinal) :
-			nonAuditForeignKeys.select((foreignKey) -> foreignKey.isFinal() && !foreignKey.isKey());
+			allForeignKeys.allSatisfy(AntlrProperty::isFinal) ?
+				nonAuditForeignKeys :
+				Lists.immutable.empty();
 		String mismatch = AntlrAssociationEnd.getMismatch(
 			endIsFinal ? "is final" : "is not final",
 			endIsFinal ? "not final" : "final",
@@ -556,6 +558,11 @@ public class AntlrAssociationEnd
 	public boolean hasForeignKeys()
 	{
 		return this.foreignKeys.notEmpty();
+	}
+
+	public boolean isFinalImpliedByForeignKeys()
+	{
+		return this.hasForeignKeys() && this.foreignKeys.keysView().allSatisfy(AntlrDataTypeProperty::isKey);
 	}
 
 	public MutableOrderedMap<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>> getForeignKeys()

@@ -87,3 +87,16 @@ interface NotUserSignature
 {
     createdBy: NotUserClass[1..1] createdBy;
 }
+
+class LastUpdatedByInKey
+{
+    lastUpdatedById: String key private maximumLength(256);
+}
+
+association LastUpdatedByInKeyHasUser
+{
+    lastUpdatedByInKeys: LastUpdatedByInKey[0..*];
+    lastUpdatedBy: User[1..1] lastUpdatedBy;
+
+    relationship this.lastUpdatedById == User.id
+}

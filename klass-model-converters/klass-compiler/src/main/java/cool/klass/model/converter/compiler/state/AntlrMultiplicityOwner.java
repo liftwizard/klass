@@ -18,8 +18,13 @@ package cool.klass.model.converter.compiler.state;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
+
 public interface AntlrMultiplicityOwner
 	extends IAntlrElement
 {
 	void enterMultiplicity(@Nonnull AntlrMultiplicity multiplicity);
+
+	@Nonnull
+	ElementBuilder<?> getElementBuilder();
 }
