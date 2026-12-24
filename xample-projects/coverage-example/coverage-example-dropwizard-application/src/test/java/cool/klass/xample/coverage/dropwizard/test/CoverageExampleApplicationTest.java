@@ -104,6 +104,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildGrandOwner.get", "subclassChildGrandOwner", 7);
 		this.assertUrlReturns("subclassChildOwner.get", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.get", "abstractSubclassChild", 4);
+		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 9);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -203,6 +204,7 @@ class CoverageExampleApplicationTest
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
 		this.subclassChildOwnerWrites();
+		this.abstractInterfaceMemberWrites();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
@@ -833,6 +835,30 @@ class CoverageExampleApplicationTest
 				Status.INTERNAL_SERVER_ERROR
 			)
 		);
+	}
+
+	private void abstractInterfaceMemberWrites()
+	{
+		var postTestName = "abstractInterfaceMember.post";
+		Client client = this.getClient(postTestName);
+		this.assertResponse(postTestName, Status.CREATED, 1, () ->
+			client
+				.target("http://localhost:{port}/api/abstractInterfaceMember")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+			client
+				.target("http://localhost:{port}/api/abstractInterfaceMember/AbstractInterfaceMember key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("abstractInterfaceMember.put.json5")))
+		);
+		this.assertUrlReturns("abstractInterfaceMember.getAfterPut", "abstractInterfaceMember", 11);
 	}
 
 	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)

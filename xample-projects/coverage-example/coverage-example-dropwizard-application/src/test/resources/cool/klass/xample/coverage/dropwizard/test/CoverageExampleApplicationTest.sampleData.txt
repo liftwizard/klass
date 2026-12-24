@@ -5,6 +5,13 @@ key                                  , inheritedRequiredString                  
 "AbstractInheritedProperties key 3 ☝", "AbstractInheritedProperties inheritedRequiredString 3 ☝", "AbstractInheritedProperties inheritedOptionalString 3 ☝"
 "AbstractInheritedProperties key 4 ✌", "AbstractInheritedProperties inheritedRequiredString 4 ✌", null
 
+class cool.klass.xample.coverage.AbstractInterfaceMember
+key                              , value
+"AbstractInterfaceMember key 1 ☝", "AbstractInterfaceMember value 1 ☝"
+"AbstractInterfaceMember key 2 ✌", "AbstractInterfaceMember value 2 ✌"
+"AbstractInterfaceMember key 3 ☝", "AbstractInterfaceMember value 3 ☝"
+"AbstractInterfaceMember key 4 ✌", "AbstractInterfaceMember value 4 ✌"
+
 class cool.klass.xample.coverage.AbstractPolymorphicChild
 key                               , ownerKey                  , value
 "AbstractPolymorphicChild key 1 ☝", "PolymorphicOwner key 1 ☝", "AbstractPolymorphicChild value 1 ☝"
@@ -128,6 +135,16 @@ class cool.klass.xample.coverage.InterfaceEndTarget
 key                         , value
 "InterfaceEndTarget key 1 ☝", "InterfaceEndTarget value 1 ☝"
 "InterfaceEndTarget key 2 ✌", "InterfaceEndTarget value 2 ✌"
+
+class cool.klass.xample.coverage.InterfaceMemberImplementingSubclass
+key                              , interfaceValue
+"AbstractInterfaceMember key 1 ☝", "InterfaceMemberInterface interfaceValue 1 ☝"
+"AbstractInterfaceMember key 2 ✌", "InterfaceMemberInterface interfaceValue 2 ✌"
+
+class cool.klass.xample.coverage.InterfaceMemberOtherSubclass
+key
+"AbstractInterfaceMember key 3 ☝"
+"AbstractInterfaceMember key 4 ✌"
 
 class cool.klass.xample.coverage.OrFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , status

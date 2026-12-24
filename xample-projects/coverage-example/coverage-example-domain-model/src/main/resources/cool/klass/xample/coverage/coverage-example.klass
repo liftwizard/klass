@@ -2800,3 +2800,56 @@ service AbstractSubclassChildResource on AbstractSubclassChild
             projection  : AbstractSubclassChildProjection;
         }
 }
+
+// A projection member qualified by an interface that only one subclass of the projection's class implements.
+class AbstractInterfaceMember
+    abstract
+{
+    key: String key;
+    value: String;
+}
+
+interface InterfaceMemberInterface
+{
+    interfaceValue: String;
+}
+
+class InterfaceMemberImplementingSubclass
+    extends AbstractInterfaceMember
+    implements InterfaceMemberInterface
+{
+}
+
+class InterfaceMemberOtherSubclass
+    extends AbstractInterfaceMember
+{
+}
+
+projection AbstractInterfaceMemberProjection on AbstractInterfaceMember
+{
+    key                                    : "AbstractInterfaceMember key",
+    value                                  : "AbstractInterfaceMember value",
+    InterfaceMemberInterface.interfaceValue: "InterfaceMemberInterface interfaceValue",
+}
+
+service AbstractInterfaceMemberResource on AbstractInterfaceMember
+{
+    /abstractInterfaceMember
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInterfaceMemberProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : AbstractInterfaceMemberProjection;
+        }
+    /abstractInterfaceMember/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}

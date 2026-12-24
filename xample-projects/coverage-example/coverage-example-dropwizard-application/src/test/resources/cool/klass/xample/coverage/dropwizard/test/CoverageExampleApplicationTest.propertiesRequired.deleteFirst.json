@@ -3,13 +3,13 @@
 	{
 		"multiplicity": "1..1",
 		"projection": "cool.klass.xample.coverage.PropertiesRequiredProjection",
-		"transactionTimestamp": "2001-10-29T23:59:59Z"
+		"transactionTimestamp": "2001-11-08T23:59:59Z"
 	},
 	"_data":
 	{
 		"propertiesRequiredId": 1,
-		"systemFrom": "2001-10-24T23:59:59Z",
-		"systemTo": "2001-10-29T23:59:59Z",
+		"systemFrom": "2001-11-03T23:59:59Z",
+		"systemTo": "2001-11-08T23:59:59Z",
 		"createdOn": "1999-12-31T23:59:00Z",
 		"requiredString": "PropertiesRequired requiredString patched",
 		"requiredInteger": 1,
@@ -22,8 +22,8 @@
 		"requiredDerived": "cool.klass.xample.coverage.PropertiesRequired.getRequiredDerived",
 		"version":
 		{
-			"systemFrom": "2001-10-24T23:59:59Z",
-			"systemTo": "2001-10-29T23:59:59Z",
+			"systemFrom": "2001-11-03T23:59:59Z",
+			"systemTo": "2001-11-08T23:59:59Z",
 			"createdOn": "1999-12-31T23:59:00Z",
 			"number": 2,
 			"createdBy":

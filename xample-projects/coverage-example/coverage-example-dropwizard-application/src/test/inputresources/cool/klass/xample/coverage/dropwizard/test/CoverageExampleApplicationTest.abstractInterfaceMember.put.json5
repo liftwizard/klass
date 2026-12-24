@@ -1,0 +1,5 @@
+{
+	__typename: "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
+	value: "put value",
+	interfaceValue: "put interface value",
+}

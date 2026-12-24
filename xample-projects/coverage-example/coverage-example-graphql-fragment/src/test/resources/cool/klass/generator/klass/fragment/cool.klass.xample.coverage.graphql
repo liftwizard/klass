@@ -1041,6 +1041,34 @@ fragment SubclassToOneChildFragment on SubclassToOneChild
 	toOneValue
 }
 
+fragment AbstractInterfaceMemberFragment on AbstractInterfaceMember
+{
+	__typename
+	_klassTypeName
+	key
+	value
+}
+
+fragment InterfaceMemberInterfaceFragment on InterfaceMemberInterface
+{
+	__typename
+	_klassTypeName
+	interfaceValue
+}
+
+fragment InterfaceMemberImplementingSubclassFragment on InterfaceMemberImplementingSubclass
+{
+	key
+	interfaceValue
+	value
+}
+
+fragment InterfaceMemberOtherSubclassFragment on InterfaceMemberOtherSubclass
+{
+	key
+	value
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

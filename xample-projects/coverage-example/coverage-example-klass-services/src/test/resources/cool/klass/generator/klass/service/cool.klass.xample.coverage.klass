@@ -1317,3 +1317,57 @@ service AbstractSubclassChildResource on AbstractSubclassChild
             projection  : AbstractSubclassChildProjection;
         }
 }
+
+service AbstractInterfaceMemberResource on AbstractInterfaceMember
+{
+    /abstractInterfaceMember/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractInterfaceMemberProjection;
+        }
+    /abstractInterfaceMember
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInterfaceMemberProjection;
+        }
+}
+
+service InterfaceMemberImplementingSubclassResource on InterfaceMemberImplementingSubclass
+{
+    /interfaceMemberImplementingSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InterfaceMemberImplementingSubclassProjection;
+        }
+    /interfaceMemberImplementingSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InterfaceMemberImplementingSubclassProjection;
+        }
+}
+
+service InterfaceMemberOtherSubclassResource on InterfaceMemberOtherSubclass
+{
+    /interfaceMemberOtherSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InterfaceMemberOtherSubclassProjection;
+        }
+    /interfaceMemberOtherSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InterfaceMemberOtherSubclassProjection;
+        }
+}
