@@ -1089,6 +1089,26 @@ fragment InterfaceMemberOtherSubclassFragment on InterfaceMemberOtherSubclass
 	value
 }
 
+fragment AbstractTypeNameOnlyFragment on AbstractTypeNameOnly
+{
+	__typename
+	_klassTypeName
+	key
+	value
+}
+
+fragment TypeNameOnlyFirstSubclassFragment on TypeNameOnlyFirstSubclass
+{
+	key
+	value
+}
+
+fragment TypeNameOnlySecondSubclassFragment on TypeNameOnlySecondSubclass
+{
+	key
+	value
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

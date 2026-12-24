@@ -2890,3 +2890,43 @@ service AbstractInterfaceMemberResource on AbstractInterfaceMember
             criteria    : this.key == key;
         }
 }
+
+// An abstract class whose projection has no subclass members, so a list read needs the subclass of each row only for its type name.
+class AbstractTypeNameOnly
+    abstract
+{
+    key: String key;
+    value: String;
+}
+
+class TypeNameOnlyFirstSubclass
+    extends AbstractTypeNameOnly
+{
+}
+
+class TypeNameOnlySecondSubclass
+    extends AbstractTypeNameOnly
+{
+}
+
+projection AbstractTypeNameOnlyProjection on AbstractTypeNameOnly
+{
+    key  : "AbstractTypeNameOnly key",
+    value: "AbstractTypeNameOnly value",
+}
+
+service AbstractTypeNameOnlyResource on AbstractTypeNameOnly
+{
+    /abstractTypeNameOnly
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractTypeNameOnlyProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : AbstractTypeNameOnlyProjection;
+        }
+}

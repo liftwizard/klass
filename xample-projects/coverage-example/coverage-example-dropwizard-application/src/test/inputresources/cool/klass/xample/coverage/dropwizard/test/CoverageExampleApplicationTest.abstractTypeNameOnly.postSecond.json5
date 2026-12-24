@@ -1,0 +1,5 @@
+{
+	__typename: "cool.klass.xample.coverage.TypeNameOnlySecondSubclass",
+	key: "posted second key",
+	value: "posted second value",
+}

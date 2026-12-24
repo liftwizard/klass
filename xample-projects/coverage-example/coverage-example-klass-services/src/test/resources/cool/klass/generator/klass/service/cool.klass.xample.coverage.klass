@@ -1407,3 +1407,57 @@ service InterfaceMemberOtherSubclassResource on InterfaceMemberOtherSubclass
             projection  : InterfaceMemberOtherSubclassProjection;
         }
 }
+
+service AbstractTypeNameOnlyResource on AbstractTypeNameOnly
+{
+    /abstractTypeNameOnly/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractTypeNameOnlyProjection;
+        }
+    /abstractTypeNameOnly
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractTypeNameOnlyProjection;
+        }
+}
+
+service TypeNameOnlyFirstSubclassResource on TypeNameOnlyFirstSubclass
+{
+    /typeNameOnlyFirstSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : TypeNameOnlyFirstSubclassProjection;
+        }
+    /typeNameOnlyFirstSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TypeNameOnlyFirstSubclassProjection;
+        }
+}
+
+service TypeNameOnlySecondSubclassResource on TypeNameOnlySecondSubclass
+{
+    /typeNameOnlySecondSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : TypeNameOnlySecondSubclassProjection;
+        }
+    /typeNameOnlySecondSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TypeNameOnlySecondSubclassProjection;
+        }
+}
