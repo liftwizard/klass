@@ -28,6 +28,7 @@ import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.AssertValuesMatchPropertyVisitor;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
@@ -89,7 +90,7 @@ public abstract class AbstractIncomingDataModelValidator
 	{
 		this.dataStore = Objects.requireNonNull(dataStore);
 		this.userKlass = Objects.requireNonNull(userKlass);
-		this.klass = Objects.requireNonNull(klass);
+		this.klass = IncomingTypeResolver.resolve(klass, objectNode);
 		this.mutationContext = Objects.requireNonNull(mutationContext);
 		this.objectNode = Objects.requireNonNull(objectNode);
 		this.errors = Objects.requireNonNull(errors);

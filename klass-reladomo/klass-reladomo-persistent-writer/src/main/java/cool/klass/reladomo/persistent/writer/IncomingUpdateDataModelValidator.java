@@ -35,6 +35,7 @@ import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -61,6 +62,11 @@ public class IncomingUpdateDataModelValidator
 	protected final Object persistentInstance;
 
 	protected final boolean isInComposite;
+
+	@Nonnull
+	private final Klass declaredClass;
+
+	private final boolean isTypeChanged;
 
 	public IncomingUpdateDataModelValidator(
 		@Nonnull DataStore dataStore,
@@ -90,8 +96,14 @@ public class IncomingUpdateDataModelValidator
 			pathHere,
 			isRoot
 		);
+		this.declaredClass = Objects.requireNonNull(klass);
 		this.operationMode = Objects.requireNonNull(operationMode);
-		this.persistentInstance = Objects.requireNonNull(persistentInstance);
+		Optional<Object> concreteInstance =
+			klass == this.klass ?
+				Optional.of(persistentInstance) :
+				Optional.ofNullable(dataStore.getSubClass(persistentInstance, klass, this.klass));
+		this.isTypeChanged = concreteInstance.isEmpty();
+		this.persistentInstance = concreteInstance.orElse(persistentInstance);
 		this.isInComposite = isInComposite;
 	}
 
@@ -123,6 +135,37 @@ public class IncomingUpdateDataModelValidator
 			true
 		);
 		validator.validate();
+	}
+
+	@Override
+	public void validate()
+	{
+		if (!this.isTypeChanged)
+		{
+			super.validate();
+			return;
+		}
+
+		if (this.isRoot)
+		{
+			this.contextStack.runWithContext(new ContextNode(this.declaredClass), this::handleTypeChanged);
+		}
+		else
+		{
+			this.handleTypeChanged();
+		}
+	}
+
+	private void handleTypeChanged()
+	{
+		String error = String.format(
+			"Error at %s. Expected '%s' to be %s, the type of the existing object, but got %s. An object cannot change its type.",
+			this.getContextString(),
+			IncomingTypeResolver.TYPE_NAME_FIELD,
+			this.dataStore.getMostSpecificSubclass(this.persistentInstance, this.declaredClass).getFullyQualifiedName(),
+			this.objectNode.path(IncomingTypeResolver.TYPE_NAME_FIELD)
+		);
+		this.errors.add(error);
 	}
 
 	// region DataTypeProperties

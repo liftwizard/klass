@@ -1,0 +1,25 @@
+{
+	key: "invalid types key",
+	value: "invalid types value",
+	children: [
+		{
+			key: "child without type key",
+			value: "child without type value",
+		},
+		{
+			__typename: "cool.klass.xample.coverage.AbstractPolymorphicChild",
+			key: "abstract child key",
+			value: "abstract child value",
+		},
+		{
+			__typename: "cool.klass.xample.coverage.PolymorphicOwner",
+			key: "unrelated child key",
+			value: "unrelated child value",
+		},
+		{
+			__typename: 1,
+			key: "numeric type child key",
+			value: "numeric type child value",
+		},
+	],
+}
