@@ -96,10 +96,10 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("propertiesRequired.getFirst", "propertiesRequired/1");
 		this.assertUrlReturns("propertiesRequired.getSecond", "propertiesRequired/2");
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
-		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass");
-		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties");
-		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource");
-		this.assertUrlReturns("polymorphicOwner.get", "polymorphicOwner");
+		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass", 2);
+		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties", 9);
+		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource", 3);
+		this.assertUrlReturns("polymorphicOwner.get", "polymorphicOwner", 4);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -111,8 +111,8 @@ class CoverageExampleApplicationTest
 		this.versionedOwnedSourcePutNullGrandchild();
 		this.unownedNaturalOptionalManyToOnePutWithoutTarget();
 		this.compositeKeyReferenceSourcePost();
-		this.ownedPost("ownedNaturalOneToManySource", "ownedNaturalOneToManySource/source key 1");
-		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3");
+		this.ownedPost("ownedNaturalOneToManySource", "ownedNaturalOneToManySource/source key 1", 2, 2);
+		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3", 2, 2);
 		this.assertUrlReturns(
 			"ownedSyntheticOneToOneSource.getLiteralList",
 			"ownedSyntheticOneToOneSource/literalList"
@@ -180,7 +180,7 @@ class CoverageExampleApplicationTest
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
 		this.propertiesRequiredDeleteFirst();
 		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists");
-		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1");
+		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1", 6, 3);
 		this.assertUrlReturns("orderByPathTarget.get", "orderByPathTarget");
 		this.propertiesOptionalPutNowAndInfinity();
 	}
@@ -413,13 +413,14 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesRequired.deleteFirst");
 
-		Response deleteResponse = client
-			.target("http://localhost:{port}/api/propertiesRequired/1")
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation User userId 1")
-			.delete();
-		this.assertResponse("propertiesRequired.deleteFirst", Status.OK, deleteResponse);
+		this.assertResponse("propertiesRequired.deleteFirst", Status.OK, 6, () ->
+			client
+				.target("http://localhost:{port}/api/propertiesRequired/1")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.delete()
+		);
 	}
 
 	private void unownedNaturalOptionalManyToOnePutWithoutTarget()
@@ -503,44 +504,49 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("versionedOwnedSource.putNullGrandchild");
 
-		Response getBeforeResponse = client
-			.target(VERSIONED_OWNED_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.get();
-		this.assertResponse("versionedOwnedSource.putNullGrandchild1", Status.OK, getBeforeResponse);
+		this.assertResponse("versionedOwnedSource.putNullGrandchild1", Status.OK, 5, () ->
+			client
+				.target(VERSIONED_OWNED_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get()
+		);
 
 		// The stored item has a grandchild, so an explicit null grandchild deletes it and increments the version
-		Response putResponse = client
-			.target(VERSIONED_OWNED_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation User userId 1")
-			.put(Entity.json(this.slurp("versionedOwnedSource.putNullGrandchild.json5")));
-		this.assertResponse("versionedOwnedSource.putNullGrandchild2", Status.OK, putResponse);
+		this.assertResponse("versionedOwnedSource.putNullGrandchild2", Status.OK, 14, () ->
+			client
+				.target(VERSIONED_OWNED_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.put(Entity.json(this.slurp("versionedOwnedSource.putNullGrandchild.json5")))
+		);
 
-		Response getAfterResponse = client
-			.target(VERSIONED_OWNED_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.get();
-		this.assertResponse("versionedOwnedSource.putNullGrandchild3", Status.OK, getAfterResponse);
+		this.assertResponse("versionedOwnedSource.putNullGrandchild3", Status.OK, 5, () ->
+			client
+				.target(VERSIONED_OWNED_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get()
+		);
 
 		// The stored item now has no grandchild, so an explicit null grandchild changes nothing and leaves the version alone
-		Response putAgainResponse = client
-			.target(VERSIONED_OWNED_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation User userId 1")
-			.put(Entity.json(this.slurp("versionedOwnedSource.putNullGrandchildAgain.json5")));
-		this.assertResponse("versionedOwnedSource.putNullGrandchild4", Status.OK, putAgainResponse);
+		this.assertResponse("versionedOwnedSource.putNullGrandchild4", Status.OK, 11, () ->
+			client
+				.target(VERSIONED_OWNED_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.put(Entity.json(this.slurp("versionedOwnedSource.putNullGrandchildAgain.json5")))
+		);
 
-		Response getAfterAgainResponse = client
-			.target(VERSIONED_OWNED_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.get();
-		this.assertResponse("versionedOwnedSource.putNullGrandchild5", Status.OK, getAfterAgainResponse);
+		this.assertResponse("versionedOwnedSource.putNullGrandchild5", Status.OK, 5, () ->
+			client
+				.target(VERSIONED_OWNED_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get()
+		);
 	}
 
 	private void everyTypeKeyPropertyPostWithProjection(String name, String path)
@@ -579,106 +585,115 @@ class CoverageExampleApplicationTest
 		this.assertResponse(testName, Status.CREATED, response);
 	}
 
-	private void ownedPost(String path, String createdPath)
+	private void ownedPost(String path, String createdPath, int expectedPostDatabaseCount, int expectedGetDatabaseCount)
 	{
 		String testName = path + ".post";
-		Response response = this.getClient(testName)
-			.target("http://localhost:{port}/api/" + path)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.post(Entity.json(this.slurp(testName + ".json5")));
-		this.assertResponse(testName, Status.CREATED, response);
+		this.assertResponse(testName, Status.CREATED, expectedPostDatabaseCount, () ->
+			this.getClient(testName)
+				.target("http://localhost:{port}/api/" + path)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(testName + ".json5")))
+		);
 
-		this.assertUrlReturns(path + ".getAfterPost", createdPath);
+		this.assertUrlReturns(path + ".getAfterPost", createdPath, expectedGetDatabaseCount);
 	}
 
 	private void inheritedPropertiesFirstSubclassWrites()
 	{
 		var postTestName = "inheritedPropertiesFirstSubclass.post";
 		Client client = this.getClient(postTestName);
-		Response postResponse = client
-			.target("http://localhost:{port}/api/inheritedPropertiesFirstSubclass")
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.post(Entity.json(this.slurp(postTestName + ".json5")));
-		this.assertResponse(postTestName, Status.CREATED, postResponse);
+		this.assertResponse(postTestName, Status.CREATED, 0, () ->
+			client
+				.target("http://localhost:{port}/api/inheritedPropertiesFirstSubclass")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
 
-		Response putResponse = client
-			.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.put(Entity.json(this.slurp("inheritedPropertiesFirstSubclass.put.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
-		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterPut", "inheritedPropertiesFirstSubclass");
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
+			client
+				.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("inheritedPropertiesFirstSubclass.put.json5")))
+		);
+		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterPut", "inheritedPropertiesFirstSubclass", 2);
 
-		Response deleteResponse = client
-			.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.delete();
-		this.assertResponse("inheritedPropertiesFirstSubclass.delete", Status.OK, deleteResponse);
-		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass");
-		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties");
+		this.assertResponse("inheritedPropertiesFirstSubclass.delete", Status.OK, 5, () ->
+			client
+				.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.delete()
+		);
+		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass", 2);
+		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties", 9);
 	}
 
 	private void superclassAssociationSourceWrites()
 	{
 		var postTestName = "superclassAssociationSource.post";
 		Client client = this.getClient(postTestName);
-		Response postResponse = client
-			.target("http://localhost:{port}/api/superclassAssociationSource")
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.post(Entity.json(this.slurp(postTestName + ".json5")));
-		this.assertResponse(postTestName, Status.CREATED, postResponse);
+		this.assertResponse(postTestName, Status.CREATED, 2, () ->
+			client
+				.target("http://localhost:{port}/api/superclassAssociationSource")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
 
-		Response putResponse = client
-			.target(SUPERCLASS_ASSOCIATION_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.put(Entity.json(this.slurp("superclassAssociationSource.put.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
-		this.assertUrlReturns("superclassAssociationSource.getAfterPut", "superclassAssociationSource");
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+			client
+				.target(SUPERCLASS_ASSOCIATION_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("superclassAssociationSource.put.json5")))
+		);
+		this.assertUrlReturns("superclassAssociationSource.getAfterPut", "superclassAssociationSource", 3);
 	}
 
 	private void polymorphicOwnerWrites()
 	{
 		var postTestName = "polymorphicOwner.post";
 		Client client = this.getClient(postTestName);
-		Response postResponse = client
-			.target("http://localhost:{port}/api/polymorphicOwner")
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.post(Entity.json(this.slurp(postTestName + ".json5")));
 		// TODO: A child of an abstract type cannot name its subclass, so the type and the subclass's properties are reported as unknown.
-		this.assertResponse(postTestName, Status.BAD_REQUEST, postResponse);
+		this.assertResponse(postTestName, Status.BAD_REQUEST, 0, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
 
 		var putTestName = "polymorphicOwner.put";
-		Response putResponse = client
-			.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.put(Entity.json(this.slurp(putTestName + ".json5")));
 		// TODO: Replacing fails the same way.
-		this.assertResponse(putTestName, Status.BAD_REQUEST, putResponse);
+		this.assertResponse(putTestName, Status.BAD_REQUEST, 0, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp(putTestName + ".json5")))
+		);
 
-		Response deleteResponse = client
-			.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 2 ✌")
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.delete();
-		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
-		this.assertUrlReturns("polymorphicOwner.getAfterDelete", "polymorphicOwner");
-		this.assertUrlReturns("abstractPolymorphicChild.getAfterDelete", "abstractPolymorphicChild");
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 2 ✌")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.delete()
+		);
+		this.assertUrlReturns("polymorphicOwner.getAfterDelete", "polymorphicOwner", 4);
+		this.assertUrlReturns("abstractPolymorphicChild.getAfterDelete", "abstractPolymorphicChild", 3);
 	}
 
 	private void patch(String testName, String path)

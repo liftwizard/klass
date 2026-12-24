@@ -22,6 +22,7 @@ import java.util.List;
 
 import com.gs.fw.common.mithra.MithraManagerProvider;
 import com.gs.fw.common.mithra.list.merge.TopLevelMergeOptions;
+import cool.klass.reladomo.test.extension.ReladomoDatabaseCountExtension;
 import cool.klass.xample.coverage.VersionedOwnedOneToManyGrandchild;
 import cool.klass.xample.coverage.VersionedOwnedOneToManyGrandchildList;
 import cool.klass.xample.coverage.VersionedOwnedOneToManyTarget;
@@ -119,7 +120,7 @@ class VersionedOwnedSourceMergeHookTest
 		);
 		// "terminated" is missing, so it, its children, and its grandchildren are terminated; none may bump its version.
 
-		merge(FIRST_MERGE, incoming);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(30, () -> merge(FIRST_MERGE, incoming));
 
 		var start = "2000-01-01T00:00:00Z";
 		var first = "2000-01-02T00:00:00Z";
@@ -146,13 +147,17 @@ class VersionedOwnedSourceMergeHookTest
 	@ReladomoTestFile("test-data/VersionedOwnedSource.txt")
 	void aLaterTransactionBumpsTheVersionAgain()
 	{
-		merge(
-			FIRST_MERGE,
-			list(source("child-changed", "child value", "child detail", "a", "child a", "b", "child b2"))
+		ReladomoDatabaseCountExtension.assertDatabaseCount(31, () ->
+			merge(
+				FIRST_MERGE,
+				list(source("child-changed", "child value", "child detail", "a", "child a", "b", "child b2"))
+			)
 		);
-		merge(
-			SECOND_MERGE,
-			list(source("child-changed", "child value", "child detail", "a", "child a", "b", "child b3"))
+		ReladomoDatabaseCountExtension.assertDatabaseCount(8, () ->
+			merge(
+				SECOND_MERGE,
+				list(source("child-changed", "child value", "child detail", "a", "child a", "b", "child b3"))
+			)
 		);
 
 		assertEquals(

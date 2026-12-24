@@ -21,6 +21,7 @@ import javax.ws.rs.client.Entity;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.Response.Status;
 
+import cool.klass.reladomo.test.extension.ReladomoDatabaseCount;
 import io.dropwizard.testing.ConfigOverride;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import io.liftwizard.reladomo.test.extension.ReladomoTestFile;
@@ -39,6 +40,7 @@ class StackOverflowGraphQLTest
 
 	@Test
 	@ReladomoTestFile("test-data/existing-question.txt")
+	@ReladomoDatabaseCount(5)
 	void graphqlSmokeTest()
 	{
 		Client client = this.getClient("graphqlSmokeTest");
