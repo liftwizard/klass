@@ -198,6 +198,7 @@ public class AntlrAssociationEnd
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
 		this.reportNonVersionEnd(compilerAnnotationHolder);
+		this.reportFinalWithoutForeignKeys(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
@@ -246,6 +247,42 @@ public class AntlrAssociationEnd
 				Lists.immutable.with(this.classReference)
 			);
 		}
+	}
+
+	private void reportFinalWithoutForeignKeys(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<AntlrModifier> finalModifiers = this.getModifiersByName("final").reject(AntlrModifier::hasMacro);
+		ImmutableList<AntlrDataTypeProperty<?>> oppositeForeignKeys = this.opposite.foreignKeys
+			.keysView()
+			.toImmutableList();
+		if (
+			finalModifiers.isEmpty() ||
+			this.foreignKeys.notEmpty() ||
+			oppositeForeignKeys.isEmpty() ||
+			this.getModifiers().anySatisfy((modifier) ->
+				AntlrAssociationEnd.getImpliedModifierKeywords(modifier.getKeyword()).contains("final")
+			)
+		)
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Association end '%s' may not be final because it has no foreign keys. The foreign keys %s of association '%s' belong to association end '%s'.",
+			this,
+			oppositeForeignKeys,
+			this.owningAssociation.getName(),
+			this.opposite
+		);
+		compilerAnnotationHolder.add(
+			"ERR_FOR_ABS",
+			message,
+			finalModifiers,
+			Lists.immutable
+				.<IAntlrElement>with(this.opposite)
+				.newWithAll(oppositeForeignKeys)
+				.newWithAll(oppositeForeignKeys.flatCollect(this.opposite::getForeignKeyReferences))
+		);
 	}
 
 	private void reportPluralName(CompilerAnnotationHolder compilerAnnotationHolder)
