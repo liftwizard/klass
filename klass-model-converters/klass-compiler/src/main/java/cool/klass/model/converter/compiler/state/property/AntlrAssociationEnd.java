@@ -207,6 +207,53 @@ public class AntlrAssociationEnd
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportForeignKeyMismatches(compilerAnnotationHolder);
 		this.reportForeignKeysPartlyInKey(compilerAnnotationHolder);
+		this.reportFinalImpliedByForeignKeys(compilerAnnotationHolder);
+	}
+
+	private void reportFinalImpliedByForeignKeys(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// The modifiers that imply final are reported with the other inferred modifiers
+		if (
+			!this.isFinalImpliedByForeignKeys() ||
+			this.getModifiers().anySatisfy((modifier) ->
+				AntlrAssociationEnd.getImpliedModifierKeywords(modifier.getKeyword()).contains("final")
+			)
+		)
+		{
+			return;
+		}
+
+		ImmutableList<AntlrModifier> declaredModifiers = this.getModifiersByName("final").reject(
+			AntlrElement::hasMacro
+		);
+		if (declaredModifiers.isEmpty())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Modifier 'final' on association end '%s.%s' is inferred and can be removed, because all of its foreign keys are part of the key.",
+			this.getOwningClassifier().getName(),
+			this.getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_MOD_INF",
+			message,
+			declaredModifiers,
+			Lists.immutable
+				.<IAntlrElement>with(this.opposite.classReference)
+				.newWithAll(this.foreignKeys.keysView())
+				.newWithAll(
+					this.foreignKeys.keysView().flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey)
+				)
+				.newWithAll(
+					this.foreignKeys
+						.keysView()
+						.flatCollect(this::getForeignKeyReferences)
+						.reject(AntlrElement::hasMacro)
+				),
+			AnnotationSeverity.WARNING
+		);
 	}
 
 	private void reportNonVersionEnd(CompilerAnnotationHolder compilerAnnotationHolder)

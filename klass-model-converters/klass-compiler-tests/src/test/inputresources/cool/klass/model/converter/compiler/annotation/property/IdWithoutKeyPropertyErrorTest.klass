@@ -54,3 +54,24 @@ class IdWithKeyAndFinal
 {
     idWithKeyAndFinal: Long id key final;
 }
+
+class CompoundKeyTarget
+{
+    firstId: Long key;
+    secondId: Long key;
+}
+
+class CompoundKeySource
+{
+    targetFirstId: Long key private;
+    targetSecondId: Long key private;
+}
+
+association KeyReferenceWithFinal
+{
+    compoundKeySources: CompoundKeySource[0..*];
+    compoundKeyTarget: CompoundKeyTarget[1..1] final;
+
+    relationship this.targetFirstId == CompoundKeyTarget.firstId
+            && this.targetSecondId == CompoundKeyTarget.secondId
+}
