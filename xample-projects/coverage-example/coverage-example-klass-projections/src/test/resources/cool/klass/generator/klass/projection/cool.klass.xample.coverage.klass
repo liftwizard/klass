@@ -851,6 +851,30 @@ projection SubclassToOneChildProjection on SubclassToOneChild
     toOneValue: "SubclassToOneChild toOneValue",
 }
 
+projection AbstractInterfaceMemberProjection on AbstractInterfaceMember
+{
+    key: "AbstractInterfaceMember key",
+    value: "AbstractInterfaceMember value",
+}
+
+projection InterfaceMemberInterfaceProjection on InterfaceMemberInterface
+{
+    interfaceValue: "InterfaceMemberInterface interfaceValue",
+}
+
+projection InterfaceMemberImplementingSubclassProjection on InterfaceMemberImplementingSubclass
+{
+    key: "AbstractInterfaceMember key",
+    interfaceValue: "InterfaceMemberInterface interfaceValue",
+    value: "AbstractInterfaceMember value",
+}
+
+projection InterfaceMemberOtherSubclassProjection on InterfaceMemberOtherSubclass
+{
+    key: "AbstractInterfaceMember key",
+    value: "AbstractInterfaceMember value",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
