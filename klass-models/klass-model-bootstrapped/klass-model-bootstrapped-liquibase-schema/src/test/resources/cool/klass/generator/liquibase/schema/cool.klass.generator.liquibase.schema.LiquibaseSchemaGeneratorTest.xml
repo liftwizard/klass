@@ -761,17 +761,17 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-54-PROJECTION_WITH_ASSOCIATION_END">
-        <createTable tableName="PROJECTION_WITH_ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-table-54-PROJECTION_WITH_REFERENCE_PROPERTY">
+        <createTable tableName="PROJECTION_WITH_REFERENCE_PROPERTY">
             <column name="ID" type="bigint">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_WITH_ASSOCIATION_END_PK" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_WITH_REFERENCE_PROPERTY_PK" />
             </column>
 
-            <column name="ASSOCIATION_END_CLASS" type="varchar(256)">
+            <column name="REFERENCE_PROPERTY_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
-            <column name="ASSOCIATION_END_NAME" type="varchar(256)">
+            <column name="REFERENCE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
         </createTable>
@@ -1281,11 +1281,11 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-54-PROJECTION_WITH_ASSOCIATION_END_FK_ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-foreign-key-54-PROJECTION_WITH_REFERENCE_PROPERTY_FK_REFERENCE_PROPERTY">
         <addForeignKeyConstraint
-                constraintName="PROJECTION_WITH_ASSOCIATION_END_FK_ASSOCIATION_END"
-                baseTableName="PROJECTION_WITH_ASSOCIATION_END"
-                baseColumnNames="ASSOCIATION_END_CLASS, ASSOCIATION_END_NAME"
+                constraintName="PROJECTION_WITH_REFERENCE_PROPERTY_FK_REFERENCE_PROPERTY"
+                baseTableName="PROJECTION_WITH_REFERENCE_PROPERTY"
+                baseColumnNames="REFERENCE_PROPERTY_CLASSIFIER_NAME, REFERENCE_PROPERTY_NAME"
                 referencedTableName="ASSOCIATION_END"
                 referencedColumnNames="OWNING_CLASS_NAME, NAME"
         />
@@ -1634,12 +1634,12 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-54-PROJECTION_WITH_ASSOCIATION_END_IDX_ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-indices-54-PROJECTION_WITH_REFERENCE_PROPERTY_IDX_REFERENCE_PROPERTY">
         <createIndex
-                indexName="PROJECTION_WITH_ASSOCIATION_END_IDX_ASSOCIATION_END"
-                tableName="PROJECTION_WITH_ASSOCIATION_END">
-            <column name="ASSOCIATION_END_CLASS" />
-            <column name="ASSOCIATION_END_NAME" />
+                indexName="PROJECTION_WITH_REFERENCE_PROPERTY_IDX_REFERENCE_PROPERTY"
+                tableName="PROJECTION_WITH_REFERENCE_PROPERTY">
+            <column name="REFERENCE_PROPERTY_CLASSIFIER_NAME" />
+            <column name="REFERENCE_PROPERTY_NAME" />
         </createIndex>
     </changeSet>
 

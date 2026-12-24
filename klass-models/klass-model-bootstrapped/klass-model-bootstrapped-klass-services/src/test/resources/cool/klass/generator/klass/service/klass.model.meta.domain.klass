@@ -544,21 +544,21 @@ service ProjectionChildResource on ProjectionChild
         }
 }
 
-service ProjectionWithAssociationEndResource on ProjectionWithAssociationEnd
+service ProjectionWithReferencePropertyResource on ProjectionWithReferenceProperty
 {
-    /projectionWithAssociationEnd/{id: Long[1..1]}
+    /projectionWithReferenceProperty/{id: Long[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.id == id;
-            projection  : ProjectionWithAssociationEndProjection;
+            projection  : ProjectionWithReferencePropertyProjection;
         }
-    /projectionWithAssociationEnd
+    /projectionWithReferenceProperty
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : ProjectionWithAssociationEndProjection;
+            projection  : ProjectionWithReferencePropertyProjection;
         }
 }
 

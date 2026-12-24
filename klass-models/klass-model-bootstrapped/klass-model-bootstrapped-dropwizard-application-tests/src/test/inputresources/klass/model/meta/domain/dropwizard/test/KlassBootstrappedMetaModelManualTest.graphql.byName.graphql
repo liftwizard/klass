@@ -384,9 +384,9 @@ fragment ProjectionChildFragment on ProjectionChild
 	{
 		name
 	}
-	... on ProjectionWithAssociationEnd
+	... on ProjectionWithReferenceProperty
 	{
-		associationEnd
+		referenceProperty
 		{
 			owningClass
 			{

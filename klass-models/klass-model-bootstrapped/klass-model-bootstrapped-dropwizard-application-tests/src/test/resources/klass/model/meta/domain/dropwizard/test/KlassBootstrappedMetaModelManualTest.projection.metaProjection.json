@@ -25,7 +25,7 @@
 				"name": "children",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -62,7 +62,7 @@
 				{
 					"name": "ProjectionChild"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -95,7 +95,7 @@
 				{
 					"name": "RootProjection"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -106,7 +106,7 @@
 			},
 			{
 				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-				"name": "associationEnd",
+				"name": "referenceProperty",
 				"children": [
 					{
 						"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
@@ -129,7 +129,7 @@
 							}
 						],
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -156,15 +156,15 @@
 				],
 				"qualifyingClassifier":
 				{
-					"name": "ProjectionWithAssociationEnd"
+					"name": "ProjectionWithReferenceProperty"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
-						"name": "ProjectionWithAssociationEnd"
+						"name": "ProjectionWithReferenceProperty"
 					},
-					"name": "associationEnd"
+					"name": "referenceProperty"
 				}
 			},
 			{
@@ -191,7 +191,7 @@
 				{
 					"name": "ProjectionProjectionReference"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -243,7 +243,7 @@
 							}
 						],
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -272,7 +272,7 @@
 				{
 					"name": "ProjectionDataTypeProperty"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{

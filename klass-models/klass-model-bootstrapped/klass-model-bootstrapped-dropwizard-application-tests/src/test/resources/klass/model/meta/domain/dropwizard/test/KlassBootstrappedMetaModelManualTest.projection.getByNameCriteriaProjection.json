@@ -13,7 +13,7 @@
 				{
 					"name": "BinaryCriteria"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -34,7 +34,7 @@
 				{
 					"name": "BinaryCriteria"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -73,7 +73,7 @@
 				{
 					"name": "OperatorCriteria"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -94,7 +94,7 @@
 				{
 					"name": "OperatorCriteria"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -115,7 +115,7 @@
 				{
 					"name": "EdgePointCriteria"
 				},
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{

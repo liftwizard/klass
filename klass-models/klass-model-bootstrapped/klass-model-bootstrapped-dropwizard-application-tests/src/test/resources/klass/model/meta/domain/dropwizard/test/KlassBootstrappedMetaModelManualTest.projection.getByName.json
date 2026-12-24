@@ -55,7 +55,7 @@
 				"name": "superInterfaces",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -73,7 +73,7 @@
 				"name": "classifierModifiers",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -91,7 +91,7 @@
 				"name": "dataTypeProperties",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -125,7 +125,7 @@
 					}
 				],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -155,7 +155,7 @@
 					}
 				],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -169,7 +169,7 @@
 				"name": "parameterizedProperties",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{

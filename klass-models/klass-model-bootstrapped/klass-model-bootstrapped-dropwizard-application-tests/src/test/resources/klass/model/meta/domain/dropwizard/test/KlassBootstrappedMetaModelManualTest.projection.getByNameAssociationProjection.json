@@ -40,7 +40,7 @@
 				"name": "associationEnds",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -58,7 +58,7 @@
 				"name": "criteria",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{

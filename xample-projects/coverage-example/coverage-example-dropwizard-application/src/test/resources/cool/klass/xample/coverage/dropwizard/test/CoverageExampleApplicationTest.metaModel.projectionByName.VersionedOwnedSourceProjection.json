@@ -40,7 +40,7 @@
 				"name": "version",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -58,7 +58,7 @@
 				"name": "detail",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
@@ -76,7 +76,7 @@
 				"name": "items",
 				"children": [],
 				"qualifyingClassifier": null,
-				"associationEnd":
+				"referenceProperty":
 				{
 					"owningClass":
 					{
