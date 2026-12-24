@@ -21,7 +21,6 @@ import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -83,8 +82,6 @@ public interface DataStore
 	void deleteOrTerminate(@Nonnull Object persistentInstance, @Nonnull Klass klass);
 
 	void purgeAll(@Nonnull Klass klass);
-
-	boolean isInstanceOf(Object persistentInstance, Classifier classifier);
 
 	Klass getMostSpecificSubclass(Object persistentInstance, Klass klass);
 

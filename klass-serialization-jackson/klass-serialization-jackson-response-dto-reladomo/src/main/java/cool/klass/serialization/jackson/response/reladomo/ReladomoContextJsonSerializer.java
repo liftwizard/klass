@@ -174,13 +174,14 @@ public class ReladomoContextJsonSerializer
 		if (projectionPrimitiveMember.isPolymorphic())
 		{
 			Classifier classifier = projectionPrimitiveMember.getProperty().getOwningClassifier();
-			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, classifier);
+			Klass declaringClass = this.getDeclaringKlass(mithraObject, klass, classifier);
+			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, declaringClass, classifier);
 			if (declaringInstance != null)
 			{
 				this.writeProjectionPrimitiveMember(
 					jsonGenerator,
 					declaringInstance,
-					ReladomoContextJsonSerializer.getDeclaringKlass(klass, classifier),
+					declaringClass,
 					projectionPrimitiveMember
 				);
 			}
@@ -194,14 +195,13 @@ public class ReladomoContextJsonSerializer
 	private MithraObject getInstanceDeclaring(
 		@Nonnull MithraObject mithraObject,
 		@Nonnull Klass klass,
+		@Nonnull Klass declaringClass,
 		@Nonnull Classifier classifier
 	)
 	{
-		if (classifier instanceof Klass declaringClass)
-		{
-			return this.getInstanceOfClass(mithraObject, klass, declaringClass);
-		}
-		return this.dataStore.isInstanceOf(mithraObject, classifier) ? mithraObject : null;
+		return declaringClass.isSubTypeOf(classifier) ?
+			this.getInstanceOfClass(mithraObject, klass, declaringClass) :
+			null;
 	}
 
 	@Nullable
@@ -231,9 +231,15 @@ public class ReladomoContextJsonSerializer
 	}
 
 	@Nonnull
-	private static Klass getDeclaringKlass(@Nonnull Klass klass, @Nonnull Classifier classifier)
+	private Klass getDeclaringKlass(
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull Classifier classifier
+	)
 	{
-		return classifier instanceof Klass declaringClass ? declaringClass : klass;
+		return classifier instanceof Klass declaringClass ?
+			declaringClass :
+			this.dataStore.getMostSpecificSubclass(mithraObject, klass);
 	}
 
 	private void writeProjectionPrimitiveMember(
@@ -288,13 +294,14 @@ public class ReladomoContextJsonSerializer
 		if (projectionWithAssociationEnd.isPolymorphic())
 		{
 			Classifier classifier = projectionWithAssociationEnd.getProperty().getOwningClassifier();
-			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, classifier);
+			Klass declaringClass = this.getDeclaringKlass(mithraObject, klass, classifier);
+			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, declaringClass, classifier);
 			if (declaringInstance != null)
 			{
 				this.writeProjectionWithReferenceProperty(
 					jsonGenerator,
 					declaringInstance,
-					ReladomoContextJsonSerializer.getDeclaringKlass(klass, classifier),
+					declaringClass,
 					projectionWithAssociationEnd
 				);
 			}
