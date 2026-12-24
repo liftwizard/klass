@@ -104,7 +104,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildGrandOwner.get", "subclassChildGrandOwner", 7);
 		this.assertUrlReturns("subclassChildOwner.get", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.get", "abstractSubclassChild", 4);
-		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 9);
+		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 6);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -858,7 +858,7 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.put(Entity.json(this.slurp("abstractInterfaceMember.put.json5")))
 		);
-		this.assertUrlReturns("abstractInterfaceMember.getAfterPut", "abstractInterfaceMember", 11);
+		this.assertUrlReturns("abstractInterfaceMember.getAfterPut", "abstractInterfaceMember", 7);
 	}
 
 	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)

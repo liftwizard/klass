@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
 import cool.klass.model.meta.domain.api.Classifier;
+import cool.klass.model.meta.domain.api.Interface;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.model.meta.domain.api.projection.ProjectionChild;
@@ -31,7 +32,9 @@ import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.projection.ProjectionProjectionReference;
 import cool.klass.model.meta.domain.api.projection.ProjectionReferenceProperty;
 import cool.klass.model.meta.domain.api.property.Property;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.stack.MutableStack;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -116,9 +119,24 @@ public final class ReladomoProjectionConverter
 	{
 		Property property = projectionChild.getProperty();
 		String name = property.getName();
+		Classifier owningClassifier = property.getOwningClassifier();
+
+		if (
+			owningClassifier instanceof Interface owningInterface &&
+			projectionReladomoNode.getType() instanceof Klass klass &&
+			!klass.isSubTypeOf(owningInterface)
+		)
+		{
+			for (Klass subClass : getTopmostClassesImplementing(klass, owningInterface))
+			{
+				ProjectionElementReladomoNode subClassNode = getInheritancePath(projectionReladomoNode, subClass);
+				this.projectionElementToReladomoTree(subClassNode, projectionChild, depth);
+			}
+			return;
+		}
 
 		ProjectionElementReladomoNode reladomoNode = projectionReladomoNode;
-		reladomoNode = getInheritancePath(reladomoNode, property.getOwningClassifier());
+		reladomoNode = getInheritancePath(reladomoNode, owningClassifier);
 		if (reladomoNode == null)
 		{
 			return;
@@ -154,6 +172,20 @@ public final class ReladomoProjectionConverter
 		}
 	}
 
+	private static ImmutableList<Klass> getTopmostClassesImplementing(
+		@Nonnull Klass klass,
+		@Nonnull Interface anInterface
+	)
+	{
+		if (klass.isSubTypeOf(anInterface))
+		{
+			return Lists.immutable.with(klass);
+		}
+		return klass
+			.getSubClasses()
+			.flatCollectWith(ReladomoProjectionConverter::getTopmostClassesImplementing, anInterface);
+	}
+
 	public static ProjectionElementReladomoNode getInheritancePath(
 		ProjectionElementReladomoNode reladomoNode,
 		Classifier end
@@ -168,7 +200,7 @@ public final class ReladomoProjectionConverter
 			while (eachKlass != end)
 			{
 				Klass superClass = eachKlass.getSuperClass().orElse(null);
-				if (superClass == null)
+				if (superClass == null || !superClass.isSubTypeOf(end))
 				{
 					return eachReladomoNode;
 				}
