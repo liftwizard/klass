@@ -549,6 +549,17 @@ public class IncomingUpdateDataModelValidator
 					this.errors.add(error);
 					return;
 				}
+				if (this.changesFinalReference(associationEnd, childPersistentInstance))
+				{
+					String error = String.format(
+						"Error at %s. Expected no change to the final foreign keys of association end '%s' but got key %s.",
+						this.getContextString(),
+						associationEnd,
+						keys
+					);
+					this.errors.add(error);
+					return;
+				}
 				this.handleAssociationEnd(associationEnd, objectNode, childPersistentInstance);
 			}
 		}
@@ -556,6 +567,27 @@ public class IncomingUpdateDataModelValidator
 		{
 			this.contextStack.pop();
 		}
+	}
+
+	private boolean changesFinalReference(@Nonnull AssociationEnd associationEnd, @Nonnull Object incomingInstance)
+	{
+		return this.klass
+			.getDataTypeProperties()
+			.select(DataTypeProperty::isFinal)
+			.selectWith(DataTypeProperty::isForeignKeyOf, associationEnd)
+			.anySatisfy((foreignKey) -> this.changesForeignKey(associationEnd, foreignKey, incomingInstance));
+	}
+
+	private boolean changesForeignKey(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull DataTypeProperty foreignKey,
+		@Nonnull Object incomingInstance
+	)
+	{
+		DataTypeProperty key = foreignKey.getKeysMatchingThisForeignKey().get(associationEnd);
+		Object incomingValue = this.dataStore.getDataTypeProperty(incomingInstance, associationEnd.getType(), key);
+		Object persistentValue = this.dataStore.getDataTypeProperty(this.persistentInstance, this.klass, foreignKey);
+		return !incomingValue.equals(persistentValue);
 	}
 
 	public void handleToManyOutsideComposite(@Nonnull AssociationEnd associationEnd, JsonNode incomingChildInstances)

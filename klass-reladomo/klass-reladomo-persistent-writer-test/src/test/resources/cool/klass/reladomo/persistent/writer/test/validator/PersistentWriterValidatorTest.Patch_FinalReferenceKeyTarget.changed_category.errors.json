@@ -1,1 +1,3 @@
-[]
+[
+	"Error at FinalReferenceKeyTarget.category. Expected no change to the final foreign keys of association end 'FinalReferenceKeyTarget.category: FinalReferenceKeyCategory[1..1]' but got key [category 2]."
+]
