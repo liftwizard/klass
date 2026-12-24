@@ -94,17 +94,10 @@ public final class ReladomoTreeGraphqlConverter
 				return;
 			}
 			DataTypeProperty dataTypeProperty = eachClass.getDataTypePropertyByName(name);
-
-			while (dataTypeProperty.getOwningClassifier() != eachClass && eachClass.getSuperClass().isPresent())
-			{
-				Klass superClass = eachClass.getSuperClass().get();
-				String superClassName = UPPER_TO_LOWER_CAMEL.convert(superClass.getName()) + "SuperClass";
-				var nextReladomoNode = new SuperClassReladomoTreeNode(superClassName, eachClass, superClass);
-				ReladomoTreeNode nextTreeNode = eachParentTreeNode.computeChild(superClassName, nextReladomoNode);
-
-				eachParentTreeNode = nextTreeNode;
-				eachClass = superClass;
-			}
+			eachParentTreeNode = ReladomoTreeGraphqlConverter.getInheritancePath(
+				eachParentTreeNode,
+				dataTypeProperty.getOwningClassifier()
+			);
 
 			var dataTypePropertyReladomoTreeNode = new DataTypePropertyReladomoTreeNode(name, dataTypeProperty);
 			eachParentTreeNode.computeChild(name, dataTypePropertyReladomoTreeNode);
@@ -112,17 +105,10 @@ public final class ReladomoTreeGraphqlConverter
 		}
 
 		AssociationEnd associationEnd = eachClass.getAssociationEndByName(name);
-
-		while (associationEnd.getOwningClassifier() != eachClass && eachClass.getSuperClass().isPresent())
-		{
-			Klass superClass = eachClass.getSuperClass().get();
-			String superClassName = UPPER_TO_LOWER_CAMEL.convert(superClass.getName()) + "SuperClass";
-			var nextReladomoNode = new SuperClassReladomoTreeNode(superClassName, eachClass, superClass);
-			ReladomoTreeNode nextTreeNode = eachParentTreeNode.computeChild(superClassName, nextReladomoNode);
-
-			eachParentTreeNode = nextTreeNode;
-			eachClass = superClass;
-		}
+		eachParentTreeNode = ReladomoTreeGraphqlConverter.getInheritancePath(
+			eachParentTreeNode,
+			associationEnd.getOwningClassifier()
+		);
 
 		var associationEndReladomoTreeNode = new ReferencePropertyReladomoTreeNode(name, associationEnd);
 
@@ -166,7 +152,7 @@ public final class ReladomoTreeGraphqlConverter
 			while (eachKlass != end)
 			{
 				Klass superClass = eachKlass.getSuperClass().orElse(null);
-				if (superClass == null)
+				if (superClass == null || !superClass.isSubTypeOf(end))
 				{
 					return eachReladomoNode;
 				}

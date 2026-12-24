@@ -1,9 +1,29 @@
 {
-	"errors": [
-		{
-			"message": "Internal Server Error(s) while executing query",
-			"locations": []
-		}
-	],
-	"data": null
+	"data":
+	{
+		"abstractInterfaceMemberByFinder": [
+			{
+				"__typename": "InterfaceMemberImplementingSubclass",
+				"key": "AbstractInterfaceMember key 1 ☝",
+				"value": "AbstractInterfaceMember value 1 ☝",
+				"interfaceValue": "InterfaceMemberInterface interfaceValue 1 ☝"
+			},
+			{
+				"__typename": "InterfaceMemberImplementingSubclass",
+				"key": "AbstractInterfaceMember key 2 ✌",
+				"value": "AbstractInterfaceMember value 2 ✌",
+				"interfaceValue": "InterfaceMemberInterface interfaceValue 2 ✌"
+			},
+			{
+				"__typename": "InterfaceMemberOtherSubclass",
+				"key": "AbstractInterfaceMember key 3 ☝",
+				"value": "AbstractInterfaceMember value 3 ☝"
+			},
+			{
+				"__typename": "InterfaceMemberOtherSubclass",
+				"key": "AbstractInterfaceMember key 4 ✌",
+				"value": "AbstractInterfaceMember value 4 ✌"
+			}
+		]
+	}
 }

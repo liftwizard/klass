@@ -58,7 +58,7 @@ class CoverageExampleGraphQLTest
 		this.assertGraphQL("privateEndInOperation", 1);
 
 		this.assertGraphQL("interfaceMemberOnSubclass", 3);
-		this.assertGraphQL("interfaceMemberFinder", 0);
+		this.assertGraphQL("interfaceMemberFinder", 2);
 
 		this.assertGraphQL("typeNameOnlyTwoRows", 3);
 		this.assertGraphQL("typeNameOnlyFourRows", 3);
