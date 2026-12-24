@@ -426,7 +426,6 @@ class PersistentWriterValidatorTest
 			OperationMode.REPLACE
 		);
 		this.validate(updateFinalReferenceKeyTarget, "validate_without_category", 1);
-		// TODO: Report a changed reference that is final or part of the key
 		this.validate(updateFinalReferenceKeyTarget, "changed_category", 2);
 		this.validate(updateFinalReferenceKeyTarget, "changed_source", 2);
 		this.validate(updateFinalReferenceKeyTarget, "without_source", 1);
@@ -898,7 +897,10 @@ class PersistentWriterValidatorTest
 				this.synchronize(changedReference, "changed_category", "FinalReferenceKeySourceProjection", true)
 			)
 				.isInstanceOf(MithraBusinessException.class)
-				.hasRootCauseInstanceOf(AssertionError.class);
+				.hasRootCauseInstanceOf(AssertionError.class)
+				.hasRootCauseMessage(
+					"Expected no change to final association end 'FinalReferenceKeyTarget.category: FinalReferenceKeyCategory[1..1]'. cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator must run first, and its errors must stop the request."
+				);
 			assertThatThrownBy(() ->
 				this.synchronize(changedReference, "changed_source", "FinalReferenceKeySourceProjection", true)
 			)

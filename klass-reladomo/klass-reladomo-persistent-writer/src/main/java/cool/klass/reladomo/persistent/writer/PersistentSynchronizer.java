@@ -391,6 +391,21 @@ public abstract class PersistentSynchronizer
 		throw new AssertionError(error);
 	}
 
+	protected void assertNotFinal(@Nonnull AssociationEnd associationEnd)
+	{
+		if (!associationEnd.isFinal())
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected no change to final association end '%s'. %s must run first, and its errors must stop the request.",
+			associationEnd,
+			IncomingUpdateDataModelValidator.class.getCanonicalName()
+		);
+		throw new AssertionError(error);
+	}
+
 	protected abstract boolean handleToOneOutsideComposite(
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull Object persistentParentInstance,

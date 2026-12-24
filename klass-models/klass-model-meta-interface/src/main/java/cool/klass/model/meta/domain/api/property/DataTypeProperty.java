@@ -174,6 +174,11 @@ public interface DataTypeProperty
 	 */
 	boolean isForeignKeyToSelf();
 
+	default boolean isForeignKeyOf(@Nonnull AssociationEnd associationEnd)
+	{
+		return this.getKeysMatchingThisForeignKey().containsKey(associationEnd);
+	}
+
 	boolean isVersion();
 
 	@Override

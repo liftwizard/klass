@@ -131,10 +131,7 @@ public class PersistentReplacer
 			return false;
 		}
 
-		if (associationEnd.isFinal())
-		{
-			throw new AssertionError();
-		}
+		this.assertNotFinal(associationEnd);
 
 		return this.dataStore.setToOne(
 			persistentParentInstance,
