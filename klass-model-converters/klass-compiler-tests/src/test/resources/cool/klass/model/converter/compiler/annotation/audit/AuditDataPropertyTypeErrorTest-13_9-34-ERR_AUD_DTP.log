@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AUD_DTP[m ════════════════════════════════════════
-[31mError: Expected type 'String' but was 'DummyEnumeration' for 'createdBy' property 'DummyClassVersion.createdById: DummyEnumeration createdBy userId final private maximumLength(256)'.[m
+[31mError: Expected type 'String' but was 'DummyEnumeration' for 'createdBy' property 'DummyClassVersion.createdById'.[m
 
 At (Version class macro)
 

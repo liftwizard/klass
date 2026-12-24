@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_USR_DTP[m ════════════════════════════════════════
-[31mError: Expected type 'String' but was 'DummyEnumeration' for 'userId' property 'User.id: DummyEnumeration key userId final maximumLength(256)'.[m
+[31mError: Expected type 'String' but was 'DummyEnumeration' for 'userId' property 'User.id'.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:10:30)
 

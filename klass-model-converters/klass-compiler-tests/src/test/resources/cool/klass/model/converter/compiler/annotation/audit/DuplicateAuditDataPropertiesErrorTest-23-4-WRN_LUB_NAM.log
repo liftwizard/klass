@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mWRN_LUB_NAM[m ════════════════════════════════════════
-[33mWarning: Expected lastUpdatedBy property 'DummyClass.lastUpdatedById1: String lastUpdatedBy userId private maximumLength(256)' to be named 'lastUpdatedById'.[m
+[33mWarning: Expected lastUpdatedBy property 'DummyClass.lastUpdatedById1' to be named 'lastUpdatedById'.[m
 
 At (DuplicateAuditDataPropertiesErrorTest.klass:23:5)
 

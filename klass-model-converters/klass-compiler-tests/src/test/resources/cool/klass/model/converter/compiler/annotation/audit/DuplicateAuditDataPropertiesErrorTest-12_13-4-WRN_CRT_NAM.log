@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mWRN_CRT_NAM[m ════════════════════════════════════════
-[33mWarning: Expected createdBy property 'DummyClassVersion.createdById2: String createdBy userId final private maximumLength(256)' to be named 'createdById'.[m
+[33mWarning: Expected createdBy property 'DummyClassVersion.createdById2' to be named 'createdById'.[m
 
 At (Version class macro)
 

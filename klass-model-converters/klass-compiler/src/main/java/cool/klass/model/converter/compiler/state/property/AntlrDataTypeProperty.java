@@ -1337,27 +1337,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	// </editor-fold>
 
-	@Override
-	public String toString()
-	{
-		return String.format("%s.%s", this.owningClassifier.getName(), this.getShortString());
-	}
-
-	@Override
-	public String getShortString()
-	{
-		MutableList<String> sourceCodeStrings = Lists.mutable.empty();
-
-		String typeSourceCode = this.getType().getName();
-		sourceCodeStrings.add(typeSourceCode);
-
-		this.getModifiers().asLazy().collect(AntlrElement::toString).into(sourceCodeStrings);
-
-		this.getValidations().asLazy().collect(AntlrElement::toString).into(sourceCodeStrings);
-
-		return String.format("%s: %s", this.getName(), sourceCodeStrings.makeString(" "));
-	}
-
 	public OrderedMap<AntlrAssociationEnd, MutableList<AntlrDataTypeProperty<?>>> getKeysMatchingThisForeignKey()
 	{
 		return Objects.requireNonNull(this.keysMatchingThisForeignKey);

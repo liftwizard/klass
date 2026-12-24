@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_USR_DTP[m ════════════════════════════════════════
-[31mError: Expected type 'String' but was 'Instant' for 'userId' property 'UserVersion.userId: Instant key userId final'.[m
+[31mError: Expected type 'String' but was 'Instant' for 'userId' property 'UserVersion.userId'.[m
 
 At (Version class macro)
 

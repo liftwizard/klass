@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_TMP_SYS[m ════════════════════════════════════════
-[31mError: Property 'DummyClass2.systemTo: TemporalInstant to' with temporal modifier(s) [to] must be marked as 'system' or 'valid'.[m
+[31mError: Property 'DummyClass2.systemTo' with temporal modifier(s) [to] must be marked as 'system' or 'valid'.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:32:39)
 

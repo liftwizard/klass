@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AUD_DTP[m ════════════════════════════════════════
-[31mError: Expected type 'Instant' but was 'DummyEnumeration' for 'createdOn' property 'DummyClass.createdOn: DummyEnumeration createdOn final'.[m
+[31mError: Expected type 'Instant' but was 'DummyEnumeration' for 'createdOn' property 'DummyClass.createdOn'.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:20:39)
 
