@@ -16,11 +16,14 @@
 
 package cool.klass.xample.coverage.dropwizard.test;
 
+import java.util.function.Supplier;
+
 import javax.annotation.Nonnull;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.Response.Status;
 
+import cool.klass.reladomo.test.extension.ReladomoDatabaseCountExtension;
 import cool.klass.xample.coverage.dropwizard.application.CoverageExampleApplication;
 import io.dropwizard.testing.ConfigOverride;
 import io.dropwizard.testing.ResourceHelpers;
@@ -48,6 +51,13 @@ public abstract class AbstractCoverageTest
 		return Lists.mutable.empty();
 	}
 
+	protected void assertUrlReturns(@Nonnull String testName, @Nonnull String url, int expectedDatabaseCount)
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.assertUrlReturns(testName, url)
+		);
+	}
+
 	protected void assertUrlReturns(@Nonnull String testName, @Nonnull String url)
 	{
 		Client client = this.getClient(testName);
@@ -57,5 +67,28 @@ public abstract class AbstractCoverageTest
 			.request()
 			.get();
 		this.assertResponse(testName, Status.OK, response);
+	}
+
+	protected void assertResponse(
+		@Nonnull String testName,
+		@Nonnull Status expectedStatus,
+		int expectedDatabaseCount,
+		@Nonnull Supplier<Response> request
+	)
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.assertResponse(testName, expectedStatus, request.get())
+		);
+	}
+
+	protected void assertEmptyResponse(
+		@Nonnull Status expectedStatus,
+		int expectedDatabaseCount,
+		@Nonnull Supplier<Response> request
+	)
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.assertEmptyResponse(expectedStatus, request.get())
+		);
 	}
 }

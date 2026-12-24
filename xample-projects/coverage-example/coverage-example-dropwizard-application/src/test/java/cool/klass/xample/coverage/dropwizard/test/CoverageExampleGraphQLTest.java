@@ -21,6 +21,7 @@ import javax.ws.rs.client.Entity;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.Response.Status;
 
+import cool.klass.reladomo.test.extension.ReladomoDatabaseCountExtension;
 import io.dropwizard.testing.ConfigOverride;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import org.eclipse.collections.api.factory.Maps;
@@ -39,7 +40,7 @@ class CoverageExampleGraphQLTest
 	@Test
 	void graphqlSmokeTest()
 	{
-		this.assertGraphQL("graphqlSmokeTest");
+		ReladomoDatabaseCountExtension.assertDatabaseCount(6, () -> this.assertGraphQL("graphqlSmokeTest"));
 
 		this.assertGraphQL("unownedNaturalOneToManySourcesDescending");
 		this.assertUrlReturns("unownedNaturalOneToManySource.getAfterDescendingRead", "unownedNaturalOneToManySource");
