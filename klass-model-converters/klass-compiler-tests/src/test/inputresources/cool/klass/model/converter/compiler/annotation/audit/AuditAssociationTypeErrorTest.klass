@@ -100,3 +100,16 @@ association LastUpdatedByInKeyHasUser
 
     relationship this.lastUpdatedById == User.id
 }
+
+class CreatedByInKey
+{
+    createdById: String key createdBy maximumLength(256);
+}
+
+association CreatedByInKeyHasUser
+{
+    createdByInKeys: CreatedByInKey[0..*];
+    createdBy: User[1..1] createdBy final;
+
+    relationship this.createdById == User.id
+}
