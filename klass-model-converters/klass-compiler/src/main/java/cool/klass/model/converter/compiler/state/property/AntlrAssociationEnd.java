@@ -23,9 +23,11 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
@@ -202,6 +204,7 @@ public class AntlrAssociationEnd
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
+		this.reportForeignKeyMismatches(compilerAnnotationHolder);
 	}
 
 	private void reportNonVersionEnd(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -359,6 +362,135 @@ public class AntlrAssociationEnd
 			this.getType().getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add("ERR_ASO_ORD", message, this, this.getElementContext().classReference());
+	}
+
+	private void reportForeignKeyMismatches(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<AntlrDataTypeProperty<?>> allForeignKeys = this.foreignKeys
+			.keysView()
+			.reject((foreignKey) -> foreignKey.getOwningClassifier().isError())
+			.toImmutableList();
+		if (allForeignKeys.isEmpty())
+		{
+			return;
+		}
+
+		String multiplicity = this.getMultiplicity().getMultiplicity().getPrettyName();
+
+		if (this.isToOneRequired())
+		{
+			ImmutableList<AntlrDataTypeProperty<?>> optionalForeignKeys = allForeignKeys.select(
+				AntlrDataTypeProperty::isOptional
+			);
+			this.reportForeignKeyMismatch(
+				compilerAnnotationHolder,
+				"ERR_FOR_MUL",
+				AntlrAssociationEnd.getMismatch(
+					"has multiplicity [" + multiplicity + "]",
+					"optional",
+					optionalForeignKeys
+				),
+				optionalForeignKeys,
+				Lists.immutable
+					.<IAntlrElement>with(this.getMultiplicity())
+					.newWithAll(optionalForeignKeys.collect(AntlrDataTypeProperty::getOptionalMarker)),
+				AnnotationSeverity.ERROR
+			);
+		}
+
+		if (this.isToOneOptional() && !this.getOwningAssociation().hasFilteredRelationship())
+		{
+			ImmutableList<AntlrDataTypeProperty<?>> requiredForeignKeys = allForeignKeys.reject(
+				(foreignKey) -> foreignKey.isOptional() || foreignKey.isKey()
+			);
+			this.reportForeignKeyMismatch(
+				compilerAnnotationHolder,
+				"ERR_FOR_MUL",
+				"has multiplicity [" + multiplicity + "] so %s ought to be optional.",
+				requiredForeignKeys,
+				Lists.immutable
+					.<IAntlrElement>with(this.getMultiplicity())
+					.newWithAll(requiredForeignKeys.collect(AntlrDataTypeProperty::getDataTypeReference)),
+				AnnotationSeverity.WARNING
+			);
+		}
+
+		ImmutableList<AntlrDataTypeProperty<?>> nonAuditForeignKeys = allForeignKeys.reject(
+			(foreignKey) -> foreignKey.isCreatedBy() || foreignKey.isLastUpdatedBy()
+		);
+		boolean endIsFinal = this.isFinal();
+		ImmutableList<AntlrDataTypeProperty<?>> mismatchedForeignKeys = endIsFinal ?
+			nonAuditForeignKeys.reject(AntlrProperty::isFinal) :
+			nonAuditForeignKeys.select((foreignKey) -> foreignKey.isFinal() && !foreignKey.isKey());
+		String mismatch = AntlrAssociationEnd.getMismatch(
+			endIsFinal ? "is final" : "is not final",
+			endIsFinal ? "not final" : "final",
+			mismatchedForeignKeys
+		);
+		ImmutableList<IAntlrElement> offendingElements = endIsFinal ?
+			Lists.immutable.<IAntlrElement>withAll(this.getModifiersByName("final")).newWithAll(mismatchedForeignKeys) :
+			Lists.immutable
+				.<IAntlrElement>with(this)
+				.newWithAll(mismatchedForeignKeys.flatCollect((foreignKey) -> foreignKey.getModifiersByName("final")));
+		this.reportForeignKeyMismatch(
+			compilerAnnotationHolder,
+			"ERR_FOR_FIN",
+			mismatch,
+			mismatchedForeignKeys,
+			offendingElements,
+			AnnotationSeverity.ERROR
+		);
+	}
+
+	private static String getMismatch(
+		@Nonnull String endState,
+		@Nonnull String foreignKeyState,
+		@Nonnull ImmutableList<AntlrDataTypeProperty<?>> mismatchedForeignKeys
+	)
+	{
+		boolean onlyOne = mismatchedForeignKeys.size() == 1;
+		return (
+			endState +
+			" but %s " +
+			(onlyOne ? "is " : "are ") +
+			foreignKeyState +
+			". The " +
+			(onlyOne ? "two " : "") +
+			"properties must match."
+		);
+	}
+
+	private void reportForeignKeyMismatch(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String mismatch,
+		@Nonnull ImmutableList<AntlrDataTypeProperty<?>> mismatchedForeignKeys,
+		@Nonnull ImmutableList<IAntlrElement> offendingElements,
+		@Nonnull AnnotationSeverity severity
+	)
+	{
+		if (mismatchedForeignKeys.isEmpty())
+		{
+			return;
+		}
+
+		ImmutableList<String> names = mismatchedForeignKeys.collect((foreignKey) ->
+			"%s.%s".formatted(foreignKey.getOwningClassifier().getName(), foreignKey.getName())
+		);
+		String message = String.format(
+			"Association end '%s.%s' " + mismatch,
+			this.getOwningClassifier().getName(),
+			this.getName(),
+			names.size() == 1 ? "foreign key '%s'".formatted(names.getOnly()) : "foreign keys %s".formatted(names)
+		);
+
+		// An inferred relationship is drawn by underlining its whole association, which would hide the conflicting parts.
+		ImmutableList<IAntlrElement> relatedElements = Lists.immutable
+			.<IAntlrElement>withAll(mismatchedForeignKeys.reject(offendingElements::contains))
+			.newWithAll(
+				mismatchedForeignKeys.flatCollect(this::getForeignKeyReferences).reject(AntlrElement::hasMacro)
+			);
+		compilerAnnotationHolder.add(annotationCode, message, offendingElements, relatedElements, severity);
 	}
 
 	// </editor-fold>

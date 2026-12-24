@@ -125,3 +125,25 @@ association NotEqualJoinOK
 
     relationship this.id != DummyNotEqualTarget.sourceId
 }
+
+class DummyCompoundTarget
+{
+    firstId: Long key;
+    secondId: Long key;
+}
+
+class DummyOptionalCompoundSource
+{
+    id: Long key;
+    targetFirstId: Long? private;
+    targetSecondId: Long? private;
+}
+
+association OptionalCompoundSourceHasRequiredTarget
+{
+    optionalCompoundSources: DummyOptionalCompoundSource[0..*];
+    requiredTarget: DummyCompoundTarget[1..1];
+
+    relationship this.targetFirstId == DummyCompoundTarget.firstId
+            && this.targetSecondId == DummyCompoundTarget.secondId
+}
