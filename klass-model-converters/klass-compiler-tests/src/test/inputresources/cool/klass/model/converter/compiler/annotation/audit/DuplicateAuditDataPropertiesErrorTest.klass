@@ -87,3 +87,18 @@ association DummyClassVersionHasLastUpdatedBy2
 
     relationship this.lastUpdatedById2 == User.id
 }
+
+class DummyValidClass
+    validTemporal
+{
+    id              : Long id;
+    valid1          : TemporalRange? valid;
+    valid2          : TemporalRange? valid;
+    validFrom1      : TemporalInstant? valid from;
+    validFrom2      : TemporalInstant? valid from;
+    validTo1        : TemporalInstant? valid to;
+    validTo2        : TemporalInstant? valid to;
+    validTo3        : TemporalInstant? valid to;
+    createdOn1      : Instant createdOn;
+    createdOn2      : Instant createdOn;
+}
