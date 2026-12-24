@@ -196,7 +196,7 @@ class QuestionVote
 
 association QuestionHasVotes
 {
-    question               : Question[1..1] final;
+    question               : Question[1..1];
     votes                  : QuestionVote[0..*];
 }
 
@@ -247,7 +247,7 @@ class QuestionTagMapping
 
 association QuestionHasTagMappings
 {
-    question               : Question[1..1] final;
+    question               : Question[1..1];
     tags: QuestionTagMapping[0..*] owned
         orderBy: this.tagName;
 }
@@ -256,7 +256,7 @@ association TagHasQuestionMappings
 {
     questions              : QuestionTagMapping[0..*]
         orderBy: this.questionId;
-    tag                    : Tag[1..1] final;
+    tag                    : Tag[1..1];
 }
 
 projection UserProjection on User
