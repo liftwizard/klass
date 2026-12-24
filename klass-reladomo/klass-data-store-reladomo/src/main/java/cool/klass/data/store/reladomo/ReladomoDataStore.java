@@ -1050,21 +1050,6 @@ public class ReladomoDataStore
 	}
 
 	@Override
-	public boolean isInstanceOf(@Nonnull Object persistentInstance, @Nonnull Classifier classifier)
-	{
-		try
-		{
-			Class<?> persistentInstanceClass = persistentInstance.getClass();
-			Class<?> domainModelClass = Class.forName(classifier.getPackageName() + "." + classifier.getName());
-			return domainModelClass.isAssignableFrom(persistentInstanceClass);
-		}
-		catch (ClassNotFoundException e)
-		{
-			throw new RuntimeException(e);
-		}
-	}
-
-	@Override
 	public Klass getMostSpecificSubclass(Object persistentInstance, Klass klass)
 	{
 		if (!(persistentInstance instanceof MithraObject))
