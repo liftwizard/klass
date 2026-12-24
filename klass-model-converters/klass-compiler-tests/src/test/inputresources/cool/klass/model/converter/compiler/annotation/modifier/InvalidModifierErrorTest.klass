@@ -69,3 +69,25 @@ association QuestionHasVotes3
     question: Question3[1..1] final;
     votes: QuestionVote3[0..*];
 }
+
+class CompoundQuestion
+{
+    firstId: Long key;
+    secondId: Long key;
+}
+
+class CompoundAnswer
+{
+    id: Long key;
+    questionFirstId: Long private;
+    questionSecondId: Long private;
+}
+
+association CompoundQuestionHasAnswers
+{
+    compoundAnswers: CompoundAnswer[0..*];
+    compoundQuestion: CompoundQuestion[1..1] final;
+
+    relationship this.questionFirstId == CompoundQuestion.firstId
+            && this.questionSecondId == CompoundQuestion.secondId
+}

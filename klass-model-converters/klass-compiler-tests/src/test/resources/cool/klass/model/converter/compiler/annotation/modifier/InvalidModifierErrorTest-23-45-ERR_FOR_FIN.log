@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FOR_FIN[m ════════════════════════════════════════
-[31mError: Association end 'Answer1.question' is final [1..1] so foreign key 'Answer1.question1Id' ought to be final.[m
+[31mError: Association end 'Answer1.question' is final but foreign key 'Answer1.question1Id' is not final. The two properties must match.[m
 
 At (InvalidModifierErrorTest.klass:23:46)
 

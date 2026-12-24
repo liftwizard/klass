@@ -41,7 +41,6 @@ import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLen
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinLengthPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinPropertyValidation;
-import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder;
@@ -291,6 +290,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	public boolean isOptional()
 	{
 		return this.isOptional;
+	}
+
+	public AntlrOptionalMarker getOptionalMarker()
+	{
+		return Objects.requireNonNull(this.optionalMarker);
 	}
 
 	public void enterOptionalMarker(@Nonnull AntlrOptionalMarker optionalMarker)
@@ -830,123 +834,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					.withAll(associationEnd.getForeignKeyReferences(this))
 					.newWithAll(oppositeEnd.getForeignKeyReferences(oppositeForeignKey))
 					.collect(AntlrElement::getElementContext)
-			);
-		}
-
-		// An inferred relationship is drawn by underlining its whole association, which would hide the conflicting parts.
-		ListIterable<AntlrDataTypePropertyReference> foreignKeyReferences = associationEnd
-			.getForeignKeyReferences(this)
-			.reject(AntlrElement::hasMacro);
-		ImmutableList<IAntlrElement> foreignKeyDeclarationAndReferences = Lists.immutable
-			.<IAntlrElement>with(this)
-			.newWithAll(foreignKeyReferences);
-
-		if (this.isOptional && associationEnd.isToOneRequired())
-		{
-			String message = String.format(
-				"Association end '%s.%s' has multiplicity [%s] so foreign key '%s.%s' ought to be required.",
-				associationEnd.getOwningClassifier().getName(),
-				associationEnd.getName(),
-				associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
-				this.owningClassifier.getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_FOR_MUL",
-				message,
-				Lists.immutable.with(this.optionalMarker, associationEnd.getMultiplicity()),
-				foreignKeyDeclarationAndReferences
-			);
-			compilerAnnotationHolder.add(
-				"ERR_FOR_MUL",
-				message,
-				Lists.immutable.with(associationEnd.getMultiplicity(), this.optionalMarker),
-				foreignKeyDeclarationAndReferences
-			);
-		}
-
-		if (
-			!this.isOptional &&
-			!this.isKey() &&
-			associationEnd.isToOneOptional() &&
-			!associationEnd.getOwningAssociation().hasFilteredRelationship()
-		)
-		{
-			String message = String.format(
-				"Association end '%s.%s' has multiplicity [%s] so foreign key '%s.%s' ought to be optional.",
-				associationEnd.getOwningClassifier().getName(),
-				associationEnd.getName(),
-				associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
-				this.owningClassifier.getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_FOR_MUL",
-				message,
-				Lists.immutable.with(this.getDataTypeReference(), associationEnd.getMultiplicity()),
-				foreignKeyDeclarationAndReferences,
-				AnnotationSeverity.WARNING
-			);
-		}
-
-		if (this.isCreatedBy() || this.isLastUpdatedBy())
-		{
-			return;
-		}
-
-		if (!this.isFinal() && associationEnd.isFinal())
-		{
-			String message = String.format(
-				"Association end '%s.%s' is final [%s] so foreign key '%s.%s' ought to be final.",
-				associationEnd.getOwningClassifier().getName(),
-				associationEnd.getName(),
-				associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
-				this.owningClassifier.getName(),
-				this.getName()
-			);
-			ImmutableList<AntlrModifier> modifiers = associationEnd.getModifiersByName("final");
-			compilerAnnotationHolder.add(
-				"ERR_FOR_FIN",
-				message,
-				Lists.immutable.<IAntlrElement>with(this).newWithAll(modifiers),
-				foreignKeyReferences
-			);
-			for (AntlrModifier modifier : modifiers)
-			{
-				compilerAnnotationHolder.add(
-					"ERR_FOR_FIN",
-					message,
-					Lists.immutable.with(modifier, this),
-					foreignKeyReferences
-				);
-			}
-		}
-
-		if (this.isFinal() && !this.isKey() && !associationEnd.isFinal())
-		{
-			String message = String.format(
-				"Association end '%s.%s' is not final [%s] but foreign key '%s.%s' is final. The two properties must match.",
-				associationEnd.getOwningClassifier().getName(),
-				associationEnd.getName(),
-				associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
-				this.owningClassifier.getName(),
-				this.getName()
-			);
-			ImmutableList<AntlrModifier> modifiers = this.getModifiersByName("final");
-			for (AntlrModifier modifier : modifiers)
-			{
-				compilerAnnotationHolder.add(
-					"ERR_FOR_FIN",
-					message,
-					Lists.immutable.with(modifier, associationEnd),
-					foreignKeyDeclarationAndReferences
-				);
-			}
-			compilerAnnotationHolder.add(
-				"ERR_FOR_FIN",
-				message,
-				Lists.immutable.<IAntlrElement>with(associationEnd).newWithAll(modifiers),
-				foreignKeyDeclarationAndReferences
 			);
 		}
 	}

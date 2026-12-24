@@ -1,7 +1,7 @@
 ════════════════════════════════════════ [35mERR_FOR_MUL[m ════════════════════════════════════════
 [33mWarning: Association end 'DummyChild.parent' has multiplicity [0..1] so foreign key 'DummyChild.parentId' ought to be optional.[m
 
-At (ForeignKeyMultiplicityErrorTest.klass:31:15)
+At (ForeignKeyMultiplicityErrorTest.klass:36:24)
 
 [39m 1║ [35mpackage [39mdummy
 [39m28║ [35mclass [39mDummyChild
@@ -18,8 +18,8 @@ At (ForeignKeyMultiplicityErrorTest.klass:31:15)
 [39m  ║ [33m                                       [38;5;8m--------[33m
 [39m40║ [36m}
 [m
-[36mLocation:  [mForeignKeyMultiplicityErrorTest.klass:31:15[m
+[36mLocation:  [mForeignKeyMultiplicityErrorTest.klass:36:24[m
 [36mFile:      [mForeignKeyMultiplicityErrorTest.klass[m
-[36mLine:      [m31[m
-[36mCharacter: [m15
+[36mLine:      [m36[m
+[36mCharacter: [m24
 ═════════════════════════════════════════════════════════════════════════════════════════════
