@@ -40,6 +40,7 @@ import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
@@ -47,6 +48,7 @@ import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.partition.list.PartitionImmutableList;
+import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.utility.ListIterate;
@@ -526,6 +528,12 @@ public abstract class PersistentSynchronizer
 
 		MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentChildInstancesByKey =
 			this.indexPersistentInstances(nonTerminatedPersistentChildInstances, associationEnd.getType());
+		this.deepFetchSubClasses(
+			nonTerminatedPersistentChildInstances,
+			associationEnd.getType(),
+			persistentChildInstancesByKey,
+			incomingChildInstancesByKey
+		);
 
 		for (JsonNode incomingChildInstance : incomingChildInstances)
 		{
@@ -565,6 +573,29 @@ public abstract class PersistentSynchronizer
 		}
 
 		return mutationOccurred;
+	}
+
+	private void deepFetchSubClasses(
+		@Nonnull List<Object> persistentChildInstances,
+		@Nonnull Klass declaredClass,
+		@Nonnull MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentChildInstancesByKey,
+		@Nonnull MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> incomingChildInstancesByKey
+	)
+	{
+		MutableSet<Klass> incomingClasses = Sets.mutable.empty();
+		for (MapIterable<DataTypeProperty, Object> keys : persistentChildInstancesByKey.keysView())
+		{
+			JsonNode incomingChildInstance = incomingChildInstancesByKey.get(keys);
+			if (incomingChildInstance != null)
+			{
+				incomingClasses.add(IncomingTypeResolver.resolve(declaredClass, incomingChildInstance));
+			}
+		}
+		incomingClasses.remove(declaredClass);
+		for (Klass incomingClass : incomingClasses)
+		{
+			this.dataStore.deepFetchSubClass(persistentChildInstances, declaredClass, incomingClass);
+		}
 	}
 
 	@Nullable
