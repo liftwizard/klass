@@ -953,6 +953,7 @@ fragment InterfaceEndTargetFragment on InterfaceEndTarget
 fragment InterfaceEndInterfaceFragment on InterfaceEndInterface
 {
 	__typename
+	_klassTypeName
 	target
 	{
 		key
