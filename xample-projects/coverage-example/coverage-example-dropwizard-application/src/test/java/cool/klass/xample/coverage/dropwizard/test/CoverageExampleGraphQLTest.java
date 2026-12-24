@@ -40,18 +40,27 @@ class CoverageExampleGraphQLTest
 	@Test
 	void graphqlSmokeTest()
 	{
-		ReladomoDatabaseCountExtension.assertDatabaseCount(6, () -> this.assertGraphQL("graphqlSmokeTest"));
+		this.assertGraphQL("graphqlSmokeTest", 6);
 
-		this.assertGraphQL("unownedNaturalOneToManySourcesDescending");
-		this.assertUrlReturns("unownedNaturalOneToManySource.getAfterDescendingRead", "unownedNaturalOneToManySource");
+		this.assertGraphQL("unownedNaturalOneToManySourcesDescending", 1);
+		this.assertUrlReturns(
+			"unownedNaturalOneToManySource.getAfterDescendingRead",
+			"unownedNaturalOneToManySource",
+			2
+		);
 
-		this.assertGraphQL("privateMembersSelected");
-		this.assertGraphQL("privateMembersInType");
-		this.assertGraphQL("privateMembersInFinderInput");
-		this.assertGraphQL("privateMembersInCriteria");
+		this.assertGraphQL("privateMembersSelected", 0);
+		this.assertGraphQL("privateMembersInType", 0);
+		this.assertGraphQL("privateMembersInFinderInput", 0);
+		this.assertGraphQL("privateMembersInCriteria", 0);
 		// TODO: Reject an operation string that names a private member; a query can find a private value by filtering on it
-		this.assertGraphQL("privatePropertyInOperation");
-		this.assertGraphQL("privateEndInOperation");
+		this.assertGraphQL("privatePropertyInOperation", 1);
+		this.assertGraphQL("privateEndInOperation", 1);
+	}
+
+	private void assertGraphQL(String testName, int expectedDatabaseCount)
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () -> this.assertGraphQL(testName));
 	}
 
 	private void assertGraphQL(String testName)
