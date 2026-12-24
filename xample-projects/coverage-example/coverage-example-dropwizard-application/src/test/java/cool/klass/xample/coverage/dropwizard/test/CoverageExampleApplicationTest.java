@@ -104,13 +104,13 @@ class CoverageExampleApplicationTest
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
 		this.everyTypeKeyPropertyPut();
-		this.everyTypeKeyPropertyPostWithProjection("postSingleWithProjection", "singleWithProjection");
-		this.everyTypeKeyPropertyPostWithoutBody("postMultiple", "multiple");
-		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection");
-		this.everyTypeKeyPropertyPostWithoutBody("postSingle", "single");
+		this.everyTypeKeyPropertyPostWithProjection("postSingleWithProjection", "singleWithProjection", 3);
+		this.everyTypeKeyPropertyPostWithoutBody("postMultiple", "multiple", 2);
+		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection", 6);
+		this.everyTypeKeyPropertyPostWithoutBody("postSingle", "single", 1);
 		this.versionedOwnedSourcePutNullGrandchild();
 		this.unownedNaturalOptionalManyToOnePutWithoutTarget();
-		this.compositeKeyReferenceSourcePost();
+		ReladomoDatabaseCountExtension.assertDatabaseCount(4, () -> this.compositeKeyReferenceSourcePost());
 		this.ownedPost("ownedNaturalOneToManySource", "ownedNaturalOneToManySource/source key 1", 2, 2);
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3", 2, 2);
 		this.assertUrlReturns(
@@ -198,9 +198,9 @@ class CoverageExampleApplicationTest
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
-		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
-		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
-		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
+		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
+		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
+		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
 		ReladomoDatabaseCountExtension.assertDatabaseCount(6, () -> this.propertiesRequiredDeleteFirst());
 		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists", 3);
 		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1", 6, 3);
@@ -374,59 +374,86 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesOptional.putFirst");
 
-		Response putResponse = this.putPropertiesById(
-			client,
-			"propertiesOptional",
-			this.slurp("propertiesOptional.putFirst.json5")
-		);
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(3, () ->
+		{
+			Response putResponse = this.putPropertiesById(
+				client,
+				"propertiesOptional",
+				this.slurp("propertiesOptional.putFirst.json5")
+			);
+			this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		});
 
-		Response getResponse = this.getPropertiesById(client, "propertiesOptional");
-		this.assertResponse("propertiesOptional.putFirst2", Status.OK, getResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(3, () ->
+		{
+			Response getResponse = this.getPropertiesById(client, "propertiesOptional");
+			this.assertResponse("propertiesOptional.putFirst2", Status.OK, getResponse);
+		});
 
 		// Now PUT with all optional primitives set to null
-		Response putNullResponse = this.putPropertiesById(
-			client,
-			"propertiesOptional",
-			this.slurp("propertiesOptional.putFirstNull.json5")
-		);
-		this.assertEmptyResponse(Status.NO_CONTENT, putNullResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(4, () ->
+		{
+			Response putNullResponse = this.putPropertiesById(
+				client,
+				"propertiesOptional",
+				this.slurp("propertiesOptional.putFirstNull.json5")
+			);
+			this.assertEmptyResponse(Status.NO_CONTENT, putNullResponse);
+		});
 
-		Response getNullResponse = this.getPropertiesById(client, "propertiesOptional");
-		this.assertResponse("propertiesOptional.putFirstNull2", Status.OK, getNullResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(3, () ->
+		{
+			Response getNullResponse = this.getPropertiesById(client, "propertiesOptional");
+			this.assertResponse("propertiesOptional.putFirstNull2", Status.OK, getNullResponse);
+		});
 	}
 
 	private void propertiesOptionalPutNowAndInfinity()
 	{
 		var testName = "propertiesOptional.putNowAndInfinity";
 		Client client = this.getClient(testName);
-		Response response = this.putPropertiesById(client, "propertiesOptional", this.slurp(testName + ".json5"));
-		this.assertResponse(testName, Status.BAD_REQUEST, response);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(0, () ->
+		{
+			Response response = this.putPropertiesById(client, "propertiesOptional", this.slurp(testName + ".json5"));
+			this.assertResponse(testName, Status.BAD_REQUEST, response);
+		});
 
-		Response putNowResponse = this.putPropertiesById(
-			client,
-			"propertiesOptional",
-			this.slurp("propertiesOptional.putNow.json5")
-		);
-		this.assertEmptyResponse(Status.NO_CONTENT, putNowResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(4, () ->
+		{
+			Response putNowResponse = this.putPropertiesById(
+				client,
+				"propertiesOptional",
+				this.slurp("propertiesOptional.putNow.json5")
+			);
+			this.assertEmptyResponse(Status.NO_CONTENT, putNowResponse);
+		});
 
-		Response getNowResponse = this.getPropertiesById(client, "propertiesOptional");
-		this.assertResponse("propertiesOptional.putNow2", Status.OK, getNowResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(3, () ->
+		{
+			Response getNowResponse = this.getPropertiesById(client, "propertiesOptional");
+			this.assertResponse("propertiesOptional.putNow2", Status.OK, getNowResponse);
+		});
 	}
 
 	private void propertiesRequiredPutFirst()
 	{
 		Client client = this.getClient("propertiesRequired.putFirst");
 
-		Response putResponse = this.putPropertiesById(
-			client,
-			"propertiesRequired",
-			this.slurp("propertiesRequired.putFirst.json5")
-		);
-		this.assertResponse("propertiesRequired.putFirst", Status.OK, putResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(4, () ->
+		{
+			Response putResponse = this.putPropertiesById(
+				client,
+				"propertiesRequired",
+				this.slurp("propertiesRequired.putFirst.json5")
+			);
+			this.assertResponse("propertiesRequired.putFirst", Status.OK, putResponse);
+		});
 
-		Response getResponse = this.getPropertiesById(client, "propertiesRequired");
-		this.assertResponse("propertiesRequired.putFirst2", Status.OK, getResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(3, () ->
+		{
+			Response getResponse = this.getPropertiesById(client, "propertiesRequired");
+			this.assertResponse("propertiesRequired.putFirst2", Status.OK, getResponse);
+		});
 	}
 
 	/**
@@ -449,20 +476,29 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("unownedNaturalOptionalManyToOne.putWithoutTarget");
 
-		Response getBeforeResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
-		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget1", Status.OK, getBeforeResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(2, () ->
+		{
+			Response getBeforeResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
+			this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget1", Status.OK, getBeforeResponse);
+		});
 
 		// Omitting the optional unowned target clears the source's foreign key
-		Response putResponse = client
-			.target(UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation User userId 1")
-			.put(Entity.json(this.slurp("unownedNaturalOptionalManyToOne.putWithoutTarget.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(2, () ->
+		{
+			Response putResponse = client
+				.target(UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.put(Entity.json(this.slurp("unownedNaturalOptionalManyToOne.putWithoutTarget.json5")));
+			this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		});
 
-		Response getAfterResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
-		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget2", Status.OK, getAfterResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(1, () ->
+		{
+			Response getAfterResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
+			this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget2", Status.OK, getAfterResponse);
+		});
 	}
 
 	private Response getUnownedNaturalOptionalManyToOneSource(Client client)
@@ -499,27 +535,36 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("everyTypeKeyProperty.put");
 
-		Response getBeforeResponse = client
-			.target(EVERY_TYPE_KEY_PROPERTY_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.get();
-		this.assertResponse("everyTypeKeyProperty.put1", Status.OK, getBeforeResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(3, () ->
+		{
+			Response getBeforeResponse = client
+				.target(EVERY_TYPE_KEY_PROPERTY_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get();
+			this.assertResponse("everyTypeKeyProperty.put1", Status.OK, getBeforeResponse);
+		});
 
-		Response putResponse = client
-			.target(EVERY_TYPE_KEY_PROPERTY_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation User userId 1")
-			.put(Entity.json(this.slurp("everyTypeKeyProperty.put.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(6, () ->
+		{
+			Response putResponse = client
+				.target(EVERY_TYPE_KEY_PROPERTY_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.put(Entity.json(this.slurp("everyTypeKeyProperty.put.json5")));
+			this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		});
 
-		Response getAfterResponse = client
-			.target(EVERY_TYPE_KEY_PROPERTY_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.get();
-		this.assertResponse("everyTypeKeyProperty.put3", Status.OK, getAfterResponse);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(3, () ->
+		{
+			Response getAfterResponse = client
+				.target(EVERY_TYPE_KEY_PROPERTY_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get();
+			this.assertResponse("everyTypeKeyProperty.put3", Status.OK, getAfterResponse);
+		});
 	}
 
 	private void versionedOwnedSourcePutNullGrandchild()
@@ -581,18 +626,20 @@ class CoverageExampleApplicationTest
 		});
 	}
 
-	private void everyTypeKeyPropertyPostWithProjection(String name, String path)
+	private void everyTypeKeyPropertyPostWithProjection(String name, String path, int expectedDatabaseCount)
 	{
 		String testName = "everyTypeKeyProperty." + name;
-		Response response = this.everyTypeKeyPropertyPost(testName, path);
-		this.assertResponse(testName, Status.CREATED, response);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.assertResponse(testName, Status.CREATED, this.everyTypeKeyPropertyPost(testName, path))
+		);
 	}
 
-	private void everyTypeKeyPropertyPostWithoutBody(String name, String path)
+	private void everyTypeKeyPropertyPostWithoutBody(String name, String path, int expectedDatabaseCount)
 	{
 		String testName = "everyTypeKeyProperty." + name;
-		Response response = this.everyTypeKeyPropertyPost(testName, path);
-		this.assertEmptyResponse(Status.NO_CONTENT, response);
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.assertEmptyResponse(Status.NO_CONTENT, this.everyTypeKeyPropertyPost(testName, path))
+		);
 	}
 
 	private Response everyTypeKeyPropertyPost(String testName, String path)
@@ -746,18 +793,27 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractPolymorphicChild.getAfterDelete", "abstractPolymorphicChild", 3);
 	}
 
-	private void patch(String testName, String path)
+	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)
 	{
-		this.assertEmptyResponse(Status.NO_CONTENT, this.getPatchResponse(testName, path));
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedPatchDatabaseCount, () ->
+			this.assertEmptyResponse(Status.NO_CONTENT, this.getPatchResponse(testName, path))
+		);
 
-		this.assertUrlReturns(testName + "2", path);
+		this.assertUrlReturns(testName + "2", path, expectedGetDatabaseCount);
 	}
 
-	private void patchWithProjection(String testName, String path)
+	private void patchWithProjection(
+		String testName,
+		String path,
+		int expectedPatchDatabaseCount,
+		int expectedGetDatabaseCount
+	)
 	{
-		this.assertResponse(testName, Status.OK, this.getPatchResponse(testName, path));
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedPatchDatabaseCount, () ->
+			this.assertResponse(testName, Status.OK, this.getPatchResponse(testName, path))
+		);
 
-		this.assertUrlReturns(testName + "2", path);
+		this.assertUrlReturns(testName + "2", path, expectedGetDatabaseCount);
 	}
 
 	private Response getPatchResponse(String testName, String path)
