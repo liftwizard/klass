@@ -430,6 +430,8 @@ class PersistentWriterValidatorTest
 		this.validate(updateFinalReferenceKeyTarget, "changed_category", 2);
 		this.validate(updateFinalReferenceKeyTarget, "changed_source", 2);
 		this.validate(updateFinalReferenceKeyTarget, "without_source", 1);
+		// TODO: Report a final reference that is sent as null
+		this.validate(updateFinalReferenceKeyTarget, "null_source", 1);
 
 		// TODO: Skip a private association end that is missing, since no request can send one, and report one that is sent as an error
 		Klass privateReferenceSource = this.domainModel.getClassByName("PrivateReferenceSource");
@@ -930,6 +932,19 @@ class PersistentWriterValidatorTest
 			updateFinalReferenceKeySource.persistentInstance(),
 			2
 		);
+
+		assertThatThrownBy(() ->
+			this.synchronize(
+				this.finalReferenceKeyTargetCase("Update_FinalReferenceKeyTarget", OperationMode.REPLACE),
+				"null_source",
+				"FinalReferenceKeySourceProjection",
+				true
+			)
+		)
+			.isInstanceOf(IllegalStateException.class)
+			.hasMessage(
+				"May not set required property to null: 'FinalReferenceKeyTarget.sourceKey: String key private final'"
+			);
 
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
 		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true, 3);
