@@ -941,6 +941,30 @@ fragment PolymorphicSecondChildFragment on PolymorphicSecondChild
 	secondValue
 }
 
+fragment InterfaceEndTargetFragment on InterfaceEndTarget
+{
+	key
+	value
+}
+
+fragment InterfaceEndInterfaceFragment on InterfaceEndInterface
+{
+	__typename
+	target
+	{
+		key
+	}
+}
+
+fragment InterfaceEndSourceFragment on InterfaceEndSource
+{
+	key
+	target
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

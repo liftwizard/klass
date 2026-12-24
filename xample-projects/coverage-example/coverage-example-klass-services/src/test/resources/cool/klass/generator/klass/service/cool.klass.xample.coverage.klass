@@ -1245,3 +1245,39 @@ service PolymorphicOwnerResource on PolymorphicOwner
             projection  : PolymorphicOwnerProjection;
         }
 }
+
+service InterfaceEndTargetResource on InterfaceEndTarget
+{
+    /interfaceEndTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InterfaceEndTargetProjection;
+        }
+    /interfaceEndTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InterfaceEndTargetProjection;
+        }
+}
+
+service InterfaceEndSourceResource on InterfaceEndSource
+{
+    /interfaceEndSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : InterfaceEndSourceProjection;
+        }
+    /interfaceEndSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InterfaceEndSourceProjection;
+        }
+}

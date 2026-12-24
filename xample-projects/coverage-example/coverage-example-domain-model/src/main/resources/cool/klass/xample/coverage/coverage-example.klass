@@ -2609,3 +2609,30 @@ service AbstractPolymorphicChildResource on AbstractPolymorphicChild
             projection  : AbstractPolymorphicChildProjection;
         }
 }
+
+// An association end that an interface declares and a class implements with an association.
+class InterfaceEndTarget
+{
+    key: String key;
+    value: String;
+}
+
+interface InterfaceEndInterface
+{
+    target: InterfaceEndTarget[0..1];
+}
+
+class InterfaceEndSource
+    implements InterfaceEndInterface
+{
+    key: String key;
+    targetKey: String? private;
+}
+
+association InterfaceEndSourceHasTarget
+{
+    sources: InterfaceEndSource[0..*];
+    target: InterfaceEndTarget[0..1];
+
+    relationship this.targetKey == InterfaceEndTarget.key
+}

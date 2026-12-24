@@ -107,6 +107,16 @@ key                                  , secondRequiredString
 "AbstractInheritedProperties key 3 ☝", "InheritedPropertiesSecondSubclass secondRequiredString 1 ☝"
 "AbstractInheritedProperties key 4 ✌", "InheritedPropertiesSecondSubclass secondRequiredString 2 ✌"
 
+class cool.klass.xample.coverage.InterfaceEndSource
+key                         , targetKey
+"InterfaceEndSource key 1 ☝", "InterfaceEndTarget key 1 ☝"
+"InterfaceEndSource key 2 ✌", null
+
+class cool.klass.xample.coverage.InterfaceEndTarget
+key                         , value
+"InterfaceEndTarget key 1 ☝", "InterfaceEndTarget value 1 ☝"
+"InterfaceEndTarget key 2 ✌", "InterfaceEndTarget value 2 ✌"
+
 class cool.klass.xample.coverage.OrFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , status
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "OrFilteredTarget status 1 ☝"

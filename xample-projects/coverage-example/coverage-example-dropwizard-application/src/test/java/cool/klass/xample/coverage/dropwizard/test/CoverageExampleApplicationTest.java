@@ -86,6 +86,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertMetaUrlReturns("metaModel.getClassifierByName", "classifier/User");
 		this.assertMetaUrlReturns("metaModel.getInterfaceByName", "interface/NamedElement");
+		this.assertMetaUrlReturns("metaModel.interfaceByName.InterfaceEndInterface", "interface/InterfaceEndInterface");
 		this.assertMetaUrlReturns("metaModel.getProjectionByName", "projection/UserProjection");
 		this.assertMetaUrlReturns("metaModel.getServiceGroupByName", "serviceGroup/UserResource");
 		this.metaModelShapesByName();
