@@ -101,7 +101,6 @@ import klass.model.meta.domain.PrimitiveParameter;
 import klass.model.meta.domain.PrimitiveParameterList;
 import klass.model.meta.domain.PrimitivePropertyList;
 import klass.model.meta.domain.ProjectionElementList;
-import klass.model.meta.domain.ProjectionWithAssociationEnd;
 import klass.model.meta.domain.PropertyModifier;
 import klass.model.meta.domain.PropertyModifierList;
 import klass.model.meta.domain.RootProjection;
@@ -779,7 +778,7 @@ public class KlassBootstrapWriter
 						projectionReferenceProperty,
 						bootstrappedProjectionParent
 					);
-					insertProjectionWithAssociationEnd(projectionReferenceProperty, bootstrappedProjectionElement);
+					insertProjectionWithReferenceProperty(projectionReferenceProperty, bootstrappedProjectionElement);
 
 					var bootstrappedProjectionReferenceProperty =
 						new klass.model.meta.domain.ProjectionReferenceProperty();
@@ -804,7 +803,7 @@ public class KlassBootstrapWriter
 						projectionProjectionReference,
 						bootstrappedProjectionParent
 					);
-					insertProjectionWithAssociationEnd(projectionProjectionReference, bootstrappedProjectionElement);
+					insertProjectionWithReferenceProperty(projectionProjectionReference, bootstrappedProjectionElement);
 
 					var bootstrappedProjectionProjectionReference =
 						new klass.model.meta.domain.ProjectionProjectionReference();
@@ -864,20 +863,20 @@ public class KlassBootstrapWriter
 		return bootstrappedProjectionElement;
 	}
 
-	private static void insertProjectionWithAssociationEnd(
+	private static void insertProjectionWithReferenceProperty(
 		@Nonnull ProjectionWithReferenceProperty projectionWithReferenceProperty,
 		@Nonnull klass.model.meta.domain.ProjectionElement bootstrappedProjectionElement
 	)
 	{
-		var bootstrappedProjectionWithAssociationEnd = new ProjectionWithAssociationEnd();
-		bootstrappedProjectionWithAssociationEnd.setId(bootstrappedProjectionElement.getId());
-		bootstrappedProjectionWithAssociationEnd.setAssociationEndClass(
+		var bootstrappedProjectionWithReferenceProperty = new klass.model.meta.domain.ProjectionWithReferenceProperty();
+		bootstrappedProjectionWithReferenceProperty.setId(bootstrappedProjectionElement.getId());
+		bootstrappedProjectionWithReferenceProperty.setReferencePropertyClassifierName(
 			projectionWithReferenceProperty.getProperty().getOwningClassifier().getName()
 		);
-		bootstrappedProjectionWithAssociationEnd.setAssociationEndName(
+		bootstrappedProjectionWithReferenceProperty.setReferencePropertyName(
 			projectionWithReferenceProperty.getProperty().getName()
 		);
-		bootstrappedProjectionWithAssociationEnd.insert();
+		bootstrappedProjectionWithReferenceProperty.insert();
 	}
 
 	private NamedProjection handleNamedProjection(@Nonnull Projection projection)

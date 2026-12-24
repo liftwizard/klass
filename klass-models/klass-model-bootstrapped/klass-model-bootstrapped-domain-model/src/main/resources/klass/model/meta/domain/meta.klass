@@ -752,25 +752,25 @@ class ProjectionChild
 }
 
 // TODO: When abstract class extends abstract class, validate that they have compatible inheritance types
-class ProjectionWithAssociationEnd
+class ProjectionWithReferenceProperty
     abstract
     extends ProjectionChild
 {
     // TODO: Overriding a property (to make it required) should not create a new column
     // parentId                      : Long private;
-    associationEndClass           : String private maximumLength(256);
-    associationEndName: String private maximumLength(256);
+    referencePropertyClassifierName: String private maximumLength(256);
+    referencePropertyName: String private maximumLength(256);
 }
 
 class ProjectionReferenceProperty
-    extends ProjectionWithAssociationEnd
+    extends ProjectionWithReferenceProperty
 {
     // TODO: Overriding a property (to make it required) should not create a new column
     // parentId                      : Long private;
 }
 
 class ProjectionProjectionReference
-    extends ProjectionWithAssociationEnd
+    extends ProjectionWithReferenceProperty
 {
     projectionName                  : String private maximumLength(256);
     // TODO: Overriding a property (to make it required) should not create a new column
@@ -796,13 +796,13 @@ association ProjectionElementHasChildren
     relationship this.id == ProjectionElement.parentId
 }
 
-association ProjectionWithAssociationEndHasAssociationEnd
+association ProjectionWithReferencePropertyHasReferenceProperty
 {
-    projectionsWithAssociationEnd : ProjectionWithAssociationEnd[0..*];
-    associationEnd                : AssociationEnd[1..1];
+    projectionsWithReferenceProperty: ProjectionWithReferenceProperty[0..*];
+    referenceProperty             : AssociationEnd[1..1];
 
-    relationship this.associationEndClass == AssociationEnd.owningClassName
-            && this.associationEndName == AssociationEnd.name
+    relationship this.referencePropertyClassifierName == AssociationEnd.owningClassName
+            && this.referencePropertyName == AssociationEnd.name
 }
 
 association ProjectionDataTypePropertyHasDataTypeProperty
@@ -1087,7 +1087,7 @@ projection ProjectionElementProjection on ProjectionElement
     RootProjection.classifier: {
         name: "NamedElement name",
     },
-    ProjectionWithAssociationEnd.associationEnd: {
+    ProjectionWithReferenceProperty.referenceProperty: {
         owningClass: {
             name: "NamedElement name",
         },

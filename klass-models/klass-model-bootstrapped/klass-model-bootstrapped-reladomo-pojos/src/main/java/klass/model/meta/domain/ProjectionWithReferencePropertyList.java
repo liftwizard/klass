@@ -16,7 +16,29 @@
 
 package klass.model.meta.domain;
 
-public class ProjectionWithAssociationEndDatabaseObject
-	extends ProjectionWithAssociationEndDatabaseObjectAbstract
+import java.util.Collection;
+
+import com.gs.fw.finder.Operation;
+
+public class ProjectionWithReferencePropertyList
+	extends ProjectionWithReferencePropertyListAbstract
 {
+	public ProjectionWithReferencePropertyList()
+	{
+	}
+
+	public ProjectionWithReferencePropertyList(int initialSize)
+	{
+		super(initialSize);
+	}
+
+	public ProjectionWithReferencePropertyList(Collection c)
+	{
+		super(c);
+	}
+
+	public ProjectionWithReferencePropertyList(Operation operation)
+	{
+		super(operation);
+	}
 }

@@ -46,7 +46,7 @@
 						"__typename": "ProjectionProjectionReference",
 						"name": "associationEnds",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -64,7 +64,7 @@
 						"__typename": "ProjectionProjectionReference",
 						"name": "criteria",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{

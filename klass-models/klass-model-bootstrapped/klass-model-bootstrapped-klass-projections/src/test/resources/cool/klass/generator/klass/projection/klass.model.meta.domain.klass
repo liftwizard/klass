@@ -486,7 +486,7 @@ projection ProjectionElementProjection on ProjectionElement
     ProjectionChild.qualifyingClassifier: {
         NamedElement.name: "NamedElement name",
     },
-    ProjectionWithAssociationEnd.associationEnd: {
+    ProjectionWithReferenceProperty.referenceProperty: {
         NamedElement.name: "NamedElement name",
     },
     ProjectionProjectionReference.projection: {
@@ -532,7 +532,7 @@ projection ProjectionChildProjection on ProjectionChild
     qualifyingClassifier: {
         name: "NamedElement name",
     },
-    ProjectionWithAssociationEnd.associationEnd: {
+    ProjectionWithReferenceProperty.referenceProperty: {
         NamedElement.name: "NamedElement name",
     },
     ProjectionProjectionReference.projection: {
@@ -544,7 +544,7 @@ projection ProjectionChildProjection on ProjectionChild
     },
 }
 
-projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEnd
+projection ProjectionWithReferencePropertyProjection on ProjectionWithReferenceProperty
 {
     id: "ProjectionElement id",
     ordinal: "NamedElement ordinal",
@@ -556,7 +556,7 @@ projection ProjectionWithAssociationEndProjection on ProjectionWithAssociationEn
     qualifyingClassifier: {
         name: "NamedElement name",
     },
-    associationEnd: {
+    referenceProperty: {
         name: "NamedElement name",
     },
     ProjectionProjectionReference.projection: {
@@ -576,7 +576,7 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
     qualifyingClassifier: {
         name: "NamedElement name",
     },
-    associationEnd: {
+    referenceProperty: {
         name: "NamedElement name",
     },
 }
@@ -593,7 +593,7 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
     qualifyingClassifier: {
         name: "NamedElement name",
     },
-    associationEnd: {
+    referenceProperty: {
         name: "NamedElement name",
     },
     projection: {

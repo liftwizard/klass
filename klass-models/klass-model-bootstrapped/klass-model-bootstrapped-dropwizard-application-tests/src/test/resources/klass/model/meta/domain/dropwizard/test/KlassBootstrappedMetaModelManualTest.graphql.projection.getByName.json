@@ -61,7 +61,7 @@
 						"__typename": "ProjectionProjectionReference",
 						"name": "superInterfaces",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -79,7 +79,7 @@
 						"__typename": "ProjectionProjectionReference",
 						"name": "classifierModifiers",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -97,7 +97,7 @@
 						"__typename": "ProjectionProjectionReference",
 						"name": "dataTypeProperties",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -115,7 +115,7 @@
 						"__typename": "ProjectionReferenceProperty",
 						"name": "superClass",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -145,7 +145,7 @@
 						"__typename": "ProjectionReferenceProperty",
 						"name": "associationEnds",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{
@@ -175,7 +175,7 @@
 						"__typename": "ProjectionProjectionReference",
 						"name": "parameterizedProperties",
 						"qualifyingClassifier": null,
-						"associationEnd":
+						"referenceProperty":
 						{
 							"owningClass":
 							{

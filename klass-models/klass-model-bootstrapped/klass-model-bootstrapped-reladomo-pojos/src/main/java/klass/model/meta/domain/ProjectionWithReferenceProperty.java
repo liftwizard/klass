@@ -16,10 +16,10 @@
 
 package klass.model.meta.domain;
 
-public class ProjectionWithAssociationEnd
-	extends ProjectionWithAssociationEndAbstract
+public class ProjectionWithReferenceProperty
+	extends ProjectionWithReferencePropertyAbstract
 {
-	public ProjectionWithAssociationEnd()
+	public ProjectionWithReferenceProperty()
 	{
 		// You must not modify this constructor. Mithra calls this internally.
 		// You can call this constructor. You can also add new constructors.
