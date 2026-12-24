@@ -56,6 +56,9 @@ class CoverageExampleGraphQLTest
 		// TODO: Reject an operation string that names a private member; a query can find a private value by filtering on it
 		this.assertGraphQL("privatePropertyInOperation", 1);
 		this.assertGraphQL("privateEndInOperation", 1);
+
+		this.assertGraphQL("interfaceMemberOnSubclass", 3);
+		this.assertGraphQL("interfaceMemberFinder", 0);
 	}
 
 	private void assertGraphQL(String testName, int expectedDatabaseCount)
