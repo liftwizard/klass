@@ -46,6 +46,7 @@ public class ReladomoDatabaseCountExtension
 	)
 		throws ThrowableType
 	{
+		MithraManagerProvider.getMithraManager().clearAllQueryCaches();
 		int countBefore = MithraManagerProvider.getMithraManager().getDatabaseRetrieveCount();
 		runnable.run();
 		int countAfter = MithraManagerProvider.getMithraManager().getDatabaseRetrieveCount();
