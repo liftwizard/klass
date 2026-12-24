@@ -14,6 +14,7 @@
 				"children": [
 					{
 						"__typename": "ProjectionDataTypeProperty",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"qualifyingClassifier": null,
 						"headerText": "NamedElement name",
@@ -29,6 +30,7 @@
 					},
 					{
 						"__typename": "ProjectionDataTypeProperty",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "packageName",
 						"qualifyingClassifier": null,
 						"headerText": "PackageableElement packageName",
@@ -44,6 +46,7 @@
 					},
 					{
 						"__typename": "ProjectionProjectionReference",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 						"name": "associationEnds",
 						"qualifyingClassifier": null,
 						"referenceProperty":
@@ -62,6 +65,7 @@
 					},
 					{
 						"__typename": "ProjectionProjectionReference",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 						"name": "criteria",
 						"qualifyingClassifier": null,
 						"referenceProperty":

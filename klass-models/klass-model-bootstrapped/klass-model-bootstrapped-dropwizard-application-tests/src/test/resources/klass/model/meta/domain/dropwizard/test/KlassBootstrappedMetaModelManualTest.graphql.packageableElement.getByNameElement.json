@@ -4,6 +4,7 @@
 		"packageableElement":
 		{
 			"__typename": "Interface",
+			"_klassTypeName": "klass.model.meta.domain.Interface",
 			"name": "Element",
 			"packageName": "klass.model.meta.domain",
 			"superInterfaces": [],

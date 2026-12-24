@@ -80,7 +80,7 @@ public final class ReladomoTreeGraphqlConverter
 
 		if (childrenFields.isEmpty())
 		{
-			if (name.equals("__typename"))
+			if (name.equals("__typename") || name.equals("_klassTypeName"))
 			{
 				return;
 			}

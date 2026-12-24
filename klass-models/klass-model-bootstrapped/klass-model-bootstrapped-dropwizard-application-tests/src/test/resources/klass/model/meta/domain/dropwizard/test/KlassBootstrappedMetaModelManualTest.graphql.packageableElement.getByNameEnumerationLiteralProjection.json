@@ -4,6 +4,7 @@
 		"packageableElement":
 		{
 			"__typename": "NamedProjection",
+			"_klassTypeName": "klass.model.meta.domain.NamedProjection",
 			"name": "EnumerationLiteralProjection",
 			"packageName": "klass.model.meta.domain",
 			"rootProjection":
@@ -15,6 +16,7 @@
 				"children": [
 					{
 						"__typename": "ProjectionDataTypeProperty",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "name",
 						"qualifyingClassifier": null,
 						"headerText": "NamedElement name",
@@ -30,6 +32,7 @@
 					},
 					{
 						"__typename": "ProjectionDataTypeProperty",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "prettyName",
 						"qualifyingClassifier": null,
 						"headerText": "EnumerationLiteral prettyName",

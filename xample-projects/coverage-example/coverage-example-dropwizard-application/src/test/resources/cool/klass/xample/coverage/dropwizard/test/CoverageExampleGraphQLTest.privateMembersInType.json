@@ -5,6 +5,9 @@
 		{
 			"fields": [
 				{
+					"name": "_klassTypeName"
+				},
+				{
 					"name": "key"
 				},
 				{

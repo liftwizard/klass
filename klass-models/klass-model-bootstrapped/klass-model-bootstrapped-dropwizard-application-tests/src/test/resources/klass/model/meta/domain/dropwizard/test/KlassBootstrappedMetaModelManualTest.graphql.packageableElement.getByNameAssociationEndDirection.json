@@ -4,6 +4,7 @@
 		"packageableElement":
 		{
 			"__typename": "Enumeration",
+			"_klassTypeName": "klass.model.meta.domain.Enumeration",
 			"name": "AssociationEndDirection",
 			"packageName": "klass.model.meta.domain",
 			"enumerationLiterals": [

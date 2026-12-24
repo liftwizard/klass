@@ -28,11 +28,13 @@ enum AuthorStatus
 
 interface Work
 {
+	_klassTypeName: String!
 	id: Long!
 }
 
 type Author
 {
+	_klassTypeName: String!
 	id: Long!
 	name: String!
 	status: String!
