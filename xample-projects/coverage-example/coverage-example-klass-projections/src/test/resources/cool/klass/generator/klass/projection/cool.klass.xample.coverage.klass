@@ -783,6 +783,27 @@ projection PolymorphicSecondChildProjection on PolymorphicSecondChild
     secondValue: "PolymorphicSecondChild secondValue",
 }
 
+projection InterfaceEndTargetProjection on InterfaceEndTarget
+{
+    key: "InterfaceEndTarget key",
+    value: "InterfaceEndTarget value",
+}
+
+projection InterfaceEndInterfaceProjection on InterfaceEndInterface
+{
+    target: {
+        key: "InterfaceEndTarget key",
+    },
+}
+
+projection InterfaceEndSourceProjection on InterfaceEndSource
+{
+    key: "InterfaceEndSource key",
+    target: {
+        key: "InterfaceEndTarget key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

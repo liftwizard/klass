@@ -1,7 +1,7 @@
 [
 	{
 		"propertiesOptionalId": 1,
-		"systemFrom": "2001-03-17T23:59:59Z",
+		"systemFrom": "2001-03-19T23:59:59Z",
 		"systemTo": null,
 		"createdOn": "1999-12-31T23:59:00Z",
 		"optionalString": null,
@@ -15,7 +15,7 @@
 		"optionalDerived": "cool.klass.xample.coverage.PropertiesOptional.getOptionalDerived",
 		"version":
 		{
-			"systemFrom": "2001-03-17T23:59:59Z",
+			"systemFrom": "2001-03-19T23:59:59Z",
 			"systemTo": null,
 			"createdOn": "1999-12-31T23:59:00Z",
 			"number": 2,
