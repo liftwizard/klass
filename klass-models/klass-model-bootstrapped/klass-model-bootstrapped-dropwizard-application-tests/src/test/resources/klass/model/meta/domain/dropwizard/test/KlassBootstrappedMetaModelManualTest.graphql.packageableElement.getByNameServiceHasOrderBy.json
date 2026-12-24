@@ -4,6 +4,7 @@
 		"packageableElement":
 		{
 			"__typename": "Association",
+			"_klassTypeName": "klass.model.meta.domain.Association",
 			"name": "ServiceHasOrderBy",
 			"packageName": "klass.model.meta.domain",
 			"associationEnds": [
@@ -44,6 +45,7 @@
 								"dataTypeProperty":
 								{
 									"__typename": "PrimitiveProperty",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 									"name": "ordinal"
 								}
 							}
@@ -54,16 +56,20 @@
 			"criteria":
 			{
 				"__typename": "AndCriteria",
+				"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 				"left":
 				{
 					"__typename": "AndCriteria",
+					"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 					"left":
 					{
 						"__typename": "OperatorCriteria",
+						"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 						"operator": "EQUALS",
 						"sourceExpressionValue":
 						{
 							"__typename": "ThisMemberReferencePath",
+							"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 							"klass":
 							{
 								"name": "Service"
@@ -72,12 +78,14 @@
 							"dataTypeProperty":
 							{
 								"__typename": "PrimitiveProperty",
+								"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 								"name": "serviceGroupName"
 							}
 						},
 						"targetExpressionValue":
 						{
 							"__typename": "TypeMemberReferencePath",
+							"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 							"klass":
 							{
 								"name": "ServiceOrderBy"
@@ -86,6 +94,7 @@
 							"dataTypeProperty":
 							{
 								"__typename": "PrimitiveProperty",
+								"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 								"name": "serviceGroupName"
 							}
 						}
@@ -93,10 +102,12 @@
 					"right":
 					{
 						"__typename": "OperatorCriteria",
+						"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 						"operator": "EQUALS",
 						"sourceExpressionValue":
 						{
 							"__typename": "ThisMemberReferencePath",
+							"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 							"klass":
 							{
 								"name": "Service"
@@ -105,12 +116,14 @@
 							"dataTypeProperty":
 							{
 								"__typename": "PrimitiveProperty",
+								"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 								"name": "urlString"
 							}
 						},
 						"targetExpressionValue":
 						{
 							"__typename": "TypeMemberReferencePath",
+							"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 							"klass":
 							{
 								"name": "ServiceOrderBy"
@@ -119,6 +132,7 @@
 							"dataTypeProperty":
 							{
 								"__typename": "PrimitiveProperty",
+								"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 								"name": "serviceUrlString"
 							}
 						}
@@ -127,10 +141,12 @@
 				"right":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"operator": "EQUALS",
 					"sourceExpressionValue":
 					{
 						"__typename": "ThisMemberReferencePath",
+						"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 						"klass":
 						{
 							"name": "Service"
@@ -139,12 +155,14 @@
 						"dataTypeProperty":
 						{
 							"__typename": "EnumerationProperty",
+							"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 							"name": "verb"
 						}
 					},
 					"targetExpressionValue":
 					{
 						"__typename": "TypeMemberReferencePath",
+						"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 						"klass":
 						{
 							"name": "ServiceOrderBy"
@@ -153,6 +171,7 @@
 						"dataTypeProperty":
 						{
 							"__typename": "EnumerationProperty",
+							"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 							"name": "serviceVerb"
 						}
 					}

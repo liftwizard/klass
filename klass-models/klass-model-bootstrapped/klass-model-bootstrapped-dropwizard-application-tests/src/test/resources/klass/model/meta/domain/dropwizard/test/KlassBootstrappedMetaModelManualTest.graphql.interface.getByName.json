@@ -17,6 +17,7 @@
 			"dataTypeProperties": [
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "name",
 					"optional": false,
 					"minLengthValidation": null,
@@ -38,6 +39,7 @@
 				},
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal",
 					"optional": false,
 					"minLengthValidation": null,

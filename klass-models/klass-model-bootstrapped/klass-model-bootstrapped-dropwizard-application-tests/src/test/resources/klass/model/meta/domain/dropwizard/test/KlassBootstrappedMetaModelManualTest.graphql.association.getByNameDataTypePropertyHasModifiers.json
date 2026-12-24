@@ -43,6 +43,7 @@
 								"dataTypeProperty":
 								{
 									"__typename": "PrimitiveProperty",
+									"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 									"name": "ordinal"
 								}
 							}
@@ -53,13 +54,16 @@
 			"criteria":
 			{
 				"__typename": "AndCriteria",
+				"_klassTypeName": "klass.model.meta.domain.AndCriteria",
 				"left":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"operator": "EQUALS",
 					"sourceExpressionValue":
 					{
 						"__typename": "ThisMemberReferencePath",
+						"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 						"klass":
 						{
 							"name": "DataTypeProperty"
@@ -68,12 +72,14 @@
 						"dataTypeProperty":
 						{
 							"__typename": "PrimitiveProperty",
+							"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 							"name": "classifierName"
 						}
 					},
 					"targetExpressionValue":
 					{
 						"__typename": "TypeMemberReferencePath",
+						"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 						"klass":
 						{
 							"name": "PropertyModifier"
@@ -82,6 +88,7 @@
 						"dataTypeProperty":
 						{
 							"__typename": "PrimitiveProperty",
+							"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 							"name": "classifierName"
 						}
 					}
@@ -89,10 +96,12 @@
 				"right":
 				{
 					"__typename": "OperatorCriteria",
+					"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 					"operator": "EQUALS",
 					"sourceExpressionValue":
 					{
 						"__typename": "ThisMemberReferencePath",
+						"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 						"klass":
 						{
 							"name": "DataTypeProperty"
@@ -101,12 +110,14 @@
 						"dataTypeProperty":
 						{
 							"__typename": "PrimitiveProperty",
+							"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 							"name": "name"
 						}
 					},
 					"targetExpressionValue":
 					{
 						"__typename": "TypeMemberReferencePath",
+						"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
 						"klass":
 						{
 							"name": "PropertyModifier"
@@ -115,6 +126,7 @@
 						"dataTypeProperty":
 						{
 							"__typename": "PrimitiveProperty",
+							"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 							"name": "propertyName"
 						}
 					}

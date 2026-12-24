@@ -11,6 +11,7 @@
 			"dataTypeProperties": [
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "superClassName",
 					"optional": true,
 					"minLengthValidation": null,
@@ -29,6 +30,7 @@
 				},
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "abstractClass",
 					"optional": false,
 					"minLengthValidation": null,

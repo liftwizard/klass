@@ -37,6 +37,8 @@ import org.eclipse.collections.api.list.ImmutableList;
 public class GraphQLElementToSchemaSourceVisitor
 	implements TopLevelElementVisitor
 {
+	private static final String KLASS_TYPE_NAME_SOURCE_CODE = "\t_klassTypeName: String!\n";
+
 	private Optional<String> sourceCode = Optional.empty();
 
 	@Override
@@ -96,7 +98,9 @@ public class GraphQLElementToSchemaSourceVisitor
 			.collect((name) -> "\t" + name + "\n")
 			.makeString("");
 
-		return "" + "interface " + anInterface.getName() + "\n{\n" + fieldsSourceCode + "}\n";
+		return (
+			"" + "interface " + anInterface.getName() + "\n{\n" + KLASS_TYPE_NAME_SOURCE_CODE + fieldsSourceCode + "}\n"
+		);
 	}
 
 	@Nonnull
@@ -118,7 +122,17 @@ public class GraphQLElementToSchemaSourceVisitor
 			.collect((name) -> "\t" + name + "\n")
 			.makeString("");
 
-		return "" + keyword + " " + klass.getName() + implementsSourceCode + "\n{\n" + fieldsSourceCode + "}\n";
+		return (
+			"" +
+			keyword +
+			" " +
+			klass.getName() +
+			implementsSourceCode +
+			"\n{\n" +
+			KLASS_TYPE_NAME_SOURCE_CODE +
+			fieldsSourceCode +
+			"}\n"
+		);
 	}
 
 	private static String getPropertySourceCode(@Nonnull Property property)

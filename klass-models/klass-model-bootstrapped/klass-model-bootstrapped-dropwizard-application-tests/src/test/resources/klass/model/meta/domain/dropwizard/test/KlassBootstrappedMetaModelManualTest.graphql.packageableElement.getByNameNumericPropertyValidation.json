@@ -4,6 +4,7 @@
 		"packageableElement":
 		{
 			"__typename": "Interface",
+			"_klassTypeName": "klass.model.meta.domain.Interface",
 			"name": "NumericPropertyValidation",
 			"packageName": "klass.model.meta.domain",
 			"superInterfaces": [
@@ -18,6 +19,7 @@
 			"dataTypeProperties": [
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "classifierName",
 					"optional": false,
 					"minLengthValidation": null,
@@ -39,6 +41,7 @@
 				},
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "propertyName",
 					"optional": false,
 					"minLengthValidation": null,
@@ -60,6 +63,7 @@
 				},
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "number",
 					"optional": false,
 					"minLengthValidation": null,

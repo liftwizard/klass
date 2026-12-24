@@ -4,6 +4,7 @@
 		"packageableElement":
 		{
 			"__typename": "Klass",
+			"_klassTypeName": "klass.model.meta.domain.Klass",
 			"name": "Enumeration",
 			"packageName": "klass.model.meta.domain",
 			"superInterfaces": [],

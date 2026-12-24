@@ -14,6 +14,7 @@
 				"children": [
 					{
 						"__typename": "ProjectionProjectionReference",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 						"name": "left",
 						"qualifyingClassifier":
 						{
@@ -35,6 +36,7 @@
 					},
 					{
 						"__typename": "ProjectionProjectionReference",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 						"name": "right",
 						"qualifyingClassifier":
 						{
@@ -56,6 +58,7 @@
 					},
 					{
 						"__typename": "ProjectionDataTypeProperty",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionDataTypeProperty",
 						"name": "operator",
 						"qualifyingClassifier":
 						{
@@ -74,6 +77,7 @@
 					},
 					{
 						"__typename": "ProjectionProjectionReference",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 						"name": "sourceExpressionValue",
 						"qualifyingClassifier":
 						{
@@ -95,6 +99,7 @@
 					},
 					{
 						"__typename": "ProjectionProjectionReference",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 						"name": "targetExpressionValue",
 						"qualifyingClassifier":
 						{
@@ -116,6 +121,7 @@
 					},
 					{
 						"__typename": "ProjectionProjectionReference",
+						"_klassTypeName": "klass.model.meta.domain.ProjectionProjectionReference",
 						"name": "memberReferencePath",
 						"qualifyingClassifier":
 						{

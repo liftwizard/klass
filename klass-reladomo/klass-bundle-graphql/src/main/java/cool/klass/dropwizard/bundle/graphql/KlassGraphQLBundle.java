@@ -178,6 +178,16 @@ public class KlassGraphQLBundle<
 		builder.type(queryTypeBuilder);
 
 		domainModel.getClasses().select(Classifier::isAbstract).collect(this::getTypeResolver).each(builder::type);
+		domainModel
+			.getClasses()
+			.reject(Classifier::isAbstract)
+			.each((klass) ->
+				builder.type(
+					TypeRuntimeWiring.newTypeWiring(klass.getName()).dataFetcher("_klassTypeName", (environment) ->
+						klass.getFullyQualifiedName()
+					)
+				)
+			);
 
 		RuntimeWiring runtimeWiring = builder.build();
 		factory.setRuntimeWiring(runtimeWiring);
