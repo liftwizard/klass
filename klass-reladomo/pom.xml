@@ -38,6 +38,7 @@
         <module>klass-reladomo-persistent-writer</module>
         <module>klass-reladomo-primitive-visitor</module>
         <module>klass-reladomo-sample-data</module>
+        <module>klass-reladomo-test-extension</module>
         <module>klass-reladomo-tree-deep-fetcher</module>
         <module>klass-reladomo-tree-serializer</module>
         <module>klass-reladomo-tree-serializer-dto</module>
