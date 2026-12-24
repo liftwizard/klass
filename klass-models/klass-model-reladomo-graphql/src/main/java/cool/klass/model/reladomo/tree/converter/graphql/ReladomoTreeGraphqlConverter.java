@@ -61,8 +61,17 @@ public final class ReladomoTreeGraphqlConverter
 		{
 			this.convertSelectedField(selectedField, result);
 		}
+		ReladomoTreeGraphqlConverter.addSubClassNodes(result);
 
 		return result;
+	}
+
+	private static void addSubClassNodes(ReladomoTreeNode treeNode)
+	{
+		for (Klass subClass : ((Klass) treeNode.getType()).getSubClassChain())
+		{
+			ReladomoTreeGraphqlConverter.getInheritancePath(treeNode, subClass);
+		}
 	}
 
 	private void convertSelectedField(SelectedField selectedField, ReladomoTreeNode parentTreeNode)
@@ -123,6 +132,7 @@ public final class ReladomoTreeGraphqlConverter
 		{
 			this.convertSelectedField(childSelectedField, reladomoTreeNode);
 		}
+		ReladomoTreeGraphqlConverter.addSubClassNodes(reladomoTreeNode);
 	}
 
 	private Klass findCommonSuperClass(List<String> objectTypeNames)
