@@ -765,7 +765,8 @@ class PersistentWriterValidatorTest
 			updateUnownedNaturalOptionalManyToOneSource,
 			"synchronize_optional_unowned_to_one_missing",
 			"UnownedNaturalOptionalManyToOneSourceProjection",
-			true
+			true,
+			1
 		);
 
 		ValidationCase updateUnownedSyntheticOneToOneSource = this.updateCase(
@@ -778,7 +779,8 @@ class PersistentWriterValidatorTest
 			updateUnownedSyntheticOneToOneSource,
 			"synchronize_unowned_to_one_target_foreign_key",
 			"UnownedSyntheticOneToOneSourceWriterProjection",
-			true
+			true,
+			4
 		);
 
 		ValidationCase updateUnownedSyntheticOptionalOneToOneSource = this.updateCase(
@@ -791,7 +793,8 @@ class PersistentWriterValidatorTest
 			updateUnownedSyntheticOptionalOneToOneSource,
 			"synchronize_reassign_optional_target_foreign_key",
 			"UnownedSyntheticOptionalOneToOneSourceWriterProjection",
-			true
+			true,
+			4
 		);
 
 		ValidationCase updateUnownedSyntheticOptionalOneToOneSourceWithoutTarget = this.updateCase(
@@ -813,7 +816,8 @@ class PersistentWriterValidatorTest
 			updateFinalReferenceKeySource,
 			"synchronize_target_with_category",
 			"FinalReferenceKeySourceProjection",
-			true
+			true,
+			4
 		);
 
 		for (OperationMode mode : List.of(OperationMode.REPLACE, OperationMode.PATCH))
@@ -877,7 +881,8 @@ class PersistentWriterValidatorTest
 			updateSharedNaturalForeignKeySameClassSource,
 			"synchronize_unfiltered_target",
 			"SharedNaturalForeignKeySameClassSourceProjection",
-			true
+			true,
+			3
 		);
 	}
 
@@ -888,7 +893,8 @@ class PersistentWriterValidatorTest
 		this.create(
 			this.ownedCreateCase("Create_CompositeKeyReferenceSource", "CompositeKeyReferenceSource"),
 			"create_with_mapping",
-			"CompositeKeyReferenceSourceWriterProjection"
+			"CompositeKeyReferenceSourceWriterProjection",
+			4
 		);
 
 		this.create(
@@ -900,12 +906,14 @@ class PersistentWriterValidatorTest
 		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToOne", "OwnedSyntheticOneToOneSource"),
 			"create_with_owned_child",
-			"OwnedSyntheticOneToOneSourceProjection"
+			"OwnedSyntheticOneToOneSourceProjection",
+			4
 		);
 		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToMany", "OwnedNaturalOneToManySource"),
 			"create_with_owned_children",
-			"OwnedNaturalOneToManySourceProjection"
+			"OwnedNaturalOneToManySourceProjection",
+			2
 		);
 		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToMany", "OwnedSyntheticOneToManySource"),
@@ -923,12 +931,14 @@ class PersistentWriterValidatorTest
 		this.create(
 			this.ownedCreateCase("Create_SharedKeySourceDetail", "SharedKeySourceDetail"),
 			"create_for_existing_source",
-			"SharedKeySourceDetailWriterProjection"
+			"SharedKeySourceDetailWriterProjection",
+			2
 		);
 		this.create(
 			this.ownedCreateCase("Create_SharedKeySourceMoreDetail", "SharedKeySourceMoreDetail"),
 			"create_for_existing_source",
-			"SharedKeySourceMoreDetailWriterProjection"
+			"SharedKeySourceMoreDetailWriterProjection",
+			2
 		);
 
 		// TODO: Leave a private association end as it is, since no request can send one
