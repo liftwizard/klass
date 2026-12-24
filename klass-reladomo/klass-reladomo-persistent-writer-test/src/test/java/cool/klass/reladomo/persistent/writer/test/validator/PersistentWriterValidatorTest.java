@@ -48,6 +48,7 @@ import cool.klass.reladomo.persistent.writer.PersistentCreator;
 import cool.klass.reladomo.persistent.writer.PersistentPatcher;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
 import cool.klass.reladomo.persistent.writer.PersistentSynchronizer;
+import cool.klass.reladomo.test.extension.ReladomoDatabaseCountExtension;
 import cool.klass.serialization.jackson.response.KlassResponseMetadata;
 import cool.klass.serialization.jackson.response.reladomo.ReladomoContextJsonSerializer;
 import io.dropwizard.jackson.Jackson;
@@ -699,7 +700,8 @@ class PersistentWriterValidatorTest
 			updateCompositeKeyReferenceSource,
 			"synchronize_existing_mapping",
 			"CompositeKeyReferenceSourceWriterProjection",
-			false
+			false,
+			5
 		);
 
 		ValidationCase updateVersionedOwnedSource = this.updateCase(
@@ -712,7 +714,8 @@ class PersistentWriterValidatorTest
 			updateVersionedOwnedSource,
 			"synchronize_unstored_optional_owned_to_one_null",
 			"VersionedOwnedSourceProjection",
-			false
+			false,
+			8
 		);
 
 		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
@@ -804,7 +807,7 @@ class PersistentWriterValidatorTest
 			);
 
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
-		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true);
+		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true, 3);
 
 		ValidationCase updatePrivateReferenceSource = this.updateCase(
 			"Update_PrivateReferenceSource",
@@ -841,7 +844,8 @@ class PersistentWriterValidatorTest
 		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToOne", "OwnedNaturalOneToOneSource"),
 			"create_with_owned_child",
-			"OwnedNaturalOneToOneSourceWriterProjection"
+			"OwnedNaturalOneToOneSourceWriterProjection",
+			2
 		);
 		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToOne", "OwnedSyntheticOneToOneSource"),
@@ -856,12 +860,14 @@ class PersistentWriterValidatorTest
 		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToMany", "OwnedSyntheticOneToManySource"),
 			"create_with_owned_children",
-			"OwnedSyntheticOneToManySourceWriterProjection"
+			"OwnedSyntheticOneToManySourceWriterProjection",
+			4
 		);
 		this.create(
 			this.ownedCreateCase("Create_VersionedOwnedSource", "VersionedOwnedSource"),
 			"create_with_owned_descendants",
-			"VersionedOwnedSourceProjection"
+			"VersionedOwnedSourceProjection",
+			6
 		);
 
 		this.create(
@@ -919,6 +925,19 @@ class PersistentWriterValidatorTest
 	{
 		Klass klass = this.domainModel.getClassByName(className);
 		return new ValidationCase(caseName, klass, OperationMode.CREATE, Maps.immutable.empty(), null);
+	}
+
+	private void create(
+		ValidationCase validationCase,
+		String testName,
+		String projectionName,
+		int expectedDatabaseCount
+	)
+		throws IOException
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.create(validationCase, testName, projectionName)
+		);
 	}
 
 	private void create(ValidationCase validationCase, String testName, String projectionName)
@@ -1029,6 +1048,20 @@ class PersistentWriterValidatorTest
 		this.jsonMatchExtension.assertFileContents(
 			prefix + ".warnings.json",
 			this.objectMapper.writeValueAsString(result.warnings())
+		);
+	}
+
+	private void synchronize(
+		ValidationCase validationCase,
+		String testName,
+		String projectionName,
+		boolean expectedMutationOccurred,
+		int expectedDatabaseCount
+	)
+		throws IOException
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.synchronize(validationCase, testName, projectionName, expectedMutationOccurred)
 		);
 	}
 

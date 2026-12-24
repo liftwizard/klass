@@ -165,6 +165,13 @@
         <!--<editor-fold desc="Klass">-->
         <dependency>
             <groupId>cool.klass</groupId>
+            <artifactId>klass-reladomo-test-extension</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cool.klass</groupId>
             <artifactId>klass-reladomo-persistent-writer</artifactId>
             <version>${project.version}</version>
             <scope>test</scope>

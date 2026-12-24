@@ -21,6 +21,7 @@ import javax.ws.rs.client.Client;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.Response.Status;
 
+import cool.klass.reladomo.test.extension.ReladomoDatabaseCountExtension;
 import cool.klass.xample.coverage.dropwizard.application.CoverageExampleApplication;
 import io.dropwizard.testing.ConfigOverride;
 import io.dropwizard.testing.ResourceHelpers;
@@ -46,6 +47,13 @@ public abstract class AbstractCoverageTest
 	protected MutableList<ConfigOverride> getConfigOverrides()
 	{
 		return Lists.mutable.empty();
+	}
+
+	protected void assertUrlReturns(@Nonnull String testName, @Nonnull String url, int expectedDatabaseCount)
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.assertUrlReturns(testName, url)
+		);
 	}
 
 	protected void assertUrlReturns(@Nonnull String testName, @Nonnull String url)
