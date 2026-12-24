@@ -714,7 +714,7 @@ public class RequiredPropertiesValidator
 	{
 		return (
 			this.isChildOfToMany() &&
-			this.klass.getKeyProperties().anySatisfy(associationEnd.getOpposite()::hasForeignKey)
+			this.klass.getKeyProperties().anySatisfyWith(DataTypeProperty::isForeignKeyOf, associationEnd)
 		);
 	}
 

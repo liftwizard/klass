@@ -72,7 +72,7 @@ public interface AssociationEnd
 	 */
 	default boolean hasForeignKey(@Nonnull DataTypeProperty dataTypeProperty)
 	{
-		return dataTypeProperty.getKeysMatchingThisForeignKey().containsKey(this.getOpposite());
+		return dataTypeProperty.isForeignKeyOf(this.getOpposite());
 	}
 
 	default boolean isVersioned()
@@ -95,13 +95,13 @@ public interface AssociationEnd
 
 		ImmutableList<DataTypeProperty> foreignKeys = this.getOwningClassifier()
 			.getDataTypeProperties()
-			.select(this.getOpposite()::hasForeignKey);
+			.selectWith(DataTypeProperty::isForeignKeyOf, this);
 		return this.getOwningClassifier()
 			.getAssociationEnds()
 			.detectOptional(
 				(associationEnd) ->
 					!associationEnd.getOwningAssociation().getCriteria().filtersRows() &&
-					foreignKeys.allSatisfy(associationEnd.getOpposite()::hasForeignKey)
+					foreignKeys.allSatisfyWith(DataTypeProperty::isForeignKeyOf, associationEnd)
 			);
 	}
 }
