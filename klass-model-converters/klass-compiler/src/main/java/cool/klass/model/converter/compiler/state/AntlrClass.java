@@ -478,8 +478,7 @@ public class AntlrClass
 			this.reportMultiplePropertiesWithModifiers(
 				compilerAnnotationHolder,
 				this.declaredDataTypeProperties,
-				"key",
-				"userId"
+				Lists.immutable.with("key", "userId")
 			);
 		}
 		this.declaredParameterizedProperties.forEachWith(

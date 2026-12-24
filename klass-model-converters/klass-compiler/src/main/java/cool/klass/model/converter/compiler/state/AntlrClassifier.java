@@ -40,6 +40,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.LazyIterable;
+import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.factory.Lists;
@@ -56,6 +57,19 @@ public abstract class AntlrClassifier
 	extends AntlrPackageableElement
 	implements AntlrType, AntlrTopLevelElement, AntlrInterfaceReferenceOwner
 {
+	private static final ImmutableList<ImmutableList<String>> MODIFIERS_OF_AT_MOST_ONE_DATA_TYPE_PROPERTY =
+		Lists.immutable.with(
+			Lists.immutable.with("id"),
+			Lists.immutable.with("version"),
+			Lists.immutable.with("createdBy"),
+			Lists.immutable.with("createdOn"),
+			Lists.immutable.with("lastUpdatedBy"),
+			Lists.immutable.with("system"),
+			Lists.immutable.with("valid")
+		);
+
+	private static final ImmutableList<String> BOUND_MODIFIERS = Lists.immutable.with("from", "to");
+
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrClassifier AMBIGUOUS = new AntlrClassifier(
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
@@ -468,37 +482,22 @@ public abstract class AntlrClassifier
 		this.reportMembersOfDifferentKinds(compilerAnnotationHolder, mixedMemberNames);
 		// TODO: Report a data type property that overrides an inherited property with a different type.
 		this.reportDuplicatePropertyNames(compilerAnnotationHolder, mixedMemberNames);
-		this.reportMultiplePropertiesWithModifiers(compilerAnnotationHolder, this.declaredDataTypeProperties, "id");
-		this.reportMultiplePropertiesWithModifiers(
-			compilerAnnotationHolder,
-			this.declaredDataTypeProperties,
-			"version"
-		);
-		this.reportMultiplePropertiesWithModifiers(
-			compilerAnnotationHolder,
-			this.declaredDataTypeProperties,
-			"createdBy"
-		);
-		this.reportMultiplePropertiesWithModifiers(
-			compilerAnnotationHolder,
-			this.declaredDataTypeProperties,
-			"lastUpdatedBy"
-		);
-		this.reportMultiplePropertiesWithModifiers(
-			compilerAnnotationHolder,
-			this.declaredReferenceProperties,
-			"version"
-		);
-		this.reportMultiplePropertiesWithModifiers(
-			compilerAnnotationHolder,
-			this.declaredReferenceProperties,
-			"createdBy"
-		);
-		this.reportMultiplePropertiesWithModifiers(
-			compilerAnnotationHolder,
-			this.declaredReferenceProperties,
-			"lastUpdatedBy"
-		);
+		for (ImmutableList<String> modifiers : MODIFIERS_OF_AT_MOST_ONE_DATA_TYPE_PROPERTY)
+		{
+			this.reportMultiplePropertiesWithModifiers(
+				compilerAnnotationHolder,
+				this.declaredDataTypeProperties,
+				modifiers
+			);
+		}
+		for (String modifier : Lists.immutable.with("version", "createdBy", "lastUpdatedBy"))
+		{
+			this.reportMultiplePropertiesWithModifiers(
+				compilerAnnotationHolder,
+				this.declaredReferenceProperties,
+				Lists.immutable.with(modifier)
+			);
+		}
 		this.reportIdAndKeyProperties(compilerAnnotationHolder);
 		this.reportInterfaceNotFound(compilerAnnotationHolder);
 		this.reportCircularInheritance(compilerAnnotationHolder);
@@ -717,15 +716,32 @@ public abstract class AntlrClassifier
 	protected <T extends AntlrProperty> void reportMultiplePropertiesWithModifiers(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		MutableList<T> properties,
-		String... modifiersArray
+		ImmutableList<String> modifiers
 	)
 	{
-		ImmutableList<String> modifiers = Lists.immutable.with(modifiersArray);
-		MutableList<T> duplicatePropertyWithModifiers = properties.select((property) ->
-			modifiers.allSatisfy((modifier) -> property.getModifiers().anySatisfyWith(AntlrModifier::is, modifier))
-		);
+		properties
+			.select((property) ->
+				modifiers.allSatisfy((modifier) -> property.getModifiers().anySatisfyWith(AntlrModifier::is, modifier))
+			)
+			.groupBy((property) ->
+				BOUND_MODIFIERS.select((bound) -> property.getModifiers().anySatisfyWith(AntlrModifier::is, bound))
+			)
+			.forEachKeyMultiValues((bounds, propertiesWithBounds) ->
+				this.reportMultiplePropertiesWithModifiers(
+					compilerAnnotationHolder,
+					propertiesWithBounds,
+					modifiers.newWithAll(bounds)
+				)
+			);
+	}
 
-		if (duplicatePropertyWithModifiers.size() <= 1)
+	private <T extends AntlrProperty> void reportMultiplePropertiesWithModifiers(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		RichIterable<T> properties,
+		ImmutableList<String> modifiers
+	)
+	{
+		if (properties.size() <= 1)
 		{
 			return;
 		}
@@ -734,9 +750,7 @@ public abstract class AntlrClassifier
 		compilerAnnotationHolder.add(
 			"ERR_PRP_MOD",
 			message,
-			duplicatePropertyWithModifiers.flatCollect((property) ->
-				modifiers.flatCollect(property::getModifiersByName)
-			)
+			properties.toList().flatCollect((property) -> modifiers.flatCollect(property::getModifiersByName))
 		);
 	}
 
