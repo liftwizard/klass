@@ -257,9 +257,8 @@ public class AntlrAssociation
 		else if (this.getSourceEnd().isToMany() && this.getTargetEnd().isToOne() && this.getTargetEnd().isOwned())
 		{
 			String message = String.format(
-				"Association end '%s.%s' is owned, but is on the to-one end of a many-to-one association.",
-				this.getTargetEnd().getOwningClassifier().getName(),
-				this.getTargetEnd().getName()
+				"Association end '%s' is owned, but is on the to-one end of a many-to-one association.",
+				this.getTargetEnd()
 			);
 			AntlrModifier ownedModifier = this.getTargetEnd().getModifiers().detect(AntlrModifier::isOwned);
 			compilerAnnotationHolder.add(
@@ -272,9 +271,8 @@ public class AntlrAssociation
 		else if (this.getSourceEnd().isToOne() && this.getTargetEnd().isToMany() && this.getSourceEnd().isOwned())
 		{
 			String message = String.format(
-				"Association end '%s.%s' is owned, but is on the to-one end of a one-to-many association.",
-				this.getSourceEnd().getOwningClassifier().getName(),
-				this.getSourceEnd().getName()
+				"Association end '%s' is owned, but is on the to-one end of a one-to-many association.",
+				this.getSourceEnd()
 			);
 			AntlrModifier ownedModifier = this.getSourceEnd().getModifiers().detect(AntlrModifier::isOwned);
 			compilerAnnotationHolder.add(
@@ -411,9 +409,8 @@ public class AntlrAssociation
 		}
 
 		String message = String.format(
-			"Association end '%s.%s' has multiplicity [%s] but must be optional, since the relationship of association '%s' has criteria beyond matching keys, and an object they exclude has no '%s'.",
-			associationEnd.getOwningClassifier().getName(),
-			associationEnd.getName(),
+			"Association end '%s' has multiplicity [%s] but must be optional, since the relationship of association '%s' has criteria beyond matching keys, and an object they exclude has no '%s'.",
+			associationEnd,
 			associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
 			this.getName(),
 			associationEnd.getName()

@@ -538,11 +538,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
-		String message = String.format(
-			"Key property '%s.%s' may not be optional.",
-			this.owningClassifier.getName(),
-			this.getName()
-		);
+		String message = String.format("Key property '%s' may not be optional.", this);
 		ParserRuleContext optionalMarker = this.getElementContext().getRuleContext(OptionalMarkerContext.class, 0);
 		AntlrModifier keyModifier = this.getModifiers().detect(AntlrModifier::isKey);
 		ImmutableList<ParserRuleContext> offendingContexts = Lists.immutable.with(
@@ -779,12 +775,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			AntlrAssociationEnd oppositeEnd = associationEnd.getOpposite();
 			AntlrDataTypeProperty<?> oppositeForeignKey = oppositeEnd.getForeignKeys().keysView().getFirst();
 			String message = String.format(
-				"Association '%s' has foreign keys on both sides: '%s.%s' and '%s.%s'.",
+				"Association '%s' has foreign keys on both sides: '%s' and '%s'.",
 				associationEnd.getOwningAssociation().getName(),
-				this.owningClassifier.getName(),
-				this.getName(),
-				oppositeForeignKey.getOwningClassifier().getName(),
-				oppositeForeignKey.getName()
+				this,
+				oppositeForeignKey
 			);
 			AntlrAssociation association = associationEnd.getOwningAssociation();
 			compilerAnnotationHolder.add(
@@ -838,9 +832,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		);
 		keys.forEach((key) -> offendingElements.addAllIterable(key.getModifiersByName("key")));
 		String message = String.format(
-			"Foreign key '%s.%s' matches different keys: %s and %s. Give each key its own foreign key property%s.",
-			this.owningClassifier.getName(),
-			this.getName(),
+			"Foreign key '%s' matches different keys: %s and %s. Give each key its own foreign key property%s.",
+			this,
 			keyNames.take(keyNames.size() - 1).makeString(),
 			keyNames.getLast(),
 			sharedKeyClassFix
@@ -889,13 +882,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		ImmutableList<AntlrClass> types = exclusiveEnds.collect(AntlrAssociationEnd::getType).distinct();
 		ImmutableList<String> typeNames = types.collect((type) -> "'%s'".formatted(type.getName()));
 		String message = String.format(
-			"Foreign key '%s.%s' cannot be shared by required association ends %s and %s. Each value matches the inherited key '%s.%s' of a single object, which cannot belong to classes %s and %s at the same time.",
-			this.owningClassifier.getName(),
-			this.getName(),
+			"Foreign key '%s' cannot be shared by required association ends %s and %s. Each value matches the inherited key '%s' of a single object, which cannot belong to classes %s and %s at the same time.",
+			this,
 			endNames.take(endNames.size() - 1).makeString(),
 			endNames.getLast(),
-			key.getOwningClassifier().getName(),
-			key.getName(),
+			key,
 			typeNames.take(typeNames.size() - 1).makeString(),
 			typeNames.getLast()
 		);

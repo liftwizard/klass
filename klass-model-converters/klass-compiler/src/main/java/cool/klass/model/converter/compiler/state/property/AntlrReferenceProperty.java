@@ -316,11 +316,10 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		for (AntlrModifier modifier : this.getModifiers().select(AntlrModifier::isAudit))
 		{
 			String message = String.format(
-				"Expected %s %s '%s.%s' to have user type, but was %s.",
+				"Expected %s %s '%s' to have user type, but was %s.",
 				modifier.getKeyword(),
 				this.getKindName(),
-				this.getOwningClassifier().getName(),
-				this.getName(),
+				this,
 				this.getType().getName()
 			);
 			compilerAnnotationHolder.add(
@@ -355,10 +354,9 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 
 		String message = String.format(
-			"Reference property '%s.%s' is to-one but has an order-by clause. Order by clauses are only valid for " +
+			"Reference property '%s' is to-one but has an order-by clause. Order by clauses are only valid for " +
 				"to-many properties.",
-			this.getOwningClassifier().getName(),
-			this.getName()
+			this
 		);
 		compilerAnnotationHolder.add(
 			"ERR_REF_ORD",

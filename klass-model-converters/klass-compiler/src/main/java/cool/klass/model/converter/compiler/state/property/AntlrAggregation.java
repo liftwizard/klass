@@ -351,13 +351,12 @@ public class AntlrAggregation
 				(property) ->
 				{
 					String message = String.format(
-						"Aggregation '%s' needs %s, but property '%s.%s' has type %s.",
+						"Aggregation '%s' needs %s, but property '%s' has type %s.",
 						function.getPrettyName(),
 						function == AggregateFunction.SUM || function == AggregateFunction.AVERAGE ?
 							"a number: Integer, Long, Float or Double" :
 							"an ordered type: a number, String, Instant or LocalDate",
-						property.getOwningClassifier().getName(),
-						property.getName(),
+						property,
 						property.getTypeName()
 					);
 					this.owningProperty.addAggregationError(
@@ -403,10 +402,9 @@ public class AntlrAggregation
 					String propertyMessage =
 						function == AggregateFunction.SUM ?
 							String.format(
-								"Aggregation '%s' of '%s.%s', which has type %s, produces a %s, so property '%s' must have type %s, but its type is %s.",
+								"Aggregation '%s' of '%s', which has type %s, produces a %s, so property '%s' must have type %s, but its type is %s.",
 								function.getPrettyName(),
-								property.getOwningClassifier().getName(),
-								property.getName(),
+								property,
 								property.getTypeName(),
 								expectedType,
 								this.owningProperty.getName(),
@@ -414,10 +412,9 @@ public class AntlrAggregation
 								this.owningProperty.getTypeName()
 							) :
 							String.format(
-								"Aggregation '%s' produces the type of the property it reads, and '%s.%s' has type %s, so property '%s' must have type %s, but its type is %s.",
+								"Aggregation '%s' produces the type of the property it reads, and '%s' has type %s, so property '%s' must have type %s, but its type is %s.",
 								function.getPrettyName(),
-								property.getOwningClassifier().getName(),
-								property.getName(),
+								property,
 								property.getTypeName(),
 								this.owningProperty.getName(),
 								expectedType,

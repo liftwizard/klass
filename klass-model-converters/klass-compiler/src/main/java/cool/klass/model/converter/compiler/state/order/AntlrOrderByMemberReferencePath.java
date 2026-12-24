@@ -123,9 +123,7 @@ public class AntlrOrderByMemberReferencePath
 		ImmutableList<AntlrAssociationEnd> toManyEnds = toManyReferences
 			.collect(AntlrAssociationEndReference::getAssociationEnd)
 			.distinct();
-		ImmutableList<String> names = toManyEnds.collect((each) ->
-			String.format("'%s.%s'", each.getOwningClassifier().getName(), each.getName())
-		);
+		ImmutableList<String> names = toManyEnds.collect((each) -> String.format("'%s'", each));
 		String message =
 			names.size() == 1 ?
 				String.format(

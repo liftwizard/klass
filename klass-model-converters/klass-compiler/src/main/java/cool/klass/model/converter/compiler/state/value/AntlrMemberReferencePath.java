@@ -87,11 +87,7 @@ public abstract class AntlrMemberReferencePath
 	@Override
 	public String getKindAndName()
 	{
-		return String.format(
-			"property '%s.%s'",
-			this.getDataTypeProperty().getOwningClassifier().getName(),
-			this.getDataTypeProperty().getName()
-		);
+		return String.format("property '%s'", this.getDataTypeProperty());
 	}
 
 	@Nonnull
