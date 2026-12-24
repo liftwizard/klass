@@ -59,6 +59,9 @@ class CoverageExampleGraphQLTest
 
 		this.assertGraphQL("interfaceMemberOnSubclass", 3);
 		this.assertGraphQL("interfaceMemberFinder", 0);
+
+		this.assertGraphQL("typeNameOnlyTwoRows", 5);
+		this.assertGraphQL("typeNameOnlyFourRows", 9);
 	}
 
 	private void assertGraphQL(String testName, int expectedDatabaseCount)

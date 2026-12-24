@@ -1,0 +1,17 @@
+{
+	"data":
+	{
+		"abstractTypeNameOnlyByFinder": [
+			{
+				"__typename": "TypeNameOnlyFirstSubclass",
+				"key": "AbstractTypeNameOnly key 1 ☝",
+				"value": "AbstractTypeNameOnly value 1 ☝"
+			},
+			{
+				"__typename": "TypeNameOnlySecondSubclass",
+				"key": "AbstractTypeNameOnly key 3 ☝",
+				"value": "AbstractTypeNameOnly value 3 ☝"
+			}
+		]
+	}
+}

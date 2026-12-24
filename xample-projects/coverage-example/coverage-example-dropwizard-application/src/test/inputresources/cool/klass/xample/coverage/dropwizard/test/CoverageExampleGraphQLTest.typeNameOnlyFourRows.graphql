@@ -1,0 +1,9 @@
+query
+{
+	abstractTypeNameOnlyByFinder(operation: {}, orderBy: [{attribute: {key: {}}, direction: ASCENDING}])
+	{
+		__typename
+		key
+		value
+	}
+}
