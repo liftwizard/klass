@@ -1,0 +1,19 @@
+{
+	"errors": [
+		{
+			"message": "Exception while fetching data (/interfaceMemberImplementingSubclassByFinder) : Could not find field interfaceValue in abstractInterfaceMemberSuperClass.interfaceValue",
+			"locations": [
+				{
+					"line": 3,
+					"column": 2
+				}
+			],
+			"path": ["interfaceMemberImplementingSubclassByFinder"],
+			"extensions":
+			{
+				"classification": "DataFetchingException"
+			}
+		}
+	],
+	"data": null
+}

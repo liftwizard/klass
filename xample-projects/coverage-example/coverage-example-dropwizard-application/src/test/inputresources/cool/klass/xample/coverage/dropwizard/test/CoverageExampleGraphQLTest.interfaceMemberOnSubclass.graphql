@@ -1,0 +1,13 @@
+query
+{
+	abstractInterfaceMemberByFinder(operation: {}, orderBy: [{attribute: {key: {}}, direction: ASCENDING}])
+	{
+		__typename
+		key
+		value
+		... on InterfaceMemberImplementingSubclass
+		{
+			interfaceValue
+		}
+	}
+}

@@ -1,0 +1,12 @@
+query
+{
+	interfaceMemberImplementingSubclassByFinder(
+		operation: {interfaceValue: {startsWith: "InterfaceMemberInterface"}}
+		orderBy: [{attribute: {interfaceValue: {}}, direction: DESCENDING}]
+	)
+	{
+		key
+		value
+		interfaceValue
+	}
+}
