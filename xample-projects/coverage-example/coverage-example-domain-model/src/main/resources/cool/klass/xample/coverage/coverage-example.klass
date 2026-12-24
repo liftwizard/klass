@@ -1458,7 +1458,7 @@ association FinalReferenceKeySourceHasTargets
 association FinalReferenceKeyTargetHasCategory
 {
     targets: FinalReferenceKeyTarget[0..*];
-    category: FinalReferenceKeyCategory[1..1] final;
+    category: FinalReferenceKeyCategory[1..1];
 
     relationship this.categoryKey == FinalReferenceKeyCategory.key
 }
