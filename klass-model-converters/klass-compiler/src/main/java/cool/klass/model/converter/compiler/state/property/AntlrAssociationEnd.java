@@ -232,9 +232,8 @@ public class AntlrAssociationEnd
 		}
 
 		String message = String.format(
-			"Modifier 'final' on association end '%s.%s' is inferred and can be removed, because all of its foreign keys are part of the key.",
-			this.getOwningClassifier().getName(),
-			this.getName()
+			"Modifier 'final' on association end '%s' is inferred and can be removed, because all of its foreign keys are part of the key.",
+			this
 		);
 		compilerAnnotationHolder.add(
 			"ERR_MOD_INF",
@@ -266,9 +265,8 @@ public class AntlrAssociationEnd
 		if (this.isVersion() && !this.getType().isVersion())
 		{
 			String message = String.format(
-				"Expected version association end '%s.%s' to have version type, but %s has no version property.",
-				this.getOwningClassifier().getName(),
-				this.getName(),
+				"Expected version association end '%s' to have version type, but %s has no version property.",
+				this,
 				this.getType().getName()
 			);
 			compilerAnnotationHolder.add(
@@ -287,9 +285,8 @@ public class AntlrAssociationEnd
 		)
 		{
 			String message = String.format(
-				"Association end '%s.%s' has version type %s, but is missing the version modifier.",
-				this.getOwningClassifier().getName(),
-				this.getName(),
+				"Association end '%s' has version type %s, but is missing the version modifier.",
+				this,
 				this.getType().getName()
 			);
 			compilerAnnotationHolder.add(
@@ -402,9 +399,8 @@ public class AntlrAssociationEnd
 			return;
 		}
 		String message = String.format(
-			"Association end '%s.%s' is declared on line %d and has a forward reference to type '%s' which is declared later in the source file '%s' on line %d.",
-			this.getOwningClassifier().getName(),
-			this.getName(),
+			"Association end '%s' is declared on line %d and has a forward reference to type '%s' which is declared later in the source file '%s' on line %d.",
+			this,
 			this.getElementContext().getStart().getLine(),
 			this.getType().getName(),
 			this.getCompilationUnit().get().getSourceName(),
@@ -529,9 +525,8 @@ public class AntlrAssociationEnd
 			"%s.%s".formatted(foreignKey.getOwningClassifier().getName(), foreignKey.getName())
 		);
 		String message = String.format(
-			"Association end '%s.%s' " + mismatch,
-			this.getOwningClassifier().getName(),
-			this.getName(),
+			"Association end '%s' " + mismatch,
+			this,
 			names.size() == 1 ? "foreign key '%s'".formatted(names.getOnly()) : "foreign keys %s".formatted(names)
 		);
 

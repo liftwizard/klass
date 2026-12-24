@@ -252,13 +252,12 @@ public abstract class AntlrProperty
 		ImmutableList<String> redundantKeywords = redundantModifiers.collect(AntlrModifier::getKeyword).distinct();
 		boolean singular = redundantKeywords.size() == 1;
 		String message = String.format(
-			"%s %s on %s %s '%s.%s' %s inferred and can be removed.",
+			"%s %s on %s %s '%s' %s inferred and can be removed.",
 			singular ? "Modifier" : "Modifiers",
 			joinWithAnd(redundantKeywords.collect("'%s'"::formatted)),
 			joinWithAnd(impliedBy.collect(AntlrModifier::getKeyword).distinct()),
 			propertyKind,
-			this.getOwningClassifier().getName(),
-			this.getName(),
+			this,
 			singular ? "is" : "are"
 		);
 		compilerAnnotationHolder.add("ERR_MOD_INF", message, redundantModifiers, impliedBy, AnnotationSeverity.WARNING);
@@ -291,11 +290,7 @@ public abstract class AntlrProperty
 		@Nonnull ImmutableList<? extends AntlrProperty> otherDuplicates
 	)
 	{
-		String message = String.format(
-			"Duplicate member: '%s.%s'.",
-			this.getOwningClassifier().getName(),
-			this.getName()
-		);
+		String message = String.format("Duplicate member: '%s'.", this);
 
 		compilerAnnotationHolder.add(
 			"ERR_DUP_PRP",
@@ -362,11 +357,7 @@ public abstract class AntlrProperty
 		}
 
 		AntlrModifier derivedModifier = this.getModifiers().detect(AntlrModifier::isDerived);
-		String message = String.format(
-			"Derived property '%s.%s' may not be an audit property.",
-			this.getOwningClassifier().getName(),
-			this.getName()
-		);
+		String message = String.format("Derived property '%s' may not be an audit property.", this);
 		compilerAnnotationHolder.add(
 			"ERR_DRV_AUD",
 			message,
