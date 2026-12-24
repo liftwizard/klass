@@ -96,4 +96,6 @@ public interface DataStore
 	Object getSuperClass(Object persistentInstance, Klass klass);
 
 	Object getSubClass(Object persistentInstance, Klass superClass, Klass subClass);
+
+	void deepFetchSubClass(List<Object> persistentInstances, Klass superClass, Klass subClass);
 }

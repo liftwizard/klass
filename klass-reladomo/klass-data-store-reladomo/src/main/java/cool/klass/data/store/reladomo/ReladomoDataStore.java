@@ -48,6 +48,8 @@ import com.gs.fw.common.mithra.finder.AbstractRelatedFinder;
 import com.gs.fw.common.mithra.finder.Operation;
 import com.gs.fw.common.mithra.finder.RelatedFinder;
 import com.gs.fw.common.mithra.finder.orderby.OrderBy;
+import com.gs.fw.finder.DomainList;
+import com.gs.fw.finder.Navigation;
 import com.gs.fw.finder.TransactionalDomainList;
 import cool.klass.data.store.DataStore;
 import cool.klass.data.store.Transaction;
@@ -1153,6 +1155,22 @@ public class ReladomoDataStore
 		}
 
 		return relationshipFinder.valueOf(persistentInstance);
+	}
+
+	@Override
+	public void deepFetchSubClass(List<Object> persistentInstances, Klass superClass, Klass subClass)
+	{
+		RelatedFinder<?> finder = this.getRelatedFinder(superClass);
+		ImmutableList<Klass> subClassPath = subClass
+			.getSuperClassChainWithThis()
+			.takeWhile((each) -> each != superClass)
+			.toReversed();
+		for (Klass eachSubClass : subClassPath)
+		{
+			String relationshipName = UPPER_TO_LOWER_CAMEL.convert(eachSubClass.getName()) + "SubClass";
+			finder = finder.getRelationshipFinderByName(relationshipName);
+		}
+		((DomainList) persistentInstances).deepFetch((Navigation<?>) finder);
 	}
 
 	private RelatedFinder<?> getRelatedFinder(@Nonnull MithraObject mithraObject)

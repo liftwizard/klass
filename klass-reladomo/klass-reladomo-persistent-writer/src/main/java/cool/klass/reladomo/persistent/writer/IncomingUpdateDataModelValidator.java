@@ -44,11 +44,13 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.list.mutable.ListAdapter;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.utility.ListIterate;
@@ -802,7 +804,40 @@ public class IncomingUpdateDataModelValidator
 			(persistentChildInstance) ->
 				this.needsTermination(persistentChildInstance, associationEnd.getType(), incomingChildInstancesByKey)
 		);
-		return this.indexPersistentInstances(nonTerminatedPersistentChildInstances, associationEnd.getType());
+		MapIterable<ImmutableList<Object>, Object> result = this.indexPersistentInstances(
+			nonTerminatedPersistentChildInstances,
+			associationEnd.getType()
+		);
+		this.deepFetchSubClasses(
+			persistentChildInstances,
+			associationEnd.getType(),
+			result,
+			incomingChildInstancesByKey
+		);
+		return result;
+	}
+
+	private void deepFetchSubClasses(
+		@Nonnull List<Object> persistentChildInstances,
+		@Nonnull Klass declaredClass,
+		@Nonnull MapIterable<ImmutableList<Object>, Object> persistentChildInstancesByKey,
+		@Nonnull MapIterable<ImmutableList<Object>, JsonNode> incomingChildInstancesByKey
+	)
+	{
+		MutableSet<Klass> incomingClasses = Sets.mutable.empty();
+		for (ImmutableList<Object> keys : persistentChildInstancesByKey.keysView())
+		{
+			JsonNode incomingChildInstance = incomingChildInstancesByKey.get(keys);
+			if (incomingChildInstance != null)
+			{
+				incomingClasses.add(IncomingTypeResolver.resolve(declaredClass, incomingChildInstance));
+			}
+		}
+		incomingClasses.remove(declaredClass);
+		for (Klass incomingClass : incomingClasses)
+		{
+			this.dataStore.deepFetchSubClass(persistentChildInstances, declaredClass, incomingClass);
+		}
 	}
 
 	/**

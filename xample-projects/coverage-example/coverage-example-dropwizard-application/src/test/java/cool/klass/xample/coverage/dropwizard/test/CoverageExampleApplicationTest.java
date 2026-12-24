@@ -940,7 +940,7 @@ class CoverageExampleApplicationTest
 		);
 
 		this.polymorphicOwnerPut("polymorphicOwner.putTwoChildren", "posted key", 8);
-		this.polymorphicOwnerPut("polymorphicOwner.putFourChildren", "four children key", 12);
+		this.polymorphicOwnerPut("polymorphicOwner.putFourChildren", "four children key", 10);
 		this.assertUrlReturns("polymorphicOwner.getAfterPutChildren", "polymorphicOwner", 4);
 	}
 
