@@ -104,10 +104,10 @@ class CoverageExampleApplicationTest
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
 		this.everyTypeKeyPropertyPut();
-		this.everyTypeKeyPropertyPostWithProjection("postSingleWithProjection", "singleWithProjection");
-		this.everyTypeKeyPropertyPostWithoutBody("postMultiple", "multiple");
-		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection");
-		this.everyTypeKeyPropertyPostWithoutBody("postSingle", "single");
+		this.everyTypeKeyPropertyPostWithProjection("postSingleWithProjection", "singleWithProjection", 3);
+		this.everyTypeKeyPropertyPostWithoutBody("postMultiple", "multiple", 2);
+		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection", 6);
+		this.everyTypeKeyPropertyPostWithoutBody("postSingle", "single", 1);
 		this.versionedOwnedSourcePutNullGrandchild();
 		this.unownedNaturalOptionalManyToOnePutWithoutTarget();
 		this.compositeKeyReferenceSourcePost();
@@ -198,9 +198,9 @@ class CoverageExampleApplicationTest
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
-		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1");
-		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
-		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
+		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
+		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
+		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
 		this.propertiesRequiredDeleteFirst();
 		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists", 3);
 		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1", 6, 3);
@@ -374,59 +374,52 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesOptional.putFirst");
 
-		Response putResponse = this.putPropertiesById(
-			client,
-			"propertiesOptional",
-			this.slurp("propertiesOptional.putFirst.json5")
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
+			this.putPropertiesById(client, "propertiesOptional", this.slurp("propertiesOptional.putFirst.json5"))
 		);
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
 
-		Response getResponse = this.getPropertiesById(client, "propertiesOptional");
-		this.assertResponse("propertiesOptional.putFirst2", Status.OK, getResponse);
+		this.assertResponse("propertiesOptional.putFirst2", Status.OK, 3, () ->
+			this.getPropertiesById(client, "propertiesOptional")
+		);
 
 		// Now PUT with all optional primitives set to null
-		Response putNullResponse = this.putPropertiesById(
-			client,
-			"propertiesOptional",
-			this.slurp("propertiesOptional.putFirstNull.json5")
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+			this.putPropertiesById(client, "propertiesOptional", this.slurp("propertiesOptional.putFirstNull.json5"))
 		);
-		this.assertEmptyResponse(Status.NO_CONTENT, putNullResponse);
 
-		Response getNullResponse = this.getPropertiesById(client, "propertiesOptional");
-		this.assertResponse("propertiesOptional.putFirstNull2", Status.OK, getNullResponse);
+		this.assertResponse("propertiesOptional.putFirstNull2", Status.OK, 3, () ->
+			this.getPropertiesById(client, "propertiesOptional")
+		);
 	}
 
 	private void propertiesOptionalPutNowAndInfinity()
 	{
 		var testName = "propertiesOptional.putNowAndInfinity";
 		Client client = this.getClient(testName);
-		Response response = this.putPropertiesById(client, "propertiesOptional", this.slurp(testName + ".json5"));
-		this.assertResponse(testName, Status.BAD_REQUEST, response);
-
-		Response putNowResponse = this.putPropertiesById(
-			client,
-			"propertiesOptional",
-			this.slurp("propertiesOptional.putNow.json5")
+		this.assertResponse(testName, Status.BAD_REQUEST, 0, () ->
+			this.putPropertiesById(client, "propertiesOptional", this.slurp(testName + ".json5"))
 		);
-		this.assertEmptyResponse(Status.NO_CONTENT, putNowResponse);
 
-		Response getNowResponse = this.getPropertiesById(client, "propertiesOptional");
-		this.assertResponse("propertiesOptional.putNow2", Status.OK, getNowResponse);
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+			this.putPropertiesById(client, "propertiesOptional", this.slurp("propertiesOptional.putNow.json5"))
+		);
+
+		this.assertResponse("propertiesOptional.putNow2", Status.OK, 3, () ->
+			this.getPropertiesById(client, "propertiesOptional")
+		);
 	}
 
 	private void propertiesRequiredPutFirst()
 	{
 		Client client = this.getClient("propertiesRequired.putFirst");
 
-		Response putResponse = this.putPropertiesById(
-			client,
-			"propertiesRequired",
-			this.slurp("propertiesRequired.putFirst.json5")
+		this.assertResponse("propertiesRequired.putFirst", Status.OK, 4, () ->
+			this.putPropertiesById(client, "propertiesRequired", this.slurp("propertiesRequired.putFirst.json5"))
 		);
-		this.assertResponse("propertiesRequired.putFirst", Status.OK, putResponse);
 
-		Response getResponse = this.getPropertiesById(client, "propertiesRequired");
-		this.assertResponse("propertiesRequired.putFirst2", Status.OK, getResponse);
+		this.assertResponse("propertiesRequired.putFirst2", Status.OK, 3, () ->
+			this.getPropertiesById(client, "propertiesRequired")
+		);
 	}
 
 	/**
@@ -450,20 +443,23 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("unownedNaturalOptionalManyToOne.putWithoutTarget");
 
-		Response getBeforeResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
-		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget1", Status.OK, getBeforeResponse);
+		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget1", Status.OK, 2, () ->
+			this.getUnownedNaturalOptionalManyToOneSource(client)
+		);
 
 		// Omitting the optional unowned target clears the source's foreign key
-		Response putResponse = client
-			.target(UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation User userId 1")
-			.put(Entity.json(this.slurp("unownedNaturalOptionalManyToOne.putWithoutTarget.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
+			client
+				.target(UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.put(Entity.json(this.slurp("unownedNaturalOptionalManyToOne.putWithoutTarget.json5")))
+		);
 
-		Response getAfterResponse = this.getUnownedNaturalOptionalManyToOneSource(client);
-		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget2", Status.OK, getAfterResponse);
+		this.assertResponse("unownedNaturalOptionalManyToOne.putWithoutTarget2", Status.OK, 1, () ->
+			this.getUnownedNaturalOptionalManyToOneSource(client)
+		);
 	}
 
 	private Response getUnownedNaturalOptionalManyToOneSource(Client client)
@@ -500,27 +496,30 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("everyTypeKeyProperty.put");
 
-		Response getBeforeResponse = client
-			.target(EVERY_TYPE_KEY_PROPERTY_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.get();
-		this.assertResponse("everyTypeKeyProperty.put1", Status.OK, getBeforeResponse);
+		this.assertResponse("everyTypeKeyProperty.put1", Status.OK, 3, () ->
+			client
+				.target(EVERY_TYPE_KEY_PROPERTY_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get()
+		);
 
-		Response putResponse = client
-			.target(EVERY_TYPE_KEY_PROPERTY_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation User userId 1")
-			.put(Entity.json(this.slurp("everyTypeKeyProperty.put.json5")));
-		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+			client
+				.target(EVERY_TYPE_KEY_PROPERTY_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.put(Entity.json(this.slurp("everyTypeKeyProperty.put.json5")))
+		);
 
-		Response getAfterResponse = client
-			.target(EVERY_TYPE_KEY_PROPERTY_URL)
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.get();
-		this.assertResponse("everyTypeKeyProperty.put3", Status.OK, getAfterResponse);
+		this.assertResponse("everyTypeKeyProperty.put3", Status.OK, 3, () ->
+			client
+				.target(EVERY_TYPE_KEY_PROPERTY_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get()
+		);
 	}
 
 	private void versionedOwnedSourcePutNullGrandchild()
@@ -572,18 +571,20 @@ class CoverageExampleApplicationTest
 		);
 	}
 
-	private void everyTypeKeyPropertyPostWithProjection(String name, String path)
+	private void everyTypeKeyPropertyPostWithProjection(String name, String path, int expectedDatabaseCount)
 	{
 		String testName = "everyTypeKeyProperty." + name;
-		Response response = this.everyTypeKeyPropertyPost(testName, path);
-		this.assertResponse(testName, Status.CREATED, response);
+		this.assertResponse(testName, Status.CREATED, expectedDatabaseCount, () ->
+			this.everyTypeKeyPropertyPost(testName, path)
+		);
 	}
 
-	private void everyTypeKeyPropertyPostWithoutBody(String name, String path)
+	private void everyTypeKeyPropertyPostWithoutBody(String name, String path, int expectedDatabaseCount)
 	{
 		String testName = "everyTypeKeyProperty." + name;
-		Response response = this.everyTypeKeyPropertyPost(testName, path);
-		this.assertEmptyResponse(Status.NO_CONTENT, response);
+		this.assertEmptyResponse(Status.NO_CONTENT, expectedDatabaseCount, () ->
+			this.everyTypeKeyPropertyPost(testName, path)
+		);
 	}
 
 	private Response everyTypeKeyPropertyPost(String testName, String path)
@@ -599,13 +600,14 @@ class CoverageExampleApplicationTest
 	private void compositeKeyReferenceSourcePost()
 	{
 		var testName = "compositeKeyReferenceSource.postExistingTarget";
-		Response response = this.getClient(testName)
-			.target("http://localhost:{port}/api/compositeKeyReferenceSource")
-			.resolveTemplate("port", this.appExtension.getLocalPort())
-			.request()
-			.header("Authorization", "Impersonation test-user")
-			.post(Entity.json(this.slurp(testName + ".json5")));
-		this.assertResponse(testName, Status.CREATED, response);
+		this.assertResponse(testName, Status.CREATED, 4, () ->
+			this.getClient(testName)
+				.target("http://localhost:{port}/api/compositeKeyReferenceSource")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(testName + ".json5")))
+		);
 	}
 
 	private void ownedPost(String path, String createdPath, int expectedPostDatabaseCount, int expectedGetDatabaseCount)
@@ -719,18 +721,27 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractPolymorphicChild.getAfterDelete", "abstractPolymorphicChild", 3);
 	}
 
-	private void patch(String testName, String path)
+	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)
 	{
-		this.assertEmptyResponse(Status.NO_CONTENT, this.getPatchResponse(testName, path));
+		this.assertEmptyResponse(Status.NO_CONTENT, expectedPatchDatabaseCount, () ->
+			this.getPatchResponse(testName, path)
+		);
 
-		this.assertUrlReturns(testName + "2", path);
+		this.assertUrlReturns(testName + "2", path, expectedGetDatabaseCount);
 	}
 
-	private void patchWithProjection(String testName, String path)
+	private void patchWithProjection(
+		String testName,
+		String path,
+		int expectedPatchDatabaseCount,
+		int expectedGetDatabaseCount
+	)
 	{
-		this.assertResponse(testName, Status.OK, this.getPatchResponse(testName, path));
+		this.assertResponse(testName, Status.OK, expectedPatchDatabaseCount, () ->
+			this.getPatchResponse(testName, path)
+		);
 
-		this.assertUrlReturns(testName + "2", path);
+		this.assertUrlReturns(testName + "2", path, expectedGetDatabaseCount);
 	}
 
 	private Response getPatchResponse(String testName, String path)
