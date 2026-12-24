@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AUD_KEY[m ════════════════════════════════════════
-[31mError: Expected property 'DummyClass4.createdById: String userId final' with modifier 'userId' to be a key, createdBy, or lastUpdatedBy.[m
+[31mError: Expected property 'DummyClass4.createdById' with modifier 'userId' to be a key, createdBy, or lastUpdatedBy.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:46:29)
 

@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_DRV_PRI[m ════════════════════════════════════════
-[31mError: Derived property 'ClassWithPrivateDerived.value: String derived private' may not be private. Remove the 'private' modifier.[m
+[31mError: Derived property 'ClassWithPrivateDerived.value' may not be private. Remove the 'private' modifier.[m
 
 At (PrivateDerivedPropertyErrorTest.klass:6:19)
 

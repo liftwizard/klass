@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_VER_DTP[m ════════════════════════════════════════
-[31mError: Expected types [Integer, Long] but was 'String' for 'version' property 'ExampleVersion.number: String version'.[m
+[31mError: Expected types [Integer, Long] but was 'String' for 'version' property 'ExampleVersion.number'.[m
 
 At (NonIntegerVersionPropertyErrorTest.klass:7:13)
 

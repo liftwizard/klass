@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FWD_REF[m ════════════════════════════════════════
-[31mError: Enumeration property 'ClassWithEnumerationProperty.parentKey: ExampleEnumeration' is declared on line 30 and has a forward reference to enumeration 'ExampleEnumeration' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 38.[m
+[31mError: Enumeration property 'ClassWithEnumerationProperty.parentKey' is declared on line 30 and has a forward reference to enumeration 'ExampleEnumeration' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 38.[m
 
 At (ForwardReferenceErrorTest.klass:30:16)
 

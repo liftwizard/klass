@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FWD_REF[m ════════════════════════════════════════
-[31mError: Projection property 'enumerationProperty' is declared on line 24 and has a forward reference to property 'ClassWithEnumerationProperty.enumerationProperty: ExampleEnumeration key final' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 29.[m
+[31mError: Projection property 'enumerationProperty' is declared on line 24 and has a forward reference to property 'ClassWithEnumerationProperty.enumerationProperty' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 29.[m
 
 At (ForwardReferenceErrorTest.klass:24:5)
 

@@ -353,19 +353,7 @@ public abstract class AntlrProperty
 	@Override
 	public String toString()
 	{
-		return String.format("%s.%s", this.getOwningClassifier().getName(), this.getShortString());
-	}
-
-	public String getShortString()
-	{
-		MutableList<String> sourceCodeStrings = Lists.mutable.empty();
-
-		String typeSourceCode = this.getType().getName();
-		sourceCodeStrings.add(typeSourceCode);
-
-		this.getModifiers().asLazy().collect(AntlrElement::toString).into(sourceCodeStrings);
-
-		return String.format("%s: %s", this.getName(), sourceCodeStrings.makeString(" "));
+		return String.format("%s.%s", this.getOwningClassifier().getName(), this.getName());
 	}
 
 	@Override

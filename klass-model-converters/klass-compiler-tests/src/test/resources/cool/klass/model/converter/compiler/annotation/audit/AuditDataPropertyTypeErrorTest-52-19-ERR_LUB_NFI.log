@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_LUB_NFI[m ════════════════════════════════════════
-[31mError: Expected lastUpdatedBy property 'DummyClass5.id: String key lastUpdatedBy final userId private maximumLength(256)' to not be final.[m
+[31mError: Expected lastUpdatedBy property 'DummyClass5.id' to not be final.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:52:20)
 
