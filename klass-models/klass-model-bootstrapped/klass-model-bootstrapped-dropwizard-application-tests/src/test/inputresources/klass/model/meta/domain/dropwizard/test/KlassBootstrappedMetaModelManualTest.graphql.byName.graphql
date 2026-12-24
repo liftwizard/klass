@@ -1,6 +1,7 @@
 fragment PackageableElementFragment on PackageableElement
 {
 	__typename
+	_klassTypeName
 	name
 	packageName
 	... on Enumeration
@@ -100,6 +101,7 @@ fragment ClassifierInterfaceMappingFragment on ClassifierInterfaceMapping
 fragment DataTypePropertyFragment on DataTypeProperty
 {
 	__typename
+	_klassTypeName
 	name
 	optional
 	minLengthValidation
@@ -231,6 +233,7 @@ fragment UrlParameterFragment on UrlParameter
 fragment ParameterFragment on Parameter
 {
 	__typename
+	_klassTypeName
 	id
 	name
 	multiplicity
@@ -321,6 +324,7 @@ fragment CriteriaChildFragment on Criteria
 fragment CriteriaNodeFragment on Criteria
 {
 	__typename
+	_klassTypeName
 	... on OperatorCriteria
 	{
 		operator
@@ -345,11 +349,13 @@ fragment CriteriaNodeFragment on Criteria
 fragment ExpressionValueFragment on ExpressionValue
 {
 	__typename
+	_klassTypeName
 	... on ParameterReference
 	{
 		parameter
 		{
 			__typename
+			_klassTypeName
 			name
 		}
 	}
@@ -372,6 +378,7 @@ fragment MemberReferencePathFragment on MemberReferencePath
 	dataTypeProperty
 	{
 		__typename
+		_klassTypeName
 		name
 	}
 }
@@ -379,6 +386,7 @@ fragment MemberReferencePathFragment on MemberReferencePath
 fragment ProjectionChildFragment on ProjectionChild
 {
 	__typename
+	_klassTypeName
 	name
 	qualifyingClassifier
 	{

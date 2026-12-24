@@ -11,6 +11,7 @@
 			"dataTypeProperties": [
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceGroupName",
 					"optional": false,
 					"minLengthValidation": null,
@@ -35,6 +36,7 @@
 				},
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "serviceUrlString",
 					"optional": false,
 					"minLengthValidation": null,
@@ -59,6 +61,7 @@
 				},
 				{
 					"__typename": "EnumerationProperty",
+					"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 					"name": "serviceVerb",
 					"optional": false,
 					"minLengthValidation": null,
@@ -81,6 +84,7 @@
 				},
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "thisMemberReferencePathId",
 					"optional": false,
 					"minLengthValidation": null,
@@ -102,6 +106,7 @@
 				},
 				{
 					"__typename": "EnumerationProperty",
+					"_klassTypeName": "klass.model.meta.domain.EnumerationProperty",
 					"name": "orderByDirection",
 					"optional": false,
 					"minLengthValidation": null,
@@ -114,6 +119,7 @@
 				},
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "ordinal",
 					"optional": false,
 					"minLengthValidation": null,

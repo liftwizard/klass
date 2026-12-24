@@ -4,6 +4,7 @@
 		"packageableElement":
 		{
 			"__typename": "Klass",
+			"_klassTypeName": "klass.model.meta.domain.Klass",
 			"name": "FloatingPointLiteral",
 			"packageName": "klass.model.meta.domain",
 			"superInterfaces": [],
@@ -11,6 +12,7 @@
 			"dataTypeProperties": [
 				{
 					"__typename": "PrimitiveProperty",
+					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "value",
 					"optional": false,
 					"minLengthValidation": null,

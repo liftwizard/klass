@@ -18,6 +18,7 @@
 							"parameter":
 							{
 								"__typename": "PrimitiveParameter",
+								"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 								"id": 4,
 								"name": "name",
 								"multiplicity": "ONE_TO_ONE",
@@ -36,10 +37,12 @@
 							"queryCriteria":
 							{
 								"__typename": "OperatorCriteria",
+								"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 								"operator": "EQUALS",
 								"sourceExpressionValue":
 								{
 									"__typename": "ThisMemberReferencePath",
+									"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 									"klass":
 									{
 										"name": "Klass"
@@ -48,15 +51,18 @@
 									"dataTypeProperty":
 									{
 										"__typename": "PrimitiveProperty",
+										"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 										"name": "name"
 									}
 								},
 								"targetExpressionValue":
 								{
 									"__typename": "ParameterReference",
+									"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 									"parameter":
 									{
 										"__typename": "PrimitiveParameter",
+										"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 										"name": "name"
 									}
 								}
@@ -73,10 +79,12 @@
 							"queryCriteria":
 							{
 								"__typename": "OperatorCriteria",
+								"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 								"operator": "EQUALS",
 								"sourceExpressionValue":
 								{
 									"__typename": "ThisMemberReferencePath",
+									"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 									"klass":
 									{
 										"name": "Klass"
@@ -85,15 +93,18 @@
 									"dataTypeProperty":
 									{
 										"__typename": "PrimitiveProperty",
+										"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 										"name": "name"
 									}
 								},
 								"targetExpressionValue":
 								{
 									"__typename": "ParameterReference",
+									"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 									"parameter":
 									{
 										"__typename": "PrimitiveParameter",
+										"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 										"name": "name"
 									}
 								}
@@ -110,10 +121,12 @@
 							"queryCriteria":
 							{
 								"__typename": "OperatorCriteria",
+								"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
 								"operator": "EQUALS",
 								"sourceExpressionValue":
 								{
 									"__typename": "ThisMemberReferencePath",
+									"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
 									"klass":
 									{
 										"name": "Klass"
@@ -122,15 +135,18 @@
 									"dataTypeProperty":
 									{
 										"__typename": "PrimitiveProperty",
+										"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 										"name": "name"
 									}
 								},
 								"targetExpressionValue":
 								{
 									"__typename": "ParameterReference",
+									"_klassTypeName": "klass.model.meta.domain.ParameterReference",
 									"parameter":
 									{
 										"__typename": "PrimitiveParameter",
+										"_klassTypeName": "klass.model.meta.domain.PrimitiveParameter",
 										"name": "name"
 									}
 								}
@@ -155,7 +171,8 @@
 							},
 							"queryCriteria":
 							{
-								"__typename": "AllCriteria"
+								"__typename": "AllCriteria",
+								"_klassTypeName": "klass.model.meta.domain.AllCriteria"
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,
@@ -173,6 +190,7 @@
 										"dataTypeProperty":
 										{
 											"__typename": "PrimitiveProperty",
+											"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 											"name": "ordinal"
 										}
 									}
@@ -185,7 +203,8 @@
 							"projection": null,
 							"queryCriteria":
 							{
-								"__typename": "AllCriteria"
+								"__typename": "AllCriteria",
+								"_klassTypeName": "klass.model.meta.domain.AllCriteria"
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,
@@ -198,7 +217,8 @@
 							"projection": null,
 							"queryCriteria":
 							{
-								"__typename": "AllCriteria"
+								"__typename": "AllCriteria",
+								"_klassTypeName": "klass.model.meta.domain.AllCriteria"
 							},
 							"authorizeCriteria": null,
 							"validateCriteria": null,

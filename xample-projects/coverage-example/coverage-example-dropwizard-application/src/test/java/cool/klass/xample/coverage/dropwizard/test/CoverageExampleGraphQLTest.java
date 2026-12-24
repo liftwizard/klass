@@ -40,7 +40,7 @@ class CoverageExampleGraphQLTest
 	@Test
 	void graphqlSmokeTest()
 	{
-		this.assertGraphQL("graphqlSmokeTest", 6);
+		this.assertGraphQL("graphqlSmokeTest", 10);
 
 		this.assertGraphQL("unownedNaturalOneToManySourcesDescending", 1);
 		this.assertUrlReturns(
