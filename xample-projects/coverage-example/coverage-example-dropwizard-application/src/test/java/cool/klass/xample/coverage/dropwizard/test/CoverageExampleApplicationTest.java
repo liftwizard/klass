@@ -91,11 +91,11 @@ class CoverageExampleApplicationTest
 		this.assertMetaUrlReturns("metaModel.getServiceGroupByName", "serviceGroup/UserResource");
 		this.metaModelShapesByName();
 
-		this.assertUrlReturns("propertiesOptional.getFirst", "propertiesOptional/1");
-		this.assertUrlReturns("propertiesOptional.getSecond", "propertiesOptional/2");
-		this.assertUrlReturns("propertiesRequired.getFirst", "propertiesRequired/1");
-		this.assertUrlReturns("propertiesRequired.getSecond", "propertiesRequired/2");
-		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty");
+		this.assertUrlReturns("propertiesOptional.getFirst", "propertiesOptional/1", 3);
+		this.assertUrlReturns("propertiesOptional.getSecond", "propertiesOptional/2", 3);
+		this.assertUrlReturns("propertiesRequired.getFirst", "propertiesRequired/1", 3);
+		this.assertUrlReturns("propertiesRequired.getSecond", "propertiesRequired/2", 3);
+		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty", 3);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass", 2);
 		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties", 9);
 		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource", 3);
@@ -115,13 +115,15 @@ class CoverageExampleApplicationTest
 		this.ownedPost("ownedSyntheticOneToOneSource", "ownedSyntheticOneToOneSource/3", 2, 2);
 		this.assertUrlReturns(
 			"ownedSyntheticOneToOneSource.getLiteralList",
-			"ownedSyntheticOneToOneSource/literalList"
+			"ownedSyntheticOneToOneSource/literalList",
+			2
 		);
-		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals");
-		this.assertUrlReturns("filteredSource.get", "filteredSource");
+		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals", 3);
+		this.assertUrlReturns("filteredSource.get", "filteredSource", 4);
 		this.assertUrlReturns(
 			"ownedSyntheticOneToOneSource.searchByTargetValue",
-			"ownedSyntheticOneToOneSource/search-by-target-value?targetValue=target%20value%201"
+			"ownedSyntheticOneToOneSource/search-by-target-value?targetValue=target%20value%201",
+			2
 		);
 		this.assertMetaUrlReturns(
 			"metaModel.serviceGroupByName.OwnedSyntheticOneToOneSourceResource",
@@ -129,48 +131,69 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns(
 			"unownedNaturalSelfOneToManyNode.searchBySourceSourceValue",
-			"unownedNaturalSelfOneToManyNode/search-by-source-source-value?sourceSourceValue=source%20source%20value"
+			"unownedNaturalSelfOneToManyNode/search-by-source-source-value?sourceSourceValue=source%20source%20value",
+			1
 		);
 		this.assertMetaUrlReturns(
 			"metaModel.serviceGroupByName.UnownedNaturalSelfOneToManyNodeResource",
 			"serviceGroup/UnownedNaturalSelfOneToManyNodeResource"
 		);
-		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource");
-		this.assertUrlReturns("sharedNaturalForeignKeySameClassSource.get", "sharedNaturalForeignKeySameClassSource");
-		this.assertUrlReturns("sharedNaturalForeignKeyTwoSelf.get", "sharedNaturalForeignKeyTwoSelf");
-		this.assertUrlReturns("ownedNaturalOneToOneSource.get", "ownedNaturalOneToOneSource");
-		this.assertUrlReturns("ownedNaturalSelfOneToManyNode.get", "ownedNaturalSelfOneToManyNode");
-		this.assertUrlReturns("ownedSyntheticOneToManySource.get", "ownedSyntheticOneToManySource");
-		this.assertUrlReturns("ownedSyntheticSelfOneToManyNode.get", "ownedSyntheticSelfOneToManyNode");
-		this.assertUrlReturns("unownedNaturalManyToOneSource.get", "unownedNaturalManyToOneSource");
-		this.assertUrlReturns("unownedNaturalOneToManySource.get", "unownedNaturalOneToManySource");
-		this.assertUrlReturns("unownedNaturalOneToOneSource.get", "unownedNaturalOneToOneSource");
-		this.assertUrlReturns("unownedNaturalSelfOneToManyNode.get", "unownedNaturalSelfOneToManyNode");
-		this.assertUrlReturns("unownedSyntheticOneToManySource.get", "unownedSyntheticOneToManySource");
-		this.assertUrlReturns("unownedSyntheticOneToOneSource.get", "unownedSyntheticOneToOneSource");
-		this.assertUrlReturns("unownedSyntheticOptionalOneToOneSource.get", "unownedSyntheticOptionalOneToOneSource");
-		this.assertUrlReturns("unownedSyntheticSelfOneToManyNode.get", "unownedSyntheticSelfOneToManyNode");
-		this.assertUrlReturns("ownedNaturalSelfOneToOneNode.get", "ownedNaturalSelfOneToOneNode");
-		this.assertUrlReturns("ownedSyntheticSelfOneToOneNode.get", "ownedSyntheticSelfOneToOneNode");
-		this.assertUrlReturns("temporalOwnedSyntheticSelfOneToManyNode.get", "temporalOwnedSyntheticSelfOneToManyNode");
-		this.assertUrlReturns("temporalUnownedNaturalSelfOneToManyNode.get", "temporalUnownedNaturalSelfOneToManyNode");
-		this.assertUrlReturns("temporalOwnedNaturalSelfOneToOneNode.get", "temporalOwnedNaturalSelfOneToOneNode");
+		this.assertUrlReturns("sharedKeySource.get", "sharedKeySource", 3);
+		this.assertUrlReturns(
+			"sharedNaturalForeignKeySameClassSource.get",
+			"sharedNaturalForeignKeySameClassSource",
+			2
+		);
+		this.assertUrlReturns("sharedNaturalForeignKeyTwoSelf.get", "sharedNaturalForeignKeyTwoSelf", 1);
+		this.assertUrlReturns("ownedNaturalOneToOneSource.get", "ownedNaturalOneToOneSource", 2);
+		this.assertUrlReturns("ownedNaturalSelfOneToManyNode.get", "ownedNaturalSelfOneToManyNode", 1);
+		this.assertUrlReturns("ownedSyntheticOneToManySource.get", "ownedSyntheticOneToManySource", 2);
+		this.assertUrlReturns("ownedSyntheticSelfOneToManyNode.get", "ownedSyntheticSelfOneToManyNode", 1);
+		this.assertUrlReturns("unownedNaturalManyToOneSource.get", "unownedNaturalManyToOneSource", 2);
+		this.assertUrlReturns("unownedNaturalOneToManySource.get", "unownedNaturalOneToManySource", 2);
+		this.assertUrlReturns("unownedNaturalOneToOneSource.get", "unownedNaturalOneToOneSource", 2);
+		this.assertUrlReturns("unownedNaturalSelfOneToManyNode.get", "unownedNaturalSelfOneToManyNode", 1);
+		this.assertUrlReturns("unownedSyntheticOneToManySource.get", "unownedSyntheticOneToManySource", 2);
+		this.assertUrlReturns("unownedSyntheticOneToOneSource.get", "unownedSyntheticOneToOneSource", 2);
+		this.assertUrlReturns(
+			"unownedSyntheticOptionalOneToOneSource.get",
+			"unownedSyntheticOptionalOneToOneSource",
+			2
+		);
+		this.assertUrlReturns("unownedSyntheticSelfOneToManyNode.get", "unownedSyntheticSelfOneToManyNode", 1);
+		this.assertUrlReturns("ownedNaturalSelfOneToOneNode.get", "ownedNaturalSelfOneToOneNode", 1);
+		this.assertUrlReturns("ownedSyntheticSelfOneToOneNode.get", "ownedSyntheticSelfOneToOneNode", 1);
+		this.assertUrlReturns(
+			"temporalOwnedSyntheticSelfOneToManyNode.get",
+			"temporalOwnedSyntheticSelfOneToManyNode",
+			1
+		);
+		this.assertUrlReturns(
+			"temporalUnownedNaturalSelfOneToManyNode.get",
+			"temporalUnownedNaturalSelfOneToManyNode",
+			1
+		);
+		this.assertUrlReturns("temporalOwnedNaturalSelfOneToOneNode.get", "temporalOwnedNaturalSelfOneToOneNode", 1);
 		this.assertUrlReturns(
 			"temporalUnownedSyntheticSelfOneToManyNode.get",
-			"temporalUnownedSyntheticSelfOneToManyNode"
+			"temporalUnownedSyntheticSelfOneToManyNode",
+			1
 		);
-		this.assertUrlReturns("temporalUnownedNaturalManyToOneSource.get", "temporalUnownedNaturalManyToOneSource");
+		this.assertUrlReturns("temporalUnownedNaturalManyToOneSource.get", "temporalUnownedNaturalManyToOneSource", 2);
 		this.assertUrlReturns(
 			"temporalUnownedNaturalOptionalManyToOneSource.get",
-			"temporalUnownedNaturalOptionalManyToOneSource"
+			"temporalUnownedNaturalOptionalManyToOneSource",
+			2
 		);
 		this.assertUrlReturns(
 			"temporalSourceUnownedNaturalManyToOneSource.get",
-			"temporalSourceUnownedNaturalManyToOneSource"
+			"temporalSourceUnownedNaturalManyToOneSource",
+			2
 		);
 		this.assertUrlReturns(
 			"temporalTargetUnownedNaturalManyToOneSource.get",
-			"temporalTargetUnownedNaturalManyToOneSource"
+			"temporalTargetUnownedNaturalManyToOneSource",
+			2
 		);
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.superclassAssociationSourceWrites();
@@ -179,9 +202,9 @@ class CoverageExampleApplicationTest
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1");
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1");
 		ReladomoDatabaseCountExtension.assertDatabaseCount(6, () -> this.propertiesRequiredDeleteFirst());
-		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists");
+		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists", 3);
 		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1", 6, 3);
-		this.assertUrlReturns("orderByPathTarget.get", "orderByPathTarget");
+		this.assertUrlReturns("orderByPathTarget.get", "orderByPathTarget", 2);
 		this.propertiesOptionalPutNowAndInfinity();
 	}
 
