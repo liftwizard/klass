@@ -10,7 +10,11 @@
 			{
 				"name": "Enumeration"
 			},
-			"associationEndModifiers": [],
+			"associationEndModifiers": [
+				{
+					"keyword": "final"
+				}
+			],
 			"orderBys": []
 		},
 		{

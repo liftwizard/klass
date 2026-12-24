@@ -91,3 +91,103 @@ association CompoundQuestionHasAnswers
     relationship this.questionFirstId == CompoundQuestion.firstId
             && this.questionSecondId == CompoundQuestion.secondId
 }
+
+class CompoundKeyTarget
+{
+    firstId: Long key;
+    secondId: Long key;
+}
+
+class EveryForeignKeyInKeySource
+{
+    compoundTargetFirstId: Long key private;
+    compoundTargetSecondId: Long key private;
+}
+
+association EveryForeignKeyInKeyOK
+{
+    everyForeignKeySources: EveryForeignKeyInKeySource[0..*];
+    everyForeignKeyTarget: CompoundKeyTarget[1..1];
+
+    relationship this.compoundTargetFirstId == CompoundKeyTarget.firstId
+            && this.compoundTargetSecondId == CompoundKeyTarget.secondId
+}
+
+class SomeForeignKeyInKeySource
+{
+    compoundTargetFirstId: Long key private;
+    compoundTargetSecondId: Long private;
+}
+
+association SomeForeignKeyInKeyOK
+{
+    someForeignKeySources: SomeForeignKeyInKeySource[0..*];
+    someForeignKeyTarget: CompoundKeyTarget[1..1];
+
+    relationship this.compoundTargetFirstId == CompoundKeyTarget.firstId
+            && this.compoundTargetSecondId == CompoundKeyTarget.secondId
+}
+
+class SelfReferenceInKey
+{
+    selfReferenceId: Long key;
+}
+
+association SelfReferenceInKeyOK
+{
+    previous: SelfReferenceInKey[0..1];
+    next: SelfReferenceInKey[0..1] owned;
+
+    relationship this.selfReferenceId == SelfReferenceInKey.selfReferenceId
+}
+
+class FilteredKeyTarget
+{
+    filteredKeyTargetId: Long key;
+    active: Boolean;
+}
+
+class FilteredKeySource
+{
+    filteredKeyTargetId: Long key private;
+}
+
+association FilteredForeignKeyInKeyOK
+{
+    filteredKeySources: FilteredKeySource[0..*];
+    activeTarget: FilteredKeyTarget[0..1];
+
+    relationship this.filteredKeyTargetId == FilteredKeyTarget.filteredKeyTargetId && FilteredKeyTarget.active == true
+}
+
+class SomeForeignKeyFinalSource
+{
+    id: Long key;
+    compoundTargetFirstId: Long private final;
+    compoundTargetSecondId: Long private;
+}
+
+association SomeForeignKeyFinalOK
+{
+    someFinalSources: SomeForeignKeyFinalSource[0..*];
+    someFinalTarget: CompoundKeyTarget[1..1];
+
+    relationship this.compoundTargetFirstId == CompoundKeyTarget.firstId
+            && this.compoundTargetSecondId == CompoundKeyTarget.secondId
+}
+
+class SomeForeignKeyNotFinalSource
+{
+    id: Long key;
+    compoundTargetFirstId: Long private final;
+    compoundTargetSecondId: Long private;
+}
+
+association SomeForeignKeyNotFinal
+{
+    someNotFinalSources: SomeForeignKeyNotFinalSource[0..*];
+    someNotFinalTarget: CompoundKeyTarget[1..1] final;
+
+    relationship this.compoundTargetFirstId == CompoundKeyTarget.firstId
+            && this.compoundTargetSecondId == CompoundKeyTarget.secondId
+}

@@ -10,7 +10,11 @@
 			{
 				"name": "User"
 			},
-			"associationEndModifiers": [],
+			"associationEndModifiers": [
+				{
+					"keyword": "final"
+				}
+			],
 			"orderBys": []
 		},
 		{
