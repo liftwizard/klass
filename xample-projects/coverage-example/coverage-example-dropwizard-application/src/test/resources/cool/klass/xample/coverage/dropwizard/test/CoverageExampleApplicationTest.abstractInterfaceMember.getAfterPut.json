@@ -2,12 +2,14 @@
 	{
 		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
 		"key": "AbstractInterfaceMember key 1 ☝",
-		"value": "put value"
+		"value": "put value",
+		"interfaceValue": "put interface value"
 	},
 	{
 		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
 		"key": "AbstractInterfaceMember key 2 ✌",
-		"value": "AbstractInterfaceMember value 2 ✌"
+		"value": "AbstractInterfaceMember value 2 ✌",
+		"interfaceValue": "InterfaceMemberInterface interfaceValue 2 ✌"
 	},
 	{
 		"__typename": "cool.klass.xample.coverage.InterfaceMemberOtherSubclass",
@@ -22,6 +24,7 @@
 	{
 		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
 		"key": "posted key",
-		"value": "posted value"
+		"value": "posted value",
+		"interfaceValue": "posted interface value"
 	}
 ]
