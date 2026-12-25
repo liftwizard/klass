@@ -36,6 +36,13 @@ key                                          , targetKey                        
 "AbstractSuperclassAssociationSource key 1 ☝", "SuperclassAssociationTarget key 1 ☝", "AbstractSuperclassAssociationSource value 1 ☝"
 "AbstractSuperclassAssociationSource key 2 ✌", "SuperclassAssociationTarget key 2 ✌", "AbstractSuperclassAssociationSource value 2 ✌"
 
+class cool.klass.xample.coverage.AbstractTypeNameOnly
+key                           , value
+"AbstractTypeNameOnly key 1 ☝", "AbstractTypeNameOnly value 1 ☝"
+"AbstractTypeNameOnly key 2 ✌", "AbstractTypeNameOnly value 2 ✌"
+"AbstractTypeNameOnly key 3 ☝", "AbstractTypeNameOnly value 3 ☝"
+"AbstractTypeNameOnly key 4 ✌", "AbstractTypeNameOnly value 4 ✌"
+
 class cool.klass.xample.coverage.ClassOwningClassWithDerivedProperty
 key
 "ClassOwningClassWithDerivedProperty key 1 ☝"
@@ -400,6 +407,16 @@ class cool.klass.xample.coverage.TemporalUnownedSyntheticSelfOneToManyNode
 systemFrom             , systemTo, id, sourceId, value
 "1999-12-31 23:59:00.0", null    ,  1,     null, "TemporalUnownedSyntheticSelfOneToManyNode value 1 ☝"
 "1999-12-31 23:59:00.0", null    ,  2,        1, "TemporalUnownedSyntheticSelfOneToManyNode value 2 ✌"
+
+class cool.klass.xample.coverage.TypeNameOnlyFirstSubclass
+key
+"AbstractTypeNameOnly key 1 ☝"
+"AbstractTypeNameOnly key 2 ✌"
+
+class cool.klass.xample.coverage.TypeNameOnlySecondSubclass
+key
+"AbstractTypeNameOnly key 3 ☝"
+"AbstractTypeNameOnly key 4 ✌"
 
 class cool.klass.xample.coverage.UnownedNaturalManyToOneSource
 key                                    , targetKey                              , value
