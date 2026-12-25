@@ -57,6 +57,7 @@ public final class ReladomoProjectionConverter
 	> projectionHoldersByProjectionReference = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	private final int maxDepth;
+	private final boolean typeNames;
 
 	public ReladomoProjectionConverter()
 	{
@@ -65,7 +66,18 @@ public final class ReladomoProjectionConverter
 
 	public ReladomoProjectionConverter(int maxDepth)
 	{
+		this(maxDepth, false);
+	}
+
+	private ReladomoProjectionConverter(int maxDepth, boolean typeNames)
+	{
 		this.maxDepth = maxDepth;
+		this.typeNames = typeNames;
+	}
+
+	public static ReladomoProjectionConverter withTypeNames()
+	{
+		return new ReladomoProjectionConverter(DEFAULT_MAX_DEPTH, true);
 	}
 
 	@Nonnull
@@ -73,6 +85,7 @@ public final class ReladomoProjectionConverter
 	{
 		var projectionReladomoNode = new RootReladomoNode("root", classifier, projection);
 		this.projectionChildrenToReladomoTree(projectionReladomoNode, projection, 0);
+		this.addTypeNameSubClassNodes(projectionReladomoNode);
 		this.rootNodesByProjection.put(projection, projectionReladomoNode);
 
 		this.projectionHoldersByProjectionReference
@@ -157,6 +170,10 @@ public final class ReladomoProjectionConverter
 			var childNode = new ProjectionReferencePropertyReladomoNode(name, projectionReferenceProperty);
 			reladomoNode = reladomoNode.computeChild(name, childNode);
 			this.projectionChildrenToReladomoTree(reladomoNode, projectionReferenceProperty, depth + 1);
+			if (projectionReferenceProperty.getProperty().isOwned())
+			{
+				this.addTypeNameSubClassNodes(reladomoNode);
+			}
 		}
 		else if (projectionChild instanceof ProjectionDataTypeProperty projectionDataTypeProperty)
 		{
@@ -184,6 +201,26 @@ public final class ReladomoProjectionConverter
 		return klass
 			.getSubClasses()
 			.flatCollectWith(ReladomoProjectionConverter::getTopmostClassesImplementing, anInterface);
+	}
+
+	private void addTypeNameSubClassNodes(ProjectionElementReladomoNode reladomoNode)
+	{
+		if (this.typeNames && reladomoNode.getType() instanceof Klass klass && klass.isAbstract())
+		{
+			ReladomoProjectionConverter.addSubClassNodes(reladomoNode, klass);
+		}
+	}
+
+	private static void addSubClassNodes(ProjectionElementReladomoNode reladomoNode, Klass klass)
+	{
+		for (Klass subClass : klass.getSubClasses())
+		{
+			ProjectionElementReladomoNode subClassNode = ReladomoProjectionConverter.getInheritancePath(
+				reladomoNode,
+				subClass
+			);
+			ReladomoProjectionConverter.addSubClassNodes(subClassNode, subClass);
+		}
 	}
 
 	public static ProjectionElementReladomoNode getInheritancePath(
