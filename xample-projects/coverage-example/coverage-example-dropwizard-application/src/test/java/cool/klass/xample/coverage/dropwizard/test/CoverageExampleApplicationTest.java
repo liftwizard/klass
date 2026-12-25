@@ -111,7 +111,7 @@ class CoverageExampleApplicationTest
 		this.everyTypeKeyPropertyPut();
 		this.everyTypeKeyPropertyPostWithProjection("postSingleWithProjection", "singleWithProjection", 2);
 		this.everyTypeKeyPropertyPostWithoutBody("postMultiple", "multiple", 2);
-		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection", 6);
+		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection", 4);
 		this.everyTypeKeyPropertyPostWithoutBody("postSingle", "single", 1);
 		this.versionedOwnedSourcePutNullGrandchild();
 		this.unownedNaturalOptionalManyToOnePutWithoutTarget();
