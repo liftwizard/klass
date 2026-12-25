@@ -1,0 +1,30 @@
+[
+	{
+		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
+		"key": "AbstractInterfaceMember key 1 ☝",
+		"value": "put value",
+		"interfaceValue": "put interface value"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
+		"key": "AbstractInterfaceMember key 2 ✌",
+		"value": "AbstractInterfaceMember value 2 ✌",
+		"interfaceValue": "patched interface value"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.InterfaceMemberOtherSubclass",
+		"key": "AbstractInterfaceMember key 3 ☝",
+		"value": "AbstractInterfaceMember value 3 ☝"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.InterfaceMemberOtherSubclass",
+		"key": "AbstractInterfaceMember key 4 ✌",
+		"value": "AbstractInterfaceMember value 4 ✌"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
+		"key": "posted key",
+		"value": "posted value",
+		"interfaceValue": "posted interface value"
+	}
+]
