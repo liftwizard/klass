@@ -922,18 +922,14 @@ class PersistentWriterValidatorTest
 					"Expected no change to final association end 'FinalReferenceKeyTarget.source: FinalReferenceKeySource[0..1]'. cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator must run first, and its errors must stop the request."
 				);
 		}
-		assertThatThrownBy(() ->
-			this.synchronize(
-				this.finalReferenceKeyTargetCase("Update_FinalReferenceKeyTarget", OperationMode.REPLACE),
-				"without_source",
-				"FinalReferenceKeySourceProjection",
-				true
-			)
-		)
-			.isInstanceOf(IllegalStateException.class)
-			.hasMessage(
-				"May not set required property to null: 'FinalReferenceKeyTarget.sourceKey: String key private final'"
-			);
+		this.synchronize(
+			this.finalReferenceKeyTargetCase("Update_FinalReferenceKeyTarget", OperationMode.REPLACE),
+			"without_source",
+			"FinalReferenceKeySourceProjection",
+			true,
+			updateFinalReferenceKeySource.persistentInstance(),
+			2
+		);
 
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
 		this.synchronize(updateSharedKeySource, "synchronize_both_details", "SharedKeySourceProjection", true, 3);
@@ -1131,11 +1127,10 @@ class PersistentWriterValidatorTest
 		throws IOException
 	{
 		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
-		Klass klass = validationCase.klass();
 		Projection projection = this.domainModel.getProjectionByName(projectionName);
 		this.jsonMatchExtension.assertFileContents(
 			prefix + ".json",
-			this.serialize(persistentInstance, klass, projection)
+			this.serialize(persistentInstance, (Klass) projection.getClassifier(), projection)
 		);
 	}
 
@@ -1264,6 +1259,22 @@ class PersistentWriterValidatorTest
 	{
 		this.synchronize(validationCase, testName, expectedMutationOccurred);
 		this.assertPersistentInstance(validationCase, testName, projectionName, validationCase.persistentInstance());
+	}
+
+	private void synchronize(
+		ValidationCase validationCase,
+		String testName,
+		String projectionName,
+		boolean expectedMutationOccurred,
+		Object recordedInstance,
+		int expectedDatabaseCount
+	)
+		throws IOException
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.synchronize(validationCase, testName, expectedMutationOccurred)
+		);
+		this.assertPersistentInstance(validationCase, testName, projectionName, recordedInstance);
 	}
 
 	private void synchronize(ValidationCase validationCase, String testName, boolean expectedMutationOccurred)

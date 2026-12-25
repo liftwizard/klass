@@ -97,6 +97,10 @@ public class PersistentReplacer
 		if (incomingChildInstance.isMissingNode() || incomingChildInstance.isNull())
 		{
 			this.assertOptional(associationEnd, incomingChildInstance);
+			if (incomingChildInstance.isMissingNode() && associationEnd.isFinal())
+			{
+				return false;
+			}
 			return this.dataStore.setToOne(persistentParentInstance, parentKlass, associationEnd, null);
 		}
 
