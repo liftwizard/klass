@@ -971,6 +971,11 @@ public class ServiceResourceGenerator
 			"hasConflict",
 			"ClientErrorException(Status.CONFLICT)"
 		);
+		String predicatesSourceCode = Lists.immutable
+			.with(authorizePredicateSourceCode, validatePredicateSourceCode, conflictPredicateSourceCode)
+			.reject(String::isEmpty)
+			.collect((each) -> indent(each) + "\n")
+			.makeString("");
 
 		String executeOperationSourceCode = this.getExecuteOperationSourceCode(service.getQueryCriteria(), klassName);
 
@@ -982,7 +987,7 @@ public class ServiceResourceGenerator
 		);
 		ImmutableList<String> deepFetchStrings = rootReladomoNode.getDeepFetchStrings();
 		String deepFetchSourceCode = deepFetchStrings
-			.collect((each) -> "        result.deepFetch(" + each + ");\n")
+			.collect((each) -> "            result.deepFetch(" + each + ");\n")
 			.makeString("");
 
 		String orderBySourceCode = this.getOrderBysSourceCode(service, serviceGroup.getKlass());
@@ -1001,11 +1006,15 @@ public class ServiceResourceGenerator
 			.map((projection) -> getDeleteResponseSourceCode(projection, isOne))
 			.orElse("");
 		Optional<Projection> phasedOutProjection = responseProjection.filter((projection) -> isSystemTemporal);
-		String transactionSourceCode = phasedOutProjection
+		String transactionSourceCode = responseProjection
 			.map((projection) -> "JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->")
 			.orElse("this.dataStore.runInTransaction(() ->");
 		String phasedOutResponseSourceCode = phasedOutProjection
 			.map((projection) -> this.getPhasedOutResponseSourceCode(klass, projection, isOne))
+			.orElse("");
+		String deletedResponseSourceCode = responseProjection
+			.filter((projection) -> !isSystemTemporal)
+			.map((projection) -> "            return deletedJson;\n")
 			.orElse("");
 		String responseSourceCode = responseProjection
 			.map((projection) -> "\n        return Response.ok(responseJson).build();\n")
@@ -1028,37 +1037,39 @@ public class ServiceResourceGenerator
 				+ validateOperationSourceCode
 				+ conflictOperationSourceCode
 				+ "\n"
-				+ executeOperationSourceCode
-				+ deepFetchSourceCode
-				+ orderBySourceCode
-				+ "\n"
-				+ "        if (result.isEmpty())\n"
-				+ "        {\n"
-				+ "            throw new ClientErrorException(\"Url valid, data not found.\", Status.GONE);\n"
-				+ "        }\n"
-				+ "\n"
-				+ authorizePredicateSourceCode
-				+ validatePredicateSourceCode
-				+ "\n"
-				+ conflictPredicateSourceCode
-				+ "\n"
 				+ "        Instant           transactionInstant = Instant.now(this.clock);\n"
 				+ "        MutationContext   mutationContext    = new MutationContext(" + (needsSecurityContext ? "Optional.of(userPrincipalName)" : "Optional.empty()") + ", transactionInstant, Maps.immutable.empty());\n"
 				+ "        PersistentDeleter deleter            = new PersistentDeleter(mutationContext, this.dataStore);\n"
 				+ "\n"
-				+ serializeResponseSourceCode
 				+ "        " + transactionSourceCode + "\n"
 				+ "        {\n"
+				+ indent(executeOperationSourceCode)
+				+ deepFetchSourceCode
+				+ indent(orderBySourceCode)
+				+ "\n"
+				+ "            if (result.isEmpty())\n"
+				+ "            {\n"
+				+ "                throw new ClientErrorException(\"Url valid, data not found.\", Status.GONE);\n"
+				+ "            }\n"
+				+ "\n"
+				+ predicatesSourceCode
+				+ indent(serializeResponseSourceCode)
 				+ "            for (int i = result.size() - 1; i >= 0; i--)\n"
 				+ "            {\n"
 				+ "                Object persistentInstance = result.get(i);\n"
 				+ "                deleter.deleteOrTerminate(klass, persistentInstance);\n"
 				+ "            }\n"
+				+ deletedResponseSourceCode
 				+ phasedOutResponseSourceCode
 				+ "        });\n"
 				+ responseSourceCode
 				+ "    }\n";
 		// @formatter:on
+	}
+
+	private static String indent(String sourceCode)
+	{
+		return sourceCode.replaceAll("(?m)^(?=.)", "    ");
 	}
 
 	private static String getDeleteResponseSourceCode(@Nonnull Projection projection, boolean isOne)
@@ -1074,7 +1085,7 @@ public class ServiceResourceGenerator
 			+ "                projection,\n"
 			+ "                Multiplicity." + (isOne ? "ONE_TO_ONE" : "ONE_TO_MANY") + ",\n"
 			+ "                transactionInstant);\n"
-			+ "        JsonNode responseJson = this.objectMapper.valueToTree(responseBuilder.build());\n"
+			+ "        JsonNode deletedJson = this.objectMapper.valueToTree(responseBuilder.build());\n"
 			+ "\n"
 		);
 		// @formatter:on

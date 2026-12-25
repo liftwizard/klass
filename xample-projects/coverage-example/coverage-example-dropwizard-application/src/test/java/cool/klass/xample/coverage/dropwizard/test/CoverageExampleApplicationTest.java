@@ -438,7 +438,7 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesRequired.deleteFirst");
 
-		this.assertResponse("propertiesRequired.deleteFirst", Status.OK, 7, () ->
+		this.assertResponse("propertiesRequired.deleteFirst", Status.OK, 5, () ->
 			client
 				.target("http://localhost:{port}/api/propertiesRequired/1")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -679,7 +679,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterPut", "inheritedPropertiesFirstSubclass", 2);
 
-		this.assertResponse("inheritedPropertiesFirstSubclass.delete", Status.OK, 5, () ->
+		this.assertResponse("inheritedPropertiesFirstSubclass.delete", Status.OK, 3, () ->
 			client
 				.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -809,7 +809,7 @@ class CoverageExampleApplicationTest
 			)
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -835,7 +835,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildOwner.getAfterPut", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.getAfterPut", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildOwner/SubclassChildOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -847,7 +847,7 @@ class CoverageExampleApplicationTest
 		// TODO: Deleting the owner leaves the row of each child's superclass behind, and a row of an abstract class cannot be serialized.
 		this.assertAbstractSubclassChildFailsToSerialize("abstractSubclassChild.getAfterDelete", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 5, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())

@@ -99,22 +99,20 @@ public class TagResource
         String    userPrincipalName  = principal.getName();
         Operation queryOperation     = TagFinder.name().eq(name);
 
-        TagList result = TagFinder.findMany(queryOperation);
-        result.deepFetch(TagFinder.version());
-
-        if (result.isEmpty())
-        {
-            throw new ClientErrorException("Url valid, data not found.", Status.GONE);
-        }
-
-
-
         Instant           transactionInstant = Instant.now(this.clock);
         MutationContext   mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
         PersistentDeleter deleter            = new PersistentDeleter(mutationContext, this.dataStore);
 
         this.dataStore.runInTransaction(() ->
         {
+            TagList result = TagFinder.findMany(queryOperation);
+            result.deepFetch(TagFinder.version());
+
+            if (result.isEmpty())
+            {
+                throw new ClientErrorException("Url valid, data not found.", Status.GONE);
+            }
+
             for (int i = result.size() - 1; i >= 0; i--)
             {
                 Object persistentInstance = result.get(i);

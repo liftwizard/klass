@@ -173,21 +173,19 @@ public class QuestionVoteResource
         Operation queryOperation     = QuestionVoteFinder.questionId().eq(questionId)
                 .and(QuestionVoteFinder.createdById().eq(userPrincipalName));
 
-        QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
-
-        if (result.isEmpty())
-        {
-            throw new ClientErrorException("Url valid, data not found.", Status.GONE);
-        }
-
-
-
         Instant           transactionInstant = Instant.now(this.clock);
         MutationContext   mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
         PersistentDeleter deleter            = new PersistentDeleter(mutationContext, this.dataStore);
 
         this.dataStore.runInTransaction(() ->
         {
+            QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
+
+            if (result.isEmpty())
+            {
+                throw new ClientErrorException("Url valid, data not found.", Status.GONE);
+            }
+
             for (int i = result.size() - 1; i >= 0; i--)
             {
                 Object persistentInstance = result.get(i);
