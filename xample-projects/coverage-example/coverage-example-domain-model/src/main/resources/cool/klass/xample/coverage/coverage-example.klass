@@ -2686,6 +2686,15 @@ association InterfaceEndSourceHasTarget
     relationship this.targetKey == InterfaceEndTarget.key
 }
 
+projection InterfaceEndInterfaceProjection on InterfaceEndInterface
+{
+    target:
+    {
+        key  : "InterfaceEndTarget key",
+        value: "InterfaceEndTarget value",
+    },
+}
+
 // Owned association ends whose type is a class that extends another class, so each child has a row for each class.
 // SubclassChildGrandOwner reaches those children through an owned class that does not extend another class.
 class SubclassChildGrandOwner

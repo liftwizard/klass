@@ -3,5 +3,6 @@
 	"packageName": "klass.model.meta.domain",
 	"superInterfaces": [],
 	"classifierModifiers": [],
-	"dataTypeProperties": []
+	"dataTypeProperties": [],
+	"referenceProperties": []
 }

@@ -5,12 +5,12 @@
 	"associationEnds": [
 		{
 			"name": "service",
-			"direction": "source",
 			"multiplicity": "1..1",
 			"resultType":
 			{
 				"name": "Service"
 			},
+			"direction": "source",
 			"associationEndModifiers": [
 				{
 					"keyword": "final"
@@ -20,12 +20,12 @@
 		},
 		{
 			"name": "orderBys",
-			"direction": "target",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "ServiceOrderBy"
 			},
+			"direction": "target",
 			"associationEndModifiers": [
 				{
 					"keyword": "owned"

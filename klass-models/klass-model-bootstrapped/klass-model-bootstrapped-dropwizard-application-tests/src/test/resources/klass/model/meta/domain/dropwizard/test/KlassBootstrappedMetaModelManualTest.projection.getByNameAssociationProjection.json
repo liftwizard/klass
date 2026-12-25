@@ -42,7 +42,7 @@
 				"qualifyingClassifier": null,
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "Association"
 					},
@@ -60,7 +60,7 @@
 				"qualifyingClassifier": null,
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "Association"
 					},

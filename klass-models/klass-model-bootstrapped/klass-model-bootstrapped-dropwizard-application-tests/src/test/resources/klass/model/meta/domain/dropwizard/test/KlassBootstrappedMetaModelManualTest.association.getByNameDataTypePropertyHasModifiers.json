@@ -4,12 +4,12 @@
 	"associationEnds": [
 		{
 			"name": "dataTypeProperty",
-			"direction": "source",
 			"multiplicity": "1..1",
 			"resultType":
 			{
 				"name": "DataTypeProperty"
 			},
+			"direction": "source",
 			"associationEndModifiers": [
 				{
 					"keyword": "final"
@@ -19,12 +19,12 @@
 		},
 		{
 			"name": "propertyModifiers",
-			"direction": "target",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "PropertyModifier"
 			},
+			"direction": "target",
 			"associationEndModifiers": [
 				{
 					"keyword": "owned"
