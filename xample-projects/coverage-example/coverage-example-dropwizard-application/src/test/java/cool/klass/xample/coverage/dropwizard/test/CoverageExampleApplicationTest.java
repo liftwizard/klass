@@ -436,7 +436,7 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesRequired.deleteFirst");
 
-		this.assertResponse("propertiesRequired.deleteFirst", Status.OK, 6, () ->
+		this.assertResponse("propertiesRequired.deleteFirst", Status.OK, 7, () ->
 			client
 				.target("http://localhost:{port}/api/propertiesRequired/1")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
