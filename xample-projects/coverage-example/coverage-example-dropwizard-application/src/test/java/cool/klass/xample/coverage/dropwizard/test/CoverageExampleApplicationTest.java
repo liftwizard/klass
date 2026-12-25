@@ -105,6 +105,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildOwner.get", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.get", "abstractSubclassChild", 4);
 		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 6);
+		this.assertUrlReturns("abstractTypeNameOnly.get", "abstractTypeNameOnly", 9);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -205,6 +206,9 @@ class CoverageExampleApplicationTest
 		this.polymorphicOwnerWrites();
 		this.subclassChildOwnerWrites();
 		this.abstractInterfaceMemberWrites();
+		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postFirst");
+		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postSecond");
+		this.assertUrlReturns("abstractTypeNameOnly.getAfterPosts", "abstractTypeNameOnly", 13);
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
@@ -896,6 +900,19 @@ class CoverageExampleApplicationTest
 				.put(Entity.json(this.slurp("abstractInterfaceMember.put.json5")))
 		);
 		this.assertUrlReturns("abstractInterfaceMember.getAfterPut", "abstractInterfaceMember", 7);
+	}
+
+	private void abstractTypeNameOnlyPost(String testName)
+	{
+		Client client = this.getClient(testName);
+		this.assertResponse(testName, Status.CREATED, 1, () ->
+			client
+				.target("http://localhost:{port}/api/abstractTypeNameOnly")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(testName + ".json5")))
+		);
 	}
 
 	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)

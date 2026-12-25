@@ -893,6 +893,24 @@ projection InterfaceMemberOtherSubclassProjection on InterfaceMemberOtherSubclas
     value: "AbstractInterfaceMember value",
 }
 
+projection AbstractTypeNameOnlyProjection on AbstractTypeNameOnly
+{
+    key: "AbstractTypeNameOnly key",
+    value: "AbstractTypeNameOnly value",
+}
+
+projection TypeNameOnlyFirstSubclassProjection on TypeNameOnlyFirstSubclass
+{
+    key: "AbstractTypeNameOnly key",
+    value: "AbstractTypeNameOnly value",
+}
+
+projection TypeNameOnlySecondSubclassProjection on TypeNameOnlySecondSubclass
+{
+    key: "AbstractTypeNameOnly key",
+    value: "AbstractTypeNameOnly value",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
