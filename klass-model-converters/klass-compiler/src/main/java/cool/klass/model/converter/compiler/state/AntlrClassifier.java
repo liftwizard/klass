@@ -1055,7 +1055,7 @@ public abstract class AntlrClassifier
 
 	protected Bag<String> getDuplicatePropertyNames()
 	{
-		return this.declaredPropertiesByName.keyBag().selectByOccurrences((occurrences) -> occurrences > 1);
+		return this.declaredPropertiesByName.keyBag().selectDuplicates();
 	}
 
 	public boolean isSubTypeOf(AntlrClassifier classifier)
