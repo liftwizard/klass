@@ -454,39 +454,21 @@ service AssociationResource on Association
         }
 }
 
-service ReferencePropertyResource on ReferenceProperty
+service AssociationEndResource on AssociationEnd
 {
-    /referenceProperty/{owningClassifierName: String[1..1]}/{name: String[1..1]}
+    /associationEnd/{owningClassifierName: String[1..1]}/{name: String[1..1]}
         GET
         {
             multiplicity: one;
             criteria    : this.owningClassifierName == owningClassifierName && this.name == name;
-            projection  : ReferencePropertyProjection;
+            projection  : AssociationEndProjection;
         }
-    /referenceProperty
+    /associationEnd
         GET
         {
             multiplicity: many;
             criteria    : all;
-            projection  : ReferencePropertyProjection;
-        }
-}
-
-service AssociationEndSignatureResource on AssociationEndSignature
-{
-    /associationEndSignature/{owningClassifierName: String[1..1]}/{name: String[1..1]}
-        GET
-        {
-            multiplicity: one;
-            criteria    : this.owningClassifierName == owningClassifierName && this.name == name;
-            projection  : AssociationEndSignatureProjection;
-        }
-    /associationEndSignature
-        GET
-        {
-            multiplicity: many;
-            criteria    : all;
-            projection  : AssociationEndSignatureProjection;
+            projection  : AssociationEndProjection;
         }
 }
 
