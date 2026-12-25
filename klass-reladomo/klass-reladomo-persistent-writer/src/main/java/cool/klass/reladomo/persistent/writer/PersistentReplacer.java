@@ -101,6 +101,13 @@ public class PersistentReplacer
 			{
 				return false;
 			}
+			if (
+				associationEnd.isFinal() &&
+				this.dataStore.isToOnePopulated(persistentParentInstance, parentKlass, associationEnd)
+			)
+			{
+				this.assertNotFinal(associationEnd);
+			}
 			return this.dataStore.setToOne(persistentParentInstance, parentKlass, associationEnd, null);
 		}
 

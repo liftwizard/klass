@@ -300,6 +300,7 @@ public class IncomingUpdateDataModelValidator
 
 		if (childJsonNode.isMissingNode() || childJsonNode.isNull())
 		{
+			this.handleNullOutsideComposite(associationEnd, childJsonNode);
 			return;
 		}
 
@@ -606,6 +607,36 @@ public class IncomingUpdateDataModelValidator
 		)
 		{
 			this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
+		}
+	}
+
+	private void handleNullOutsideComposite(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
+	{
+		if (
+			!jsonNode.isNull() ||
+			this.operationMode != OperationMode.REPLACE ||
+			!this.isInComposite ||
+			!associationEnd.isFinal() ||
+			associationEnd.isRequired() ||
+			!this.dataStore.isToOnePopulated(this.persistentInstance, this.klass, associationEnd)
+		)
+		{
+			return;
+		}
+
+		this.contextStack.push(new ContextNode(associationEnd));
+		try
+		{
+			String error = String.format(
+				"Error at %s. Expected no change to final association end '%s' but value was null.",
+				this.getContextString(),
+				associationEnd
+			);
+			this.errors.add(error);
+		}
+		finally
+		{
+			this.contextStack.pop();
 		}
 	}
 

@@ -430,7 +430,6 @@ class PersistentWriterValidatorTest
 		this.validate(updateFinalReferenceKeyTarget, "changed_category", 2);
 		this.validate(updateFinalReferenceKeyTarget, "changed_source", 2);
 		this.validate(updateFinalReferenceKeyTarget, "without_source", 1);
-		// TODO: Report a final reference that is sent as null
 		this.validate(updateFinalReferenceKeyTarget, "null_source", 1);
 
 		// TODO: Skip a private association end that is missing, since no request can send one, and report one that is sent as an error
@@ -941,9 +940,10 @@ class PersistentWriterValidatorTest
 				true
 			)
 		)
-			.isInstanceOf(IllegalStateException.class)
-			.hasMessage(
-				"May not set required property to null: 'FinalReferenceKeyTarget.sourceKey: String key private final'"
+			.isInstanceOf(MithraBusinessException.class)
+			.hasRootCauseInstanceOf(AssertionError.class)
+			.hasRootCauseMessage(
+				"Expected no change to final association end 'FinalReferenceKeyTarget.source: FinalReferenceKeySource[0..1]'. cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator must run first, and its errors must stop the request."
 			);
 
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");

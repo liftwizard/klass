@@ -60,6 +60,14 @@ public interface DataStore
 	@Nullable
 	Object getDataTypeProperty(Object persistentInstance, Klass klass, DataTypeProperty dataTypeProperty);
 
+	default boolean isToOnePopulated(Object persistentInstance, Klass klass, @Nonnull AssociationEnd associationEnd)
+	{
+		return klass
+			.getDataTypeProperties()
+			.selectWith(DataTypeProperty::isForeignKeyOf, associationEnd)
+			.noneSatisfy((foreignKey) -> this.getDataTypeProperty(persistentInstance, klass, foreignKey) == null);
+	}
+
 	boolean setDataTypeProperty(
 		Object persistentInstance,
 		Klass klass,
