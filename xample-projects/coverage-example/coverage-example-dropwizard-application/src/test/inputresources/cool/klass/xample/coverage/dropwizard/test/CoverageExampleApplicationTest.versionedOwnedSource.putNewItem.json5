@@ -1,0 +1,26 @@
+{
+	value: "VersionedOwnedSource value 1 ☝",
+	version:
+	{
+		number: 2,
+	},
+	detail:
+	{
+		value: "VersionedOwnedOneToOneTarget value 1 ☝",
+	},
+	items: [
+		{
+			name: "VersionedOwnedOneToManyTarget name 1 ☝",
+			value: "VersionedOwnedOneToManyTarget value 1 ☝",
+			grandchild: null,
+		},
+		{
+			name: "VersionedOwnedOneToManyTarget name 3",
+			value: "VersionedOwnedOneToManyTarget value 3",
+			grandchild:
+			{
+				value: "VersionedOwnedOneToOneGrandchild value 3",
+			},
+		},
+	],
+}

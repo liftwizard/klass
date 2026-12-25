@@ -213,6 +213,7 @@ class CoverageExampleApplicationTest
 		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1", 6, 3);
 		this.assertUrlReturns("orderByPathTarget.get", "orderByPathTarget", 2);
 		this.propertiesOptionalPutNowAndInfinity();
+		this.versionedOwnedSourcePutNewItem();
 	}
 
 	/**
@@ -570,6 +571,28 @@ class CoverageExampleApplicationTest
 		);
 
 		this.assertResponse("versionedOwnedSource.putNullGrandchild5", Status.OK, 5, () ->
+			client
+				.target(VERSIONED_OWNED_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get()
+		);
+	}
+
+	private void versionedOwnedSourcePutNewItem()
+	{
+		Client client = this.getClient("versionedOwnedSource.putNewItem");
+
+		this.assertResponse("versionedOwnedSource.putNewItem", Status.OK, 16, () ->
+			client
+				.target(VERSIONED_OWNED_SOURCE_URL)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.put(Entity.json(this.slurp("versionedOwnedSource.putNewItem.json5")))
+		);
+
+		this.assertResponse("versionedOwnedSource.putNewItem2", Status.OK, 6, () ->
 			client
 				.target(VERSIONED_OWNED_SOURCE_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
