@@ -1,1 +1,3 @@
-[]
+[
+	"Error at PrivateReferenceSource.target. Expected value for required property 'PrivateReferenceSource.target: PrivateReferenceTarget[1..1]' but value was missing."
+]
