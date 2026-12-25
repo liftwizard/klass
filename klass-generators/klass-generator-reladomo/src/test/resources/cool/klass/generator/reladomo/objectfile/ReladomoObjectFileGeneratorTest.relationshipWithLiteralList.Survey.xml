@@ -43,4 +43,13 @@
             this.id = SurveyAnswer.surveyId and SurveyAnswer.mood in (&quot;happy&quot;, &quot;sad&quot;)
     </Relationship>
 
+    <Relationship
+            name="answers"
+            reverseRelationshipName="survey"
+            relatedObject="SurveyAnswer"
+            relatedIsDependent="false"
+            cardinality="one-to-many">
+            this.id = SurveyAnswer.surveyId
+    </Relationship>
+
 </MithraObject>

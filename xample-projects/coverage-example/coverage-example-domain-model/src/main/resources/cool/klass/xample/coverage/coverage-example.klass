@@ -1978,6 +1978,14 @@ association FilteredSourceHasOrFilteredTargets
             && (OrFilteredTarget.status == "active" || OrFilteredTarget.status == null)
 }
 
+association FilteredSourceHasAllOrFilteredTargets
+{
+    unfilteredSource: FilteredSource[1..1];
+    allOrFilteredTargets: OrFilteredTarget[0..*];
+
+    relationship this.key == OrFilteredTarget.sourceKey
+}
+
 // The relationship joins on the foreign key and filters with equalsEdgePoint, so the source has every version of its targets.
 association FilteredSourceHasEdgePointFilteredTargets
 {
@@ -1995,6 +2003,14 @@ association FilteredSourceHasInFilteredTargets
 
     relationship this.key == InFilteredTarget.sourceKey
             && InFilteredTarget.rank in (1, 3)
+}
+
+association FilteredSourceHasAllInFilteredTargets
+{
+    unfilteredSource: FilteredSource[1..1];
+    allInFilteredTargets: InFilteredTarget[0..*];
+
+    relationship this.key == InFilteredTarget.sourceKey
 }
 
 projection FilteredSourceProjection on FilteredSource

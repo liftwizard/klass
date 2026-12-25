@@ -147,3 +147,27 @@ association OptionalCompoundSourceHasRequiredTarget
     relationship this.targetFirstId == DummyCompoundTarget.firstId
             && this.targetSecondId == DummyCompoundTarget.secondId
 }
+
+association AndFilteredSourceHasTarget
+{
+    allAndFilteredSources: DummyAndFilteredSource[0..*];
+    target: DummyFilteredTarget[1..1];
+
+    relationship this.targetId == DummyFilteredTarget.id
+}
+
+association OrFilteredSourceHasTarget
+{
+    allOrFilteredSources: DummyOrFilteredSource[0..*];
+    target: DummyFilteredTarget[1..1];
+
+    relationship this.targetId == DummyFilteredTarget.id
+}
+
+association RequiredFilteredSourceHasTarget
+{
+    allRequiredFilteredSources: DummyRequiredFilteredSource[0..*];
+    target: DummyFilteredTarget[1..1];
+
+    relationship this.targetId == DummyFilteredTarget.id
+}

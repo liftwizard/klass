@@ -34,3 +34,9 @@ association PollHasDownVotes
 
     relationship this.id == PollVote.pollId && PollVoteDirection.DOWN == PollVote.direction
 }
+
+association PollHasVotes
+{
+    poll: Poll[1..1];
+    votes: PollVote[0..*];
+}

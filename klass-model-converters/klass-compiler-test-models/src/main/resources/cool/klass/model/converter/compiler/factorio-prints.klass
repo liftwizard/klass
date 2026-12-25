@@ -412,6 +412,22 @@ association BlueprintHasTopLevelDisqusComments
             && DisqusComment.replyToId == null
 }
 
+association BlueprintHasCommentsAndReplies
+{
+    commentedBlueprint  : Blueprint[1..1];
+    commentsAndReplies  : Comment[0..*];
+
+    relationship this.key == Comment.blueprintKey
+}
+
+association BlueprintHasDisqusCommentsAndReplies
+{
+    commentedBlueprint: Blueprint[1..1];
+    disqusCommentsAndReplies: DisqusComment[0..*];
+
+    relationship this.key == DisqusComment.blueprintKey
+}
+
 association CommentHasReplies
 {
     replyTo             : Comment[0..1];

@@ -329,3 +329,41 @@ association FilterSourceHasListMismatchTargets
 
     relationship this.id == ListMismatchTarget.sourceId && ListMismatchTarget.name in (null, 1)
 }
+
+association InequalityMismatchOwnerHasAllInequalityMismatches
+{
+    unfilteredOwner: InequalityMismatchOwner[1..1];
+    allInequalityMismatches: InequalityMismatch[0..*];
+
+    relationship this.id == InequalityMismatch.ownerId
+}
+
+association LiteralFirstOwnerHasAllEqualities
+{
+    unfilteredEqualityOwner: LiteralFirstOwner[1..1];
+    allEqualities: LiteralFirstEqualityOK[0..*];
+
+    relationship this.id == LiteralFirstEqualityOK.ownerId
+}
+
+association LiteralFirstOwnerHasAllInequalities
+{
+    unfilteredInequalityOwner: LiteralFirstOwner[1..1];
+    allInequalities: LiteralFirstInequalityOK[0..*];
+
+    relationship this.id == LiteralFirstInequalityOK.ownerId
+}
+
+association PostHasVotes
+{
+    post: Post[1..1];
+    votes: PostVote[0..*];
+}
+
+association FilterSourceHasAllListMismatchTargets
+{
+    unfilteredListMismatchSource: FilterSource[1..1];
+    allListMismatchTargets: ListMismatchTarget[0..*];
+
+    relationship this.id == ListMismatchTarget.sourceId
+}

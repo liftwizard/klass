@@ -43,3 +43,9 @@ service ExampleClassResource on ExampleClass
             orderBy: this.privateUsedInServiceOrderBy ascending;
         }
 }
+
+association ExampleToUnfilteredRelated
+{
+    unfilteredExample: ExampleClass[0..*];
+    unfilteredRelated: RelatedClass[1..1];
+}

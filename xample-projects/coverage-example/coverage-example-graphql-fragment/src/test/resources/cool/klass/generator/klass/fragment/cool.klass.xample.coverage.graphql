@@ -678,11 +678,19 @@ fragment FilteredSourceFragment on FilteredSource
 	{
 		key
 	}
+	allOrFilteredTargets
+	{
+		key
+	}
 	edgePointFilteredTargets
 	{
 		key
 	}
 	inFilteredTargets
+	{
+		key
+	}
+	allInFilteredTargets
 	{
 		key
 	}

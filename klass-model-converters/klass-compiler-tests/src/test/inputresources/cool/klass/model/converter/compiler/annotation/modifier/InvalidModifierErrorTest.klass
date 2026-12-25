@@ -191,3 +191,11 @@ association SomeForeignKeyNotFinal
     relationship this.compoundTargetFirstId == CompoundKeyTarget.firstId
             && this.compoundTargetSecondId == CompoundKeyTarget.secondId
 }
+
+association FilteredKeySourceHasTarget
+{
+    allFilteredKeySources: FilteredKeySource[0..*];
+    target: FilteredKeyTarget[1..1];
+
+    relationship this.filteredKeyTargetId == FilteredKeyTarget.filteredKeyTargetId
+}
