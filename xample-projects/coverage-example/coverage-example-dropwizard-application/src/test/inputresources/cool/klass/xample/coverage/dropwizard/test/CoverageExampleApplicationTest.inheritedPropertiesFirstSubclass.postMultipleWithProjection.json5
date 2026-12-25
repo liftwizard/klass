@@ -1,0 +1,16 @@
+[
+	{
+		key: "InheritedPropertiesFirstSubclass key 3",
+		inheritedRequiredString: "InheritedPropertiesFirstSubclass inheritedRequiredString 3",
+		inheritedOptionalString: "InheritedPropertiesFirstSubclass inheritedOptionalString 3",
+		firstRequiredString: "InheritedPropertiesFirstSubclass firstRequiredString 3",
+		firstOptionalString: "InheritedPropertiesFirstSubclass firstOptionalString 3",
+	},
+	{
+		key: "InheritedPropertiesFirstSubclass key 4",
+		inheritedRequiredString: "InheritedPropertiesFirstSubclass inheritedRequiredString 4",
+		inheritedOptionalString: "InheritedPropertiesFirstSubclass inheritedOptionalString 4",
+		firstRequiredString: "InheritedPropertiesFirstSubclass firstRequiredString 4",
+		firstOptionalString: "InheritedPropertiesFirstSubclass firstOptionalString 4",
+	},
+]

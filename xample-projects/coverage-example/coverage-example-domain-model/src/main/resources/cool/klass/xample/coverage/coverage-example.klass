@@ -2364,6 +2364,12 @@ service InheritedPropertiesFirstSubclassResource on InheritedPropertiesFirstSubc
             multiplicity: one;
             projection  : InheritedPropertiesFirstSubclassProjection;
         }
+    /inheritedPropertiesFirstSubclass/multipleWithProjection
+        POST
+        {
+            multiplicity: many;
+            projection  : InheritedPropertiesFirstSubclassProjection;
+        }
     /inheritedPropertiesFirstSubclass/{key: String[1..1]}
         GET
         {
