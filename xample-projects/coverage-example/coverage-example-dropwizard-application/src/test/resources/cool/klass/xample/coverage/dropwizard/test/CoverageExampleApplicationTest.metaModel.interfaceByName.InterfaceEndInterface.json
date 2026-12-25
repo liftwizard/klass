@@ -6,6 +6,7 @@
 	"dataTypeProperties": [],
 	"referenceProperties": [
 		{
+			"__typename": "klass.model.meta.domain.AssociationEndSignature",
 			"name": "target",
 			"multiplicity": "0..1",
 			"resultType":

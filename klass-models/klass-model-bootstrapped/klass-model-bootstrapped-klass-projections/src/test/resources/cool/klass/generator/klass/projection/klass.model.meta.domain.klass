@@ -20,9 +20,7 @@ projection PackageableElementProjection on PackageableElement
     Classifier.superInterfaces: ClassifierInterfaceMappingProjection,
     Classifier.classifierModifiers: ClassifierModifierProjection,
     Classifier.dataTypeProperties: DataTypePropertyProjection,
-    Classifier.referenceProperties: {
-        NamedElement.name: "NamedElement name",
-    },
+    Classifier.referenceProperties: ReferencePropertyProjection,
     Klass.abstractClass: "Klass abstractClass",
     Klass.superClass: {
         NamedElement.name: "NamedElement name",
@@ -63,9 +61,7 @@ projection ClassifierProjection on Classifier
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
     dataTypeProperties: DataTypePropertyProjection,
-    referenceProperties: {
-        name: "NamedElement name",
-    },
+    referenceProperties: ReferencePropertyProjection,
     Klass.abstractClass: "Klass abstractClass",
     Klass.superClass: {
         NamedElement.name: "NamedElement name",
@@ -84,9 +80,7 @@ projection InterfaceProjection on Interface
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
     dataTypeProperties: DataTypePropertyProjection,
-    referenceProperties: {
-        name: "NamedElement name",
-    },
+    referenceProperties: ReferencePropertyProjection,
 }
 
 projection ClassifierInterfaceMappingProjection on ClassifierInterfaceMapping
@@ -111,9 +105,7 @@ projection KlassProjection on Klass
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
     dataTypeProperties: DataTypePropertyProjection,
-    referenceProperties: {
-        name: "NamedElement name",
-    },
+    referenceProperties: ReferencePropertyProjection,
     superClass: {
         name: "NamedElement name",
     },
