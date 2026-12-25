@@ -194,28 +194,27 @@ public class QuestionResource
         Operation queryOperation     = QuestionFinder.id().eq(id);
         Operation authorizeOperation = QuestionFinder.createdById().eq(userPrincipalName);
 
-        QuestionList result = QuestionFinder.findMany(queryOperation);
-        result.deepFetch(QuestionFinder.tags());
-        result.deepFetch(QuestionFinder.version());
-
-        if (result.isEmpty())
-        {
-            throw new ClientErrorException("Url valid, data not found.", Status.GONE);
-        }
-
-        boolean isAuthorized = result.asEcList().allSatisfy(authorizeOperation::matches);
-        if (!isAuthorized)
-        {
-            throw new ForbiddenException();
-        }
-
-
         Instant           transactionInstant = Instant.now(this.clock);
         MutationContext   mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
         PersistentDeleter deleter            = new PersistentDeleter(mutationContext, this.dataStore);
 
         this.dataStore.runInTransaction(() ->
         {
+            QuestionList result = QuestionFinder.findMany(queryOperation);
+            result.deepFetch(QuestionFinder.tags());
+            result.deepFetch(QuestionFinder.version());
+
+            if (result.isEmpty())
+            {
+                throw new ClientErrorException("Url valid, data not found.", Status.GONE);
+            }
+
+            boolean isAuthorized = result.asEcList().allSatisfy(authorizeOperation::matches);
+            if (!isAuthorized)
+            {
+                throw new ForbiddenException();
+            }
+
             for (int i = result.size() - 1; i >= 0; i--)
             {
                 Object persistentInstance = result.get(i);
