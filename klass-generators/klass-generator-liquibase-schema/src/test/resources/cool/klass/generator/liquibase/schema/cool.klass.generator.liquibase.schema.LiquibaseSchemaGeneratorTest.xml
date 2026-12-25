@@ -82,7 +82,24 @@
             <column name="WEIGHT" type="float8">
                 <constraints nullable="false" />
             </column>
+
+            <column name="LABEL" type="varchar(255)" />
+
+            <column name="NOTE" type="varchar(255)" />
+
+            <column name="PINNED" type="boolean">
+                <constraints nullable="false" />
+            </column>
         </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-3-QUESTION_VOTE_IDX_POSITIVELY_VOTED_QUESTION">
+        <createIndex
+                indexName="QUESTION_VOTE_IDX_POSITIVELY_VOTED_QUESTION"
+                tableName="QUESTION_VOTE">
+            <column name="QUESTION_ID" />
+            <column name="SYSTEM_TO" />
+        </createIndex>
     </changeSet>
 
     <changeSet author="Klass" id="initial-indices-3-QUESTION_VOTE_IDX_QUESTION">
@@ -115,7 +132,9 @@
                 (select max(aggregated."WEIGHT") from "QUESTION_TAG" aggregated where aggregated."QUESTION_ID" = owning."ID") as "HEAVIEST_WEIGHT",
                 (select min(aggregated."VOTED_ON") from "QUESTION_VOTE" aggregated where aggregated."QUESTION_ID" = owning."ID" and aggregated."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "FIRST_VOTED_ON",
                 (select max(aggregated."EFFECTIVE_ON") from "QUESTION_VOTE" aggregated where aggregated."QUESTION_ID" = owning."ID" and aggregated."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "LAST_EFFECTIVE_ON",
-                (select min(aggregated."NAME") from "QUESTION_TAG" aggregated where aggregated."QUESTION_ID" = owning."ID") as "FIRST_TAG_NAME"
+                (select min(aggregated."NAME") from "QUESTION_TAG" aggregated where aggregated."QUESTION_ID" = owning."ID") as "FIRST_TAG_NAME",
+                (select count(*) from "QUESTION_VOTE" aggregated where aggregated."QUESTION_ID" = owning."ID" and aggregated."SCORE" > 0 and aggregated."SYSTEM_TO" = timestamp '9999-12-01 23:59:00') as "NUMBER_OF_POSITIVE_VOTES",
+                (select count(*) from "QUESTION_TAG" aggregated where aggregated."QUESTION_ID" = owning."ID" and (aggregated."LABEL" is null or 'it''s' &lt;> aggregated."NAME") and aggregated."NOTE" is not null and aggregated."PINNED" = true and aggregated."WEIGHT" >= 0.5) as "NUMBER_OF_CURATED_TAGS"
             from "QUESTION" owning
             where owning."SYSTEM_TO" = timestamp '9999-12-01 23:59:00'
         </createView>

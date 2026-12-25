@@ -20,6 +20,8 @@ select
     (select max(aggregated.weight) from QUESTION_TAG aggregated where aggregated.question_id = owning.id) as heaviest_weight,
     (select min(aggregated.voted_on) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as first_voted_on,
     (select max(aggregated.effective_on) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.system_to = timestamp '9999-12-01 23:59:00') as last_effective_on,
-    (select min(aggregated.name) from QUESTION_TAG aggregated where aggregated.question_id = owning.id) as first_tag_name
+    (select min(aggregated.name) from QUESTION_TAG aggregated where aggregated.question_id = owning.id) as first_tag_name,
+    (select count(*) from QUESTION_VOTE aggregated where aggregated.question_id = owning.id and aggregated.score > 0 and aggregated.system_to = timestamp '9999-12-01 23:59:00') as number_of_positive_votes,
+    (select count(*) from QUESTION_TAG aggregated where aggregated.question_id = owning.id and (aggregated.label is null or 'it''s' <> aggregated.name) and aggregated.note is not null and aggregated.pinned = true and aggregated.weight >= 0.5) as number_of_curated_tags
 from QUESTION owning
 where owning.system_to = timestamp '9999-12-01 23:59:00';
