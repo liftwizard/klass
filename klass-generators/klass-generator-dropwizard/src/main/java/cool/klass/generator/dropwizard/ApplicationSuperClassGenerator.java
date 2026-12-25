@@ -126,15 +126,10 @@ public class ApplicationSuperClassGenerator
 
 	private String getRegisterResourceSourceCode(@Nonnull ServiceGroup serviceGroup)
 	{
-		// A resource with a delete that has a projection, on a class that is not system temporal, serializes its response before the delete
-		boolean hasDeleteWithProjection =
-			!serviceGroup.getKlass().isSystemTemporal() &&
-			serviceGroup
-				.getUrls()
-				.flatCollect(Url::getServices)
-				.anySatisfy(
-					(service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent()
-				);
+		boolean hasDeleteWithProjection = serviceGroup
+			.getUrls()
+			.flatCollect(Url::getServices)
+			.anySatisfy((service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent());
 		boolean hasCreateWithProjection = serviceGroup
 			.getUrls()
 			.flatCollect(Url::getServices)

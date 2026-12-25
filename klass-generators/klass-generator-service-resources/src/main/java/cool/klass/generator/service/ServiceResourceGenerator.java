@@ -130,12 +130,9 @@ public class ServiceResourceGenerator
 			(service) -> service.getVerb() != Verb.GET && service.getProjectionDispatch().isPresent()
 		);
 
-		// A class that is not system temporal has no row left after a delete, so the resource serializes the response first
-		boolean hasDeleteWithProjection =
-			!klass.isSystemTemporal() &&
-			allServices.anySatisfy(
-				(service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent()
-			);
+		boolean hasDeleteWithProjection = allServices.anySatisfy(
+			(service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent()
+		);
 		boolean hasCreateWithProjection = postServices.anySatisfy(
 			(service) ->
 				service.getServiceMultiplicity() == ServiceMultiplicity.ONE &&
@@ -995,12 +992,15 @@ public class ServiceResourceGenerator
 			.filter((projection) -> !isSystemTemporal)
 			.map((projection) -> getDeleteResponseSourceCode(projection, isOne))
 			.orElse("");
+		Optional<Projection> phasedOutProjection = responseProjection.filter((projection) -> isSystemTemporal);
+		String transactionSourceCode = phasedOutProjection
+			.map((projection) -> "JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->")
+			.orElse("this.dataStore.runInTransaction(() ->");
+		String phasedOutResponseSourceCode = phasedOutProjection
+			.map((projection) -> this.getPhasedOutResponseSourceCode(klass, projection, isOne))
+			.orElse("");
 		String responseSourceCode = responseProjection
-			.map((projection) ->
-				isSystemTemporal ?
-					this.getPhasedOutResponseSourceCode(klass, projection, isOne) :
-					"\n        return Response.ok(responseJson).build();\n"
-			)
+			.map((projection) -> "\n        return Response.ok(responseJson).build();\n")
 			.orElse("");
 
 		// @formatter:off
@@ -1039,13 +1039,14 @@ public class ServiceResourceGenerator
 				+ "        PersistentDeleter deleter            = new PersistentDeleter(mutationContext, this.dataStore);\n"
 				+ "\n"
 				+ serializeResponseSourceCode
-				+ "        this.dataStore.runInTransaction(() ->\n"
+				+ "        " + transactionSourceCode + "\n"
 				+ "        {\n"
 				+ "            for (int i = result.size() - 1; i >= 0; i--)\n"
 				+ "            {\n"
 				+ "                Object persistentInstance = result.get(i);\n"
 				+ "                deleter.deleteOrTerminate(klass, persistentInstance);\n"
 				+ "            }\n"
+				+ phasedOutResponseSourceCode
 				+ "        });\n"
 				+ responseSourceCode
 				+ "    }\n";
@@ -1071,9 +1072,6 @@ public class ServiceResourceGenerator
 		// @formatter:on
 	}
 
-	/**
-	 * Reads back the rows the delete phased out, whose system-to time is the transaction time, and responds with them in the projection.
-	 */
 	private String getPhasedOutResponseSourceCode(@Nonnull Klass klass, @Nonnull Projection projection, boolean isOne)
 	{
 		String klassName = klass.getName();
@@ -1091,29 +1089,28 @@ public class ServiceResourceGenerator
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
 		String deepFetchSourceCode = projectionReladomoNode
 			.getDeepFetchStrings()
-			.collect((each) -> "        deletedResult.deepFetch(" + each + ");\n")
+			.collect((each) -> "            deletedResult.deepFetch(" + each + ");\n")
 			.makeString("");
 
 		// @formatter:off
 		return (
 			""
 			+ "\n"
-			+ "        Operation deletedOperation = queryOperation\n"
-			+ "                .and(" + finderName + "." + systemName + "().equalsEdgePoint())\n"
-			+ "                .and(" + finderName + "." + systemToName + "().eq(Timestamp.from(transactionInstant)));\n"
-			+ "        " + klassName + "List deletedResult = " + finderName + ".findMany(deletedOperation);\n"
+			+ "            Operation deletedOperation = queryOperation\n"
+			+ "                    .and(" + finderName + "." + systemName + "().equalsEdgePoint())\n"
+			+ "                    .and(" + finderName + "." + systemToName + "().eq(Timestamp.from(transactionInstant)));\n"
+			+ "            " + klassName + "List deletedResult = " + finderName + ".findMany(deletedOperation);\n"
 			+ deepFetchSourceCode
 			+ "\n"
-			+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
+			+ "            Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
 			+ "\n"
-			+ "        var responseBuilder = new KlassResponseBuilder(\n"
-			+ "                " + (isOne ? "Iterate.getOnly(deletedResult)" : "deletedResult") + ",\n"
-			+ "                klass,\n"
-			+ "                projection,\n"
-			+ "                Multiplicity." + (isOne ? "ONE_TO_ONE" : "ONE_TO_MANY") + ",\n"
-			+ "                transactionInstant);\n"
-			+ "\n"
-			+ "        return Response.ok(responseBuilder.build()).build();\n"
+			+ "            var responseBuilder = new KlassResponseBuilder(\n"
+			+ "                    " + (isOne ? "Iterate.getOnly(deletedResult)" : "deletedResult") + ",\n"
+			+ "                    klass,\n"
+			+ "                    projection,\n"
+			+ "                    Multiplicity." + (isOne ? "ONE_TO_ONE" : "ONE_TO_MANY") + ",\n"
+			+ "                    transactionInstant);\n"
+			+ "            return this.objectMapper.valueToTree(responseBuilder.build());\n"
 		);
 		// @formatter:on
 	}
