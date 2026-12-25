@@ -1,6 +1,6 @@
 {
 	"propertiesOptionalId": 1,
-	"systemFrom": "2001-09-23T23:59:59Z",
+	"systemFrom": "2001-10-20T23:59:59Z",
 	"systemTo": null,
 	"createdOn": "1999-12-31T23:59:00Z",
 	"optionalString": null,
@@ -9,12 +9,12 @@
 	"optionalDouble": null,
 	"optionalFloat": null,
 	"optionalBoolean": null,
-	"optionalInstant": "2001-09-23T23:59:59Z",
-	"optionalLocalDate": "2001-09-23",
+	"optionalInstant": "2001-10-20T23:59:59Z",
+	"optionalLocalDate": "2001-10-20",
 	"optionalDerived": "cool.klass.xample.coverage.PropertiesOptional.getOptionalDerived",
 	"version":
 	{
-		"systemFrom": "2001-09-23T23:59:59Z",
+		"systemFrom": "2001-10-20T23:59:59Z",
 		"systemTo": null,
 		"createdOn": "1999-12-31T23:59:00Z",
 		"number": 5,

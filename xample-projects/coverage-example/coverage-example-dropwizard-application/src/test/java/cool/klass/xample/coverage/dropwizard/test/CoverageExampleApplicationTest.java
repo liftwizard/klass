@@ -33,6 +33,7 @@ import com.gs.fw.common.mithra.finder.RelatedFinder;
 import com.gs.fw.common.mithra.finder.orderby.OrderBy;
 import com.gs.fw.common.mithra.util.MithraRuntimeCacheController;
 import com.gs.reladomo.metadata.ReladomoClassMetaData;
+import cool.klass.reladomo.test.extension.ReladomoDatabaseCountExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import io.liftwizard.junit.extension.match.file.FileMatchExtension;
 import io.liftwizard.reladomo.test.resource.writer.ReladomoTestResourceGrid;
@@ -100,6 +101,9 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties", 9);
 		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource", 3);
 		this.assertUrlReturns("polymorphicOwner.get", "polymorphicOwner", 4);
+		this.assertUrlReturns("subclassChildGrandOwner.get", "subclassChildGrandOwner", 7);
+		this.assertUrlReturns("subclassChildOwner.get", "subclassChildOwner", 6);
+		this.assertUrlReturns("abstractSubclassChild.get", "abstractSubclassChild", 4);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -198,6 +202,7 @@ class CoverageExampleApplicationTest
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
+		this.subclassChildOwnerWrites();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
@@ -719,6 +724,59 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("polymorphicOwner.getAfterDelete", "polymorphicOwner", 4);
 		this.assertUrlReturns("abstractPolymorphicChild.getAfterDelete", "abstractPolymorphicChild", 3);
+	}
+
+	private void subclassChildOwnerWrites()
+	{
+		Client client = this.getClient("subclassChildOwner.put");
+		this.assertEmptyResponse(Status.NO_CONTENT, 11, () ->
+			client
+				.target("http://localhost:{port}/api/subclassChildOwner/SubclassChildOwner key 2 ✌")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("subclassChildOwner.put.json5")))
+		);
+		this.assertUrlReturns("subclassChildOwner.getAfterPut", "subclassChildOwner", 6);
+		this.assertUrlReturns("abstractSubclassChild.getAfterPut", "abstractSubclassChild", 4);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+			client
+				.target("http://localhost:{port}/api/subclassChildOwner/SubclassChildOwner key 2 ✌")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.delete()
+		);
+		this.assertUrlReturns("subclassChildOwner.getAfterDelete", "subclassChildOwner", 6);
+		// TODO: Deleting the owner leaves the row of each child's superclass behind, and a row of an abstract class cannot be serialized.
+		this.assertAbstractSubclassChildFailsToSerialize("abstractSubclassChild.getAfterDelete", 4);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
+			client
+				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.delete()
+		);
+		this.assertUrlReturns("subclassChildGrandOwner.getAfterDelete", "subclassChildGrandOwner", 2);
+		// TODO: Deleting the owner of the owner leaves the same rows behind.
+		this.assertAbstractSubclassChildFailsToSerialize("abstractSubclassChild.getAfterGrandOwnerDelete", 3);
+	}
+
+	private void assertAbstractSubclassChildFailsToSerialize(String testName, int expectedDatabaseCount)
+	{
+		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
+			this.assertResponseStatus(
+				this.getClient(testName)
+					.target("http://localhost:{port}/api/abstractSubclassChild")
+					.resolveTemplate("port", this.appExtension.getLocalPort())
+					.request()
+					.get(),
+				Status.INTERNAL_SERVER_ERROR
+			)
+		);
 	}
 
 	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)

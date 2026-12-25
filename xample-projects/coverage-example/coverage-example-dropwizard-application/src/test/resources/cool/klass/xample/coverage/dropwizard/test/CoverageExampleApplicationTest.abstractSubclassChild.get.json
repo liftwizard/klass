@@ -1,0 +1,28 @@
+[
+	{
+		"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
+		"key": "AbstractSubclassChild key 1 ☝",
+		"value": "AbstractSubclassChild value 1 ☝",
+		"toManyValue": "AbstractSubclassToManyChild toManyValue 1 ☝",
+		"grandchildValue": "SubclassToManyGrandchild grandchildValue 1 ☝"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
+		"key": "AbstractSubclassChild key 2 ✌",
+		"value": "AbstractSubclassChild value 2 ✌",
+		"toManyValue": "AbstractSubclassToManyChild toManyValue 2 ✌",
+		"grandchildValue": "SubclassToManyGrandchild grandchildValue 2 ✌"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.SubclassToOneChild",
+		"key": "AbstractSubclassChild key 3 ☝",
+		"value": "AbstractSubclassChild value 3 ☝",
+		"toOneValue": "SubclassToOneChild toOneValue 1 ☝"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.SubclassToOneChild",
+		"key": "AbstractSubclassChild key 4 ✌",
+		"value": "AbstractSubclassChild value 4 ✌",
+		"toOneValue": "SubclassToOneChild toOneValue 2 ✌"
+	}
+]

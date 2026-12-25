@@ -2636,3 +2636,155 @@ association InterfaceEndSourceHasTarget
 
     relationship this.targetKey == InterfaceEndTarget.key
 }
+
+// Owned association ends whose type is a class that extends another class, so each child has a row for each class.
+// SubclassChildGrandOwner reaches those children through an owned class that does not extend another class.
+class SubclassChildGrandOwner
+{
+    key: String key;
+    value: String;
+}
+
+class SubclassChildOwner
+{
+    key: String key;
+    grandOwnerKey: String? private;
+    value: String;
+}
+
+association SubclassChildGrandOwnerHasOwners
+{
+    grandOwner: SubclassChildGrandOwner[0..1];
+    owners: SubclassChildOwner[0..*] owned;
+
+    relationship this.key == SubclassChildOwner.grandOwnerKey
+}
+
+class AbstractSubclassChild
+    abstract
+{
+    key: String key;
+    value: String;
+}
+
+class AbstractSubclassToManyChild
+    abstract
+    extends AbstractSubclassChild
+{
+    ownerKey: String private;
+    toManyValue: String;
+}
+
+class SubclassToManyGrandchild
+    extends AbstractSubclassToManyChild
+{
+    grandchildValue: String;
+}
+
+class SubclassToOneChild
+    extends AbstractSubclassChild
+{
+    ownerKey: String private;
+    toOneValue: String;
+}
+
+association SubclassChildOwnerHasToManyChildren
+{
+    owner: SubclassChildOwner[1..1];
+    toManyChildren: AbstractSubclassToManyChild[0..*] owned;
+
+    relationship this.key == AbstractSubclassToManyChild.ownerKey
+}
+
+association SubclassChildOwnerHasToOneChild
+{
+    owner: SubclassChildOwner[1..1];
+    toOneChild: SubclassToOneChild[0..1] owned;
+
+    relationship this.key == SubclassToOneChild.ownerKey
+}
+
+projection SubclassChildOwnerProjection on SubclassChildOwner
+{
+    key           : "SubclassChildOwner key",
+    value         : "SubclassChildOwner value",
+    toManyChildren:
+    {
+        key                                     : "AbstractSubclassChild key",
+        value                                   : "AbstractSubclassChild value",
+        toManyValue                             : "AbstractSubclassToManyChild toManyValue",
+        SubclassToManyGrandchild.grandchildValue: "SubclassToManyGrandchild grandchildValue",
+    },
+    toOneChild    :
+    {
+        key       : "AbstractSubclassChild key",
+        value     : "AbstractSubclassChild value",
+        toOneValue: "SubclassToOneChild toOneValue",
+    },
+}
+
+projection SubclassChildGrandOwnerProjection on SubclassChildGrandOwner
+{
+    key   : "SubclassChildGrandOwner key",
+    value : "SubclassChildGrandOwner value",
+    owners: SubclassChildOwnerProjection,
+}
+
+service SubclassChildGrandOwnerResource on SubclassChildGrandOwner
+{
+    /subclassChildGrandOwner
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SubclassChildGrandOwnerProjection;
+        }
+    /subclassChildGrandOwner/{key: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+service SubclassChildOwnerResource on SubclassChildOwner
+{
+    /subclassChildOwner
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SubclassChildOwnerProjection;
+        }
+    /subclassChildOwner/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+projection AbstractSubclassChildProjection on AbstractSubclassChild
+{
+    key                                     : "AbstractSubclassChild key",
+    value                                   : "AbstractSubclassChild value",
+    AbstractSubclassToManyChild.toManyValue         : "AbstractSubclassToManyChild toManyValue",
+    SubclassToManyGrandchild.grandchildValue: "SubclassToManyGrandchild grandchildValue",
+    SubclassToOneChild.toOneValue           : "SubclassToOneChild toOneValue",
+}
+
+service AbstractSubclassChildResource on AbstractSubclassChild
+{
+    /abstractSubclassChild
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSubclassChildProjection;
+        }
+}
