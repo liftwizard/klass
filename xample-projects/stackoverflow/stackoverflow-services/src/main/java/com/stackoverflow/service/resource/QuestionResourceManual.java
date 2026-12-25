@@ -48,6 +48,8 @@ import javax.ws.rs.core.UriInfo;
 
 import com.codahale.metrics.annotation.ExceptionMetered;
 import com.codahale.metrics.annotation.Timed;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.gs.fw.common.mithra.finder.Operation;
 import com.stackoverflow.Question;
@@ -96,11 +98,20 @@ public class QuestionResourceManual
 	@Nonnull
 	private final Clock clock;
 
-	public QuestionResourceManual(@Nonnull DomainModel domainModel, @Nonnull DataStore dataStore, @Nonnull Clock clock)
+	@Nonnull
+	private final ObjectMapper objectMapper;
+
+	public QuestionResourceManual(
+		@Nonnull DomainModel domainModel,
+		@Nonnull DataStore dataStore,
+		@Nonnull Clock clock,
+		@Nonnull ObjectMapper objectMapper
+	)
 	{
 		this.domainModel = Objects.requireNonNull(domainModel);
 		this.dataStore = Objects.requireNonNull(dataStore);
 		this.clock = Objects.requireNonNull(clock);
+		this.objectMapper = Objects.requireNonNull(objectMapper);
 	}
 
 	@Nonnull
@@ -223,19 +234,25 @@ public class QuestionResourceManual
 		}
 
 		var replacer = new PersistentReplacer(mutationContext, this.dataStore);
-		replacer.synchronize(klass, persistentInstance, incomingInstance);
 
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 
-		var responseBuilder = new KlassResponseBuilder(
-			persistentInstance,
-			klass,
-			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
-		).setCriteria(queryOperation.toString());
+		JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->
+		{
+			replacer.synchronize(klass, persistentInstance, incomingInstance);
 
-		return Response.ok().entity(responseBuilder.build()).build();
+			var responseBuilder = new KlassResponseBuilder(
+				persistentInstance,
+				klass,
+				projection,
+				Multiplicity.ONE_TO_ONE,
+				transactionInstant
+			);
+			responseBuilder.setCriteria(queryOperation.toString());
+			return this.objectMapper.valueToTree(responseBuilder.build());
+		});
+
+		return Response.ok().entity(responseJson).build();
 	}
 
 	@Nonnull
@@ -513,22 +530,28 @@ public class QuestionResourceManual
 
 		var creator = new PersistentCreator(mutationContext, this.dataStore);
 		MapIterable<DataTypeProperty, Object> keys = creator.resolveKeysForCreate(klass, incomingInstance);
-		var persistentInstance = (Question) creator.create(klass, keys, incomingInstance);
-
-		UriBuilder uriBuilder = uriInfo.getAbsolutePathBuilder();
-		uriBuilder.path(Long.toString(persistentInstance.getId()));
 
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 
-		var responseBuilder = new KlassResponseBuilder(
-			persistentInstance,
-			klass,
-			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
-		).setCriteria(QuestionFinder.id().eq(persistentInstance.getId()).toString());
+		JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->
+		{
+			var persistentInstance = (Question) creator.create(klass, keys, incomingInstance);
+			Operation queryOperation = QuestionFinder.id().eq(persistentInstance.getId());
 
-		return Response.created(uriBuilder.build()).entity(responseBuilder.build()).build();
+			var responseBuilder = new KlassResponseBuilder(
+				persistentInstance,
+				klass,
+				projection,
+				Multiplicity.ONE_TO_ONE,
+				transactionInstant
+			);
+			responseBuilder.setCriteria(queryOperation.toString());
+			return this.objectMapper.valueToTree(responseBuilder.build());
+		});
+
+		UriBuilder uriBuilder = uriInfo.getAbsolutePathBuilder();
+		uriBuilder.path(responseJson.get("_data").get("id").asText());
+		return Response.created(uriBuilder.build()).entity(responseJson).build();
 	}
 
 	@Timed

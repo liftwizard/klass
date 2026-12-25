@@ -96,6 +96,6 @@ public class StackOverflowApplication
 		DataStore dataStore = klassFactory.getDataStoreFactory().createDataStore(domainModel);
 		Clock clock = configuration.getClockFactory().createClock();
 
-		environment.jersey().register(new QuestionResourceManual(domainModel, dataStore, clock));
+		environment.jersey().register(new QuestionResourceManual(domainModel, dataStore, clock, objectMapper));
 	}
 }
