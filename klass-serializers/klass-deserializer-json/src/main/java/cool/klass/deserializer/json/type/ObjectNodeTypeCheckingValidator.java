@@ -30,6 +30,7 @@ import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 
 /**
@@ -51,15 +52,19 @@ public final class ObjectNodeTypeCheckingValidator
 	@Nonnull
 	private final JsonNode jsonNode;
 
+	private final boolean isInComposite;
+
 	public ObjectNodeTypeCheckingValidator(
 		@Nonnull ContextStack contextStack,
 		@Nonnull Klass klass,
-		@Nonnull JsonNode jsonNode
+		@Nonnull JsonNode jsonNode,
+		boolean isInComposite
 	)
 	{
 		this.contextStack = Objects.requireNonNull(contextStack);
 		this.klass = Objects.requireNonNull(klass);
 		this.jsonNode = Objects.requireNonNull(jsonNode);
+		this.isInComposite = isInComposite;
 	}
 
 	public static void validate(@Nonnull MutableList<String> errors, @Nonnull JsonNode jsonNode, @Nonnull Klass klass)
@@ -68,7 +73,7 @@ public final class ObjectNodeTypeCheckingValidator
 		var contextNode = new ContextNode(klass);
 		contextStack.runWithContext(contextNode, () ->
 		{
-			var validator = new ObjectNodeTypeCheckingValidator(contextStack, klass, jsonNode);
+			var validator = new ObjectNodeTypeCheckingValidator(contextStack, klass, jsonNode, true);
 			validator.validateIncomingData();
 		});
 	}
@@ -92,15 +97,33 @@ public final class ObjectNodeTypeCheckingValidator
 
 	private void validateObjectNode(@Nonnull ObjectNode objectNode)
 	{
+		if (this.isInComposite && IncomingTypeResolver.isTypeNameMissing(this.klass, objectNode))
+		{
+			return;
+		}
+
+		IncomingTypeResolver.find(this.klass, objectNode).ifPresentOrElse(
+			(concreteClass) -> this.validateProperties(objectNode, concreteClass),
+			() -> this.addTypeNameError(objectNode)
+		);
+	}
+
+	private void validateProperties(@Nonnull ObjectNode objectNode, @Nonnull Klass concreteClass)
+	{
 		objectNode.fields().forEachRemaining((entry) ->
 		{
 			String childFieldName = entry.getKey();
 			JsonNode childJsonNode = entry.getValue();
-			Optional<Property> optionalProperty = this.klass.findPropertyByName(childFieldName);
+			if (childFieldName.equals(IncomingTypeResolver.TYPE_NAME_FIELD))
+			{
+				return;
+			}
+
+			Optional<Property> optionalProperty = concreteClass.findPropertyByName(childFieldName);
 
 			if (optionalProperty.isEmpty())
 			{
-				this.handleMissingProperty(childFieldName, childJsonNode);
+				this.handleMissingProperty(concreteClass, childFieldName, childJsonNode);
 				return;
 			}
 
@@ -110,19 +133,41 @@ public final class ObjectNodeTypeCheckingValidator
 			}
 
 			Property property = optionalProperty.get();
-			PropertyVisitor visitor = new JsonTypeCheckingPropertyVisitor(this.contextStack, property, childJsonNode);
+			PropertyVisitor visitor = new JsonTypeCheckingPropertyVisitor(
+				this.contextStack,
+				property,
+				childJsonNode,
+				this.isInComposite
+			);
 			property.visit(visitor);
 		});
 	}
 
-	private void handleMissingProperty(String childFieldName, JsonNode childJsonNode)
+	private void addTypeNameError(@Nonnull ObjectNode objectNode)
+	{
+		ImmutableList<String> concreteClassNames = this.klass
+			.getSubClassChainWithThis()
+			.reject(Klass::isAbstract)
+			.collect(Klass::getFullyQualifiedName);
+
+		String error = String.format(
+			"Expected '%s' to name %s but got %s. Expected one of: %s.",
+			IncomingTypeResolver.TYPE_NAME_FIELD,
+			this.klass.isAbstract() ? "a subclass of " + this.klass : this.klass + " or one of its subclasses",
+			objectNode.get(IncomingTypeResolver.TYPE_NAME_FIELD),
+			concreteClassNames.makeString()
+		);
+		this.contextStack.addError(error);
+	}
+
+	private void handleMissingProperty(@Nonnull Klass concreteClass, String childFieldName, JsonNode childJsonNode)
 	{
 		String error = String.format(
 			"No such property '%s.%s' but got %s. Expected properties: %s.",
-			this.klass,
+			concreteClass,
 			childFieldName,
 			childJsonNode,
-			this.klass
+			concreteClass
 				.getProperties()
 				.reject(Property::isPrivate)
 				.reject(Property::isTemporalRange)

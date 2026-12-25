@@ -43,11 +43,14 @@ public final class ArrayNodeTypeCheckingValidator
 	@Nonnull
 	private final JsonNode jsonNode;
 
+	private final boolean isInComposite;
+
 	public ArrayNodeTypeCheckingValidator(
 		@Nonnull ContextStack contextStack,
 		@Nonnull NamedElement context,
 		@Nonnull Klass klass,
-		@Nonnull JsonNode jsonNode
+		@Nonnull JsonNode jsonNode,
+		boolean isInComposite
 	)
 	{
 		this.contextStack = Objects.requireNonNull(contextStack);
@@ -55,12 +58,13 @@ public final class ArrayNodeTypeCheckingValidator
 
 		this.jsonNode = Objects.requireNonNull(jsonNode);
 		this.klass = Objects.requireNonNull(klass);
+		this.isInComposite = isInComposite;
 	}
 
 	public static void validate(@Nonnull MutableList<String> errors, @Nonnull JsonNode jsonNode, @Nonnull Klass klass)
 	{
 		var contextStack = new ContextStack(errors, null);
-		var incomingDataValidator = new ArrayNodeTypeCheckingValidator(contextStack, klass, klass, jsonNode);
+		var incomingDataValidator = new ArrayNodeTypeCheckingValidator(contextStack, klass, klass, jsonNode, true);
 		incomingDataValidator.validateIncomingData();
 	}
 
@@ -88,7 +92,12 @@ public final class ArrayNodeTypeCheckingValidator
 			var contextNode = new ContextNode(this.context, index);
 			this.contextStack.runWithContext(contextNode, () ->
 			{
-				var validator = new ObjectNodeTypeCheckingValidator(this.contextStack, this.klass, childJsonNode);
+				var validator = new ObjectNodeTypeCheckingValidator(
+					this.contextStack,
+					this.klass,
+					childJsonNode,
+					this.isInComposite
+				);
 				validator.validateIncomingData();
 			});
 		}

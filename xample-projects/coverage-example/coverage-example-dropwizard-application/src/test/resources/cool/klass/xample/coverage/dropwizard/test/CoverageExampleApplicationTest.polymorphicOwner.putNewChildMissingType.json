@@ -1,0 +1,3 @@
+[
+	"Error at PolymorphicOwner.children[0]. Expected value for '__typename' because AbstractPolymorphicChild is abstract. Expected one of: cool.klass.xample.coverage.PolymorphicFirstChild, cool.klass.xample.coverage.PolymorphicSecondChild."
+]

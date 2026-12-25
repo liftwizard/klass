@@ -41,20 +41,23 @@ import org.eclipse.collections.api.list.ImmutableList;
 public record JsonTypeCheckingPropertyVisitor(
 	@Nonnull ContextStack contextStack,
 	Property property,
-	JsonNode childJsonNode
+	JsonNode childJsonNode,
+	boolean isInComposite
 )
 	implements PropertyVisitor
 {
 	public JsonTypeCheckingPropertyVisitor(
 		@Nonnull ContextStack contextStack,
 		@Nonnull Property property,
-		@Nonnull JsonNode childJsonNode
+		@Nonnull JsonNode childJsonNode,
+		boolean isInComposite
 	)
 	{
 		this.contextStack = Objects.requireNonNull(contextStack);
 
 		this.property = Objects.requireNonNull(property);
 		this.childJsonNode = Objects.requireNonNull(childJsonNode);
+		this.isInComposite = isInComposite;
 	}
 
 	private void visitPropertyWithContext(@Nonnull Runnable runnable)
@@ -154,7 +157,8 @@ public record JsonTypeCheckingPropertyVisitor(
 				var validator = new ObjectNodeTypeCheckingValidator(
 					this.contextStack,
 					associationEnd.getType(),
-					this.childJsonNode
+					this.childJsonNode,
+					this.isInComposite && associationEnd.isOwned()
 				);
 				validator.validateIncomingData();
 			});
@@ -165,7 +169,8 @@ public record JsonTypeCheckingPropertyVisitor(
 				this.contextStack,
 				associationEnd,
 				associationEnd.getType(),
-				this.childJsonNode
+				this.childJsonNode,
+				this.isInComposite && associationEnd.isOwned()
 			);
 			jsonTypeCheckingValidator.validateIncomingData();
 		}

@@ -1,6 +1,0 @@
-[
-	"Error at PolymorphicOwner.children[0]. No such property 'AbstractPolymorphicChild.__typename' but got \"cool.klass.xample.coverage.PolymorphicFirstChild\". Expected properties: key, value, owner.",
-	"Error at PolymorphicOwner.children[0]. No such property 'AbstractPolymorphicChild.firstValue' but got \"put first value\". Expected properties: key, value, owner.",
-	"Error at PolymorphicOwner.children[1]. No such property 'AbstractPolymorphicChild.__typename' but got \"cool.klass.xample.coverage.PolymorphicSecondChild\". Expected properties: key, value, owner.",
-	"Error at PolymorphicOwner.children[1]. No such property 'AbstractPolymorphicChild.secondValue' but got \"put second value\". Expected properties: key, value, owner."
-]
