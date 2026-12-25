@@ -798,6 +798,11 @@ class PersistentWriterValidatorTest
 			"validate_with_parents",
 			2
 		);
+		this.validate(
+			this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+			"validate_parents_that_disagree",
+			0
+		);
 	}
 
 	@Test
@@ -1062,16 +1067,12 @@ class PersistentWriterValidatorTest
 			.hasRootCauseInstanceOf(AssertionError.class)
 			.hasRootCauseMessage("REPLACE");
 
-		// TODO: Read the key 'groupKey' from the references 'firstParent' and 'secondParent', which share it
-		assertThatThrownBy(() ->
-			this.create(
-				this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
-				"create_with_parents",
-				"SharedKeyForeignKeyChildWriterProjection"
-			)
-		)
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage("Expected non-null key for property: groupKey: String key final");
+		this.create(
+			this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+			"create_with_parents",
+			"SharedKeyForeignKeyChildWriterProjection",
+			2
+		);
 	}
 
 	@Nonnull
