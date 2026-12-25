@@ -43,6 +43,7 @@ import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.partition.list.PartitionImmutableList;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrAssociationEnd
@@ -205,6 +206,7 @@ public class AntlrAssociationEnd
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportForeignKeyMismatches(compilerAnnotationHolder);
+		this.reportForeignKeysPartlyInKey(compilerAnnotationHolder);
 	}
 
 	private void reportNonVersionEnd(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -493,6 +495,35 @@ public class AntlrAssociationEnd
 				mismatchedForeignKeys.flatCollect(this::getForeignKeyReferences).reject(AntlrElement::hasMacro)
 			);
 		compilerAnnotationHolder.add(annotationCode, message, offendingElements, relatedElements, severity);
+	}
+
+	private void reportForeignKeysPartlyInKey(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<AntlrDataTypeProperty<?>> allForeignKeys = this.foreignKeys.keysView().toImmutableList();
+		PartitionImmutableList<AntlrDataTypeProperty<?>> foreignKeysByKey = allForeignKeys.partition(
+			AntlrDataTypeProperty::isKey
+		);
+		ImmutableList<AntlrDataTypeProperty<?>> keyForeignKeys = foreignKeysByKey.getSelected();
+		ImmutableList<AntlrDataTypeProperty<?>> otherForeignKeys = foreignKeysByKey.getRejected();
+		if (keyForeignKeys.isEmpty() || otherForeignKeys.isEmpty())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Association end '%s' has foreign keys %s that are part of the key and foreign keys %s that are not. The foreign keys of an association end must either all be part of the key, or none of them.",
+			this,
+			keyForeignKeys,
+			otherForeignKeys
+		);
+		compilerAnnotationHolder.add(
+			"ERR_FOR_PRT",
+			message,
+			allForeignKeys.flatCollect(this::getForeignKeyReferences),
+			Lists.immutable
+				.<IAntlrElement>withAll(allForeignKeys)
+				.newWithAll(keyForeignKeys.flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey))
+		);
 	}
 
 	// </editor-fold>

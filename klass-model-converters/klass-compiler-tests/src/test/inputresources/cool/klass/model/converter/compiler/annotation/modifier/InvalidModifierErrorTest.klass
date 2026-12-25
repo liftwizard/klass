@@ -119,7 +119,7 @@ class SomeForeignKeyInKeySource
     compoundTargetSecondId: Long private;
 }
 
-association SomeForeignKeyInKeyOK
+association SomeForeignKeyInKey
 {
     someForeignKeySources: SomeForeignKeyInKeySource[0..*];
     someForeignKeyTarget: CompoundKeyTarget[1..1];
