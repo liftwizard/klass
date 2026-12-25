@@ -139,7 +139,16 @@ public class ApplicationSuperClassGenerator
 					service.getServiceMultiplicity() == ServiceMultiplicity.ONE &&
 					service.getProjectionDispatch().isPresent()
 			);
-		String objectMapperArgument = hasDeleteWithProjection || hasCreateWithProjection ? ", objectMapper" : "";
+		boolean hasUpdateWithProjection = serviceGroup
+			.getUrls()
+			.flatCollect(Url::getServices)
+			.anySatisfy(
+				(service) ->
+					(service.getVerb() == Verb.PUT || service.getVerb() == Verb.PATCH) &&
+					service.getProjectionDispatch().isPresent()
+			);
+		String objectMapperArgument =
+			hasDeleteWithProjection || hasCreateWithProjection || hasUpdateWithProjection ? ", objectMapper" : "";
 		return String.format(
 			"        environment.jersey().register(new %s(domainModel, dataStore, clock%s));%n",
 			serviceGroup.getName(),

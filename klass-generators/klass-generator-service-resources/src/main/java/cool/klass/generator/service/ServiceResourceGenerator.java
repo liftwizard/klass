@@ -138,7 +138,12 @@ public class ServiceResourceGenerator
 				service.getServiceMultiplicity() == ServiceMultiplicity.ONE &&
 				service.getProjectionDispatch().isPresent()
 		);
-		boolean serializesResponse = hasDeleteWithProjection || hasCreateWithProjection;
+		boolean hasUpdateWithProjection = allServices.anySatisfy(
+			(service) ->
+				(service.getVerb() == Verb.PUT || service.getVerb() == Verb.PATCH) &&
+				service.getProjectionDispatch().isPresent()
+		);
+		boolean serializesResponse = hasDeleteWithProjection || hasCreateWithProjection || hasUpdateWithProjection;
 
 		boolean hasPostWithMany = postServices.anySatisfy(
 			(service) -> service.getServiceMultiplicity() == ServiceMultiplicity.MANY
@@ -1230,9 +1235,11 @@ public class ServiceResourceGenerator
 			.getProjectionDispatch()
 			.map(ServiceProjectionDispatch::getProjection);
 		String returnType = responseProjection.map((projection) -> "Response").orElse("void");
+		String synchronizeSourceCode =
+			"synchronizer.synchronize(klass, persistentInstance, " + incomingInstanceParameterName + ");\n";
 		String responseSourceCode = responseProjection
-			.map(ServiceResourceGenerator::getWriteResponseSourceCode)
-			.orElse("");
+			.map((projection) -> getWriteResponseSourceCode(projection, synchronizeSourceCode))
+			.orElse("        " + synchronizeSourceCode);
 
 		// @formatter:off
 		// language=JAVA
@@ -1326,13 +1333,12 @@ public class ServiceResourceGenerator
 				+ "        }\n"
 				+ "\n"
 				+ "        PersistentSynchronizer synchronizer   = new " + synchronizerClassName + "(mutationContext, this.dataStore);\n"
-				+ "        synchronizer.synchronize(klass, persistentInstance, " + incomingInstanceParameterName + ");\n"
 				+ responseSourceCode
 				+ "    }\n";
 		// @formatter:on
 	}
 
-	private static String getWriteResponseSourceCode(@Nonnull Projection projection)
+	private static String getWriteResponseSourceCode(@Nonnull Projection projection, String synchronizeSourceCode)
 	{
 		// @formatter:off
 		return (
@@ -1340,14 +1346,20 @@ public class ServiceResourceGenerator
 			+ "\n"
 			+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
 			+ "\n"
-			+ "        var responseBuilder = new KlassResponseBuilder(\n"
-			+ "                persistentInstance,\n"
-			+ "                klass,\n"
-			+ "                projection,\n"
-			+ "                Multiplicity.ONE_TO_ONE,\n"
-			+ "                transactionInstant);\n"
+			+ "        JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->\n"
+			+ "        {\n"
+			+ "            " + synchronizeSourceCode
 			+ "\n"
-			+ "        return Response.ok(responseBuilder.build()).build();\n"
+			+ "            var responseBuilder = new KlassResponseBuilder(\n"
+			+ "                    persistentInstance,\n"
+			+ "                    klass,\n"
+			+ "                    projection,\n"
+			+ "                    Multiplicity.ONE_TO_ONE,\n"
+			+ "                    transactionInstant);\n"
+			+ "            return this.objectMapper.valueToTree(responseBuilder.build());\n"
+			+ "        });\n"
+			+ "\n"
+			+ "        return Response.ok(responseJson).build();\n"
 		);
 		// @formatter:on
 	}
