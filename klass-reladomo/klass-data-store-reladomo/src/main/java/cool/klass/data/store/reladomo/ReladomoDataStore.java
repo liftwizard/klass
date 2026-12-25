@@ -71,6 +71,7 @@ import cool.klass.model.meta.domain.api.visitor.AssertObjectMatchesDataTypePrope
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ConcurrentMutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.OrderedMap;
@@ -983,6 +984,14 @@ public class ReladomoDataStore
 	@Override
 	public void deleteOrTerminate(@Nonnull Object persistentInstance, @Nonnull Klass klass)
 	{
+		MutableList<Object> ownedRootInstances = Lists.mutable.empty();
+		this.addOwnedRootInstances(
+			this.getRootInstance(persistentInstance, klass),
+			klass.getSuperClassChainWithThis().getLast(),
+			ownedRootInstances
+		);
+		ownedRootInstances.each(this::deleteOrTerminateHierarchy);
+
 		if (klass.getSuperClass().isPresent())
 		{
 			// The object of a subclass is a dependent of the object of its superclass, so the hierarchy goes with the root
@@ -1004,6 +1013,39 @@ public class ReladomoDataStore
 			String detailMessage =
 				"Unexpected persistent instance type: " + persistentInstance.getClass().getCanonicalName();
 			throw new AssertionError(detailMessage);
+		}
+	}
+
+	private void addOwnedRootInstances(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull MutableList<Object> result
+	)
+	{
+		for (AssociationEnd associationEnd : klass.getDeclaredAssociationEnds().select(AssociationEnd::isOwned))
+		{
+			Klass type = associationEnd.getType();
+			List<Object> children = associationEnd.getMultiplicity().isToMany() ?
+				this.getToMany(persistentInstance, klass, associationEnd) :
+				Lists.mutable.with(this.getToOne(persistentInstance, klass, associationEnd)).select(Objects::nonNull);
+			for (Object child : children)
+			{
+				Object rootInstance = this.getRootInstance(child, type);
+				this.addOwnedRootInstances(rootInstance, type.getSuperClassChainWithThis().getLast(), result);
+				if (type.getSuperClass().isPresent())
+				{
+					result.add(rootInstance);
+				}
+			}
+		}
+
+		for (Klass subClass : klass.getSubClasses())
+		{
+			Object subClassInstance = this.getSubClass(persistentInstance, klass, subClass);
+			if (subClassInstance != null)
+			{
+				this.addOwnedRootInstances(subClassInstance, subClass, result);
+			}
 		}
 	}
 
