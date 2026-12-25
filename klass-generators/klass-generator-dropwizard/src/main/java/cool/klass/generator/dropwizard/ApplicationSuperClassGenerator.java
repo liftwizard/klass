@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import cool.klass.generator.file.AbstractKlassApplicationGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
-import cool.klass.model.meta.domain.api.service.ServiceMultiplicity;
 import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.api.service.url.Url;
 
@@ -126,29 +125,11 @@ public class ApplicationSuperClassGenerator
 
 	private String getRegisterResourceSourceCode(@Nonnull ServiceGroup serviceGroup)
 	{
-		boolean hasDeleteWithProjection = serviceGroup
+		boolean hasWriteWithProjection = serviceGroup
 			.getUrls()
 			.flatCollect(Url::getServices)
-			.anySatisfy((service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent());
-		boolean hasCreateWithProjection = serviceGroup
-			.getUrls()
-			.flatCollect(Url::getServices)
-			.anySatisfy(
-				(service) ->
-					service.getVerb() == Verb.POST &&
-					service.getServiceMultiplicity() == ServiceMultiplicity.ONE &&
-					service.getProjectionDispatch().isPresent()
-			);
-		boolean hasUpdateWithProjection = serviceGroup
-			.getUrls()
-			.flatCollect(Url::getServices)
-			.anySatisfy(
-				(service) ->
-					(service.getVerb() == Verb.PUT || service.getVerb() == Verb.PATCH) &&
-					service.getProjectionDispatch().isPresent()
-			);
-		String objectMapperArgument =
-			hasDeleteWithProjection || hasCreateWithProjection || hasUpdateWithProjection ? ", objectMapper" : "";
+			.anySatisfy((service) -> service.getVerb() != Verb.GET && service.getProjectionDispatch().isPresent());
+		String objectMapperArgument = hasWriteWithProjection ? ", objectMapper" : "";
 		return String.format(
 			"        environment.jersey().register(new %s(domainModel, dataStore, clock%s));%n",
 			serviceGroup.getName(),

@@ -130,21 +130,6 @@ public class ServiceResourceGenerator
 			(service) -> service.getVerb() != Verb.GET && service.getProjectionDispatch().isPresent()
 		);
 
-		boolean hasDeleteWithProjection = allServices.anySatisfy(
-			(service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent()
-		);
-		boolean hasCreateWithProjection = postServices.anySatisfy(
-			(service) ->
-				service.getServiceMultiplicity() == ServiceMultiplicity.ONE &&
-				service.getProjectionDispatch().isPresent()
-		);
-		boolean hasUpdateWithProjection = allServices.anySatisfy(
-			(service) ->
-				(service.getVerb() == Verb.PUT || service.getVerb() == Verb.PATCH) &&
-				service.getProjectionDispatch().isPresent()
-		);
-		boolean serializesResponse = hasDeleteWithProjection || hasCreateWithProjection || hasUpdateWithProjection;
-
 		boolean hasPostWithMany = postServices.anySatisfy(
 			(service) -> service.getServiceMultiplicity() == ServiceMultiplicity.MANY
 		);
@@ -174,18 +159,20 @@ public class ServiceResourceGenerator
 				""" :
 			"";
 
-		String objectMapperImports = serializesResponse ?
+		String objectMapperImports = hasWriteWithProjection ?
 			"""
 				import com.fasterxml.jackson.databind.JsonNode;
 				import com.fasterxml.jackson.databind.ObjectMapper;
 				""" :
 			"";
 
-		String objectMapperField = serializesResponse ?
+		String objectMapperField = hasWriteWithProjection ?
 			"    @Nonnull\n    private final ObjectMapper objectMapper;\n" :
 			"";
-		String objectMapperParameter = serializesResponse ? ",\n            @Nonnull ObjectMapper objectMapper" : "";
-		String objectMapperAssignment = serializesResponse ?
+		String objectMapperParameter = hasWriteWithProjection ?
+			",\n            @Nonnull ObjectMapper objectMapper" :
+			"";
+		String objectMapperAssignment = hasWriteWithProjection ?
 			"        this.objectMapper = Objects.requireNonNull(objectMapper);\n" :
 			"";
 
@@ -559,7 +546,8 @@ public class ServiceResourceGenerator
 			authorizePredicateSourceCode,
 			validatePredicateSourceCode,
 			conflictPredicateSourceCode,
-			needsSecurityContext
+			needsSecurityContext,
+			projectionDispatch
 		);
 
 		String manyResponseCode = getManyResponseCode(projectionDispatch);
@@ -748,7 +736,8 @@ public class ServiceResourceGenerator
 		String authorizePredicateSourceCode,
 		String validatePredicateSourceCode,
 		String conflictPredicateSourceCode,
-		boolean needsSecurityContext
+		boolean needsSecurityContext,
+		Optional<ServiceProjectionDispatch> projectionDispatch
 	)
 	{
 		String operationsAndPredicates = getOperationsAndPredicates(
@@ -796,6 +785,13 @@ public class ServiceResourceGenerator
 		}
 
 		String singularName = incomingInstanceParameterName.replaceAll("s$", "");
+		String transactionResultName = projectionDispatch
+			.map((dispatch) -> "JsonNode responseJson")
+			.orElse("MutableList<Object> persistentInstances");
+		String transactionResultSourceCode = projectionDispatch
+			.map(ServiceProjectionDispatch::getProjection)
+			.map(ServiceResourceGenerator::getManyResponseSourceCode)
+			.orElse("            return instances;\n");
 		return (
 			"" +
 			getErrorListInitialization() +
@@ -842,7 +838,9 @@ public class ServiceResourceGenerator
 			"        ArrayNode finalIncomingInstances = " +
 			incomingInstanceParameterName +
 			";\n" +
-			"        MutableList<Object> persistentInstances = this.dataStore.runInTransaction(transaction -> {\n" +
+			"        " +
+			transactionResultName +
+			" = this.dataStore.runInTransaction(transaction -> {\n" +
 			"            MutableList<Object> instances = Lists.mutable.empty();\n" +
 			"            for (int i = 0; i < finalIncomingInstances.size(); i++)\n" +
 			"            {\n" +
@@ -857,8 +855,27 @@ public class ServiceResourceGenerator
 			singularName +
 			"));\n" +
 			"            }\n" +
-			"            return instances;\n" +
+			transactionResultSourceCode +
 			"        });\n"
+		);
+	}
+
+	private static String getManyResponseSourceCode(Projection projection)
+	{
+		return (
+			"" +
+			"\n" +
+			"            Projection projection = this.domainModel.getProjectionByName(\"" +
+			projection.getName() +
+			"\");\n" +
+			"\n" +
+			"            var responseBuilder = new KlassResponseBuilder(\n" +
+			"                    instances,\n" +
+			"                    klass,\n" +
+			"                    projection,\n" +
+			"                    Multiplicity.ONE_TO_MANY,\n" +
+			"                    transactionInstant);\n" +
+			"            return this.objectMapper.valueToTree(responseBuilder.build());\n"
 		);
 	}
 
@@ -869,24 +886,10 @@ public class ServiceResourceGenerator
 			return "        return Response.noContent().build();\n";
 		}
 
-		Projection projection = projectionDispatch.get().getProjection();
-		String projectionName = projection.getName();
 		return (
 			"" +
 			"        UriBuilder uriBuilder = uriInfo.getAbsolutePathBuilder();\n" +
-			"\n" +
-			"        Projection projection = this.domainModel.getProjectionByName(\"" +
-			projectionName +
-			"\");\n" +
-			"\n" +
-			"        var responseBuilder = new KlassResponseBuilder(\n" +
-			"                persistentInstances,\n" +
-			"                klass,\n" +
-			"                projection,\n" +
-			"                Multiplicity.ONE_TO_MANY,\n" +
-			"                transactionInstant);\n" +
-			"\n" +
-			"        return Response.created(uriBuilder.build()).entity(responseBuilder.build()).build();\n"
+			"        return Response.created(uriBuilder.build()).entity(responseJson).build();\n"
 		);
 	}
 
