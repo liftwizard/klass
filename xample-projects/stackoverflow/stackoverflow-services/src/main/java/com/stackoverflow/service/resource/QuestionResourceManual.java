@@ -155,7 +155,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
-		).setCriteria(operation.toString());
+		);
+		responseBuilder.setCriteria(operation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
@@ -307,7 +308,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
-		).setCriteria(queryOperation.toString());
+		);
+		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
@@ -342,7 +344,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
-		).setCriteria(queryOperation.toString());
+		);
+		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
@@ -375,7 +378,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
-		).setCriteria(queryOperation.toString());
+		);
+		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
@@ -423,7 +427,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
-		).setCriteria(queryOperation.toString());
+		);
+		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
@@ -473,7 +478,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ONE_TO_ONE,
 			transactionInstant
-		).setCriteria(queryOperation.toString());
+		);
+		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
@@ -581,7 +587,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ZERO_TO_MANY,
 			transactionInstant
-		).setCriteria(queryOperation.toString());
+		);
+		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
@@ -610,7 +617,8 @@ public class QuestionResourceManual
 			projection,
 			Multiplicity.ZERO_TO_MANY,
 			transactionInstant
-		).setCriteria(queryOperation.toString());
+		);
+		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
 	}
