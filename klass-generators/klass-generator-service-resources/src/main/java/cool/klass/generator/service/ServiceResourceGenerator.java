@@ -136,6 +136,12 @@ public class ServiceResourceGenerator
 			allServices.anySatisfy(
 				(service) -> service.getVerb() == Verb.DELETE && service.getProjectionDispatch().isPresent()
 			);
+		boolean hasCreateWithProjection = postServices.anySatisfy(
+			(service) ->
+				service.getServiceMultiplicity() == ServiceMultiplicity.ONE &&
+				service.getProjectionDispatch().isPresent()
+		);
+		boolean serializesResponse = hasDeleteWithProjection || hasCreateWithProjection;
 
 		boolean hasPostWithMany = postServices.anySatisfy(
 			(service) -> service.getServiceMultiplicity() == ServiceMultiplicity.MANY
@@ -166,21 +172,18 @@ public class ServiceResourceGenerator
 				""" :
 			"";
 
-		String objectMapperImports = hasDeleteWithProjection ?
+		String objectMapperImports = serializesResponse ?
 			"""
 				import com.fasterxml.jackson.databind.JsonNode;
 				import com.fasterxml.jackson.databind.ObjectMapper;
 				""" :
 			"";
 
-		// A delete with a projection serializes its response before the delete, with the application's ObjectMapper
-		String objectMapperField = hasDeleteWithProjection ?
+		String objectMapperField = serializesResponse ?
 			"    @Nonnull\n    private final ObjectMapper objectMapper;\n" :
 			"";
-		String objectMapperParameter = hasDeleteWithProjection ?
-			",\n            @Nonnull ObjectMapper objectMapper" :
-			"";
-		String objectMapperAssignment = hasDeleteWithProjection ?
+		String objectMapperParameter = serializesResponse ? ",\n            @Nonnull ObjectMapper objectMapper" : "";
+		String objectMapperAssignment = serializesResponse ?
 			"        this.objectMapper = Objects.requireNonNull(objectMapper);\n" :
 			"";
 
@@ -540,7 +543,9 @@ public class ServiceResourceGenerator
 		Optional<ServiceProjectionDispatch> projectionDispatch = service.getProjectionDispatch();
 		String producesAnnotation = projectionDispatch.isPresent() ? "    @Produces(MediaType.APPLICATION_JSON)\n" : "";
 
-		String responseCode = getResponseCode(projectionDispatch, serviceGroup, klassName);
+		String createSourceCode =
+			"Object persistentInstance = creator.create(klass, resolvedKeys, " + incomingInstanceParameterName + ");\n";
+		String responseCode = getResponseCode(projectionDispatch, serviceGroup, klassName, createSourceCode);
 
 		String validationAndCreationCode = getValidationAndCreationCode(
 			serviceMultiplicity,
@@ -559,6 +564,10 @@ public class ServiceResourceGenerator
 
 		String effectiveResponseCode =
 			serviceMultiplicity == ServiceMultiplicity.MANY ? manyResponseCode : responseCode;
+		String createWithoutResponseSourceCode =
+			serviceMultiplicity == ServiceMultiplicity.ONE && projectionDispatch.isEmpty() ?
+				"        " + createSourceCode :
+				"";
 
 		// @formatter:off
 		// language=JAVA
@@ -573,6 +582,7 @@ public class ServiceResourceGenerator
 				+ "        Klass klass = this.domainModel.getClassByName(\"" + klassName + "\");\n"
 				+ "\n"
 				+ validationAndCreationCode
+				+ createWithoutResponseSourceCode
 				+ "\n"
 				+ effectiveResponseCode
 				+ "    }\n";
@@ -582,7 +592,8 @@ public class ServiceResourceGenerator
 	private static String getResponseCode(
 		Optional<ServiceProjectionDispatch> projectionDispatch,
 		ServiceGroup serviceGroup,
-		String klassName
+		String klassName,
+		String createSourceCode
 	)
 	{
 		if (projectionDispatch.isEmpty())
@@ -600,27 +611,32 @@ public class ServiceResourceGenerator
 		);
 		ImmutableList<String> deepFetchStrings = projectionReladomoNode.getDeepFetchStrings();
 		String deepFetchSourceCode = deepFetchStrings
-			.collect((each) -> "        result.deepFetch(" + each + ");\n")
+			.collect((each) -> "            result.deepFetch(" + each + ");\n")
 			.makeString("");
 
 		// @formatter:off
 		return (
 			""
-			+ "        MapIterable<DataTypeProperty, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);\n"
-			+ "        " + klassName + "List result = (" + klassName + "List) (List) this.dataStore.findByKeyReturningList(klass, allKeys);\n"
-			+ deepFetchSourceCode
-			+ "\n"
 			+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projectionName + "\");\n"
 			+ "\n"
-			+ "        var responseBuilder = new KlassResponseBuilder(\n"
-			+ "                Iterate.getOnly(result),\n"
-			+ "                klass,\n"
-			+ "                projection,\n"
-			+ "                Multiplicity.ONE_TO_ONE,\n"
-			+ "                transactionInstant);\n"
+			+ "        JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->\n"
+			+ "        {\n"
+			+ "            " + createSourceCode
+			+ "            MapIterable<DataTypeProperty, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);\n"
+			+ "            " + klassName + "List result = (" + klassName + "List) (List) this.dataStore.findByKeyReturningList(klass, allKeys);\n"
+			+ deepFetchSourceCode
+			+ "\n"
+			+ "            var responseBuilder = new KlassResponseBuilder(\n"
+			+ "                    Iterate.getOnly(result),\n"
+			+ "                    klass,\n"
+			+ "                    projection,\n"
+			+ "                    Multiplicity.ONE_TO_ONE,\n"
+			+ "                    transactionInstant);\n"
+			+ "            return this.objectMapper.valueToTree(responseBuilder.build());\n"
+			+ "        });\n"
 			+ "\n"
 			+ "        UriBuilder uriBuilder = uriInfo.getAbsolutePathBuilder();\n"
-			+ "        return Response.created(uriBuilder.build()).entity(responseBuilder.build()).build();\n"
+			+ "        return Response.created(uriBuilder.build()).entity(responseJson).build();\n"
 		);
 		// @formatter:on
 	}
@@ -772,9 +788,6 @@ public class ServiceResourceGenerator
 				getErrorCheck() +
 				"\n" +
 				"        MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, " +
-				incomingInstanceParameterName +
-				");\n" +
-				"        Object persistentInstance = creator.create(klass, resolvedKeys, " +
 				incomingInstanceParameterName +
 				");\n"
 			);
