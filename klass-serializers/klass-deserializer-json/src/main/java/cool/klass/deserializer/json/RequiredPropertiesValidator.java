@@ -600,7 +600,11 @@ public class RequiredPropertiesValidator
 
 	private void handleFilteredAssociationEnd(@Nonnull AssociationEnd associationEnd)
 	{
-		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION || this.isBackward(associationEnd))
+		if (
+			this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION ||
+			this.isBackward(associationEnd) ||
+			!associationEnd.holdsFilteredForeignKey()
+		)
 		{
 			return;
 		}
@@ -611,15 +615,11 @@ public class RequiredPropertiesValidator
 			return;
 		}
 
-		associationEnd.getUnfilteredEndWithSameForeignKey().ifPresent((unfilteredEnd) ->
-		{
-			String error = String.format(
-				"Didn't expect to receive value for association end '%s' because its relationship has criteria beyond matching keys. Set association end '%s' instead, which has the same foreign key.",
-				associationEnd,
-				unfilteredEnd.getName()
-			);
-			this.addError(error);
-		});
+		String error = String.format(
+			"Didn't expect to receive value for association end '%s' because its relationship has criteria beyond matching keys.",
+			associationEnd
+		);
+		this.addError(error);
 	}
 
 	public void handleToOne(@Nonnull AssociationEnd associationEnd, JsonNode jsonNode)

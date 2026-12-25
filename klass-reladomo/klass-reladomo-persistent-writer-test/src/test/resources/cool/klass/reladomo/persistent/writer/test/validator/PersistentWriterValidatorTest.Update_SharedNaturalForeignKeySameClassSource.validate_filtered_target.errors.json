@@ -1,3 +1,3 @@
 [
-	"Error at SharedNaturalForeignKeySameClassSource.activeTarget. Didn't expect to receive value for association end 'SharedNaturalForeignKeySameClassSource.activeTarget: SharedNaturalForeignKeyTarget[0..1]' because its relationship has criteria beyond matching keys. Set association end 'target' instead, which has the same foreign key."
+	"Error at SharedNaturalForeignKeySameClassSource.activeTarget. Didn't expect to receive value for association end 'SharedNaturalForeignKeySameClassSource.activeTarget: SharedNaturalForeignKeyTarget[0..1]' because its relationship has criteria beyond matching keys."
 ]
