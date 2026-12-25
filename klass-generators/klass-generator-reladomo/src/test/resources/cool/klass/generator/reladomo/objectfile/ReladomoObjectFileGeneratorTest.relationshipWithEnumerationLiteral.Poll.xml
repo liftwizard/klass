@@ -41,4 +41,13 @@
             this.id = PollVote.pollId and &quot;DOWN&quot; = PollVote.direction
     </Relationship>
 
+    <Relationship
+            name="votes"
+            reverseRelationshipName="poll"
+            relatedObject="PollVote"
+            relatedIsDependent="false"
+            cardinality="one-to-many">
+            this.id = PollVote.pollId
+    </Relationship>
+
 </MithraObject>

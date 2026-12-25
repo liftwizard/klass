@@ -19,3 +19,9 @@ association SurveyHasDecidedAnswers
 
     relationship this.id == SurveyAnswer.surveyId && SurveyAnswer.choice in ("yes", "no")
 }
+
+association SurveyHasAnswers
+{
+    survey: Survey[1..1];
+    answers: SurveyAnswer[0..*];
+}

@@ -44,3 +44,9 @@ association SurveyHasCalmAnswers
 
     relationship this.id == SurveyAnswer.surveyId && SurveyAnswer.mood in (SurveyMood.HAPPY, SurveyMood.SAD)
 }
+
+association SurveyHasAnswers
+{
+    survey: Survey[1..1];
+    answers: SurveyAnswer[0..*];
+}

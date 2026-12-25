@@ -35,3 +35,11 @@ association LabeledSourceHasPointingTargets
 
     relationship this.key == LabeledTarget.sourceKey && LabeledTarget.label == "pointing ☝"
 }
+
+association LabeledSourceHasTargets
+{
+    source: LabeledSource[1..1];
+    targets: LabeledTarget[0..*];
+
+    relationship this.key == LabeledTarget.sourceKey
+}

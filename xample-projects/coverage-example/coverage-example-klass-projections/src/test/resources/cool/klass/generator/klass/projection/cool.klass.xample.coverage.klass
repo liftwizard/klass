@@ -564,10 +564,16 @@ projection FilteredSourceProjection on FilteredSource
     orFilteredTargets: {
         key: "OrFilteredTarget key",
     },
+    allOrFilteredTargets: {
+        key: "OrFilteredTarget key",
+    },
     edgePointFilteredTargets: {
         key: "EdgePointFilteredTarget key",
     },
     inFilteredTargets: {
+        key: "InFilteredTarget key",
+    },
+    allInFilteredTargets: {
         key: "InFilteredTarget key",
     },
 }

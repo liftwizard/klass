@@ -239,3 +239,9 @@ association TallyHasLaterMarks
 
     relationship this.id < Mark.tallyId
 }
+
+association PollHasVotes
+{
+    votedPoll: Poll[1..1];
+    votes: PollVote[0..*];
+}

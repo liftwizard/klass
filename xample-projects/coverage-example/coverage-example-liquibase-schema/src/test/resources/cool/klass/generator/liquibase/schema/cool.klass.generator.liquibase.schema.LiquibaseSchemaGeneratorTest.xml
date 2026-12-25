@@ -2551,9 +2551,9 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-62-OR_FILTERED_TARGET_IDX_SOURCE">
+    <changeSet author="Klass" id="initial-indices-62-OR_FILTERED_TARGET_IDX_UNFILTERED_SOURCE">
         <createIndex
-                indexName="OR_FILTERED_TARGET_IDX_SOURCE"
+                indexName="OR_FILTERED_TARGET_IDX_UNFILTERED_SOURCE"
                 tableName="OR_FILTERED_TARGET">
             <column name="SOURCE_KEY" />
             <column name="SYSTEM_TO" />
@@ -2569,9 +2569,9 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-64-IN_FILTERED_TARGET_IDX_IN_FILTERED_SOURCE">
+    <changeSet author="Klass" id="initial-indices-64-IN_FILTERED_TARGET_IDX_UNFILTERED_SOURCE">
         <createIndex
-                indexName="IN_FILTERED_TARGET_IDX_IN_FILTERED_SOURCE"
+                indexName="IN_FILTERED_TARGET_IDX_UNFILTERED_SOURCE"
                 tableName="IN_FILTERED_TARGET">
             <column name="SOURCE_KEY" />
             <column name="SYSTEM_TO" />
