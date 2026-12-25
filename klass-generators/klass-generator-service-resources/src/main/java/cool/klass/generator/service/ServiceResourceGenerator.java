@@ -39,6 +39,7 @@ import cool.klass.model.meta.domain.api.order.OrderByDirectionDeclaration;
 import cool.klass.model.meta.domain.api.order.OrderByMemberReferencePath;
 import cool.klass.model.meta.domain.api.parameter.Parameter;
 import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.service.Service;
@@ -48,12 +49,17 @@ import cool.klass.model.meta.domain.api.service.ServiceProjectionDispatch;
 import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.api.service.url.Url;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
+import cool.klass.model.meta.domain.projection.write.WriteProjectionAssociationEndAdapter;
 import cool.klass.model.meta.domain.projection.write.WriteProjectionKlassAdapter;
+import cool.klass.model.reladomo.projection.ProjectionElementReladomoNode;
+import cool.klass.model.reladomo.projection.ProjectionReferencePropertyReladomoNode;
 import cool.klass.model.reladomo.projection.ReladomoProjectionConverter;
 import cool.klass.model.reladomo.projection.RootReladomoNode;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.api.tuple.primitive.ObjectBooleanPair;
 import org.eclipse.collections.impl.tuple.primitive.PrimitiveTuples;
 
@@ -979,12 +985,9 @@ public class ServiceResourceGenerator
 
 		String executeOperationSourceCode = this.getExecuteOperationSourceCode(service.getQueryCriteria(), klassName);
 
-		Projection writeProjectionKlassAdapter = new WriteProjectionKlassAdapter(serviceGroup.getKlass());
-		var reladomoProjectionConverter = new ReladomoProjectionConverter();
-		RootReladomoNode rootReladomoNode = reladomoProjectionConverter.getRootReladomoNode(
-			serviceGroup.getKlass(),
-			writeProjectionKlassAdapter
-		);
+		Projection writeProjectionKlassAdapter = new WriteProjectionKlassAdapter(klass);
+		var rootReladomoNode = new RootReladomoNode("root", klass, writeProjectionKlassAdapter);
+		addOwnedHierarchy(rootReladomoNode, writeProjectionKlassAdapter, Sets.immutable.empty());
 		ImmutableList<String> deepFetchStrings = rootReladomoNode.getDeepFetchStrings();
 		String deepFetchSourceCode = deepFetchStrings
 			.collect((each) -> "            result.deepFetch(" + each + ");\n")
@@ -1065,6 +1068,51 @@ public class ServiceResourceGenerator
 				+ responseSourceCode
 				+ "    }\n";
 		// @formatter:on
+	}
+
+	private static void addOwnedHierarchy(
+		ProjectionElementReladomoNode reladomoNode,
+		ProjectionParent projectionParent,
+		ImmutableSet<Klass> rootClassesAbove
+	)
+	{
+		Klass rootClass = ((Klass) reladomoNode.getType()).getSuperClassChainWithThis().getLast();
+		if (rootClassesAbove.contains(rootClass))
+		{
+			return;
+		}
+		ProjectionElementReladomoNode rootNode = ReladomoProjectionConverter.getInheritancePath(
+			reladomoNode,
+			rootClass
+		);
+		addOwnedAssociationEnds(rootNode, rootClass, projectionParent, rootClassesAbove.newWith(rootClass));
+	}
+
+	private static void addOwnedAssociationEnds(
+		ProjectionElementReladomoNode reladomoNode,
+		Klass klass,
+		ProjectionParent projectionParent,
+		ImmutableSet<Klass> rootClassesAbove
+	)
+	{
+		for (AssociationEnd associationEnd : klass.getDeclaredAssociationEnds().select(AssociationEnd::isOwned))
+		{
+			var projectionChild = new WriteProjectionAssociationEndAdapter(projectionParent, associationEnd);
+			ProjectionElementReladomoNode childNode = reladomoNode.computeChild(
+				associationEnd.getName(),
+				new ProjectionReferencePropertyReladomoNode(associationEnd.getName(), projectionChild)
+			);
+			addOwnedHierarchy(childNode, projectionChild, rootClassesAbove);
+		}
+
+		for (Klass subClass : klass.getSubClasses())
+		{
+			ProjectionElementReladomoNode subClassNode = ReladomoProjectionConverter.getInheritancePath(
+				reladomoNode,
+				subClass
+			);
+			addOwnedAssociationEnds(subClassNode, subClass, projectionParent, rootClassesAbove);
+		}
 	}
 
 	private static String indent(String sourceCode)
