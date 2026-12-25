@@ -2089,6 +2089,37 @@ association SharedNaturalForeignKeyTwoSelfActiveTargets
             && (SharedNaturalForeignKeyTwoSelf.status == "active" || SharedNaturalForeignKeyTwoSelf.status == null)
 }
 
+class SharedKeyForeignKeyParent
+{
+    groupKey: String key;
+    name: String key;
+    value: String;
+}
+
+class SharedKeyForeignKeyChild
+{
+    groupKey: String key;
+    firstParentName: String key private;
+    secondParentName: String key private;
+    name: String key;
+}
+
+association SharedKeyForeignKeyFirstParentHasChildren
+{
+    firstParent: SharedKeyForeignKeyParent[1..1];
+    firstChildren: SharedKeyForeignKeyChild[0..*];
+
+    relationship this.groupKey == SharedKeyForeignKeyChild.groupKey && this.name == SharedKeyForeignKeyChild.firstParentName
+}
+
+association SharedKeyForeignKeySecondParentHasChildren
+{
+    secondParent: SharedKeyForeignKeyParent[1..1];
+    secondChildren: SharedKeyForeignKeyChild[0..*];
+
+    relationship this.groupKey == SharedKeyForeignKeyChild.groupKey && this.name == SharedKeyForeignKeyChild.secondParentName
+}
+
 projection SharedNaturalForeignKeySameClassSourceProjection on SharedNaturalForeignKeySameClassSource
 {
     key         : "SharedNaturalForeignKeySameClassSource key",

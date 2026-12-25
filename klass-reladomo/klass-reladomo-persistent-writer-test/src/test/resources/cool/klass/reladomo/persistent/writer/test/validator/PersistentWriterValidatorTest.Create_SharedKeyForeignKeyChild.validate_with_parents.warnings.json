@@ -1,0 +1,3 @@
+[
+	"Warning at SharedKeyForeignKeyChild.name. Didn't expect to receive value for root key property 'SharedKeyForeignKeyChild.name: String' but value was string: \"child 1\"."
+]

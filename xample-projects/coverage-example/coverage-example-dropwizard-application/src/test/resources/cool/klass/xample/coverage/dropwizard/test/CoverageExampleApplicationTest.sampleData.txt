@@ -271,6 +271,16 @@ systemFrom             , systemTo, propertiesRequiredId, createdById    , create
 "1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
 "1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
 
+class cool.klass.xample.coverage.SharedKeyForeignKeyChild
+groupKey                                , firstParentName                     , secondParentName                    , name
+"SharedKeyForeignKeyParent groupKey 1 ☝", "SharedKeyForeignKeyParent name 1 ☝", "SharedKeyForeignKeyParent name 1 ☝", "SharedKeyForeignKeyChild name 1 ☝"
+"SharedKeyForeignKeyParent groupKey 2 ✌", "SharedKeyForeignKeyParent name 2 ✌", "SharedKeyForeignKeyParent name 2 ✌", "SharedKeyForeignKeyChild name 2 ✌"
+
+class cool.klass.xample.coverage.SharedKeyForeignKeyParent
+groupKey                                , name                                , value
+"SharedKeyForeignKeyParent groupKey 1 ☝", "SharedKeyForeignKeyParent name 1 ☝", "SharedKeyForeignKeyParent value 1 ☝"
+"SharedKeyForeignKeyParent groupKey 2 ✌", "SharedKeyForeignKeyParent name 2 ✌", "SharedKeyForeignKeyParent value 2 ✌"
+
 class cool.klass.xample.coverage.SharedKeySource
 id, value
  1, "SharedKeySource value 1 ☝"
