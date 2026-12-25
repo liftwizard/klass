@@ -473,7 +473,7 @@ class ReferenceProperty
 association ClassifierHasReferenceProperties
 {
     owningClassifier: Classifier[1..1];
-    referenceProperties: ReferenceProperty[0..*]
+    referenceProperties: ReferenceProperty[0..*] owned
         orderBy: this.ordinal ascending;
 
     relationship this.name == ReferenceProperty.owningClassifierName
