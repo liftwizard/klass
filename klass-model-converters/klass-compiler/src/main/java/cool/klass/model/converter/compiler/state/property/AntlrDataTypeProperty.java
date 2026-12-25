@@ -56,7 +56,6 @@ import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
-import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
@@ -64,7 +63,6 @@ import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.set.ImmutableSet;
-import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.tuple.Tuples;
 
@@ -523,7 +521,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.reportInvalidVersionProperties(compilerAnnotationHolder);
 		this.reportInvalidTemporalProperties(compilerAnnotationHolder);
 		this.reportOptionalKeyProperty(compilerAnnotationHolder);
-		this.reportInferredModifiers(compilerAnnotationHolder);
+		this.reportInferredModifiers(
+			compilerAnnotationHolder,
+			AntlrDataTypeProperty::getImpliedModifierKeywords,
+			"property"
+		);
 		this.aggregation.ifPresent((aggregation) ->
 			this.reportInvalidAggregation(compilerAnnotationHolder, aggregation)
 		);
@@ -548,43 +550,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			keyModifier.getElementContext()
 		);
 		compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
-	}
-
-	private void reportInferredModifiers(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		MutableSet<AntlrModifier> reportedModifiers = Sets.mutable.empty();
-		for (AntlrModifier modifier : this.getModifiers())
-		{
-			ImmutableList<AntlrModifier> declaredModifiers = AntlrDataTypeProperty.getImpliedModifierKeywords(
-				modifier.getKeyword()
-			)
-				.flatCollect(this::getModifiersByName)
-				.reject(AntlrElement::hasMacro)
-				.reject(reportedModifiers::contains);
-			if (declaredModifiers.isEmpty())
-			{
-				continue;
-			}
-			reportedModifiers.addAllIterable(declaredModifiers);
-
-			ImmutableList<String> keywords = declaredModifiers.collect(AntlrModifier::getKeyword);
-			String message = String.format(
-				keywords.size() == 1 ?
-					"Modifier '%s' on %s property '%s.%s' is inferred and can be removed." :
-					"Modifiers %s on %s property '%s.%s' are inferred and can be removed.",
-				keywords.size() == 1 ? keywords.getOnly() : keywords,
-				modifier.getKeyword(),
-				this.owningClassifier.getName(),
-				this.getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_MOD_INF",
-				message,
-				declaredModifiers,
-				Lists.immutable.with(modifier),
-				AnnotationSeverity.WARNING
-			);
-		}
 	}
 
 	private void reportInvalidAggregation(
