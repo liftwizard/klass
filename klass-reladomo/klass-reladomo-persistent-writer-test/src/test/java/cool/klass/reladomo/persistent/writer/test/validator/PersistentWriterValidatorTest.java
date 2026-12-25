@@ -809,7 +809,7 @@ class PersistentWriterValidatorTest
 			"synchronize_existing_mapping",
 			"CompositeKeyReferenceSourceWriterProjection",
 			false,
-			5
+			3
 		);
 
 		ValidationCase updateVersionedOwnedSource = this.updateCase(
@@ -823,7 +823,7 @@ class PersistentWriterValidatorTest
 			"synchronize_unstored_optional_owned_to_one_null",
 			"VersionedOwnedSourceProjection",
 			false,
-			8
+			5
 		);
 
 		ValidationCase updateUnownedNaturalOptionalManyToOneSource = this.updateCase(
@@ -851,7 +851,7 @@ class PersistentWriterValidatorTest
 			"synchronize_unowned_to_one_target_foreign_key",
 			"UnownedSyntheticOneToOneSourceWriterProjection",
 			true,
-			4
+			3
 		);
 
 		ValidationCase updateUnownedSyntheticOptionalOneToOneSource = this.updateCase(
@@ -865,7 +865,7 @@ class PersistentWriterValidatorTest
 			"synchronize_reassign_optional_target_foreign_key",
 			"UnownedSyntheticOptionalOneToOneSourceWriterProjection",
 			true,
-			4
+			3
 		);
 
 		ValidationCase updateUnownedSyntheticOptionalOneToOneSourceWithoutTarget = this.updateCase(
@@ -888,7 +888,7 @@ class PersistentWriterValidatorTest
 			"synchronize_target_with_category",
 			"FinalReferenceKeySourceProjection",
 			true,
-			4
+			3
 		);
 
 		for (OperationMode mode : List.of(OperationMode.REPLACE, OperationMode.PATCH))
@@ -965,51 +965,51 @@ class PersistentWriterValidatorTest
 			this.ownedCreateCase("Create_CompositeKeyReferenceSource", "CompositeKeyReferenceSource"),
 			"create_with_mapping",
 			"CompositeKeyReferenceSourceWriterProjection",
-			4
+			2
 		);
 
 		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToOne", "OwnedNaturalOneToOneSource"),
 			"create_with_owned_child",
 			"OwnedNaturalOneToOneSourceWriterProjection",
-			2
+			1
 		);
 		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToOne", "OwnedSyntheticOneToOneSource"),
 			"create_with_owned_child",
 			"OwnedSyntheticOneToOneSourceProjection",
-			4
+			3
 		);
 		this.create(
 			this.ownedCreateCase("Create_OwnedNaturalOneToMany", "OwnedNaturalOneToManySource"),
 			"create_with_owned_children",
 			"OwnedNaturalOneToManySourceProjection",
-			2
+			1
 		);
 		this.create(
 			this.ownedCreateCase("Create_OwnedSyntheticOneToMany", "OwnedSyntheticOneToManySource"),
 			"create_with_owned_children",
 			"OwnedSyntheticOneToManySourceWriterProjection",
-			4
+			3
 		);
 		this.create(
 			this.ownedCreateCase("Create_VersionedOwnedSource", "VersionedOwnedSource"),
 			"create_with_owned_descendants",
 			"VersionedOwnedSourceProjection",
-			6
+			5
 		);
 
 		this.create(
 			this.ownedCreateCase("Create_SharedKeySourceDetail", "SharedKeySourceDetail"),
 			"create_for_existing_source",
 			"SharedKeySourceDetailWriterProjection",
-			2
+			1
 		);
 		this.create(
 			this.ownedCreateCase("Create_SharedKeySourceMoreDetail", "SharedKeySourceMoreDetail"),
 			"create_for_existing_source",
 			"SharedKeySourceMoreDetailWriterProjection",
-			2
+			1
 		);
 
 		// TODO: Leave a private association end as it is, since no request can send one
@@ -1066,12 +1066,21 @@ class PersistentWriterValidatorTest
 	)
 		throws IOException
 	{
+		MutableList<Object> persistentInstances = Lists.mutable.empty();
 		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
-			this.create(validationCase, testName, projectionName)
+			persistentInstances.add(this.create(validationCase, testName))
 		);
+		this.assertPersistentInstance(validationCase, testName, projectionName, persistentInstances.getOnly());
 	}
 
 	private void create(ValidationCase validationCase, String testName, String projectionName)
+		throws IOException
+	{
+		Object persistentInstance = this.create(validationCase, testName);
+		this.assertPersistentInstance(validationCase, testName, projectionName, persistentInstance);
+	}
+
+	private Object create(ValidationCase validationCase, String testName)
 		throws IOException
 	{
 		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
@@ -1086,8 +1095,19 @@ class PersistentWriterValidatorTest
 		var persistentCreator = new PersistentCreator(mutationContext, this.reladomoDataStore);
 		Klass klass = validationCase.klass();
 		MapIterable<DataTypeProperty, Object> keys = persistentCreator.resolveKeysForCreate(klass, incomingInstance);
-		Object persistentInstance = persistentCreator.create(klass, keys, incomingInstance);
+		return persistentCreator.create(klass, keys, incomingInstance);
+	}
 
+	private void assertPersistentInstance(
+		ValidationCase validationCase,
+		String testName,
+		String projectionName,
+		Object persistentInstance
+	)
+		throws IOException
+	{
+		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
+		Klass klass = validationCase.klass();
 		Projection projection = this.domainModel.getProjectionByName(projectionName);
 		this.jsonMatchExtension.assertFileContents(
 			prefix + ".json",
@@ -1205,8 +1225,9 @@ class PersistentWriterValidatorTest
 		throws IOException
 	{
 		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
-			this.synchronize(validationCase, testName, projectionName, expectedMutationOccurred)
+			this.synchronize(validationCase, testName, expectedMutationOccurred)
 		);
+		this.assertPersistentInstance(validationCase, testName, projectionName, validationCase.persistentInstance());
 	}
 
 	private void synchronize(
@@ -1215,6 +1236,13 @@ class PersistentWriterValidatorTest
 		String projectionName,
 		boolean expectedMutationOccurred
 	)
+		throws IOException
+	{
+		this.synchronize(validationCase, testName, expectedMutationOccurred);
+		this.assertPersistentInstance(validationCase, testName, projectionName, validationCase.persistentInstance());
+	}
+
+	private void synchronize(ValidationCase validationCase, String testName, boolean expectedMutationOccurred)
 		throws IOException
 	{
 		String prefix = this.getClass().getSimpleName() + '.' + validationCase.name() + '.' + testName;
@@ -1236,12 +1264,6 @@ class PersistentWriterValidatorTest
 			persistentSynchronizer.synchronize(klass, persistentInstance, incomingInstance)
 		);
 		assertThat(mutationOccurred).as(prefix).isEqualTo(expectedMutationOccurred);
-
-		Projection projection = this.domainModel.getProjectionByName(projectionName);
-		this.jsonMatchExtension.assertFileContents(
-			prefix + ".json",
-			this.serialize(persistentInstance, klass, projection)
-		);
 	}
 
 	private String serialize(Object persistentInstance, Klass klass, Projection projection)
