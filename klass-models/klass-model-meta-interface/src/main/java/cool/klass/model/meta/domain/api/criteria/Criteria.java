@@ -16,10 +16,23 @@
 
 package cool.klass.model.meta.domain.api.criteria;
 
+import javax.annotation.Nonnull;
+
 import cool.klass.model.meta.domain.api.Element;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public interface Criteria
 	extends Element
 {
 	void visit(CriteriaVisitor visitor);
+
+	/**
+	 * {@return the parts of this criteria that filter rows and do not join the two types}
+	 */
+	@Nonnull
+	default ImmutableList<Criteria> getFilterCriteria()
+	{
+		return Lists.immutable.with(this);
+	}
 }
