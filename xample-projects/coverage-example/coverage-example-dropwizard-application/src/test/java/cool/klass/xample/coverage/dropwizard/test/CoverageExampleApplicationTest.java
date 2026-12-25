@@ -214,6 +214,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("orderByPathTarget.get", "orderByPathTarget", 2);
 		this.propertiesOptionalPutNowAndInfinity();
 		this.versionedOwnedSourcePutNewItem();
+		this.inheritedPropertiesFirstSubclassPostMultipleWithProjection();
 	}
 
 	/**
@@ -688,6 +689,19 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass", 2);
 		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties", 9);
+	}
+
+	private void inheritedPropertiesFirstSubclassPostMultipleWithProjection()
+	{
+		var testName = "inheritedPropertiesFirstSubclass.postMultipleWithProjection";
+		this.assertResponse(testName, Status.CREATED, 0, () ->
+			this.getClient(testName)
+				.target("http://localhost:{port}/api/inheritedPropertiesFirstSubclass/multipleWithProjection")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(testName + ".json5")))
+		);
 	}
 
 	private void superclassAssociationSourceWrites()
