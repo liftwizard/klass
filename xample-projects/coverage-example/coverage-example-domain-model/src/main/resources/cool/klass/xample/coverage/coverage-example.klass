@@ -2889,6 +2889,12 @@ service AbstractInterfaceMemberResource on AbstractInterfaceMember
             multiplicity: one;
             criteria    : this.key == key;
         }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractInterfaceMemberProjection;
+        }
 }
 
 // An abstract class whose projection has no subclass members, so a list read needs the subclass of each row only for its type name.

@@ -209,6 +209,7 @@ class CoverageExampleApplicationTest
 		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postFirst");
 		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postSecond");
 		this.assertUrlReturns("abstractTypeNameOnly.getAfterPosts", "abstractTypeNameOnly", 3);
+		this.abstractInterfaceMemberPatch();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
@@ -913,6 +914,15 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.post(Entity.json(this.slurp(testName + ".json5")))
 		);
+	}
+
+	private void abstractInterfaceMemberPatch()
+	{
+		var testName = "abstractInterfaceMember.patch";
+		this.assertResponse(testName, Status.OK, 5, () ->
+			this.getPatchResponse(testName, "abstractInterfaceMember/AbstractInterfaceMember key 2 ✌")
+		);
+		this.assertUrlReturns("abstractInterfaceMember.getAfterPatch", "abstractInterfaceMember", 3);
 	}
 
 	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)

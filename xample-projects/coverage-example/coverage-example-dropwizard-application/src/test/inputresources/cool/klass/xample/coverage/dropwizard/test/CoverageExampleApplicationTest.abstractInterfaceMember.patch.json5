@@ -1,0 +1,4 @@
+{
+	__typename: "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
+	interfaceValue: "patched interface value",
+}
