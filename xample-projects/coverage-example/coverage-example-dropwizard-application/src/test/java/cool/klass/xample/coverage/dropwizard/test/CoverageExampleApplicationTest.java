@@ -98,14 +98,14 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("propertiesRequired.getSecond", "propertiesRequired/2", 3);
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty", 3);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass", 2);
-		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties", 9);
+		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties", 3);
 		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource", 3);
 		this.assertUrlReturns("polymorphicOwner.get", "polymorphicOwner", 4);
 		this.assertUrlReturns("subclassChildGrandOwner.get", "subclassChildGrandOwner", 7);
 		this.assertUrlReturns("subclassChildOwner.get", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.get", "abstractSubclassChild", 4);
-		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 6);
-		this.assertUrlReturns("abstractTypeNameOnly.get", "abstractTypeNameOnly", 9);
+		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 3);
+		this.assertUrlReturns("abstractTypeNameOnly.get", "abstractTypeNameOnly", 3);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -208,7 +208,7 @@ class CoverageExampleApplicationTest
 		this.abstractInterfaceMemberWrites();
 		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postFirst");
 		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postSecond");
-		this.assertUrlReturns("abstractTypeNameOnly.getAfterPosts", "abstractTypeNameOnly", 13);
+		this.assertUrlReturns("abstractTypeNameOnly.getAfterPosts", "abstractTypeNameOnly", 3);
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
@@ -692,7 +692,7 @@ class CoverageExampleApplicationTest
 				.delete()
 		);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.getAfterDelete", "inheritedPropertiesFirstSubclass", 2);
-		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties", 9);
+		this.assertUrlReturns("abstractInheritedProperties.getAfterDelete", "abstractInheritedProperties", 3);
 	}
 
 	private void inheritedPropertiesFirstSubclassPostMultipleWithProjection()
@@ -899,7 +899,7 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.put(Entity.json(this.slurp("abstractInterfaceMember.put.json5")))
 		);
-		this.assertUrlReturns("abstractInterfaceMember.getAfterPut", "abstractInterfaceMember", 7);
+		this.assertUrlReturns("abstractInterfaceMember.getAfterPut", "abstractInterfaceMember", 3);
 	}
 
 	private void abstractTypeNameOnlyPost(String testName)
