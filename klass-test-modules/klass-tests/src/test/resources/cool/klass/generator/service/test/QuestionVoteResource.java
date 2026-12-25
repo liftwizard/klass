@@ -32,6 +32,8 @@ import cool.klass.deserializer.json.type.*;
 import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -54,15 +56,19 @@ public class QuestionVoteResource
     private final DataStore   dataStore;
     @Nonnull
     private final Clock       clock;
+    @Nonnull
+    private final ObjectMapper objectMapper;
 
     public QuestionVoteResource(
             @Nonnull DomainModel domainModel,
             @Nonnull DataStore dataStore,
-            @Nonnull Clock clock)
+            @Nonnull Clock clock,
+            @Nonnull ObjectMapper objectMapper)
     {
         this.domainModel = Objects.requireNonNull(domainModel);
         this.dataStore   = Objects.requireNonNull(dataStore);
         this.clock       = Objects.requireNonNull(clock);
+        this.objectMapper = Objects.requireNonNull(objectMapper);
     }
 
     @Timed
@@ -251,23 +257,27 @@ public class QuestionVoteResource
         }
 
         MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, incomingInstance);
-        Object persistentInstance = creator.create(klass, resolvedKeys, incomingInstance);
-
-        MapIterable<DataTypeProperty, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);
-        QuestionVoteList result = (QuestionVoteList) (List) this.dataStore.findByKeyReturningList(klass, allKeys);
-        result.deepFetch(QuestionVoteFinder.createdBy());
 
         Projection projection = this.domainModel.getProjectionByName("QuestionVoteProjection");
 
-        var responseBuilder = new KlassResponseBuilder(
-                Iterate.getOnly(result),
-                klass,
-                projection,
-                Multiplicity.ONE_TO_ONE,
-                transactionInstant);
+        JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->
+        {
+            Object persistentInstance = creator.create(klass, resolvedKeys, incomingInstance);
+            MapIterable<DataTypeProperty, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);
+            QuestionVoteList result = (QuestionVoteList) (List) this.dataStore.findByKeyReturningList(klass, allKeys);
+            result.deepFetch(QuestionVoteFinder.createdBy());
+
+            var responseBuilder = new KlassResponseBuilder(
+                    Iterate.getOnly(result),
+                    klass,
+                    projection,
+                    Multiplicity.ONE_TO_ONE,
+                    transactionInstant);
+            return this.objectMapper.valueToTree(responseBuilder.build());
+        });
 
         UriBuilder uriBuilder = uriInfo.getAbsolutePathBuilder();
-        return Response.created(uriBuilder.build()).entity(responseBuilder.build()).build();
+        return Response.created(uriBuilder.build()).entity(responseJson).build();
     }
 
     @Timed

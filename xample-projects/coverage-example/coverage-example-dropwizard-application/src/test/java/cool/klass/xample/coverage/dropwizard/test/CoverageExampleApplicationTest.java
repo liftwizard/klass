@@ -109,7 +109,7 @@ class CoverageExampleApplicationTest
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
 		this.everyTypeKeyPropertyPut();
-		this.everyTypeKeyPropertyPostWithProjection("postSingleWithProjection", "singleWithProjection", 3);
+		this.everyTypeKeyPropertyPostWithProjection("postSingleWithProjection", "singleWithProjection", 2);
 		this.everyTypeKeyPropertyPostWithoutBody("postMultiple", "multiple", 2);
 		this.everyTypeKeyPropertyPostWithProjection("postMultipleWithProjection", "multipleWithProjection", 6);
 		this.everyTypeKeyPropertyPostWithoutBody("postSingle", "single", 1);
