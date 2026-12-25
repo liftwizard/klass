@@ -28,9 +28,9 @@ import cool.klass.deserializer.json.type.JsonTypeCheckingPropertyVisitor;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.OrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
 
 /**
  * Reads the value of a key property from the json of the object it identifies.
@@ -44,18 +44,25 @@ public final class JsonKeyReader
 		throw new AssertionError("Suppress default constructor for noninstantiability");
 	}
 
-	/**
-	 * Returns the value of a key property, or empty when the json has none.
-	 * It relies on the json type checking having run, and having stopped a request with errors.
-	 */
 	@Nonnull
 	public static Optional<Object> readKey(@Nonnull DataTypeProperty keyProperty, @Nonnull JsonNode jsonNode)
 	{
-		return JsonKeyReader.readKey(keyProperty, jsonNode, JsonKeyReader::readValue);
+		ImmutableList<Object> keys = JsonKeyReader.readKeys(keyProperty, jsonNode, JsonKeyReader::readValue);
+		if (keys.size() > 1)
+		{
+			String message = String.format(
+				"Error at %s. The references that share this foreign key gave the values %s. %s should have rejected them.",
+				keyProperty,
+				keys,
+				RequiredPropertiesValidator.class.getCanonicalName()
+			);
+			throw new AssertionError(message);
+		}
+		return keys.getFirstOptional();
 	}
 
 	@Nonnull
-	private static Optional<Object> readKey(
+	private static ImmutableList<Object> readKeys(
 		@Nonnull DataTypeProperty keyProperty,
 		@Nonnull JsonNode jsonNode,
 		@Nonnull BiFunction<DataTypeProperty, ObjectNode, Optional<Object>> valueReader
@@ -63,40 +70,67 @@ public final class JsonKeyReader
 	{
 		if (!(jsonNode instanceof ObjectNode objectNode))
 		{
-			return Optional.empty();
+			return Lists.immutable.empty();
 		}
 
 		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
 			keyProperty.getKeysMatchingThisForeignKey();
-		if (keysMatchingThisForeignKey.size() != 1)
+		if (keysMatchingThisForeignKey.isEmpty())
 		{
-			return valueReader.apply(keyProperty, objectNode);
+			return JsonKeyReader.toList(valueReader.apply(keyProperty, objectNode));
 		}
 
-		Pair<AssociationEnd, DataTypeProperty> pair = keysMatchingThisForeignKey.keyValuesView().getOnly();
-		DataTypeProperty referencedKey = pair.getTwo();
-		JsonNode reference = objectNode.path(pair.getOne().getName());
-
-		if (referencedKey == keyProperty)
-		{
-			// A foreign key to its own class
-			return reference instanceof ObjectNode referenceObjectNode ?
-				valueReader.apply(referencedKey, referenceObjectNode) :
-				Optional.empty();
-		}
-
-		// The referenced key can itself be a foreign key, so recurse into the nested reference
-		return JsonKeyReader.readKey(referencedKey, reference, valueReader);
+		return keysMatchingThisForeignKey
+			.keyValuesView()
+			.reject((pair) -> pair.getOne().getUnfilteredEndWithSameForeignKey().isPresent())
+			.flatCollect((pair) ->
+				JsonKeyReader.readKeysOfReference(
+					keyProperty,
+					pair.getTwo(),
+					objectNode.path(pair.getOne().getName()),
+					valueReader
+				)
+			)
+			.toList()
+			.distinct()
+			.toImmutable();
 	}
 
-	/**
-	 * Returns the value of a key property, or empty when the json has none or has a value of the wrong type.
-	 * It is for validation that runs alongside the json type checking, which reports the wrong type.
-	 */
+	@Nonnull
+	private static ImmutableList<Object> readKeysOfReference(
+		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull DataTypeProperty referencedKey,
+		@Nonnull JsonNode reference,
+		@Nonnull BiFunction<DataTypeProperty, ObjectNode, Optional<Object>> valueReader
+	)
+	{
+		if (referencedKey != keyProperty)
+		{
+			return JsonKeyReader.readKeys(referencedKey, reference, valueReader);
+		}
+
+		return reference instanceof ObjectNode referenceObjectNode ?
+			JsonKeyReader.toList(valueReader.apply(referencedKey, referenceObjectNode)) :
+			Lists.immutable.empty();
+	}
+
+	@Nonnull
+	private static ImmutableList<Object> toList(@Nonnull Optional<Object> key)
+	{
+		return key.map(Lists.immutable::with).orElseGet(Lists.immutable::empty);
+	}
+
 	@Nonnull
 	static Optional<Object> readTypeCheckedKey(@Nonnull DataTypeProperty keyProperty, @Nonnull JsonNode jsonNode)
 	{
-		return JsonKeyReader.readKey(keyProperty, jsonNode, JsonKeyReader::readTypeCheckedValue);
+		ImmutableList<Object> keys = JsonKeyReader.readTypeCheckedKeys(keyProperty, jsonNode);
+		return keys.size() == 1 ? keys.getFirstOptional() : Optional.empty();
+	}
+
+	@Nonnull
+	static ImmutableList<Object> readTypeCheckedKeys(@Nonnull DataTypeProperty keyProperty, @Nonnull JsonNode jsonNode)
+	{
+		return JsonKeyReader.readKeys(keyProperty, jsonNode, JsonKeyReader::readTypeCheckedValue);
 	}
 
 	@Nonnull

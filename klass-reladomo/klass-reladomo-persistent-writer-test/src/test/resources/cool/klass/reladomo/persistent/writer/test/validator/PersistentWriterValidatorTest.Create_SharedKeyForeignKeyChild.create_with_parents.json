@@ -1,0 +1,12 @@
+{
+	"groupKey": "group 1",
+	"name": "child 1",
+	"firstParent":
+	{
+		"name": "parent 1"
+	},
+	"secondParent":
+	{
+		"name": "parent 2"
+	}
+}

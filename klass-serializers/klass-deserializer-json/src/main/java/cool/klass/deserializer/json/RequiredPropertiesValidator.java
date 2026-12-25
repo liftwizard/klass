@@ -217,6 +217,8 @@ public class RequiredPropertiesValidator
 
 	protected void handleDataTypeProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
+		this.handleReferencesThatDisagree(dataTypeProperty);
+
 		if (dataTypeProperty.isID())
 		{
 			this.handleIdProperty(dataTypeProperty);
@@ -282,6 +284,35 @@ public class RequiredPropertiesValidator
 		{
 			this.handlePlainProperty(dataTypeProperty);
 		}
+	}
+
+	private void handleReferencesThatDisagree(@Nonnull DataTypeProperty dataTypeProperty)
+	{
+		if (!dataTypeProperty.isForeignKey())
+		{
+			return;
+		}
+
+		ImmutableList<Object> keys = JsonKeyReader.readTypeCheckedKeys(dataTypeProperty, this.objectNode);
+		if (keys.size() <= 1)
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected association ends %s to agree on the foreign key they share, '%s.%s: %s%s', but their keys were %s.",
+			dataTypeProperty
+				.getKeysMatchingThisForeignKey()
+				.keysView()
+				.collect((associationEnd) -> "'" + associationEnd.getName() + "'")
+				.makeString(),
+			dataTypeProperty.getOwningClassifier().getName(),
+			dataTypeProperty.getName(),
+			dataTypeProperty.getType(),
+			dataTypeProperty.isOptional() ? "?" : "",
+			keys.collect((key) -> "'" + key + "'").makeString()
+		);
+		this.addError(error);
 	}
 
 	protected void handleIdProperty(@Nonnull DataTypeProperty dataTypeProperty)
