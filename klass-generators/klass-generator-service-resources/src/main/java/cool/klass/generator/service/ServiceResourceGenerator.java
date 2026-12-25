@@ -385,7 +385,7 @@ public class ServiceResourceGenerator
 			.orElseThrow(() -> new AssertionError("GET service missing projection: " + url.getUrlString()));
 		Projection projection = serviceProjectionDispatch.getProjection();
 
-		var reladomoProjectionConverter = new ReladomoProjectionConverter();
+		ReladomoProjectionConverter reladomoProjectionConverter = ReladomoProjectionConverter.withTypeNames();
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
 		ImmutableList<String> deepFetchStrings = projectionReladomoNode.getDeepFetchStrings();
 		String deepFetchSourceCode = deepFetchStrings
