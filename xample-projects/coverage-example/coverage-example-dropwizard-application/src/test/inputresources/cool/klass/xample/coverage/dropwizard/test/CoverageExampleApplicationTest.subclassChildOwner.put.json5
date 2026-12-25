@@ -1,0 +1,10 @@
+{
+	value: "put value",
+	toManyChildren: [],
+	toOneChild:
+	{
+		key: "AbstractSubclassChild key 4 ✌",
+		value: "put to-one child value",
+		toOneValue: "put toOneValue",
+	},
+}

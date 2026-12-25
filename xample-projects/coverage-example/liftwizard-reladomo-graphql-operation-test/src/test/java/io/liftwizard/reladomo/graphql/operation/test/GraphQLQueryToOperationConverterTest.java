@@ -539,7 +539,13 @@ public class GraphQLQueryToOperationConverterTest
 		);
 		// The schema needs a type resolver for each abstract class's interface, but these queries never resolve one
 		Lists.immutable
-			.with("AbstractInheritedProperties", "AbstractSuperclassAssociationSource", "AbstractPolymorphicChild")
+			.with(
+				"AbstractInheritedProperties",
+				"AbstractSuperclassAssociationSource",
+				"AbstractPolymorphicChild",
+				"AbstractSubclassChild",
+				"AbstractSubclassToManyChild"
+			)
 			.each((abstractClassName) ->
 				builder.type(abstractClassName, (typeWiring) ->
 					typeWiring.typeResolver((environment) ->

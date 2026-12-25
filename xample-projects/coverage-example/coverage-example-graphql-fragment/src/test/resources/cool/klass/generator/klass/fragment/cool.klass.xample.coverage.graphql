@@ -969,6 +969,78 @@ fragment InterfaceEndSourceFragment on InterfaceEndSource
 	}
 }
 
+fragment SubclassChildGrandOwnerFragment on SubclassChildGrandOwner
+{
+	key
+	value
+	owners
+	{
+		...SubclassChildOwnerFragment
+	}
+}
+
+fragment SubclassChildOwnerFragment on SubclassChildOwner
+{
+	key
+	value
+	toManyChildren
+	{
+		...AbstractSubclassToManyChildFragment
+	}
+	toOneChild
+	{
+		...SubclassToOneChildFragment
+	}
+}
+
+fragment AbstractSubclassChildFragment on AbstractSubclassChild
+{
+	__typename
+	_klassTypeName
+	key
+	value
+	... on AbstractSubclassToManyChild
+	{
+		toManyValue
+	}
+	... on SubclassToManyGrandchild
+	{
+		grandchildValue
+	}
+	... on SubclassToOneChild
+	{
+		toOneValue
+	}
+}
+
+fragment AbstractSubclassToManyChildFragment on AbstractSubclassToManyChild
+{
+	__typename
+	_klassTypeName
+	key
+	value
+	toManyValue
+	... on SubclassToManyGrandchild
+	{
+		grandchildValue
+	}
+}
+
+fragment SubclassToManyGrandchildFragment on SubclassToManyGrandchild
+{
+	key
+	value
+	toManyValue
+	grandchildValue
+}
+
+fragment SubclassToOneChildFragment on SubclassToOneChild
+{
+	key
+	value
+	toOneValue
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

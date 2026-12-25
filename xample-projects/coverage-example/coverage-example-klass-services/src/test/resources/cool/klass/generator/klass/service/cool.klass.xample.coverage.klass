@@ -1281,3 +1281,39 @@ service InterfaceEndSourceResource on InterfaceEndSource
             projection  : InterfaceEndSourceProjection;
         }
 }
+
+service SubclassChildGrandOwnerResource on SubclassChildGrandOwner
+{
+    /subclassChildGrandOwner/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SubclassChildGrandOwnerProjection;
+        }
+    /subclassChildGrandOwner
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SubclassChildGrandOwnerProjection;
+        }
+}
+
+service AbstractSubclassChildResource on AbstractSubclassChild
+{
+    /abstractSubclassChild/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractSubclassChildProjection;
+        }
+    /abstractSubclassChild
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSubclassChildProjection;
+        }
+}

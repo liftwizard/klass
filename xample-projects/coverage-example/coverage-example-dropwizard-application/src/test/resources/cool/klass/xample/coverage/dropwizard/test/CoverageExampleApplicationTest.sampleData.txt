@@ -12,6 +12,18 @@ key                               , ownerKey                  , value
 "AbstractPolymorphicChild key 3 ☝", "PolymorphicOwner key 1 ☝", "AbstractPolymorphicChild value 3 ☝"
 "AbstractPolymorphicChild key 4 ✌", "PolymorphicOwner key 2 ✌", "AbstractPolymorphicChild value 4 ✌"
 
+class cool.klass.xample.coverage.AbstractSubclassChild
+key                            , value
+"AbstractSubclassChild key 1 ☝", "AbstractSubclassChild value 1 ☝"
+"AbstractSubclassChild key 2 ✌", "AbstractSubclassChild value 2 ✌"
+"AbstractSubclassChild key 3 ☝", "AbstractSubclassChild value 3 ☝"
+"AbstractSubclassChild key 4 ✌", "AbstractSubclassChild value 4 ✌"
+
+class cool.klass.xample.coverage.AbstractSubclassToManyChild
+key                            , ownerKey                    , toManyValue
+"AbstractSubclassChild key 1 ☝", "SubclassChildOwner key 1 ☝", "AbstractSubclassToManyChild toManyValue 1 ☝"
+"AbstractSubclassChild key 2 ✌", "SubclassChildOwner key 2 ✌", "AbstractSubclassToManyChild toManyValue 2 ✌"
+
 class cool.klass.xample.coverage.AbstractSuperclassAssociationSource
 key                                          , targetKey                            , value
 "AbstractSuperclassAssociationSource key 1 ☝", "SuperclassAssociationTarget key 1 ☝", "AbstractSuperclassAssociationSource value 1 ☝"
@@ -271,6 +283,26 @@ class cool.klass.xample.coverage.SharedNaturalForeignKeyTwoSelf
 key                                     , sourceKey                               , status                                     , value
 "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                    , "SharedNaturalForeignKeyTwoSelf status 1 ☝", "SharedNaturalForeignKeyTwoSelf value 1 ☝"
 "SharedNaturalForeignKeyTwoSelf key 2 ✌", "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                       , "SharedNaturalForeignKeyTwoSelf value 2 ✌"
+
+class cool.klass.xample.coverage.SubclassChildGrandOwner
+key                              , value
+"SubclassChildGrandOwner key 1 ☝", "SubclassChildGrandOwner value 1 ☝"
+"SubclassChildGrandOwner key 2 ✌", "SubclassChildGrandOwner value 2 ✌"
+
+class cool.klass.xample.coverage.SubclassChildOwner
+key                         , grandOwnerKey                    , value
+"SubclassChildOwner key 1 ☝", "SubclassChildGrandOwner key 1 ☝", "SubclassChildOwner value 1 ☝"
+"SubclassChildOwner key 2 ✌", null                             , "SubclassChildOwner value 2 ✌"
+
+class cool.klass.xample.coverage.SubclassToManyGrandchild
+key                            , grandchildValue
+"AbstractSubclassChild key 1 ☝", "SubclassToManyGrandchild grandchildValue 1 ☝"
+"AbstractSubclassChild key 2 ✌", "SubclassToManyGrandchild grandchildValue 2 ✌"
+
+class cool.klass.xample.coverage.SubclassToOneChild
+key                            , ownerKey                    , toOneValue
+"AbstractSubclassChild key 3 ☝", "SubclassChildOwner key 1 ☝", "SubclassToOneChild toOneValue 1 ☝"
+"AbstractSubclassChild key 4 ✌", "SubclassChildOwner key 2 ✌", "SubclassToOneChild toOneValue 2 ✌"
 
 class cool.klass.xample.coverage.SuperclassAssociationSource
 key                                          , subclassValue

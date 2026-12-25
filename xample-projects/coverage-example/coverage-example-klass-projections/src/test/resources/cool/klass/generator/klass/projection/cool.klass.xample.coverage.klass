@@ -804,6 +804,53 @@ projection InterfaceEndSourceProjection on InterfaceEndSource
     },
 }
 
+projection SubclassChildGrandOwnerProjection on SubclassChildGrandOwner
+{
+    key: "SubclassChildGrandOwner key",
+    value: "SubclassChildGrandOwner value",
+    owners: SubclassChildOwnerProjection,
+}
+
+projection SubclassChildOwnerProjection on SubclassChildOwner
+{
+    key: "SubclassChildOwner key",
+    value: "SubclassChildOwner value",
+    toManyChildren: AbstractSubclassToManyChildProjection,
+    toOneChild: SubclassToOneChildProjection,
+}
+
+projection AbstractSubclassChildProjection on AbstractSubclassChild
+{
+    key: "AbstractSubclassChild key",
+    value: "AbstractSubclassChild value",
+    AbstractSubclassToManyChild.toManyValue: "AbstractSubclassToManyChild toManyValue",
+    SubclassToManyGrandchild.grandchildValue: "SubclassToManyGrandchild grandchildValue",
+    SubclassToOneChild.toOneValue: "SubclassToOneChild toOneValue",
+}
+
+projection AbstractSubclassToManyChildProjection on AbstractSubclassToManyChild
+{
+    key: "AbstractSubclassChild key",
+    value: "AbstractSubclassChild value",
+    toManyValue: "AbstractSubclassToManyChild toManyValue",
+    SubclassToManyGrandchild.grandchildValue: "SubclassToManyGrandchild grandchildValue",
+}
+
+projection SubclassToManyGrandchildProjection on SubclassToManyGrandchild
+{
+    key: "AbstractSubclassChild key",
+    value: "AbstractSubclassChild value",
+    toManyValue: "AbstractSubclassToManyChild toManyValue",
+    grandchildValue: "SubclassToManyGrandchild grandchildValue",
+}
+
+projection SubclassToOneChildProjection on SubclassToOneChild
+{
+    key: "AbstractSubclassChild key",
+    value: "AbstractSubclassChild value",
+    toOneValue: "SubclassToOneChild toOneValue",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
