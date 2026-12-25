@@ -693,8 +693,7 @@ class CoverageExampleApplicationTest
 	{
 		var postTestName = "polymorphicOwner.post";
 		Client client = this.getClient(postTestName);
-		// TODO: A child of an abstract type cannot name its subclass, so the type and the subclass's properties are reported as unknown.
-		this.assertResponse(postTestName, Status.BAD_REQUEST, 0, () ->
+		this.assertResponse(postTestName, Status.CREATED, 4, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -702,16 +701,73 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
+		this.assertUrlReturns("abstractPolymorphicChild.getAfterPost", "abstractPolymorphicChild", 3);
 
 		var putTestName = "polymorphicOwner.put";
-		// TODO: Replacing fails the same way.
-		this.assertResponse(putTestName, Status.BAD_REQUEST, 0, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
 				.request()
 				.header("Authorization", "Impersonation test-user")
 				.put(Entity.json(this.slurp(putTestName + ".json5")))
+		);
+		this.assertUrlReturns("abstractPolymorphicChild.getAfterPut", "abstractPolymorphicChild", 3);
+
+		var postInvalidTypesTestName = "polymorphicOwner.postInvalidTypes";
+		this.assertResponse(postInvalidTypesTestName, Status.BAD_REQUEST, 0, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postInvalidTypesTestName + ".json5")))
+		);
+
+		var putChangedTypeTestName = "polymorphicOwner.putChangedType";
+		this.assertResponse(putChangedTypeTestName, Status.BAD_REQUEST, 4, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp(putChangedTypeTestName + ".json5")))
+		);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 10, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("polymorphicOwner.putMissingType.json5")))
+		);
+
+		var putNewChildMissingTypeTestName = "polymorphicOwner.putNewChildMissingType";
+		this.assertResponse(putNewChildMissingTypeTestName, Status.BAD_REQUEST, 2, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp(putNewChildMissingTypeTestName + ".json5")))
+		);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 7, () ->
+			client
+				.target("http://localhost:{port}/api/abstractPolymorphicChild/AbstractPolymorphicChild key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("abstractPolymorphicChild.putMissingType.json5")))
+		);
+
+		var patchMissingTypeTestName = "abstractPolymorphicChild.patchMissingType";
+		this.assertResponse(patchMissingTypeTestName, Status.OK, 5, () ->
+			this.getPatchResponse(
+				patchMissingTypeTestName,
+				"abstractPolymorphicChild/AbstractPolymorphicChild key 1 ☝"
+			)
 		);
 
 		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->

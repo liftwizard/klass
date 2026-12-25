@@ -27,6 +27,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -67,6 +68,7 @@ public class RequiredPropertiesValidator
 	protected final boolean isRoot;
 	protected final boolean isInComposite;
 
+	private final boolean hasInvalidTypeName;
 	private boolean hasErrors;
 
 	public RequiredPropertiesValidator(
@@ -80,7 +82,9 @@ public class RequiredPropertiesValidator
 	)
 	{
 		this.contextStack = Objects.requireNonNull(contextStack);
-		this.klass = Objects.requireNonNull(klass);
+		Optional<Klass> typeNamed = IncomingTypeResolver.find(klass, objectNode);
+		this.hasInvalidTypeName = typeNamed.isEmpty();
+		this.klass = typeNamed.orElse(klass);
 		this.objectNode = Objects.requireNonNull(objectNode);
 		this.operationMode = Objects.requireNonNull(operationMode);
 		this.pathHere = Objects.requireNonNull(pathHere);
@@ -113,22 +117,39 @@ public class RequiredPropertiesValidator
 	 */
 	public boolean validate()
 	{
+		if (this.hasInvalidTypeName)
+		{
+			return false;
+		}
+
+		if (this.isRoot && this.operationMode != OperationMode.CREATE && this.isTypeNameMissing())
+		{
+			return true;
+		}
+
 		if (this.isRoot)
 		{
 			var contextNode = new ContextNode(this.klass);
 			this.contextStack.runWithContext(contextNode, () ->
 			{
+				this.handleTypeName();
 				this.handleDataTypeProperties();
 				this.handleAssociationEnds();
 			});
 		}
 		else
 		{
+			this.handleTypeName();
 			this.handleDataTypeProperties();
 			this.handleAssociationEnds();
 		}
 
 		return !this.hasErrors;
+	}
+
+	private boolean isTypeNameMissing()
+	{
+		return this.isInComposite && IncomingTypeResolver.isTypeNameMissing(this.klass, this.objectNode);
 	}
 
 	private void addError(@Nonnull String error)
@@ -143,6 +164,22 @@ public class RequiredPropertiesValidator
 		{
 			this.hasErrors = true;
 		}
+	}
+
+	private void handleTypeName()
+	{
+		if (!this.isTypeNameMissing())
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected value for '%s' because %s is abstract. Expected one of: %s.",
+			IncomingTypeResolver.TYPE_NAME_FIELD,
+			this.klass,
+			this.klass.getSubClassChain().reject(Klass::isAbstract).collect(Klass::getFullyQualifiedName).makeString()
+		);
+		this.addError(error);
 	}
 
 	// region DataTypeProperties

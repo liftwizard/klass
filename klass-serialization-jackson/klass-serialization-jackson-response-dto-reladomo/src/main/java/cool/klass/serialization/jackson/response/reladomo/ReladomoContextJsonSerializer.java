@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
@@ -173,12 +174,76 @@ public class ReladomoContextJsonSerializer
 		if (projectionPrimitiveMember.isPolymorphic())
 		{
 			Classifier classifier = projectionPrimitiveMember.getProperty().getOwningClassifier();
-			if (!this.dataStore.isInstanceOf(mithraObject, classifier))
+			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, classifier);
+			if (declaringInstance != null)
 			{
-				return;
+				this.writeProjectionPrimitiveMember(
+					jsonGenerator,
+					declaringInstance,
+					ReladomoContextJsonSerializer.getDeclaringKlass(klass, classifier),
+					projectionPrimitiveMember
+				);
 			}
+			return;
 		}
 
+		this.writeProjectionPrimitiveMember(jsonGenerator, mithraObject, klass, projectionPrimitiveMember);
+	}
+
+	@Nullable
+	private MithraObject getInstanceDeclaring(
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull Classifier classifier
+	)
+	{
+		if (classifier instanceof Klass declaringClass)
+		{
+			return this.getInstanceOfClass(mithraObject, klass, declaringClass);
+		}
+		return this.dataStore.isInstanceOf(mithraObject, classifier) ? mithraObject : null;
+	}
+
+	@Nullable
+	private MithraObject getInstanceOfClass(
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull Klass declaringClass
+	)
+	{
+		if (klass == declaringClass)
+		{
+			return mithraObject;
+		}
+		if (klass.isStrictSubTypeOf(declaringClass))
+		{
+			return this.getInstanceOfClass(
+				(MithraObject) this.dataStore.getSuperClass(mithraObject, klass),
+				klass.getSuperClass().orElseThrow(),
+				declaringClass
+			);
+		}
+		if (declaringClass.isStrictSubTypeOf(klass))
+		{
+			return (MithraObject) this.dataStore.getSubClass(mithraObject, klass, declaringClass);
+		}
+		return null;
+	}
+
+	@Nonnull
+	private static Klass getDeclaringKlass(@Nonnull Klass klass, @Nonnull Classifier classifier)
+	{
+		return classifier instanceof Klass declaringClass ? declaringClass : klass;
+	}
+
+	private void writeProjectionPrimitiveMember(
+		@Nonnull JsonGenerator jsonGenerator,
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull ProjectionDataTypeProperty projectionPrimitiveMember
+	)
+		throws IOException
+	{
 		DataTypeProperty property = projectionPrimitiveMember.getProperty();
 		String propertyName = property.getName();
 		DataType dataType = property.getType();
@@ -223,12 +288,30 @@ public class ReladomoContextJsonSerializer
 		if (projectionWithAssociationEnd.isPolymorphic())
 		{
 			Classifier classifier = projectionWithAssociationEnd.getProperty().getOwningClassifier();
-			if (!this.dataStore.isInstanceOf(mithraObject, classifier))
+			MithraObject declaringInstance = this.getInstanceDeclaring(mithraObject, klass, classifier);
+			if (declaringInstance != null)
 			{
-				return;
+				this.writeProjectionWithReferenceProperty(
+					jsonGenerator,
+					declaringInstance,
+					ReladomoContextJsonSerializer.getDeclaringKlass(klass, classifier),
+					projectionWithAssociationEnd
+				);
 			}
+			return;
 		}
 
+		this.writeProjectionWithReferenceProperty(jsonGenerator, mithraObject, klass, projectionWithAssociationEnd);
+	}
+
+	private void writeProjectionWithReferenceProperty(
+		@Nonnull JsonGenerator jsonGenerator,
+		@Nonnull MithraObject mithraObject,
+		@Nonnull Klass klass,
+		@Nonnull ProjectionWithReferenceProperty projectionWithAssociationEnd
+	)
+		throws IOException
+	{
 		ReferenceProperty referenceProperty = projectionWithAssociationEnd.getProperty();
 		Multiplicity multiplicity = referenceProperty.getMultiplicity();
 		String associationEndName = referenceProperty.getName();

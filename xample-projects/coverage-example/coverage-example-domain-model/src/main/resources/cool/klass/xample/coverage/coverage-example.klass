@@ -2608,6 +2608,18 @@ service AbstractPolymorphicChildResource on AbstractPolymorphicChild
             criteria    : all;
             projection  : AbstractPolymorphicChildProjection;
         }
+    /abstractPolymorphicChild/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractPolymorphicChildProjection;
+        }
 }
 
 // An association end that an interface declares and a class implements with an association.

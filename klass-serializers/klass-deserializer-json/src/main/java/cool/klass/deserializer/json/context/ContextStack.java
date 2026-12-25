@@ -84,6 +84,13 @@ public class ContextStack
 		}
 	}
 
+	public boolean runsWithoutError(@Nonnull Runnable runnable)
+	{
+		int errorCount = this.errors.size();
+		runnable.run();
+		return this.errors.size() == errorCount;
+	}
+
 	public void addError(String message)
 	{
 		String error = String.format("Error at %s. %s", this, message);

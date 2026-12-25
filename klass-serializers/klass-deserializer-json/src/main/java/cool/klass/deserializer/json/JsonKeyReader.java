@@ -121,7 +121,8 @@ public final class JsonKeyReader
 		var typeCheckingVisitor = new JsonTypeCheckingPropertyVisitor(
 			new ContextStack(typeErrors, Lists.mutable.empty()),
 			keyProperty,
-			jsonValue
+			jsonValue,
+			false
 		);
 		keyProperty.visit(typeCheckingVisitor);
 		if (typeErrors.notEmpty())

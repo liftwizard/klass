@@ -35,6 +35,8 @@ import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
+import cool.klass.deserializer.json.type.IncomingTypeResolver;
+import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -61,6 +63,11 @@ public class IncomingUpdateDataModelValidator
 	protected final Object persistentInstance;
 
 	protected final boolean isInComposite;
+
+	@Nonnull
+	private final Klass declaredClass;
+
+	private final boolean isTypeChanged;
 
 	public IncomingUpdateDataModelValidator(
 		@Nonnull DataStore dataStore,
@@ -90,8 +97,14 @@ public class IncomingUpdateDataModelValidator
 			pathHere,
 			isRoot
 		);
+		this.declaredClass = Objects.requireNonNull(klass);
 		this.operationMode = Objects.requireNonNull(operationMode);
-		this.persistentInstance = Objects.requireNonNull(persistentInstance);
+		Optional<Object> concreteInstance =
+			klass == this.klass ?
+				Optional.of(persistentInstance) :
+				Optional.ofNullable(dataStore.getSubClass(persistentInstance, klass, this.klass));
+		this.isTypeChanged = concreteInstance.isEmpty();
+		this.persistentInstance = concreteInstance.orElse(persistentInstance);
 		this.isInComposite = isInComposite;
 	}
 
@@ -107,6 +120,17 @@ public class IncomingUpdateDataModelValidator
 		@Nonnull MutableList<String> warnings
 	)
 	{
+		if (IncomingTypeResolver.isTypeNameMissing(klass, objectNode))
+		{
+			IncomingUpdateDataModelValidator.setExistingTypeName(dataStore, klass, persistentInstance, objectNode);
+			ObjectNodeTypeCheckingValidator.validate(errors, objectNode, klass);
+			RequiredPropertiesValidator.validate(errors, warnings, klass, objectNode, operationMode);
+			if (errors.notEmpty() || warnings.notEmpty())
+			{
+				return;
+			}
+		}
+
 		var validator = new IncomingUpdateDataModelValidator(
 			dataStore,
 			userKlass,
@@ -123,6 +147,48 @@ public class IncomingUpdateDataModelValidator
 			true
 		);
 		validator.validate();
+	}
+
+	@Override
+	public void validate()
+	{
+		if (!this.isTypeChanged)
+		{
+			super.validate();
+			return;
+		}
+
+		if (this.isRoot)
+		{
+			this.contextStack.runWithContext(new ContextNode(this.declaredClass), this::handleTypeChanged);
+		}
+		else
+		{
+			this.handleTypeChanged();
+		}
+	}
+
+	private static void setExistingTypeName(
+		@Nonnull DataStore dataStore,
+		@Nonnull Klass declaredClass,
+		@Nonnull Object persistentInstance,
+		@Nonnull ObjectNode objectNode
+	)
+	{
+		Klass existingClass = dataStore.getMostSpecificSubclass(persistentInstance, declaredClass);
+		objectNode.put(IncomingTypeResolver.TYPE_NAME_FIELD, existingClass.getFullyQualifiedName());
+	}
+
+	private void handleTypeChanged()
+	{
+		String error = String.format(
+			"Error at %s. Expected '%s' to be %s, the type of the existing object, but got %s. An object cannot change its type.",
+			this.getContextString(),
+			IncomingTypeResolver.TYPE_NAME_FIELD,
+			this.dataStore.getMostSpecificSubclass(this.persistentInstance, this.declaredClass).getFullyQualifiedName(),
+			this.objectNode.path(IncomingTypeResolver.TYPE_NAME_FIELD)
+		);
+		this.errors.add(error);
 	}
 
 	// region DataTypeProperties
@@ -355,7 +421,10 @@ public class IncomingUpdateDataModelValidator
 					return;
 				}
 
-				if (this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode))
+				if (
+					this.setExistingTypeNameAndTypeCheck(associationEnd, childObjectNode, childPersistentInstance) &&
+					this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode)
+				)
 				{
 					this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
 				}
@@ -365,6 +434,28 @@ public class IncomingUpdateDataModelValidator
 		{
 			this.contextStack.pop();
 		}
+	}
+
+	private boolean setExistingTypeNameAndTypeCheck(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ObjectNode childObjectNode,
+		@Nonnull Object childPersistentInstance
+	)
+	{
+		Klass declaredClass = associationEnd.getType();
+		if (!this.isInComposite || !IncomingTypeResolver.isTypeNameMissing(declaredClass, childObjectNode))
+		{
+			return true;
+		}
+
+		IncomingUpdateDataModelValidator.setExistingTypeName(
+			this.dataStore,
+			declaredClass,
+			childPersistentInstance,
+			childObjectNode
+		);
+		var validator = new ObjectNodeTypeCheckingValidator(this.contextStack, declaredClass, childObjectNode, true);
+		return this.contextStack.runsWithoutError(validator::validateIncomingData);
 	}
 
 	@Override
@@ -509,7 +600,10 @@ public class IncomingUpdateDataModelValidator
 			);
 			validator.validate();
 		}
-		else if (this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode))
+		else if (
+			this.setExistingTypeNameAndTypeCheck(associationEnd, childObjectNode, childPersistentInstance) &&
+			this.hasRequiredProperties(associationEnd, childObjectNode, this.operationMode)
+		)
 		{
 			this.handleAssociationEnd(associationEnd, childObjectNode, childPersistentInstance);
 		}

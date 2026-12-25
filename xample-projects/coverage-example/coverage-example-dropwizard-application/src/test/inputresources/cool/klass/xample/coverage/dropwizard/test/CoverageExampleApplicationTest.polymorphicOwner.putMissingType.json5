@@ -1,0 +1,15 @@
+{
+	value: "put missing type value",
+	children: [
+		{
+			key: "AbstractPolymorphicChild key 1 ☝",
+			value: "put missing type first child value",
+			firstValue: "put missing type first value",
+		},
+		{
+			key: "put second child key",
+			value: "put missing type second child value",
+			secondValue: "put missing type second value",
+		},
+	],
+}
