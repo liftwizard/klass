@@ -421,7 +421,7 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesRequired.putFirst");
 
-		this.assertResponse("propertiesRequired.putFirst", Status.OK, 4, () ->
+		this.assertResponse("propertiesRequired.putFirst", Status.OK, 5, () ->
 			this.putPropertiesById(client, "propertiesRequired", this.slurp("propertiesRequired.putFirst.json5"))
 		);
 
@@ -561,7 +561,7 @@ class CoverageExampleApplicationTest
 		);
 
 		// The stored item now has no grandchild, so an explicit null grandchild changes nothing and leaves the version alone
-		this.assertResponse("versionedOwnedSource.putNullGrandchild4", Status.OK, 11, () ->
+		this.assertResponse("versionedOwnedSource.putNullGrandchild4", Status.OK, 12, () ->
 			client
 				.target(VERSIONED_OWNED_SOURCE_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -788,7 +788,7 @@ class CoverageExampleApplicationTest
 		);
 
 		var patchMissingTypeTestName = "abstractPolymorphicChild.patchMissingType";
-		this.assertResponse(patchMissingTypeTestName, Status.OK, 5, () ->
+		this.assertResponse(patchMissingTypeTestName, Status.OK, 6, () ->
 			this.getPatchResponse(
 				patchMissingTypeTestName,
 				"abstractPolymorphicChild/AbstractPolymorphicChild key 1 ☝"
