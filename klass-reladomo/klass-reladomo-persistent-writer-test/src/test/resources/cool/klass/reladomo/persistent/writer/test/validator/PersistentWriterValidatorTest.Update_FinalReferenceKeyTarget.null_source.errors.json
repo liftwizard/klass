@@ -1,1 +1,3 @@
-[]
+[
+	"Error at FinalReferenceKeyTarget.source. Expected no change to final association end 'FinalReferenceKeyTarget.source: FinalReferenceKeySource[0..1]' but value was null."
+]
