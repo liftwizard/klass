@@ -634,6 +634,24 @@ projection SharedNaturalForeignKeyTwoSelfProjection on SharedNaturalForeignKeyTw
     },
 }
 
+projection SharedKeyForeignKeyParentProjection on SharedKeyForeignKeyParent
+{
+    groupKey: "SharedKeyForeignKeyParent groupKey",
+    name: "SharedKeyForeignKeyParent name",
+    value: "SharedKeyForeignKeyParent value",
+    firstChildren: {
+        name: "SharedKeyForeignKeyChild name",
+    },
+    secondChildren: {
+        name: "SharedKeyForeignKeyChild name",
+    },
+}
+
+projection SharedKeyForeignKeyChildProjection on SharedKeyForeignKeyChild
+{
+    name: "SharedKeyForeignKeyChild name",
+}
+
 projection ClassOwningClassWithDerivedPropertyProjection on ClassOwningClassWithDerivedProperty
 {
     key: "ClassOwningClassWithDerivedProperty key",

@@ -133,7 +133,8 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.SharedKeySourceDetail.csv",
 		"test-data/cool.klass.xample.coverage.SharedKeySourceMoreDetail.csv",
 		"test-data/cool.klass.xample.coverage.SharedNaturalForeignKeyTarget.csv",
-		"test-data/cool.klass.xample.coverage.SharedNaturalForeignKeySameClassSource.csv"
+		"test-data/cool.klass.xample.coverage.SharedNaturalForeignKeySameClassSource.csv",
+		"test-data/cool.klass.xample.coverage.SharedKeyForeignKeyParent.csv"
 	);
 
 	private final ReladomoDataStore reladomoDataStore = PersistentWriterValidatorTest.getReladomoDataStore();
@@ -791,6 +792,12 @@ class PersistentWriterValidatorTest
 			"Update_SharedNaturalForeignKeySameClassSource",
 			0
 		);
+
+		this.validate(
+			this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+			"validate_with_parents",
+			2
+		);
 	}
 
 	@Test
@@ -1054,6 +1061,17 @@ class PersistentWriterValidatorTest
 			.isInstanceOf(MithraBusinessException.class)
 			.hasRootCauseInstanceOf(AssertionError.class)
 			.hasRootCauseMessage("REPLACE");
+
+		// TODO: Read the key 'groupKey' from the references 'firstParent' and 'secondParent', which share it
+		assertThatThrownBy(() ->
+			this.create(
+				this.ownedCreateCase("Create_SharedKeyForeignKeyChild", "SharedKeyForeignKeyChild"),
+				"create_with_parents",
+				"SharedKeyForeignKeyChildWriterProjection"
+			)
+		)
+			.isInstanceOf(NullPointerException.class)
+			.hasMessage("Expected non-null key for property: groupKey: String key final");
 	}
 
 	@Nonnull

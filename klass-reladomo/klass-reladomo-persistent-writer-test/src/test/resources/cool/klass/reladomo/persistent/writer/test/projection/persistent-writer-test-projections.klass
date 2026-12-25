@@ -87,3 +87,17 @@ projection SharedKeySourceMoreDetailWriterProjection on SharedKeySourceMoreDetai
         },
     },
 }
+
+projection SharedKeyForeignKeyChildWriterProjection on SharedKeyForeignKeyChild
+{
+    groupKey    : "SharedKeyForeignKeyChild groupKey",
+    name        : "SharedKeyForeignKeyChild name",
+    firstParent :
+    {
+        name: "SharedKeyForeignKeyParent name",
+    },
+    secondParent:
+    {
+        name: "SharedKeyForeignKeyParent name",
+    },
+}
