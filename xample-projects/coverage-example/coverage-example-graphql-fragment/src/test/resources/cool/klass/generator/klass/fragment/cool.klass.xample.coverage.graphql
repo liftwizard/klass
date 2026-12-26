@@ -1117,6 +1117,29 @@ fragment TypeNameOnlySecondSubclassFragment on TypeNameOnlySecondSubclass
 	value
 }
 
+fragment AbstractInheritedTemporalFragment on AbstractInheritedTemporal
+{
+	__typename
+	_klassTypeName
+	key
+	systemFrom
+	systemTo
+	value
+	... on InheritedTemporalSubclass
+	{
+		subclassValue
+	}
+}
+
+fragment InheritedTemporalSubclassFragment on InheritedTemporalSubclass
+{
+	key
+	systemFrom
+	systemTo
+	value
+	subclassValue
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
