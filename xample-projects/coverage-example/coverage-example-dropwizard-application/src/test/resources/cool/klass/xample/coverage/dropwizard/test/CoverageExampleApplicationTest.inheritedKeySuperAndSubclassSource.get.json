@@ -1,0 +1,30 @@
+[
+	{
+		"key": "InheritedKeySuperAndSubclassSource key 1 ☝",
+		"targetKey": "AbstractInheritedProperties key 3 ☝",
+		"superclass":
+		{
+			"key": "AbstractInheritedProperties key 3 ☝",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝"
+		},
+		"secondSubclass":
+		{
+			"key": "AbstractInheritedProperties key 3 ☝",
+			"secondRequiredString": "InheritedPropertiesSecondSubclass secondRequiredString 1 ☝"
+		}
+	},
+	{
+		"key": "InheritedKeySuperAndSubclassSource key 2 ✌",
+		"targetKey": "AbstractInheritedProperties key 4 ✌",
+		"superclass":
+		{
+			"key": "AbstractInheritedProperties key 4 ✌",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌"
+		},
+		"secondSubclass":
+		{
+			"key": "AbstractInheritedProperties key 4 ✌",
+			"secondRequiredString": "InheritedPropertiesSecondSubclass secondRequiredString 2 ✌"
+		}
+	}
+]

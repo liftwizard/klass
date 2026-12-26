@@ -180,7 +180,7 @@ public class ReladomoConcreteClassGenerator
 		String javaReturnType = primitiveType.getPrimitiveJavaClass().getSimpleName();
 		String prefix = primitiveType == PrimitiveType.BOOLEAN ? "is" : "get";
 
-		var visitor = new RequiredDataTypePropertyVisitor();
+		var visitor = new RequiredDataTypePropertyVisitor(this.domainModel.getClasses());
 		derivedProperty.visit(visitor);
 		Object value = visitor.getResult();
 

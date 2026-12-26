@@ -21,15 +21,17 @@ import javax.annotation.Nonnull;
 import cool.klass.data.store.DataStore;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class KlassRequiredDataGenerator
 	extends AbstractKlassDataGenerator
 {
-	private final RequiredDataTypePropertyVisitor visitor = new RequiredDataTypePropertyVisitor();
+	private final RequiredDataTypePropertyVisitor visitor;
 
-	public KlassRequiredDataGenerator(@Nonnull DataStore dataStore)
+	public KlassRequiredDataGenerator(@Nonnull DataStore dataStore, @Nonnull ImmutableList<Klass> classes)
 	{
 		super(dataStore);
+		this.visitor = new RequiredDataTypePropertyVisitor(classes);
 	}
 
 	@Override

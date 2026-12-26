@@ -151,6 +151,8 @@ class CoverageExampleApplicationTest
 			2
 		);
 		this.assertUrlReturns("sharedNaturalForeignKeyTwoSelf.get", "sharedNaturalForeignKeyTwoSelf", 1);
+		this.assertUrlReturns("inheritedKeySubclassSource.get", "inheritedKeySubclassSource", 3);
+		this.assertUrlReturns("inheritedKeySuperAndSubclassSource.get", "inheritedKeySuperAndSubclassSource", 3);
 		this.assertUrlReturns("ownedNaturalOneToOneSource.get", "ownedNaturalOneToOneSource", 2);
 		this.assertUrlReturns("ownedNaturalSelfOneToManyNode.get", "ownedNaturalSelfOneToManyNode", 1);
 		this.assertUrlReturns("ownedSyntheticOneToManySource.get", "ownedSyntheticOneToManySource", 2);
