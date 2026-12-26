@@ -17,6 +17,7 @@
 package cool.klass.generator.service;
 
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -27,8 +28,11 @@ import cool.klass.model.meta.domain.api.criteria.EdgePointCriteria;
 import cool.klass.model.meta.domain.api.criteria.OperatorCriteria;
 import cool.klass.model.meta.domain.api.criteria.OrCriteria;
 import cool.klass.model.meta.domain.api.operator.Operator;
+import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.domain.api.value.ExpressionValue;
 import cool.klass.model.meta.domain.api.value.MemberReferencePath;
+import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
+import cool.klass.model.meta.domain.api.value.literal.BooleanLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.NullLiteral;
 
 public class OperationCriteriaVisitor
@@ -69,6 +73,48 @@ public class OperationCriteriaVisitor
 
 	@Override
 	public void visitOperator(@Nonnull OperatorCriteria operatorCriteria)
+	{
+		this.getExistenceOperationSourceCode(operatorCriteria).ifPresentOrElse(this.stringBuilder::append, () ->
+			this.visitComparison(operatorCriteria)
+		);
+	}
+
+	// TODO: Support comparing an exists or notExists aggregate property with a parameter
+	private Optional<String> getExistenceOperationSourceCode(@Nonnull OperatorCriteria operatorCriteria)
+	{
+		if (
+			!(operatorCriteria.getSourceValue() instanceof ThisMemberReferencePath thisMemberReferencePath) ||
+			!(operatorCriteria.getTargetValue() instanceof BooleanLiteralValue booleanLiteralValue)
+		)
+		{
+			return Optional.empty();
+		}
+
+		boolean comparesWithTrue =
+			booleanLiteralValue.getValue() == operatorCriteria.getOperator().getOperatorText().equals("==");
+		return thisMemberReferencePath
+			.getProperty()
+			.getAggregation()
+			.filter(
+				(aggregation) ->
+					aggregation.getFunction() == AggregateFunction.EXISTS ||
+					aggregation.getFunction() == AggregateFunction.NOT_EXISTS
+			)
+			.map(
+				(aggregation) ->
+					this.finderName +
+					thisMemberReferencePath
+						.getAssociationEnds()
+						.newWith(aggregation.getAssociationEnd())
+						.collect((associationEnd) -> "." + associationEnd.getName() + "()")
+						.makeString("") +
+					((aggregation.getFunction() == AggregateFunction.EXISTS) == comparesWithTrue ?
+						".exists()" :
+						".notExists()")
+			);
+	}
+
+	private void visitComparison(@Nonnull OperatorCriteria operatorCriteria)
 	{
 		ExpressionValue sourceValue = operatorCriteria.getSourceValue();
 		Operator operator = operatorCriteria.getOperator();

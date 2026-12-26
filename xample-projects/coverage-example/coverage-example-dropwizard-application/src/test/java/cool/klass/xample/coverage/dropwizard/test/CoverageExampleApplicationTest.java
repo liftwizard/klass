@@ -764,6 +764,12 @@ class CoverageExampleApplicationTest
 		);
 
 		this.assertUrlReturns("aggregatePropertiesSource.get", "aggregatePropertiesSource", 1);
+		this.assertUrlReturns("aggregatePropertiesSource.getWithTargets", "aggregatePropertiesSource/withTargets", 1);
+		this.assertUrlReturns(
+			"aggregatePropertiesSource.getWithoutTargets",
+			"aggregatePropertiesSource/withoutTargets",
+			1
+		);
 		this.assertUrlReturns(
 			"aggregatePropertiesSource.getVersions",
 			"aggregatePropertiesSource/AggregatePropertiesSource key 1 ☝/versions",
