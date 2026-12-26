@@ -231,6 +231,13 @@ service PropertiesOptionalResource on PropertiesOptional
                     || this.optionalFloat in (1.5, 2.5);
             projection  : PropertiesOptionalProjection;
         }
+    /propertiesOptional/escapedLiterals
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.optionalString == "quote \" backslash \\ unicode \u261D";
+            projection  : PropertiesOptionalProjection;
+        }
     /propertiesOptional
         POST
         {
@@ -1969,13 +1976,16 @@ class InFilteredTarget
 }
 
 // The relationship joins on the foreign key and filters with ||, so the source only has the targets that match the filter.
+// TODO: A \uXXXX escape in a relationship literal stops the build, because Reladomo's relationship grammar rejects it.
 association FilteredSourceHasOrFilteredTargets
 {
     source: FilteredSource[0..1];
     orFilteredTargets: OrFilteredTarget[0..*];
 
     relationship this.key == OrFilteredTarget.sourceKey
-            && (OrFilteredTarget.status == "active" || OrFilteredTarget.status == null)
+            && (OrFilteredTarget.status == "active"
+                || OrFilteredTarget.status == "quote \" backslash \\"
+                || OrFilteredTarget.status == null)
 }
 
 association FilteredSourceHasAllOrFilteredTargets
