@@ -260,7 +260,13 @@ public abstract class AntlrProperty
 			this,
 			singular ? "is" : "are"
 		);
-		compilerAnnotationHolder.add("ERR_MOD_INF", message, redundantModifiers, impliedBy, AnnotationSeverity.WARNING);
+		compilerAnnotationHolder.add(
+			"ERR_MOD_INF",
+			message,
+			redundantModifiers,
+			Lists.immutable.<IAntlrElement>withAll(impliedBy).newWithAll(this.getOwnerReferences()),
+			AnnotationSeverity.WARNING
+		);
 	}
 
 	private static String joinWithAnd(@Nonnull ImmutableList<String> words)

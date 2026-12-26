@@ -266,7 +266,9 @@ public class AntlrAssociation
 				"ERR_OWN_ONE",
 				message,
 				Lists.immutable.with(ownedModifier, this.getSourceEnd().getMultiplicity()),
-				Lists.immutable.with(this.getTargetEnd().getMultiplicity())
+				Lists.immutable
+					.<IAntlrElement>with(this.getTargetEnd().getMultiplicity())
+					.newWithAll(this.getTargetEnd().getOwnerReferences())
 			);
 		}
 		else if (this.getSourceEnd().isToOne() && this.getTargetEnd().isToMany() && this.getSourceEnd().isOwned())
@@ -280,7 +282,9 @@ public class AntlrAssociation
 				"ERR_OWN_ONE",
 				message,
 				Lists.immutable.with(ownedModifier, this.getTargetEnd().getMultiplicity()),
-				Lists.immutable.with(this.getSourceEnd().getMultiplicity())
+				Lists.immutable
+					.<IAntlrElement>with(this.getSourceEnd().getMultiplicity())
+					.newWithAll(this.getSourceEnd().getOwnerReferences())
 			);
 		}
 		else if (
