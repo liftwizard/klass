@@ -93,3 +93,116 @@ class ReusedDigest
     content         : String objectStorage(this.digest, "sha256");
     duplicateContent: String objectStorage(this.digest, "sha256");
 }
+
+class ToOneHopTarget
+{
+    id    : Long id;
+    digest: String minLength(64) maxLength(64);
+}
+
+class ToOneHopDigest
+{
+    id              : Long id;
+    toOneHopTargetId: Long private;
+    content         : String objectStorage(this.toOneHopTarget.digest, "sha256");
+}
+
+association ToOneHopDigestHasTarget
+{
+    toOneHopDigests: ToOneHopDigest[0..*];
+    toOneHopTarget : ToOneHopTarget[1..1];
+}
+
+class ToManyHopDigest
+{
+    id     : Long id;
+    content: String objectStorage(this.toManyHopTargets.digest, "sha256");
+}
+
+class ToManyHopTarget
+{
+    id               : Long id;
+    toManyHopDigestId: Long private;
+    digest           : String minLength(64) maxLength(64);
+}
+
+association ToManyHopDigestHasTargets
+{
+    toManyHopDigest : ToManyHopDigest[1..1];
+    toManyHopTargets: ToManyHopTarget[0..*];
+}
+
+class NonStringDigest
+{
+    id     : Long id;
+    digest : Long;
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class DerivedDigest
+{
+    id     : Long id;
+    digest : String derived minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class AggregateDigest
+{
+    id     : Long id;
+    digest : String? { min(this.parts.name) }
+    content: String? objectStorage(this.digest, "sha256");
+}
+
+class Part
+{
+    id               : Long id;
+    aggregateDigestId: Long private;
+    name             : String;
+}
+
+association AggregateDigestHasParts
+{
+    aggregateDigest: AggregateDigest[1..1];
+    parts          : Part[0..*];
+}
+
+user AuditUser
+{
+    userId: String key userId minLength(64) maxLength(64);
+}
+
+// The audited macro declares createdById in another compilation unit
+class AuditedDigest
+    audited
+{
+    id     : Long id;
+    content: String objectStorage(this.createdById, "sha256");
+}
+
+class ShortDigest
+{
+    id     : Long id;
+    digest : String minLength(40) maxLength(40);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class NoLengthDigest
+{
+    id     : Long id;
+    digest : String;
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class MinLengthOnlyDigest
+{
+    id     : Long id;
+    digest : String minLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class MaxLengthOnlyDigest
+{
+    id     : Long id;
+    digest : String maxLength(40);
+    content: String objectStorage(this.digest, "sha256");
+}
