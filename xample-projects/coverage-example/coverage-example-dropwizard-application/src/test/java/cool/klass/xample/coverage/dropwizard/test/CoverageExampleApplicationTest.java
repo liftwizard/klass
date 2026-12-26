@@ -65,6 +65,9 @@ class CoverageExampleApplicationTest
 	private static final String SUPERCLASS_ASSOCIATION_SOURCE_URL =
 		"http://localhost:{port}/api/superclassAssociationSource/AbstractSuperclassAssociationSource key 1 ☝";
 
+	private static final String INHERITED_TEMPORAL_SUBCLASS_URL =
+		"http://localhost:{port}/api/inheritedTemporalSubclass/AbstractInheritedTemporal key 1 ☝";
+
 	private static final String SAMPLE_DATA_PACKAGE = "cool.klass.xample.coverage.";
 
 	@RegisterExtension
@@ -99,6 +102,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("everyTypeKeyProperty.get", "everyTypeKeyProperty", 3);
 		this.assertUrlReturns("inheritedPropertiesFirstSubclass.get", "inheritedPropertiesFirstSubclass", 2);
 		this.assertUrlReturns("abstractInheritedProperties.get", "abstractInheritedProperties", 3);
+		this.assertUrlReturns("inheritedTemporalSubclass.get", "inheritedTemporalSubclass");
 		this.assertUrlReturns("superclassAssociationSource.get", "superclassAssociationSource", 3);
 		this.assertUrlReturns("polymorphicOwner.get", "polymorphicOwner", 4);
 		this.assertUrlReturns("subclassChildGrandOwner.get", "subclassChildGrandOwner", 7);
@@ -203,6 +207,7 @@ class CoverageExampleApplicationTest
 		);
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.inheritedPropertiesSecondSubclassSuperclassProjection();
+		this.inheritedTemporalSubclassWrites();
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
 		this.subclassChildOwnerWrites();
@@ -738,6 +743,37 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.post(Entity.json(this.slurp(testName + ".json5")))
 		);
+	}
+
+	private void inheritedTemporalSubclassWrites()
+	{
+		var postTestName = "inheritedTemporalSubclass.post";
+		Client client = this.getClient(postTestName);
+		Response postResponse = client
+			.target("http://localhost:{port}/api/inheritedTemporalSubclass")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.post(Entity.json(this.slurp(postTestName + ".json5")));
+		this.assertResponse(postTestName, Status.CREATED, postResponse);
+
+		Response putResponse = client
+			.target(INHERITED_TEMPORAL_SUBCLASS_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.put(Entity.json(this.slurp("inheritedTemporalSubclass.put.json5")));
+		this.assertEmptyResponse(Status.NO_CONTENT, putResponse);
+		this.assertUrlReturns("inheritedTemporalSubclass.getAfterPut", "inheritedTemporalSubclass");
+
+		Response deleteResponse = client
+			.target(INHERITED_TEMPORAL_SUBCLASS_URL)
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test-user")
+			.delete();
+		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
+		this.assertUrlReturns("inheritedTemporalSubclass.getAfterDelete", "inheritedTemporalSubclass");
 	}
 
 	private void superclassAssociationSourceWrites()
