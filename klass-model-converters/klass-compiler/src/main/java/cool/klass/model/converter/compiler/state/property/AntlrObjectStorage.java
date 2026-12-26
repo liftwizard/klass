@@ -125,6 +125,8 @@ public class AntlrObjectStorage
 		this.reportNonStringDigest(compilerAnnotationHolder, digest);
 		this.reportComputedDigest(compilerAnnotationHolder, digest);
 		this.reportInvalidDigestLength(compilerAnnotationHolder, digest);
+		this.reportOptionalityMismatch(compilerAnnotationHolder, digest);
+		this.reportNonFinalContent(compilerAnnotationHolder, digest);
 	}
 
 	// TODO: Allow a digest reached through to-one association ends. It isn't allowed yet because computing the digest on save assumes it sits beside the content in one object.
@@ -317,6 +319,81 @@ public class AntlrObjectStorage
 			Lists.mutable.<IAntlrElement>with(this.keyword).withAll(lengthValidations),
 			Lists.immutable.with(reference, digest),
 			AnnotationSeverity.ERROR
+		);
+	}
+
+	private void reportOptionalityMismatch(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> digest
+	)
+	{
+		if (digest.isOptional() == this.owningProperty.isOptional())
+		{
+			return;
+		}
+
+		if (digest.isKey())
+		{
+			String message = String.format(
+				"Expected 'objectStorage' property '%s' to be required, because its digest '%s' is a key.",
+				this.owningProperty,
+				digest
+			);
+			compilerAnnotationHolder.add(
+				"ERR_OBS_OPT",
+				message,
+				Lists.immutable.with(this.owningProperty.getOptionalMarker()),
+				Lists.mutable
+					.<IAntlrElement>with(this.digestPath.getDataTypePropertyReference(), digest)
+					.withAll(digest.getModifiersByName("key"))
+			);
+			return;
+		}
+
+		String message = String.format(
+			"Expected 'objectStorage' property '%s' and its digest '%s' to be both optional or both required.",
+			this.owningProperty,
+			digest
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_OPT",
+			message,
+			Lists.immutable.with(
+				AntlrObjectStorage.getOptionalityElement(this.owningProperty),
+				AntlrObjectStorage.getOptionalityElement(digest)
+			),
+			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest)
+		);
+	}
+
+	@Nonnull
+	private static IAntlrElement getOptionalityElement(@Nonnull AntlrDataTypeProperty<?> property)
+	{
+		return property.isOptional() ? property.getOptionalMarker() : property.getDataTypeReference();
+	}
+
+	private void reportNonFinalContent(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> digest
+	)
+	{
+		if (!digest.isKey() || this.owningProperty.isFinal())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected 'objectStorage' property '%s' to be final, because its digest '%s' is a key.",
+			this.owningProperty,
+			digest
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_FIN",
+			message,
+			Lists.immutable.with(this.owningProperty),
+			Lists.mutable
+				.<IAntlrElement>with(this.digestPath.getDataTypePropertyReference(), digest)
+				.withAll(digest.getModifiersByName("key"))
 		);
 	}
 

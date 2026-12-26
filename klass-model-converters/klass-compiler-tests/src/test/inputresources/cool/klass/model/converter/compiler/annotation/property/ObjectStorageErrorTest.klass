@@ -206,3 +206,22 @@ class MaxLengthOnlyDigest
     digest : String maxLength(40);
     content: String objectStorage(this.digest, "sha256");
 }
+
+class OptionalDigestRequiredContent
+{
+    id     : Long id;
+    digest : String? minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class RequiredDigestOptionalContent
+{
+    digest : String key minLength(64) maxLength(64);
+    content: String? objectStorage(this.digest, "sha256") final;
+}
+
+class KeyDigestNonFinalContent
+{
+    digest : String key minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
