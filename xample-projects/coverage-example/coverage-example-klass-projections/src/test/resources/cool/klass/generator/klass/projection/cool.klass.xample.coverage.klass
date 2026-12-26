@@ -917,6 +917,48 @@ projection TypeNameOnlySecondSubclassProjection on TypeNameOnlySecondSubclass
     value: "AbstractTypeNameOnly value",
 }
 
+projection OperatorFilteredSourceProjection on OperatorFilteredSource
+{
+    key: "OperatorFilteredSource key",
+    value: "OperatorFilteredSource value",
+    notEqualFilteredTargets: {
+        key: "NotEqualFilteredTarget key",
+    },
+    allNotEqualFilteredTargets: {
+        key: "NotEqualFilteredTarget key",
+    },
+    rangeFilteredTargets: {
+        key: "RangeFilteredTarget key",
+    },
+    allRangeFilteredTargets: {
+        key: "RangeFilteredTarget key",
+    },
+    notNullFilteredTargets: {
+        key: "NotNullFilteredTarget key",
+    },
+    allNotNullFilteredTargets: {
+        key: "NotNullFilteredTarget key",
+    },
+}
+
+projection NotEqualFilteredTargetProjection on NotEqualFilteredTarget
+{
+    key: "NotEqualFilteredTarget key",
+    rank: "NotEqualFilteredTarget rank",
+}
+
+projection RangeFilteredTargetProjection on RangeFilteredTarget
+{
+    key: "RangeFilteredTarget key",
+    rank: "RangeFilteredTarget rank",
+}
+
+projection NotNullFilteredTargetProjection on NotNullFilteredTarget
+{
+    key: "NotNullFilteredTarget key",
+    optionalRank: "NotNullFilteredTarget optionalRank",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
