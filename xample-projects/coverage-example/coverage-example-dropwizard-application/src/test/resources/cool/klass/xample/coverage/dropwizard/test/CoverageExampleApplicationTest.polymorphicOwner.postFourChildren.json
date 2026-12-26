@@ -1,0 +1,39 @@
+{
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.PolymorphicOwnerProjection",
+		"transactionTimestamp": "2001-11-08T23:59:59Z"
+	},
+	"_data":
+	{
+		"key": "four children key",
+		"value": "posted four children value",
+		"children": [
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+				"key": "four children first key 1",
+				"value": "posted four children first value 1",
+				"firstValue": "posted first value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+				"key": "four children first key 2",
+				"value": "posted four children first value 2",
+				"firstValue": "posted first value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+				"key": "four children second key 1",
+				"value": "posted four children second value 1",
+				"secondValue": "posted second value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+				"key": "four children second key 2",
+				"value": "posted four children second value 2",
+				"secondValue": "posted second value"
+			}
+		]
+	}
+}

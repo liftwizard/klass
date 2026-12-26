@@ -1,0 +1,68 @@
+[
+	{
+		"key": "PolymorphicOwner key 1 ☝",
+		"value": "put missing type value",
+		"children": [
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+				"key": "AbstractPolymorphicChild key 1 ☝",
+				"value": "put missing type root value",
+				"firstValue": "patched missing type first value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+				"key": "put second child key",
+				"value": "put missing type second child value",
+				"secondValue": "put missing type second value"
+			}
+		]
+	},
+	{
+		"key": "four children key",
+		"value": "put four children value",
+		"children": [
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+				"key": "four children first key 1",
+				"value": "put four children first value 1",
+				"firstValue": "put first value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+				"key": "four children first key 2",
+				"value": "put four children first value 2",
+				"firstValue": "put first value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+				"key": "four children second key 1",
+				"value": "put four children second value 1",
+				"secondValue": "put second value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+				"key": "four children second key 2",
+				"value": "put four children second value 2",
+				"secondValue": "put second value"
+			}
+		]
+	},
+	{
+		"key": "posted key",
+		"value": "put two children value",
+		"children": [
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+				"key": "posted first child key",
+				"value": "put posted first child value",
+				"firstValue": "put first value"
+			},
+			{
+				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+				"key": "posted second child key",
+				"value": "put posted second child value",
+				"secondValue": "put second value"
+			}
+		]
+	}
+]
