@@ -248,6 +248,11 @@ key                               , secondValue
 "AbstractPolymorphicChild key 3 ☝", "PolymorphicSecondChild secondValue 1 ☝"
 "AbstractPolymorphicChild key 4 ✌", "PolymorphicSecondChild secondValue 2 ✌"
 
+class cool.klass.xample.coverage.PrivatePropertyOwner
+key                           , privateValue                           , requiredPrivateValue                           , value
+"PrivatePropertyOwner key 1 ☝", "PrivatePropertyOwner privateValue 1 ☝", "PrivatePropertyOwner requiredPrivateValue 1 ☝", "PrivatePropertyOwner value 1 ☝"
+"PrivatePropertyOwner key 2 ✌", null                                   , "PrivatePropertyOwner requiredPrivateValue 2 ✌", "PrivatePropertyOwner value 2 ✌"
+
 class cool.klass.xample.coverage.PrivateReferenceSource
 key                             , targetKey                       , value
 "PrivateReferenceSource key 1 ☝", "PrivateReferenceTarget key 1 ☝", "PrivateReferenceSource value 1 ☝"

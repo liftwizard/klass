@@ -526,6 +526,24 @@ service CompositeKeyReferenceSourceResource on CompositeKeyReferenceSource
         }
 }
 
+service PrivatePropertyOwnerResource on PrivatePropertyOwner
+{
+    /privatePropertyOwner/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : PrivatePropertyOwnerProjection;
+        }
+    /privatePropertyOwner
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : PrivatePropertyOwnerProjection;
+        }
+}
+
 service FinalReferenceKeyCategoryResource on FinalReferenceKeyCategory
 {
     /finalReferenceKeyCategory/{key: String[1..1]}
