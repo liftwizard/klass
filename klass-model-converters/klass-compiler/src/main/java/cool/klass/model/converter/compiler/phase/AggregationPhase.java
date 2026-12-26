@@ -26,6 +26,8 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.property.AntlrAggregation;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.grammar.KlassParser.AggregationContext;
 
@@ -49,15 +51,21 @@ public class AggregationPhase
 			this.compilerState.getCompilerWalk().getClassifier() instanceof AntlrClass owningClass ?
 				owningClass.getAssociationEndByName(associationEndName) :
 				AntlrAssociationEnd.NOT_FOUND;
-		Optional<AntlrDataTypeProperty<?>> aggregatedProperty = Optional.ofNullable(
+		Optional<AntlrDataTypePropertyReference> aggregatedPropertyReference = Optional.ofNullable(
 			ctx.dataTypePropertyReference()
-		).map((reference) -> associationEnd.getType().getDataTypePropertyByName(reference.getText()));
+		).map((reference) ->
+			new AntlrDataTypePropertyReference(
+				reference,
+				dataTypeProperty,
+				associationEnd.getType().getDataTypePropertyByName(reference.getText())
+			)
+		);
 		var aggregation = new AntlrAggregation(
 			ctx,
 			dataTypeProperty,
 			AggregateFunction.byPrettyName(ctx.aggregateFunction().getText()),
-			associationEnd,
-			aggregatedProperty
+			new AntlrAssociationEndReference(ctx.associationEndReference(), dataTypeProperty, associationEnd),
+			aggregatedPropertyReference
 		);
 		dataTypeProperty.enterAggregation(aggregation);
 	}

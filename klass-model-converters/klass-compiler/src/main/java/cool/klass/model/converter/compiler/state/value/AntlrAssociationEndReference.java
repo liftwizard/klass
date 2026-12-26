@@ -30,19 +30,19 @@ public class AntlrAssociationEndReference
 	extends AntlrElement
 {
 	@Nonnull
-	private final AntlrMemberReferencePath memberReferencePath;
+	private final IAntlrElement surroundingElement;
 
 	@Nonnull
 	private final AntlrAssociationEnd associationEnd;
 
 	public AntlrAssociationEndReference(
 		@Nonnull AssociationEndReferenceContext associationEndReferenceContext,
-		@Nonnull AntlrMemberReferencePath memberReferencePath,
+		@Nonnull IAntlrElement surroundingElement,
 		@Nonnull AntlrAssociationEnd associationEnd
 	)
 	{
 		super(associationEndReferenceContext);
-		this.memberReferencePath = Objects.requireNonNull(memberReferencePath);
+		this.surroundingElement = Objects.requireNonNull(surroundingElement);
 		this.associationEnd = Objects.requireNonNull(associationEnd);
 	}
 
@@ -56,6 +56,6 @@ public class AntlrAssociationEndReference
 	@Override
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
-		return Optional.of(this.memberReferencePath);
+		return Optional.of(this.surroundingElement);
 	}
 }

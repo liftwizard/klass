@@ -8,7 +8,7 @@ At (InvalidAggregationErrorTest.klass:168:44)
 [39m  9║     [35mimplements [39mPlayerCountedOK
 [39m 10║ [36m{
 [39m 13║     [39mnumberOfPlayers[36m: [35mLong [36m{ [35mcount[36m([32mthis[36m.[39mplayers[36m) [36m}
-[39m   ║ [31m                          ^^^^^^^^^^^^^^^^^^^^^^^
+[39m   ║ [31m    [38;5;8m---------------[31m       ^^^^^^^^^^^^^^^^^^^^^^^
 [39m 14║ [36m}
 [39m165║ [35mclass [39mLeague
 [39m166║ [36m{

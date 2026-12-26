@@ -99,6 +99,13 @@ public abstract class AntlrMemberReferencePath
 
 	@Nonnull
 	@Override
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.with(this.getDataTypeProperty());
+	}
+
+	@Nonnull
+	@Override
 	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
 	{
 		return Lists.immutable.with(this.getDataTypeProperty().getDataTypeReference());

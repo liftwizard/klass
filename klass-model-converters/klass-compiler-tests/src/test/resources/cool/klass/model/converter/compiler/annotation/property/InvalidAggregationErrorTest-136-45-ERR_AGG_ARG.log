@@ -12,7 +12,7 @@ At (InvalidAggregationErrorTest.klass:136:46)
 [39m147║ [35mclass [39mScore
 [39m148║ [36m{
 [39m153║     [39mcounted[36m: [35mBoolean[36m;
-[39m   ║ [31m             ^^^^^^^
+[39m   ║ [31m    [38;5;8m-------[31m  ^^^^^^^
 [39m157║ [36m}
 [m
 [36mLocation:  [mInvalidAggregationErrorTest.klass:136:46[m

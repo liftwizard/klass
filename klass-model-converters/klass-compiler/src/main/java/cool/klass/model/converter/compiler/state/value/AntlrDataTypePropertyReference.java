@@ -30,19 +30,19 @@ public class AntlrDataTypePropertyReference
 	extends AntlrElement
 {
 	@Nonnull
-	private final AntlrMemberReferencePath memberReferencePath;
+	private final IAntlrElement surroundingElement;
 
 	@Nonnull
 	private final AntlrDataTypeProperty<?> dataTypeProperty;
 
 	public AntlrDataTypePropertyReference(
 		@Nonnull DataTypePropertyReferenceContext dataTypePropertyReferenceContext,
-		@Nonnull AntlrMemberReferencePath memberReferencePath,
+		@Nonnull IAntlrElement surroundingElement,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty
 	)
 	{
 		super(dataTypePropertyReferenceContext);
-		this.memberReferencePath = Objects.requireNonNull(memberReferencePath);
+		this.surroundingElement = Objects.requireNonNull(surroundingElement);
 		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
 	}
 
@@ -56,6 +56,6 @@ public class AntlrDataTypePropertyReference
 	@Override
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
-		return Optional.of(this.memberReferencePath);
+		return Optional.of(this.surroundingElement);
 	}
 }

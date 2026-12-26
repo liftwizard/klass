@@ -141,7 +141,7 @@ public class AntlrOrderByMemberReferencePath
 			Lists.immutable
 				.<IAntlrElement>withAll(toManyReferences)
 				.newWithAll(toManyEnds.collect(AntlrAssociationEnd::getMultiplicity)),
-			toManyEnds.flatCollect(AntlrAssociationEnd::getOwnerReferences)
+			toManyEnds.flatCollect(AntlrAssociationEnd::getQualifiedNameElements)
 		);
 	}
 

@@ -836,19 +836,22 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				this,
 				oppositeForeignKey
 			);
-			AntlrAssociation association = associationEnd.getOwningAssociation();
+			ImmutableList<AntlrDataTypeProperty<?>> keys = Lists.immutable.with(
+				associationEnd.getForeignKeys().get(this),
+				oppositeEnd.getForeignKeys().get(oppositeForeignKey)
+			);
 			compilerAnnotationHolder.add(
 				"ERR_ASO_KEY",
 				message,
-				association,
-				Lists.immutable
-					.<IAntlrElement>with(association.getRelationship())
-					.newWithAll(association.getSurroundingElements())
-					.distinct(),
 				Lists.immutable
 					.withAll(associationEnd.getForeignKeyReferences(this))
-					.newWithAll(oppositeEnd.getForeignKeyReferences(oppositeForeignKey))
-					.collect(AntlrElement::getElementContext)
+					.newWithAll(oppositeEnd.getForeignKeyReferences(oppositeForeignKey)),
+				Lists.immutable
+					.<IAntlrElement>with(this, oppositeForeignKey)
+					.newWithAll(keys)
+					.newWithAll(keys.flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey))
+					.newWithAll(associationEnd.getKeyReferences(this))
+					.newWithAll(oppositeEnd.getKeyReferences(oppositeForeignKey))
 			);
 		}
 	}
