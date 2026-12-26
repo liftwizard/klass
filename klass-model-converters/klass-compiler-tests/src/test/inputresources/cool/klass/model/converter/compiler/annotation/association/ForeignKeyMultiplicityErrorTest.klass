@@ -171,3 +171,63 @@ association RequiredFilteredSourceHasTarget
 
     relationship this.targetId == DummyFilteredTarget.id
 }
+
+class DummyOnlyFilteredSource
+{
+    id: Long key;
+    targetId: Long private;
+}
+
+association OnlyFilteredSourceHasActiveTarget
+{
+    onlyFilteredSources: DummyOnlyFilteredSource[0..*];
+    activeTarget: DummyFilteredTarget[0..1];
+
+    relationship this.targetId == DummyFilteredTarget.id && DummyFilteredTarget.status == "active"
+}
+
+class DummyTwiceFilteredSource
+{
+    id: Long key;
+    targetId: Long private;
+}
+
+association TwiceFilteredSourceHasActiveTarget
+{
+    activeTwiceFilteredSources: DummyTwiceFilteredSource[0..*];
+    activeTarget: DummyFilteredTarget[0..1];
+
+    relationship this.targetId == DummyFilteredTarget.id && DummyFilteredTarget.status == "active"
+}
+
+association TwiceFilteredSourceHasInactiveTarget
+{
+    inactiveTwiceFilteredSources: DummyTwiceFilteredSource[0..*];
+    inactiveTarget: DummyFilteredTarget[0..1];
+
+    relationship this.targetId == DummyFilteredTarget.id && DummyFilteredTarget.status == "inactive"
+}
+
+class DummyCompoundFilteredTarget
+{
+    key1: Long key;
+    key2: Long key;
+    status: String;
+}
+
+class DummyCompoundOnlyFilteredSource
+{
+    id: Long key;
+    targetId1: Long private;
+    targetId2: Long private;
+}
+
+association CompoundOnlyFilteredSourceHasInactiveTarget
+{
+    compoundOnlyFilteredSources: DummyCompoundOnlyFilteredSource[0..*];
+    inactiveTarget: DummyCompoundFilteredTarget[0..1];
+
+    relationship this.targetId1 == DummyCompoundFilteredTarget.key1
+            && this.targetId2 == DummyCompoundFilteredTarget.key2
+            && DummyCompoundFilteredTarget.status == "inactive"
+}
