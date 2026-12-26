@@ -27,12 +27,12 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
+import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder.AggregationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AggregationContext;
-import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -48,7 +48,13 @@ public class AntlrAggregation
 	private final AggregateFunction function;
 
 	@Nonnull
+	private final AntlrAssociationEndReference associationEndReference;
+
+	@Nonnull
 	private final AntlrAssociationEnd associationEnd;
+
+	@Nonnull
+	private final Optional<AntlrDataTypePropertyReference> aggregatedPropertyReference;
 
 	@Nonnull
 	private final Optional<AntlrDataTypeProperty<?>> aggregatedProperty;
@@ -57,15 +63,17 @@ public class AntlrAggregation
 		@Nonnull AggregationContext elementContext,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty,
 		@Nonnull AggregateFunction function,
-		@Nonnull AntlrAssociationEnd associationEnd,
-		@Nonnull Optional<AntlrDataTypeProperty<?>> aggregatedProperty
+		@Nonnull AntlrAssociationEndReference associationEndReference,
+		@Nonnull Optional<AntlrDataTypePropertyReference> aggregatedPropertyReference
 	)
 	{
 		super(elementContext);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
 		this.function = Objects.requireNonNull(function);
-		this.associationEnd = Objects.requireNonNull(associationEnd);
-		this.aggregatedProperty = Objects.requireNonNull(aggregatedProperty);
+		this.associationEndReference = Objects.requireNonNull(associationEndReference);
+		this.associationEnd = associationEndReference.getAssociationEnd();
+		this.aggregatedPropertyReference = Objects.requireNonNull(aggregatedPropertyReference);
+		this.aggregatedProperty = aggregatedPropertyReference.map(AntlrDataTypePropertyReference::getDataTypeProperty);
 	}
 
 	@Nonnull
@@ -106,15 +114,15 @@ public class AntlrAggregation
 
 		if (!this.function.aggregatesProperty())
 		{
-			this.aggregatedProperty.ifPresent((ignored) ->
-				this.reportUnexpectedAggregatedProperty(compilerAnnotationHolder)
+			this.aggregatedPropertyReference.ifPresent((reference) ->
+				this.reportUnexpectedAggregatedProperty(compilerAnnotationHolder, reference)
 			);
 			this.reportInvalidAggregateType(compilerAnnotationHolder, this.function, Optional.empty());
 			return;
 		}
 
-		this.aggregatedProperty.ifPresentOrElse(
-			(property) -> this.reportInvalidAggregatedProperty(compilerAnnotationHolder, this.function, property),
+		this.aggregatedPropertyReference.ifPresentOrElse(
+			(reference) -> this.reportInvalidAggregatedProperty(compilerAnnotationHolder, this.function, reference),
 			() -> this.reportMissingAggregatedProperty(compilerAnnotationHolder)
 		);
 	}
@@ -133,27 +141,23 @@ public class AntlrAggregation
 
 	private void reportToOneAssociationEnd(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AssociationEndReferenceContext associationEndReference = this.getElementContext().associationEndReference();
 		String message = String.format(
 			"Aggregation '%s' requires a to-many association end, but '%s.%s' has multiplicity %s.",
 			this.function.getPrettyName(),
 			this.owningProperty.getOwningClassifier().getName(),
-			associationEndReference.getText(),
+			this.associationEnd.getName(),
 			this.associationEnd.getMultiplicity().getMultiplicity().getPrettyName()
 		);
-		this.owningProperty.addAggregationError(
-			compilerAnnotationHolder,
+		compilerAnnotationHolder.add(
 			"ERR_AGG_MUL",
 			message,
-			associationEndReference,
-			this.associationEnd,
-			this.associationEnd.getMultiplicity().getElementContext()
+			Lists.immutable.with(this.associationEndReference, this.associationEnd.getMultiplicity()),
+			Lists.immutable.with(this.associationEnd)
 		);
 	}
 
 	private void reportUnsupportedJoin(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AssociationEndReferenceContext associationEndReference = this.getElementContext().associationEndReference();
 		AntlrAssociation association = this.associationEnd.getOwningAssociation();
 		ImmutableList<AntlrCriteria> unsupportedFilterCriteria = association.hasFilteredRelationship() ?
 			association
@@ -167,15 +171,13 @@ public class AntlrAggregation
 			String message = String.format(
 				"Aggregations on reference properties require simple joins, but association end '%s.%s' has additional criteria other than foreign key equality and comparisons with literals.",
 				this.owningProperty.getOwningClassifier().getName(),
-				associationEndReference.getText()
+				this.associationEnd.getName()
 			);
-			this.owningProperty.addAggregationError(
-				compilerAnnotationHolder,
+			compilerAnnotationHolder.add(
 				"ERR_AGG_FKY",
 				message,
-				associationEndReference,
-				association.getRelationship(),
-				unsupportedFilterCriteria.collect(AntlrCriteria::getElementContext)
+				Lists.immutable.<IAntlrElement>with(this.associationEndReference).newWithAll(unsupportedFilterCriteria),
+				Lists.immutable.with(this.associationEnd)
 			);
 		}
 		else if (!this.associationEnd.getOpposite().hasForeignKeys())
@@ -183,35 +185,45 @@ public class AntlrAggregation
 			String message = String.format(
 				"Aggregations on reference properties require simple joins, but association end '%s.%s' is not joined by foreign key equality.",
 				this.owningProperty.getOwningClassifier().getName(),
-				associationEndReference.getText()
+				this.associationEnd.getName()
 			);
-			compilerAnnotationHolder.add("ERR_AGG_FKY", message, this.owningProperty, associationEndReference);
+			compilerAnnotationHolder.add(
+				"ERR_AGG_FKY",
+				message,
+				Lists.immutable.with(this.associationEndReference),
+				Lists.immutable.with(this.associationEnd)
+			);
 		}
 	}
 
-	private void reportUnexpectedAggregatedProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportUnexpectedAggregatedProperty(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypePropertyReference reference
+	)
 	{
 		String functionName = this.function.getPrettyName();
-		String associationEndName = this.getElementContext().associationEndReference().getText();
-		DataTypePropertyReferenceContext dataTypePropertyReference =
-			this.getElementContext().dataTypePropertyReference();
+		String associationEndName = this.associationEnd.getName();
 		String message = String.format(
 			"Aggregation '%s' takes a reference property, like '%s.%s', not a data type property of it. Remove '.%s', as in '%s(this.%s)'.",
 			functionName,
 			this.owningProperty.getOwningClassifier().getName(),
 			associationEndName,
-			dataTypePropertyReference.getText(),
+			reference.getElementContext().getText(),
 			functionName,
 			associationEndName
 		);
-		compilerAnnotationHolder.add("ERR_AGG_PTH", message, this.owningProperty, dataTypePropertyReference);
+		compilerAnnotationHolder.add(
+			"ERR_AGG_PTH",
+			message,
+			Lists.immutable.with(reference),
+			Lists.immutable.with(reference.getDataTypeProperty()).reject(IAntlrElement::isError)
+		);
 	}
 
 	private void reportMissingAggregatedProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		String functionName = this.function.getPrettyName();
-		AssociationEndReferenceContext associationEndReference = this.getElementContext().associationEndReference();
-		String associationEndName = associationEndReference.getText();
+		String associationEndName = this.associationEnd.getName();
 		String message = String.format(
 			"Aggregation '%s' takes a primitive property of a reference property, like '%s.%s'. Name it, as in '%s(this.%s.<property>)'.",
 			functionName,
@@ -220,19 +232,23 @@ public class AntlrAggregation
 			functionName,
 			associationEndName
 		);
-		compilerAnnotationHolder.add("ERR_AGG_PTH", message, this.owningProperty, associationEndReference);
+		compilerAnnotationHolder.add(
+			"ERR_AGG_PTH",
+			message,
+			Lists.immutable.with(this.associationEndReference),
+			Lists.immutable.with(this.associationEnd)
+		);
 	}
 
 	private void reportInvalidAggregatedProperty(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull AggregateFunction function,
-		@Nonnull AntlrDataTypeProperty<?> aggregatedProperty
+		@Nonnull AntlrDataTypePropertyReference reference
 	)
 	{
 		String functionName = function.getPrettyName();
-		DataTypePropertyReferenceContext dataTypePropertyReference =
-			this.getElementContext().dataTypePropertyReference();
-		String aggregatedPropertyName = dataTypePropertyReference.getText();
+		AntlrDataTypeProperty<?> aggregatedProperty = reference.getDataTypeProperty();
+		String aggregatedPropertyName = reference.getElementContext().getText();
 		AntlrClass aggregatedClass = this.associationEnd.getType();
 		if (aggregatedProperty == AntlrDataTypeProperty.AMBIGUOUS)
 		{
@@ -245,7 +261,7 @@ public class AntlrAggregation
 				compilerAnnotationHolder,
 				"ERR_AGG_PRP",
 				this.owningProperty,
-				dataTypePropertyReference
+				reference.getElementContext()
 			);
 			return;
 		}
@@ -258,13 +274,11 @@ public class AntlrAggregation
 				aggregatedClass.getName(),
 				aggregatedPropertyName
 			);
-			this.owningProperty.addAggregationError(
-				compilerAnnotationHolder,
+			compilerAnnotationHolder.add(
 				"ERR_AGG_DRV",
 				message,
-				dataTypePropertyReference,
-				aggregatedProperty,
-				aggregatedProperty.getModifiers().detect(AntlrModifier::isDerived).getElementContext()
+				Lists.immutable.with(reference, aggregatedProperty.getModifiers().detect(AntlrModifier::isDerived)),
+				Lists.immutable.with(aggregatedProperty)
 			);
 			return;
 		}
@@ -279,13 +293,11 @@ public class AntlrAggregation
 					aggregatedClass.getName(),
 					aggregatedPropertyName
 				);
-				this.owningProperty.addAggregationError(
-					compilerAnnotationHolder,
+				compilerAnnotationHolder.add(
 					"ERR_AGG_NST",
 					message,
-					dataTypePropertyReference,
-					aggregatedProperty,
-					nestedAggregation.getElementContext()
+					Lists.immutable.with(reference, nestedAggregation),
+					Lists.immutable.with(aggregatedProperty)
 				);
 			},
 			() -> this.reportInvalidAggregateType(compilerAnnotationHolder, function, Optional.of(aggregatedProperty))
@@ -359,13 +371,14 @@ public class AntlrAggregation
 						property,
 						property.getTypeName()
 					);
-					this.owningProperty.addAggregationError(
-						compilerAnnotationHolder,
+					compilerAnnotationHolder.add(
 						"ERR_AGG_ARG",
 						message,
-						this.getElementContext().dataTypePropertyReference(),
-						property,
-						property.getTypeParserRuleContext()
+						Lists.immutable.with(
+							this.aggregatedPropertyReference.orElseThrow(),
+							property.getDataTypeReference()
+						),
+						Lists.immutable.with(property)
 					);
 				},
 				() -> this.reportInvalidAggregateResultType(compilerAnnotationHolder, function, aggregatedProperty)

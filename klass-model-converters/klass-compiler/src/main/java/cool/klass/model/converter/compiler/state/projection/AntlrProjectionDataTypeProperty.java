@@ -264,7 +264,12 @@ public class AntlrProjectionDataTypeProperty
 			this.getCompilationUnit().get().getSourceName(),
 			this.dataTypeProperty.getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().identifier());
+		compilerAnnotationHolder.add(
+			"ERR_FWD_REF",
+			message,
+			Lists.immutable.with(this),
+			Lists.immutable.with(this.dataTypeProperty)
+		);
 	}
 
 	@Override

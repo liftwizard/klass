@@ -7,7 +7,7 @@ At (StringOperatorTypeMismatchErrorTest.klass:21:32)
 [39m 3║ [35mclass [39mRankedClass
 [39m 4║ [36m{
 [39m 6║     [39mrank[36m: [35mInteger[36m;
-[39m  ║ [31m          ^^^^^^^
+[39m  ║ [31m    [38;5;8m----[31m  ^^^^^^^
 [39m 8║ [36m}
 [39m15║ [35mservice [39mRankedClassResource [35mon [39mRankedClass
 [39m16║ [36m{

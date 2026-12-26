@@ -7,7 +7,7 @@ At (CriteriaTypeMismatchErrorTest.klass:264:57)
 [39m251║ [35mclass [39mPostVote
 [39m252║ [36m{
 [39m255║     [39mdirection[36m: [39mVoteDirection[36m;
-[39m   ║ [31m               ^^^^^^^^^^^^^
+[39m   ║ [31m    [38;5;8m---------[31m  ^^^^^^^^^^^^^
 [39m257║ [36m}
 [39m259║ [35massociation [39mPostHasVotesWithLiteralOfAnotherEnumeration
 [39m260║ [36m{

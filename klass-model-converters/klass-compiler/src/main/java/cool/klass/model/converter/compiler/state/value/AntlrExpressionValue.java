@@ -75,6 +75,12 @@ public abstract class AntlrExpressionValue
 		return Lists.immutable.empty();
 	}
 
+	@Nonnull
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.empty();
+	}
+
 	/**
 	 * The declared type of a reference, or the literals that don't have any of the expected types.
 	 */

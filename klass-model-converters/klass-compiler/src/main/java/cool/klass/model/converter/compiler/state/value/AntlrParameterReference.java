@@ -121,6 +121,13 @@ public class AntlrParameterReference
 
 	@Nonnull
 	@Override
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.with(this.antlrParameter);
+	}
+
+	@Nonnull
+	@Override
 	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
 	{
 		return Lists.immutable.with(this.antlrParameter.getDataTypeReference());

@@ -132,12 +132,13 @@ public abstract class AntlrOperator
 				)
 				.makeString(" and ")
 		);
+		ImmutableList<IAntlrElement> references = operands.flatCollect(AntlrExpressionValue::getReferences);
 		compilerAnnotationHolder.add(
 			annotationCode,
 			message,
-			operands.getFirst().getReferences().getFirstOptional().orElse(operands.getFirst()),
+			references.getFirstOptional().orElse(operands.getFirst()),
 			mismatchedTypeElements,
-			operands.flatCollect(AntlrExpressionValue::getReferences),
+			references.newWithAll(operands.flatCollect(AntlrExpressionValue::getReferencedDeclarations)),
 			AnnotationSeverity.ERROR
 		);
 	}

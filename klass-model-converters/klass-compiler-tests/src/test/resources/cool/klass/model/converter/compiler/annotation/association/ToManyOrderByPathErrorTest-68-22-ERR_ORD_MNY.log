@@ -9,7 +9,7 @@ At (ToManyOrderByPathErrorTest.klass:68:23)
 [39m58║     [39mtarget[36m: [39mToManyPathTarget[36m[[34m1[36m..[34m1[36m][36m;
 [39m  ║ [31m            [38;5;8m----------------[31m
 [39m59║     [39mtags[36m: [39mToManyPathTag[36m[[34m0[36m..[34m*[36m][36m;
-[39m  ║ [31m                       ^^^^^^
+[39m  ║ [31m    [38;5;8m----[31m               ^^^^^^
 [39m62║ [36m}
 [39m64║ [35massociation [39mToManyPath
 [39m65║ [36m{
