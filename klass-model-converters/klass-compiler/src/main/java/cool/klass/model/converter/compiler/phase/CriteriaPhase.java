@@ -281,10 +281,8 @@ public class CriteriaPhase
 	public void enterStringLiteral(@Nonnull StringLiteralContext ctx)
 	{
 		super.enterStringLiteral(ctx);
-		String quotedText = ctx.getText();
-		this.enterLiteralValue((owner) ->
-			new AntlrStringLiteralValue(ctx, quotedText.substring(1, quotedText.length() - 1), owner)
-		);
+		String value = AntlrStringLiteralValue.unquote(ctx.getText());
+		this.enterLiteralValue((owner) -> new AntlrStringLiteralValue(ctx, value, owner));
 	}
 
 	@Override
