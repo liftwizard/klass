@@ -22,6 +22,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -138,10 +139,12 @@ public class AntlrOrderByMemberReferencePath
 		compilerAnnotationHolder.add(
 			"ERR_ORD_MNY",
 			message,
+			toManyReferences.getFirst(),
+			toManyEnds.collect(AntlrAssociationEnd::getMultiplicity),
 			Lists.immutable
 				.<IAntlrElement>withAll(toManyReferences)
-				.newWithAll(toManyEnds.collect(AntlrAssociationEnd::getMultiplicity)),
-			toManyEnds.flatCollect(AntlrAssociationEnd::getQualifiedNameElements)
+				.newWithAll(toManyEnds.flatCollect(AntlrAssociationEnd::getQualifiedNameElements)),
+			AnnotationSeverity.ERROR
 		);
 	}
 

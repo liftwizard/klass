@@ -7,7 +7,7 @@ At (InvalidAggregationErrorTest.klass:132:41)
 [39m128║ [35mclass [39mScoreboard
 [39m129║ [36m{
 [39m132║     [39msumWithoutProperty[36m: [35mLong [36m{ [35msum[36m([32mthis[36m.[39mscores[36m) [36m}
-[39m   ║ [31m                                        ^^^^^^
+[39m   ║ [31m                               ^^^      ^^^^^^
 [39m145║ [36m}
 [39m159║ [35massociation [39mScoreboardHasScores
 [39m160║ [36m{

@@ -9,7 +9,7 @@ At (ObjectStorageErrorTest.klass:86:45)
 [39m85║     [39mdigest      [36m: [35mString [32mobjectStorage[36m([32mthis[36m.[39mdigestDigest[36m, [34m"sha256"[36m) [32mminLength[36m([34m64[36m) [32mmaxLength[36m([34m64[36m)[36m;
 [39m  ║ [31m    [38;5;8m------[31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m86║     [39mcontent     [36m: [35mString [32mobjectStorage[36m([32mthis[36m.[39mdigest[36m, [34m"sha256"[36m)[36m;
-[39m  ║ [31m                                            ^^^^^^
+[39m  ║ [31m                                            [38;5;8m------[31m
 [39m87║ [36m}
 [m
 [36mLocation:  [mObjectStorageErrorTest.klass:86:45[m

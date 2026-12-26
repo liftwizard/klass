@@ -200,8 +200,10 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_OBS",
 			message,
-			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest.getObjectStorages().getOnly()),
-			Lists.immutable.with(digest)
+			this.digestPath.getDataTypePropertyReference(),
+			digest.getObjectStorages(),
+			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest),
+			AnnotationSeverity.ERROR
 		);
 	}
 
