@@ -22,11 +22,9 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -158,29 +156,7 @@ public class AntlrAggregation
 
 	private void reportUnsupportedJoin(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AntlrAssociation association = this.associationEnd.getOwningAssociation();
-		ImmutableList<AntlrCriteria> unsupportedFilterCriteria = association.hasFilteredRelationship() ?
-			association
-				.getRelationship()
-				.getCriteria()
-				.getFilterCriteria()
-				.reject(AntlrCriteria::canFilterAggregation) :
-			Lists.immutable.empty();
-		if (unsupportedFilterCriteria.notEmpty())
-		{
-			String message = String.format(
-				"Aggregations on reference properties require simple joins, but association end '%s.%s' has additional criteria other than foreign key equality and comparisons with literals.",
-				this.owningProperty.getOwningClassifier().getName(),
-				this.associationEnd.getName()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_AGG_FKY",
-				message,
-				Lists.immutable.<IAntlrElement>with(this.associationEndReference).newWithAll(unsupportedFilterCriteria),
-				Lists.immutable.with(this.associationEnd)
-			);
-		}
-		else if (!this.associationEnd.getOpposite().hasForeignKeys())
+		if (!this.associationEnd.getOpposite().hasForeignKeys())
 		{
 			String message = String.format(
 				"Aggregations on reference properties require simple joins, but association end '%s.%s' is not joined by foreign key equality.",

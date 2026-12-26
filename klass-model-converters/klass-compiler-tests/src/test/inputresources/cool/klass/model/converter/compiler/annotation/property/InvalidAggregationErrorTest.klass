@@ -27,6 +27,26 @@ association TeamHasPlayers
     relationship this.name == Player.teamName
 }
 
+class PollOK
+{
+    id: Long key;
+    numberOfUpVotes: Long { count(this.upVotes) }
+}
+
+class PollVote
+{
+    pollId: Long key;
+    direction: String;
+}
+
+association PollHasUpVotes
+{
+    poll: PollOK[0..1];
+    upVotes: PollVote[0..*];
+
+    relationship this.id == PollVote.pollId && PollVote.direction in ("up", "sideways")
+}
+
 class Question
 {
     id: Long key;
@@ -80,26 +100,6 @@ association AbstractQuestionHasVotes
 {
     question: AbstractQuestion[1..1];
     votes: AbstractQuestionVote[0..*];
-}
-
-class Poll
-{
-    id: Long key;
-    numberOfUpVotes: Long { count(this.upVotes) }
-}
-
-class PollVote
-{
-    pollId: Long key;
-    direction: String;
-}
-
-association PollHasUpVotes
-{
-    poll: Poll[0..1];
-    upVotes: PollVote[0..*];
-
-    relationship this.id == PollVote.pollId && PollVote.direction in ("up", "sideways")
 }
 
 class PrivateQuestion
@@ -242,6 +242,8 @@ association TallyHasLaterMarks
 
 association PollHasVotes
 {
-    votedPoll: Poll[1..1];
+    votedPoll: PollOK[1..1];
     votes: PollVote[0..*];
+
+    relationship this.id == PollVote.pollId
 }
