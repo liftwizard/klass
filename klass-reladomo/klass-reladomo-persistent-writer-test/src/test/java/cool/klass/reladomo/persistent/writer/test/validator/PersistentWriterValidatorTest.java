@@ -118,6 +118,7 @@ class PersistentWriterValidatorTest
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceTarget.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceSource.csv",
 		"test-data/cool.klass.xample.coverage.CompositeKeyReferenceMapping.csv",
+		"test-data/cool.klass.xample.coverage.PrivatePropertyOwner.csv",
 		"test-data/cool.klass.xample.coverage.UnownedNaturalOneToManySource.csv",
 		"test-data/cool.klass.xample.coverage.UnownedNaturalOneToManyTarget.csv",
 		"test-data/cool.klass.xample.coverage.FinalReferenceKeySource.csv",
@@ -322,6 +323,39 @@ class PersistentWriterValidatorTest
 			null
 		);
 		this.validate(createCompositeKeyReferenceTargetByName, "validate_existing_mapping_with_parent_reference", 3);
+
+		Klass privatePropertyOwner = this.domainModel.getClassByName("PrivatePropertyOwner");
+		var createPrivatePropertyOwner = new ValidationCase(
+			"Create_PrivatePropertyOwner",
+			privatePropertyOwner,
+			OperationMode.CREATE,
+			Maps.immutable.with(privatePropertyOwner.getDataTypePropertyByName("key"), "owner 2"),
+			null
+		);
+		this.validate(createPrivatePropertyOwner, "validate_with_private_value", 0);
+		this.validate(createPrivatePropertyOwner, "validate_without_required_private_value", 0);
+
+		ValidationCase updatePrivatePropertyOwner = this.updateCase(
+			"Update_PrivatePropertyOwner",
+			"PrivatePropertyOwner",
+			"key",
+			"owner 1"
+		);
+		this.validate(updatePrivatePropertyOwner, "validate_with_private_value", 0);
+		this.validate(updatePrivatePropertyOwner, "validate_without_required_private_value", 0);
+
+		ValidationCase patchPrivatePropertyOwner = this.patchCase(
+			"Patch_PrivatePropertyOwner",
+			"PrivatePropertyOwner",
+			"key",
+			"owner 1"
+		);
+		this.validate(
+			patchPrivatePropertyOwner,
+			"validate_without_required_private_value",
+			"Update_PrivatePropertyOwner",
+			0
+		);
 
 		ValidationCase updatePropertiesOptional = this.updateCase(
 			"Update_PropertiesOptional",
@@ -983,6 +1017,26 @@ class PersistentWriterValidatorTest
 			true,
 			3
 		);
+
+		ValidationCase updatePrivatePropertyOwner = this.updateCase(
+			"Update_PrivatePropertyOwner",
+			"PrivatePropertyOwner",
+			"key",
+			"owner 1"
+		);
+		// TODO: Let a replace succeed for a class with a required private property, which the body may not carry
+		assertThatThrownBy(() ->
+			this.synchronize(
+				updatePrivatePropertyOwner,
+				"synchronize_without_private_values",
+				"PrivatePropertyOwnerProjection",
+				true
+			)
+		)
+			.isInstanceOf(IllegalStateException.class)
+			.hasMessage(
+				"May not set required property to null: 'PrivatePropertyOwner.requiredPrivateValue: String private'"
+			);
 	}
 
 	@Test
