@@ -35,6 +35,8 @@ public class AntlrRelationship
 	extends AntlrElement
 	implements AntlrCriteriaOwner
 {
+	public static final char LAST_STRING_LITERAL_CHARACTER = '\u00FF';
+
 	private final AntlrAssociation association;
 
 	private AntlrCriteria criteria;
