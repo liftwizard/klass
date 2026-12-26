@@ -78,7 +78,14 @@ public abstract class AbstractProjectionElementReladomoNode
 			throw new AssertionError(this.rootReladomoNode);
 		}
 
-		if (this.getType() != child.getOwningClassifier() && !(child.getOwningClassifier() instanceof Interface))
+		if (
+			this.getType() != child.getOwningClassifier() &&
+			!(child.getOwningClassifier() instanceof Interface) &&
+			!(
+				child instanceof ProjectionDataTypePropertyReladomoNode dataTypeNode &&
+				dataTypeNode.getProperty().isKey()
+			)
+		)
 		{
 			String detailMessage = this.getType() + " != " + child.getOwningClassifier();
 			throw new AssertionError(detailMessage);
