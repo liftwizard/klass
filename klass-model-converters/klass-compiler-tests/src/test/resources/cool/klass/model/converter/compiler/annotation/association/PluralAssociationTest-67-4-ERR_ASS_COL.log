@@ -1,0 +1,26 @@
+════════════════════════════════════════ [35mERR_ASS_COL[m ════════════════════════════════════════
+[31mError: Association ends 'Source.targets' and 'Source.target' collide, because Reladomo generates the method 'getTargets()' on 'SourceList' for both.[m
+
+At (PluralAssociationTest.klass:67:5)
+
+[39m 1║ [35mpackage [39mdummy
+[39m58║ [35massociation [39mSourceHasTarget
+[39m59║ [36m{
+[39m60║     [39msources[36m: [39mSource[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m             [38;5;8m------[31m
+[39m61║     [39mtarget[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m  ║ [31m    [38;5;8m------[31m
+[39m62║ [36m}
+[39m64║ [35massociation [39mSourceHasTargets
+[39m65║ [36m{
+[39m66║     [39msource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m  ║ [31m            [38;5;8m------[31m
+[39m67║     [39mtargets[36m: [39mTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m    ^^^^^^^
+[39m68║ [36m}
+[m
+[36mLocation:  [mPluralAssociationTest.klass:67:5[m
+[36mFile:      [mPluralAssociationTest.klass[m
+[36mLine:      [m67[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

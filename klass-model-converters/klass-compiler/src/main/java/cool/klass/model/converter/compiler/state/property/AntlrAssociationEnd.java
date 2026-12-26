@@ -203,6 +203,7 @@ public class AntlrAssociationEnd
 		this.reportNonVersionEnd(compilerAnnotationHolder);
 		this.reportFinalWithoutForeignKeys(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
+		this.reportPluralNameCollision(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportForeignKeyMismatches(compilerAnnotationHolder);
@@ -361,6 +362,68 @@ public class AntlrAssociationEnd
 				);
 			}
 		}
+	}
+
+	private void reportPluralNameCollision(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		AntlrClass owningClass = this.getOwningClassifier();
+		String name = this.getName();
+		String nameInList = this.getNameInList();
+		if (!nameInList.equals(name))
+		{
+			AntlrAssociationEnd collidingEnd = owningClass.getAssociationEndByName(nameInList);
+			if (collidingEnd != AntlrAssociationEnd.NOT_FOUND && collidingEnd != AntlrAssociationEnd.AMBIGUOUS)
+			{
+				this.reportPluralNameCollision(compilerAnnotationHolder, collidingEnd);
+			}
+			return;
+		}
+
+		owningClass
+			.getAllProperties()
+			.selectInstancesOf(AntlrAssociationEnd.class)
+			.select((each) -> !each.getName().equals(name) && each.getNameInList().equals(name))
+			.forEach((each) -> this.reportPluralNameCollision(compilerAnnotationHolder, each));
+	}
+
+	private void reportPluralNameCollision(
+		CompilerAnnotationHolder compilerAnnotationHolder,
+		AntlrAssociationEnd collidingEnd
+	)
+	{
+		String nameInList = this.getNameInList();
+		String message =
+			"Association ends '%s.%s' and '%s.%s' collide, because Reladomo generates the method 'get%s()' on '%sList' for both.".formatted(
+				this.getOwningClassifier().getName(),
+				this.getName(),
+				collidingEnd.getOwningClassifier().getName(),
+				collidingEnd.getName(),
+				Character.toUpperCase(nameInList.charAt(0)) + nameInList.substring(1),
+				this.getOwningClassifier().getName()
+			);
+		compilerAnnotationHolder.add(
+			"ERR_ASS_COL",
+			message,
+			Lists.immutable.with(this),
+			Lists.immutable
+				.<IAntlrElement>with(collidingEnd)
+				.newWithAll(this.getOwnerReferences())
+				.newWithAll(collidingEnd.getOwnerReferences())
+		);
+	}
+
+	private String getNameInList()
+	{
+		String name = this.getName();
+		if (this.multiplicity.isToMany() || name.endsWith("s"))
+		{
+			return name;
+		}
+		if (name.endsWith("y"))
+		{
+			return name.substring(0, name.length() - 1) + "ies";
+		}
+		return name + "s";
 	}
 
 	private void reportDeclarationOrderTypes(CompilerAnnotationHolder compilerAnnotationHolder)
