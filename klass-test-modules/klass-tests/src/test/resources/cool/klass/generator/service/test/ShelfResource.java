@@ -97,8 +97,8 @@ public class ShelfResource
 
         Operation queryOperation     = ShelfFinder.numberOfBooks().greaterThanEquals(minimumBooks)
                 .and(ShelfFinder.numberOfBooksInteger().greaterThanEquals(minimumBooksInteger))
-                .and(ShelfFinder.hasBooks().eq(true))
-                .and(ShelfFinder.hasNoBooks().eq(false))
+                .and(ShelfFinder.books().exists())
+                .and(ShelfFinder.books().exists())
                 .and(ShelfFinder.totalPages().greaterThanEquals(minimumBooks))
                 .and(ShelfFinder.totalWeight().greaterThanEquals(minimumWeight))
                 .and(ShelfFinder.averagePages().greaterThanEquals(minimumWeight))
