@@ -11,6 +11,8 @@ At (InvalidAggregationErrorTest.klass:226:43)
 [39m227║ [36m}
 [39m235║ [35massociation [39mTallyHasLaterMarks
 [39m236║ [36m{
+[39m237║     [39mtally[36m: [39mTally[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m           [38;5;8m-----[31m
 [39m238║     [39mlaterMarks[36m: [39mMark[36m[[34m0[36m..[34m*[36m][36m;
 [39m   ║ [31m    [38;5;8m----------[31m
 [39m241║ [36m}

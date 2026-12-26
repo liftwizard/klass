@@ -325,7 +325,8 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			compilerAnnotationHolder.add(
 				"ERR_AUD_USR",
 				message,
-				Lists.immutable.with(this.getTypeReference(), modifier)
+				Lists.immutable.with(this.getTypeReference(), modifier),
+				this.getOwnerReferences()
 			);
 		}
 	}
@@ -362,7 +363,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			"ERR_REF_ORD",
 			message,
 			Lists.immutable.with(this.orderBy.get()),
-			Lists.immutable.with(this.multiplicity)
+			Lists.immutable.<IAntlrElement>with(this.multiplicity).newWithAll(this.getOwnerReferences())
 		);
 	}
 

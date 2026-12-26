@@ -10,6 +10,8 @@ At (VersionAssociationEndErrorTest.klass:16:17)
 [39m11║ [36m}
 [39m13║ [35massociation [39mExampleClassHasVersion
 [39m14║ [36m{
+[39m15║     [39mexampleClass[36m: [39mExampleClass[36m[[34m1[36m..[34m1[36m][36m;
+[39m  ║ [31m                  [38;5;8m------------[31m
 [39m16║     [39mnotVersion[36m: [39mNotVersion[36m[[34m1[36m..[34m1[36m] [32mversion[36m;
 [39m  ║ [31m                ^^^^^^^^^^       ^^^^^^^
 [39m19║ [36m}
