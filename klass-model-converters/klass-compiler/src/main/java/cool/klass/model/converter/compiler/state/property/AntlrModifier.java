@@ -55,6 +55,20 @@ public class AntlrModifier
 		"lastUpdatedBy"
 	);
 
+	private static final ImmutableList<String> COMPUTED_BY_SYSTEM = Lists.immutable.with(
+		"derived",
+		"id",
+		"userId",
+		"createdBy",
+		"createdOn",
+		"lastUpdatedBy",
+		"version",
+		"system",
+		"valid",
+		"from",
+		"to"
+	);
+
 	private final AntlrNamedElement surroundingElement;
 	private ModifierBuilder elementBuilder;
 
@@ -182,6 +196,11 @@ public class AntlrModifier
 	public boolean isDerived()
 	{
 		return this.is("derived");
+	}
+
+	public boolean isComputedBySystem()
+	{
+		return COMPUTED_BY_SYSTEM.contains(this.getKeyword());
 	}
 
 	public boolean isOwned()

@@ -71,6 +71,11 @@ public class AntlrDigestAlgorithm
 		return HEX_DIGEST_LENGTHS.containsKey(this.getName());
 	}
 
+	public int getHexDigestLength()
+	{
+		return HEX_DIGEST_LENGTHS.get(this.getName());
+	}
+
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (this.isKnown())

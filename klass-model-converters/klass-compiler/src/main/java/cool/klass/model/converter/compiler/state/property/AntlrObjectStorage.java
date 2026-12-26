@@ -21,15 +21,19 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.property.validation.AbstractAntlrNumericPropertyValidation;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ListIterable;
+import org.eclipse.collections.api.list.MutableList;
 
 public class AntlrObjectStorage
 	extends AntlrElement
@@ -37,6 +41,9 @@ public class AntlrObjectStorage
 {
 	@Nonnull
 	private final AntlrDataTypeProperty<?> owningProperty;
+
+	@Nonnull
+	private final AntlrObjectStorageKeyword keyword;
 
 	@Nonnull
 	private final AntlrDigestAlgorithm algorithm;
@@ -51,6 +58,7 @@ public class AntlrObjectStorage
 	{
 		super(elementContext);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
+		this.keyword = new AntlrObjectStorageKeyword(elementContext.objectStorageKeyword(), owningProperty);
 		this.algorithm = Objects.requireNonNull(algorithm);
 	}
 
@@ -92,6 +100,12 @@ public class AntlrObjectStorage
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		if (this.digestPath.getAssociationEnds().notEmpty())
+		{
+			this.reportAssociationEndHop(compilerAnnotationHolder);
+			return;
+		}
+
 		this.digestPath.reportErrors(compilerAnnotationHolder);
 		this.algorithm.reportErrors(compilerAnnotationHolder);
 		this.reportNonStringContent(compilerAnnotationHolder);
@@ -108,6 +122,24 @@ public class AntlrObjectStorage
 		}
 
 		this.reportObjectStorageDigest(compilerAnnotationHolder, digest);
+		this.reportNonStringDigest(compilerAnnotationHolder, digest);
+		this.reportComputedDigest(compilerAnnotationHolder, digest);
+		this.reportInvalidDigestLength(compilerAnnotationHolder, digest);
+	}
+
+	// TODO: Allow a digest reached through to-one association ends. It isn't allowed yet because computing the digest on save assumes it sits beside the content in one object.
+	private void reportAssociationEndHop(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format(
+			"Expected the digest of '%s' to be a property of its own class, not one reached through an association end.",
+			this.owningProperty
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_HOP",
+			message,
+			this.digestPath.getAssociationEndReferences(),
+			this.digestPath.getAssociationEnds().reject(AntlrAssociationEnd::isNotFound)
+		);
 	}
 
 	private void reportNonStringContent(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -168,6 +200,123 @@ public class AntlrObjectStorage
 			message,
 			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest.getObjectStorages().getOnly()),
 			Lists.immutable.with(digest)
+		);
+	}
+
+	private void reportNonStringDigest(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> digest
+	)
+	{
+		if (AntlrObjectStorage.isString(digest))
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected digest '%s' of '%s' to have type '%s' but found '%s'.",
+			digest,
+			this.owningProperty,
+			PrimitiveType.STRING,
+			digest.getType().getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_DTY",
+			message,
+			this.digestPath.getDataTypePropertyReference(),
+			Lists.immutable.with(this.keyword, digest.getDataTypeReference()),
+			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest),
+			AnnotationSeverity.ERROR
+		);
+	}
+
+	private void reportComputedDigest(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> digest
+	)
+	{
+		ListIterable<AntlrModifier> computedModifiers = digest.getModifiers().select(AntlrModifier::isComputedBySystem);
+		ListIterable<? extends IAntlrElement> computedElements = digest
+			.getAggregation()
+			.<ListIterable<? extends IAntlrElement>>map(Lists.immutable::with)
+			.orElse(computedModifiers);
+		if (computedElements.isEmpty())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected digest '%s' of '%s' to be computed from the content, but it is computed as %s.",
+			digest,
+			this.owningProperty,
+			digest
+				.getAggregation()
+				.map((aggregation) -> "an aggregate")
+				.orElseGet(() ->
+					computedModifiers.collect((modifier) -> "'" + modifier.getKeyword() + "'").makeString()
+				)
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_MOD",
+			message,
+			this.digestPath.getDataTypePropertyReference(),
+			Lists.mutable.<IAntlrElement>with(this.keyword).withAll(computedElements),
+			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest),
+			AnnotationSeverity.ERROR
+		);
+	}
+
+	private void reportInvalidDigestLength(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> digest
+	)
+	{
+		if (!this.algorithm.isKnown() || !AntlrObjectStorage.isString(digest) || digest.getAggregation().isPresent())
+		{
+			return;
+		}
+
+		int length = this.algorithm.getHexDigestLength();
+		MutableList<AbstractAntlrNumericPropertyValidation> lengthValidations = Lists.mutable
+			.<AbstractAntlrNumericPropertyValidation>withAll(digest.getMinLengthValidations())
+			.withAll(digest.getMaxLengthValidations());
+		boolean missing = digest.getMinLengthValidations().isEmpty() || digest.getMaxLengthValidations().isEmpty();
+		if (!missing && lengthValidations.allSatisfy((each) -> each.getNumber() == length))
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected digest '%s' of '%s' to declare minLength(%d) maxLength(%d), the length of a hex %s digest, but found %s.",
+			digest,
+			this.owningProperty,
+			length,
+			length,
+			this.algorithm.getName(),
+			lengthValidations.isEmpty() ?
+				"neither" :
+				lengthValidations.collect((each) -> each.getElementContext().getText()).makeString(" ")
+		);
+		AntlrElement reference = this.digestPath.getDataTypePropertyReference();
+		if (lengthValidations.isEmpty())
+		{
+			compilerAnnotationHolder.add(
+				"ERR_OBS_LEN",
+				message,
+				reference,
+				Lists.immutable.with(this.keyword, digest),
+				Lists.immutable.with(reference),
+				AnnotationSeverity.ERROR
+			);
+			return;
+		}
+		compilerAnnotationHolder.add(
+			"ERR_OBS_LEN",
+			message,
+			reference,
+			Lists.mutable.<IAntlrElement>with(this.keyword).withAll(lengthValidations),
+			Lists.immutable.with(reference, digest),
+			AnnotationSeverity.ERROR
 		);
 	}
 
