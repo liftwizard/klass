@@ -19,8 +19,10 @@ package cool.klass.model.converter.compiler.state.projection;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
@@ -100,8 +102,10 @@ public interface AntlrProjectionChild
 		compilerAnnotationHolder.add(
 			"ERR_PRJ_PRV",
 			message,
-			Lists.immutable.with(this),
-			property.getQualifiedNameElements().newWithAll(property.getModifiersByName("private"))
+			this,
+			property.getModifiersByName("private"),
+			Lists.immutable.<IAntlrElement>with(this).newWithAll(property.getQualifiedNameElements()),
+			AnnotationSeverity.ERROR
 		);
 	}
 

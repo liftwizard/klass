@@ -25,6 +25,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.meta.domain.criteria.AbstractBinaryCriteria.AbstractBinaryCriteriaBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
 
 public abstract class AntlrBinaryCriteria
@@ -72,6 +73,13 @@ public abstract class AntlrBinaryCriteria
 			throw new IllegalStateException();
 		}
 		this.right = Objects.requireNonNull(right);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return this.left.getReferencedDeclarations().newWithAll(this.right.getReferencedDeclarations());
 	}
 
 	@Override
