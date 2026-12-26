@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
@@ -58,6 +59,40 @@ public abstract class AntlrCriteria
 	public abstract AbstractCriteriaBuilder<?> getElementBuilder();
 
 	public abstract void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder);
+
+	protected final void reportRelationshipProblem(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.getRelationshipProblem().ifPresent((problem) ->
+			this.reportRelationshipProblem(compilerAnnotationHolder, problem)
+		);
+	}
+
+	protected final void reportRelationshipProblem(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String problem
+	)
+	{
+		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
+			relationship.reportUnsupported(compilerAnnotationHolder, "ERR_REL_CRT", this, problem)
+		);
+	}
+
+	@Nonnull
+	protected Optional<String> getRelationshipProblem()
+	{
+		return Optional.empty();
+	}
+
+	protected final boolean isInsideOr()
+	{
+		return this.criteriaOwner.getSurroundingElement(AntlrOrCriteria.class).isPresent();
+	}
+
+	@Nonnull
+	public ImmutableList<OperatorAntlrCriteria> getMemberFilters()
+	{
+		return Lists.immutable.empty();
+	}
 
 	public abstract void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName);
 

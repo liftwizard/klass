@@ -48,6 +48,12 @@ public class AntlrThisMemberReferencePath
 		super(elementContext, klass, expressionValueOwner);
 	}
 
+	@Override
+	public boolean isThisMember()
+	{
+		return true;
+	}
+
 	@Nonnull
 	@Override
 	public ThisMemberReferencePathBuilder build()

@@ -18,6 +18,7 @@ package cool.klass.model.converter.compiler.state.value;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -48,6 +49,12 @@ public class AntlrTypeMemberReferencePath
 	)
 	{
 		super(elementContext, klass, expressionValueOwner);
+	}
+
+	@Override
+	public boolean isThisMember()
+	{
+		return false;
 	}
 
 	@Nonnull
@@ -123,6 +130,26 @@ public class AntlrTypeMemberReferencePath
 	{
 		AntlrType type = this.getDataTypeProperty().getType();
 		return type.isError() ? Lists.immutable.empty() : Lists.immutable.with(type);
+	}
+
+	@Nonnull
+	@Override
+	public Optional<String> getRelationshipProblem()
+	{
+		if (this.klass.isError())
+		{
+			return Optional.empty();
+		}
+
+		return this.getSurroundingElement(AntlrAssociation.class)
+			.map((association) -> association.getTargetEnd().getType())
+			.filter((targetType) -> targetType != this.klass && !targetType.isError())
+			.map((targetType) ->
+				"references '%s', and a relationship can only reference 'this' and '%s'".formatted(
+					this.klass.getName(),
+					targetType.getName()
+				)
+			);
 	}
 
 	@Override

@@ -17,6 +17,7 @@
 package cool.klass.model.converter.compiler.state.criteria;
 
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -24,12 +25,12 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
-import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.operator.AntlrEqualityOperator;
 import cool.klass.model.converter.compiler.state.operator.AntlrInequalityOperator;
 import cool.klass.model.converter.compiler.state.operator.AntlrOperator;
+import cool.klass.model.converter.compiler.state.operator.AntlrStringOperator;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -46,6 +47,7 @@ import cool.klass.model.converter.compiler.state.value.literal.AntlrNullLiteral;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrStringLiteralValue;
 import cool.klass.model.meta.domain.criteria.OperatorCriteriaImpl.OperatorCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.map.OrderedMap;
@@ -146,7 +148,7 @@ public class OperatorAntlrCriteria
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.reportJoinInsideOr(compilerAnnotationHolder);
+		this.reportRelationshipProblem(compilerAnnotationHolder);
 		this.sourceValue.reportErrors(compilerAnnotationHolder);
 		this.targetValue.reportErrors(compilerAnnotationHolder);
 		ListIterable<AntlrType> sourceTypes = this.sourceValue.getPossibleTypes();
@@ -154,26 +156,64 @@ public class OperatorAntlrCriteria
 		this.operator.checkTypes(compilerAnnotationHolder, sourceTypes, targetTypes);
 	}
 
-	private void reportJoinInsideOr(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	@Nonnull
+	@Override
+	protected Optional<String> getRelationshipProblem()
 	{
-		if (!this.isJoin() || !this.isInsideOr())
+		String source = this.sourceValue.getElementContext().getText();
+		String target = this.targetValue.getElementContext().getText();
+
+		if (this.operator instanceof AntlrStringOperator)
 		{
-			return;
+			return Optional.of("cannot use the operator '%s'".formatted(this.operator.getOperatorText()));
 		}
 
-		String problem =
-			"compares '%s' with '%s' inside '||', which can only combine filters that compare a property with a literal or null".formatted(
-				this.sourceValue.getElementContext().getText(),
-				this.targetValue.getElementContext().getText()
+		if (this.sourceValue instanceof AntlrNullLiteral)
+		{
+			return Optional.of("compares null with '%s', and null has to be on the right".formatted(target));
+		}
+
+		if (this.targetValue instanceof AntlrNullLiteral && !(this.operator instanceof AntlrEqualityOperator))
+		{
+			return Optional.of(
+				"compares '%s' with null using '%s', and only '==' and '!=' can compare with null".formatted(
+					source,
+					this.operator.getOperatorText()
+				)
 			);
-		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
-			relationship.reportUnsupported(compilerAnnotationHolder, "ERR_REL_CRT", this, problem)
-		);
+		}
+
+		if (this.isJoin() && this.isInsideOr())
+		{
+			return Optional.of(
+				"compares '%s' with '%s' inside '||', which can only combine filters that compare a property with a literal or null".formatted(
+					source,
+					target
+				)
+			);
+		}
+
+		return this.sourceValue.getRelationshipProblem().or(this.targetValue::getRelationshipProblem);
 	}
 
-	private boolean isInsideOr()
+	@Nonnull
+	@Override
+	public ImmutableList<OperatorAntlrCriteria> getMemberFilters()
 	{
-		return this.getSurroundingElement(AntlrOrCriteria.class).isPresent();
+		boolean filtersMember =
+			this.sourceValue instanceof AntlrMemberReferencePath ||
+			this.targetValue instanceof AntlrMemberReferencePath;
+		return filtersMember && !this.isJoin() && this.getRelationshipProblem().isEmpty() ?
+			Lists.immutable.with(this) :
+			Lists.immutable.empty();
+	}
+
+	@Nonnull
+	public AntlrMemberReferencePath getFilteredMember()
+	{
+		return this.sourceValue instanceof AntlrMemberReferencePath memberReferencePath ?
+			memberReferencePath :
+			(AntlrMemberReferencePath) this.targetValue;
 	}
 
 	@Override
@@ -210,7 +250,7 @@ public class OperatorAntlrCriteria
 	@Override
 	public boolean isMissingJoin()
 	{
-		return !this.isJoin();
+		return !this.isJoin() && this.getRelationshipProblem().isEmpty();
 	}
 
 	@Override
