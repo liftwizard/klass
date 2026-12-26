@@ -202,6 +202,7 @@ class CoverageExampleApplicationTest
 			2
 		);
 		this.assertUrlReturns("operatorFilteredSource.get", "operatorFilteredSource");
+		this.assertMetaUrlReturns("metaModel.enumerationByName.EscapedPrettyName", "enumeration/EscapedPrettyName");
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.inheritedPropertiesSecondSubclassSuperclassProjection();
 		this.superclassAssociationSourceWrites();
