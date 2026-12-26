@@ -72,7 +72,6 @@ public class ConcreteSubclassResource
         ConcreteSubclassList result = ConcreteSubclassFinder.findMany(queryOperation);
         // Deep fetch using projection AbstractSuperclassProjection
         result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass());
-        result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass());
         result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass().concreteSubclassSubClass());
 
         result.setOrderBy(ConcreteSubclassFinder.key().ascendingOrderBy());
@@ -94,7 +93,6 @@ public class ConcreteSubclassResource
 
         ConcreteSubclassList result = ConcreteSubclassFinder.findMany(queryOperation);
         // Deep fetch using projection AbstractSuperclassProjection
-        result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass());
         result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass());
         result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass().concreteSubclassSubClass());
 
