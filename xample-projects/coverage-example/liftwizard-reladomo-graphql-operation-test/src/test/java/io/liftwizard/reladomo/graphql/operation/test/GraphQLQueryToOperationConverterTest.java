@@ -546,7 +546,8 @@ public class GraphQLQueryToOperationConverterTest
 				"AbstractSubclassChild",
 				"AbstractSubclassToManyChild",
 				"AbstractInterfaceMember",
-				"AbstractTypeNameOnly"
+				"AbstractTypeNameOnly",
+				"AbstractInheritedId"
 			)
 			.each((abstractClassName) ->
 				builder.type(abstractClassName, (typeWiring) ->
