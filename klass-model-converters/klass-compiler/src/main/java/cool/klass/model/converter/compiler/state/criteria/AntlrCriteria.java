@@ -95,11 +95,5 @@ public abstract class AntlrCriteria
 		return this.filtersRows() ? Lists.immutable.with(this) : Lists.immutable.empty();
 	}
 
-	// TODO: Support 'in' and the string operators in the relationships that aggregations read
-	public boolean canFilterAggregation()
-	{
-		return false;
-	}
-
 	public abstract void visit(AntlrCriteriaVisitor visitor);
 }

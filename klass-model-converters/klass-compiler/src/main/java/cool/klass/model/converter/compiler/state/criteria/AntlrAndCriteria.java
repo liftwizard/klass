@@ -98,12 +98,6 @@ public class AntlrAndCriteria
 	}
 
 	@Override
-	public boolean canFilterAggregation()
-	{
-		return this.left.canFilterAggregation() && this.right.canFilterAggregation();
-	}
-
-	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
 		visitor.visitAnd(this);
