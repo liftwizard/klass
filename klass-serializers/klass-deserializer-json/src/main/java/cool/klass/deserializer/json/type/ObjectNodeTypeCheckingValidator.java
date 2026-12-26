@@ -28,6 +28,7 @@ import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.PropertyVisitor;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -169,11 +170,20 @@ public final class ObjectNodeTypeCheckingValidator
 			childJsonNode,
 			concreteClass
 				.getProperties()
-				.reject(Property::isPrivate)
+				.reject(ObjectNodeTypeCheckingValidator::isPrivateAndNeverSent)
 				.reject(Property::isTemporalRange)
 				.collect(NamedElement::getName)
 				.makeString()
 		);
 		this.contextStack.addError(error);
+	}
+
+	private static boolean isPrivateAndNeverSent(Property property)
+	{
+		return (
+			property instanceof DataTypeProperty dataTypeProperty &&
+			dataTypeProperty.isPrivate() &&
+			(dataTypeProperty.isForeignKey() || dataTypeProperty.isAudit() || dataTypeProperty.isTemporal())
+		);
 	}
 }

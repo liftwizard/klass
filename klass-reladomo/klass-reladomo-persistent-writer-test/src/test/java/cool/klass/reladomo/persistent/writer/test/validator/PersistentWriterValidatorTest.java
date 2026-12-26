@@ -343,6 +343,7 @@ class PersistentWriterValidatorTest
 		);
 		this.validate(updatePrivatePropertyOwner, "validate_with_private_value", 0);
 		this.validate(updatePrivatePropertyOwner, "validate_without_required_private_value", 0);
+		this.validate(updatePrivatePropertyOwner, "validate_extra_property", 0);
 
 		ValidationCase patchPrivatePropertyOwner = this.patchCase(
 			"Patch_PrivatePropertyOwner",
@@ -1024,7 +1025,6 @@ class PersistentWriterValidatorTest
 			"key",
 			"owner 1"
 		);
-		// TODO: Let a replace succeed for a class with a required private property, which the body may not carry
 		assertThatThrownBy(() ->
 			this.synchronize(
 				updatePrivatePropertyOwner,
@@ -1037,6 +1037,35 @@ class PersistentWriterValidatorTest
 			.hasMessage(
 				"May not set required property to null: 'PrivatePropertyOwner.requiredPrivateValue: String private'"
 			);
+
+		this.synchronize(
+			updatePrivatePropertyOwner,
+			"synchronize_private_value",
+			"PrivatePropertyOwnerProjection",
+			true
+		);
+		Klass privatePropertyOwner = updatePrivatePropertyOwner.klass();
+		assertThat(
+			this.reladomoDataStore.getDataTypeProperty(
+				updatePrivatePropertyOwner.persistentInstance(),
+				privatePropertyOwner,
+				privatePropertyOwner.getDataTypePropertyByName("privateValue")
+			)
+		).isEqualTo("private value 2");
+
+		this.synchronize(
+			updatePrivatePropertyOwner,
+			"synchronize_without_private_value",
+			"PrivatePropertyOwnerProjection",
+			true
+		);
+		assertThat(
+			this.reladomoDataStore.getDataTypeProperty(
+				updatePrivatePropertyOwner.persistentInstance(),
+				privatePropertyOwner,
+				privatePropertyOwner.getDataTypePropertyByName("privateValue")
+			)
+		).isNull();
 	}
 
 	@Test
@@ -1138,6 +1167,24 @@ class PersistentWriterValidatorTest
 			"SharedKeyForeignKeyChildWriterProjection",
 			2
 		);
+
+		this.create(
+			this.ownedCreateCase("Create_PrivatePropertyOwner", "PrivatePropertyOwner"),
+			"create_with_private_value",
+			"PrivatePropertyOwnerProjection"
+		);
+		Klass privatePropertyOwner = this.domainModel.getClassByName("PrivatePropertyOwner");
+		Object createdPrivatePropertyOwner = this.reladomoDataStore.findByKey(
+			privatePropertyOwner,
+			Maps.immutable.with(privatePropertyOwner.getDataTypePropertyByName("key"), "owner 3")
+		);
+		assertThat(
+			this.reladomoDataStore.getDataTypeProperty(
+				createdPrivatePropertyOwner,
+				privatePropertyOwner,
+				privatePropertyOwner.getDataTypePropertyByName("privateValue")
+			)
+		).isEqualTo("private value 3");
 	}
 
 	@Nonnull

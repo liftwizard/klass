@@ -1,1 +1,3 @@
-[]
+[
+	"Error at PrivatePropertyOwner.requiredPrivateValue. Expected value for required property 'PrivatePropertyOwner.requiredPrivateValue: String' but value was missing."
+]
