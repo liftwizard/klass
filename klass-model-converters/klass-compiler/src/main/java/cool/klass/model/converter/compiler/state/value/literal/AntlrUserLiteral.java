@@ -96,6 +96,13 @@ public class AntlrUserLiteral
 
 	@Nonnull
 	@Override
+	public Optional<String> getRelationshipProblem()
+	{
+		return Optional.of("cannot use 'user'");
+	}
+
+	@Nonnull
+	@Override
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
 		return Lists.immutable.with(AntlrPrimitiveType.STRING);

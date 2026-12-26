@@ -84,6 +84,12 @@ public abstract class AntlrExpressionValue
 		return Lists.immutable.with(this);
 	}
 
+	@Nonnull
+	public Optional<String> getRelationshipProblem()
+	{
+		return Optional.empty();
+	}
+
 	public boolean allowsForeignKeys()
 	{
 		return true;

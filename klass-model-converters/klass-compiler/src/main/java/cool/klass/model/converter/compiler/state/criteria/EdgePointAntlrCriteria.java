@@ -17,6 +17,7 @@
 package cool.klass.model.converter.compiler.state.criteria;
 
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -101,6 +102,7 @@ public class EdgePointAntlrCriteria
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		this.reportRelationshipProblem(compilerAnnotationHolder);
 		this.memberExpressionValue.reportErrors(compilerAnnotationHolder);
 		ListIterable<AntlrType> possibleTypes = this.memberExpressionValue.getPossibleTypes();
 		if (possibleTypes.anySatisfy((each) -> each.getTypeGetter() == PrimitiveType.TEMPORAL_RANGE))
@@ -125,10 +127,17 @@ public class EdgePointAntlrCriteria
 		// Intentionally blank
 	}
 
+	@Nonnull
+	@Override
+	protected Optional<String> getRelationshipProblem()
+	{
+		return this.memberExpressionValue.getRelationshipProblem();
+	}
+
 	@Override
 	public boolean isMissingJoin()
 	{
-		return true;
+		return this.getRelationshipProblem().isEmpty();
 	}
 
 	@Override

@@ -22,8 +22,10 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.criteria.OrCriteriaImpl.OrCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionOrContext;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrOrCriteria
 	extends AntlrBinaryCriteria
@@ -73,7 +75,30 @@ public class AntlrOrCriteria
 		// TODO: Error if both clauses are identical, or if any left true subclause is a subclause of the right
 		// Java | Probable bugs | Constant conditions & exceptions
 
+		this.reportFiltersOnBothSides(compilerAnnotationHolder);
 		super.reportErrors(compilerAnnotationHolder);
+	}
+
+	private void reportFiltersOnBothSides(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<OperatorAntlrCriteria> filters = this.getMemberFilters();
+		if (filters.isEmpty() || this.isInsideOr())
+		{
+			return;
+		}
+
+		AntlrMemberReferencePath firstMember = filters.getFirst().getFilteredMember();
+		filters
+			.reject((filter) -> filter.getFilteredMember().isThisMember() == firstMember.isThisMember())
+			.forEach((filter) ->
+				filter.reportRelationshipProblem(
+					compilerAnnotationHolder,
+					"filters '%s' inside the same '||' as '%s', and every filter inside one '||' has to be on the same class".formatted(
+						filter.getFilteredMember().getElementContext().getText(),
+						firstMember.getElementContext().getText()
+					)
+				)
+			);
 	}
 
 	@Override
