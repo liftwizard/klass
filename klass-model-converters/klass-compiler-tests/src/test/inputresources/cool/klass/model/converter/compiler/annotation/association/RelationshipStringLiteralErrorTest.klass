@@ -28,12 +28,36 @@ service LabeledTargetResource on LabeledTarget
         }
 }
 
+association LabeledSourceHasTypedLatinOKTargets
+{
+    typedLatinOKSource: LabeledSource[0..1];
+    typedLatinOKTargets: LabeledTarget[0..*];
+
+    relationship this.key == LabeledTarget.sourceKey && LabeledTarget.label == "café"
+}
+
+association LabeledSourceHasEscapedLastLatinOKTargets
+{
+    escapedLastLatinOKSource: LabeledSource[0..1];
+    escapedLastLatinOKTargets: LabeledTarget[0..*];
+
+    relationship this.key == LabeledTarget.sourceKey && LabeledTarget.label == "\u00FF"
+}
+
 association LabeledSourceHasPointingTargets
 {
     pointingSource: LabeledSource[0..1];
     pointingTargets: LabeledTarget[0..*];
 
     relationship this.key == LabeledTarget.sourceKey && LabeledTarget.label == "pointing ☝"
+}
+
+association LabeledSourceHasEscapedFirstWideTargets
+{
+    escapedFirstWideSource: LabeledSource[0..1];
+    escapedFirstWideTargets: LabeledTarget[0..*];
+
+    relationship this.key == LabeledTarget.sourceKey && LabeledTarget.label == "\u0100"
 }
 
 association LabeledSourceHasTargets

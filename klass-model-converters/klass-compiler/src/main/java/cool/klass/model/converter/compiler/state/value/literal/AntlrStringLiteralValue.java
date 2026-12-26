@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
 import cool.klass.model.meta.domain.value.literal.StringLiteralValueImpl.StringLiteralValueBuilder;
 import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
+import org.apache.commons.text.StringEscapeUtils;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -47,18 +48,24 @@ public final class AntlrStringLiteralValue
 		this.value = Objects.requireNonNull(value);
 	}
 
+	@Nonnull
+	public static String unquote(@Nonnull String quotedText)
+	{
+		return StringEscapeUtils.unescapeJava(quotedText.substring(1, quotedText.length() - 1));
+	}
+
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		String text = this.getElementContext().getText();
-		if (text.chars().allMatch((character) -> character <= 127))
+		if (this.value.chars().allMatch((character) -> character <= AntlrRelationship.LAST_STRING_LITERAL_CHARACTER))
 		{
 			return;
 		}
 
 		String problem =
-			"compares with string literal %s, but a string literal in a relationship can only hold ASCII characters".formatted(
-				text
+			"compares with string literal %s, but a string literal in a relationship can only hold characters up to U+%04X".formatted(
+				this.getElementContext().getText(),
+				(int) AntlrRelationship.LAST_STRING_LITERAL_CHARACTER
 			);
 		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
 			relationship.reportUnsupported(compilerAnnotationHolder, "ERR_REL_STR", this, problem)

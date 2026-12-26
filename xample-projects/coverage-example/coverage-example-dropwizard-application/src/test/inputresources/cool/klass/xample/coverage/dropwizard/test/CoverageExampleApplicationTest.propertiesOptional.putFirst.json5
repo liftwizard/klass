@@ -1,6 +1,6 @@
 {
 	propertiesOptionalId: 1,
-	optionalString: 'quote " backslash \\ unicode ☝',
+	optionalString: 'quote " backslash \\ unicode ☝ repeated A octal \u0000 \u001F ÿ  0 \u00078',
 	optionalInteger: 1,
 	optionalLong: 100000000000,
 	optionalDouble: 1.0123456789,
