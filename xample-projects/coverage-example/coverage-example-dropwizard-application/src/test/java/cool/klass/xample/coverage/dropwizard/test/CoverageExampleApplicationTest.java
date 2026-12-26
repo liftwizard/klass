@@ -222,6 +222,7 @@ class CoverageExampleApplicationTest
 		this.propertiesOptionalPutNowAndInfinity();
 		this.versionedOwnedSourcePutNewItem();
 		this.inheritedPropertiesFirstSubclassPostMultipleWithProjection();
+		this.aggregatePropertiesSourceWritesThenReads();
 	}
 
 	/**
@@ -737,6 +738,36 @@ class CoverageExampleApplicationTest
 				.request()
 				.header("Authorization", "Impersonation test-user")
 				.post(Entity.json(this.slurp(testName + ".json5")))
+		);
+	}
+
+	private void aggregatePropertiesSourceWritesThenReads()
+	{
+		var postTestName = "aggregatePropertiesSource.post";
+		Client client = this.getClient(postTestName);
+		this.assertResponse(postTestName, Status.CREATED, 1, () ->
+			client
+				.target("http://localhost:{port}/api/aggregatePropertiesSource")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+			client
+				.target("http://localhost:{port}/api/aggregatePropertiesSource/AggregatePropertiesSource key 1 ☝")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("aggregatePropertiesSource.put.json5")))
+		);
+
+		this.assertUrlReturns("aggregatePropertiesSource.get", "aggregatePropertiesSource", 1);
+		this.assertUrlReturns(
+			"aggregatePropertiesSource.getVersions",
+			"aggregatePropertiesSource/AggregatePropertiesSource key 1 ☝/versions",
+			1
 		);
 	}
 

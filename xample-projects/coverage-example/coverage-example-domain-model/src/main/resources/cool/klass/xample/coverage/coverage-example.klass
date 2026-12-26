@@ -2979,3 +2979,80 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : AbstractInheritedPropertiesProjection;
         }
 }
+
+// A temporal source whose aggregate properties are computed over its owned targets, as of each version of the source.
+class AggregatePropertiesSource
+    systemTemporal
+{
+    key: String key;
+    value: String;
+
+    aggregateCount: Long { count(this.targets) }
+    aggregateExists: Boolean { exists(this.targets) }
+    aggregateNotExists: Boolean { notExists(this.targets) }
+    aggregateMinimumAddedOn: Instant? { min(this.targets.addedOn) }
+    aggregateMaximumAddedOn: Instant? { max(this.targets.addedOn) }
+    aggregateSumOfQuantity: Long { sum(this.targets.quantity) }
+    aggregateAverageQuantity: Double? { average(this.targets.quantity) }
+}
+
+class AggregatePropertiesTarget
+    systemTemporal
+{
+    sourceKey: String key private;
+    name: String key;
+    quantity: Integer;
+    addedOn: Instant;
+}
+
+association AggregatePropertiesSourceHasTargets
+{
+    source: AggregatePropertiesSource[1..1];
+    targets: AggregatePropertiesTarget[0..*] owned;
+
+    relationship this.key == AggregatePropertiesTarget.sourceKey
+}
+
+projection AggregatePropertiesSourceProjection on AggregatePropertiesSource
+{
+    key                     : "AggregatePropertiesSource key",
+    value                   : "AggregatePropertiesSource value",
+    aggregateCount          : "AggregatePropertiesSource aggregateCount",
+    aggregateExists         : "AggregatePropertiesSource aggregateExists",
+    aggregateNotExists      : "AggregatePropertiesSource aggregateNotExists",
+    aggregateMinimumAddedOn : "AggregatePropertiesSource aggregateMinimumAddedOn",
+    aggregateMaximumAddedOn : "AggregatePropertiesSource aggregateMaximumAddedOn",
+    aggregateSumOfQuantity  : "AggregatePropertiesSource aggregateSumOfQuantity",
+    aggregateAverageQuantity: "AggregatePropertiesSource aggregateAverageQuantity",
+}
+
+service AggregatePropertiesSourceResource on AggregatePropertiesSource
+{
+    /aggregatePropertiesSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AggregatePropertiesSourceProjection;
+            orderBy     : this.key ascending;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : AggregatePropertiesSourceProjection;
+        }
+    /aggregatePropertiesSource/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+    /aggregatePropertiesSource/{key: String[1..1]}/versions
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.key == key && this.system equalsEdgePoint;
+            projection  : AggregatePropertiesSourceProjection;
+            orderBy     : this.systemFrom ascending;
+        }
+}

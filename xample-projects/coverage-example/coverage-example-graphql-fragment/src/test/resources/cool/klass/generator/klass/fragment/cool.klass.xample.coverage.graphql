@@ -1117,6 +1117,34 @@ fragment TypeNameOnlySecondSubclassFragment on TypeNameOnlySecondSubclass
 	value
 }
 
+fragment AggregatePropertiesSourceFragment on AggregatePropertiesSource
+{
+	key
+	systemFrom
+	systemTo
+	value
+	aggregateCount
+	aggregateExists
+	aggregateNotExists
+	aggregateMinimumAddedOn
+	aggregateMaximumAddedOn
+	aggregateSumOfQuantity
+	aggregateAverageQuantity
+	targets
+	{
+		...AggregatePropertiesTargetFragment
+	}
+}
+
+fragment AggregatePropertiesTargetFragment on AggregatePropertiesTarget
+{
+	name
+	systemFrom
+	systemTo
+	quantity
+	addedOn
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

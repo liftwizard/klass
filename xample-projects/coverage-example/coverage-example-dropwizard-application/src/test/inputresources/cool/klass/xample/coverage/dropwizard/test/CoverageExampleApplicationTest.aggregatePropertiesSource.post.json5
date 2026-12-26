@@ -1,0 +1,5 @@
+{
+	key: "AggregatePropertiesSource key without targets",
+	value: "AggregatePropertiesSource value without targets",
+	targets: [],
+}

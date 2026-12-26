@@ -43,6 +43,16 @@ key                           , value
 "AbstractTypeNameOnly key 3 ☝", "AbstractTypeNameOnly value 3 ☝"
 "AbstractTypeNameOnly key 4 ✌", "AbstractTypeNameOnly value 4 ✌"
 
+class cool.klass.xample.coverage.AggregatePropertiesSource
+systemFrom             , systemTo, key                                , value
+"1999-12-31 23:59:00.0", null    , "AggregatePropertiesSource key 1 ☝", "AggregatePropertiesSource value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "AggregatePropertiesSource key 2 ✌", "AggregatePropertiesSource value 2 ✌"
+
+class cool.klass.xample.coverage.AggregatePropertiesTarget
+systemFrom             , systemTo, sourceKey                          , name                                , quantity, addedOn
+"1999-12-31 23:59:00.0", null    , "AggregatePropertiesSource key 1 ☝", "AggregatePropertiesTarget name 1 ☝",        1, "1999-12-31 23:59:00.0"
+"1999-12-31 23:59:00.0", null    , "AggregatePropertiesSource key 2 ✌", "AggregatePropertiesTarget name 2 ✌",        2, "2000-01-01 00:00:00.0"
+
 class cool.klass.xample.coverage.ClassOwningClassWithDerivedProperty
 key
 "ClassOwningClassWithDerivedProperty key 1 ☝"
