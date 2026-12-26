@@ -917,6 +917,31 @@ projection TypeNameOnlySecondSubclassProjection on TypeNameOnlySecondSubclass
     value: "AbstractTypeNameOnly value",
 }
 
+projection AggregatePropertiesSourceProjection on AggregatePropertiesSource
+{
+    key: "AggregatePropertiesSource key",
+    systemFrom: "AggregatePropertiesSource systemFrom",
+    systemTo: "AggregatePropertiesSource systemTo",
+    value: "AggregatePropertiesSource value",
+    aggregateCount: "AggregatePropertiesSource aggregateCount",
+    aggregateExists: "AggregatePropertiesSource aggregateExists",
+    aggregateNotExists: "AggregatePropertiesSource aggregateNotExists",
+    aggregateMinimumAddedOn: "AggregatePropertiesSource aggregateMinimumAddedOn",
+    aggregateMaximumAddedOn: "AggregatePropertiesSource aggregateMaximumAddedOn",
+    aggregateSumOfQuantity: "AggregatePropertiesSource aggregateSumOfQuantity",
+    aggregateAverageQuantity: "AggregatePropertiesSource aggregateAverageQuantity",
+    targets: AggregatePropertiesTargetProjection,
+}
+
+projection AggregatePropertiesTargetProjection on AggregatePropertiesTarget
+{
+    name: "AggregatePropertiesTarget name",
+    systemFrom: "AggregatePropertiesTarget systemFrom",
+    systemTo: "AggregatePropertiesTarget systemTo",
+    quantity: "AggregatePropertiesTarget quantity",
+    addedOn: "AggregatePropertiesTarget addedOn",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
