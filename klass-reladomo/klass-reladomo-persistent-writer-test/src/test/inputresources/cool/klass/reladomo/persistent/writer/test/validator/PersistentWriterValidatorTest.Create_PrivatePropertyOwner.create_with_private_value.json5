@@ -1,0 +1,6 @@
+{
+	key: "owner 3",
+	privateValue: "private value 3",
+	requiredPrivateValue: "required private value 3",
+	value: "owner value 3",
+}

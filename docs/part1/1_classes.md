@@ -34,4 +34,4 @@ class Answer
 
 `Answer` also has **`id`** and **`body`** but no `title`.
 
-`Answer` has **`questionId`** with the `private` modifier. It's private to the data-layer; it will be used as a foreign key. Private properties cannot appear in projections, so `questionId` won't be part of service bodies; neither request bodies nor response bodies.
+`Answer` has **`questionId`** with the `private` modifier. It's private to the data-layer; it will be used as a foreign key. Private properties cannot appear in projections, so `questionId` won't be part of response bodies. A private property that is not a foreign key can still be set in a request body.

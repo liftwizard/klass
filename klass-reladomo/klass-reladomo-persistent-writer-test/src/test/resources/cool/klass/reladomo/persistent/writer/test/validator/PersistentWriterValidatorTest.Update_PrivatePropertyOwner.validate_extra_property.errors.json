@@ -1,0 +1,3 @@
+[
+	"Error at PrivatePropertyOwner. No such property 'PrivatePropertyOwner.extra' but got \"extra value\". Expected properties: key, privateValue, requiredPrivateValue, value."
+]
