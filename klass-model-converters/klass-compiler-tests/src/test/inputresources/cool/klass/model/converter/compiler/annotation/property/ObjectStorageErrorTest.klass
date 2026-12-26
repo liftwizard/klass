@@ -51,3 +51,10 @@ class MissingDigest
     id     : Long id;
     content: String objectStorage(this.missing, "sha256");
 }
+
+class UnknownAlgorithm
+{
+    id     : Long id;
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "md5");
+}
