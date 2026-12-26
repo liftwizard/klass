@@ -152,7 +152,7 @@ public class AntlrAggregation
 			"ERR_AGG_MUL",
 			message,
 			Lists.immutable.with(this.associationEndReference, this.associationEnd.getMultiplicity()),
-			Lists.immutable.with(this.associationEnd)
+			this.associationEnd.getQualifiedNameElements()
 		);
 	}
 
@@ -191,7 +191,7 @@ public class AntlrAggregation
 				"ERR_AGG_FKY",
 				message,
 				Lists.immutable.with(this.associationEndReference),
-				Lists.immutable.with(this.associationEnd)
+				this.associationEnd.getQualifiedNameElements()
 			);
 		}
 	}
@@ -236,7 +236,7 @@ public class AntlrAggregation
 			"ERR_AGG_PTH",
 			message,
 			Lists.immutable.with(this.associationEndReference),
-			Lists.immutable.with(this.associationEnd)
+			this.associationEnd.getQualifiedNameElements()
 		);
 	}
 

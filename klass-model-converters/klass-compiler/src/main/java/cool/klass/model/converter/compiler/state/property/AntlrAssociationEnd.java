@@ -273,7 +273,7 @@ public class AntlrAssociationEnd
 				"ERR_VER_END",
 				message,
 				Lists.immutable.<IAntlrElement>with(this.classReference).newWithAll(this.getModifiersByName("version")),
-				Lists.immutable.with(this.getType())
+				Lists.immutable.<IAntlrElement>with(this.getType(), this.opposite.classReference)
 			);
 		}
 		if (
@@ -293,7 +293,7 @@ public class AntlrAssociationEnd
 				"ERR_VER_TYP",
 				message,
 				Lists.immutable.<IAntlrElement>with(this).newWithAll(this.getType().getVersionModifiers()),
-				Lists.immutable.with(this.classReference)
+				Lists.immutable.with(this.classReference, this.opposite.classReference)
 			);
 		}
 	}
@@ -357,7 +357,7 @@ public class AntlrAssociationEnd
 					"ERR_ASS_PLU",
 					message,
 					Lists.immutable.with(this),
-					Lists.immutable.with(this.classReference, this.multiplicity)
+					Lists.immutable.with(this.classReference, this.multiplicity, this.opposite.classReference)
 				);
 			}
 		}
@@ -406,7 +406,12 @@ public class AntlrAssociationEnd
 			this.getCompilationUnit().get().getSourceName(),
 			this.getType().getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_ASO_ORD", message, this, this.getElementContext().classReference());
+		compilerAnnotationHolder.add(
+			"ERR_ASO_ORD",
+			message,
+			Lists.immutable.with(this.classReference),
+			this.getOwnerReferences()
+		);
 	}
 
 	private void reportForeignKeyMismatches(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -531,11 +536,13 @@ public class AntlrAssociationEnd
 		);
 
 		// An inferred relationship is drawn by underlining its whole association, which would hide the conflicting parts.
+		ImmutableList<AntlrDataTypePropertyReference> references = mismatchedForeignKeys
+			.flatCollect(this::getForeignKeyReferences)
+			.reject(AntlrElement::hasMacro);
 		ImmutableList<IAntlrElement> relatedElements = Lists.immutable
 			.<IAntlrElement>withAll(mismatchedForeignKeys.reject(offendingElements::contains))
-			.newWithAll(
-				mismatchedForeignKeys.flatCollect(this::getForeignKeyReferences).reject(AntlrElement::hasMacro)
-			);
+			.newWithAll(references)
+			.newWithAll(references.isEmpty() ? this.getOwnerReferences() : Lists.immutable.empty());
 		compilerAnnotationHolder.add(annotationCode, message, offendingElements, relatedElements, severity);
 	}
 
