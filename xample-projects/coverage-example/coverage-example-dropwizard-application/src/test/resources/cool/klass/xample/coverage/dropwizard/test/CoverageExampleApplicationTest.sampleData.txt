@@ -248,6 +248,21 @@ key                               , secondValue
 "AbstractPolymorphicChild key 3 ☝", "PolymorphicSecondChild secondValue 1 ☝"
 "AbstractPolymorphicChild key 4 ✌", "PolymorphicSecondChild secondValue 2 ✌"
 
+class cool.klass.xample.coverage.PrivateIdOnlyTarget
+id, sourceKey
+ 1, "PrivateKeyOnlySource key 1 ☝"
+ 2, "PrivateKeyOnlySource key 2 ✌"
+
+class cool.klass.xample.coverage.PrivateKeyOnlySource
+key
+"PrivateKeyOnlySource key 1 ☝"
+"PrivateKeyOnlySource key 2 ✌"
+
+class cool.klass.xample.coverage.PrivateKeyOnlyTarget
+sourceKey
+"PrivateKeyOnlySource key 1 ☝"
+"PrivateKeyOnlySource key 2 ✌"
+
 class cool.klass.xample.coverage.PrivateReferenceSource
 key                             , targetKey                       , value
 "PrivateReferenceSource key 1 ☝", "PrivateReferenceTarget key 1 ☝", "PrivateReferenceSource value 1 ☝"
