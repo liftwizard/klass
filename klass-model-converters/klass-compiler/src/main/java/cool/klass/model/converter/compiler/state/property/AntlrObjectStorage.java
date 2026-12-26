@@ -97,5 +97,6 @@ public class AntlrObjectStorage
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.digestPath.reportErrors(compilerAnnotationHolder);
+		this.algorithm.reportErrors(compilerAnnotationHolder);
 	}
 }

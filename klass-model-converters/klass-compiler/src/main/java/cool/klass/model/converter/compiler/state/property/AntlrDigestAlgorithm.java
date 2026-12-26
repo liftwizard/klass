@@ -21,13 +21,18 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.grammar.KlassParser.DigestAlgorithmContext;
+import org.eclipse.collections.api.factory.Maps;
+import org.eclipse.collections.api.map.ImmutableMap;
 
 public class AntlrDigestAlgorithm
 	extends AntlrElement
 {
+	private static final ImmutableMap<String, Integer> HEX_DIGEST_LENGTHS = Maps.immutable.with("sha256", 64);
+
 	@Nonnull
 	private final AntlrDataTypeProperty<?> owningProperty;
 
@@ -59,5 +64,26 @@ public class AntlrDigestAlgorithm
 	{
 		String quoted = this.getElementContext().StringLiteral().getText();
 		return quoted.substring(1, quoted.length() - 1);
+	}
+
+	public boolean isKnown()
+	{
+		return HEX_DIGEST_LENGTHS.containsKey(this.getName());
+	}
+
+	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.isKnown())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected the algorithm of '%s' to be one of %s but found %s.",
+			this.owningProperty,
+			HEX_DIGEST_LENGTHS.keysView().collect((each) -> '"' + each + '"'),
+			this.getElementContext().getText()
+		);
+		compilerAnnotationHolder.add("ERR_OBS_ALG", message, this);
 	}
 }
