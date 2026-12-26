@@ -202,6 +202,7 @@ class CoverageExampleApplicationTest
 			2
 		);
 		this.inheritedPropertiesFirstSubclassWrites();
+		this.inheritedPropertiesSecondSubclassSuperclassProjection();
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
 		this.subclassChildOwnerWrites();
@@ -660,6 +661,29 @@ class CoverageExampleApplicationTest
 		);
 
 		this.assertUrlReturns(path + ".getAfterPost", createdPath, expectedGetDatabaseCount);
+	}
+
+	private void inheritedPropertiesSecondSubclassSuperclassProjection()
+	{
+		var postTestName = "inheritedPropertiesSecondSubclass.post";
+		Client client = this.getClient(postTestName);
+		this.assertResponse(postTestName, Status.CREATED, 0, () ->
+			client
+				.target("http://localhost:{port}/api/inheritedPropertiesSecondSubclass")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
+
+		// TODO: Reading a subclass through a projection on its superclass fails with a ClassCastException, because the subclass's Reladomo object is serialized as an object of the projection's class.
+		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.BAD_REQUEST, 2, () ->
+			client
+				.target("http://localhost:{port}/api/inheritedPropertiesSecondSubclass")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.get()
+		);
 	}
 
 	private void inheritedPropertiesFirstSubclassWrites()
