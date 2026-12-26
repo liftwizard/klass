@@ -1140,6 +1140,15 @@ public class ReladomoDataStore
 			throw new AssertionError("Expected " + subClass + " to be a strict subtype of " + superClass);
 		}
 
+		Klass directSuperClass = subClass.getSuperClass().orElseThrow();
+		if (directSuperClass != superClass)
+		{
+			Object directSuperClassInstance = this.getSubClass(persistentInstance, superClass, directSuperClass);
+			return directSuperClassInstance == null ?
+				null :
+				this.getSubClass(directSuperClassInstance, directSuperClass, subClass);
+		}
+
 		RelatedFinder<?> finder = this.getRelatedFinder(superClass);
 
 		String relationshipName = UPPER_TO_LOWER_CAMEL.convert(subClass.getName()) + "SubClass";

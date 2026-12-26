@@ -991,20 +991,18 @@ class CoverageExampleApplicationTest
 
 	private void abstractMultiLevelSuperclassWrites()
 	{
-		Client client = this.getClient("abstractMultiLevelSuperclass.post");
-		// TODO: Creating a class two levels below the abstract class of the service fails while writing the response, so nothing is stored.
-		this.assertResponseStatus(
+		var postTestName = "abstractMultiLevelSuperclass.post";
+		Client client = this.getClient(postTestName);
+		this.assertResponse(postTestName, Status.CREATED, 0, () ->
 			client
 				.target("http://localhost:{port}/api/abstractMultiLevelSuperclass")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
 				.request()
 				.header("Authorization", "Impersonation test-user")
-				.post(Entity.json(this.slurp("abstractMultiLevelSuperclass.post.json5"))),
-			Status.INTERNAL_SERVER_ERROR
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		// TODO: Replacing it fails, because only a direct subclass is found from its superclass.
-		this.assertResponseStatus(
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
 			client
 				.target(
 					"http://localhost:{port}/api/abstractMultiLevelSuperclass/AbstractMultiLevelSuperclass key 1 ☝"
@@ -1012,8 +1010,7 @@ class CoverageExampleApplicationTest
 				.resolveTemplate("port", this.appExtension.getLocalPort())
 				.request()
 				.header("Authorization", "Impersonation test-user")
-				.put(Entity.json(this.slurp("abstractMultiLevelSuperclass.put.json5"))),
-			Status.INTERNAL_SERVER_ERROR
+				.put(Entity.json(this.slurp("abstractMultiLevelSuperclass.put.json5")))
 		);
 		this.assertUrlReturns("abstractMultiLevelSuperclass.getAfterPut", "abstractMultiLevelSuperclass", 3);
 	}
