@@ -37,15 +37,15 @@ public interface ReladomoReadableClassWithAggregateProperty
     @Nonnull
     double getAggregateSumOfDouble();
 
-    double getAggregateAverage();
+    Double getAggregateAverage();
 
-    int getAggregateMinimumSize();
+    Integer getAggregateMinimumSize();
 
-    long getAggregateMaximumQuantity();
+    Long getAggregateMaximumQuantity();
 
-    float getAggregateMinimumRatio();
+    Float getAggregateMinimumRatio();
 
-    double getAggregateMaximumWeight();
+    Double getAggregateMaximumWeight();
 
     String getAggregateMinimumName();
 

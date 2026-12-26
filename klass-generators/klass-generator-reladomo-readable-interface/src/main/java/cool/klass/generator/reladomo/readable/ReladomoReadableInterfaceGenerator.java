@@ -104,10 +104,17 @@ public class ReladomoReadableInterfaceGenerator
 		String propertyName = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, property.getName());
 		PrimitiveType primitiveType = property.getType();
 		String javaReturnType = property.isComputed() ?
-			primitiveType.getPrimitiveJavaClass().getSimpleName() :
+			ReladomoReadableInterfaceGenerator.getComputedJavaClass(property).getSimpleName() :
 			PrimitiveToReladomoTypeVisitor.getJavaType(primitiveType);
 		String prefix = primitiveType == PrimitiveType.BOOLEAN ? "is" : "get";
 
 		return String.format("%s%s    %s %s%s();%n", comment, nonNull, javaReturnType, prefix, propertyName);
+	}
+
+	private static Class<?> getComputedJavaClass(PrimitiveProperty property)
+	{
+		return property.isAggregate() && property.isOptional() ?
+			property.getType().getJavaClass() :
+			property.getType().getPrimitiveJavaClass();
 	}
 }

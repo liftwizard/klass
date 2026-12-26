@@ -2,6 +2,9 @@ package cool.klass.test;
 
 import java.time.Instant;
 import java.time.LocalDate;
+
+import com.gs.fw.common.mithra.AggregateData;
+import com.gs.fw.common.mithra.AggregateList;
 import cool.klass.test.reladomo.readable.ReladomoReadableClassWithAggregateProperty;
 
 /**
@@ -21,112 +24,132 @@ public class ClassWithAggregateProperty
     @Override
     public long getAggregateCount()
     {
-        // TODO implement derived property: aggregateCount
-        return 100000000000L;
+        return this.getItems().count();
     }
 
     @Override
     public int getAggregateCountInteger()
     {
-        // TODO implement derived property: aggregateCountInteger
-        return 1;
+        return this.getItems().count();
     }
 
     @Override
     public boolean isAggregateExists()
     {
-        // TODO implement derived property: aggregateExists
-        return true;
+        return this.getItems().count() > 0;
     }
 
     @Override
     public boolean isAggregateNotExists()
     {
-        // TODO implement derived property: aggregateNotExists
-        return true;
+        return this.getItems().count() == 0;
     }
 
     @Override
     public long getAggregateSumOfInteger()
     {
-        // TODO implement derived property: aggregateSumOfInteger
-        return 100000000000L;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("sum", ItemFinder.size().times(1.0).sum());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("sum") ? 0 : aggregateData.getAttributeAsLong("sum");
     }
 
     @Override
     public long getAggregateSumOfLong()
     {
-        // TODO implement derived property: aggregateSumOfLong
-        return 100000000000L;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("sum", ItemFinder.quantity().sum());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("sum") ? 0 : aggregateData.getAttributeAsLong("sum");
     }
 
     @Override
     public double getAggregateSumOfFloat()
     {
-        // TODO implement derived property: aggregateSumOfFloat
-        return 1.0123456789;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("sum", ItemFinder.ratio().times(1.0).sum());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("sum") ? 0 : aggregateData.getAttributeAsDouble("sum");
     }
 
     @Override
     public double getAggregateSumOfDouble()
     {
-        // TODO implement derived property: aggregateSumOfDouble
-        return 1.0123456789;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("sum", ItemFinder.weight().sum());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("sum") ? 0 : aggregateData.getAttributeAsDouble("sum");
     }
 
     @Override
-    public double getAggregateAverage()
+    public Double getAggregateAverage()
     {
-        // TODO implement derived property: aggregateAverage
-        return 1.0123456789;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("average", ItemFinder.quantity().times(1.0).avg());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("average") ? null : aggregateData.getAttributeAsDouble("average");
     }
 
     @Override
-    public int getAggregateMinimumSize()
+    public Integer getAggregateMinimumSize()
     {
-        // TODO implement derived property: aggregateMinimumSize
-        return 1;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("min", ItemFinder.size().min());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("min") ? null : aggregateData.getAttributeAsInteger("min");
     }
 
     @Override
-    public long getAggregateMaximumQuantity()
+    public Long getAggregateMaximumQuantity()
     {
-        // TODO implement derived property: aggregateMaximumQuantity
-        return 100000000000L;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("max", ItemFinder.quantity().max());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("max") ? null : aggregateData.getAttributeAsLong("max");
     }
 
     @Override
-    public float getAggregateMinimumRatio()
+    public Float getAggregateMinimumRatio()
     {
-        // TODO implement derived property: aggregateMinimumRatio
-        return 1.0123457f;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("min", ItemFinder.ratio().min());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("min") ? null : aggregateData.getAttributeAsFloat("min");
     }
 
     @Override
-    public double getAggregateMaximumWeight()
+    public Double getAggregateMaximumWeight()
     {
-        // TODO implement derived property: aggregateMaximumWeight
-        return 1.0123456789;
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("max", ItemFinder.weight().max());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("max") ? null : aggregateData.getAttributeAsDouble("max");
     }
 
     @Override
     public String getAggregateMinimumName()
     {
-        // TODO implement derived property: aggregateMinimumName
-        return "ClassWithAggregateProperty aggregateMinimumName 1 \u261D";
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("min", ItemFinder.name().min());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("min") ? null : aggregateData.getAttributeAsString("min");
     }
 
     @Override
     public Instant getAggregateMaximumAddedOn()
     {
-        // TODO implement derived property: aggregateMaximumAddedOn
-        return Instant.parse("1999-12-31T23:59:00Z");
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("max", ItemFinder.addedOn().max());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("max") ? null : aggregateData.getAttributeAsTimestamp("max").toInstant();
     }
 
     @Override
     public LocalDate getAggregateMinimumDueOn()
     {
-        // TODO implement derived property: aggregateMinimumDueOn
-        return LocalDate.parse("1999-12-31");
+        var aggregateList = new AggregateList(this.getItems().getOperation());
+        aggregateList.addAggregateAttribute("min", ItemFinder.dueOn().min());
+        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);
+        return aggregateData.isAttributeNull("min") ? null : new java.sql.Date(aggregateData.getAttributeAsDate("min").getTime()).toLocalDate();
     }
 }
