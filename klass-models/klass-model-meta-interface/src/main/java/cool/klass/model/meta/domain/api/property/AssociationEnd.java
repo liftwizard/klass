@@ -16,13 +16,10 @@
 
 package cool.klass.model.meta.domain.api.property;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
-import org.eclipse.collections.api.list.ImmutableList;
 
 public interface AssociationEnd
 	extends ReferenceProperty
@@ -85,23 +82,8 @@ public interface AssociationEnd
 	 */
 	boolean holdsForeignKey();
 
-	@Nonnull
-	default Optional<AssociationEnd> getUnfilteredEndWithSameForeignKey()
+	default boolean holdsFilteredForeignKey()
 	{
-		if (!this.holdsForeignKey() || !this.getOwningAssociation().getCriteria().filtersRows())
-		{
-			return Optional.empty();
-		}
-
-		ImmutableList<DataTypeProperty> foreignKeys = this.getOwningClassifier()
-			.getDataTypeProperties()
-			.selectWith(DataTypeProperty::isForeignKeyOf, this);
-		return this.getOwningClassifier()
-			.getAssociationEnds()
-			.detectOptional(
-				(associationEnd) ->
-					!associationEnd.getOwningAssociation().getCriteria().filtersRows() &&
-					foreignKeys.allSatisfyWith(DataTypeProperty::isForeignKeyOf, associationEnd)
-			);
+		return this.holdsForeignKey() && this.getOwningAssociation().getCriteria().filtersRows();
 	}
 }

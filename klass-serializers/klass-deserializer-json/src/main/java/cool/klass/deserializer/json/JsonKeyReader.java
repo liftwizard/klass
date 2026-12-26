@@ -82,7 +82,7 @@ public final class JsonKeyReader
 
 		return keysMatchingThisForeignKey
 			.keyValuesView()
-			.reject((pair) -> pair.getOne().getUnfilteredEndWithSameForeignKey().isPresent())
+			.reject((pair) -> pair.getOne().holdsFilteredForeignKey())
 			.flatCollect((pair) ->
 				JsonKeyReader.readKeysOfReference(
 					keyProperty,
