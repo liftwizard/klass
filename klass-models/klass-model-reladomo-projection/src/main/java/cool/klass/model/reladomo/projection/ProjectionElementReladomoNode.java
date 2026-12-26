@@ -72,27 +72,26 @@ public interface ProjectionElementReladomoNode
 
 	private void getDeepFetchStrings(MutableList<String> result, MutableStack<String> stack)
 	{
-		if (this instanceof ProjectionDataTypePropertyReladomoNode)
-		{
-			if (stack.size() > 1)
-			{
-				String string = stack.toList().asReversed().makeString("");
-				result.add(string);
-			}
-			return;
-		}
-
 		stack.push(this.getShortString());
+		String string = stack.toList().asReversed().makeString("");
 		if (this.isLeaf() || this.getRootReladomoNode() != null)
 		{
-			String string = stack.toList().asReversed().makeString("");
 			result.add(string);
 		}
 		else
 		{
+			boolean isOwnPathAdded = stack.size() == 1;
 			for (ProjectionElementReladomoNode child : this.getChildren())
 			{
-				child.getDeepFetchStrings(result, stack);
+				if (!(child instanceof ProjectionDataTypePropertyReladomoNode))
+				{
+					child.getDeepFetchStrings(result, stack);
+				}
+				else if (!isOwnPathAdded)
+				{
+					result.add(string);
+					isOwnPathAdded = true;
+				}
 			}
 		}
 		stack.pop();
