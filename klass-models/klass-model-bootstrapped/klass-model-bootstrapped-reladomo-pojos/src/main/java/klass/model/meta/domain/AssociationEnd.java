@@ -39,12 +39,13 @@ public class AssociationEnd
 	@Override
 	public String toString()
 	{
+		ReferenceProperty referenceProperty = this.getReferencePropertySuperClass();
 		return String.format(
 			"%s.%s: %s[%s]",
 			this.getOwningClass().getName(),
 			this.getName(),
-			this.getResultType().getName(),
-			this.getMultiplicity()
+			referenceProperty.getResultType().getName(),
+			referenceProperty.getMultiplicity()
 		);
 	}
 }

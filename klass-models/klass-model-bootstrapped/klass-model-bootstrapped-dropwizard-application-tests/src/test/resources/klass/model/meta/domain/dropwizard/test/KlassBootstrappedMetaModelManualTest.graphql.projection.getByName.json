@@ -67,7 +67,7 @@
 						"qualifyingClassifier": null,
 						"referenceProperty":
 						{
-							"owningClass":
+							"owningClassifier":
 							{
 								"name": "Classifier"
 							},
@@ -86,7 +86,7 @@
 						"qualifyingClassifier": null,
 						"referenceProperty":
 						{
-							"owningClass":
+							"owningClassifier":
 							{
 								"name": "Classifier"
 							},
@@ -105,7 +105,7 @@
 						"qualifyingClassifier": null,
 						"referenceProperty":
 						{
-							"owningClass":
+							"owningClassifier":
 							{
 								"name": "Classifier"
 							},
@@ -124,7 +124,7 @@
 						"qualifyingClassifier": null,
 						"referenceProperty":
 						{
-							"owningClass":
+							"owningClassifier":
 							{
 								"name": "Klass"
 							},
@@ -156,7 +156,7 @@
 						"qualifyingClassifier": null,
 						"referenceProperty":
 						{
-							"owningClass":
+							"owningClassifier":
 							{
 								"name": "Klass"
 							},
@@ -188,7 +188,7 @@
 						"qualifyingClassifier": null,
 						"referenceProperty":
 						{
-							"owningClass":
+							"owningClassifier":
 							{
 								"name": "Klass"
 							},

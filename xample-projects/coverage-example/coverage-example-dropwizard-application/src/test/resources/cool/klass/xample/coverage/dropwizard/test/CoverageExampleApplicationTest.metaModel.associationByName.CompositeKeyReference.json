@@ -4,23 +4,23 @@
 	"associationEnds": [
 		{
 			"name": "sources",
-			"direction": "source",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "CompositeKeyReferenceSource"
 			},
+			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": []
 		},
 		{
 			"name": "target",
-			"direction": "target",
 			"multiplicity": "0..1",
 			"resultType":
 			{
 				"name": "CompositeKeyReferenceTarget"
 			},
+			"direction": "target",
 			"associationEndModifiers": [],
 			"orderBys": []
 		}

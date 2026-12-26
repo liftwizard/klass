@@ -533,9 +533,45 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-41-ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-table-41-REFERENCE_PROPERTY">
+        <createTable tableName="REFERENCE_PROPERTY">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="REFERENCE_PROPERTY_PK" />
+            </column>
+
+            <column name="NAME" type="varchar(256)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="REFERENCE_PROPERTY_PK" />
+            </column>
+
+            <column name="RESULT_TYPE_NAME" type="varchar(256)">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="ORDINAL" type="int">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="MULTIPLICITY" type="varchar(256)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-42-ASSOCIATION_END_SIGNATURE">
+        <createTable tableName="ASSOCIATION_END_SIGNATURE">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_SIGNATURE_PK" />
+            </column>
+
+            <column name="NAME" type="varchar(256)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_SIGNATURE_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-43-ASSOCIATION_END">
         <createTable tableName="ASSOCIATION_END">
-            <column name="OWNING_CLASS_NAME" type="varchar(256)">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_PK" />
             </column>
 
@@ -547,25 +583,13 @@
                 <constraints nullable="false" />
             </column>
 
-            <column name="RESULT_TYPE_NAME" type="varchar(256)">
-                <constraints nullable="false" />
-            </column>
-
-            <column name="ORDINAL" type="int">
-                <constraints nullable="false" />
-            </column>
-
             <column name="DIRECTION" type="varchar(256)">
-                <constraints nullable="false" />
-            </column>
-
-            <column name="MULTIPLICITY" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-42-ASSOCIATION_END_MODIFIER">
+    <changeSet author="Klass" id="initial-table-44-ASSOCIATION_END_MODIFIER">
         <createTable tableName="ASSOCIATION_END_MODIFIER">
             <column name="OWNING_CLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_MODIFIER_PK" />
@@ -585,7 +609,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-43-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
+    <changeSet author="Klass" id="initial-table-45-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
         <createTable tableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_PK" />
@@ -609,7 +633,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-44-THIS_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-table-46-THIS_MEMBER_REFERENCE_PATH">
         <createTable tableName="THIS_MEMBER_REFERENCE_PATH">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="THIS_MEMBER_REFERENCE_PATH_PK" />
@@ -617,7 +641,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-45-TYPE_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-table-47-TYPE_MEMBER_REFERENCE_PATH">
         <createTable tableName="TYPE_MEMBER_REFERENCE_PATH">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="TYPE_MEMBER_REFERENCE_PATH_PK" />
@@ -625,7 +649,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-46-PARAMETERIZED_PROPERTY">
+    <changeSet author="Klass" id="initial-table-48-PARAMETERIZED_PROPERTY">
         <createTable tableName="PARAMETERIZED_PROPERTY">
             <column name="OWNING_CLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PARAMETERIZED_PROPERTY_PK" />
@@ -649,7 +673,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-47-ASSOCIATION_END_ORDER_BY">
+    <changeSet author="Klass" id="initial-table-49-ASSOCIATION_END_ORDER_BY">
         <createTable tableName="ASSOCIATION_END_ORDER_BY">
             <column name="ASSOCIATION_END_CLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_ORDER_BY_PK" />
@@ -673,7 +697,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-48-PARAMETERIZED_PROPERTY_ORDERING">
+    <changeSet author="Klass" id="initial-table-50-PARAMETERIZED_PROPERTY_ORDERING">
         <createTable tableName="PARAMETERIZED_PROPERTY_ORDERING">
             <column name="OWNING_CLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PARAMETERIZED_PROPERTY_ORDERING_PK" />
@@ -689,7 +713,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-49-PARAMETERIZED_PROPERTY_PARAMETER">
+    <changeSet author="Klass" id="initial-table-51-PARAMETERIZED_PROPERTY_PARAMETER">
         <createTable tableName="PARAMETERIZED_PROPERTY_PARAMETER">
             <column name="CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PARAMETERIZED_PROPERTY_PARAMETER_PK" />
@@ -709,7 +733,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-50-PROJECTION_ELEMENT">
+    <changeSet author="Klass" id="initial-table-52-PROJECTION_ELEMENT">
         <createTable tableName="PROJECTION_ELEMENT">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_ELEMENT_PK" />
@@ -727,7 +751,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-51-ROOT_PROJECTION">
+    <changeSet author="Klass" id="initial-table-53-ROOT_PROJECTION">
         <createTable tableName="ROOT_PROJECTION">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ROOT_PROJECTION_PK" />
@@ -743,7 +767,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-52-NAMED_PROJECTION">
+    <changeSet author="Klass" id="initial-table-54-NAMED_PROJECTION">
         <createTable tableName="NAMED_PROJECTION">
             <column name="NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="NAMED_PROJECTION_PK" />
@@ -751,7 +775,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-53-PROJECTION_CHILD">
+    <changeSet author="Klass" id="initial-table-55-PROJECTION_CHILD">
         <createTable tableName="PROJECTION_CHILD">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_CHILD_PK" />
@@ -761,7 +785,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-54-PROJECTION_WITH_REFERENCE_PROPERTY">
+    <changeSet author="Klass" id="initial-table-56-PROJECTION_WITH_REFERENCE_PROPERTY">
         <createTable tableName="PROJECTION_WITH_REFERENCE_PROPERTY">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_WITH_REFERENCE_PROPERTY_PK" />
@@ -777,7 +801,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-55-PROJECTION_REFERENCE_PROPERTY">
+    <changeSet author="Klass" id="initial-table-57-PROJECTION_REFERENCE_PROPERTY">
         <createTable tableName="PROJECTION_REFERENCE_PROPERTY">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_REFERENCE_PROPERTY_PK" />
@@ -785,7 +809,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-56-PROJECTION_PROJECTION_REFERENCE">
+    <changeSet author="Klass" id="initial-table-58-PROJECTION_PROJECTION_REFERENCE">
         <createTable tableName="PROJECTION_PROJECTION_REFERENCE">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_PROJECTION_REFERENCE_PK" />
@@ -797,7 +821,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-57-PROJECTION_DATA_TYPE_PROPERTY">
+    <changeSet author="Klass" id="initial-table-59-PROJECTION_DATA_TYPE_PROPERTY">
         <createTable tableName="PROJECTION_DATA_TYPE_PROPERTY">
             <column name="ID" type="bigint">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_DATA_TYPE_PROPERTY_PK" />
@@ -817,7 +841,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-58-SERVICE_GROUP">
+    <changeSet author="Klass" id="initial-table-60-SERVICE_GROUP">
         <createTable tableName="SERVICE_GROUP">
             <column name="NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_GROUP_PK" />
@@ -829,7 +853,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-59-URL">
+    <changeSet author="Klass" id="initial-table-61-URL">
         <createTable tableName="URL">
             <column name="SERVICE_GROUP_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="URL_PK" />
@@ -845,7 +869,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-60-URL_PARAMETER">
+    <changeSet author="Klass" id="initial-table-62-URL_PARAMETER">
         <createTable tableName="URL_PARAMETER">
             <column name="SERVICE_GROUP_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="URL_PARAMETER_PK" />
@@ -869,7 +893,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-61-SERVICE">
+    <changeSet author="Klass" id="initial-table-63-SERVICE">
         <createTable tableName="SERVICE">
             <column name="SERVICE_GROUP_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_PK" />
@@ -903,7 +927,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-table-62-SERVICE_ORDER_BY">
+    <changeSet author="Klass" id="initial-table-64-SERVICE_ORDER_BY">
         <createTable tableName="SERVICE_ORDER_BY">
             <column name="SERVICE_GROUP_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_ORDER_BY_PK" />
@@ -1131,17 +1155,27 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-41-ASSOCIATION_END_FK_OWNING_CLASS">
+    <changeSet author="Klass" id="initial-foreign-key-41-REFERENCE_PROPERTY_FK_OWNING_CLASSIFIER">
         <addForeignKeyConstraint
-                constraintName="ASSOCIATION_END_FK_OWNING_CLASS"
-                baseTableName="ASSOCIATION_END"
-                baseColumnNames="OWNING_CLASS_NAME"
-                referencedTableName="KLASS"
+                constraintName="REFERENCE_PROPERTY_FK_OWNING_CLASSIFIER"
+                baseTableName="REFERENCE_PROPERTY"
+                baseColumnNames="OWNING_CLASSIFIER_NAME"
+                referencedTableName="CLASSIFIER"
                 referencedColumnNames="NAME"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-41-ASSOCIATION_END_FK_OWNING_ASSOCIATION">
+    <changeSet author="Klass" id="initial-foreign-key-41-REFERENCE_PROPERTY_FK_RESULT_TYPE">
+        <addForeignKeyConstraint
+                constraintName="REFERENCE_PROPERTY_FK_RESULT_TYPE"
+                baseTableName="REFERENCE_PROPERTY"
+                baseColumnNames="RESULT_TYPE_NAME"
+                referencedTableName="CLASSIFIER"
+                referencedColumnNames="NAME"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-43-ASSOCIATION_END_FK_OWNING_ASSOCIATION">
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_FK_OWNING_ASSOCIATION"
                 baseTableName="ASSOCIATION_END"
@@ -1151,27 +1185,17 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-41-ASSOCIATION_END_FK_RESULT_TYPE">
-        <addForeignKeyConstraint
-                constraintName="ASSOCIATION_END_FK_RESULT_TYPE"
-                baseTableName="ASSOCIATION_END"
-                baseColumnNames="RESULT_TYPE_NAME"
-                referencedTableName="KLASS"
-                referencedColumnNames="NAME"
-        />
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-foreign-key-42-ASSOCIATION_END_MODIFIER_FK_ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-foreign-key-44-ASSOCIATION_END_MODIFIER_FK_ASSOCIATION_END">
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_MODIFIER_FK_ASSOCIATION_END"
                 baseTableName="ASSOCIATION_END_MODIFIER"
                 baseColumnNames="OWNING_CLASS_NAME, ASSOCIATION_END_NAME"
                 referencedTableName="ASSOCIATION_END"
-                referencedColumnNames="OWNING_CLASS_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-43-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_FK_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-foreign-key-45-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_FK_MEMBER_REFERENCE_PATH">
         <addForeignKeyConstraint
                 constraintName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_FK_MEMBER_REFERENCE_PATH"
                 baseTableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING"
@@ -1181,17 +1205,17 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-43-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_FK_ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-foreign-key-45-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_FK_ASSOCIATION_END">
         <addForeignKeyConstraint
                 constraintName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_FK_ASSOCIATION_END"
                 baseTableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING"
                 baseColumnNames="ASSOCIATION_OWNING_CLASS_NAME, ASSOCIATION_END_NAME"
                 referencedTableName="ASSOCIATION_END"
-                referencedColumnNames="OWNING_CLASS_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-46-PARAMETERIZED_PROPERTY_FK_OWNING_CLASS">
+    <changeSet author="Klass" id="initial-foreign-key-48-PARAMETERIZED_PROPERTY_FK_OWNING_CLASS">
         <addForeignKeyConstraint
                 constraintName="PARAMETERIZED_PROPERTY_FK_OWNING_CLASS"
                 baseTableName="PARAMETERIZED_PROPERTY"
@@ -1201,7 +1225,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-46-PARAMETERIZED_PROPERTY_FK_RESULT_TYPE">
+    <changeSet author="Klass" id="initial-foreign-key-48-PARAMETERIZED_PROPERTY_FK_RESULT_TYPE">
         <addForeignKeyConstraint
                 constraintName="PARAMETERIZED_PROPERTY_FK_RESULT_TYPE"
                 baseTableName="PARAMETERIZED_PROPERTY"
@@ -1211,17 +1235,17 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-47-ASSOCIATION_END_ORDER_BY_FK_ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-foreign-key-49-ASSOCIATION_END_ORDER_BY_FK_ASSOCIATION_END">
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_ORDER_BY_FK_ASSOCIATION_END"
                 baseTableName="ASSOCIATION_END_ORDER_BY"
                 baseColumnNames="ASSOCIATION_END_CLASS_NAME, ASSOCIATION_END_NAME"
                 referencedTableName="ASSOCIATION_END"
-                referencedColumnNames="OWNING_CLASS_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-47-ASSOCIATION_END_ORDER_BY_FK_THIS_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-foreign-key-49-ASSOCIATION_END_ORDER_BY_FK_THIS_MEMBER_REFERENCE_PATH">
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_ORDER_BY_FK_THIS_MEMBER_REFERENCE_PATH"
                 baseTableName="ASSOCIATION_END_ORDER_BY"
@@ -1231,7 +1255,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-48-PARAMETERIZED_PROPERTY_ORDERING_FK_PARAMETERIZED_PROPERTY">
+    <changeSet author="Klass" id="initial-foreign-key-50-PARAMETERIZED_PROPERTY_ORDERING_FK_PARAMETERIZED_PROPERTY">
         <addForeignKeyConstraint
                 constraintName="PARAMETERIZED_PROPERTY_ORDERING_FK_PARAMETERIZED_PROPERTY"
                 baseTableName="PARAMETERIZED_PROPERTY_ORDERING"
@@ -1241,7 +1265,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-49-PARAMETERIZED_PROPERTY_PARAMETER_FK_PARAMETERIZED_PROPERTY">
+    <changeSet author="Klass" id="initial-foreign-key-51-PARAMETERIZED_PROPERTY_PARAMETER_FK_PARAMETERIZED_PROPERTY">
         <addForeignKeyConstraint
                 constraintName="PARAMETERIZED_PROPERTY_PARAMETER_FK_PARAMETERIZED_PROPERTY"
                 baseTableName="PARAMETERIZED_PROPERTY_PARAMETER"
@@ -1251,7 +1275,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-51-ROOT_PROJECTION_FK_CLASSIFIER">
+    <changeSet author="Klass" id="initial-foreign-key-53-ROOT_PROJECTION_FK_CLASSIFIER">
         <addForeignKeyConstraint
                 constraintName="ROOT_PROJECTION_FK_CLASSIFIER"
                 baseTableName="ROOT_PROJECTION"
@@ -1261,7 +1285,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-51-ROOT_PROJECTION_FK_NAMED_PROJECTION">
+    <changeSet author="Klass" id="initial-foreign-key-53-ROOT_PROJECTION_FK_NAMED_PROJECTION">
         <addForeignKeyConstraint
                 constraintName="ROOT_PROJECTION_FK_NAMED_PROJECTION"
                 baseTableName="ROOT_PROJECTION"
@@ -1271,7 +1295,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-53-PROJECTION_CHILD_FK_QUALIFYING_CLASSIFIER">
+    <changeSet author="Klass" id="initial-foreign-key-55-PROJECTION_CHILD_FK_QUALIFYING_CLASSIFIER">
         <addForeignKeyConstraint
                 constraintName="PROJECTION_CHILD_FK_QUALIFYING_CLASSIFIER"
                 baseTableName="PROJECTION_CHILD"
@@ -1281,17 +1305,17 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-54-PROJECTION_WITH_REFERENCE_PROPERTY_FK_REFERENCE_PROPERTY">
+    <changeSet author="Klass" id="initial-foreign-key-56-PROJECTION_WITH_REFERENCE_PROPERTY_FK_REFERENCE_PROPERTY">
         <addForeignKeyConstraint
                 constraintName="PROJECTION_WITH_REFERENCE_PROPERTY_FK_REFERENCE_PROPERTY"
                 baseTableName="PROJECTION_WITH_REFERENCE_PROPERTY"
                 baseColumnNames="REFERENCE_PROPERTY_CLASSIFIER_NAME, REFERENCE_PROPERTY_NAME"
-                referencedTableName="ASSOCIATION_END"
-                referencedColumnNames="OWNING_CLASS_NAME, NAME"
+                referencedTableName="REFERENCE_PROPERTY"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-56-PROJECTION_PROJECTION_REFERENCE_FK_PROJECTION">
+    <changeSet author="Klass" id="initial-foreign-key-58-PROJECTION_PROJECTION_REFERENCE_FK_PROJECTION">
         <addForeignKeyConstraint
                 constraintName="PROJECTION_PROJECTION_REFERENCE_FK_PROJECTION"
                 baseTableName="PROJECTION_PROJECTION_REFERENCE"
@@ -1301,7 +1325,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-57-PROJECTION_DATA_TYPE_PROPERTY_FK_DATA_TYPE_PROPERTY">
+    <changeSet author="Klass" id="initial-foreign-key-59-PROJECTION_DATA_TYPE_PROPERTY_FK_DATA_TYPE_PROPERTY">
         <addForeignKeyConstraint
                 constraintName="PROJECTION_DATA_TYPE_PROPERTY_FK_DATA_TYPE_PROPERTY"
                 baseTableName="PROJECTION_DATA_TYPE_PROPERTY"
@@ -1311,7 +1335,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-58-SERVICE_GROUP_FK_OWNING_CLASS">
+    <changeSet author="Klass" id="initial-foreign-key-60-SERVICE_GROUP_FK_OWNING_CLASS">
         <addForeignKeyConstraint
                 constraintName="SERVICE_GROUP_FK_OWNING_CLASS"
                 baseTableName="SERVICE_GROUP"
@@ -1321,7 +1345,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-59-URL_FK_SERVICE_GROUP">
+    <changeSet author="Klass" id="initial-foreign-key-61-URL_FK_SERVICE_GROUP">
         <addForeignKeyConstraint
                 constraintName="URL_FK_SERVICE_GROUP"
                 baseTableName="URL"
@@ -1331,7 +1355,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-60-URL_PARAMETER_FK_URL">
+    <changeSet author="Klass" id="initial-foreign-key-62-URL_PARAMETER_FK_URL">
         <addForeignKeyConstraint
                 constraintName="URL_PARAMETER_FK_URL"
                 baseTableName="URL_PARAMETER"
@@ -1341,7 +1365,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-60-URL_PARAMETER_FK_PARAMETER">
+    <changeSet author="Klass" id="initial-foreign-key-62-URL_PARAMETER_FK_PARAMETER">
         <addForeignKeyConstraint
                 constraintName="URL_PARAMETER_FK_PARAMETER"
                 baseTableName="URL_PARAMETER"
@@ -1351,7 +1375,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-61-SERVICE_FK_URL">
+    <changeSet author="Klass" id="initial-foreign-key-63-SERVICE_FK_URL">
         <addForeignKeyConstraint
                 constraintName="SERVICE_FK_URL"
                 baseTableName="SERVICE"
@@ -1361,7 +1385,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-61-SERVICE_FK_PROJECTION">
+    <changeSet author="Klass" id="initial-foreign-key-63-SERVICE_FK_PROJECTION">
         <addForeignKeyConstraint
                 constraintName="SERVICE_FK_PROJECTION"
                 baseTableName="SERVICE"
@@ -1371,7 +1395,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-61-SERVICE_FK_QUERY_CRITERIA">
+    <changeSet author="Klass" id="initial-foreign-key-63-SERVICE_FK_QUERY_CRITERIA">
         <addForeignKeyConstraint
                 constraintName="SERVICE_FK_QUERY_CRITERIA"
                 baseTableName="SERVICE"
@@ -1381,7 +1405,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-61-SERVICE_FK_AUTHORIZE_CRITERIA">
+    <changeSet author="Klass" id="initial-foreign-key-63-SERVICE_FK_AUTHORIZE_CRITERIA">
         <addForeignKeyConstraint
                 constraintName="SERVICE_FK_AUTHORIZE_CRITERIA"
                 baseTableName="SERVICE"
@@ -1391,7 +1415,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-61-SERVICE_FK_VALIDATE_CRITERIA">
+    <changeSet author="Klass" id="initial-foreign-key-63-SERVICE_FK_VALIDATE_CRITERIA">
         <addForeignKeyConstraint
                 constraintName="SERVICE_FK_VALIDATE_CRITERIA"
                 baseTableName="SERVICE"
@@ -1401,7 +1425,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-61-SERVICE_FK_CONFLICT_CRITERIA">
+    <changeSet author="Klass" id="initial-foreign-key-63-SERVICE_FK_CONFLICT_CRITERIA">
         <addForeignKeyConstraint
                 constraintName="SERVICE_FK_CONFLICT_CRITERIA"
                 baseTableName="SERVICE"
@@ -1411,7 +1435,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-62-SERVICE_ORDER_BY_FK_SERVICE">
+    <changeSet author="Klass" id="initial-foreign-key-64-SERVICE_ORDER_BY_FK_SERVICE">
         <addForeignKeyConstraint
                 constraintName="SERVICE_ORDER_BY_FK_SERVICE"
                 baseTableName="SERVICE_ORDER_BY"
@@ -1421,7 +1445,7 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-62-SERVICE_ORDER_BY_FK_THIS_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-foreign-key-64-SERVICE_ORDER_BY_FK_THIS_MEMBER_REFERENCE_PATH">
         <addForeignKeyConstraint
                 constraintName="SERVICE_ORDER_BY_FK_THIS_MEMBER_REFERENCE_PATH"
                 baseTableName="SERVICE_ORDER_BY"
@@ -1553,7 +1577,15 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-41-ASSOCIATION_END_IDX_OWNING_ASSOCIATION">
+    <changeSet author="Klass" id="initial-indices-41-REFERENCE_PROPERTY_IDX_RESULT_TYPE">
+        <createIndex
+                indexName="REFERENCE_PROPERTY_IDX_RESULT_TYPE"
+                tableName="REFERENCE_PROPERTY">
+            <column name="RESULT_TYPE_NAME" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-43-ASSOCIATION_END_IDX_OWNING_ASSOCIATION">
         <createIndex
                 indexName="ASSOCIATION_END_IDX_OWNING_ASSOCIATION"
                 tableName="ASSOCIATION_END">
@@ -1561,15 +1593,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-41-ASSOCIATION_END_IDX_RESULT_TYPE">
-        <createIndex
-                indexName="ASSOCIATION_END_IDX_RESULT_TYPE"
-                tableName="ASSOCIATION_END">
-            <column name="RESULT_TYPE_NAME" />
-        </createIndex>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-indices-43-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-indices-45-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_MEMBER_REFERENCE_PATH">
         <createIndex
                 indexName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_MEMBER_REFERENCE_PATH"
                 tableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
@@ -1577,7 +1601,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-43-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_ASSOCIATION_END">
+    <changeSet author="Klass" id="initial-indices-45-MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_ASSOCIATION_END">
         <createIndex
                 indexName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_ASSOCIATION_END"
                 tableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
@@ -1586,7 +1610,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-46-PARAMETERIZED_PROPERTY_IDX_RESULT_TYPE">
+    <changeSet author="Klass" id="initial-indices-48-PARAMETERIZED_PROPERTY_IDX_RESULT_TYPE">
         <createIndex
                 indexName="PARAMETERIZED_PROPERTY_IDX_RESULT_TYPE"
                 tableName="PARAMETERIZED_PROPERTY">
@@ -1594,7 +1618,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-47-ASSOCIATION_END_ORDER_BY_IDX_THIS_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-indices-49-ASSOCIATION_END_ORDER_BY_IDX_THIS_MEMBER_REFERENCE_PATH">
         <createIndex
                 indexName="ASSOCIATION_END_ORDER_BY_IDX_THIS_MEMBER_REFERENCE_PATH"
                 tableName="ASSOCIATION_END_ORDER_BY">
@@ -1602,7 +1626,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-50-PROJECTION_ELEMENT_IDX_PARENT">
+    <changeSet author="Klass" id="initial-indices-52-PROJECTION_ELEMENT_IDX_PARENT">
         <createIndex
                 indexName="PROJECTION_ELEMENT_IDX_PARENT"
                 tableName="PROJECTION_ELEMENT">
@@ -1610,7 +1634,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-51-ROOT_PROJECTION_IDX_CLASSIFIER">
+    <changeSet author="Klass" id="initial-indices-53-ROOT_PROJECTION_IDX_CLASSIFIER">
         <createIndex
                 indexName="ROOT_PROJECTION_IDX_CLASSIFIER"
                 tableName="ROOT_PROJECTION">
@@ -1618,7 +1642,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-51-ROOT_PROJECTION_IDX_NAMED_PROJECTION">
+    <changeSet author="Klass" id="initial-indices-53-ROOT_PROJECTION_IDX_NAMED_PROJECTION">
         <createIndex
                 indexName="ROOT_PROJECTION_IDX_NAMED_PROJECTION"
                 tableName="ROOT_PROJECTION">
@@ -1626,7 +1650,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-53-PROJECTION_CHILD_IDX_QUALIFYING_CLASSIFIER">
+    <changeSet author="Klass" id="initial-indices-55-PROJECTION_CHILD_IDX_QUALIFYING_CLASSIFIER">
         <createIndex
                 indexName="PROJECTION_CHILD_IDX_QUALIFYING_CLASSIFIER"
                 tableName="PROJECTION_CHILD">
@@ -1634,7 +1658,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-54-PROJECTION_WITH_REFERENCE_PROPERTY_IDX_REFERENCE_PROPERTY">
+    <changeSet author="Klass" id="initial-indices-56-PROJECTION_WITH_REFERENCE_PROPERTY_IDX_REFERENCE_PROPERTY">
         <createIndex
                 indexName="PROJECTION_WITH_REFERENCE_PROPERTY_IDX_REFERENCE_PROPERTY"
                 tableName="PROJECTION_WITH_REFERENCE_PROPERTY">
@@ -1643,7 +1667,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-56-PROJECTION_PROJECTION_REFERENCE_IDX_PROJECTION">
+    <changeSet author="Klass" id="initial-indices-58-PROJECTION_PROJECTION_REFERENCE_IDX_PROJECTION">
         <createIndex
                 indexName="PROJECTION_PROJECTION_REFERENCE_IDX_PROJECTION"
                 tableName="PROJECTION_PROJECTION_REFERENCE">
@@ -1651,7 +1675,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-57-PROJECTION_DATA_TYPE_PROPERTY_IDX_DATA_TYPE_PROPERTY">
+    <changeSet author="Klass" id="initial-indices-59-PROJECTION_DATA_TYPE_PROPERTY_IDX_DATA_TYPE_PROPERTY">
         <createIndex
                 indexName="PROJECTION_DATA_TYPE_PROPERTY_IDX_DATA_TYPE_PROPERTY"
                 tableName="PROJECTION_DATA_TYPE_PROPERTY">
@@ -1660,7 +1684,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-58-SERVICE_GROUP_IDX_OWNING_CLASS">
+    <changeSet author="Klass" id="initial-indices-60-SERVICE_GROUP_IDX_OWNING_CLASS">
         <createIndex
                 indexName="SERVICE_GROUP_IDX_OWNING_CLASS"
                 tableName="SERVICE_GROUP">
@@ -1668,7 +1692,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-60-URL_PARAMETER_IDX_PARAMETER">
+    <changeSet author="Klass" id="initial-indices-62-URL_PARAMETER_IDX_PARAMETER">
         <createIndex
                 indexName="URL_PARAMETER_IDX_PARAMETER"
                 tableName="URL_PARAMETER">
@@ -1676,7 +1700,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-61-SERVICE_IDX_PROJECTION">
+    <changeSet author="Klass" id="initial-indices-63-SERVICE_IDX_PROJECTION">
         <createIndex
                 indexName="SERVICE_IDX_PROJECTION"
                 tableName="SERVICE">
@@ -1684,7 +1708,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-61-SERVICE_IDX_QUERY_CRITERIA">
+    <changeSet author="Klass" id="initial-indices-63-SERVICE_IDX_QUERY_CRITERIA">
         <createIndex
                 indexName="SERVICE_IDX_QUERY_CRITERIA"
                 tableName="SERVICE">
@@ -1692,7 +1716,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-61-SERVICE_IDX_AUTHORIZE_CRITERIA">
+    <changeSet author="Klass" id="initial-indices-63-SERVICE_IDX_AUTHORIZE_CRITERIA">
         <createIndex
                 indexName="SERVICE_IDX_AUTHORIZE_CRITERIA"
                 tableName="SERVICE">
@@ -1700,7 +1724,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-61-SERVICE_IDX_VALIDATE_CRITERIA">
+    <changeSet author="Klass" id="initial-indices-63-SERVICE_IDX_VALIDATE_CRITERIA">
         <createIndex
                 indexName="SERVICE_IDX_VALIDATE_CRITERIA"
                 tableName="SERVICE">
@@ -1708,7 +1732,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-61-SERVICE_IDX_CONFLICT_CRITERIA">
+    <changeSet author="Klass" id="initial-indices-63-SERVICE_IDX_CONFLICT_CRITERIA">
         <createIndex
                 indexName="SERVICE_IDX_CONFLICT_CRITERIA"
                 tableName="SERVICE">
@@ -1716,7 +1740,7 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-62-SERVICE_ORDER_BY_IDX_THIS_MEMBER_REFERENCE_PATH">
+    <changeSet author="Klass" id="initial-indices-64-SERVICE_ORDER_BY_IDX_THIS_MEMBER_REFERENCE_PATH">
         <createIndex
                 indexName="SERVICE_ORDER_BY_IDX_THIS_MEMBER_REFERENCE_PATH"
                 tableName="SERVICE_ORDER_BY">

@@ -4,23 +4,23 @@
 	"associationEnds": [
 		{
 			"name": "inFilteredSource",
-			"direction": "source",
 			"multiplicity": "0..1",
 			"resultType":
 			{
 				"name": "FilteredSource"
 			},
+			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": []
 		},
 		{
 			"name": "inFilteredTargets",
-			"direction": "target",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "InFilteredTarget"
 			},
+			"direction": "target",
 			"associationEndModifiers": [],
 			"orderBys": []
 		}

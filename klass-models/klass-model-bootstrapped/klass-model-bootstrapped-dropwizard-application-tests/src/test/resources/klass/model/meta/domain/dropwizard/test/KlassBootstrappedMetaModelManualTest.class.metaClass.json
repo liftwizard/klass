@@ -20,6 +20,12 @@
 			"name": "dataTypeProperties"
 		},
 		{
+			"name": "referenceProperties"
+		},
+		{
+			"name": "referencePropertiesResultTypeOf"
+		},
+		{
 			"name": "qualifiedProjectionChildren"
 		},
 		{
