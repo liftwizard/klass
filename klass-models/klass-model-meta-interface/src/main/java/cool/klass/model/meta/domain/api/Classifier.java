@@ -25,6 +25,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
 import cool.klass.model.meta.domain.api.modifier.ModifierOwner;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
+import cool.klass.model.meta.domain.api.property.AssociationEndSignature;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.Property;
@@ -98,6 +99,8 @@ public interface Classifier
 	}
 
 	ImmutableList<ReferenceProperty> getDeclaredReferenceProperties();
+
+	ImmutableList<AssociationEndSignature> getDeclaredAssociationEndSignatures();
 
 	ImmutableList<ReferenceProperty> getReferenceProperties();
 

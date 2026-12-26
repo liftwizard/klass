@@ -461,13 +461,42 @@ class Association
     }
 }
 
-class AssociationEnd implements NamedElement
+class ReferenceProperty
+    abstract
+    implements NamedElement
 {
-    owningClassName               : String key private maximumLength(256);
-    associationName               : String maximumLength(256);
+    owningClassifierName          : String key private maximumLength(256);
     resultTypeName                : String private maximumLength(256);
-    direction                     : AssociationEndDirection maximumLength(256);
     multiplicity                  : Multiplicity maximumLength(256);
+}
+
+association ClassifierHasReferenceProperties
+{
+    owningClassifier: Classifier[1..1];
+    referenceProperties: ReferenceProperty[0..*]
+        orderBy: this.ordinal ascending;
+
+    relationship this.name == ReferenceProperty.owningClassifierName
+}
+
+association ReferencePropertyHasResultType
+{
+    referencePropertiesResultTypeOf: ReferenceProperty[0..*];
+    resultType: Classifier[1..1];
+
+    relationship this.resultTypeName == Classifier.name
+}
+
+class AssociationEndSignature
+    extends ReferenceProperty
+{
+}
+
+class AssociationEnd
+    extends ReferenceProperty
+{
+    associationName               : String maximumLength(256);
+    direction                     : AssociationEndDirection maximumLength(256);
 }
 
 // TODO: Consider moving the foreign keys onto Association (sourceClassName, sourceName, targetClassName, targetClass)
@@ -485,15 +514,7 @@ association ClassHasAssociationEnds
     associationEnds: AssociationEnd[0..*]
         orderBy: this.owningAssociation.ordinal ascending;
 
-    relationship this.name == AssociationEnd.owningClassName
-}
-
-association AssociationEndHasResultType
-{
-    associationEndsResultTypeOf: AssociationEnd[0..*];
-    resultType: Klass[1..1];
-
-    relationship this.resultTypeName == Klass.name
+    relationship this.name == AssociationEnd.owningClassifierName
 }
 
 class AssociationEndModifier
@@ -511,7 +532,7 @@ association AssociationEndHasModifiers
     associationEndModifiers: AssociationEndModifier[0..*] owned
         orderBy: this.ordinal ascending;
 
-    relationship this.owningClassName == AssociationEndModifier.owningClassName
+    relationship this.owningClassifierName == AssociationEndModifier.owningClassName
             && this.name == AssociationEndModifier.associationEndName
 }
 
@@ -578,7 +599,7 @@ association MemberReferencePathAssociationEndMappingHasAssociationEnd
     memberReferencePaths: MemberReferencePathAssociationEndMapping[0..*];
     associationEnd: AssociationEnd[1..1];
 
-    relationship this.associationOwningClassName == AssociationEnd.owningClassName
+    relationship this.associationOwningClassName == AssociationEnd.owningClassifierName
             && this.associationEndName == AssociationEnd.name
 }
 
@@ -655,7 +676,7 @@ association AssociationEndHasOrderBy
     orderBys: AssociationEndOrderBy[0..*] owned
         orderBy: this.ordinal ascending;
 
-    relationship this.owningClassName == AssociationEndOrderBy.associationEndClassName
+    relationship this.owningClassifierName == AssociationEndOrderBy.associationEndClassName
             && this.name == AssociationEndOrderBy.associationEndName
 }
 
@@ -799,10 +820,10 @@ association ProjectionElementHasChildren
 association ProjectionWithReferencePropertyHasReferenceProperty
 {
     projectionsWithReferenceProperty: ProjectionWithReferenceProperty[0..*];
-    referenceProperty             : AssociationEnd[1..1];
+    referenceProperty             : ReferenceProperty[1..1];
 
-    relationship this.referencePropertyClassifierName == AssociationEnd.owningClassName
-            && this.referencePropertyName == AssociationEnd.name
+    relationship this.referencePropertyClassifierName == ReferenceProperty.owningClassifierName
+            && this.referencePropertyName == ReferenceProperty.name
 }
 
 association ProjectionDataTypePropertyHasDataTypeProperty
@@ -1088,7 +1109,7 @@ projection ProjectionElementProjection on ProjectionElement
         name: "NamedElement name",
     },
     ProjectionWithReferenceProperty.referenceProperty: {
-        owningClass: {
+        owningClassifier: {
             name: "NamedElement name",
         },
         name: "NamedElement name",
@@ -1256,6 +1277,7 @@ projection InterfaceProjection on Interface
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
     dataTypeProperties: DataTypePropertyProjection,
+    referenceProperties: ReferencePropertyProjection,
 }
 
 service InterfaceResource on Interface
@@ -1458,11 +1480,20 @@ projection AssociationEndOrderByProjection on AssociationEndOrderBy
     },
 }
 
+projection ReferencePropertyProjection on ReferenceProperty
+{
+    name: "NamedElement name",
+    multiplicity: "ReferenceProperty multiplicity",
+    resultType: {
+        name: "NamedElement name",
+    },
+}
+
 projection AssociationEndProjection on AssociationEnd
 {
     name: "NamedElement name",
     direction: "AssociationEnd direction",
-    multiplicity: "AssociationEnd multiplicity",
+    multiplicity: "ReferenceProperty multiplicity",
     resultType: {
         name: "NamedElement name",
     },

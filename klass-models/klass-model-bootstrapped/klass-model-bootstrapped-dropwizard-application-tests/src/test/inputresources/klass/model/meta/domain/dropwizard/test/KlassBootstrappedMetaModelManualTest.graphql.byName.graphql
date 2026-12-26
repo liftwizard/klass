@@ -396,7 +396,7 @@ fragment ProjectionChildFragment on ProjectionChild
 	{
 		referenceProperty
 		{
-			owningClass
+			owningClassifier
 			{
 				name
 			}
