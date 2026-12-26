@@ -26,6 +26,8 @@ import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.PrimitiveType;
+import cool.klass.model.meta.domain.api.property.AggregateFunction;
+import cool.klass.model.meta.domain.api.property.Aggregation;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.reladomo.sample.data.RequiredDataTypePropertyVisitor;
@@ -154,6 +156,13 @@ public class ReladomoConcreteClassGenerator
 			importLines.add("import java.time.LocalDate;\n");
 		}
 
+		if (derivedProperties.anySatisfy(ReladomoConcreteClassGenerator::isAggregateOfProperty))
+		{
+			importLines.add("\n");
+			importLines.add("import com.gs.fw.common.mithra.AggregateData;\n");
+			importLines.add("import com.gs.fw.common.mithra.AggregateList;\n");
+		}
+
 		if (isTemporal)
 		{
 			importLines.add("\n");
@@ -168,9 +177,122 @@ public class ReladomoConcreteClassGenerator
 		return importLines.makeString("");
 	}
 
+	private static boolean isAggregateOfProperty(PrimitiveProperty property)
+	{
+		return property.getAggregation().flatMap(Aggregation::getAggregatedProperty).isPresent();
+	}
+
 	private String getDerivedPropertiesSourceCode(ImmutableList<PrimitiveProperty> derivedProperties)
 	{
-		return derivedProperties.collect(this::getDerivedPropertySourceCode).makeString("");
+		return derivedProperties.collect(this::getComputedPropertySourceCode).makeString("");
+	}
+
+	private String getComputedPropertySourceCode(PrimitiveProperty computedProperty)
+	{
+		return computedProperty
+			.getAggregation()
+			.map(ReladomoConcreteClassGenerator::getAggregatePropertySourceCode)
+			.orElseGet(() -> this.getDerivedPropertySourceCode(computedProperty));
+	}
+
+	private static String getAggregatePropertySourceCode(@Nonnull Aggregation aggregation)
+	{
+		var aggregateProperty = (PrimitiveProperty) aggregation.getOwningProperty();
+		String propertyName = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, aggregateProperty.getName());
+		PrimitiveType primitiveType = aggregateProperty.getType();
+		Class<?> javaReturnType = aggregateProperty.isRequired() ?
+			primitiveType.getPrimitiveJavaClass() :
+			primitiveType.getJavaClass();
+		String prefix = primitiveType == PrimitiveType.BOOLEAN ? "is" : "get";
+		String associationEndName = aggregation.getAssociationEnd().getName();
+		String relatedList = "this.get" + CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, associationEndName) + "()";
+
+		String body = aggregation
+			.getAggregatedProperty()
+			.map((aggregatedProperty) ->
+				ReladomoConcreteClassGenerator.getAggregateOfPropertySourceCode(
+					aggregation,
+					aggregatedProperty,
+					primitiveType,
+					relatedList
+				)
+			)
+			.orElseGet(() -> ReladomoConcreteClassGenerator.getAggregateOfRowsSourceCode(aggregation, relatedList));
+
+		// language=JAVA
+		// prettier-ignore
+		return ""
+			+ "\n"
+			+ "    @Override\n"
+			+ "    public " + javaReturnType.getSimpleName() + " " + prefix + propertyName + "()\n"
+			+ "    {\n"
+			+ body
+			+ "    }\n";
+	}
+
+	private static String getAggregateOfRowsSourceCode(@Nonnull Aggregation aggregation, String relatedList)
+	{
+		String comparison = switch (aggregation.getFunction())
+		{
+			case COUNT -> "";
+			case EXISTS -> " > 0";
+			case NOT_EXISTS -> " == 0";
+			case SUM, AVERAGE, MIN, MAX -> throw new AssertionError(aggregation.getFunction());
+		};
+		return "        return " + relatedList + ".count()" + comparison + ";\n";
+	}
+
+	private static String getAggregateOfPropertySourceCode(
+		@Nonnull Aggregation aggregation,
+		@Nonnull PrimitiveProperty aggregatedProperty,
+		@Nonnull PrimitiveType resultType,
+		String relatedList
+	)
+	{
+		AggregateFunction function = aggregation.getFunction();
+		PrimitiveType aggregatedType = aggregatedProperty.getType();
+		boolean widen =
+			(function == AggregateFunction.SUM || function == AggregateFunction.AVERAGE) &&
+			aggregatedType != PrimitiveType.DOUBLE &&
+			!(function == AggregateFunction.SUM && aggregatedType == PrimitiveType.LONG);
+		String reladomoFunction = function == AggregateFunction.AVERAGE ? "avg" : function.getPrettyName();
+		Klass aggregatedClass = aggregation.getAssociationEnd().getType();
+		boolean samePackage = aggregatedClass
+			.getPackageName()
+			.equals(aggregation.getOwningProperty().getOwningClassifier().getPackageName());
+		String aggregateAttribute =
+			(samePackage ? aggregatedClass.getName() : aggregatedClass.getFullyQualifiedName()) +
+			"Finder." +
+			aggregatedProperty.getName() +
+			"()" +
+			(widen ? ".times(1.0)" : "") +
+			"." +
+			reladomoFunction +
+			"()";
+
+		String name = "\"" + function.getPrettyName() + "\"";
+		String value = switch (resultType)
+		{
+			case INTEGER -> "aggregateData.getAttributeAsInteger(" + name + ")";
+			case LONG -> "aggregateData.getAttributeAsLong(" + name + ")";
+			case FLOAT -> "aggregateData.getAttributeAsFloat(" + name + ")";
+			case DOUBLE -> "aggregateData.getAttributeAsDouble(" + name + ")";
+			case STRING -> "aggregateData.getAttributeAsString(" + name + ")";
+			case INSTANT -> "aggregateData.getAttributeAsTimestamp(" + name + ").toInstant()";
+			case LOCAL_DATE -> "new java.sql.Date(aggregateData.getAttributeAsDate(" +
+				name +
+				").getTime()).toLocalDate()";
+			default -> throw new AssertionError(resultType);
+		};
+		String valueOfNoRows = function.isNullWhenEmpty() ? "null" : "0";
+
+		// language=JAVA
+		// prettier-ignore
+		return ""
+			+ "        var aggregateList = new AggregateList(" + relatedList + ".getOperation());\n"
+			+ "        aggregateList.addAggregateAttribute(" + name + ", " + aggregateAttribute + ");\n"
+			+ "        AggregateData aggregateData = aggregateList.getAggregateDataAt(0);\n"
+			+ "        return aggregateData.isAttributeNull(" + name + ") ? " + valueOfNoRows + " : " + value + ";\n";
 	}
 
 	private String getDerivedPropertySourceCode(PrimitiveProperty derivedProperty)
