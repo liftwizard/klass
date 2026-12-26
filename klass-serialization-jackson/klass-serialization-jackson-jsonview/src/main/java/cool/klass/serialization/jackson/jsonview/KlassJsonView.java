@@ -17,8 +17,8 @@
 package cool.klass.serialization.jackson.jsonview;
 
 /**
- * A Jackson view class that names a Klass projection.
- * The json view generator writes one implementation for each projection, named after the projection with the suffix {@code _JsonView}, and generated resources pass it to {@code @JsonView}.
+ * A Jackson view class that names a Klass projection and class.
+ * The json view generator writes one for each projection and one for each service whose class differs from its projection's, and generated resources pass it to {@code @JsonView}.
  * The serializer and the logging filter create the active view class through its public no-argument constructor, and look up the projection by the name it returns.
  */
 public interface KlassJsonView
@@ -27,4 +27,6 @@ public interface KlassJsonView
 	 * Returns the name of the projection that this view stands for, without its package.
 	 */
 	String getProjectionName();
+
+	String getClassName();
 }

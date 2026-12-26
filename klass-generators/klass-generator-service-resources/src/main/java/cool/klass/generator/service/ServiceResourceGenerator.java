@@ -319,6 +319,9 @@ public class ServiceResourceGenerator
 
 		Klass klass = serviceGroup.getKlass();
 		String klassName = this.getKlassName(klass);
+		String returnType =
+			service.getServiceMultiplicity() == ServiceMultiplicity.ONE ? klassName : "List<" + klassName + ">";
+		String returnStatement = this.getReturnStatement(service.getServiceMultiplicity());
 
 		String queryParametersString = queryParameters.isEmpty() ?
 			"" :
@@ -382,16 +385,6 @@ public class ServiceResourceGenerator
 			.orElseThrow(() -> new AssertionError("GET service missing projection: " + url.getUrlString()));
 		Projection projection = serviceProjectionDispatch.getProjection();
 
-		// A projection on a superclass of the service's class is serialized from the superclass's object, so each result is adapted to it
-		Classifier projectionClassifier = projection.getClassifier();
-		String superClassGetters = getSuperClassGetters(klass, projectionClassifier);
-		String returnKlassName = superClassGetters.isEmpty() ? klassName : projectionClassifier.getFullyQualifiedName();
-		String returnType =
-			service.getServiceMultiplicity() == ServiceMultiplicity.ONE ?
-				returnKlassName :
-				"List<" + returnKlassName + ">";
-		String returnStatement = this.getReturnStatement(service.getServiceMultiplicity(), superClassGetters);
-
 		ReladomoProjectionConverter reladomoProjectionConverter = ReladomoProjectionConverter.withTypeNames();
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
 		ImmutableList<String> deepFetchStrings = projectionReladomoNode.getDeepFetchStrings();
@@ -400,6 +393,7 @@ public class ServiceResourceGenerator
 			.makeString("");
 
 		String orderBySourceCode = this.getOrderBysSourceCode(service, klass);
+		String jsonViewClassPrefix = klass == projection.getClassifier() ? "" : klass.getName() + "_";
 
 		// @formatter:off
 		// language=JAVA
@@ -409,7 +403,7 @@ public class ServiceResourceGenerator
 				+ "    @" + service.getVerb().name() + "\n"
 				+ "    @Path(\"" + url.getUrlString() + "\")" + queryParametersString + "\n"
 				+ "    @Produces(MediaType.APPLICATION_JSON)\n"
-				+ "    @JsonView(" + projection.getName() + "_JsonView.class)\n"
+				+ "    @JsonView(" + jsonViewClassPrefix + projection.getName() + "_JsonView.class)\n"
 				+ "    public " + returnType + " method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
 				+ "    {\n"
 				+ "        // " + klassName + "\n"
@@ -1386,23 +1380,11 @@ public class ServiceResourceGenerator
 	}
 
 	@Nonnull
-	private static String getSuperClassGetters(@Nonnull Klass klass, @Nonnull Classifier projectionClassifier)
-	{
-		ImmutableList<Klass> superClassChain = klass.getSuperClassChain();
-		return superClassChain
-			.take(superClassChain.indexOf(projectionClassifier) + 1)
-			.collect((each) -> ".get" + each.getName() + "SuperClass()")
-			.makeString("");
-	}
-
-	@Nonnull
-	private String getReturnStatement(ServiceMultiplicity serviceMultiplicity, String superClassGetters)
+	private String getReturnStatement(ServiceMultiplicity serviceMultiplicity)
 	{
 		if (serviceMultiplicity == ServiceMultiplicity.MANY)
 		{
-			return superClassGetters.isEmpty() ?
-				"        return result;\n" :
-				"        return result.asEcList().collect((each) -> each" + superClassGetters + ");\n";
+			return "        return result;\n";
 		}
 
 		// TODO: throw a better error than 500 for getOnly
@@ -1413,7 +1395,7 @@ public class ServiceResourceGenerator
 				+ "        {\n"
 				+ "            throw new ClientErrorException(\"Url valid, data not found.\", Status.GONE);\n"
 				+ "        }\n"
-				+ "        return Iterate.getOnly(result)" + superClassGetters + ";\n";
+				+ "        return Iterate.getOnly(result);\n";
 		// @formatter:on
 	}
 
