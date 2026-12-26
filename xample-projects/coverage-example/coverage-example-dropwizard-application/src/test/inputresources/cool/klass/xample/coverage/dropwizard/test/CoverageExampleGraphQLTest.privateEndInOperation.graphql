@@ -4,4 +4,8 @@ query
 	{
 		key
 	}
+	inExistence: privateReferenceSourceByOperation(operation: "this.target exists")
+	{
+		key
+	}
 }

@@ -11,6 +11,16 @@
 			{
 				"name": "Multiplicity"
 			}
+		],
+		"throughSuperClass": [
+			{
+				"name": "Verb"
+			}
+		],
+		"throughSubClass": [
+			{
+				"name": "Classifier"
+			}
 		]
 	}
 }

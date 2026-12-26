@@ -1,10 +1,47 @@
 {
-	"data":
-	{
-		"privateReferenceSourceByOperation": [
+	"errors": [
+		{
+			"message": "Exception while fetching data (/privateReferenceSourceByOperation) : Operation names private property 'PrivateReferenceSource.targetKey'. in this.targetKey = \"PrivateReferenceTarget key 1 ☝\"",
+			"locations": [
+				{
+					"line": 3,
+					"column": 2
+				}
+			],
+			"path": ["privateReferenceSourceByOperation"],
+			"extensions":
 			{
-				"key": "PrivateReferenceSource key 1 ☝"
+				"classification": "DataFetchingException"
 			}
-		]
-	}
+		},
+		{
+			"message": "Exception while fetching data (/throughEnd) : Operation names private property 'PrivateReferenceSource.targetKey'. in this.sources.targetKey = \"PrivateReferenceTarget key 1 ☝\"",
+			"locations": [
+				{
+					"line": 7,
+					"column": 2
+				}
+			],
+			"path": ["throughEnd"],
+			"extensions":
+			{
+				"classification": "DataFetchingException"
+			}
+		},
+		{
+			"message": "Exception while fetching data (/inExistence) : Operation names private property 'PrivateReferenceSource.targetKey'. in this.sources { this.targetKey = \"PrivateReferenceTarget key 1 ☝\" } not exists",
+			"locations": [
+				{
+					"line": 13,
+					"column": 2
+				}
+			],
+			"path": ["inExistence"],
+			"extensions":
+			{
+				"classification": "DataFetchingException"
+			}
+		}
+	],
+	"data": null
 }

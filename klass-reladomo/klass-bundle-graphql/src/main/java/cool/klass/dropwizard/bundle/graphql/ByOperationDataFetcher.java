@@ -35,7 +35,11 @@ import graphql.schema.DataFetcher;
 import graphql.schema.DataFetchingEnvironment;
 import graphql.schema.DataFetchingFieldSelectionSet;
 import io.liftwizard.graphql.exception.LiftwizardGraphQLException;
+import io.liftwizard.model.reladomo.operation.ReladomoOperationLexer;
+import io.liftwizard.model.reladomo.operation.ReladomoOperationParser;
 import io.liftwizard.model.reladomo.operation.compiler.ReladomoOperationCompiler;
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
 import org.eclipse.collections.api.factory.Lists;
 
 public class ByOperationDataFetcher
@@ -93,7 +97,11 @@ public class ByOperationDataFetcher
 		try
 		{
 			var compiler = new ReladomoOperationCompiler();
-			return compiler.compile(relatedFinder, inputOperation);
+			Operation operation = compiler.compile(relatedFinder, inputOperation);
+			var lexer = new ReladomoOperationLexer(CharStreams.fromString(inputOperation));
+			var parser = new ReladomoOperationParser(new CommonTokenStream(lexer));
+			parser.compilationUnit().accept(new PrivateMemberReladomoOperationVisitor(this.klass, relatedFinder));
+			return operation;
 		}
 		catch (RuntimeException e)
 		{
