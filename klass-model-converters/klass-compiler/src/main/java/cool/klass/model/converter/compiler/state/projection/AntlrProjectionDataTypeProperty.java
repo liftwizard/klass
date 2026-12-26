@@ -210,8 +210,10 @@ public class AntlrProjectionDataTypeProperty
 				compilerAnnotationHolder.add(
 					"ERR_PRJ_TYP",
 					message,
-					Lists.immutable.with(this),
-					referenceProperty.getQualifiedNameElements().newWith(referenceProperty.getTypeReference())
+					this,
+					Lists.immutable.with(referenceProperty.getTypeReference()),
+					Lists.immutable.<IAntlrElement>with(this).newWithAll(referenceProperty.getQualifiedNameElements()),
+					AnnotationSeverity.ERROR
 				);
 			}
 		}

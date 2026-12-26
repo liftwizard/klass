@@ -23,8 +23,10 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
@@ -218,8 +220,10 @@ public class AntlrProjectionReferenceProperty
 				compilerAnnotationHolder.add(
 					"ERR_PRP_TYP",
 					message,
-					Lists.immutable.with(this),
-					dataTypeProperty.getQualifiedNameElements().newWith(dataTypeProperty.getDataTypeReference())
+					this,
+					Lists.immutable.with(dataTypeProperty.getDataTypeReference()),
+					Lists.immutable.<IAntlrElement>with(this).newWithAll(dataTypeProperty.getQualifiedNameElements()),
+					AnnotationSeverity.ERROR
 				);
 			}
 
