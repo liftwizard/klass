@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.projection.AntlrProjectionDataT
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParameterizedProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParent;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionProjectionReference;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
@@ -175,6 +176,9 @@ public class ProjectionPhase
 			classifier,
 			referenceProperty,
 			projection
+		);
+		projectionProjectionReference.enterProjectionReference(
+			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference)
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionProjectionReference);

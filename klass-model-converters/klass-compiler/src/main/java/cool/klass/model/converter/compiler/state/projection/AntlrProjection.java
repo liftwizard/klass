@@ -24,6 +24,8 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -37,7 +39,7 @@ import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrProjection
 	extends AntlrProjectionParent
-	implements AntlrTopLevelElement
+	implements AntlrTopLevelElement, AntlrClassifierReferenceOwner
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrProjection AMBIGUOUS = new AntlrProjection(
@@ -81,6 +83,8 @@ public class AntlrProjection
 
 	private final String packageName;
 
+	private AntlrClassifierReference classifierReference;
+
 	private ProjectionBuilder projectionBuilder;
 
 	public AntlrProjection(
@@ -95,6 +99,22 @@ public class AntlrProjection
 		super(elementContext, ordinal, nameContext, classifier);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 		this.packageName = Objects.requireNonNull(packageName);
+	}
+
+	@Override
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
+	{
+		if (this.classifierReference != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.classifierReference = Objects.requireNonNull(classifierReference);
+	}
+
+	@Nonnull
+	public AntlrClassifierReference getClassifierReference()
+	{
+		return Objects.requireNonNull(this.classifierReference);
 	}
 
 	@Nonnull
