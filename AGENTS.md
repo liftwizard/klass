@@ -14,6 +14,15 @@ This file is an index. Each line under module instructions points to the `AGENTS
 - [Grammar](klass-model-converters/klass-grammar/AGENTS.md) — adding syntax to `Klass.g4`
 - [Generators](klass-generators/AGENTS.md) — model questions belong in the model, and generated output is tested through recorded files
 
+## Before pushing
+
+Each of these is a check to run on the finished change, not a rule to keep in mind.
+
+- A change to a compiler error: [check the recorded errors](klass-model-converters/AGENTS.md#check-the-recorded-errors-before-pushing), token by token.
+- List the comment and Javadoc lines the commit adds, and delete the ones the rule under Everywhere does not allow.
+- Rebase onto the latest `main`, as described under [pull requests](#pull-requests), and re-record expected files when the rebase crossed a model or shared test change.
+- Run what [only the pull request build runs](#checks-that-only-the-pull-request-build-runs).
+
 ## Everywhere
 
 - Say "expected file" or "recorded file". Never "golden".
@@ -85,7 +94,6 @@ Code that reads the domain model asks it through instance methods on the interfa
 - To join quoted items, `collect` each item to quote it and then call `makeString()`. Do not put the quotes in the start, separator and end arguments of `makeString`.
 - A `select` next to a `reject` with the same predicate is one `partition`.
 - Pass a method reference where one fits. When a lambda is needed, name its parameter for what it is, such as `foreignKey`, not `each` or `x`.
-- Do not build `Owner.name` by hand for a property in a compiler message. Format the property itself; its `toString()` already gives that.
 - Do not learn whether a call reported an error by comparing the size of a shared error list before and after. Ask through a method that says so, such as `ContextStack.runsWithoutError()`.
 - Do not read from the database what is already in memory. An in-memory check that guards a read stays only when a test shows that it saves queries; measure before saying that it does.
 - Trim each query count as far as it can go. A count that no longer grows with the rows is not finished while one of its queries is still avoidable; remove that query in a separate PR.

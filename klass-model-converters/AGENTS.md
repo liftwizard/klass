@@ -5,7 +5,7 @@ These modules turn `.klass` source into the domain model: the grammar, the compi
 ## Write compiler errors in Klass terms
 
 - State the rule the model broke, in the words of the Klass language. Do not name Reladomo, the implementation language, or anything else underneath; a message that needs them to make sense is describing an implementation limit, not a rule. Name the layer only when the rule cannot be stated without it.
-- Refer to a property by its name. Do not print its whole declaration in the message; the underlined source already shows it.
+- Refer to a property by its name. Do not print its whole declaration in the message; the underlined source already shows it. Do not build `Owner.name` by hand either. Format the property itself; its `toString()` already gives that.
 - Do not end a message with a remedy that only restates the rule as an instruction, such as "Remove the 'private' modifier." after a sentence saying the property cannot be private. Add a remedy only when it tells the reader something the rule does not, such as a non-obvious alternative.
 - When the fix is a specific piece of text, quote it exactly, computed from the model, such as "must be optional, as in 'Long?'" or "Remove '.points', as in 'count(this.scores)'". That is a remedy the rule does not carry, so it is allowed.
 - Lead with what the rule is about. A rule about where a property is declared names the property and the place, such as "Aggregate property 'Countable.numberOfVotes' may not be declared on an interface." Do not lead with a detail the rule does not depend on, such as the aggregation function, or the reader takes that detail for the cause.
@@ -16,24 +16,81 @@ These modules turn `.klass` source into the domain model: the grammar, the compi
 
 ## Underline the cause
 
-- Underline the smallest piece of source that is wrong: the modifier, the keyword or the property name, not the whole declaration or clause. For a relationship, underline the criteria, not the `relationship` keyword.
-- Underline a referenced member by its name, without the `this.` prefix, as the other errors do.
-- When an error is a mismatch between two places, underline both.
-- When two things in one declaration conflict and removing either fixes the error, such as a modifier and an aggregation, underline both. When an error is explained by a declaration elsewhere, such as the type of the property read, the multiplicity of an end or the `abstract` keyword of a class, underline that too.
-- Paired errors, such as must be optional and must be required, underline the same piece of source and use parallel sentences.
-- When a message or underline rule is applied to one error, apply it to every sibling error in the same change.
-- When an error is about something that is missing, underline the property that lacks it, not a neighbor that is present.
-- An error on an element that a macro generates draws the generated source and underlines the same thing it would in hand-written source, such as the foreign key in the relationship `this.createdById == User.userId` of the association that `audited` generates. Do not underline the modifier that invoked the macro in its place, or name it in the message.
-- An error that spans several sources, such as two files, or a file and the source a macro generates, is one report that draws every source. Pass each offending context with its element to `CompilerAnnotationHolder.add()`, and do not add one annotation per source.
-- Separate what is wrong from what explains it. Pass the offending elements and the related elements to `CompilerAnnotationHolder.add()` as two lists. An offending element is underlined with `^` in the severity colour, and the error is located at the first one. A related element, such as the key a foreign key points at, is underlined with `-` in gray, not blue, which is hard to see and is the colour of literals. The gray is the `annotationRelated` entry of the color scheme. Every colour the renderer draws around the source is an `annotation*` entry of the color scheme, defined in all five scheme files; `CompilerAnnotationRenderer` has no `Ansi.Color` literal. When review feedback asks for a mechanism such as the color scheme, apply it to every sibling case and put the mechanism in its own pull request beneath the change that needs it. When every drawn element is equally at fault, as in a duplicate, all of them are offending.
-- When an error underlines a reference to a property, such as `this.digest`, pass the referenced property as a related element, so its declared name is underlined with `-`.
-- A property that the message names only to say where the error is, such as the property that owns the offending modifier, is not underlined at all.
-- A declaration that only shows what the error is about is related, and the token that causes the error is offending. For a foreign key that matches different keys, the foreign key's declaration and each key's name are related, and the `key` modifier of each key is offending, because it is what makes one foreign key point at two keys.
-- An error about a reference to a property, such as a projection member, also draws the declaration of that property with its class. The name of the property is related, and so is the part that explains the error, such as its type or its `private` modifier. A reference that did not resolve has no declaration to draw, so leave out `NOT_FOUND` elements.
-- Only the clashing members are offending in an error about members that share a name, such as `ERR_MEM_KND` or `ERR_OVR_AMB`. The superclass and interfaces after `extends` and `implements` are drawn for context, so they are related. When the class declares none of the members, the error is still located at the first parent in its header, through the `add()` overload that takes the located element, and not at a member of another class.
-- An error that names an association end as 'Owner.end' but doesn't draw a relationship also draws the opposite end's type as related, because that's the only place the owner's name appears.
-- An error that draws a relationship draws both association ends. When the error underlines a use of `this` in that relationship, or criteria that contain one, also underline the type of the end that matches `this`, which is the first end, in gray, because the relationship says `this` instead of the type's name. Otherwise leave it without an underline, because the reader cannot tell why it is there. Draw the other end without an underline, including its multiplicity, because the relationship already names its type. `CompilerAnnotationHolder` adds the ends to every error that draws a relationship, so a caller never passes them. It skips a relationship that a macro splices into the association, because the whole association is already underlined as the cause. An end whose multiplicity is itself wrong, as in `ERR_FLT_MUL`, keeps that multiplicity offending.
-- The recorded `.log` files are read as plain text, so a role must show in the character and not only in the colour.
+Every token that an error draws is in one of three states. Choose the state of each one deliberately.
+
+| State     | Drawn as                   | Test                                                                                       |
+| --------- | -------------------------- | ------------------------------------------------------------------------------------------ |
+| Offending | `^` in the severity colour | It is what the message says is wrong, and the author would change it to fix the error.     |
+| Related   | `-` in gray                | The author would leave it alone, but it is one of the four kinds of related token below.   |
+| Bare      | no underline               | Its line is drawn only because it surrounds an underlined token or shares a line with one. |
+
+An underline claims that the token matters. When the reader cannot tell why a token is underlined, it is bare.
+
+### Offending tokens
+
+- Underline the smallest token that is wrong: the modifier, the keyword, the type or the property name, not the whole declaration or clause. For a relationship, underline the criteria, not the `relationship` keyword. Underline a referenced member by its name, without the `this.` prefix.
+- The message says which token it is. "must be optional" points at the type, "may not be declared on an interface" at the `interface` keyword and at what may not be there, and "but found 'Long'" at `Long`.
+- When two tokens conflict and changing either one fixes the error, both are offending: a modifier and an aggregation in one declaration, or the two places of a mismatch, such as the `?` of a foreign key and the multiplicity of its association end. When every drawn token is equally at fault, as in a duplicate, all of them are offending.
+- Offending goes on the fact that is wrong, or on the two facts that are mismatched, such as two types. Every reference on the chain that leads from where the error is reported to those facts is related. `Long` is offending and `this.digest` related; `private` is offending and the projection member related; the two operand types are offending and the operands in the criteria related; `Parent` and `Child` are offending and `ParentProjection` related.
+- When a modifier demands something of another declaration, such as `objectStorage`, which demands a dedicated `String` digest, the modifier's keyword is one of the two mismatched facts. The keyword and the fact at the other declaration that breaks the demand are both offending. Underline the keyword alone, not the whole modifier; when no element exists for it, add one shaped like `AntlrOptionalMarker`.
+- An aggregation's function keyword, such as `sum` or `count`, is offending in every aggregation error that reaches a wrong fact through a reference: the function and the wrong type, modifier, multiplicity or relationship are the two mismatched facts, and the property or association end reference between them is related.
+- A drawn relationship criteria counts as drawing the references inside it. The declared names it compares are related, with the `key` modifier of any key among them. Do not add key references to an error only because it underlines a foreign key reference; `ERR_FOR_FLT` leaves the key it compares with bare.
+- A reference is offending only when it is itself what is wrong and leads to no wrong fact: it did not resolve, it goes through something that is not allowed, or it is a duplicate.
+- When only one side is at fault, the other side is related. Only the clashing members are offending in an error about members that share a name, such as `ERR_MEM_KND` or `ERR_OVR_AMB`.
+- When something is missing and nothing of its kind is declared, the name of the property that lacks it is offending, not a neighbor that is present. When part of it is declared, such as `minLength(64)` without `maxLength`, every part that exists is offending, whatever its value, and the property's name is related. The message's "but found" lists the same parts.
+- Paired errors, such as must be optional and must be required, underline the same token and use parallel sentences.
+- The error is located at the first offending element. When the error is reported at a reference that is only related, keep it located there by passing the reference as `locatedElement` to the `add()` overload that takes the located element before the offending and related lists. When the class that the error is about declares none of the offending members, locate the error at the first parent in its header, through the `add()` overload that takes the located element, and not at a member of another class.
+
+### Related tokens
+
+A token is related only when it is one of these four kinds.
+
+- The declared name of a property or parameter that a drawn reference resolves to, always, whether the reference is offending or related. When an error underlines a reference such as `this.digest` or a projection member, pass the referenced property as a related element, and draw its declaration with its class. In `name: String`, read by a related `this.name`, `name` is related even though `String` beside it is offending. A reference that did not resolve has no declaration to draw, so leave out `NOT_FOUND` elements.
+- A token that is right in itself and only explains the error: the `key` modifier that makes a property part of the key, the multiplicity of the other end, the `abstract` keyword of a class, or the superclass and interfaces after `extends` and `implements` that members are inherited through. A type or modifier that the message says is wrong is never this kind. It is offending.
+- A reference on the chain to an offending token: the `this.digest` that leads to a wrong type, the projection reference between two mismatched classes, or the foreign key inside the relationship when its declaration disagrees with the association end.
+- The only place where a name in the message appears. An error that names an association end as 'Owner.end' but draws no relationship always draws the opposite end's type as related, because the owner's name appears nowhere else. This holds even when the owner plays no part in the rule, as in `children: Child[0..*]` beside a `parent` end that may not have an order-by clause.
+
+For a foreign key that matches different keys, the foreign key's declaration and each key's name are related, and the `key` modifier of each key is offending, because it is what makes one foreign key point at two keys.
+
+### Bare tokens
+
+- A name that the error does not pass through on the way to the offending tokens is never offending. It is related when a drawn reference resolves to it, and bare otherwise.
+- A property that the message names only to say where the error is, such as the property that owns the offending modifier, is bare. The offending underline on its line already finds it.
+- An error that draws a relationship draws both association ends, bare, including the multiplicity, because the relationship already names their types. There is one exception: when the error underlines a use of `this` in that relationship, or criteria that contain one, the type of the end that matches `this`, which is the first end, is related, because the relationship says `this` instead of the type's name. `CompilerAnnotationHolder` adds the ends to every error that draws a relationship, so a caller never passes them. It skips a relationship that a macro splices into the association, because the whole association is already underlined as the cause. An end whose multiplicity is itself wrong, as in `ERR_FLT_MUL`, keeps that multiplicity offending.
+- To leave a token bare, do not pass its element. `CompilerAnnotationHolder.add()` underlines every element it is given, a named element at its name, and draws the lines of the surrounding elements, such as the class header, without an underline.
+
+### Classify each token
+
+Run this for every name in the message and every token the error would underline, in order, and stop at the first test that passes.
+
+- The message says this fact is wrong, or it is one of two facts that conflict, or it is a reference that is itself what is wrong: offending.
+- It is a reference that leads to an offending token: related.
+- It is one of the other kinds of related token: related.
+- Otherwise: bare. If a name in the message then appears nowhere in the drawn source, draw the declaration that holds it.
+
+A property name passes through the same tests. It is offending when the name itself clashes or nothing of what the property lacks is declared, related when any drawn reference resolves to it, and otherwise bare, even when the message names it.
+
+### Generated source and several sources
+
+- An error on an element that a macro generates draws the generated source and underlines the same tokens it would in hand-written source, such as the foreign key in the relationship `this.createdById == User.userId` of the association that `audited` generates. Do not underline the modifier that invoked the macro in its place, or name it in the message.
+- An error that spans several sources, such as two files, or a file and the source a macro generates, is one report that draws every source. Pass the offending elements and the related elements to `CompilerAnnotationHolder.add()` as two lists, and do not add one annotation per source.
+
+### Rendering
+
+- The recorded `.log` files are read as plain text, so a state must show in the character and not only in the colour.
+- Related tokens are gray, not blue, which is hard to see and is the colour of literals. The gray is the `annotationRelated` entry of the color scheme. Every colour the renderer draws around the source is an `annotation*` entry of the color scheme, defined in all five scheme files; `CompilerAnnotationRenderer` has no `Ansi.Color` literal.
+- When review feedback asks for a mechanism such as the color scheme, apply it to every sibling case and put the mechanism in its own pull request beneath the change that needs it.
+
+### Check the recorded errors before pushing
+
+Do this for every `.log` file the change adds or modifies. List them with `git diff --name-only <base> -- '*.log'`, where `<base>` is the branch the pull request merges into, and read each one with the colour codes stripped.
+
+- List every name in the message and every underlined range, and give each one its state and the test it passed. A related token names which of the four kinds it is.
+- Every name in the message appears in the drawn source.
+- No property name is underlined only because the message names it.
+- No reference is offending when it leads to an offending type, modifier or multiplicity.
+- Sibling errors agree: the same rule for another kind of element, the paired error, and the other errors in the same test input give the same kind of token the same state. When a rule about the message or the underline is applied to one error, apply it to every sibling error in the same change.
+- When a token fits none of the tests, or two tests disagree, ask in review instead of choosing, and add the answer to this section.
 
 ## Report each problem once, and report all of them
 
@@ -48,8 +105,7 @@ These modules turn `.klass` source into the domain model: the grammar, the compi
 - Put a check that applies to every kind of property in the shared superclass, not in each subclass.
 - Put a check about inherited members on `AntlrClassifier`, because interfaces inherit too, unless it reads state that only a class has, such as the superclass.
 - Do not add a compiler check for a mistake that the parser already rejects.
-- When several elements collide, report every one of them. Find them with `select`, not `detect`.
-- An error that lists conflicting members lists every one that conflicts, not the first pair. Give its test a case with three.
+- When several elements collide, report and list every one of them, not the first pair. Find them with `select`, not `detect`, and give the test a case with three.
 - A lookup returns its `NOT_FOUND` sentinel when the caller should report an error, and its `AMBIGUOUS` sentinel when an error has already been reported and the caller should stay silent, as for a classifier that inherits from a cycle.
 - Call a `getOffending*` method only from a method that reports an error. A lookup that runs during ordinary compilation, such as `getDeclaredParents`, must not be built on one, and must not build pairs or other intermediate objects only to discard half of them.
 - A check for duplicates groups only the references that resolved. Reject the `NOT_FOUND` ones, and the ones without a name, before the `groupBy`, so a name that cannot be found and is written twice gets only its not-found errors and no duplicate error.

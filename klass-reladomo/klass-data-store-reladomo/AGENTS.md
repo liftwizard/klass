@@ -21,4 +21,4 @@
 
 ## Name the recursive method plainly
 
-When a method has a form that recurses through the superclass chain and a form that handles one level, the recursive one keeps the general name, and the single-level one gets the qualified name, such as `instantiateWithoutSuperClass`.
+When a method has a form that recurses through the superclass chain and a form that handles one level, the recursive one keeps the general name, and the single-level one gets the qualified name, such as `instantiateWithoutSuperClasses`.
