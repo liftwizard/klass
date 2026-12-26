@@ -43,7 +43,6 @@ public class ObjectStoragePhase
 		AntlrDataTypeProperty<?> property = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		if (!(property.getOwningClassifier() instanceof AntlrClass))
 		{
-			// TODO: Report an error, because only classes store instances
 			return;
 		}
 
