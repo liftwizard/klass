@@ -20,6 +20,9 @@ import java.time.LocalDateTime;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.meta.domain.api.Klass;
+import org.eclipse.collections.api.list.ImmutableList;
+
 public class OptionalDataTypePropertyVisitor
 	extends AbstractDataTypePropertyVisitor
 {
@@ -30,6 +33,11 @@ public class OptionalDataTypePropertyVisitor
 	 * Used for self-referential FK Instant/LocalDate values to reference the parent record.
 	 */
 	private static final LocalDateTime PARENT_LOCAL_DATE_TIME = LocalDateTime.of(1999, 12, 31, 23, 59);
+
+	public OptionalDataTypePropertyVisitor(@Nonnull ImmutableList<Klass> classes)
+	{
+		super(classes);
+	}
 
 	@Nonnull
 	@Override

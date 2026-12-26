@@ -123,6 +123,16 @@ systemFrom             , systemTo, key                       , sourceKey        
 "1999-12-31 23:59:00.0", null    , "InFilteredTarget key 1 ☝", "FilteredSource key 1 ☝",    1
 "1999-12-31 23:59:00.0", null    , "InFilteredTarget key 2 ✌", "FilteredSource key 2 ✌",    2
 
+class cool.klass.xample.coverage.InheritedKeySubclassSource
+key                                 , secondSubclassKey
+"InheritedKeySubclassSource key 1 ☝", "AbstractInheritedProperties key 3 ☝"
+"InheritedKeySubclassSource key 2 ✌", "AbstractInheritedProperties key 4 ✌"
+
+class cool.klass.xample.coverage.InheritedKeySuperAndSubclassSource
+key                                         , targetKey
+"InheritedKeySuperAndSubclassSource key 1 ☝", "AbstractInheritedProperties key 3 ☝"
+"InheritedKeySuperAndSubclassSource key 2 ✌", "AbstractInheritedProperties key 4 ✌"
+
 class cool.klass.xample.coverage.InheritedPropertiesFirstSubclass
 key                                  , firstRequiredString                                       , firstOptionalString
 "AbstractInheritedProperties key 1 ☝", "InheritedPropertiesFirstSubclass firstRequiredString 1 ☝", "InheritedPropertiesFirstSubclass firstOptionalString 1 ☝"
