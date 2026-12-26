@@ -1,3 +1,13 @@
+class cool.klass.xample.coverage.AbstractInheritedForeignKeySelf
+id, sourceId, value
+ 1,        1, "AbstractInheritedForeignKeySelf value 1 ☝"
+ 2,     null, "AbstractInheritedForeignKeySelf value 2 ✌"
+
+class cool.klass.xample.coverage.AbstractInheritedForeignKeySource
+key                                        , targetKey                          , value
+"AbstractInheritedForeignKeySource key 1 ☝", "InheritedForeignKeyTarget key 1 ☝", "AbstractInheritedForeignKeySource value 1 ☝"
+"AbstractInheritedForeignKeySource key 2 ✌", "InheritedForeignKeyTarget key 2 ✌", "AbstractInheritedForeignKeySource value 2 ✌"
+
 class cool.klass.xample.coverage.AbstractInheritedId
 id
  1
@@ -127,6 +137,21 @@ class cool.klass.xample.coverage.InFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , rank
 "1999-12-31 23:59:00.0", null    , "InFilteredTarget key 1 ☝", "FilteredSource key 1 ☝",    1
 "1999-12-31 23:59:00.0", null    , "InFilteredTarget key 2 ✌", "FilteredSource key 2 ✌",    2
+
+class cool.klass.xample.coverage.InheritedForeignKeySelf
+id, sourceId, subclassValue
+ 1,        1, "InheritedForeignKeySelf subclassValue 1 ☝"
+ 2,     null, "InheritedForeignKeySelf subclassValue 2 ✌"
+
+class cool.klass.xample.coverage.InheritedForeignKeySource
+key                                        , targetKey                          , subclassValue
+"AbstractInheritedForeignKeySource key 1 ☝", "InheritedForeignKeyTarget key 1 ☝", "InheritedForeignKeySource subclassValue 1 ☝"
+"AbstractInheritedForeignKeySource key 2 ✌", "InheritedForeignKeyTarget key 2 ✌", "InheritedForeignKeySource subclassValue 2 ✌"
+
+class cool.klass.xample.coverage.InheritedForeignKeyTarget
+key                                , value
+"InheritedForeignKeyTarget key 1 ☝", "InheritedForeignKeyTarget value 1 ☝"
+"InheritedForeignKeyTarget key 2 ✌", "InheritedForeignKeyTarget value 2 ✌"
 
 class cool.klass.xample.coverage.InheritedId
 id, value

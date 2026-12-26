@@ -222,6 +222,9 @@ class CoverageExampleApplicationTest
 		this.propertiesOptionalPutNowAndInfinity();
 		this.versionedOwnedSourcePutNewItem();
 		this.inheritedPropertiesFirstSubclassPostMultipleWithProjection();
+
+		this.assertUrlReturns("inheritedForeignKeySource.get", "inheritedForeignKeySource", 3);
+		this.assertUrlReturns("inheritedForeignKeySelf.get", "inheritedForeignKeySelf", 2);
 	}
 
 	/**
