@@ -27,7 +27,9 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
+import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
+import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrObjectStorage
 	extends AntlrElement
@@ -98,5 +100,35 @@ public class AntlrObjectStorage
 	{
 		this.digestPath.reportErrors(compilerAnnotationHolder);
 		this.algorithm.reportErrors(compilerAnnotationHolder);
+		this.reportNonStringContent(compilerAnnotationHolder);
+	}
+
+	private void reportNonStringContent(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (AntlrObjectStorage.isString(this.owningProperty))
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected 'objectStorage' property '%s' to have type '%s' but found '%s'.",
+			this.owningProperty,
+			PrimitiveType.STRING,
+			this.owningProperty.getType().getName()
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_CTY",
+			message,
+			this,
+			Lists.immutable.with(
+				this.owningProperty.getTypeParserRuleContext(),
+				this.getElementContext().objectStorageKeyword()
+			)
+		);
+	}
+
+	private static boolean isString(@Nonnull AntlrDataTypeProperty<?> property)
+	{
+		return property.getPrimitiveType().equals(Optional.of(PrimitiveType.STRING));
 	}
 }

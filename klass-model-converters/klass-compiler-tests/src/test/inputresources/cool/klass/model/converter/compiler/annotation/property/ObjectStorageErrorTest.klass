@@ -58,3 +58,16 @@ class UnknownAlgorithm
     digest : String minLength(64) maxLength(64);
     content: String objectStorage(this.digest, "md5");
 }
+
+interface InterfaceObjectStorage
+{
+    digest : String minLength(64) maxLength(64);
+    content: String objectStorage(this.digest, "sha256");
+}
+
+class NonStringContent
+{
+    id     : Long id;
+    digest : String minLength(64) maxLength(64);
+    content: Long objectStorage(this.digest, "sha256");
+}
