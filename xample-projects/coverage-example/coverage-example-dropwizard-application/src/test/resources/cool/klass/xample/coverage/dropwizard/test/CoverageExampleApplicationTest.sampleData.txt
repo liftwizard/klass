@@ -1,3 +1,8 @@
+class cool.klass.xample.coverage.AbstractInheritedId
+id
+ 1
+ 2
+
 class cool.klass.xample.coverage.AbstractInheritedProperties
 key                                  , inheritedRequiredString                                  , inheritedOptionalString
 "AbstractInheritedProperties key 1 ☝", "AbstractInheritedProperties inheritedRequiredString 1 ☝", "AbstractInheritedProperties inheritedOptionalString 1 ☝"
@@ -122,6 +127,11 @@ class cool.klass.xample.coverage.InFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , rank
 "1999-12-31 23:59:00.0", null    , "InFilteredTarget key 1 ☝", "FilteredSource key 1 ☝",    1
 "1999-12-31 23:59:00.0", null    , "InFilteredTarget key 2 ✌", "FilteredSource key 2 ✌",    2
+
+class cool.klass.xample.coverage.InheritedId
+id, value
+ 1, "InheritedId value 1 ☝"
+ 2, "InheritedId value 2 ✌"
 
 class cool.klass.xample.coverage.InheritedPropertiesFirstSubclass
 key                                  , firstRequiredString                                       , firstOptionalString

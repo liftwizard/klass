@@ -917,6 +917,18 @@ projection TypeNameOnlySecondSubclassProjection on TypeNameOnlySecondSubclass
     value: "AbstractTypeNameOnly value",
 }
 
+projection AbstractInheritedIdProjection on AbstractInheritedId
+{
+    id: "AbstractInheritedId id",
+    InheritedId.value: "InheritedId value",
+}
+
+projection InheritedIdProjection on InheritedId
+{
+    id: "AbstractInheritedId id",
+    value: "InheritedId value",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

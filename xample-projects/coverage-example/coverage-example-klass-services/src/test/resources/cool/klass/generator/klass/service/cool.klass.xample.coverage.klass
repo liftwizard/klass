@@ -1461,3 +1461,39 @@ service TypeNameOnlySecondSubclassResource on TypeNameOnlySecondSubclass
             projection  : TypeNameOnlySecondSubclassProjection;
         }
 }
+
+service AbstractInheritedIdResource on AbstractInheritedId
+{
+    /abstractInheritedId/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : AbstractInheritedIdProjection;
+        }
+    /abstractInheritedId
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedIdProjection;
+        }
+}
+
+service InheritedIdResource on InheritedId
+{
+    /inheritedId/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : InheritedIdProjection;
+        }
+    /inheritedId
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedIdProjection;
+        }
+}

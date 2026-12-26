@@ -1117,6 +1117,23 @@ fragment TypeNameOnlySecondSubclassFragment on TypeNameOnlySecondSubclass
 	value
 }
 
+fragment AbstractInheritedIdFragment on AbstractInheritedId
+{
+	__typename
+	_klassTypeName
+	id
+	... on InheritedId
+	{
+		value
+	}
+}
+
+fragment InheritedIdFragment on InheritedId
+{
+	id
+	value
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

@@ -2979,3 +2979,16 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : AbstractInheritedPropertiesProjection;
         }
 }
+
+// A generated id that is declared on the abstract superclass.
+class AbstractInheritedId
+    abstract
+{
+    id: Long id;
+}
+
+class InheritedId
+    extends AbstractInheritedId
+{
+    value: String;
+}
