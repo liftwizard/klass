@@ -93,3 +93,74 @@ association ParenthesizedFilterSourceHasTargets
 
     relationship (this.key == "a")
 }
+
+class FilterTarget
+{
+    key: String key;
+    sourceKey: String;
+    status: String?;
+}
+
+// TODO: Report a compiler error.
+association SourceHasMixedSideOrTargets
+{
+    mixedSideOrSource: Source[0..1];
+    mixedSideOrTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && (this.key == "a" || FilterTarget.status == "b")
+}
+
+// TODO: Report a compiler error.
+association SourceHasStartsWithTargets
+{
+    startsWithSource: Source[0..1];
+    startsWithTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status startsWith "a"
+}
+
+// TODO: Report that null must be on the right.
+association SourceHasLeftNullTargets
+{
+    leftNullSource: Source[0..1];
+    leftNullTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && null == FilterTarget.status
+}
+
+// TODO: Report a compiler error.
+association SourceHasLessThanNullTargets
+{
+    lessThanNullSource: Source[0..1];
+    lessThanNullTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status < null
+}
+
+// TODO: Report a compiler error.
+association SourceHasUserTargets
+{
+    userSource: Source[0..1];
+    userTargets: FilterTarget[0..*];
+
+    relationship this.key == FilterTarget.sourceKey
+            && FilterTarget.status == user
+}
+
+// TODO: Report a compiler error.
+association SourceHasOtherClassJoinTargets
+{
+    otherClassJoinSource: Source[0..1];
+    otherClassJoinTargets: FilterTarget[0..*];
+
+    relationship this.key == AllTarget.key
+}
+
+user User
+{
+    userId: String key userId maximumLength(256);
+}
