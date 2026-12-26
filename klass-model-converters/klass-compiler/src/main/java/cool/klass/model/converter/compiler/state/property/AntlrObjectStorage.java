@@ -85,12 +85,6 @@ public class AntlrObjectStorage
 	}
 
 	@Nonnull
-	public AntlrDataTypeProperty<?> getDigest()
-	{
-		return this.digestPath.getDataTypeProperty();
-	}
-
-	@Nonnull
 	public AntlrDigestAlgorithm getAlgorithm()
 	{
 		return this.algorithm;
@@ -101,6 +95,19 @@ public class AntlrObjectStorage
 		this.digestPath.reportErrors(compilerAnnotationHolder);
 		this.algorithm.reportErrors(compilerAnnotationHolder);
 		this.reportNonStringContent(compilerAnnotationHolder);
+
+		AntlrDataTypeProperty<?> digest = this.digestPath.getDataTypeProperty();
+		if (digest.isNotFound())
+		{
+			return;
+		}
+		if (digest == this.owningProperty)
+		{
+			this.reportSelfDigest(compilerAnnotationHolder);
+			return;
+		}
+
+		this.reportObjectStorageDigest(compilerAnnotationHolder, digest);
 	}
 
 	private void reportNonStringContent(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -124,6 +131,43 @@ public class AntlrObjectStorage
 				this.owningProperty.getTypeParserRuleContext(),
 				this.getElementContext().objectStorageKeyword()
 			)
+		);
+	}
+
+	private void reportSelfDigest(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format(
+			"Expected the digest of '%s' to be another property, not itself.",
+			this.owningProperty
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_SLF",
+			message,
+			Lists.immutable.with(this.digestPath.getDataTypePropertyReference()),
+			Lists.immutable.with(this.owningProperty)
+		);
+	}
+
+	private void reportObjectStorageDigest(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrDataTypeProperty<?> digest
+	)
+	{
+		if (digest.getObjectStorages().size() != 1)
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Expected property '%s' to either be a digest or have one, but it is the digest of '%s' and has its own 'objectStorage'.",
+			digest,
+			this.owningProperty
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OBS_OBS",
+			message,
+			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest.getObjectStorages().getOnly()),
+			Lists.immutable.with(digest)
 		);
 	}
 

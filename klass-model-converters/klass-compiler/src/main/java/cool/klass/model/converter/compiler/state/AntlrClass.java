@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.InterfaceImpl.InterfaceBuilder;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder;
@@ -50,6 +51,7 @@ import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
+import org.eclipse.collections.impl.utility.Iterate;
 
 public class AntlrClass
 	extends AntlrClassifier
@@ -493,7 +495,37 @@ public class AntlrClass
 		this.reportVersionErrors(compilerAnnotationHolder);
 		this.reportTransientInheritance(compilerAnnotationHolder);
 		this.reportTransientIdProperties(compilerAnnotationHolder);
+		this.reportDuplicateObjectStorageDigests(compilerAnnotationHolder);
 		// TODO: parameterized properties
+	}
+
+	private void reportDuplicateObjectStorageDigests(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.getAllDataTypeProperties()
+			.collect(AntlrDataTypeProperty::getObjectStorages)
+			.select((objectStorages) -> objectStorages.size() == 1)
+			.collect((objectStorages) -> objectStorages.getOnly().getDigestPath())
+			.reject((digestPath) -> digestPath.getDataTypeProperty().isNotFound())
+			.groupBy(AntlrThisMemberReferencePath::getDataTypeProperty)
+			.forEachKeyMultiValues((digest, digestPaths) ->
+			{
+				if (Iterate.sizeOf(digestPaths) <= 1)
+				{
+					return;
+				}
+				String message = String.format(
+					"Expected property '%s' to be the digest of one 'objectStorage' property, but several name it.",
+					digest
+				);
+				compilerAnnotationHolder.add(
+					"ERR_OBS_DUP",
+					message,
+					Lists.mutable
+						.withAll(digestPaths)
+						.collect(AntlrThisMemberReferencePath::getDataTypePropertyReference),
+					Lists.immutable.with(digest)
+				);
+			});
 	}
 
 	private void reportMultipleOppositesWithModifier(

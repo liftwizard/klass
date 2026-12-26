@@ -71,3 +71,25 @@ class NonStringContent
     digest : String minLength(64) maxLength(64);
     content: Long objectStorage(this.digest, "sha256");
 }
+
+class SelfDigest
+{
+    id     : Long id;
+    content: String objectStorage(this.content, "sha256");
+}
+
+class ObjectStorageDigest
+{
+    id          : Long id;
+    digestDigest: String minLength(64) maxLength(64);
+    digest      : String objectStorage(this.digestDigest, "sha256") minLength(64) maxLength(64);
+    content     : String objectStorage(this.digest, "sha256");
+}
+
+class ReusedDigest
+{
+    id              : Long id;
+    digest          : String minLength(64) maxLength(64);
+    content         : String objectStorage(this.digest, "sha256");
+    duplicateContent: String objectStorage(this.digest, "sha256");
+}

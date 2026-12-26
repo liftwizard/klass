@@ -41,6 +41,7 @@ import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLen
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinLengthPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinPropertyValidation;
+import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder;
@@ -520,7 +521,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		Optional<AntlrObjectStorage> objectStorage = this.objectStorages.getFirstOptional();
 		this.getElementBuilder().setObjectStorageDigestPropertyBuilder(
 			objectStorage
-				.map(AntlrObjectStorage::getDigest)
+				.map(AntlrObjectStorage::getDigestPath)
+				.map(AntlrThisMemberReferencePath::getDataTypeProperty)
 				.<DataTypePropertyBuilder<?, ?, ?>>map(AntlrDataTypeProperty::getElementBuilder)
 		);
 		this.getElementBuilder().setObjectStorageAlgorithm(
@@ -559,9 +561,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			this.reportInvalidAggregation(compilerAnnotationHolder, aggregation)
 		);
 		// A second objectStorage(...) on one property is reported as ERR_DUP_MOD
-		this.objectStorages
-			.getFirstOptional()
-			.ifPresent((objectStorage) -> objectStorage.reportErrors(compilerAnnotationHolder));
+		if (this.objectStorages.size() == 1)
+		{
+			this.objectStorages.getOnly().reportErrors(compilerAnnotationHolder);
+		}
 		this.reportInterfaceObjectStorage(compilerAnnotationHolder);
 	}
 
