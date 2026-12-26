@@ -75,6 +75,33 @@ public interface AssociationEnd
 		return dataTypeProperty.isForeignKeyOf(this.getOpposite());
 	}
 
+	@Nonnull
+	@Override
+	default Optional<AssociationEnd> getWayBack()
+	{
+		return Optional.of(this.getOpposite());
+	}
+
+	@Override
+	default boolean isOneRequiredToOneOptional()
+	{
+		return (
+			this.getMultiplicity().isToOne() &&
+			!this.getMultiplicity().isRequired() &&
+			this.getOpposite().getMultiplicity().isToOne() &&
+			this.getOpposite().getMultiplicity().isRequired()
+		);
+	}
+
+	@Override
+	default boolean isIncludedInGeneratedProjection()
+	{
+		return (
+			this.getOwningAssociation().getTargetAssociationEnd() == this ||
+			(this.isToSelf() && this.getMultiplicity().isToOne())
+		);
+	}
+
 	default boolean isVersioned()
 	{
 		return this.getOpposite().isVersion();

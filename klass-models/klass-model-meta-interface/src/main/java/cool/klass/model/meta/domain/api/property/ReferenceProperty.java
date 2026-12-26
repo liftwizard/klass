@@ -102,4 +102,37 @@ public interface ReferenceProperty
 	{
 		return this.getOwningClassifier().equals(this.getType());
 	}
+
+	@Nonnull
+	default Optional<AssociationEnd> getWayBack()
+	{
+		return Optional.empty();
+	}
+
+	default boolean isOneRequiredToOneOptional()
+	{
+		return false;
+	}
+
+	default boolean isIncludedInGeneratedProjection()
+	{
+		return true;
+	}
+
+	default boolean isNamedInGeneratedProjection()
+	{
+		return (
+			!this.isPrivate() &&
+			this.isIncludedInGeneratedProjection() &&
+			(this.isOwned() || this.isOneRequiredToOneOptional())
+		);
+	}
+
+	@Nonnull
+	default Optional<AssociationEnd> getEndExcludedFromGeneratedProjection()
+	{
+		return this.getWayBack().filter((end) ->
+			this.getType().getGeneratedProjectionReferenceProperties(false).contains(end)
+		);
+	}
 }
