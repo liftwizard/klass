@@ -727,12 +727,6 @@ public class RequiredPropertiesValidator
 				return;
 			}
 
-			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate() && !isKeyReference)
-			{
-				this.handleAbsent(associationEnd, jsonNode, "required private", Severity.WARNING);
-				return;
-			}
-
 			if (
 				this.operationMode == OperationMode.CREATE ||
 				this.operationMode == OperationMode.REPLACE ||
@@ -919,12 +913,6 @@ public class RequiredPropertiesValidator
 			if (this.operationMode == OperationMode.REPLACE && associationEnd.isFinal())
 			{
 				this.handleAbsent(associationEnd, jsonNode, "required final", Severity.WARNING);
-				return;
-			}
-
-			if (this.operationMode == OperationMode.REPLACE && associationEnd.isPrivate())
-			{
-				this.handleAbsent(associationEnd, jsonNode, "required private", Severity.WARNING);
 				return;
 			}
 
