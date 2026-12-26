@@ -7,4 +7,16 @@ query
 	{
 		name
 	}
+	throughSuperClass: enumerationByOperation(
+		operation: "this.packageableElementSuperClass.packageName = \"klass.model.meta.domain\" & this.name startsWith \"V\""
+	)
+	{
+		name
+	}
+	throughSubClass: classifierByOperation(
+		operation: "this.klassSubClass.abstractClass = true & this.name = \"Classifier\""
+	)
+	{
+		name
+	}
 }

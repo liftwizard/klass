@@ -1,0 +1,19 @@
+{
+	"errors": [
+		{
+			"message": "Exception while fetching data (/classifierByOperation) : Operation names private property 'Klass.superClassName'. in this.klassSubClass.superClassName = \"PackageableElement\"",
+			"locations": [
+				{
+					"line": 3,
+					"column": 2
+				}
+			],
+			"path": ["classifierByOperation"],
+			"extensions":
+			{
+				"classification": "DataFetchingException"
+			}
+		}
+	],
+	"data": null
+}

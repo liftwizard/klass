@@ -1,0 +1,7 @@
+query
+{
+	classifierByOperation(operation: "this.klassSubClass.superClassName = \"PackageableElement\"")
+	{
+		name
+	}
+}

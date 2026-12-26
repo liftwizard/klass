@@ -4,4 +4,16 @@ query
 	{
 		key
 	}
+	throughEnd: privateReferenceTargetByOperation(
+		operation: "this.sources.targetKey = \"PrivateReferenceTarget key 1 ☝\""
+	)
+	{
+		key
+	}
+	inExistence: privateReferenceTargetByOperation(
+		operation: "this.sources { this.targetKey = \"PrivateReferenceTarget key 1 ☝\" } not exists"
+	)
+	{
+		key
+	}
 }

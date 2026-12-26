@@ -92,6 +92,7 @@ class KlassBootstrappedMetaModelManualTest
 			"PackageableElementResource"
 		);
 		this.assertGraphQL("graphql.enumerationsByOperationOrderedByName");
+		this.assertGraphQL("graphql.privatePropertyThroughSubClass");
 		this.assertGraphQL("graphql.enumerationsOrderedByOrdinal");
 		this.assertGraphQL("graphql.enumerationsFilteredByPackageName");
 		this.assertGraphQL("graphql.classesFilteredByDataTypePropertyName");
