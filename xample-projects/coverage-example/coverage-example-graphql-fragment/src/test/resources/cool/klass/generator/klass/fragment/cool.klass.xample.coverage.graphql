@@ -1117,6 +1117,43 @@ fragment TypeNameOnlySecondSubclassFragment on TypeNameOnlySecondSubclass
 	value
 }
 
+fragment AbstractMultiLevelSuperclassFragment on AbstractMultiLevelSuperclass
+{
+	__typename
+	_klassTypeName
+	key
+	value
+	... on AbstractMultiLevelMiddleClass
+	{
+		middleValue
+	}
+	... on MultiLevelSubclass
+	{
+		subclassValue
+	}
+}
+
+fragment AbstractMultiLevelMiddleClassFragment on AbstractMultiLevelMiddleClass
+{
+	__typename
+	_klassTypeName
+	key
+	value
+	middleValue
+	... on MultiLevelSubclass
+	{
+		subclassValue
+	}
+}
+
+fragment MultiLevelSubclassFragment on MultiLevelSubclass
+{
+	key
+	value
+	middleValue
+	subclassValue
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
