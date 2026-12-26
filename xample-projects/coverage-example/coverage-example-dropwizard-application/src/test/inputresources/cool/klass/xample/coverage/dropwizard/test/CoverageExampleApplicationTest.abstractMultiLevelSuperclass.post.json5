@@ -1,0 +1,7 @@
+{
+	__typename: "cool.klass.xample.coverage.MultiLevelSubclass",
+	key: "posted key",
+	value: "posted value",
+	middleValue: "posted middle value",
+	subclassValue: "posted subclass value",
+}

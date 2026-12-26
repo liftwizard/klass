@@ -2979,3 +2979,54 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : AbstractInheritedPropertiesProjection;
         }
 }
+
+// A class two levels below the abstract class that its service and projection are on.
+class AbstractMultiLevelSuperclass
+    abstract
+{
+    key: String key;
+    value: String;
+}
+
+class AbstractMultiLevelMiddleClass
+    abstract
+    extends AbstractMultiLevelSuperclass
+{
+    middleValue: String;
+}
+
+class MultiLevelSubclass
+    extends AbstractMultiLevelMiddleClass
+{
+    subclassValue: String;
+}
+
+projection AbstractMultiLevelSuperclassProjection on AbstractMultiLevelSuperclass
+{
+    key                                      : "AbstractMultiLevelSuperclass key",
+    value                                    : "AbstractMultiLevelSuperclass value",
+    AbstractMultiLevelMiddleClass.middleValue: "AbstractMultiLevelMiddleClass middleValue",
+    MultiLevelSubclass.subclassValue         : "MultiLevelSubclass subclassValue",
+}
+
+service AbstractMultiLevelSuperclassResource on AbstractMultiLevelSuperclass
+{
+    /abstractMultiLevelSuperclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractMultiLevelSuperclassProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : AbstractMultiLevelSuperclassProjection;
+        }
+    /abstractMultiLevelSuperclass/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}

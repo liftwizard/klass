@@ -12,6 +12,16 @@ key                              , value
 "AbstractInterfaceMember key 3 ☝", "AbstractInterfaceMember value 3 ☝"
 "AbstractInterfaceMember key 4 ✌", "AbstractInterfaceMember value 4 ✌"
 
+class cool.klass.xample.coverage.AbstractMultiLevelMiddleClass
+key                                   , middleValue
+"AbstractMultiLevelSuperclass key 1 ☝", "AbstractMultiLevelMiddleClass middleValue 1 ☝"
+"AbstractMultiLevelSuperclass key 2 ✌", "AbstractMultiLevelMiddleClass middleValue 2 ✌"
+
+class cool.klass.xample.coverage.AbstractMultiLevelSuperclass
+key                                   , value
+"AbstractMultiLevelSuperclass key 1 ☝", "AbstractMultiLevelSuperclass value 1 ☝"
+"AbstractMultiLevelSuperclass key 2 ✌", "AbstractMultiLevelSuperclass value 2 ✌"
+
 class cool.klass.xample.coverage.AbstractPolymorphicChild
 key                               , ownerKey                  , value
 "AbstractPolymorphicChild key 1 ☝", "PolymorphicOwner key 1 ☝", "AbstractPolymorphicChild value 1 ☝"
@@ -152,6 +162,11 @@ class cool.klass.xample.coverage.InterfaceMemberOtherSubclass
 key
 "AbstractInterfaceMember key 3 ☝"
 "AbstractInterfaceMember key 4 ✌"
+
+class cool.klass.xample.coverage.MultiLevelSubclass
+key                                   , subclassValue
+"AbstractMultiLevelSuperclass key 1 ☝", "MultiLevelSubclass subclassValue 1 ☝"
+"AbstractMultiLevelSuperclass key 2 ✌", "MultiLevelSubclass subclassValue 2 ✌"
 
 class cool.klass.xample.coverage.OrFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , status
