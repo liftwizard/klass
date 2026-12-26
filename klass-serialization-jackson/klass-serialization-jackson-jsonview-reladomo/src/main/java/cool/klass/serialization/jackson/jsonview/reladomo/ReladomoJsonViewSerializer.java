@@ -102,8 +102,7 @@ public class ReladomoJsonViewSerializer
 				)
 			);
 
-		// A generated JsonView names one projection, and the objects it serializes are of that projection's class
-		if (!(projection.getClassifier() instanceof Klass klass))
+		if (!(projection.getClassifier() instanceof Klass projectionKlass))
 		{
 			String detailMessage = "Expected projection %s to be on a class but it is on %s".formatted(
 				projectionName,
@@ -113,31 +112,32 @@ public class ReladomoJsonViewSerializer
 		}
 
 		var reladomoProjectionConverter = new ReladomoProjectionConverter();
+		Klass klass = this.domainModel.getClassByName(klassJsonView.getClassName());
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
 
 		// This would work if we consistently used the same DomainModel everywhere (instead of sometimes compiled and sometimes code generated).
 		// Projection projection = this.domainModel.getProjections().selectInstancesOf(activeView).getOnly();
-		this.serialize(mithraObject, jsonGenerator, projectionReladomoNode);
+		this.serialize(mithraObject, jsonGenerator, projectionReladomoNode, projectionKlass);
 	}
 
 	private void serialize(
 		@Nonnull MithraObject mithraObject,
 		@Nonnull JsonGenerator jsonGenerator,
-		@Nonnull ProjectionElementReladomoNode projectionReladomoNode
+		@Nonnull ProjectionElementReladomoNode projectionReladomoNode,
+		@Nonnull Klass declaredType
 	)
 		throws IOException
 	{
 		jsonGenerator.writeStartObject();
 		try
 		{
-			// The class the object is declared as, by its property or by the projection at the root
 			var type = (Klass) projectionReladomoNode.getType();
 			// Outside the composite, a reference is only its keys, and the reader looks the object up to learn its class
 			boolean isInsideComposite =
 				!(projectionReladomoNode instanceof
 					ProjectionWithReferencePropertyReladomoNode referencePropertyReladomoNode) ||
 				referencePropertyReladomoNode.getReferenceProperty().isOwned();
-			if (type.isAbstract() && isInsideComposite)
+			if (declaredType.isAbstract() && isInsideComposite)
 			{
 				Klass mostSpecificSubclass = this.dataStore.getMostSpecificSubclass(mithraObject, type);
 				if (mostSpecificSubclass.isAbstract())
@@ -347,7 +347,12 @@ public class ReladomoJsonViewSerializer
 	{
 		try
 		{
-			this.serialize(eachChildValue, jsonGenerator, projectionReladomoNode);
+			this.serialize(
+				eachChildValue,
+				jsonGenerator,
+				projectionReladomoNode,
+				(Klass) projectionReladomoNode.getType()
+			);
 		}
 		catch (IOException e)
 		{

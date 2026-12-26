@@ -668,7 +668,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns(
 			"inheritedPropertiesSecondSubclass.getBeforePost",
 			"inheritedPropertiesSecondSubclass",
-			3
+			2
 		);
 
 		var postTestName = "inheritedPropertiesSecondSubclass.post";
@@ -682,7 +682,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, 3, () ->
+		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, 2, () ->
 			client
 				.target("http://localhost:{port}/api/inheritedPropertiesSecondSubclass")
 				.resolveTemplate("port", this.appExtension.getLocalPort())

@@ -62,8 +62,8 @@ public class ConcreteSubclassResource
     @GET
     @Path("/concreteSubclass")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(AbstractSuperclassProjection_JsonView.class)
-    public List<cool.klass.generator.service.test.superclass.AbstractSuperclass> method0()
+    @JsonView(ConcreteSubclass_AbstractSuperclassProjection_JsonView.class)
+    public List<ConcreteSubclass> method0()
     {
         // ConcreteSubclass
 
@@ -72,11 +72,10 @@ public class ConcreteSubclassResource
         ConcreteSubclassList result = ConcreteSubclassFinder.findMany(queryOperation);
         // Deep fetch using projection AbstractSuperclassProjection
         result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass());
-        result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass().concreteSubclassSubClass());
 
         result.setOrderBy(ConcreteSubclassFinder.key().ascendingOrderBy());
 
-        return result.asEcList().collect((each) -> each.getAbstractSuperclassSuperClass());
+        return result;
     }
 
     @Timed
@@ -84,8 +83,8 @@ public class ConcreteSubclassResource
     @GET
     @Path("/concreteSubclass/{key}")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(AbstractSuperclassProjection_JsonView.class)
-    public cool.klass.generator.service.test.superclass.AbstractSuperclass method1(@PathParam("key") String key)
+    @JsonView(ConcreteSubclass_AbstractSuperclassProjection_JsonView.class)
+    public ConcreteSubclass method1(@PathParam("key") String key)
     {
         // ConcreteSubclass
 
@@ -94,12 +93,11 @@ public class ConcreteSubclassResource
         ConcreteSubclassList result = ConcreteSubclassFinder.findMany(queryOperation);
         // Deep fetch using projection AbstractSuperclassProjection
         result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass());
-        result.deepFetch(ConcreteSubclassFinder.abstractSuperclassSuperClass().concreteSubclassSubClass());
 
         if (result.isEmpty())
         {
             throw new ClientErrorException("Url valid, data not found.", Status.GONE);
         }
-        return Iterate.getOnly(result).getAbstractSuperclassSuperClass();
+        return Iterate.getOnly(result);
     }
 }
