@@ -665,6 +665,13 @@ class CoverageExampleApplicationTest
 
 	private void inheritedPropertiesSecondSubclassSuperclassProjection()
 	{
+		// TODO: The GET runs one query per row to read the type name, so its count grows with the rows.
+		this.assertUrlReturns(
+			"inheritedPropertiesSecondSubclass.getBeforePost",
+			"inheritedPropertiesSecondSubclass",
+			4
+		);
+
 		var postTestName = "inheritedPropertiesSecondSubclass.post";
 		Client client = this.getClient(postTestName);
 		this.assertResponse(postTestName, Status.CREATED, 0, () ->

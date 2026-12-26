@@ -3,7 +3,7 @@
 	{
 		"multiplicity": "1..*",
 		"projection": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclassProjection",
-		"transactionTimestamp": "2002-01-02T23:59:59Z"
+		"transactionTimestamp": "2002-01-04T23:59:59Z"
 	},
 	"_data": [
 		{

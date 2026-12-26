@@ -1,0 +1,14 @@
+[
+	{
+		"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
+		"key": "AbstractInheritedProperties key 3 ☝",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝",
+		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 3 ☝"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
+		"key": "AbstractInheritedProperties key 4 ✌",
+		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
+		"inheritedOptionalString": null
+	}
+]
