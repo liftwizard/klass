@@ -665,11 +665,10 @@ class CoverageExampleApplicationTest
 
 	private void inheritedPropertiesSecondSubclassSuperclassProjection()
 	{
-		// TODO: The GET runs one query per row to read the type name, so its count grows with the rows.
 		this.assertUrlReturns(
 			"inheritedPropertiesSecondSubclass.getBeforePost",
 			"inheritedPropertiesSecondSubclass",
-			4
+			3
 		);
 
 		var postTestName = "inheritedPropertiesSecondSubclass.post";
@@ -683,7 +682,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, 5, () ->
+		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, 3, () ->
 			client
 				.target("http://localhost:{port}/api/inheritedPropertiesSecondSubclass")
 				.resolveTemplate("port", this.appExtension.getLocalPort())

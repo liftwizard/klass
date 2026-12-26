@@ -85,7 +85,12 @@ public final class ReladomoProjectionConverter
 	{
 		var projectionReladomoNode = new RootReladomoNode("root", classifier, projection);
 		this.projectionChildrenToReladomoTree(projectionReladomoNode, projection, 0);
-		this.addTypeNameSubClassNodes(projectionReladomoNode);
+		Classifier projectionClassifier = projection.getClassifier();
+		boolean isOnSuperClass =
+			projectionClassifier instanceof Klass && classifier.isStrictSubTypeOf(projectionClassifier);
+		this.addTypeNameSubClassNodes(
+			isOnSuperClass ? getInheritancePath(projectionReladomoNode, projectionClassifier) : projectionReladomoNode
+		);
 		this.rootNodesByProjection.put(projection, projectionReladomoNode);
 
 		this.projectionHoldersByProjectionReference
