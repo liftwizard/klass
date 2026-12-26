@@ -11,6 +11,8 @@ At (NonVersionAssociationErrorTest.klass:17:5)
 [39m12║ [36m}
 [39m14║ [35massociation [39mNonVersionAssociation
 [39m15║ [36m{
+[39m16║     [39msource[36m: [39mExampleClass[36m[[34m1[36m..[34m1[36m][36m;
+[39m  ║ [31m            [38;5;8m------------[31m
 [39m17║     [39mtarget[36m: [39mExampleVersion[36m[[34m1[36m..[34m1[36m] [32mowned[36m;
 [39m  ║ [31m    ^^^^^^  [38;5;8m--------------[31m
 [39m20║ [36m}

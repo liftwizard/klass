@@ -11,6 +11,8 @@ At (InvalidAggregationErrorTest.klass:132:41)
 [39m145║ [36m}
 [39m159║ [35massociation [39mScoreboardHasScores
 [39m160║ [36m{
+[39m161║     [39mscoreboard[36m: [39mScoreboard[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m                [38;5;8m----------[31m
 [39m162║     [39mscores[36m: [39mScore[36m[[34m0[36m..[34m*[36m][36m;
 [39m   ║ [31m    [38;5;8m------[31m
 [39m163║ [36m}

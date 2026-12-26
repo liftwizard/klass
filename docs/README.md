@@ -196,6 +196,8 @@ At (stackoverflow.klass:158)
   6║ package com.stackoverflow
 155║ association QuestionHasAnswer
 156║ {
+157║     question              : Question[1..1] final;
+   ║                             --------
 158║     answer                : Answer[0..*]
    ║     ^^^^^^                  ------------
 159║         orderBy: this.id ascending;

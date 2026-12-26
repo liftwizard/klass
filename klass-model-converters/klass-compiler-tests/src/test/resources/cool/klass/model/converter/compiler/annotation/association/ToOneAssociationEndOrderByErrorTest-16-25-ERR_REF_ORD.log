@@ -8,6 +8,8 @@ At (ToOneAssociationEndOrderByErrorTest.klass:16:26)
 [39m15║ [36m{
 [39m16║     [39mparent[36m: [39mParent[36m[[34m1[36m..[34m1[36m] [35morderBy[36m: [32mthis[36m.[39mkey [35mascending[36m;
 [39m  ║ [31m                  [38;5;8m-[31;38;5;8m-[31;38;5;8m--[31;38;5;8m-[31;38;5;8m-[31m ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m17║     [39mchildren[36m: [39mChild[36m[[34m0[36m..[34m*[36m][36m;
+[39m  ║ [31m              [38;5;8m-----[31m
 [39m18║ [36m}
 [m
 [36mLocation:  [mToOneAssociationEndOrderByErrorTest.klass:16:26[m
