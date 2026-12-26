@@ -1976,7 +1976,6 @@ class InFilteredTarget
 }
 
 // The relationship joins on the foreign key and filters with ||, so the source only has the targets that match the filter.
-// TODO: A \uXXXX escape in a relationship literal stops the build, because Reladomo's relationship grammar rejects it.
 association FilteredSourceHasOrFilteredTargets
 {
     source: FilteredSource[0..1];
@@ -1985,6 +1984,7 @@ association FilteredSourceHasOrFilteredTargets
     relationship this.key == OrFilteredTarget.sourceKey
             && (OrFilteredTarget.status == "active"
                 || OrFilteredTarget.status == "quote \" backslash \\"
+                || OrFilteredTarget.status == "caf\u00E9"
                 || OrFilteredTarget.status == null)
 }
 
