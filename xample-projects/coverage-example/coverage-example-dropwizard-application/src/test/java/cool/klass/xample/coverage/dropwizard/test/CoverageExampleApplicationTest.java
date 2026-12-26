@@ -390,13 +390,14 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesOptional.putFirst");
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
 			this.putPropertiesById(client, "propertiesOptional", this.slurp("propertiesOptional.putFirst.json5"))
 		);
 
 		this.assertResponse("propertiesOptional.putFirst2", Status.OK, 3, () ->
 			this.getPropertiesById(client, "propertiesOptional")
 		);
+		this.assertUrlReturns("propertiesOptional.getEscapedLiterals", "propertiesOptional/escapedLiterals");
 
 		// Now PUT with all optional primitives set to null
 		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
