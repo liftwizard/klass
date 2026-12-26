@@ -1,0 +1,63 @@
+════════════════════════════════════════ [35mERR_FOR_FLT[m ════════════════════════════════════════
+[31mError: Foreign key 'FilterTarget.sourceKey' is only matched in relationships that have criteria beyond matching keys, so no association end can set it. It must also be matched in a plain join relationship.[m
+
+At (UnsupportedRelationshipCriteriaErrorTest.klass:111:17)
+
+[39m  1║ [35mpackage [39mdummy
+[39m 97║ [35mclass [39mFilterTarget
+[39m 98║ [36m{
+[39m100║     [39msourceKey[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m---------[31m
+[39m102║ [36m}
+[39m105║ [35massociation [39mSourceHasMixedSideOrTargets
+[39m106║ [36m{
+[39m107║     [39mmixedSideOrSource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m   ║ [31m                       [38;5;8m------[31m
+[39m108║     [39mmixedSideOrTargets[36m: [39mFilterTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m110║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m   ║ [31m                                          [38;5;8m---------[31m
+[39m111║             [35m&& [36m([32mthis[36m.[39mkey [35m== [34m"a" [35m|| [39mFilterTarget[36m.[39mstatus [35m== [34m"b"[36m)
+[39m   ║ [31m                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m112║ [36m}
+[39m115║ [35massociation [39mSourceHasStartsWithTargets
+[39m116║ [36m{
+[39m117║     [39mstartsWithSource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m118║     [39mstartsWithTargets[36m: [39mFilterTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m120║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m   ║ [31m                                          [38;5;8m---------[31m
+[39m121║             [35m&& [39mFilterTarget[36m.[39mstatus [35mstartsWith [34m"a"
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m122║ [36m}
+[39m125║ [35massociation [39mSourceHasLeftNullTargets
+[39m126║ [36m{
+[39m127║     [39mleftNullSource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m128║     [39mleftNullTargets[36m: [39mFilterTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m130║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m   ║ [31m                                          [38;5;8m---------[31m
+[39m131║             [35m&& [35mnull [35m== [39mFilterTarget[36m.[39mstatus
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m132║ [36m}
+[39m135║ [35massociation [39mSourceHasLessThanNullTargets
+[39m136║ [36m{
+[39m137║     [39mlessThanNullSource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m138║     [39mlessThanNullTargets[36m: [39mFilterTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m140║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m   ║ [31m                                          [38;5;8m---------[31m
+[39m141║             [35m&& [39mFilterTarget[36m.[39mstatus [35m< [35mnull
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m142║ [36m}
+[39m145║ [35massociation [39mSourceHasUserTargets
+[39m146║ [36m{
+[39m147║     [39muserSource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m148║     [39muserTargets[36m: [39mFilterTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m150║     [35mrelationship [32mthis[36m.[39mkey [35m== [39mFilterTarget[36m.[39msourceKey
+[39m   ║ [31m                                          [38;5;8m---------[31m
+[39m151║             [35m&& [39mFilterTarget[36m.[39mstatus [35m== [32muser
+[39m   ║ [31m               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m152║ [36m}
+[m
+[36mLocation:  [mUnsupportedRelationshipCriteriaErrorTest.klass:111:17[m
+[36mFile:      [mUnsupportedRelationshipCriteriaErrorTest.klass[m
+[36mLine:      [m111[m
+[36mCharacter: [m17
+═════════════════════════════════════════════════════════════════════════════════════════════
