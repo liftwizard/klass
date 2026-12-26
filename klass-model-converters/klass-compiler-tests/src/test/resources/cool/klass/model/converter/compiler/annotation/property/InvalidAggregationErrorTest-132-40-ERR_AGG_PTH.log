@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_PTH[m ════════════════════════════════════════
-[31mError: Aggregation 'sum' takes a primitive property of a reference property, like 'Scoreboard.scores'. Name it, as in 'sum(this.scores.<property>)'.[m
+[31mError: Aggregation 'sum' takes a primitive property of a reference property, like 'Scoreboard.scores.<property>'. Name it, as in 'sum(this.scores.<property>)'.[m
 
 At (InvalidAggregationErrorTest.klass:132:41)
 

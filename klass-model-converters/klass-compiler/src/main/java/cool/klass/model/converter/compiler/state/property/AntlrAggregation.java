@@ -263,7 +263,7 @@ public class AntlrAggregation
 		String functionName = this.function.getPrettyName();
 		String associationEndName = this.associationEnd.getName();
 		String message = String.format(
-			"Aggregation '%s' takes a primitive property of a reference property, like '%s.%s'. Name it, as in '%s(this.%s.<property>)'.",
+			"Aggregation '%s' takes a primitive property of a reference property, like '%s.%s.<property>'. Name it, as in '%s(this.%s.<property>)'.",
 			functionName,
 			this.owningProperty.getOwningClassifier().getName(),
 			associationEndName,
