@@ -210,6 +210,7 @@ class CoverageExampleApplicationTest
 		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postSecond");
 		this.assertUrlReturns("abstractTypeNameOnly.getAfterPosts", "abstractTypeNameOnly", 3);
 		this.abstractInterfaceMemberPatch();
+		this.polymorphicOwnerPutsMatchedChildren();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
@@ -923,6 +924,37 @@ class CoverageExampleApplicationTest
 			this.getPatchResponse(testName, "abstractInterfaceMember/AbstractInterfaceMember key 2 ✌")
 		);
 		this.assertUrlReturns("abstractInterfaceMember.getAfterPatch", "abstractInterfaceMember", 3);
+	}
+
+	private void polymorphicOwnerPutsMatchedChildren()
+	{
+		var postTestName = "polymorphicOwner.postFourChildren";
+		Client client = this.getClient(postTestName);
+		this.assertResponse(postTestName, Status.CREATED, 4, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
+
+		this.polymorphicOwnerPut("polymorphicOwner.putTwoChildren", "posted key", 8);
+		this.polymorphicOwnerPut("polymorphicOwner.putFourChildren", "four children key", 12);
+		this.assertUrlReturns("polymorphicOwner.getAfterPutChildren", "polymorphicOwner", 4);
+	}
+
+	private void polymorphicOwnerPut(String testName, String key, int expectedDatabaseCount)
+	{
+		Client client = this.getClient(testName);
+		this.assertEmptyResponse(Status.NO_CONTENT, expectedDatabaseCount, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner/" + key)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp(testName + ".json5")))
+		);
 	}
 
 	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)
