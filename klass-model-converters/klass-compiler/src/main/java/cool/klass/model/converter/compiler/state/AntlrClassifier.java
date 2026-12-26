@@ -509,6 +509,7 @@ public abstract class AntlrClassifier
 		}
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
 		this.reportRedundantTemporalModifiers(compilerAnnotationHolder);
+		this.reportForeignKeysMatchedOnlyByFilteredRelationships(compilerAnnotationHolder);
 	}
 
 	private void reportAmbiguousInheritedProperties(
@@ -868,6 +869,63 @@ public abstract class AntlrClassifier
 			message,
 			this,
 			temporalModifiers.collect(AntlrModifier::getElementContext).toImmutable()
+		);
+	}
+
+	private void reportForeignKeysMatchedOnlyByFilteredRelationships(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder
+	)
+	{
+		MutableOrderedMap<
+			ImmutableList<AntlrAssociationEnd>,
+			MutableList<AntlrDataTypeProperty<?>>
+		> foreignKeysByAssociationEnds = OrderedMapAdapter.adapt(new LinkedHashMap<>());
+		this.declaredDataTypeProperties
+			.select(AntlrDataTypeProperty::isMatchedOnlyByFilteredRelationships)
+			.each((foreignKey) ->
+				foreignKeysByAssociationEnds
+					.getIfAbsentPut(
+						foreignKey.getKeysMatchingThisForeignKey().keysView().toImmutableList(),
+						Lists.mutable::empty
+					)
+					.add(foreignKey)
+			);
+		foreignKeysByAssociationEnds.forEachKeyValue((associationEnds, foreignKeys) ->
+			this.reportForeignKeysMatchedOnlyByFilteredRelationships(
+				compilerAnnotationHolder,
+				associationEnds,
+				foreignKeys
+			)
+		);
+	}
+
+	private void reportForeignKeysMatchedOnlyByFilteredRelationships(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull ImmutableList<AntlrAssociationEnd> associationEnds,
+		@Nonnull MutableList<AntlrDataTypeProperty<?>> foreignKeys
+	)
+	{
+		String message =
+			foreignKeys.size() == 1 ?
+				"Foreign key '%s' is only matched in relationships that have criteria beyond matching keys, so no association end can set it. It must also be matched in a plain join relationship.".formatted(
+					foreignKeys.getOnly()
+				) :
+				"Foreign keys %s are only matched in relationships that have criteria beyond matching keys, so no association end can set them. They must also be matched in a plain join relationship.".formatted(
+					foreignKeys
+				);
+		compilerAnnotationHolder.add(
+			"ERR_FOR_FLT",
+			message,
+			associationEnds
+				.collect(AntlrAssociationEnd::getOwningAssociation)
+				.flatCollect(AntlrAssociation::getFilterCriteria),
+			Lists.mutable
+				.<IAntlrElement>withAll(foreignKeys)
+				.withAll(
+					foreignKeys.flatCollect((foreignKey) ->
+						associationEnds.flatCollectWith(AntlrAssociationEnd::getForeignKeyReferences, foreignKey)
+					)
+				)
 		);
 	}
 

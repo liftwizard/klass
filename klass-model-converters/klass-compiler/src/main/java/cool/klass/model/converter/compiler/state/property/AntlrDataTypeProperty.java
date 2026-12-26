@@ -902,6 +902,17 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		);
 	}
 
+	public boolean isMatchedOnlyByFilteredRelationships()
+	{
+		return (
+			this.isForeignKey() &&
+			this.keysMatchingThisForeignKey
+				.keysView()
+				.collect(AntlrAssociationEnd::getOwningAssociation)
+				.allSatisfy(AntlrAssociation::hasFilteredRelationship)
+		);
+	}
+
 	private void reportInvalidUserIdProperties(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (!this.isUserId() || this.isCreatedBy() || this.isLastUpdatedBy())
