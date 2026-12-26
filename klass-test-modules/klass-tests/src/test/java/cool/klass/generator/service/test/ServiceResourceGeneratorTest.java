@@ -60,6 +60,12 @@ class ServiceResourceGeneratorTest
 		this.assertServiceResources(this.getClass().getSimpleName() + ".aggregates.klass");
 	}
 
+	@Test
+	void superclassProjection()
+	{
+		this.assertServiceResources(this.getClass().getSimpleName() + ".superclassProjection.klass");
+	}
+
 	private void assertServiceResources(String sourceName)
 	{
 		String sourceCodeText = FileSlurper.slurp(sourceName, this.getClass());
