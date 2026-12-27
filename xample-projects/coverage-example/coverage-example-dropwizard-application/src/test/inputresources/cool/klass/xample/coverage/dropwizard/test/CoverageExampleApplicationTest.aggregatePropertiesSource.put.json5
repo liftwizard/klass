@@ -1,0 +1,15 @@
+{
+	value: "AggregatePropertiesSource value with two targets",
+	targets: [
+		{
+			name: "AggregatePropertiesTarget name 1 ☝",
+			quantity: 1,
+			addedOn: "1999-12-31T23:59:00Z",
+		},
+		{
+			name: "AggregatePropertiesTarget name 3",
+			quantity: 4,
+			addedOn: "2001-01-01T00:00:00Z",
+		},
+	],
+}
