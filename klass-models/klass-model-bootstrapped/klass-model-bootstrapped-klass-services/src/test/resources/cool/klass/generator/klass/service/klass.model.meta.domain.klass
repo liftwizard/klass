@@ -454,6 +454,42 @@ service AssociationResource on Association
         }
 }
 
+service ReferencePropertyResource on ReferenceProperty
+{
+    /referenceProperty/{owningClassifierName: String[1..1]}/{name: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.owningClassifierName == owningClassifierName && this.name == name;
+            projection  : ReferencePropertyProjection;
+        }
+    /referenceProperty
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : ReferencePropertyProjection;
+        }
+}
+
+service AssociationEndSignatureResource on AssociationEndSignature
+{
+    /associationEndSignature/{owningClassifierName: String[1..1]}/{name: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.owningClassifierName == owningClassifierName && this.name == name;
+            projection  : AssociationEndSignatureProjection;
+        }
+    /associationEndSignature
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AssociationEndSignatureProjection;
+        }
+}
+
 service ThisMemberReferencePathResource on ThisMemberReferencePath
 {
     /thisMemberReferencePath/{id: Long[1..1]}

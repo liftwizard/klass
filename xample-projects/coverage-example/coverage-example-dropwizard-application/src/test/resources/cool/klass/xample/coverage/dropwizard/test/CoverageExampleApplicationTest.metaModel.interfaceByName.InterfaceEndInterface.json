@@ -3,5 +3,15 @@
 	"packageName": "cool.klass.xample.coverage",
 	"superInterfaces": [],
 	"classifierModifiers": [],
-	"dataTypeProperties": []
+	"dataTypeProperties": [],
+	"referenceProperties": [
+		{
+			"name": "target",
+			"multiplicity": "0..1",
+			"resultType":
+			{
+				"name": "InterfaceEndTarget"
+			}
+		}
+	]
 }

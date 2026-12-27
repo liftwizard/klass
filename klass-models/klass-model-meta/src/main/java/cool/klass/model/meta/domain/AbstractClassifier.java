@@ -178,6 +178,12 @@ public abstract class AbstractClassifier
 	}
 
 	@Override
+	public ImmutableList<AssociationEndSignature> getDeclaredAssociationEndSignatures()
+	{
+		return this.declaredAssociationEndSignatures;
+	}
+
+	@Override
 	public ImmutableList<ReferenceProperty> getReferenceProperties()
 	{
 		return this.referenceProperties;

@@ -4,23 +4,23 @@
 	"associationEnds": [
 		{
 			"name": "propertiesRequiredCreatedBy",
-			"direction": "source",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "PropertiesRequired"
 			},
+			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": []
 		},
 		{
 			"name": "createdBy",
-			"direction": "target",
 			"multiplicity": "1..1",
 			"resultType":
 			{
 				"name": "User"
 			},
+			"direction": "target",
 			"associationEndModifiers": [
 				{
 					"keyword": "createdBy"

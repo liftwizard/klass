@@ -4,7 +4,8 @@
 		"packageName": "klass.model.meta.domain",
 		"superInterfaces": [],
 		"classifierModifiers": [],
-		"dataTypeProperties": []
+		"dataTypeProperties": [],
+		"referenceProperties": []
 	},
 	{
 		"name": "NamedElement",
@@ -52,7 +53,8 @@
 				"minValidation": null,
 				"maxValidation": null
 			}
-		]
+		],
+		"referenceProperties": []
 	},
 	{
 		"name": "NumericPropertyValidation",
@@ -121,6 +123,7 @@
 				"minValidation": null,
 				"maxValidation": null
 			}
-		]
+		],
+		"referenceProperties": []
 	}
 ]

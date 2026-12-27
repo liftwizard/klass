@@ -4,23 +4,23 @@
 	"associationEnds": [
 		{
 			"name": "subClasses",
-			"direction": "source",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "Klass"
 			},
+			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": []
 		},
 		{
 			"name": "superClass",
-			"direction": "target",
 			"multiplicity": "0..1",
 			"resultType":
 			{
 				"name": "Klass"
 			},
+			"direction": "target",
 			"associationEndModifiers": [],
 			"orderBys": []
 		}

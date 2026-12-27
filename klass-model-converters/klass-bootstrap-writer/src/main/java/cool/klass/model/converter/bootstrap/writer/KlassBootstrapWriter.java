@@ -46,9 +46,11 @@ import cool.klass.model.meta.domain.api.projection.ProjectionReferenceProperty;
 import cool.klass.model.meta.domain.api.projection.ProjectionVisitor;
 import cool.klass.model.meta.domain.api.projection.ProjectionWithReferenceProperty;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
+import cool.klass.model.meta.domain.api.property.AssociationEndSignature;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
+import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.meta.domain.api.service.Service;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
 import cool.klass.model.meta.domain.api.service.ServiceProjectionDispatch;
@@ -60,6 +62,7 @@ import klass.model.meta.domain.AssociationEndModifier;
 import klass.model.meta.domain.AssociationEndModifierList;
 import klass.model.meta.domain.AssociationEndOrderBy;
 import klass.model.meta.domain.AssociationEndOrderByList;
+import klass.model.meta.domain.AssociationEndSignatureList;
 import klass.model.meta.domain.AssociationList;
 import klass.model.meta.domain.BooleanLiteralList;
 import klass.model.meta.domain.ClassifierInterfaceMapping;
@@ -103,6 +106,7 @@ import klass.model.meta.domain.PrimitivePropertyList;
 import klass.model.meta.domain.ProjectionElementList;
 import klass.model.meta.domain.PropertyModifier;
 import klass.model.meta.domain.PropertyModifierList;
+import klass.model.meta.domain.ReferencePropertyList;
 import klass.model.meta.domain.RootProjection;
 import klass.model.meta.domain.RootProjectionList;
 import klass.model.meta.domain.ServiceGroupList;
@@ -282,7 +286,15 @@ public class KlassBootstrapWriter
 			.getAssociations()
 			.collectWith(this::handleAssociation, criteriaByCriteria, new AssociationList())
 			.insertAll();
+		associationEnds.collect(this::handleReferenceProperty, new ReferencePropertyList()).insertAll();
 		associationEnds.collect(this::handleAssociationEnd, new AssociationEndList()).insertAll();
+		ImmutableList<AssociationEndSignature> associationEndSignatures = this.domainModel
+			.getClassifiers()
+			.flatCollect(Classifier::getDeclaredAssociationEndSignatures);
+		associationEndSignatures.collect(this::handleReferenceProperty, new ReferencePropertyList()).insertAll();
+		associationEndSignatures
+			.collect(this::handleAssociationEndSignature, new AssociationEndSignatureList())
+			.insertAll();
 		new MemberReferencePathAssociationEndMappingList(
 			expressionValueVisitor2.getBootstrappedMemberReferencePathAssociationEndMappings()
 		).insertAll();
@@ -658,16 +670,38 @@ public class KlassBootstrapWriter
 		return bootstrappedAssociation;
 	}
 
+	private klass.model.meta.domain.ReferenceProperty handleReferenceProperty(
+		@Nonnull ReferenceProperty referenceProperty
+	)
+	{
+		var bootstrappedReferenceProperty = new klass.model.meta.domain.ReferenceProperty();
+		KlassBootstrapWriter.handleNamedElement(bootstrappedReferenceProperty, referenceProperty);
+		bootstrappedReferenceProperty.setOwningClassifierName(referenceProperty.getOwningClassifier().getName());
+		bootstrappedReferenceProperty.setMultiplicity(referenceProperty.getMultiplicity().getPrettyName());
+		bootstrappedReferenceProperty.setResultTypeName(referenceProperty.getType().getName());
+		return bootstrappedReferenceProperty;
+	}
+
+	private klass.model.meta.domain.AssociationEndSignature handleAssociationEndSignature(
+		@Nonnull AssociationEndSignature associationEndSignature
+	)
+	{
+		var bootstrappedAssociationEndSignature = new klass.model.meta.domain.AssociationEndSignature();
+		bootstrappedAssociationEndSignature.setOwningClassifierName(
+			associationEndSignature.getOwningClassifier().getName()
+		);
+		bootstrappedAssociationEndSignature.setName(associationEndSignature.getName());
+		return bootstrappedAssociationEndSignature;
+	}
+
 	private klass.model.meta.domain.AssociationEnd handleAssociationEnd(@Nonnull AssociationEnd associationEnd)
 	{
 		String direction = getDirection(associationEnd);
 		var bootstrappedAssociationEnd = new klass.model.meta.domain.AssociationEnd();
-		KlassBootstrapWriter.handleNamedElement(bootstrappedAssociationEnd, associationEnd);
-		bootstrappedAssociationEnd.setOwningClassName(associationEnd.getOwningClassifier().getName());
+		bootstrappedAssociationEnd.setName(associationEnd.getName());
+		bootstrappedAssociationEnd.setOwningClassifierName(associationEnd.getOwningClassifier().getName());
 		bootstrappedAssociationEnd.setAssociationName(associationEnd.getOwningAssociation().getName());
 		bootstrappedAssociationEnd.setDirection(direction);
-		bootstrappedAssociationEnd.setMultiplicity(associationEnd.getMultiplicity().getPrettyName());
-		bootstrappedAssociationEnd.setResultTypeName(associationEnd.getType().getName());
 		return bootstrappedAssociationEnd;
 	}
 
