@@ -167,22 +167,7 @@ public class AntlrAggregation
 	private void reportUnsupportedJoin(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		AntlrAssociation association = this.associationEnd.getOwningAssociation();
-		ImmutableList<AntlrCriteria> unsupportedFilterCriteria = association.hasFilteredRelationship() ?
-			association
-				.getRelationship()
-				.getCriteria()
-				.getFilterCriteria()
-				.reject(AntlrCriteria::canFilterAggregation) :
-			Lists.immutable.empty();
-		if (unsupportedFilterCriteria.notEmpty())
-		{
-			this.reportUnsupportedJoin(
-				compilerAnnotationHolder,
-				"has additional criteria other than foreign key equality and comparisons with literals",
-				unsupportedFilterCriteria
-			);
-		}
-		else if (!this.associationEnd.getOpposite().hasForeignKeys())
+		if (!this.associationEnd.getOpposite().hasForeignKeys())
 		{
 			this.reportUnsupportedJoin(
 				compilerAnnotationHolder,
