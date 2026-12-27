@@ -188,58 +188,58 @@ public class QuestionResourceManual
 
 		// this.id == id
 		Operation queryOperation = QuestionFinder.id().eq(id);
-		QuestionList result = QuestionFinder.findMany(queryOperation);
-		result.deepFetch(QuestionFinder.tags().tag());
-		result.deepFetch(QuestionFinder.version());
-
-		if (result.isEmpty())
-		{
-			throw new ClientErrorException("Url valid, data not found.", Status.GONE);
-		}
-
-		// this.version.number == version
-		Operation conflictOperation = QuestionFinder.version().number().eq(optionalVersion.get());
-		boolean hasConflict = !result.asEcList().allSatisfy(conflictOperation::matches);
-		if (hasConflict)
-		{
-			throw new ClientErrorException(Status.CONFLICT);
-		}
-
-		Object persistentInstance = Iterate.getOnly(result);
-
-		String userPrincipalName = principal.getName();
-		Optional<String> userId = Optional.of(userPrincipalName);
-		Instant transactionInstant = Instant.now(this.clock);
-
-		DataTypeProperty idProperty = klass.getDataTypePropertyByName("id");
-		ImmutableMap<DataTypeProperty, Object> propertyDataFromUrl = Maps.immutable.with(idProperty, id);
-
-		var mutationContext = new MutationContext(userId, transactionInstant, propertyDataFromUrl);
-
-		Optional<Klass> userKlass = this.domainModel.getUserClass();
-		IncomingUpdateDataModelValidator.validate(
-			this.dataStore,
-			userKlass,
-			klass,
-			OperationMode.REPLACE,
-			mutationContext,
-			persistentInstance,
-			incomingInstance,
-			errors,
-			warnings
-		);
-		if (errors.notEmpty())
-		{
-			Response response = Response.status(Status.BAD_REQUEST).entity(errors).build();
-			throw new BadRequestException("Incoming data failed validation.", response);
-		}
-
-		var replacer = new PersistentReplacer(mutationContext, this.dataStore);
-
-		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-
 		JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->
 		{
+			QuestionList result = QuestionFinder.findMany(queryOperation);
+			result.deepFetch(QuestionFinder.tags().tag());
+			result.deepFetch(QuestionFinder.version());
+
+			if (result.isEmpty())
+			{
+				throw new ClientErrorException("Url valid, data not found.", Status.GONE);
+			}
+
+			// this.version.number == version
+			Operation conflictOperation = QuestionFinder.version().number().eq(optionalVersion.get());
+			boolean hasConflict = !result.asEcList().allSatisfy(conflictOperation::matches);
+			if (hasConflict)
+			{
+				throw new ClientErrorException(Status.CONFLICT);
+			}
+
+			Object persistentInstance = Iterate.getOnly(result);
+
+			String userPrincipalName = principal.getName();
+			Optional<String> userId = Optional.of(userPrincipalName);
+			Instant transactionInstant = Instant.now(this.clock);
+
+			DataTypeProperty idProperty = klass.getDataTypePropertyByName("id");
+			ImmutableMap<DataTypeProperty, Object> propertyDataFromUrl = Maps.immutable.with(idProperty, id);
+
+			var mutationContext = new MutationContext(userId, transactionInstant, propertyDataFromUrl);
+
+			Optional<Klass> userKlass = this.domainModel.getUserClass();
+			IncomingUpdateDataModelValidator.validate(
+				this.dataStore,
+				userKlass,
+				klass,
+				OperationMode.REPLACE,
+				mutationContext,
+				persistentInstance,
+				incomingInstance,
+				errors,
+				warnings
+			);
+			if (errors.notEmpty())
+			{
+				Response response = Response.status(Status.BAD_REQUEST).entity(errors).build();
+				throw new BadRequestException("Incoming data failed validation.", response);
+			}
+
+			var replacer = new PersistentReplacer(mutationContext, this.dataStore);
+
+			Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
+
 			replacer.synchronize(klass, persistentInstance, incomingInstance);
 
 			var responseBuilder = new KlassResponseBuilder(

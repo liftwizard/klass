@@ -133,54 +133,57 @@ public class AnswerResource
         Operation queryOperation     = AnswerFinder.id().eq(id);
         Operation authorizeOperation = AnswerFinder.createdById().eq(userPrincipalName);
 
-        AnswerList result = AnswerFinder.findMany(queryOperation);
-        result.deepFetch(AnswerFinder.version());
-
-        if (result.isEmpty())
+        this.dataStore.runInTransaction(() ->
         {
-            throw new ClientErrorException("Url valid, data not found.", Status.GONE);
-        }
+            AnswerList result = AnswerFinder.findMany(queryOperation);
+            result.deepFetch(AnswerFinder.version());
 
-        boolean isAuthorized = result.asEcList().allSatisfy(authorizeOperation::matches);
-        if (!isAuthorized)
-        {
-            throw new ForbiddenException();
-        }
+            if (result.isEmpty())
+            {
+                throw new ClientErrorException("Url valid, data not found.", Status.GONE);
+            }
 
-        Object persistentInstance = Iterate.getOnly(result);
+            boolean isAuthorized = result.asEcList().allSatisfy(authorizeOperation::matches);
+            if (!isAuthorized)
+            {
+                throw new ForbiddenException();
+            }
 
-        Instant            transactionInstant = Instant.now(this.clock);
-        MutationContext    mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
-        Optional<Klass>    userKlass          = this.domainModel.getUserClass();
-        IncomingUpdateDataModelValidator.validate(
-                this.dataStore,
-                userKlass,
-                klass,
-                OperationMode.REPLACE,
-                mutationContext,
-                persistentInstance,
-                incomingInstance,
-                errors,
-                warnings);
-        if (errors.notEmpty())
-        {
-            Response response = Response
-                    .status(Status.BAD_REQUEST)
-                    .entity(errors)
-                    .build();
-            throw new BadRequestException("Incoming data failed validation.", response);
-        }
-        if (warnings.notEmpty())
-        {
-            Response response = Response
-                    .status(Status.BAD_REQUEST)
-                    .entity(warnings)
-                    .build();
-            throw new BadRequestException("Incoming data failed validation.", response);
-        }
+            Object persistentInstance = Iterate.getOnly(result);
 
-        PersistentSynchronizer synchronizer   = new PersistentReplacer(mutationContext, this.dataStore);
-        synchronizer.synchronize(klass, persistentInstance, incomingInstance);
+            Instant            transactionInstant = Instant.now(this.clock);
+            MutationContext    mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
+            Optional<Klass>    userKlass          = this.domainModel.getUserClass();
+            IncomingUpdateDataModelValidator.validate(
+                    this.dataStore,
+                    userKlass,
+                    klass,
+                    OperationMode.REPLACE,
+                    mutationContext,
+                    persistentInstance,
+                    incomingInstance,
+                    errors,
+                    warnings);
+            if (errors.notEmpty())
+            {
+                Response response = Response
+                        .status(Status.BAD_REQUEST)
+                        .entity(errors)
+                        .build();
+                throw new BadRequestException("Incoming data failed validation.", response);
+            }
+            if (warnings.notEmpty())
+            {
+                Response response = Response
+                        .status(Status.BAD_REQUEST)
+                        .entity(warnings)
+                        .build();
+                throw new BadRequestException("Incoming data failed validation.", response);
+            }
+
+            PersistentSynchronizer synchronizer   = new PersistentReplacer(mutationContext, this.dataStore);
+            synchronizer.synchronize(klass, persistentInstance, incomingInstance);
+        });
     }
 
     @Timed

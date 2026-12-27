@@ -115,48 +115,51 @@ public class QuestionVoteResource
         Operation queryOperation     = QuestionVoteFinder.questionId().eq(questionId)
                 .and(QuestionVoteFinder.createdById().eq(userPrincipalName));
 
-        QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
-
-        if (result.isEmpty())
+        this.dataStore.runInTransaction(() ->
         {
-            throw new ClientErrorException("Url valid, data not found.", Status.GONE);
-        }
+            QuestionVoteList result = QuestionVoteFinder.findMany(queryOperation);
+
+            if (result.isEmpty())
+            {
+                throw new ClientErrorException("Url valid, data not found.", Status.GONE);
+            }
 
 
-        Object persistentInstance = Iterate.getOnly(result);
+            Object persistentInstance = Iterate.getOnly(result);
 
-        Instant            transactionInstant = Instant.now(this.clock);
-        MutationContext    mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
-        Optional<Klass>    userKlass          = this.domainModel.getUserClass();
-        IncomingUpdateDataModelValidator.validate(
-                this.dataStore,
-                userKlass,
-                klass,
-                OperationMode.REPLACE,
-                mutationContext,
-                persistentInstance,
-                incomingInstance,
-                errors,
-                warnings);
-        if (errors.notEmpty())
-        {
-            Response response = Response
-                    .status(Status.BAD_REQUEST)
-                    .entity(errors)
-                    .build();
-            throw new BadRequestException("Incoming data failed validation.", response);
-        }
-        if (warnings.notEmpty())
-        {
-            Response response = Response
-                    .status(Status.BAD_REQUEST)
-                    .entity(warnings)
-                    .build();
-            throw new BadRequestException("Incoming data failed validation.", response);
-        }
+            Instant            transactionInstant = Instant.now(this.clock);
+            MutationContext    mutationContext    = new MutationContext(Optional.of(userPrincipalName), transactionInstant, Maps.immutable.empty());
+            Optional<Klass>    userKlass          = this.domainModel.getUserClass();
+            IncomingUpdateDataModelValidator.validate(
+                    this.dataStore,
+                    userKlass,
+                    klass,
+                    OperationMode.REPLACE,
+                    mutationContext,
+                    persistentInstance,
+                    incomingInstance,
+                    errors,
+                    warnings);
+            if (errors.notEmpty())
+            {
+                Response response = Response
+                        .status(Status.BAD_REQUEST)
+                        .entity(errors)
+                        .build();
+                throw new BadRequestException("Incoming data failed validation.", response);
+            }
+            if (warnings.notEmpty())
+            {
+                Response response = Response
+                        .status(Status.BAD_REQUEST)
+                        .entity(warnings)
+                        .build();
+                throw new BadRequestException("Incoming data failed validation.", response);
+            }
 
-        PersistentSynchronizer synchronizer   = new PersistentReplacer(mutationContext, this.dataStore);
-        synchronizer.synchronize(klass, persistentInstance, incomingInstance);
+            PersistentSynchronizer synchronizer   = new PersistentReplacer(mutationContext, this.dataStore);
+            synchronizer.synchronize(klass, persistentInstance, incomingInstance);
+        });
     }
 
     @Timed
