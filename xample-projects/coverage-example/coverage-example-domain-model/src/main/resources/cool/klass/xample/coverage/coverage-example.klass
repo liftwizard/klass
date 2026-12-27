@@ -2984,3 +2984,70 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
             projection  : AbstractInheritedPropertiesProjection;
         }
 }
+
+class AbstractSelfOwningNode
+    abstract
+{
+    key: String key;
+    value: String;
+}
+
+class SelfOwningSubclassNode
+    extends AbstractSelfOwningNode
+{
+    parentKey: String? private;
+}
+
+association SelfOwningSubclassNodeHasChildren
+{
+    parent: SelfOwningSubclassNode[0..1];
+    children: SelfOwningSubclassNode[0..*] owned;
+
+    relationship this.key == SelfOwningSubclassNode.parentKey
+}
+
+projection SelfOwningSubclassNodeProjection on SelfOwningSubclassNode
+{
+    key     : "AbstractSelfOwningNode key",
+    value   : "AbstractSelfOwningNode value",
+    children: SelfOwningSubclassNodeProjection,
+}
+
+service SelfOwningSubclassNodeResource on SelfOwningSubclassNode
+{
+    /selfOwningSubclassNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SelfOwningSubclassNodeProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : SelfOwningSubclassNodeProjection;
+        }
+    /selfOwningSubclassNode/{key: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+projection AbstractSelfOwningNodeProjection on AbstractSelfOwningNode
+{
+    key  : "AbstractSelfOwningNode key",
+    value: "AbstractSelfOwningNode value",
+}
+
+service AbstractSelfOwningNodeResource on AbstractSelfOwningNode
+{
+    /abstractSelfOwningNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSelfOwningNodeProjection;
+        }
+}

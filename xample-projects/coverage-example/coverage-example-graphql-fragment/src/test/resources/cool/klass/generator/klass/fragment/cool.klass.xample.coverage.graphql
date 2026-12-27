@@ -1117,6 +1117,39 @@ fragment TypeNameOnlySecondSubclassFragment on TypeNameOnlySecondSubclass
 	value
 }
 
+fragment AbstractSelfOwningNodeFragment on AbstractSelfOwningNode
+{
+	__typename
+	_klassTypeName
+	key
+	value
+	... on SelfOwningSubclassNode
+	{
+		children
+		{
+			...SelfOwningSubclassNodeFragment
+		}
+		parent
+		{
+			key
+		}
+	}
+}
+
+fragment SelfOwningSubclassNodeFragment on SelfOwningSubclassNode
+{
+	key
+	value
+	children
+	{
+		...SelfOwningSubclassNodeFragment
+	}
+	parent
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

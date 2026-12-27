@@ -1461,3 +1461,39 @@ service TypeNameOnlySecondSubclassResource on TypeNameOnlySecondSubclass
             projection  : TypeNameOnlySecondSubclassProjection;
         }
 }
+
+service AbstractSelfOwningNodeResource on AbstractSelfOwningNode
+{
+    /abstractSelfOwningNode/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractSelfOwningNodeProjection;
+        }
+    /abstractSelfOwningNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSelfOwningNodeProjection;
+        }
+}
+
+service SelfOwningSubclassNodeResource on SelfOwningSubclassNode
+{
+    /selfOwningSubclassNode/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SelfOwningSubclassNodeProjection;
+        }
+    /selfOwningSubclassNode
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SelfOwningSubclassNodeProjection;
+        }
+}

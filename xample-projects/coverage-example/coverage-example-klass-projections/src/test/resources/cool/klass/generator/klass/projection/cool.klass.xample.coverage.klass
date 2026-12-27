@@ -917,6 +917,26 @@ projection TypeNameOnlySecondSubclassProjection on TypeNameOnlySecondSubclass
     value: "AbstractTypeNameOnly value",
 }
 
+projection AbstractSelfOwningNodeProjection on AbstractSelfOwningNode
+{
+    key: "AbstractSelfOwningNode key",
+    value: "AbstractSelfOwningNode value",
+    SelfOwningSubclassNode.children: SelfOwningSubclassNodeProjection,
+    SelfOwningSubclassNode.parent: {
+        AbstractSelfOwningNode.key: "AbstractSelfOwningNode key",
+    },
+}
+
+projection SelfOwningSubclassNodeProjection on SelfOwningSubclassNode
+{
+    key: "AbstractSelfOwningNode key",
+    value: "AbstractSelfOwningNode value",
+    children: SelfOwningSubclassNodeProjection,
+    parent: {
+        key: "AbstractSelfOwningNode key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
