@@ -871,6 +871,29 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildOwner.getAfterPut", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.getAfterPut", "abstractSubclassChild", 4);
 
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+			client
+				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("subclassChildGrandOwner.putOwner.json5")))
+		);
+		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutOwner", "subclassChildGrandOwner", 12);
+		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerPutOwner", "abstractSubclassChild", 4);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
+			client
+				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("subclassChildGrandOwner.putNoOwners.json5")))
+		);
+		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutNoOwners", "subclassChildGrandOwner", 7);
+		// TODO: Removing the owner through its owner leaves the row of each child's superclass behind.
+		this.assertAbstractSubclassChildFailsToSerialize("abstractSubclassChild.getAfterGrandOwnerPutNoOwners", 4);
+
 		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildOwner/SubclassChildOwner key 2 ✌")

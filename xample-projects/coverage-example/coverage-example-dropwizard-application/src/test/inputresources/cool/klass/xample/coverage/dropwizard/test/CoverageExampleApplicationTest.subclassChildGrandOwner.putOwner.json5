@@ -1,0 +1,24 @@
+{
+	value: "put grand owner value",
+	owners: [
+		{
+			key: "put owner key",
+			value: "put owner value",
+			toManyChildren: [
+				{
+					__typename: "cool.klass.xample.coverage.SubclassToManyGrandchild",
+					key: "put to-many child key",
+					value: "put to-many child value",
+					toManyValue: "put toManyValue",
+					grandchildValue: "put grandchildValue",
+				},
+			],
+			toOneChild:
+			{
+				key: "put to-one child key",
+				value: "put to-one child value",
+				toOneValue: "put toOneValue",
+			},
+		},
+	],
+}
