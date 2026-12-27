@@ -15,6 +15,10 @@
 
     <name>${app.name} Data Transfer Objects</name>
 
+    <properties>
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
     <dependencies>
 
         <dependency>

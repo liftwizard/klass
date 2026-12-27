@@ -26,6 +26,10 @@
 
     <name>Klass Bootstrapped Meta Model Reladomo Java POJOs</name>
 
+    <properties>
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
     <dependencies>
 
         <dependency>

@@ -15,6 +15,10 @@
 
     <name>${app.name} Reladomo Java POJOs</name>
 
+    <properties>
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
     <dependencies>
 
         <dependency>
