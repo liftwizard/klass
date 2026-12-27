@@ -15,7 +15,7 @@
 				},
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "BinaryCriteria"
 					},
@@ -36,7 +36,7 @@
 				},
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "BinaryCriteria"
 					},
@@ -75,7 +75,7 @@
 				},
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "OperatorCriteria"
 					},
@@ -96,7 +96,7 @@
 				},
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "OperatorCriteria"
 					},
@@ -117,7 +117,7 @@
 				},
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "EdgePointCriteria"
 					},

@@ -20,6 +20,9 @@ projection PackageableElementProjection on PackageableElement
     Classifier.superInterfaces: ClassifierInterfaceMappingProjection,
     Classifier.classifierModifiers: ClassifierModifierProjection,
     Classifier.dataTypeProperties: DataTypePropertyProjection,
+    Classifier.referenceProperties: {
+        NamedElement.name: "NamedElement name",
+    },
     Klass.abstractClass: "Klass abstractClass",
     Klass.superClass: {
         NamedElement.name: "NamedElement name",
@@ -60,6 +63,9 @@ projection ClassifierProjection on Classifier
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
     dataTypeProperties: DataTypePropertyProjection,
+    referenceProperties: {
+        name: "NamedElement name",
+    },
     Klass.abstractClass: "Klass abstractClass",
     Klass.superClass: {
         NamedElement.name: "NamedElement name",
@@ -78,6 +84,9 @@ projection InterfaceProjection on Interface
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
     dataTypeProperties: DataTypePropertyProjection,
+    referenceProperties: {
+        name: "NamedElement name",
+    },
 }
 
 projection ClassifierInterfaceMappingProjection on ClassifierInterfaceMapping
@@ -102,6 +111,9 @@ projection KlassProjection on Klass
     superInterfaces: ClassifierInterfaceMappingProjection,
     classifierModifiers: ClassifierModifierProjection,
     dataTypeProperties: DataTypePropertyProjection,
+    referenceProperties: {
+        name: "NamedElement name",
+    },
     superClass: {
         name: "NamedElement name",
     },
@@ -390,12 +402,35 @@ projection AssociationProjection on Association
     criteria: CriteriaProjection,
 }
 
+projection ReferencePropertyProjection on ReferenceProperty
+{
+    name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
+    multiplicity: "ReferenceProperty multiplicity",
+    resultType: {
+        name: "NamedElement name",
+    },
+    AssociationEnd.direction: "AssociationEnd direction",
+    AssociationEnd.associationEndModifiers: AssociationEndModifierProjection,
+    AssociationEnd.orderBys: AssociationEndOrderByProjection,
+}
+
+projection AssociationEndSignatureProjection on AssociationEndSignature
+{
+    name: "NamedElement name",
+    ordinal: "NamedElement ordinal",
+    multiplicity: "ReferenceProperty multiplicity",
+    resultType: {
+        name: "NamedElement name",
+    },
+}
+
 projection AssociationEndProjection on AssociationEnd
 {
     name: "NamedElement name",
     ordinal: "NamedElement ordinal",
+    multiplicity: "ReferenceProperty multiplicity",
     direction: "AssociationEnd direction",
-    multiplicity: "AssociationEnd multiplicity",
     resultType: {
         name: "NamedElement name",
     },

@@ -42,7 +42,7 @@
 				"qualifyingClassifier": null,
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "VersionedOwnedSource"
 					},
@@ -60,7 +60,7 @@
 				"qualifyingClassifier": null,
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "VersionedOwnedSource"
 					},
@@ -78,7 +78,7 @@
 				"qualifyingClassifier": null,
 				"referenceProperty":
 				{
-					"owningClass":
+					"owningClassifier":
 					{
 						"name": "VersionedOwnedSource"
 					},

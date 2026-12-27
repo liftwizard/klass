@@ -44,5 +44,6 @@
 			"minValidation": null,
 			"maxValidation": null
 		}
-	]
+	],
+	"referenceProperties": []
 }
