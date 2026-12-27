@@ -321,6 +321,13 @@ public class OperatorAntlrCriteria
 		);
 	}
 
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return this.sourceValue.getReferencedDeclarations().newWithAll(this.targetValue.getReferencedDeclarations());
+	}
+
 	@Override
 	public void visit(AntlrCriteriaVisitor visitor)
 	{
