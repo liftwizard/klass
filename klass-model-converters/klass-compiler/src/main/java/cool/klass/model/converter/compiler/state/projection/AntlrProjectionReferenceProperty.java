@@ -23,8 +23,10 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
@@ -51,6 +53,8 @@ public class AntlrProjectionReferenceProperty
 	@Nonnull
 	private final AntlrReferenceProperty<?> referenceProperty;
 
+	private AntlrProjectionBlock block;
+
 	private ProjectionReferencePropertyBuilder projectionReferencePropertyBuilder;
 
 	public AntlrProjectionReferenceProperty(
@@ -67,6 +71,15 @@ public class AntlrProjectionReferenceProperty
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
 		this.referenceProperty = Objects.requireNonNull(referenceProperty);
+	}
+
+	public void enterBlock(@Nonnull AntlrProjectionBlock block)
+	{
+		if (this.block != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.block = Objects.requireNonNull(block);
 	}
 
 	@Nonnull
@@ -218,8 +231,10 @@ public class AntlrProjectionReferenceProperty
 				compilerAnnotationHolder.add(
 					"ERR_PRP_TYP",
 					message,
-					Lists.immutable.with(this),
-					dataTypeProperty.getQualifiedNameElements().newWith(dataTypeProperty.getDataTypeReference())
+					this,
+					Lists.immutable.with(this.block, dataTypeProperty.getDataTypeReference()),
+					Lists.immutable.<IAntlrElement>with(this).newWithAll(dataTypeProperty.getQualifiedNameElements()),
+					AnnotationSeverity.ERROR
 				);
 			}
 

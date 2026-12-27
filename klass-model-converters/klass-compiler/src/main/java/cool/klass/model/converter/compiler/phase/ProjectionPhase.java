@@ -23,10 +23,13 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionBlock;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionDataTypeProperty;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionHeader;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParameterizedProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParent;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionProjectionReference;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
@@ -96,12 +99,12 @@ public class ProjectionPhase
 			ctx,
 			projectionParent.getNumChildren() + 1,
 			nameContext,
-			header,
 			headerText,
 			projectionParent,
 			classifier,
 			dataTypePropertyState
 		);
+		projectionPrimitiveMemberState.enterHeader(new AntlrProjectionHeader(header, projectionPrimitiveMemberState));
 
 		projectionParent.enterAntlrProjectionMember(projectionPrimitiveMemberState);
 	}
@@ -131,6 +134,9 @@ public class ProjectionPhase
 			projectionParent,
 			classifier,
 			referenceProperty
+		);
+		projectionReferenceProperty.enterBlock(
+			new AntlrProjectionBlock(ctx.projectionBlock(), projectionReferenceProperty)
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionReferenceProperty);
@@ -175,6 +181,9 @@ public class ProjectionPhase
 			classifier,
 			referenceProperty,
 			projection
+		);
+		projectionProjectionReference.enterProjectionReference(
+			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference)
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionProjectionReference);

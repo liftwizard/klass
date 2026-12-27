@@ -22,9 +22,11 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -55,6 +57,8 @@ public class AntlrProjectionProjectionReference
 	@Nonnull
 	private final AntlrProjection referencedProjection;
 
+	private AntlrProjectionReference projectionReference;
+
 	private ProjectionProjectionReferenceBuilder projectionProjectionReferenceBuilder;
 
 	public AntlrProjectionProjectionReference(
@@ -74,6 +78,15 @@ public class AntlrProjectionProjectionReference
 		this.classifierState = Objects.requireNonNull(classifierState);
 		this.referenceProperty = Objects.requireNonNull(referenceProperty);
 		this.referencedProjection = Objects.requireNonNull(referencedProjection);
+	}
+
+	public void enterProjectionReference(@Nonnull AntlrProjectionReference projectionReference)
+	{
+		if (this.projectionReference != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.projectionReference = Objects.requireNonNull(projectionReference);
 	}
 
 	@Nonnull
@@ -192,9 +205,8 @@ public class AntlrProjectionProjectionReference
 			else if (!dataTypeProperty.isAmbiguous())
 			{
 				String message =
-					"Projection reference '%s' requires a reference property with type '%s', but found a data type property '%s.%s' with type '%s'.".formatted(
+					"Projection reference '%s' requires a reference property, but found a data type property '%s.%s' with type '%s'.".formatted(
 						this.referencedProjection.getName(),
-						this.referencedProjection.getClassifier().getName(),
 						parentClassifier.getName(),
 						this.getName(),
 						dataTypeProperty.getTypeName()
@@ -203,11 +215,10 @@ public class AntlrProjectionProjectionReference
 				compilerAnnotationHolder.add(
 					"ERR_PPR_TYP",
 					message,
-					Lists.immutable.with(this),
-					dataTypeProperty
-						.getQualifiedNameElements()
-						.newWith(dataTypeProperty.getDataTypeReference())
-						.newWith(this.referencedProjection)
+					this,
+					Lists.immutable.with(this.projectionReference, dataTypeProperty.getDataTypeReference()),
+					Lists.immutable.<IAntlrElement>with(this).newWithAll(dataTypeProperty.getQualifiedNameElements()),
+					AnnotationSeverity.ERROR
 				);
 			}
 		}
@@ -261,12 +272,13 @@ public class AntlrProjectionProjectionReference
 		compilerAnnotationHolder.add(
 			"ERR_PRR_KLS",
 			message,
-			Lists.immutable.with(this),
-			Lists.immutable.with(
-				this.referenceProperty,
+			Lists.immutable.<IAntlrElement>with(
+				this,
+				this.projectionReference,
 				this.referenceProperty.getTypeReference(),
-				this.referencedProjection
-			)
+				this.referencedProjection.getClassifierReference()
+			),
+			Lists.immutable.with(this.referenceProperty, this.referencedProjection)
 		);
 	}
 
