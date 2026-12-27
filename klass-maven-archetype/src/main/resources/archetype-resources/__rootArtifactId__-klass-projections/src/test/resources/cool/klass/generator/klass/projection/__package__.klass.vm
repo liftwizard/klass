@@ -22,7 +22,7 @@ projection DeleteMeExampleTypeProjection on DeleteMeExampleType
     createdOn: "DeleteMeExampleType createdOn",
     name: "DeleteMeExampleType name",
     deleteMeExampleOwnedTypes: DeleteMeExampleOwnedTypeProjection,
-    version: DeleteMeExampleTypeVersionProjection,
+    version: DeleteMeExampleTypeVersionWithoutDeleteMeExampleTypeProjection,
     createdBy: {
         userId: "User userId",
     },
@@ -40,6 +40,23 @@ projection DeleteMeExampleOwnedTypeProjection on DeleteMeExampleOwnedType
 }
 
 projection DeleteMeExampleTypeVersionProjection on DeleteMeExampleTypeVersion
+{
+    systemFrom: "DeleteMeExampleTypeVersion systemFrom",
+    systemTo: "DeleteMeExampleTypeVersion systemTo",
+    createdOn: "DeleteMeExampleTypeVersion createdOn",
+    number: "DeleteMeExampleTypeVersion number",
+    deleteMeExampleType: {
+        id: "DeleteMeExampleType id",
+    },
+    createdBy: {
+        userId: "User userId",
+    },
+    lastUpdatedBy: {
+        userId: "User userId",
+    },
+}
+
+projection DeleteMeExampleTypeVersionWithoutDeleteMeExampleTypeProjection on DeleteMeExampleTypeVersion
 {
     systemFrom: "DeleteMeExampleTypeVersion systemFrom",
     systemTo: "DeleteMeExampleTypeVersion systemTo",

@@ -16,6 +16,8 @@
 
 package cool.klass.generator.grahql.fragment;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Classifier;
@@ -55,15 +57,42 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 	private static String getClassifierSourceCode(Classifier classifier)
 	{
+		ImmutableList<Optional<AssociationEnd>> excludedEnds = Lists.immutable
+			.with(Optional.<AssociationEnd>empty())
+			.newWithAll(GraphQLFragmentSourceCodeGenerator.getEndsExcludedByParents(classifier).collect(Optional::of));
+
+		return excludedEnds
+			.collect((excludedEnd) -> GraphQLFragmentSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd))
+			.reject(String::isEmpty)
+			.makeString("\n");
+	}
+
+	private static ImmutableList<AssociationEnd> getEndsExcludedByParents(Classifier classifier)
+	{
+		return GraphQLFragmentSourceCodeGenerator.getSelectedReferenceProperties(classifier, false)
+			.selectInstancesOf(AssociationEnd.class)
+			.select(
+				(associationEnd) ->
+					associationEnd.getOpposite().getType() == classifier &&
+					GraphQLFragmentSourceCodeGenerator.isNamedFragment(associationEnd.getOpposite())
+			);
+	}
+
+	private static String getFormSourceCode(Classifier classifier, Optional<AssociationEnd> excludedEnd)
+	{
 		String dataTypePropertiesSourceCode = getDataTypePropertiesSourceCode(classifier, false).makeString("");
 
-		String referencePropertiesSourceCode = getReferencePropertiesSourceCode(classifier, false).makeString("");
+		String referencePropertiesSourceCode = getReferencePropertiesSourceCode(
+			classifier,
+			false,
+			excludedEnd
+		).makeString("");
 
 		ImmutableList<Klass> subClasses =
 			classifier instanceof Klass klass ? klass.getSubClassChain() : Lists.immutable.empty();
 
 		String subClassesSourceCode = subClasses
-			.collect(GraphQLFragmentSourceCodeGenerator::getSubClassSourceCode)
+			.collect((subClass) -> GraphQLFragmentSourceCodeGenerator.getSubClassSourceCode(subClass, excludedEnd))
 			.makeString("");
 
 		if (
@@ -79,8 +108,8 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 		return (
 			"fragment " +
-			classifier.getName() +
-			"Fragment on " +
+			GraphQLFragmentSourceCodeGenerator.getFragmentName(classifier, excludedEnd) +
+			" on " +
 			classifier.getName() +
 			"\n{\n" +
 			typeNameSourceCode +
@@ -91,12 +120,23 @@ public final class GraphQLFragmentSourceCodeGenerator
 		);
 	}
 
+	private static String getFragmentName(Classifier classifier, Optional<AssociationEnd> excludedEnd)
+	{
+		String withoutSuffix = excludedEnd
+			.map(AssociationEnd::getName)
+			.map((name) -> "Without" + Character.toUpperCase(name.charAt(0)) + name.substring(1))
+			.orElse("");
+		return classifier.getName() + withoutSuffix + "Fragment";
+	}
+
 	@Nonnull
-	private static String getSubClassSourceCode(Klass subClass)
+	private static String getSubClassSourceCode(Klass subClass, Optional<AssociationEnd> excludedEnd)
 	{
 		String dataTypePropertiesSourceCode = getDataTypePropertiesSourceCode(subClass, true).makeString("");
 
-		String referencePropertiesSourceCode = getReferencePropertiesSourceCode(subClass, true).makeString("");
+		String referencePropertiesSourceCode = getReferencePropertiesSourceCode(subClass, true, excludedEnd).makeString(
+			""
+		);
 
 		if (dataTypePropertiesSourceCode.isEmpty() && referencePropertiesSourceCode.isEmpty())
 		{
@@ -132,20 +172,57 @@ public final class GraphQLFragmentSourceCodeGenerator
 		return String.format("\t%s%s%n", indentation, dataTypeProperty.getName());
 	}
 
-	private static ImmutableList<String> getReferencePropertiesSourceCode(Classifier classifier, boolean subClassMode)
+	private static ImmutableList<String> getReferencePropertiesSourceCode(
+		Classifier classifier,
+		boolean subClassMode,
+		Optional<AssociationEnd> excludedEnd
+	)
+	{
+		return GraphQLFragmentSourceCodeGenerator.getSelectedReferenceProperties(classifier, subClassMode)
+			.reject((referenceProperty) -> Optional.of(referenceProperty).equals(excludedEnd))
+			.collectWith(GraphQLFragmentSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
+	}
+
+	private static ImmutableList<ReferenceProperty> getSelectedReferenceProperties(
+		Classifier classifier,
+		boolean subClassMode
+	)
 	{
 		ImmutableList<ReferenceProperty> properties = subClassMode ?
 			classifier.getDeclaredReferenceProperties() :
 			classifier.getReferenceProperties();
 
 		return properties
-			.select(GraphQLFragmentSourceCodeGenerator::includeInProjection)
-			.reject(ReferenceProperty::isPrivate)
-			.collectWith(GraphQLFragmentSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
+			.select(
+				(referenceProperty) ->
+					GraphQLFragmentSourceCodeGenerator.includeInProjection(referenceProperty) ||
+					(!subClassMode && GraphQLFragmentSourceCodeGenerator.isKeyReference(classifier, referenceProperty))
+			)
+			.reject(ReferenceProperty::isPrivate);
+	}
+
+	private static boolean isKeyReference(Classifier classifier, ReferenceProperty referenceProperty)
+	{
+		return (
+			referenceProperty instanceof AssociationEnd associationEnd &&
+			classifier
+				.getKeyProperties()
+				.anySatisfy(
+					(keyProperty) ->
+						keyProperty.isForeignKeyToAnotherClass() &&
+						associationEnd.getOpposite().hasForeignKey(keyProperty)
+				)
+		);
 	}
 
 	private static String getReferencePropertySourceCode(ReferenceProperty referenceProperty, boolean subClassMode)
 	{
+		String body = GraphQLFragmentSourceCodeGenerator.getReferencePropertyBody(referenceProperty, subClassMode);
+		if (body.isEmpty())
+		{
+			return "";
+		}
+
 		String indentation = subClassMode ? "\t" : "";
 		return (
 			indentation +
@@ -154,7 +231,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 			"\n" +
 			indentation +
 			"\t{\n" +
-			GraphQLFragmentSourceCodeGenerator.getReferencePropertyBody(referenceProperty, subClassMode) +
+			body +
 			indentation +
 			"\t}\n"
 		);
@@ -164,26 +241,56 @@ public final class GraphQLFragmentSourceCodeGenerator
 	{
 		String indentation = subClassMode ? "\t" : "";
 
-		if (
-			referenceProperty.isOwned() ||
-			GraphQLFragmentSourceCodeGenerator.isOneRequiredToOneOptional(referenceProperty)
-		)
+		if (GraphQLFragmentSourceCodeGenerator.isNamedFragment(referenceProperty))
 		{
-			return indentation + "\t\t..." + referenceProperty.getType().getName() + "Fragment\n";
+			return (
+				indentation +
+				"\t\t..." +
+				GraphQLFragmentSourceCodeGenerator.getUsedFragmentName(referenceProperty) +
+				"\n"
+			);
+		}
+
+		String keysSourceCode = getKeysSourceCode(referenceProperty.getType(), referenceProperty, indentation + "\t\t");
+		if (keysSourceCode.isEmpty())
+		{
+			return "";
 		}
 
 		String typeNameString = referenceProperty.getType().isAbstract() ?
 			indentation + "\t\t__typename\n" + indentation + "\t\t_klassTypeName\n" :
 			"";
 
-		return typeNameString + getKeysSourceCode(referenceProperty.getType(), indentation + "\t\t");
+		return typeNameString + keysSourceCode;
 	}
 
 	/**
-	 * Returns the selection of a type's key.
-	 * A key property that is a foreign key is selected through the reference it points along, to any depth, because the foreign key itself is not in the schema.
+	 * Returns whether the reference is selected by naming the fragment of its type, rather than by selecting its key.
 	 */
-	private static String getKeysSourceCode(Classifier type, String indentation)
+	private static boolean isNamedFragment(ReferenceProperty referenceProperty)
+	{
+		return (
+			!referenceProperty.isPrivate() &&
+			GraphQLFragmentSourceCodeGenerator.includeInProjection(referenceProperty) &&
+			(referenceProperty.isOwned() ||
+				GraphQLFragmentSourceCodeGenerator.isOneRequiredToOneOptional(referenceProperty))
+		);
+	}
+
+	private static String getUsedFragmentName(ReferenceProperty referenceProperty)
+	{
+		Classifier type = referenceProperty.getType();
+		Optional<AssociationEnd> wayBack =
+			referenceProperty instanceof AssociationEnd associationEnd ?
+				Optional.of(associationEnd.getOpposite()) :
+				Optional.empty();
+		Optional<AssociationEnd> excludedEnd = wayBack.filter((end) ->
+			GraphQLFragmentSourceCodeGenerator.getSelectedReferenceProperties(type, false).contains(end)
+		);
+		return GraphQLFragmentSourceCodeGenerator.getFragmentName(type, excludedEnd);
+	}
+
+	private static String getKeysSourceCode(Classifier type, ReferenceProperty reachedThrough, String indentation)
 	{
 		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
 
@@ -191,26 +298,35 @@ public final class GraphQLFragmentSourceCodeGenerator
 			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collect((dataTypeProperty) -> String.format("%s%s%n", indentation, dataTypeProperty.getName()))
 			.makeString("");
-		if (!keyPropertiesSourceCode.isEmpty())
-		{
-			return keyPropertiesSourceCode;
-		}
 
-		return keyProperties
+		String keyReferencesSourceCode = keyProperties
+			.select(DataTypeProperty::isForeignKeyToAnotherClass)
 			.flatCollect((dataTypeProperty) -> dataTypeProperty.getKeysMatchingThisForeignKey().keysView())
 			.distinct()
-			.collect(
+			.reject(
 				(associationEnd) ->
-					indentation +
-					associationEnd.getName() +
-					"\n" +
-					indentation +
-					"{\n" +
-					getKeysSourceCode(associationEnd.getType(), indentation + "\t") +
-					indentation +
-					"}\n"
+					reachedThrough instanceof AssociationEnd reachedThroughEnd &&
+					associationEnd == reachedThroughEnd.getOpposite()
+			)
+			.collect((associationEnd) ->
+				GraphQLFragmentSourceCodeGenerator.getKeyReferenceSourceCode(associationEnd, indentation)
 			)
 			.makeString("");
+
+		return keyPropertiesSourceCode + keyReferencesSourceCode;
+	}
+
+	private static String getKeyReferenceSourceCode(AssociationEnd associationEnd, String indentation)
+	{
+		String keysSourceCode = getKeysSourceCode(associationEnd.getType(), associationEnd, indentation + "\t");
+		if (keysSourceCode.isEmpty())
+		{
+			return "";
+		}
+
+		return (
+			indentation + associationEnd.getName() + "\n" + indentation + "{\n" + keysSourceCode + indentation + "}\n"
+		);
 	}
 
 	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)
