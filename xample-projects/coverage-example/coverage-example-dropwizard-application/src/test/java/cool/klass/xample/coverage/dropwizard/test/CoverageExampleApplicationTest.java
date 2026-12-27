@@ -865,7 +865,7 @@ class CoverageExampleApplicationTest
 	{
 		var postTestName = "selfOwningSubclassNode.post";
 		Client client = this.getClient(postTestName);
-		this.assertResponse(postTestName, Status.CREATED, 5, () ->
+		this.assertResponse(postTestName, Status.CREATED, 17, () ->
 			client
 				.target("http://localhost:{port}/api/selfOwningSubclassNode")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -875,7 +875,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("abstractSelfOwningNode.getAfterPost", "abstractSelfOwningNode", 2);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 27, () ->
 			client
 				.target("http://localhost:{port}/api/selfOwningSubclassNode/posted top key")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -901,7 +901,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildOwner.getAfterPut", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.getAfterPut", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -909,10 +909,10 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.put(Entity.json(this.slurp("subclassChildGrandOwner.putOwner.json5")))
 		);
-		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutOwner", "subclassChildGrandOwner", 12);
+		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutOwner", "subclassChildGrandOwner", 25);
 		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerPutOwner", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 13, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 35, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -944,6 +944,25 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterDelete", "subclassChildGrandOwner", 2);
 		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerDelete", "abstractSubclassChild", 1);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+			client
+				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("subclassChildGrandOwner.putOwner.json5")))
+		);
+		this.assertEmptyResponse(Status.NO_CONTENT, 16, () ->
+			client
+				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.delete()
+		);
+		this.assertUrlReturns("subclassChildGrandOwner.getAfterDeleteOwners", "subclassChildGrandOwner", 1);
+		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerDeleteOwners", "abstractSubclassChild", 1);
 	}
 
 	private void abstractInterfaceMemberWrites()
