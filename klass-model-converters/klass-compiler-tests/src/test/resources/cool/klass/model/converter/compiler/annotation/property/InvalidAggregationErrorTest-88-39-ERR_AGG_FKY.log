@@ -7,8 +7,13 @@ At (InvalidAggregationErrorTest.klass:88:40)
 [39m 85║ [35mclass [39mPoll
 [39m 86║ [36m{
 [39m 88║     [39mnumberOfUpVotes[36m: [35mLong [36m{ [35mcount[36m([32mthis[36m.[39mupVotes[36m) [36m}
-[39m   ║ [31m                                       ^^^^^^^
+[39m   ║ [31m                            ^^^^^      [38;5;8m-------[31m
 [39m 89║ [36m}
+[39m 91║ [35mclass [39mPollVote
+[39m 92║ [36m{
+[39m 94║     [39mdirection[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m---------[31m
+[39m 95║ [36m}
 [39m 97║ [35massociation [39mPollHasUpVotes
 [39m 98║ [36m{
 [39m 99║     [39mpoll[36m: [39mPoll[36m[[34m0[36m..[34m1[36m][36m;

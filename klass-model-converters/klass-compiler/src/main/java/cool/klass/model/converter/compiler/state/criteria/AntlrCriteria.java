@@ -101,5 +101,11 @@ public abstract class AntlrCriteria
 		return false;
 	}
 
+	@Nonnull
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.empty();
+	}
+
 	public abstract void visit(AntlrCriteriaVisitor visitor);
 }

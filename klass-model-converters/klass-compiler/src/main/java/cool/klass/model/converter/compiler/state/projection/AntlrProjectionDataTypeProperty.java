@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
@@ -243,8 +244,8 @@ public class AntlrProjectionDataTypeProperty
 			compilerAnnotationHolder.add(
 				"ERR_PRJ_TMP",
 				message,
-				Lists.immutable.with(this),
-				this.dataTypeProperty.getQualifiedNameElements().newWith(this.dataTypeProperty.getDataTypeReference())
+				Lists.immutable.<IAntlrElement>with(this, this.dataTypeProperty.getDataTypeReference()),
+				this.dataTypeProperty.getQualifiedNameElements()
 			);
 		}
 	}
