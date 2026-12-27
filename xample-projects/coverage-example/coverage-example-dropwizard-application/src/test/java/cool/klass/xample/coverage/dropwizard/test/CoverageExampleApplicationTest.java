@@ -709,7 +709,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
 			client
 				.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -813,7 +813,7 @@ class CoverageExampleApplicationTest
 				.put(Entity.json(this.slurp(putChangedTypeTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -823,7 +823,7 @@ class CoverageExampleApplicationTest
 		);
 
 		var putNewChildMissingTypeTestName = "polymorphicOwner.putNewChildMissingType";
-		this.assertResponse(putNewChildMissingTypeTestName, Status.BAD_REQUEST, 2, () ->
+		this.assertResponse(putNewChildMissingTypeTestName, Status.BAD_REQUEST, 4, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -890,7 +890,7 @@ class CoverageExampleApplicationTest
 	private void subclassChildOwnerWrites()
 	{
 		Client client = this.getClient("subclassChildOwner.put");
-		this.assertEmptyResponse(Status.NO_CONTENT, 8, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildOwner/SubclassChildOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -912,7 +912,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutOwner", "subclassChildGrandOwner", 25);
 		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerPutOwner", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 35, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 22, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -978,7 +978,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
 			client
 				.target("http://localhost:{port}/api/abstractInterfaceMember/AbstractInterfaceMember key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
