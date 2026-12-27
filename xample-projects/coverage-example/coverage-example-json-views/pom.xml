@@ -26,6 +26,10 @@
 
     <name>${app.name} Json Views</name>
 
+    <properties>
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
     <dependencies>
 
         <dependency>

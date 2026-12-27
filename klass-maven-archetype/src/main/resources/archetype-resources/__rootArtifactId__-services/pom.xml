@@ -16,6 +16,10 @@
 
     <name>${app.name} Klass Services</name>
 
+    <properties>
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
     <dependencies>
 
         <dependency>

@@ -27,6 +27,10 @@
 
     <name>${app.name} Meta Model Service Resources</name>
 
+    <properties>
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
     <dependencies>
 
         <dependency>
