@@ -19,6 +19,11 @@ key                               , ownerKey                  , value
 "AbstractPolymorphicChild key 3 ☝", "PolymorphicOwner key 1 ☝", "AbstractPolymorphicChild value 3 ☝"
 "AbstractPolymorphicChild key 4 ✌", "PolymorphicOwner key 2 ✌", "AbstractPolymorphicChild value 4 ✌"
 
+class cool.klass.xample.coverage.AbstractSelfOwningNode
+key                             , value
+"AbstractSelfOwningNode key 1 ☝", "AbstractSelfOwningNode value 1 ☝"
+"AbstractSelfOwningNode key 2 ✌", "AbstractSelfOwningNode value 2 ✌"
+
 class cool.klass.xample.coverage.AbstractSubclassChild
 key                            , value
 "AbstractSubclassChild key 1 ☝", "AbstractSubclassChild value 1 ☝"
@@ -277,6 +282,11 @@ class cool.klass.xample.coverage.PropertiesRequiredVersion
 systemFrom             , systemTo, propertiesRequiredId, createdById    , createdOn              , lastUpdatedById, number
 "1999-12-31 23:59:00.0", null    ,                    1, "User userId 1", "1999-12-31 23:59:00.0", "User userId 1",      1
 "1999-12-31 23:59:00.0", null    ,                    2, "User userId 2", "2000-01-01 00:00:00.0", "User userId 2",      1
+
+class cool.klass.xample.coverage.SelfOwningSubclassNode
+key                             , parentKey
+"AbstractSelfOwningNode key 1 ☝", null
+"AbstractSelfOwningNode key 2 ✌", "SelfOwningSubclassNode key 1 ☝"
 
 class cool.klass.xample.coverage.SharedKeyForeignKeyChild
 groupKey                                , firstParentName                     , secondParentName                    , name

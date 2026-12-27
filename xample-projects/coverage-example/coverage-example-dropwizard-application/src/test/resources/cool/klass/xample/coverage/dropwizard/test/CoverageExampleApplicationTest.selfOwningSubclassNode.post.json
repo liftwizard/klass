@@ -1,0 +1,26 @@
+{
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.SelfOwningSubclassNodeProjection",
+		"transactionTimestamp": "2001-11-10T23:59:59Z"
+	},
+	"_data":
+	{
+		"key": "posted top key",
+		"value": "posted top value",
+		"children": [
+			{
+				"key": "posted child key",
+				"value": "posted child value",
+				"children": [
+					{
+						"key": "posted grandchild key",
+						"value": "posted grandchild value",
+						"children": []
+					}
+				]
+			}
+		]
+	}
+}

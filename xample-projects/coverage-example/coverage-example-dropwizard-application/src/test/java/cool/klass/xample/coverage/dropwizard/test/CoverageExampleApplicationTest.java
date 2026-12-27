@@ -206,6 +206,7 @@ class CoverageExampleApplicationTest
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
 		this.subclassChildOwnerWrites();
+		this.selfOwningSubclassNodeWrites();
 		this.abstractInterfaceMemberWrites();
 		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postFirst");
 		this.abstractTypeNameOnlyPost("abstractTypeNameOnly.postSecond");
@@ -857,6 +858,33 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractPolymorphicChild.getAfterDelete", "abstractPolymorphicChild", 3);
 	}
 
+	private void selfOwningSubclassNodeWrites()
+	{
+		var postTestName = "selfOwningSubclassNode.post";
+		Client client = this.getClient(postTestName);
+		this.assertResponse(postTestName, Status.CREATED, 5, () ->
+			client
+				.target("http://localhost:{port}/api/selfOwningSubclassNode")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
+		this.assertUrlReturns("abstractSelfOwningNode.getAfterPost", "abstractSelfOwningNode", 2);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 5, () ->
+			client
+				.target("http://localhost:{port}/api/selfOwningSubclassNode/posted top key")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.delete()
+		);
+		// TODO: Deleting a node leaves the superclass rows of the nodes below its children behind.
+		this.assertUrlFailsToSerialize("abstractSelfOwningNode.getAfterDelete", "abstractSelfOwningNode", 2);
+		this.assertUrlReturns("selfOwningSubclassNode.getAfterDelete", "selfOwningSubclassNode", 2);
+	}
+
 	private void subclassChildOwnerWrites()
 	{
 		Client client = this.getClient("subclassChildOwner.put");
@@ -892,7 +920,11 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutNoOwners", "subclassChildGrandOwner", 7);
 		// TODO: Removing the owner through its owner leaves the row of each child's superclass behind.
-		this.assertAbstractSubclassChildFailsToSerialize("abstractSubclassChild.getAfterGrandOwnerPutNoOwners", 4);
+		this.assertUrlFailsToSerialize(
+			"abstractSubclassChild.getAfterGrandOwnerPutNoOwners",
+			"abstractSubclassChild",
+			4
+		);
 
 		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
 			client
@@ -904,7 +936,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("subclassChildOwner.getAfterDelete", "subclassChildOwner", 6);
 		// TODO: Deleting the owner leaves the row of each child's superclass behind, and a row of an abstract class cannot be serialized.
-		this.assertAbstractSubclassChildFailsToSerialize("abstractSubclassChild.getAfterDelete", 4);
+		this.assertUrlFailsToSerialize("abstractSubclassChild.getAfterDelete", "abstractSubclassChild", 4);
 
 		this.assertEmptyResponse(Status.NO_CONTENT, 5, () ->
 			client
@@ -916,15 +948,15 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterDelete", "subclassChildGrandOwner", 2);
 		// TODO: Deleting the owner of the owner leaves the same rows behind.
-		this.assertAbstractSubclassChildFailsToSerialize("abstractSubclassChild.getAfterGrandOwnerDelete", 3);
+		this.assertUrlFailsToSerialize("abstractSubclassChild.getAfterGrandOwnerDelete", "abstractSubclassChild", 3);
 	}
 
-	private void assertAbstractSubclassChildFailsToSerialize(String testName, int expectedDatabaseCount)
+	private void assertUrlFailsToSerialize(String testName, String url, int expectedDatabaseCount)
 	{
 		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
 			this.assertResponseStatus(
 				this.getClient(testName)
-					.target("http://localhost:{port}/api/abstractSubclassChild")
+					.target("http://localhost:{port}/api/" + url)
 					.resolveTemplate("port", this.appExtension.getLocalPort())
 					.request()
 					.get(),
