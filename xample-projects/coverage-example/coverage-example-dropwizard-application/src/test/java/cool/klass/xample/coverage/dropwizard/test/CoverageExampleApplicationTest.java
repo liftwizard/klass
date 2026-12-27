@@ -216,9 +216,9 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractTypeNameOnly.getAfterPosts", "abstractTypeNameOnly", 3);
 		this.abstractInterfaceMemberPatch();
 		this.polymorphicOwnerPutsMatchedChildren();
-		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 4, 3);
-		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 4, 3);
-		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 5, 3);
+		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 2, 3);
+		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 2, 3);
+		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 3, 3);
 		this.propertiesRequiredDeleteFirst();
 		this.assertUrlReturns("propertiesOptional.getLiteralLists", "propertiesOptional/literalLists", 3);
 		this.ownedPost("orderByPathSource", "orderByPathSource/source key 1", 6, 3);
@@ -394,7 +394,7 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesOptional.putFirst");
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
 			this.putPropertiesById(client, "propertiesOptional", this.slurp("propertiesOptional.putFirst.json5"))
 		);
 
@@ -404,7 +404,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("propertiesOptional.getEscapedLiterals", "propertiesOptional/escapedLiterals");
 
 		// Now PUT with all optional primitives set to null
-		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
 			this.putPropertiesById(client, "propertiesOptional", this.slurp("propertiesOptional.putFirstNull.json5"))
 		);
 
@@ -421,7 +421,7 @@ class CoverageExampleApplicationTest
 			this.putPropertiesById(client, "propertiesOptional", this.slurp(testName + ".json5"))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
 			this.putPropertiesById(client, "propertiesOptional", this.slurp("propertiesOptional.putNow.json5"))
 		);
 
@@ -434,7 +434,7 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("propertiesRequired.putFirst");
 
-		this.assertResponse("propertiesRequired.putFirst", Status.OK, 5, () ->
+		this.assertResponse("propertiesRequired.putFirst", Status.OK, 3, () ->
 			this.putPropertiesById(client, "propertiesRequired", this.slurp("propertiesRequired.putFirst.json5"))
 		);
 
@@ -469,7 +469,7 @@ class CoverageExampleApplicationTest
 		);
 
 		// Omitting the optional unowned target clears the source's foreign key
-		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 1, () ->
 			client
 				.target(UNOWNED_NATURAL_OPTIONAL_MANY_TO_ONE_SOURCE_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -525,7 +525,7 @@ class CoverageExampleApplicationTest
 				.get()
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
 			client
 				.target(EVERY_TYPE_KEY_PROPERTY_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -556,7 +556,7 @@ class CoverageExampleApplicationTest
 		);
 
 		// The stored item has a grandchild, so an explicit null grandchild deletes it and increments the version
-		this.assertResponse("versionedOwnedSource.putNullGrandchild2", Status.OK, 14, () ->
+		this.assertResponse("versionedOwnedSource.putNullGrandchild2", Status.OK, 8, () ->
 			client
 				.target(VERSIONED_OWNED_SOURCE_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -574,7 +574,7 @@ class CoverageExampleApplicationTest
 		);
 
 		// The stored item now has no grandchild, so an explicit null grandchild changes nothing and leaves the version alone
-		this.assertResponse("versionedOwnedSource.putNullGrandchild4", Status.OK, 12, () ->
+		this.assertResponse("versionedOwnedSource.putNullGrandchild4", Status.OK, 6, () ->
 			client
 				.target(VERSIONED_OWNED_SOURCE_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -596,7 +596,7 @@ class CoverageExampleApplicationTest
 	{
 		Client client = this.getClient("versionedOwnedSource.putNewItem");
 
-		this.assertResponse("versionedOwnedSource.putNewItem", Status.OK, 16, () ->
+		this.assertResponse("versionedOwnedSource.putNewItem", Status.OK, 10, () ->
 			client
 				.target(VERSIONED_OWNED_SOURCE_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -709,7 +709,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
 			client
 				.target(INHERITED_PROPERTIES_FIRST_SUBCLASS_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -757,7 +757,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
 			client
 				.target(SUPERCLASS_ASSOCIATION_SOURCE_URL)
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -783,7 +783,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractPolymorphicChild.getAfterPost", "abstractPolymorphicChild", 3);
 
 		var putTestName = "polymorphicOwner.put";
-		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 5, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -813,7 +813,7 @@ class CoverageExampleApplicationTest
 				.put(Entity.json(this.slurp(putChangedTypeTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 10, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -832,7 +832,7 @@ class CoverageExampleApplicationTest
 				.put(Entity.json(this.slurp(putNewChildMissingTypeTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 7, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
 			client
 				.target("http://localhost:{port}/api/abstractPolymorphicChild/AbstractPolymorphicChild key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -842,7 +842,7 @@ class CoverageExampleApplicationTest
 		);
 
 		var patchMissingTypeTestName = "abstractPolymorphicChild.patchMissingType";
-		this.assertResponse(patchMissingTypeTestName, Status.OK, 6, () ->
+		this.assertResponse(patchMissingTypeTestName, Status.OK, 3, () ->
 			this.getPatchResponse(
 				patchMissingTypeTestName,
 				"abstractPolymorphicChild/AbstractPolymorphicChild key 1 ☝"
@@ -890,7 +890,7 @@ class CoverageExampleApplicationTest
 	private void subclassChildOwnerWrites()
 	{
 		Client client = this.getClient("subclassChildOwner.put");
-		this.assertEmptyResponse(Status.NO_CONTENT, 11, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 8, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildOwner/SubclassChildOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -901,7 +901,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildOwner.getAfterPut", "subclassChildOwner", 6);
 		this.assertUrlReturns("abstractSubclassChild.getAfterPut", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -912,7 +912,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutOwner", "subclassChildGrandOwner", 12);
 		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerPutOwner", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 17, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 13, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -959,7 +959,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 4, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 2, () ->
 			client
 				.target("http://localhost:{port}/api/abstractInterfaceMember/AbstractInterfaceMember key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -986,7 +986,7 @@ class CoverageExampleApplicationTest
 	private void abstractInterfaceMemberPatch()
 	{
 		var testName = "abstractInterfaceMember.patch";
-		this.assertResponse(testName, Status.OK, 5, () ->
+		this.assertResponse(testName, Status.OK, 3, () ->
 			this.getPatchResponse(testName, "abstractInterfaceMember/AbstractInterfaceMember key 2 ✌")
 		);
 		this.assertUrlReturns("abstractInterfaceMember.getAfterPatch", "abstractInterfaceMember", 3);
@@ -1005,8 +1005,8 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.polymorphicOwnerPut("polymorphicOwner.putTwoChildren", "posted key", 8);
-		this.polymorphicOwnerPut("polymorphicOwner.putFourChildren", "four children key", 8);
+		this.polymorphicOwnerPut("polymorphicOwner.putTwoChildren", "posted key", 4);
+		this.polymorphicOwnerPut("polymorphicOwner.putFourChildren", "four children key", 4);
 		this.assertUrlReturns("polymorphicOwner.getAfterPutChildren", "polymorphicOwner", 4);
 	}
 

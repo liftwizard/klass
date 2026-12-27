@@ -1251,11 +1251,17 @@ public class ServiceResourceGenerator
 			.getProjectionDispatch()
 			.map(ServiceProjectionDispatch::getProjection);
 		String returnType = responseProjection.map((projection) -> "Response").orElse("void");
+		String transactionSourceCode = responseProjection
+			.map((projection) -> "JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->")
+			.orElse("this.dataStore.runInTransaction(() ->");
 		String synchronizeSourceCode =
 			"synchronizer.synchronize(klass, persistentInstance, " + incomingInstanceParameterName + ");\n";
 		String responseSourceCode = responseProjection
 			.map((projection) -> getWriteResponseSourceCode(projection, synchronizeSourceCode))
 			.orElse("        " + synchronizeSourceCode);
+		String returnSourceCode = responseProjection
+			.map((projection) -> "\n        return Response.ok(responseJson).build();\n")
+			.orElse("");
 
 		// @formatter:off
 		// language=JAVA
@@ -1303,6 +1309,9 @@ public class ServiceResourceGenerator
 				+ validateOperationSourceCode
 				+ conflictOperationSourceCode
 				+ "\n"
+				+ "        " + transactionSourceCode + "\n"
+				+ "        {\n"
+				+ indent(""
 				+ executeOperationSourceCode
 				+ deepFetchSourceCode
 				+ orderBySourceCode
@@ -1349,7 +1358,9 @@ public class ServiceResourceGenerator
 				+ "        }\n"
 				+ "\n"
 				+ "        PersistentSynchronizer synchronizer   = new " + synchronizerClassName + "(mutationContext, this.dataStore);\n"
-				+ responseSourceCode
+				+ responseSourceCode)
+				+ "        });\n"
+				+ returnSourceCode
 				+ "    }\n";
 		// @formatter:on
 	}
@@ -1362,20 +1373,15 @@ public class ServiceResourceGenerator
 			+ "\n"
 			+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
 			+ "\n"
-			+ "        JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->\n"
-			+ "        {\n"
-			+ "            " + synchronizeSourceCode
+			+ "        " + synchronizeSourceCode
 			+ "\n"
-			+ "            var responseBuilder = new KlassResponseBuilder(\n"
-			+ "                    persistentInstance,\n"
-			+ "                    klass,\n"
-			+ "                    projection,\n"
-			+ "                    Multiplicity.ONE_TO_ONE,\n"
-			+ "                    transactionInstant);\n"
-			+ "            return this.objectMapper.valueToTree(responseBuilder.build());\n"
-			+ "        });\n"
-			+ "\n"
-			+ "        return Response.ok(responseJson).build();\n"
+			+ "        var responseBuilder = new KlassResponseBuilder(\n"
+			+ "                persistentInstance,\n"
+			+ "                klass,\n"
+			+ "                projection,\n"
+			+ "                Multiplicity.ONE_TO_ONE,\n"
+			+ "                transactionInstant);\n"
+			+ "        return this.objectMapper.valueToTree(responseBuilder.build());\n"
 		);
 		// @formatter:on
 	}
