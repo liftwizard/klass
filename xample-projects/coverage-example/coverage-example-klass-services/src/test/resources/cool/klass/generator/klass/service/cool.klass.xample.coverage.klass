@@ -1497,3 +1497,21 @@ service SelfOwningSubclassNodeResource on SelfOwningSubclassNode
             projection  : SelfOwningSubclassNodeProjection;
         }
 }
+
+service AggregatePropertiesSourceResource on AggregatePropertiesSource
+{
+    /aggregatePropertiesSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AggregatePropertiesSourceProjection;
+        }
+    /aggregatePropertiesSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AggregatePropertiesSourceProjection;
+        }
+}
