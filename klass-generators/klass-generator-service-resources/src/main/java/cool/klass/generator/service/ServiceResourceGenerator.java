@@ -48,7 +48,6 @@ import cool.klass.model.meta.domain.api.service.ServiceProjectionDispatch;
 import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.domain.api.service.url.Url;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
-import cool.klass.model.meta.domain.projection.write.WriteProjectionKlassAdapter;
 import cool.klass.model.reladomo.projection.ReladomoProjectionConverter;
 import cool.klass.model.reladomo.projection.RootReladomoNode;
 import org.eclipse.collections.api.factory.Lists;
@@ -1233,12 +1232,7 @@ public class ServiceResourceGenerator
 
 		String executeOperationSourceCode = this.getExecuteOperationSourceCode(service.getQueryCriteria(), klassName);
 
-		Projection writeProjectionKlassAdapter = new WriteProjectionKlassAdapter(klass);
-		var reladomoProjectionConverter = new ReladomoProjectionConverter();
-		RootReladomoNode rootReladomoNode = reladomoProjectionConverter.getRootReladomoNode(
-			klass,
-			writeProjectionKlassAdapter
-		);
+		RootReladomoNode rootReladomoNode = ReladomoProjectionConverter.getOwnedHierarchyRootReladomoNode(klass);
 		ImmutableList<String> deepFetchStrings = rootReladomoNode.getDeepFetchStrings();
 		String deepFetchSourceCode = deepFetchStrings
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
