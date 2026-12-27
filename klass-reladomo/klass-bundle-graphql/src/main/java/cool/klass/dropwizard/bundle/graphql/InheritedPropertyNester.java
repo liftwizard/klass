@@ -24,9 +24,9 @@ import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.Property;
+import cool.klass.model.reladomo.tree.ReladomoTreeConverter;
 import cool.klass.model.reladomo.tree.ReladomoTreeNode;
 import cool.klass.model.reladomo.tree.RootReladomoTreeNode;
-import cool.klass.model.reladomo.tree.converter.graphql.ReladomoTreeGraphqlConverter;
 import org.eclipse.collections.impl.list.mutable.ListAdapter;
 
 /**
@@ -75,7 +75,7 @@ final class InheritedPropertyNester
 		}
 
 		ReladomoTreeNode eachNode = new RootReladomoTreeNode("root", klass);
-		ReladomoTreeGraphqlConverter.getInheritancePath(eachNode, property.getOwningClassifier());
+		ReladomoTreeConverter.getInheritancePath(eachNode, property.getOwningClassifier());
 		Map<String, Object> eachInput = result;
 		while (!eachNode.isLeaf())
 		{
