@@ -19,33 +19,23 @@ package cool.klass.model.reladomo.tree.converter.graphql;
 import java.util.List;
 import java.util.Objects;
 
-import com.google.common.base.CaseFormat;
-import com.google.common.base.Converter;
-import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.reladomo.tree.DataTypePropertyReladomoTreeNode;
 import cool.klass.model.reladomo.tree.ReferencePropertyReladomoTreeNode;
+import cool.klass.model.reladomo.tree.ReladomoTreeConverter;
 import cool.klass.model.reladomo.tree.ReladomoTreeNode;
 import cool.klass.model.reladomo.tree.RootReladomoTreeNode;
-import cool.klass.model.reladomo.tree.SubClassReladomoTreeNode;
-import cool.klass.model.reladomo.tree.SuperClassReladomoTreeNode;
 import graphql.schema.DataFetchingFieldSelectionSet;
 import graphql.schema.SelectedField;
 import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.stack.MutableStack;
 
 public final class ReladomoTreeGraphqlConverter
 {
-	public static final Converter<String, String> UPPER_TO_LOWER_CAMEL = CaseFormat.UPPER_CAMEL.converterTo(
-		CaseFormat.LOWER_CAMEL
-	);
-
 	private final DomainModel domainModel;
 
 	public ReladomoTreeGraphqlConverter(DomainModel domainModel)
@@ -70,7 +60,7 @@ public final class ReladomoTreeGraphqlConverter
 	{
 		for (Klass subClass : ((Klass) treeNode.getType()).getSubClassChain())
 		{
-			ReladomoTreeGraphqlConverter.getInheritancePath(treeNode, subClass);
+			ReladomoTreeConverter.getInheritancePath(treeNode, subClass);
 		}
 	}
 
@@ -83,7 +73,7 @@ public final class ReladomoTreeGraphqlConverter
 
 		Klass commonClass = this.findCommonSuperClass(objectTypeNames);
 
-		ReladomoTreeNode inheritancePath = ReladomoTreeGraphqlConverter.getInheritancePath(parentTreeNode, commonClass);
+		ReladomoTreeNode inheritancePath = ReladomoTreeConverter.getInheritancePath(parentTreeNode, commonClass);
 		ReladomoTreeNode eachParentTreeNode = inheritancePath;
 		var eachClass = (Klass) eachParentTreeNode.getType();
 
@@ -94,7 +84,7 @@ public final class ReladomoTreeGraphqlConverter
 				return;
 			}
 			DataTypeProperty dataTypeProperty = eachClass.getDataTypePropertyByName(name);
-			eachParentTreeNode = ReladomoTreeGraphqlConverter.getInheritancePath(
+			eachParentTreeNode = ReladomoTreeConverter.getInheritancePath(
 				eachParentTreeNode,
 				dataTypeProperty.getOwningClassifier()
 			);
@@ -105,7 +95,7 @@ public final class ReladomoTreeGraphqlConverter
 		}
 
 		AssociationEnd associationEnd = eachClass.getAssociationEndByName(name);
-		eachParentTreeNode = ReladomoTreeGraphqlConverter.getInheritancePath(
+		eachParentTreeNode = ReladomoTreeConverter.getInheritancePath(
 			eachParentTreeNode,
 			associationEnd.getOwningClassifier()
 		);
@@ -139,55 +129,5 @@ public final class ReladomoTreeGraphqlConverter
 			.getSuperClassChainWithThis()
 			.detect((each) -> classCounts.occurrencesOf(each) == classes.size());
 		return Objects.requireNonNull(result);
-	}
-
-	public static ReladomoTreeNode getInheritancePath(ReladomoTreeNode reladomoNode, Classifier end)
-	{
-		ReladomoTreeNode eachReladomoNode = reladomoNode;
-		var start = (Classifier) reladomoNode.getType();
-
-		if (start.isStrictSubTypeOf(end))
-		{
-			var eachKlass = (Klass) start;
-			while (eachKlass != end)
-			{
-				Klass superClass = eachKlass.getSuperClass().orElse(null);
-				if (superClass == null || !superClass.isSubTypeOf(end))
-				{
-					return eachReladomoNode;
-				}
-				String name = UPPER_TO_LOWER_CAMEL.convert(superClass.getName()) + "SuperClass";
-				var nextReladomoNode = new SuperClassReladomoTreeNode(name, eachKlass, superClass);
-				eachReladomoNode = eachReladomoNode.computeChild(name, nextReladomoNode);
-				eachKlass = superClass;
-			}
-			return eachReladomoNode;
-		}
-
-		if (start.isStrictSuperTypeOf(end))
-		{
-			MutableStack<Klass> stack = Stacks.mutable.empty();
-			var eachClassifier = (Klass) end;
-			while (eachClassifier != start)
-			{
-				Klass superClass = eachClassifier.getSuperClass().get();
-				stack.push(eachClassifier);
-				eachClassifier = superClass;
-			}
-
-			var eachClassifier2 = (Klass) start;
-			while (stack.notEmpty())
-			{
-				Klass eachSubClass = stack.pop();
-				String name = UPPER_TO_LOWER_CAMEL.convert(eachSubClass.getName()) + "SubClass";
-				var nextReladomoNode = new SubClassReladomoTreeNode(name, eachClassifier2, eachSubClass);
-				eachReladomoNode = eachReladomoNode.computeChild(name, nextReladomoNode);
-				eachClassifier2 = eachSubClass;
-			}
-
-			return eachReladomoNode;
-		}
-
-		return start == end ? eachReladomoNode : null;
 	}
 }
