@@ -2815,6 +2815,11 @@ service SubclassChildGrandOwnerResource on SubclassChildGrandOwner
             projection  : SubclassChildGrandOwnerProjection;
         }
     /subclassChildGrandOwner/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
         DELETE
         {
             multiplicity: one;
