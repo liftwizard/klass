@@ -351,12 +351,13 @@ public final class CompilerAnnotationRenderer
 			// Mark a spliced token with plus signs, because it is not in the source.
 			return " " + "+".repeat(text.length());
 		}
-		if (underlinedTokens.contains(token) || macroTokens.contains(token))
+		boolean indentation = text.isBlank() && token == tokenLine.getTokens().getFirst();
+		if (!indentation && (underlinedTokens.contains(token) || macroTokens.contains(token)))
 		{
 			// Underline a token in a generated line with plus signs too.
 			return (tokenLine.isGenerated() ? "+" : "^").repeat(text.length());
 		}
-		if (relatedTokens.contains(token))
+		if (!indentation && relatedTokens.contains(token))
 		{
 			return (tokenLine.isGenerated() ? "+" : "-").repeat(text.length());
 		}

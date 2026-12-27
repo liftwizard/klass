@@ -22,6 +22,7 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
@@ -32,7 +33,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.projection.ProjectionDataTypePropertyImpl.ProjectionDataTypePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -41,9 +41,6 @@ public class AntlrProjectionDataTypeProperty
 	extends AntlrIdentifierElement
 	implements AntlrProjectionChild
 {
-	@Nonnull
-	private final HeaderContext headerContext;
-
 	@Nonnull
 	private final String headerText;
 
@@ -56,13 +53,14 @@ public class AntlrProjectionDataTypeProperty
 	@Nonnull
 	private final AntlrDataTypeProperty<?> dataTypeProperty;
 
+	private AntlrProjectionHeader header;
+
 	private ProjectionDataTypePropertyBuilder projectionDataTypePropertyBuilder;
 
 	public AntlrProjectionDataTypeProperty(
 		@Nonnull ProjectionPrimitiveMemberContext elementContext,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
-		@Nonnull HeaderContext headerContext,
 		@Nonnull String headerText,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
 		@Nonnull AntlrClassifier classifier,
@@ -72,9 +70,17 @@ public class AntlrProjectionDataTypeProperty
 		super(elementContext, ordinal, nameContext);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.headerText = Objects.requireNonNull(headerText);
-		this.headerContext = Objects.requireNonNull(headerContext);
 		this.classifier = Objects.requireNonNull(classifier);
 		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
+	}
+
+	public void enterHeader(@Nonnull AntlrProjectionHeader header)
+	{
+		if (this.header != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.header = Objects.requireNonNull(header);
 	}
 
 	@Nonnull
@@ -104,7 +110,7 @@ public class AntlrProjectionDataTypeProperty
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),
-			this.headerContext,
+			this.header.getElementContext(),
 			this.headerText,
 			this.antlrProjectionParent.getElementBuilder(),
 			this.classifier.getElementBuilder(),
@@ -165,7 +171,7 @@ public class AntlrProjectionDataTypeProperty
 	{
 		if (this.headerText.trim().isEmpty())
 		{
-			compilerAnnotationHolder.add("ERR_PRJ_HDR", "Empty header string.", this, this.headerContext);
+			compilerAnnotationHolder.add("ERR_PRJ_HDR", "Empty header string.", this, this.header.getElementContext());
 		}
 
 		AntlrClassifier parentClassifier = this.antlrProjectionParent.getClassifier();
@@ -209,8 +215,10 @@ public class AntlrProjectionDataTypeProperty
 				compilerAnnotationHolder.add(
 					"ERR_PRJ_TYP",
 					message,
-					Lists.immutable.with(this),
-					referenceProperty.getQualifiedNameElements().newWith(referenceProperty.getTypeReference())
+					this,
+					Lists.immutable.with(this.header, referenceProperty.getTypeReference()),
+					Lists.immutable.<IAntlrElement>with(this).newWithAll(referenceProperty.getQualifiedNameElements()),
+					AnnotationSeverity.ERROR
 				);
 			}
 		}

@@ -21,6 +21,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
@@ -51,6 +52,9 @@ public class ProjectionDeclarationPhase
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
 			classifier,
 			this.compilerState.getCompilerWalk().getPackageName()
+		);
+		this.projection.enterClassifierReference(
+			new AntlrClassifierReference(ctx.classifierReference(), this.projection, classifier)
 		);
 	}
 
