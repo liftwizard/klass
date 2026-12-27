@@ -29,22 +29,69 @@
 		"value": "put grand owner value",
 		"owners": [
 			{
-				"key": "put owner key",
-				"value": "put owner value",
+				"key": "put owner key 1",
+				"value": "put owner value 1",
 				"toManyChildren": [
 					{
 						"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
-						"key": "put to-many child key",
-						"value": "put to-many child value",
-						"toManyValue": "put toManyValue",
-						"grandchildValue": "put grandchildValue"
+						"key": "put to-many child key 1.1",
+						"value": "put to-many child value 1.1",
+						"toManyValue": "put toManyValue 1.1",
+						"grandchildValue": "put grandchildValue 1.1"
+					},
+					{
+						"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
+						"key": "put to-many child key 1.2",
+						"value": "put to-many child value 1.2",
+						"toManyValue": "put toManyValue 1.2",
+						"grandchildValue": "put grandchildValue 1.2"
+					},
+					{
+						"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
+						"key": "put to-many child key 1.3",
+						"value": "put to-many child value 1.3",
+						"toManyValue": "put toManyValue 1.3",
+						"grandchildValue": "put grandchildValue 1.3"
 					}
 				],
 				"toOneChild":
 				{
-					"key": "put to-one child key",
-					"value": "put to-one child value",
-					"toOneValue": "put toOneValue"
+					"key": "put to-one child key 1",
+					"value": "put to-one child value 1",
+					"toOneValue": "put toOneValue 1"
+				}
+			},
+			{
+				"key": "put owner key 2",
+				"value": "put owner value 2",
+				"toManyChildren": [
+					{
+						"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
+						"key": "put to-many child key 2.1",
+						"value": "put to-many child value 2.1",
+						"toManyValue": "put toManyValue 2.1",
+						"grandchildValue": "put grandchildValue 2.1"
+					},
+					{
+						"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
+						"key": "put to-many child key 2.2",
+						"value": "put to-many child value 2.2",
+						"toManyValue": "put toManyValue 2.2",
+						"grandchildValue": "put grandchildValue 2.2"
+					},
+					{
+						"__typename": "cool.klass.xample.coverage.SubclassToManyGrandchild",
+						"key": "put to-many child key 2.3",
+						"value": "put to-many child value 2.3",
+						"toManyValue": "put toManyValue 2.3",
+						"grandchildValue": "put grandchildValue 2.3"
+					}
+				],
+				"toOneChild":
+				{
+					"key": "put to-one child key 2",
+					"value": "put to-one child value 2",
+					"toOneValue": "put toOneValue 2"
 				}
 			}
 		]

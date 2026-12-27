@@ -3,7 +3,7 @@
 	{
 		"multiplicity": "1..1",
 		"projection": "cool.klass.xample.coverage.SelfOwningSubclassNodeProjection",
-		"transactionTimestamp": "2001-11-12T23:59:59Z"
+		"transactionTimestamp": "2001-11-22T23:59:59Z"
 	},
 	"_data":
 	{
@@ -11,12 +11,43 @@
 		"value": "posted top value",
 		"children": [
 			{
-				"key": "posted child key",
-				"value": "posted child value",
+				"key": "posted child key 1",
+				"value": "posted child value 1",
 				"children": [
 					{
-						"key": "posted grandchild key",
-						"value": "posted grandchild value",
+						"key": "posted grandchild key 1.1",
+						"value": "posted grandchild value 1.1",
+						"children": []
+					},
+					{
+						"key": "posted grandchild key 1.2",
+						"value": "posted grandchild value 1.2",
+						"children": []
+					},
+					{
+						"key": "posted grandchild key 1.3",
+						"value": "posted grandchild value 1.3",
+						"children": []
+					}
+				]
+			},
+			{
+				"key": "posted child key 2",
+				"value": "posted child value 2",
+				"children": [
+					{
+						"key": "posted grandchild key 2.1",
+						"value": "posted grandchild value 2.1",
+						"children": []
+					},
+					{
+						"key": "posted grandchild key 2.2",
+						"value": "posted grandchild value 2.2",
+						"children": []
+					},
+					{
+						"key": "posted grandchild key 2.3",
+						"value": "posted grandchild value 2.3",
 						"children": []
 					}
 				]
