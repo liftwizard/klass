@@ -33,7 +33,6 @@ import com.gs.fw.common.mithra.finder.RelatedFinder;
 import com.gs.fw.common.mithra.finder.orderby.OrderBy;
 import com.gs.fw.common.mithra.util.MithraRuntimeCacheController;
 import com.gs.reladomo.metadata.ReladomoClassMetaData;
-import cool.klass.reladomo.test.extension.ReladomoDatabaseCountExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import io.liftwizard.junit.extension.match.file.FileMatchExtension;
 import io.liftwizard.reladomo.test.resource.writer.ReladomoTestResourceGrid;
@@ -872,7 +871,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("abstractSelfOwningNode.getAfterPost", "abstractSelfOwningNode", 2);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 5, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
 			client
 				.target("http://localhost:{port}/api/selfOwningSubclassNode/posted top key")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -880,8 +879,7 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.delete()
 		);
-		// TODO: Deleting a node leaves the superclass rows of the nodes below its children behind.
-		this.assertUrlFailsToSerialize("abstractSelfOwningNode.getAfterDelete", "abstractSelfOwningNode", 2);
+		this.assertUrlReturns("abstractSelfOwningNode.getAfterDelete", "abstractSelfOwningNode", 2);
 		this.assertUrlReturns("selfOwningSubclassNode.getAfterDelete", "selfOwningSubclassNode", 2);
 	}
 
@@ -910,7 +908,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutOwner", "subclassChildGrandOwner", 12);
 		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerPutOwner", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 9, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 17, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -919,14 +917,9 @@ class CoverageExampleApplicationTest
 				.put(Entity.json(this.slurp("subclassChildGrandOwner.putNoOwners.json5")))
 		);
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterPutNoOwners", "subclassChildGrandOwner", 7);
-		// TODO: Removing the owner through its owner leaves the row of each child's superclass behind.
-		this.assertUrlFailsToSerialize(
-			"abstractSubclassChild.getAfterGrandOwnerPutNoOwners",
-			"abstractSubclassChild",
-			4
-		);
+		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerPutNoOwners", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 6, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildOwner/SubclassChildOwner key 2 ✌")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -935,10 +928,9 @@ class CoverageExampleApplicationTest
 				.delete()
 		);
 		this.assertUrlReturns("subclassChildOwner.getAfterDelete", "subclassChildOwner", 6);
-		// TODO: Deleting the owner leaves the row of each child's superclass behind, and a row of an abstract class cannot be serialized.
-		this.assertUrlFailsToSerialize("abstractSubclassChild.getAfterDelete", "abstractSubclassChild", 4);
+		this.assertUrlReturns("abstractSubclassChild.getAfterDelete", "abstractSubclassChild", 4);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 5, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 12, () ->
 			client
 				.target("http://localhost:{port}/api/subclassChildGrandOwner/SubclassChildGrandOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -947,22 +939,7 @@ class CoverageExampleApplicationTest
 				.delete()
 		);
 		this.assertUrlReturns("subclassChildGrandOwner.getAfterDelete", "subclassChildGrandOwner", 2);
-		// TODO: Deleting the owner of the owner leaves the same rows behind.
-		this.assertUrlFailsToSerialize("abstractSubclassChild.getAfterGrandOwnerDelete", "abstractSubclassChild", 3);
-	}
-
-	private void assertUrlFailsToSerialize(String testName, String url, int expectedDatabaseCount)
-	{
-		ReladomoDatabaseCountExtension.assertDatabaseCount(expectedDatabaseCount, () ->
-			this.assertResponseStatus(
-				this.getClient(testName)
-					.target("http://localhost:{port}/api/" + url)
-					.resolveTemplate("port", this.appExtension.getLocalPort())
-					.request()
-					.get(),
-				Status.INTERNAL_SERVER_ERROR
-			)
-		);
+		this.assertUrlReturns("abstractSubclassChild.getAfterGrandOwnerDelete", "abstractSubclassChild", 1);
 	}
 
 	private void abstractInterfaceMemberWrites()

@@ -31,11 +31,16 @@ import cool.klass.model.meta.domain.api.projection.ProjectionDataTypeProperty;
 import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.projection.ProjectionProjectionReference;
 import cool.klass.model.meta.domain.api.projection.ProjectionReferenceProperty;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.Property;
+import cool.klass.model.meta.domain.projection.write.WriteProjectionAssociationEndAdapter;
+import cool.klass.model.meta.domain.projection.write.WriteProjectionKlassAdapter;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.api.stack.MutableStack;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
@@ -111,6 +116,54 @@ public final class ReladomoProjectionConverter
 			});
 
 		return projectionReladomoNode;
+	}
+
+	@Nonnull
+	public static RootReladomoNode getOwnedHierarchyRootReladomoNode(Klass klass)
+	{
+		Projection projection = new WriteProjectionKlassAdapter(klass);
+		var rootReladomoNode = new RootReladomoNode("root", klass, projection);
+		addOwnedHierarchy(rootReladomoNode, projection, Sets.immutable.empty());
+		return rootReladomoNode;
+	}
+
+	private static void addOwnedHierarchy(
+		ProjectionElementReladomoNode reladomoNode,
+		ProjectionParent projectionParent,
+		ImmutableSet<Klass> rootClassesAbove
+	)
+	{
+		Klass rootClass = ((Klass) reladomoNode.getType()).getSuperClassChainWithThis().getLast();
+		if (rootClassesAbove.contains(rootClass))
+		{
+			return;
+		}
+		ProjectionElementReladomoNode rootNode = getInheritancePath(reladomoNode, rootClass);
+		addOwnedAssociationEnds(rootNode, rootClass, projectionParent, rootClassesAbove.newWith(rootClass));
+	}
+
+	private static void addOwnedAssociationEnds(
+		ProjectionElementReladomoNode reladomoNode,
+		Klass klass,
+		ProjectionParent projectionParent,
+		ImmutableSet<Klass> rootClassesAbove
+	)
+	{
+		for (AssociationEnd associationEnd : klass.getDeclaredAssociationEnds().select(AssociationEnd::isOwned))
+		{
+			var projectionChild = new WriteProjectionAssociationEndAdapter(projectionParent, associationEnd);
+			ProjectionElementReladomoNode childNode = reladomoNode.computeChild(
+				associationEnd.getName(),
+				new ProjectionReferencePropertyReladomoNode(associationEnd.getName(), projectionChild)
+			);
+			addOwnedHierarchy(childNode, projectionChild, rootClassesAbove);
+		}
+
+		for (Klass subClass : klass.getSubClasses())
+		{
+			ProjectionElementReladomoNode subClassNode = getInheritancePath(reladomoNode, subClass);
+			addOwnedAssociationEnds(subClassNode, subClass, projectionParent, rootClassesAbove);
+		}
 	}
 
 	private void projectionChildrenToReladomoTree(

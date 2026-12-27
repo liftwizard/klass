@@ -506,7 +506,7 @@ public class ServiceResourceGenerator
 
 		String parametersSourceCode = parameterStrings.makeString(",\n");
 
-		String klassName = serviceGroup.getKlass().getName();
+		String klassName = klass.getName();
 		String finderName = klassName + "Finder";
 
 		String authorizeOperationSourceCode = this.getOperation(
@@ -949,7 +949,7 @@ public class ServiceResourceGenerator
 
 		String parametersSourceCode = parameterStrings.makeString(",\n");
 
-		String klassName = serviceGroup.getKlass().getName();
+		String klassName = klass.getName();
 		String finderName = klassName + "Finder";
 		String queryOperationSourceCode = this.getOperation(finderName, service.getQueryCriteria(), "query");
 		String authorizeOperationSourceCode = this.getOperation(
@@ -986,18 +986,13 @@ public class ServiceResourceGenerator
 
 		String executeOperationSourceCode = this.getExecuteOperationSourceCode(service.getQueryCriteria(), klassName);
 
-		Projection writeProjectionKlassAdapter = new WriteProjectionKlassAdapter(serviceGroup.getKlass());
-		var reladomoProjectionConverter = new ReladomoProjectionConverter();
-		RootReladomoNode rootReladomoNode = reladomoProjectionConverter.getRootReladomoNode(
-			serviceGroup.getKlass(),
-			writeProjectionKlassAdapter
-		);
+		RootReladomoNode rootReladomoNode = ReladomoProjectionConverter.getOwnedHierarchyRootReladomoNode(klass);
 		ImmutableList<String> deepFetchStrings = rootReladomoNode.getDeepFetchStrings();
 		String deepFetchSourceCode = deepFetchStrings
 			.collect((each) -> "            result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = this.getOrderBysSourceCode(service, serviceGroup.getKlass());
+		String orderBySourceCode = this.getOrderBysSourceCode(service, klass);
 
 		// A delete with a projection responds with the deleted objects, and a delete without one responds with no content
 		// A system temporal class keeps the phased-out rows, so the resource reads them back after the delete
@@ -1206,7 +1201,7 @@ public class ServiceResourceGenerator
 
 		String parametersSourceCode = parameterStrings.makeString(",\n");
 
-		String klassName = serviceGroup.getKlass().getName();
+		String klassName = klass.getName();
 		String finderName = klassName + "Finder";
 		String queryOperationSourceCode = this.getOperation(finderName, service.getQueryCriteria(), "query");
 		String authorizeOperationSourceCode = this.getOperation(
@@ -1238,10 +1233,10 @@ public class ServiceResourceGenerator
 
 		String executeOperationSourceCode = this.getExecuteOperationSourceCode(service.getQueryCriteria(), klassName);
 
-		Projection writeProjectionKlassAdapter = new WriteProjectionKlassAdapter(serviceGroup.getKlass());
+		Projection writeProjectionKlassAdapter = new WriteProjectionKlassAdapter(klass);
 		var reladomoProjectionConverter = new ReladomoProjectionConverter();
 		RootReladomoNode rootReladomoNode = reladomoProjectionConverter.getRootReladomoNode(
-			serviceGroup.getKlass(),
+			klass,
 			writeProjectionKlassAdapter
 		);
 		ImmutableList<String> deepFetchStrings = rootReladomoNode.getDeepFetchStrings();
@@ -1249,7 +1244,7 @@ public class ServiceResourceGenerator
 			.collect((each) -> "        result.deepFetch(" + each + ");\n")
 			.makeString("");
 
-		String orderBySourceCode = this.getOrderBysSourceCode(service, serviceGroup.getKlass());
+		String orderBySourceCode = this.getOrderBysSourceCode(service, klass);
 
 		// A write with a projection responds with the written object, and a write without one responds with no content
 		Optional<Projection> responseProjection = service
