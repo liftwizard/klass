@@ -41,6 +41,7 @@ public final class KlassProjectionSourceCodeGenerator
 			.getClassifiers()
 			.select((c) -> c.getPackageName().equals(fullyQualifiedPackage))
 			.collect(KlassProjectionSourceCodeGenerator::getClassifierSourceCode)
+			.reject(String::isEmpty)
 			.makeString("\n");
 
 		// language=Klass

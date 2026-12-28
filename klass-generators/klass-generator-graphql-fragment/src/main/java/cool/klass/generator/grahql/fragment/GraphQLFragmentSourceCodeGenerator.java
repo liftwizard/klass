@@ -41,6 +41,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 			.getClassifiers()
 			.select((c) -> c.getPackageName().equals(fullyQualifiedPackage))
 			.collect(GraphQLFragmentSourceCodeGenerator::getClassifierSourceCode)
+			.reject(String::isEmpty)
 			.makeString("\n");
 
 		return (
