@@ -80,6 +80,27 @@ public interface AssociationEnd
 		return this.getOpposite().isVersion();
 	}
 
+	@Override
+	default boolean isOneRequiredToOneOptional()
+	{
+		return (
+			this.getMultiplicity().isToOne() &&
+			!this.getMultiplicity().isRequired() &&
+			this.getOpposite().getMultiplicity().isToOne() &&
+			this.getOpposite().getMultiplicity().isRequired()
+		);
+	}
+
+	@Override
+	default boolean isIncludedInGeneratedProjection()
+	{
+		return (
+			!this.isPrivate() &&
+			(this.getOwningAssociation().getTargetAssociationEnd() == this ||
+				(this.isToSelf() && this.getMultiplicity().isToOne()))
+		);
+	}
+
 	/**
 	 * Returns whether the class that owns this end holds the foreign key for the association.
 	 */

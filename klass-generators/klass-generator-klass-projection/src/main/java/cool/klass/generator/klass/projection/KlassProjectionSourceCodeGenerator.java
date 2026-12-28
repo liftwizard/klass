@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import org.eclipse.collections.api.factory.Lists;
@@ -117,9 +116,7 @@ public final class KlassProjectionSourceCodeGenerator
 			classifier.getDataTypeProperties();
 
 		return dataTypeProperties
-			.reject(DataTypeProperty::isPrivate)
-			.reject(DataTypeProperty::isTemporalRange)
-			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
+			.select(DataTypeProperty::isIncludedInGeneratedProjection)
 			.collectWith(KlassProjectionSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
 
@@ -142,14 +139,13 @@ public final class KlassProjectionSourceCodeGenerator
 			classifier.getReferenceProperties();
 
 		return properties
-			.select(KlassProjectionSourceCodeGenerator::includeInProjection)
-			.reject(ReferenceProperty::isPrivate)
+			.select(ReferenceProperty::isIncludedInGeneratedProjection)
 			.collectWith(KlassProjectionSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
 	}
 
 	private static String getReferencePropertySourceCode(ReferenceProperty referenceProperty, boolean subClassMode)
 	{
-		if (referenceProperty.isOwned() || isOneRequiredToOneOptional(referenceProperty))
+		if (referenceProperty.isOwned() || referenceProperty.isOneRequiredToOneOptional())
 		{
 			String prefix = subClassMode ? referenceProperty.getOwningClassifier().getName() + "." : "";
 			return String.format(
@@ -165,8 +161,7 @@ public final class KlassProjectionSourceCodeGenerator
 
 		ImmutableList<String> keyPropertiesSourceCode = classifier
 			.getKeyProperties()
-			.reject(DataTypeProperty::isPrivate)
-			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
+			.select(DataTypeProperty::isIncludedInGeneratedProjection)
 			.collectWith(KlassProjectionSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 
 		if (keyPropertiesSourceCode.isEmpty())
@@ -180,25 +175,5 @@ public final class KlassProjectionSourceCodeGenerator
 			keyPropertiesSourceCode.makeString("    ", "    ", "")
 		);
 		return result;
-	}
-
-	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			associationEnd.getMultiplicity().isToOne() &&
-			!associationEnd.getMultiplicity().isRequired() &&
-			associationEnd.getOpposite().getMultiplicity().isToOne() &&
-			associationEnd.getOpposite().getMultiplicity().isRequired()
-		);
-	}
-
-	private static boolean includeInProjection(ReferenceProperty referenceProperty)
-	{
-		return (
-			!(referenceProperty instanceof AssociationEnd associationEnd) ||
-			associationEnd.getOwningAssociation().getTargetAssociationEnd() == associationEnd ||
-			(associationEnd.isToSelf() && associationEnd.getMultiplicity().isToOne())
-		);
 	}
 }

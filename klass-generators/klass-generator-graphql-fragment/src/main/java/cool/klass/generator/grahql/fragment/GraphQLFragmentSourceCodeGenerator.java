@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import org.eclipse.collections.api.factory.Lists;
@@ -120,9 +119,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 			classifier.getDataTypeProperties();
 
 		return dataTypeProperties
-			.reject(DataTypeProperty::isPrivate)
-			.reject(DataTypeProperty::isTemporalRange)
-			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
+			.select(DataTypeProperty::isIncludedInGeneratedProjection)
 			.collectWith(GraphQLFragmentSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
 
@@ -139,8 +136,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 			classifier.getReferenceProperties();
 
 		return properties
-			.select(GraphQLFragmentSourceCodeGenerator::includeInProjection)
-			.reject(ReferenceProperty::isPrivate)
+			.select(ReferenceProperty::isIncludedInGeneratedProjection)
 			.collectWith(GraphQLFragmentSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
 	}
 
@@ -164,10 +160,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 	{
 		String indentation = subClassMode ? "\t" : "";
 
-		if (
-			referenceProperty.isOwned() ||
-			GraphQLFragmentSourceCodeGenerator.isOneRequiredToOneOptional(referenceProperty)
-		)
+		if (referenceProperty.isOwned() || referenceProperty.isOneRequiredToOneOptional())
 		{
 			return indentation + "\t\t..." + referenceProperty.getType().getName() + "Fragment\n";
 		}
@@ -211,25 +204,5 @@ public final class GraphQLFragmentSourceCodeGenerator
 					"}\n"
 			)
 			.makeString("");
-	}
-
-	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			associationEnd.getMultiplicity().isToOne() &&
-			!associationEnd.getMultiplicity().isRequired() &&
-			associationEnd.getOpposite().getMultiplicity().isToOne() &&
-			associationEnd.getOpposite().getMultiplicity().isRequired()
-		);
-	}
-
-	private static boolean includeInProjection(ReferenceProperty referenceProperty)
-	{
-		return (
-			!(referenceProperty instanceof AssociationEnd associationEnd) ||
-			associationEnd.getOwningAssociation().getTargetAssociationEnd() == associationEnd ||
-			(associationEnd.isToSelf() && associationEnd.getMultiplicity().isToOne())
-		);
 	}
 }

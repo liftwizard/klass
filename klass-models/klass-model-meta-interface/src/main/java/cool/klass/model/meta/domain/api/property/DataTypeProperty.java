@@ -228,4 +228,9 @@ public interface DataTypeProperty
 	{
 		return this.isForeignKey() && !this.isForeignKeyToSelf();
 	}
+
+	default boolean isIncludedInGeneratedProjection()
+	{
+		return !this.isPrivate() && !this.isTemporalRange() && !this.isForeignKeyToAnotherClass();
+	}
 }

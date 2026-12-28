@@ -102,4 +102,14 @@ public interface ReferenceProperty
 	{
 		return this.getOwningClassifier().equals(this.getType());
 	}
+
+	default boolean isOneRequiredToOneOptional()
+	{
+		return false;
+	}
+
+	default boolean isIncludedInGeneratedProjection()
+	{
+		return !this.isPrivate();
+	}
 }
