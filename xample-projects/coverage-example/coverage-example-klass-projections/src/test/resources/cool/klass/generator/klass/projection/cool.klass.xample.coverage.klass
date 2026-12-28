@@ -917,6 +917,36 @@ projection TypeNameOnlySecondSubclassProjection on TypeNameOnlySecondSubclass
     value: "AbstractTypeNameOnly value",
 }
 
+projection AbstractSuperclassProjectionTopProjection on AbstractSuperclassProjectionTop
+{
+    key: "AbstractSuperclassProjectionTop key",
+    value: "AbstractSuperclassProjectionTop value",
+}
+
+projection SuperclassProjectionTopSiblingProjection on SuperclassProjectionTopSibling
+{
+    key: "AbstractSuperclassProjectionTop key",
+    value: "AbstractSuperclassProjectionTop value",
+}
+
+projection AbstractSuperclassProjectionMiddleProjection on AbstractSuperclassProjectionMiddle
+{
+    key: "AbstractSuperclassProjectionTop key",
+    value: "AbstractSuperclassProjectionTop value",
+}
+
+projection SuperclassProjectionMiddleSiblingProjection on SuperclassProjectionMiddleSibling
+{
+    key: "AbstractSuperclassProjectionTop key",
+    value: "AbstractSuperclassProjectionTop value",
+}
+
+projection SuperclassProjectionBottomProjection on SuperclassProjectionBottom
+{
+    key: "AbstractSuperclassProjectionTop key",
+    value: "AbstractSuperclassProjectionTop value",
+}
+
 projection AbstractSelfOwningNodeProjection on AbstractSelfOwningNode
 {
     key: "AbstractSelfOwningNode key",

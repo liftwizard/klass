@@ -2994,6 +2994,52 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
         }
 }
 
+// A service on a class two levels below the class of its projection, where each level above it has another subclass.
+class AbstractSuperclassProjectionTop
+    abstract
+{
+    key: String key;
+    value: String;
+}
+
+class SuperclassProjectionTopSibling
+    extends AbstractSuperclassProjectionTop
+{
+}
+
+class AbstractSuperclassProjectionMiddle
+    abstract
+    extends AbstractSuperclassProjectionTop
+{
+}
+
+class SuperclassProjectionMiddleSibling
+    extends AbstractSuperclassProjectionMiddle
+{
+}
+
+class SuperclassProjectionBottom
+    extends AbstractSuperclassProjectionMiddle
+{
+}
+
+projection AbstractSuperclassProjectionTopProjection on AbstractSuperclassProjectionTop
+{
+    key  : "AbstractSuperclassProjectionTop key",
+    value: "AbstractSuperclassProjectionTop value",
+}
+
+service SuperclassProjectionBottomResource on SuperclassProjectionBottom
+{
+    /superclassProjectionBottom
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSuperclassProjectionTopProjection;
+        }
+}
+
 class AbstractSelfOwningNode
     abstract
 {
