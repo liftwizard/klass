@@ -1,0 +1,16 @@
+[
+	{
+		"__typename": "cool.klass.xample.coverage.MultiLevelSubclass",
+		"key": "AbstractMultiLevelSuperclass key 1 ☝",
+		"value": "AbstractMultiLevelSuperclass value 1 ☝",
+		"middleValue": "AbstractMultiLevelMiddleClass middleValue 1 ☝",
+		"subclassValue": "MultiLevelSubclass subclassValue 1 ☝"
+	},
+	{
+		"__typename": "cool.klass.xample.coverage.MultiLevelSubclass",
+		"key": "AbstractMultiLevelSuperclass key 2 ✌",
+		"value": "AbstractMultiLevelSuperclass value 2 ✌",
+		"middleValue": "AbstractMultiLevelMiddleClass middleValue 2 ✌",
+		"subclassValue": "MultiLevelSubclass subclassValue 2 ✌"
+	}
+]

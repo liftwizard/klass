@@ -119,6 +119,7 @@ class CoverageExampleApplicationTest
 			"temporalSuperclassProjectionSecondSubclass",
 			2
 		);
+		this.assertUrlReturns("abstractMultiLevelSuperclass.get", "abstractMultiLevelSuperclass", 3);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -228,6 +229,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractTypeNameOnly.getAfterPosts", "abstractTypeNameOnly", 3);
 		this.abstractInterfaceMemberPatch();
 		this.polymorphicOwnerPutsMatchedChildren();
+		this.abstractMultiLevelSuperclassWrites();
 		this.patch("propertiesOptional.patchFirstTwoProperties", "propertiesOptional/1", 2, 3);
 		this.patch("propertiesOptional.patchFirstOneProperty", "propertiesOptional/1", 2, 3);
 		this.patchWithProjection("propertiesRequired.patchFirst", "propertiesRequired/1", 3, 3);
@@ -1175,6 +1177,35 @@ class CoverageExampleApplicationTest
 				.header("Authorization", "Impersonation test-user")
 				.put(Entity.json(this.slurp(testName + ".json5")))
 		);
+	}
+
+	private void abstractMultiLevelSuperclassWrites()
+	{
+		Client client = this.getClient("abstractMultiLevelSuperclass.post");
+		// TODO: Creating a class two levels below the abstract class of the service fails while writing the response, so nothing is stored.
+		this.assertResponseStatus(
+			client
+				.target("http://localhost:{port}/api/abstractMultiLevelSuperclass")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp("abstractMultiLevelSuperclass.post.json5"))),
+			Status.INTERNAL_SERVER_ERROR
+		);
+
+		// TODO: Replacing it fails, because only a direct subclass is found from its superclass.
+		this.assertResponseStatus(
+			client
+				.target(
+					"http://localhost:{port}/api/abstractMultiLevelSuperclass/AbstractMultiLevelSuperclass key 1 ☝"
+				)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("abstractMultiLevelSuperclass.put.json5"))),
+			Status.INTERNAL_SERVER_ERROR
+		);
+		this.assertUrlReturns("abstractMultiLevelSuperclass.getAfterPut", "abstractMultiLevelSuperclass", 3);
 	}
 
 	private void patch(String testName, String path, int expectedPatchDatabaseCount, int expectedGetDatabaseCount)
