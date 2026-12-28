@@ -913,7 +913,7 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("abstractSelfOwningNode.getAfterPost", "abstractSelfOwningNode", 2);
 
-		this.assertEmptyResponse(Status.NO_CONTENT, 27, () ->
+		this.assertEmptyResponse(Status.NO_CONTENT, 15, () ->
 			client
 				.target("http://localhost:{port}/api/selfOwningSubclassNode/posted top key")
 				.resolveTemplate("port", this.appExtension.getLocalPort())

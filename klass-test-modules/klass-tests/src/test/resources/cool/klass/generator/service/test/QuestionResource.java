@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.deserializer.json.*;
 import cool.klass.deserializer.json.type.*;
 import cool.klass.reladomo.persistent.writer.*;
+import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -137,8 +138,7 @@ public class QuestionResource
         this.dataStore.runInTransaction(() ->
         {
             QuestionList result = QuestionFinder.findMany(queryOperation);
-            result.deepFetch(QuestionFinder.tags());
-            result.deepFetch(QuestionFinder.version());
+            ReladomoTreeNodeDeepFetcherListener.deepFetchOwnedHierarchy(QuestionFinder.getFinderInstance(), result, klass);
 
             if (result.isEmpty())
             {
@@ -204,8 +204,7 @@ public class QuestionResource
         this.dataStore.runInTransaction(() ->
         {
             QuestionList result = QuestionFinder.findMany(queryOperation);
-            result.deepFetch(QuestionFinder.tags());
-            result.deepFetch(QuestionFinder.version());
+            ReladomoTreeNodeDeepFetcherListener.deepFetchOwnedHierarchy(QuestionFinder.getFinderInstance(), result, klass);
 
             if (result.isEmpty())
             {

@@ -115,6 +115,12 @@
 
         <dependency>
             <groupId>cool.klass</groupId>
+            <artifactId>klass-reladomo-tree-deep-fetcher</artifactId>
+            <version>${klass.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>cool.klass</groupId>
             <artifactId>klass-serialization-jackson-response-dto</artifactId>
             <version>${klass.version}</version>
         </dependency>

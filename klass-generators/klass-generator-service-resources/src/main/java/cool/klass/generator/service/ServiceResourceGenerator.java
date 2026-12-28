@@ -111,11 +111,9 @@ public class ServiceResourceGenerator
 			.flatCollect(Url::getServices)
 			.collect(Service::getVerb)
 			.toImmutableList();
-		boolean hasWriteServices =
-			verbs.contains(Verb.POST) ||
-			verbs.contains(Verb.PUT) ||
-			verbs.contains(Verb.PATCH) ||
-			verbs.contains(Verb.DELETE);
+		boolean hasOwnedHierarchyDeepFetch =
+			verbs.contains(Verb.PUT) || verbs.contains(Verb.PATCH) || verbs.contains(Verb.DELETE);
+		boolean hasWriteServices = verbs.contains(Verb.POST) || hasOwnedHierarchyDeepFetch;
 
 		ImmutableList<Service> allServices = serviceGroup
 			.getUrls()
@@ -149,6 +147,10 @@ public class ServiceResourceGenerator
 				import cool.klass.deserializer.json.type.*;
 				import cool.klass.reladomo.persistent.writer.*;
 				""" :
+			"";
+
+		String deepFetcherImport = hasOwnedHierarchyDeepFetch ?
+			"import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;\n" :
 			"";
 
 		String projectionImports = hasWriteWithProjection ?
@@ -207,6 +209,7 @@ public class ServiceResourceGenerator
 				+ "import cool.klass.model.meta.domain.api.property.DataTypeProperty;\n"
 				+ jsr310Import
 				+ writeImports
+				+ deepFetcherImport
 				+ arrayNodeImport
 				+ projectionImports
 				+ objectMapperImports
@@ -985,12 +988,6 @@ public class ServiceResourceGenerator
 
 		String executeOperationSourceCode = this.getExecuteOperationSourceCode(service.getQueryCriteria(), klassName);
 
-		RootReladomoNode rootReladomoNode = ReladomoProjectionConverter.getOwnedHierarchyRootReladomoNode(klass);
-		ImmutableList<String> deepFetchStrings = rootReladomoNode.getDeepFetchStrings();
-		String deepFetchSourceCode = deepFetchStrings
-			.collect((each) -> "            result.deepFetch(" + each + ");\n")
-			.makeString("");
-
 		String orderBySourceCode = this.getOrderBysSourceCode(service, klass);
 
 		// A delete with a projection responds with the deleted objects, and a delete without one responds with no content
@@ -1045,7 +1042,7 @@ public class ServiceResourceGenerator
 				+ "        " + transactionSourceCode + "\n"
 				+ "        {\n"
 				+ indent(executeOperationSourceCode)
-				+ deepFetchSourceCode
+				+ "            ReladomoTreeNodeDeepFetcherListener.deepFetchOwnedHierarchy(" + klassName + "Finder.getFinderInstance(), result, klass);\n"
 				+ indent(orderBySourceCode)
 				+ "\n"
 				+ "            if (result.isEmpty())\n"
@@ -1232,12 +1229,6 @@ public class ServiceResourceGenerator
 
 		String executeOperationSourceCode = this.getExecuteOperationSourceCode(service.getQueryCriteria(), klassName);
 
-		RootReladomoNode rootReladomoNode = ReladomoProjectionConverter.getOwnedHierarchyRootReladomoNode(klass);
-		ImmutableList<String> deepFetchStrings = rootReladomoNode.getDeepFetchStrings();
-		String deepFetchSourceCode = deepFetchStrings
-			.collect((each) -> "        result.deepFetch(" + each + ");\n")
-			.makeString("");
-
 		String orderBySourceCode = this.getOrderBysSourceCode(service, klass);
 
 		// A write with a projection responds with the written object, and a write without one responds with no content
@@ -1307,7 +1298,7 @@ public class ServiceResourceGenerator
 				+ "        {\n"
 				+ indent(""
 				+ executeOperationSourceCode
-				+ deepFetchSourceCode
+				+ "        ReladomoTreeNodeDeepFetcherListener.deepFetchOwnedHierarchy(" + klassName + "Finder.getFinderInstance(), result, klass);\n"
 				+ orderBySourceCode
 				+ "\n"
 				+ "        if (result.isEmpty())\n"

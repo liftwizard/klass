@@ -63,6 +63,12 @@
             <version>${project.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>cool.klass</groupId>
+            <artifactId>klass-reladomo-tree-deep-fetcher</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
         <!--TODO: Consider splitting this module since not everything in it uses the DataStore-->
         <dependency>
             <groupId>cool.klass</groupId>

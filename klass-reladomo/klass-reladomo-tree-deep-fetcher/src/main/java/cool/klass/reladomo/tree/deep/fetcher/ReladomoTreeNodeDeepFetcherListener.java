@@ -18,6 +18,7 @@ package cool.klass.reladomo.tree.deep.fetcher;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import com.gs.fw.common.mithra.finder.AbstractRelatedFinder;
 import com.gs.fw.common.mithra.finder.RelatedFinder;
 import com.gs.fw.finder.DomainList;
 import com.gs.fw.finder.Navigation;
@@ -28,6 +29,7 @@ import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.reladomo.tree.DataTypePropertyReladomoTreeNode;
 import cool.klass.model.reladomo.tree.ReferencePropertyReladomoTreeNode;
 import cool.klass.model.reladomo.tree.ReferenceReladomoTreeNode;
+import cool.klass.model.reladomo.tree.ReladomoTreeConverter;
 import cool.klass.model.reladomo.tree.ReladomoTreeNodeListener;
 import cool.klass.model.reladomo.tree.RootReladomoTreeNode;
 import cool.klass.model.reladomo.tree.SubClassReladomoTreeNode;
@@ -45,15 +47,27 @@ public class ReladomoTreeNodeDeepFetcherListener
 	private final MutableStack<RelatedFinder<?>> stack = new ArrayStack<>();
 	private final MutableStack<NamedElement> contextStack = new ArrayStack<>();
 
-	private final ReladomoDataStore dataStore;
+	private final RelatedFinder<?> finder;
 	private final DomainList domainList;
 	private final Klass klass;
 
 	public ReladomoTreeNodeDeepFetcherListener(ReladomoDataStore dataStore, DomainList domainList, Klass klass)
 	{
-		this.dataStore = dataStore;
+		this(dataStore.getRelatedFinder(klass), domainList, klass);
+	}
+
+	private ReladomoTreeNodeDeepFetcherListener(RelatedFinder<?> finder, DomainList domainList, Klass klass)
+	{
+		this.finder = finder;
 		this.domainList = domainList;
 		this.klass = klass;
+	}
+
+	public static void deepFetchOwnedHierarchy(RelatedFinder<?> finder, DomainList domainList, Klass klass)
+	{
+		ReladomoTreeConverter.getOwnedHierarchy(klass).walk(
+			new ReladomoTreeNodeDeepFetcherListener(finder, domainList, klass)
+		);
 	}
 
 	@Override
@@ -76,8 +90,7 @@ public class ReladomoTreeNodeDeepFetcherListener
 			String detailMessage = "Expected " + this.klass + " but got " + rootReladomoTreeNode.getOwningClassifier();
 			throw new AssertionError(detailMessage);
 		}
-		RelatedFinder<?> relatedFinder = this.dataStore.getRelatedFinder(rootReladomoTreeNode.getOwningClassifier());
-		this.stack.push(relatedFinder);
+		this.stack.push(this.finder);
 		this.contextStack.push(rootReladomoTreeNode.getOwningClassifier());
 	}
 
@@ -164,16 +177,26 @@ public class ReladomoTreeNodeDeepFetcherListener
 	@Override
 	public void enterReference(ReferenceReladomoTreeNode referenceReladomoTreeNode)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".enterReference() not implemented yet"
-		);
+		ReferenceProperty referenceProperty = referenceReladomoTreeNode.getReferenceProperty();
+		var nextFinder = (AbstractRelatedFinder<?, ?, ?, ?, ?>) this.stack
+			.peek()
+			.getRelationshipFinderByName(referenceProperty.getName());
+		this.stack.push(nextFinder);
+		this.contextStack.push(referenceProperty);
+		this.domainList.deepFetch((Navigation<?>) nextFinder);
+		if (!nextFinder.listValueOf(this.domainList).isEmpty())
+		{
+			referenceReladomoTreeNode
+				.getReladomoTreeNode()
+				.getChildren()
+				.each((child) -> child.walk(this));
+		}
 	}
 
 	@Override
 	public void exitReference(ReferenceReladomoTreeNode referenceReladomoTreeNode)
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".exitReference() not implemented yet"
-		);
+		this.stack.pop();
+		this.contextStack.pop();
 	}
 }

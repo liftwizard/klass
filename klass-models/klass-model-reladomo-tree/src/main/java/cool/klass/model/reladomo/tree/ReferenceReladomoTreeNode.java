@@ -44,6 +44,11 @@ public class ReferenceReladomoTreeNode
 		visitor.visit(this);
 	}
 
+	public ReladomoTreeNode getReladomoTreeNode()
+	{
+		return this.reladomoTreeNode;
+	}
+
 	public ReferenceProperty getReferenceProperty()
 	{
 		return this.referenceProperty;
@@ -58,6 +63,6 @@ public class ReferenceReladomoTreeNode
 	@Override
 	public Classifier getType()
 	{
-		return this.reladomoTreeNode.getOwningClassifier();
+		return this.referenceProperty.getType();
 	}
 }
