@@ -27,7 +27,10 @@ import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.api.set.SetIterable;
 
 public final class GraphQLFragmentSourceCodeGenerator
 {
@@ -39,10 +42,16 @@ public final class GraphQLFragmentSourceCodeGenerator
 	@Nonnull
 	public static String getPackageSourceCode(DomainModel domainModel, String fullyQualifiedPackage)
 	{
-		String sourceCode = domainModel
+		ImmutableList<Classifier> classifiers = domainModel
 			.getClassifiers()
-			.select((c) -> c.getPackageName().equals(fullyQualifiedPackage))
-			.collect(GraphQLFragmentSourceCodeGenerator::getClassifierSourceCode)
+			.select((c) -> c.getPackageName().equals(fullyQualifiedPackage));
+		SetIterable<String> emptyFormNames = GraphQLFragmentSourceCodeGenerator.getEmptyFormNames(classifiers);
+
+		String sourceCode = classifiers
+			.collect((classifier) ->
+				GraphQLFragmentSourceCodeGenerator.getClassifierSourceCode(classifier, emptyFormNames)
+			)
+			.reject(String::isEmpty)
 			.makeString("\n");
 
 		return (
@@ -55,16 +64,44 @@ public final class GraphQLFragmentSourceCodeGenerator
 		);
 	}
 
-	private static String getClassifierSourceCode(Classifier classifier)
+	private static String getClassifierSourceCode(Classifier classifier, SetIterable<String> emptyFormNames)
 	{
-		ImmutableList<Optional<AssociationEnd>> excludedEnds = Lists.immutable
-			.with(Optional.<AssociationEnd>empty())
-			.newWithAll(GraphQLFragmentSourceCodeGenerator.getEndsExcludedByParents(classifier).collect(Optional::of));
-
-		return excludedEnds
-			.collect((excludedEnd) -> GraphQLFragmentSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd))
+		return GraphQLFragmentSourceCodeGenerator.getForms(classifier)
+			.collect((excludedEnd) ->
+				GraphQLFragmentSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd, emptyFormNames)
+			)
 			.reject(String::isEmpty)
 			.makeString("\n");
+	}
+
+	private static SetIterable<String> getEmptyFormNames(ImmutableList<Classifier> classifiers)
+	{
+		MutableSet<String> result = Sets.mutable.empty();
+		while (true)
+		{
+			ImmutableList<String> newlyEmpty = classifiers.flatCollect((classifier) ->
+				GraphQLFragmentSourceCodeGenerator.getForms(classifier)
+					.select((excludedEnd) ->
+						GraphQLFragmentSourceCodeGenerator.getFormSourceCode(classifier, excludedEnd, result).isEmpty()
+					)
+					.collect((excludedEnd) ->
+						GraphQLFragmentSourceCodeGenerator.getFragmentName(classifier, excludedEnd)
+					)
+					.reject(result::contains)
+			);
+			if (newlyEmpty.isEmpty())
+			{
+				return result;
+			}
+			result.addAllIterable(newlyEmpty);
+		}
+	}
+
+	private static ImmutableList<Optional<AssociationEnd>> getForms(Classifier classifier)
+	{
+		return Lists.immutable
+			.with(Optional.<AssociationEnd>empty())
+			.newWithAll(GraphQLFragmentSourceCodeGenerator.getEndsExcludedByParents(classifier).collect(Optional::of));
 	}
 
 	private static ImmutableList<AssociationEnd> getEndsExcludedByParents(Classifier classifier)
@@ -78,21 +115,28 @@ public final class GraphQLFragmentSourceCodeGenerator
 			);
 	}
 
-	private static String getFormSourceCode(Classifier classifier, Optional<AssociationEnd> excludedEnd)
+	private static String getFormSourceCode(
+		Classifier classifier,
+		Optional<AssociationEnd> excludedEnd,
+		SetIterable<String> emptyFormNames
+	)
 	{
 		String dataTypePropertiesSourceCode = getDataTypePropertiesSourceCode(classifier, false).makeString("");
 
 		String referencePropertiesSourceCode = getReferencePropertiesSourceCode(
 			classifier,
 			false,
-			excludedEnd
+			excludedEnd,
+			emptyFormNames
 		).makeString("");
 
 		ImmutableList<Klass> subClasses =
 			classifier instanceof Klass klass ? klass.getSubClassChain() : Lists.immutable.empty();
 
 		String subClassesSourceCode = subClasses
-			.collect((subClass) -> GraphQLFragmentSourceCodeGenerator.getSubClassSourceCode(subClass, excludedEnd))
+			.collect((subClass) ->
+				GraphQLFragmentSourceCodeGenerator.getSubClassSourceCode(subClass, excludedEnd, emptyFormNames)
+			)
 			.makeString("");
 
 		if (
@@ -130,13 +174,20 @@ public final class GraphQLFragmentSourceCodeGenerator
 	}
 
 	@Nonnull
-	private static String getSubClassSourceCode(Klass subClass, Optional<AssociationEnd> excludedEnd)
+	private static String getSubClassSourceCode(
+		Klass subClass,
+		Optional<AssociationEnd> excludedEnd,
+		SetIterable<String> emptyFormNames
+	)
 	{
 		String dataTypePropertiesSourceCode = getDataTypePropertiesSourceCode(subClass, true).makeString("");
 
-		String referencePropertiesSourceCode = getReferencePropertiesSourceCode(subClass, true, excludedEnd).makeString(
-			""
-		);
+		String referencePropertiesSourceCode = getReferencePropertiesSourceCode(
+			subClass,
+			true,
+			excludedEnd,
+			emptyFormNames
+		).makeString("");
 
 		if (dataTypePropertiesSourceCode.isEmpty() && referencePropertiesSourceCode.isEmpty())
 		{
@@ -175,12 +226,19 @@ public final class GraphQLFragmentSourceCodeGenerator
 	private static ImmutableList<String> getReferencePropertiesSourceCode(
 		Classifier classifier,
 		boolean subClassMode,
-		Optional<AssociationEnd> excludedEnd
+		Optional<AssociationEnd> excludedEnd,
+		SetIterable<String> emptyFormNames
 	)
 	{
 		return GraphQLFragmentSourceCodeGenerator.getSelectedReferenceProperties(classifier, subClassMode)
 			.reject((referenceProperty) -> Optional.of(referenceProperty).equals(excludedEnd))
-			.collectWith(GraphQLFragmentSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
+			.collect((referenceProperty) ->
+				GraphQLFragmentSourceCodeGenerator.getReferencePropertySourceCode(
+					referenceProperty,
+					subClassMode,
+					emptyFormNames
+				)
+			);
 	}
 
 	private static ImmutableList<ReferenceProperty> getSelectedReferenceProperties(
@@ -215,9 +273,17 @@ public final class GraphQLFragmentSourceCodeGenerator
 		);
 	}
 
-	private static String getReferencePropertySourceCode(ReferenceProperty referenceProperty, boolean subClassMode)
+	private static String getReferencePropertySourceCode(
+		ReferenceProperty referenceProperty,
+		boolean subClassMode,
+		SetIterable<String> emptyFormNames
+	)
 	{
-		String body = GraphQLFragmentSourceCodeGenerator.getReferencePropertyBody(referenceProperty, subClassMode);
+		String body = GraphQLFragmentSourceCodeGenerator.getReferencePropertyBody(
+			referenceProperty,
+			subClassMode,
+			emptyFormNames
+		);
 		if (body.isEmpty())
 		{
 			return "";
@@ -237,18 +303,18 @@ public final class GraphQLFragmentSourceCodeGenerator
 		);
 	}
 
-	private static String getReferencePropertyBody(ReferenceProperty referenceProperty, boolean subClassMode)
+	private static String getReferencePropertyBody(
+		ReferenceProperty referenceProperty,
+		boolean subClassMode,
+		SetIterable<String> emptyFormNames
+	)
 	{
 		String indentation = subClassMode ? "\t" : "";
 
 		if (GraphQLFragmentSourceCodeGenerator.isNamedFragment(referenceProperty))
 		{
-			return (
-				indentation +
-				"\t\t..." +
-				GraphQLFragmentSourceCodeGenerator.getUsedFragmentName(referenceProperty) +
-				"\n"
-			);
+			String fragmentName = GraphQLFragmentSourceCodeGenerator.getUsedFragmentName(referenceProperty);
+			return emptyFormNames.contains(fragmentName) ? "" : indentation + "\t\t..." + fragmentName + "\n";
 		}
 
 		String keysSourceCode = getKeysSourceCode(referenceProperty.getType(), referenceProperty, indentation + "\t\t");
