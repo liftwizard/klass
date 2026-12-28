@@ -109,7 +109,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractSubclassChild.get", "abstractSubclassChild", 4);
 		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 3);
 		this.assertUrlReturns("abstractTypeNameOnly.get", "abstractTypeNameOnly", 3);
-		this.assertUrlReturns("superclassProjectionBottom.get", "superclassProjectionBottom", 5);
+		this.assertUrlReturns("superclassProjectionBottom.get", "superclassProjectionBottom", 3);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -675,7 +675,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns(
 			"inheritedPropertiesSecondSubclass.getBeforePost",
 			"inheritedPropertiesSecondSubclass",
-			3
+			2
 		);
 
 		var postTestName = "inheritedPropertiesSecondSubclass.post";
@@ -689,7 +689,7 @@ class CoverageExampleApplicationTest
 				.post(Entity.json(this.slurp(postTestName + ".json5")))
 		);
 
-		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, 3, () ->
+		this.assertResponse("inheritedPropertiesSecondSubclass.get", Status.OK, 2, () ->
 			client
 				.target("http://localhost:{port}/api/inheritedPropertiesSecondSubclass")
 				.resolveTemplate("port", this.appExtension.getLocalPort())

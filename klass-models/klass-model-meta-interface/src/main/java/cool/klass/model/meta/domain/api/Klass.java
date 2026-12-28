@@ -274,6 +274,11 @@ public interface Klass
 		return superClass.isStrictSubTypeOf(classifier);
 	}
 
+	default ImmutableList<Klass> getSubClassesInLineWith(Klass klass)
+	{
+		return this.getSubClasses().select((subClass) -> subClass.isSubTypeOf(klass) || klass.isSubTypeOf(subClass));
+	}
+
 	// TODO: Consider changing this to BFS to get them ordered by depth
 	default ImmutableList<Klass> getSubClassChain()
 	{
