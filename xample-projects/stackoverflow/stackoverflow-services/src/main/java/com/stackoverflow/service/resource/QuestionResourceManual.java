@@ -69,6 +69,7 @@ import cool.klass.reladomo.persistent.writer.IncomingUpdateDataModelValidator;
 import cool.klass.reladomo.persistent.writer.MutationContext;
 import cool.klass.reladomo.persistent.writer.PersistentCreator;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
+import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
 import io.dropwizard.auth.Auth;
@@ -191,8 +192,12 @@ public class QuestionResourceManual
 		JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->
 		{
 			QuestionList result = QuestionFinder.findMany(queryOperation);
+			ReladomoTreeNodeDeepFetcherListener.deepFetchOwnedHierarchy(
+				QuestionFinder.getFinderInstance(),
+				result,
+				klass
+			);
 			result.deepFetch(QuestionFinder.tags().tag());
-			result.deepFetch(QuestionFinder.version());
 
 			if (result.isEmpty())
 			{

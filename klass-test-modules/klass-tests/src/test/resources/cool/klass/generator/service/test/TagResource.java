@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.deserializer.json.*;
 import cool.klass.deserializer.json.type.*;
 import cool.klass.reladomo.persistent.writer.*;
+import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -106,7 +107,7 @@ public class TagResource
         this.dataStore.runInTransaction(() ->
         {
             TagList result = TagFinder.findMany(queryOperation);
-            result.deepFetch(TagFinder.version());
+            ReladomoTreeNodeDeepFetcherListener.deepFetchOwnedHierarchy(TagFinder.getFinderInstance(), result, klass);
 
             if (result.isEmpty())
             {
