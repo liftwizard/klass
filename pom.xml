@@ -172,7 +172,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.7.0</version>
                 <configuration>
-                    <argLine>-XX:-OmitStackTraceInFastThrow -XX:TieredStopAtLevel=1 @{argLine}</argLine>
+                    <argLine>-XX:-OmitStackTraceInFastThrow -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=240m @{argLine}</argLine>
                 </configuration>
             </plugin>
             <!--endregion Phase 15: test-->
