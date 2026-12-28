@@ -1641,3 +1641,57 @@ service InheritedTemporalSubclassResource on InheritedTemporalSubclass
             projection  : InheritedTemporalSubclassProjection;
         }
 }
+
+service AbstractTemporalSuperclassProjectionResource on AbstractTemporalSuperclassProjection
+{
+    /abstractTemporalSuperclassProjection/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractTemporalSuperclassProjectionProjection;
+        }
+    /abstractTemporalSuperclassProjection
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractTemporalSuperclassProjectionProjection;
+        }
+}
+
+service TemporalSuperclassProjectionFirstSubclassResource on TemporalSuperclassProjectionFirstSubclass
+{
+    /temporalSuperclassProjectionFirstSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : TemporalSuperclassProjectionFirstSubclassProjection;
+        }
+    /temporalSuperclassProjectionFirstSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalSuperclassProjectionFirstSubclassProjection;
+        }
+}
+
+service TemporalSuperclassProjectionSecondSubclassResource on TemporalSuperclassProjectionSecondSubclass
+{
+    /temporalSuperclassProjectionSecondSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : TemporalSuperclassProjectionSecondSubclassProjection;
+        }
+    /temporalSuperclassProjectionSecondSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : TemporalSuperclassProjectionSecondSubclassProjection;
+        }
+}

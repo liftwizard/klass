@@ -550,7 +550,8 @@ public class GraphQLQueryToOperationConverterTest
 				"AbstractSuperclassProjectionTop",
 				"AbstractSuperclassProjectionMiddle",
 				"AbstractSelfOwningNode",
-				"AbstractInheritedTemporal"
+				"AbstractInheritedTemporal",
+				"AbstractTemporalSuperclassProjection"
 			)
 			.each((abstractClassName) ->
 				builder.type(abstractClassName, (typeWiring) ->

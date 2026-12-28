@@ -114,6 +114,11 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 3);
 		this.assertUrlReturns("abstractTypeNameOnly.get", "abstractTypeNameOnly", 3);
 		this.assertUrlReturns("superclassProjectionBottom.get", "superclassProjectionBottom", 3);
+		this.assertUrlReturns(
+			"temporalSuperclassProjectionSecondSubclass.get",
+			"temporalSuperclassProjectionSecondSubclass",
+			4
+		);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
@@ -212,6 +217,7 @@ class CoverageExampleApplicationTest
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.inheritedPropertiesSecondSubclassSuperclassProjection();
 		this.inheritedTemporalSubclassWrites();
+		this.temporalSuperclassProjectionWrites();
 		this.superclassAssociationSourceWrites();
 		this.polymorphicOwnerWrites();
 		this.subclassChildOwnerWrites();
@@ -816,6 +822,61 @@ class CoverageExampleApplicationTest
 			.delete();
 		this.assertEmptyResponse(Status.NO_CONTENT, deleteResponse);
 		this.assertUrlReturns("inheritedTemporalSubclass.getAfterDelete", "inheritedTemporalSubclass");
+	}
+
+	private void temporalSuperclassProjectionWrites()
+	{
+		var secondSubclassUrl =
+			"http://localhost:{port}/api/temporalSuperclassProjectionSecondSubclass/AbstractTemporalSuperclassProjection key 3 ☝";
+		Client client = this.getClient("temporalSuperclassProjectionSecondSubclass.put");
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
+			client
+				.target(secondSubclassUrl)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp("temporalSuperclassProjectionSecondSubclass.put.json5")))
+		);
+		this.assertUrlReturns(
+			"temporalSuperclassProjectionSecondSubclass.getAfterPut",
+			"temporalSuperclassProjectionSecondSubclass",
+			4
+		);
+		this.assertUrlReturns(
+			"abstractTemporalSuperclassProjection.getVersionsAfterPut",
+			"abstractTemporalSuperclassProjection/AbstractTemporalSuperclassProjection key 3 ☝/versions",
+			3
+		);
+
+		this.assertEmptyResponse(Status.NO_CONTENT, 3, () ->
+			client
+				.target(
+					"http://localhost:{port}/api/temporalSuperclassProjectionFirstSubclass/AbstractTemporalSuperclassProjection key 1 ☝"
+				)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.delete()
+		);
+		var postTestName = "temporalSuperclassProjectionSecondSubclass.post";
+		this.assertResponse(postTestName, Status.CREATED, 0, () ->
+			client
+				.target("http://localhost:{port}/api/temporalSuperclassProjectionSecondSubclass")
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.post(Entity.json(this.slurp(postTestName + ".json5")))
+		);
+		this.assertUrlReturns(
+			"abstractTemporalSuperclassProjection.getVersionsAfterPost",
+			"abstractTemporalSuperclassProjection/AbstractTemporalSuperclassProjection key 1 ☝/versions",
+			3
+		);
+		this.assertUrlReturns(
+			"temporalSuperclassProjectionSecondSubclass.getAfterPost",
+			"temporalSuperclassProjectionSecondSubclass",
+			5
+		);
 	}
 
 	private void superclassAssociationSourceWrites()

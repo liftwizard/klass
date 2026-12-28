@@ -1235,6 +1235,32 @@ fragment InheritedTemporalSubclassFragment on InheritedTemporalSubclass
 	subclassValue
 }
 
+fragment AbstractTemporalSuperclassProjectionFragment on AbstractTemporalSuperclassProjection
+{
+	__typename
+	_klassTypeName
+	key
+	systemFrom
+	systemTo
+	value
+}
+
+fragment TemporalSuperclassProjectionFirstSubclassFragment on TemporalSuperclassProjectionFirstSubclass
+{
+	key
+	systemFrom
+	systemTo
+	value
+}
+
+fragment TemporalSuperclassProjectionSecondSubclassFragment on TemporalSuperclassProjectionSecondSubclass
+{
+	key
+	systemFrom
+	systemTo
+	value
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
