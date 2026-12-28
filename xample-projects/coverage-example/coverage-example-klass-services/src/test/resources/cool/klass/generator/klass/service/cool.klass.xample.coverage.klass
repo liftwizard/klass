@@ -1462,6 +1462,96 @@ service TypeNameOnlySecondSubclassResource on TypeNameOnlySecondSubclass
         }
 }
 
+service AbstractSuperclassProjectionTopResource on AbstractSuperclassProjectionTop
+{
+    /abstractSuperclassProjectionTop/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractSuperclassProjectionTopProjection;
+        }
+    /abstractSuperclassProjectionTop
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSuperclassProjectionTopProjection;
+        }
+}
+
+service SuperclassProjectionTopSiblingResource on SuperclassProjectionTopSibling
+{
+    /superclassProjectionTopSibling/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SuperclassProjectionTopSiblingProjection;
+        }
+    /superclassProjectionTopSibling
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SuperclassProjectionTopSiblingProjection;
+        }
+}
+
+service AbstractSuperclassProjectionMiddleResource on AbstractSuperclassProjectionMiddle
+{
+    /abstractSuperclassProjectionMiddle/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractSuperclassProjectionMiddleProjection;
+        }
+    /abstractSuperclassProjectionMiddle
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractSuperclassProjectionMiddleProjection;
+        }
+}
+
+service SuperclassProjectionMiddleSiblingResource on SuperclassProjectionMiddleSibling
+{
+    /superclassProjectionMiddleSibling/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SuperclassProjectionMiddleSiblingProjection;
+        }
+    /superclassProjectionMiddleSibling
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SuperclassProjectionMiddleSiblingProjection;
+        }
+}
+
+service SuperclassProjectionBottomResource on SuperclassProjectionBottom
+{
+    /superclassProjectionBottom/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : SuperclassProjectionBottomProjection;
+        }
+    /superclassProjectionBottom
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : SuperclassProjectionBottomProjection;
+        }
+}
+
 service AbstractSelfOwningNodeResource on AbstractSelfOwningNode
 {
     /abstractSelfOwningNode/{key: String[1..1]}

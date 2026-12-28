@@ -1117,6 +1117,40 @@ fragment TypeNameOnlySecondSubclassFragment on TypeNameOnlySecondSubclass
 	value
 }
 
+fragment AbstractSuperclassProjectionTopFragment on AbstractSuperclassProjectionTop
+{
+	__typename
+	_klassTypeName
+	key
+	value
+}
+
+fragment SuperclassProjectionTopSiblingFragment on SuperclassProjectionTopSibling
+{
+	key
+	value
+}
+
+fragment AbstractSuperclassProjectionMiddleFragment on AbstractSuperclassProjectionMiddle
+{
+	__typename
+	_klassTypeName
+	key
+	value
+}
+
+fragment SuperclassProjectionMiddleSiblingFragment on SuperclassProjectionMiddleSibling
+{
+	key
+	value
+}
+
+fragment SuperclassProjectionBottomFragment on SuperclassProjectionBottom
+{
+	key
+	value
+}
+
 fragment AbstractSelfOwningNodeFragment on AbstractSelfOwningNode
 {
 	__typename

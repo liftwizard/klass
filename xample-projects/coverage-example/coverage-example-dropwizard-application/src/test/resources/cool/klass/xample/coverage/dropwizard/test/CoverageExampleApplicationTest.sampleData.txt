@@ -41,6 +41,22 @@ key                                          , targetKey                        
 "AbstractSuperclassAssociationSource key 1 ☝", "SuperclassAssociationTarget key 1 ☝", "AbstractSuperclassAssociationSource value 1 ☝"
 "AbstractSuperclassAssociationSource key 2 ✌", "SuperclassAssociationTarget key 2 ✌", "AbstractSuperclassAssociationSource value 2 ✌"
 
+class cool.klass.xample.coverage.AbstractSuperclassProjectionMiddle
+key
+"AbstractSuperclassProjectionTop key 3 ☝"
+"AbstractSuperclassProjectionTop key 4 ✌"
+"AbstractSuperclassProjectionTop key 5 ☝"
+"AbstractSuperclassProjectionTop key 6 ✌"
+
+class cool.klass.xample.coverage.AbstractSuperclassProjectionTop
+key                                      , value
+"AbstractSuperclassProjectionTop key 1 ☝", "AbstractSuperclassProjectionTop value 1 ☝"
+"AbstractSuperclassProjectionTop key 2 ✌", "AbstractSuperclassProjectionTop value 2 ✌"
+"AbstractSuperclassProjectionTop key 3 ☝", "AbstractSuperclassProjectionTop value 3 ☝"
+"AbstractSuperclassProjectionTop key 4 ✌", "AbstractSuperclassProjectionTop value 4 ✌"
+"AbstractSuperclassProjectionTop key 5 ☝", "AbstractSuperclassProjectionTop value 5 ☝"
+"AbstractSuperclassProjectionTop key 6 ✌", "AbstractSuperclassProjectionTop value 6 ✌"
+
 class cool.klass.xample.coverage.AbstractTypeNameOnly
 key                           , value
 "AbstractTypeNameOnly key 1 ☝", "AbstractTypeNameOnly value 1 ☝"
@@ -367,6 +383,21 @@ class cool.klass.xample.coverage.SuperclassAssociationTarget
 key                                  , value
 "SuperclassAssociationTarget key 1 ☝", "SuperclassAssociationTarget value 1 ☝"
 "SuperclassAssociationTarget key 2 ✌", "SuperclassAssociationTarget value 2 ✌"
+
+class cool.klass.xample.coverage.SuperclassProjectionBottom
+key
+"AbstractSuperclassProjectionTop key 5 ☝"
+"AbstractSuperclassProjectionTop key 6 ✌"
+
+class cool.klass.xample.coverage.SuperclassProjectionMiddleSibling
+key
+"AbstractSuperclassProjectionTop key 3 ☝"
+"AbstractSuperclassProjectionTop key 4 ✌"
+
+class cool.klass.xample.coverage.SuperclassProjectionTopSibling
+key
+"AbstractSuperclassProjectionTop key 1 ☝"
+"AbstractSuperclassProjectionTop key 2 ✌"
 
 class cool.klass.xample.coverage.TemporalOwnedNaturalSelfOneToOneNode
 systemFrom             , systemTo, key                                           , sourceKey                                     , value

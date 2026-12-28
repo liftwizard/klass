@@ -109,6 +109,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("abstractSubclassChild.get", "abstractSubclassChild", 4);
 		this.assertUrlReturns("abstractInterfaceMember.get", "abstractInterfaceMember", 3);
 		this.assertUrlReturns("abstractTypeNameOnly.get", "abstractTypeNameOnly", 3);
+		this.assertUrlReturns("superclassProjectionBottom.get", "superclassProjectionBottom", 5);
 
 		this.propertiesOptionalPutFirst();
 		this.propertiesRequiredPutFirst();
