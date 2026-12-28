@@ -1007,7 +1007,7 @@ class CoverageExampleApplicationTest
 	{
 		var postTestName = "abstractInterfaceMember.post";
 		Client client = this.getClient(postTestName);
-		this.assertResponse(postTestName, Status.CREATED, 1, () ->
+		this.assertResponse(postTestName, Status.CREATED, 0, () ->
 			client
 				.target("http://localhost:{port}/api/abstractInterfaceMember")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
@@ -1030,7 +1030,7 @@ class CoverageExampleApplicationTest
 	private void abstractTypeNameOnlyPost(String testName)
 	{
 		Client client = this.getClient(testName);
-		this.assertResponse(testName, Status.CREATED, 1, () ->
+		this.assertResponse(testName, Status.CREATED, 0, () ->
 			client
 				.target("http://localhost:{port}/api/abstractTypeNameOnly")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
