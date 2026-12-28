@@ -992,6 +992,24 @@ projection AggregatePropertiesTargetProjection on AggregatePropertiesTarget
     addedOn: "AggregatePropertiesTarget addedOn",
 }
 
+projection AbstractInheritedTemporalProjection on AbstractInheritedTemporal
+{
+    key: "AbstractInheritedTemporal key",
+    systemFrom: "AbstractInheritedTemporal systemFrom",
+    systemTo: "AbstractInheritedTemporal systemTo",
+    value: "AbstractInheritedTemporal value",
+    InheritedTemporalSubclass.subclassValue: "InheritedTemporalSubclass subclassValue",
+}
+
+projection InheritedTemporalSubclassProjection on InheritedTemporalSubclass
+{
+    key: "AbstractInheritedTemporal key",
+    systemFrom: "AbstractInheritedTemporal systemFrom",
+    systemTo: "AbstractInheritedTemporal systemTo",
+    value: "AbstractInheritedTemporal value",
+    subclassValue: "InheritedTemporalSubclass subclassValue",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
