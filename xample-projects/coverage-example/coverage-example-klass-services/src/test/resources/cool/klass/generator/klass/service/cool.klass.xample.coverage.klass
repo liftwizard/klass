@@ -1695,3 +1695,57 @@ service TemporalSuperclassProjectionSecondSubclassResource on TemporalSuperclass
             projection  : TemporalSuperclassProjectionSecondSubclassProjection;
         }
 }
+
+service AbstractMultiLevelSuperclassResource on AbstractMultiLevelSuperclass
+{
+    /abstractMultiLevelSuperclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractMultiLevelSuperclassProjection;
+        }
+    /abstractMultiLevelSuperclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractMultiLevelSuperclassProjection;
+        }
+}
+
+service AbstractMultiLevelMiddleClassResource on AbstractMultiLevelMiddleClass
+{
+    /abstractMultiLevelMiddleClass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractMultiLevelMiddleClassProjection;
+        }
+    /abstractMultiLevelMiddleClass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractMultiLevelMiddleClassProjection;
+        }
+}
+
+service MultiLevelSubclassResource on MultiLevelSubclass
+{
+    /multiLevelSubclass/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : MultiLevelSubclassProjection;
+        }
+    /multiLevelSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : MultiLevelSubclassProjection;
+        }
+}

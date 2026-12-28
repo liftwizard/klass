@@ -1034,6 +1034,30 @@ projection TemporalSuperclassProjectionSecondSubclassProjection on TemporalSuper
     value: "AbstractTemporalSuperclassProjection value",
 }
 
+projection AbstractMultiLevelSuperclassProjection on AbstractMultiLevelSuperclass
+{
+    key: "AbstractMultiLevelSuperclass key",
+    value: "AbstractMultiLevelSuperclass value",
+    AbstractMultiLevelMiddleClass.middleValue: "AbstractMultiLevelMiddleClass middleValue",
+    MultiLevelSubclass.subclassValue: "MultiLevelSubclass subclassValue",
+}
+
+projection AbstractMultiLevelMiddleClassProjection on AbstractMultiLevelMiddleClass
+{
+    key: "AbstractMultiLevelSuperclass key",
+    value: "AbstractMultiLevelSuperclass value",
+    middleValue: "AbstractMultiLevelMiddleClass middleValue",
+    MultiLevelSubclass.subclassValue: "MultiLevelSubclass subclassValue",
+}
+
+projection MultiLevelSubclassProjection on MultiLevelSubclass
+{
+    key: "AbstractMultiLevelSuperclass key",
+    value: "AbstractMultiLevelSuperclass value",
+    middleValue: "AbstractMultiLevelMiddleClass middleValue",
+    subclassValue: "MultiLevelSubclass subclassValue",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
