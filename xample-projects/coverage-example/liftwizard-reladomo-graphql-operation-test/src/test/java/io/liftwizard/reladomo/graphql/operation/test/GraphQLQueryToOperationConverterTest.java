@@ -553,7 +553,9 @@ public class GraphQLQueryToOperationConverterTest
 				"AbstractInheritedTemporal",
 				"AbstractTemporalSuperclassProjection",
 				"AbstractMultiLevelSuperclass",
-				"AbstractMultiLevelMiddleClass"
+				"AbstractMultiLevelMiddleClass",
+				"AbstractInheritedId",
+				"AbstractInheritedIdMiddleClass"
 			)
 			.each((abstractClassName) ->
 				builder.type(abstractClassName, (typeWiring) ->

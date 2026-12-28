@@ -3368,3 +3368,23 @@ service AbstractMultiLevelSuperclassResource on AbstractMultiLevelSuperclass
             criteria    : this.key == key;
         }
 }
+
+// A generated id that is declared on the abstract superclass.
+class AbstractInheritedId
+    abstract
+{
+    id: Long id;
+}
+
+class AbstractInheritedIdMiddleClass
+    abstract
+    extends AbstractInheritedId
+{
+    middleValue: String;
+}
+
+class InheritedId
+    extends AbstractInheritedIdMiddleClass
+{
+    value: String;
+}

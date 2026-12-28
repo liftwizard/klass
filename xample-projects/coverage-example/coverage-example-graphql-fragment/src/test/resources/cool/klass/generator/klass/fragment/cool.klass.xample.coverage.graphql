@@ -1298,6 +1298,40 @@ fragment MultiLevelSubclassFragment on MultiLevelSubclass
 	subclassValue
 }
 
+fragment AbstractInheritedIdFragment on AbstractInheritedId
+{
+	__typename
+	_klassTypeName
+	id
+	... on AbstractInheritedIdMiddleClass
+	{
+		middleValue
+	}
+	... on InheritedId
+	{
+		value
+	}
+}
+
+fragment AbstractInheritedIdMiddleClassFragment on AbstractInheritedIdMiddleClass
+{
+	__typename
+	_klassTypeName
+	id
+	middleValue
+	... on InheritedId
+	{
+		value
+	}
+}
+
+fragment InheritedIdFragment on InheritedId
+{
+	id
+	middleValue
+	value
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
