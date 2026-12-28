@@ -397,6 +397,12 @@ projection CompositeKeyReferenceMappingProjection on CompositeKeyReferenceMappin
     systemTo: "CompositeKeyReferenceMapping systemTo",
 }
 
+projection PrivatePropertyOwnerProjection on PrivatePropertyOwner
+{
+    key: "PrivatePropertyOwner key",
+    value: "PrivatePropertyOwner value",
+}
+
 projection FinalReferenceKeyCategoryProjection on FinalReferenceKeyCategory
 {
     key: "FinalReferenceKeyCategory key",
