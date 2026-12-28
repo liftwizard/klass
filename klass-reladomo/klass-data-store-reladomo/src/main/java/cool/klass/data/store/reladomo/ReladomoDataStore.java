@@ -1107,7 +1107,6 @@ public class ReladomoDataStore
 		return klass
 			.getSubClasses()
 			.asLazy()
-			.reject(Klass::isSystemTemporal)
 			.collect((subClass) -> Tuples.pair(subClass, this.getSubClassFromMemory(klass, subClass, mithraObject)))
 			.detectOptional((pair) -> pair.getTwo() != null)
 			.map((pair) -> this.getMostSpecificSubclass(pair.getTwo(), pair.getOne()))
@@ -1119,7 +1118,8 @@ public class ReladomoDataStore
 		RelatedFinder<?> finder = this.getRelatedFinder(klass);
 		RelatedFinder<?> subClassFinder = this.getRelatedFinder(subClass);
 		Operation operation = subClass
-			.getKeyProperties()
+			.getDataTypeProperties()
+			.select((property) -> property.isKey() || property.isTemporalRange())
 			.collect(DataTypeProperty::getName)
 			.injectInto(subClassFinder.all(), (eachOperation, name) ->
 				eachOperation.and(

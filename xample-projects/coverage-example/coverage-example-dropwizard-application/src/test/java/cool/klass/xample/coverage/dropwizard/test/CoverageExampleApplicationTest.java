@@ -117,7 +117,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns(
 			"temporalSuperclassProjectionSecondSubclass.get",
 			"temporalSuperclassProjectionSecondSubclass",
-			4
+			2
 		);
 
 		this.propertiesOptionalPutFirst();
@@ -840,7 +840,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns(
 			"temporalSuperclassProjectionSecondSubclass.getAfterPut",
 			"temporalSuperclassProjectionSecondSubclass",
-			4
+			2
 		);
 		this.assertUrlReturns(
 			"abstractTemporalSuperclassProjection.getVersionsAfterPut",
@@ -875,7 +875,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns(
 			"temporalSuperclassProjectionSecondSubclass.getAfterPost",
 			"temporalSuperclassProjectionSecondSubclass",
-			5
+			2
 		);
 	}
 
