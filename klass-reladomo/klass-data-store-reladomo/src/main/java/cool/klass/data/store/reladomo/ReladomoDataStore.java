@@ -1102,13 +1102,41 @@ public class ReladomoDataStore
 			throw new AssertionError(detailMessage);
 		}
 
+		var mithraObject = (MithraObject) persistentInstance;
+		return klass
+			.getSubClasses()
+			.asLazy()
+			.reject(Klass::isSystemTemporal)
+			.collect((subClass) -> Tuples.pair(subClass, this.getSubClassFromMemory(klass, subClass, mithraObject)))
+			.detectOptional((pair) -> pair.getTwo() != null)
+			.map((pair) -> this.getMostSpecificSubclass(pair.getTwo(), pair.getOne()))
+			.orElseGet(() -> this.getMostSpecificSubclassByRelationship(mithraObject, klass));
+	}
+
+	private Object getSubClassFromMemory(Klass klass, Klass subClass, MithraObject persistentInstance)
+	{
+		RelatedFinder<?> finder = this.getRelatedFinder(klass);
+		RelatedFinder<?> subClassFinder = this.getRelatedFinder(subClass);
+		Operation operation = subClass
+			.getKeyProperties()
+			.collect(DataTypeProperty::getName)
+			.injectInto(subClassFinder.all(), (eachOperation, name) ->
+				eachOperation.and(
+					subClassFinder
+						.getAttributeByName(name)
+						.nonPrimitiveEq(finder.getAttributeByName(name).valueOf(persistentInstance))
+				)
+			);
+		List<?> inMemory = operation.applyOperationToPartialCache();
+		return inMemory == null || inMemory.isEmpty() ? null : inMemory.get(0);
+	}
+
+	private Klass getMostSpecificSubclassByRelationship(MithraObject persistentInstance, Klass klass)
+	{
 		ImmutableList<Pair<Klass, MithraObject>> potentialSubClasses = klass
 			.getSubClasses()
 			.collect((subClass) ->
-				Tuples.pair(
-					subClass,
-					this.getSubClassPersistentInstance(klass, subClass, (MithraObject) persistentInstance)
-				)
+				Tuples.pair(subClass, this.getSubClassPersistentInstance(klass, subClass, persistentInstance))
 			)
 			.reject((pair) -> pair.getTwo() == null);
 
