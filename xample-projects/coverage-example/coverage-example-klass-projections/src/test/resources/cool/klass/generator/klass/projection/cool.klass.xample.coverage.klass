@@ -1010,6 +1010,30 @@ projection InheritedTemporalSubclassProjection on InheritedTemporalSubclass
     subclassValue: "InheritedTemporalSubclass subclassValue",
 }
 
+projection AbstractTemporalSuperclassProjectionProjection on AbstractTemporalSuperclassProjection
+{
+    key: "AbstractTemporalSuperclassProjection key",
+    systemFrom: "AbstractTemporalSuperclassProjection systemFrom",
+    systemTo: "AbstractTemporalSuperclassProjection systemTo",
+    value: "AbstractTemporalSuperclassProjection value",
+}
+
+projection TemporalSuperclassProjectionFirstSubclassProjection on TemporalSuperclassProjectionFirstSubclass
+{
+    key: "AbstractTemporalSuperclassProjection key",
+    systemFrom: "AbstractTemporalSuperclassProjection systemFrom",
+    systemTo: "AbstractTemporalSuperclassProjection systemTo",
+    value: "AbstractTemporalSuperclassProjection value",
+}
+
+projection TemporalSuperclassProjectionSecondSubclassProjection on TemporalSuperclassProjectionSecondSubclass
+{
+    key: "AbstractTemporalSuperclassProjection key",
+    systemFrom: "AbstractTemporalSuperclassProjection systemFrom",
+    systemTo: "AbstractTemporalSuperclassProjection systemTo",
+    value: "AbstractTemporalSuperclassProjection value",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

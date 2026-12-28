@@ -3248,3 +3248,72 @@ service InheritedTemporalSubclassResource on InheritedTemporalSubclass
             criteria    : this.key == key;
         }
 }
+
+// A system temporal abstract class with two subclasses, read through a projection on the superclass, where a key is deleted as one subclass and created again as the other.
+class AbstractTemporalSuperclassProjection
+    abstract
+    systemTemporal
+{
+    key: String key;
+    value: String;
+}
+
+class TemporalSuperclassProjectionFirstSubclass
+    extends AbstractTemporalSuperclassProjection
+{
+}
+
+class TemporalSuperclassProjectionSecondSubclass
+    extends AbstractTemporalSuperclassProjection
+{
+}
+
+projection AbstractTemporalSuperclassProjectionProjection on AbstractTemporalSuperclassProjection
+{
+    key  : "AbstractTemporalSuperclassProjection key",
+    value: "AbstractTemporalSuperclassProjection value",
+}
+
+service AbstractTemporalSuperclassProjectionResource on AbstractTemporalSuperclassProjection
+{
+    /abstractTemporalSuperclassProjection/{key: String[1..1]}/versions
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.key == key && this.system equalsEdgePoint;
+            projection  : AbstractTemporalSuperclassProjectionProjection;
+            orderBy     : this.systemFrom ascending;
+        }
+}
+
+service TemporalSuperclassProjectionFirstSubclassResource on TemporalSuperclassProjectionFirstSubclass
+{
+    /temporalSuperclassProjectionFirstSubclass/{key: String[1..1]}
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}
+
+service TemporalSuperclassProjectionSecondSubclassResource on TemporalSuperclassProjectionSecondSubclass
+{
+    /temporalSuperclassProjectionSecondSubclass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractTemporalSuperclassProjectionProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : AbstractTemporalSuperclassProjectionProjection;
+        }
+    /temporalSuperclassProjectionSecondSubclass/{key: String[1..1]}
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}

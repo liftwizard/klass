@@ -62,6 +62,13 @@ key                                      , value
 "AbstractSuperclassProjectionTop key 5 ☝", "AbstractSuperclassProjectionTop value 5 ☝"
 "AbstractSuperclassProjectionTop key 6 ✌", "AbstractSuperclassProjectionTop value 6 ✌"
 
+class cool.klass.xample.coverage.AbstractTemporalSuperclassProjection
+systemFrom             , systemTo, key                                           , value
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 1 ☝", "AbstractTemporalSuperclassProjection value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 2 ✌", "AbstractTemporalSuperclassProjection value 2 ✌"
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 3 ☝", "AbstractTemporalSuperclassProjection value 3 ☝"
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 4 ✌", "AbstractTemporalSuperclassProjection value 4 ✌"
+
 class cool.klass.xample.coverage.AbstractTypeNameOnly
 key                           , value
 "AbstractTypeNameOnly key 1 ☝", "AbstractTypeNameOnly value 1 ☝"
@@ -428,6 +435,16 @@ class cool.klass.xample.coverage.TemporalSourceUnownedNaturalManyToOneTarget
 key                                                  , value
 "TemporalSourceUnownedNaturalManyToOneTarget key 1 ☝", "TemporalSourceUnownedNaturalManyToOneTarget value 1 ☝"
 "TemporalSourceUnownedNaturalManyToOneTarget key 2 ✌", "TemporalSourceUnownedNaturalManyToOneTarget value 2 ✌"
+
+class cool.klass.xample.coverage.TemporalSuperclassProjectionFirstSubclass
+systemFrom             , systemTo, key
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 1 ☝"
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 2 ✌"
+
+class cool.klass.xample.coverage.TemporalSuperclassProjectionSecondSubclass
+systemFrom             , systemTo, key
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 3 ☝"
+"1999-12-31 23:59:00.0", null    , "AbstractTemporalSuperclassProjection key 4 ✌"
 
 class cool.klass.xample.coverage.TemporalTargetUnownedNaturalManyToOneSource
 key                                                  , targetKey                                            , value
