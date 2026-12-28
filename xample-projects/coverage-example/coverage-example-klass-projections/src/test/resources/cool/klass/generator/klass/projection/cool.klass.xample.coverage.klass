@@ -1058,6 +1058,27 @@ projection MultiLevelSubclassProjection on MultiLevelSubclass
     subclassValue: "MultiLevelSubclass subclassValue",
 }
 
+projection AbstractInheritedIdProjection on AbstractInheritedId
+{
+    id: "AbstractInheritedId id",
+    AbstractInheritedIdMiddleClass.middleValue: "AbstractInheritedIdMiddleClass middleValue",
+    InheritedId.value: "InheritedId value",
+}
+
+projection AbstractInheritedIdMiddleClassProjection on AbstractInheritedIdMiddleClass
+{
+    id: "AbstractInheritedId id",
+    middleValue: "AbstractInheritedIdMiddleClass middleValue",
+    InheritedId.value: "InheritedId value",
+}
+
+projection InheritedIdProjection on InheritedId
+{
+    id: "AbstractInheritedId id",
+    middleValue: "AbstractInheritedIdMiddleClass middleValue",
+    value: "InheritedId value",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

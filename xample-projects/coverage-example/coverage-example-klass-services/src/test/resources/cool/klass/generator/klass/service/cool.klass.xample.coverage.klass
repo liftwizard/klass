@@ -1749,3 +1749,57 @@ service MultiLevelSubclassResource on MultiLevelSubclass
             projection  : MultiLevelSubclassProjection;
         }
 }
+
+service AbstractInheritedIdResource on AbstractInheritedId
+{
+    /abstractInheritedId/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : AbstractInheritedIdProjection;
+        }
+    /abstractInheritedId
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedIdProjection;
+        }
+}
+
+service AbstractInheritedIdMiddleClassResource on AbstractInheritedIdMiddleClass
+{
+    /abstractInheritedIdMiddleClass/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : AbstractInheritedIdMiddleClassProjection;
+        }
+    /abstractInheritedIdMiddleClass
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractInheritedIdMiddleClassProjection;
+        }
+}
+
+service InheritedIdResource on InheritedId
+{
+    /inheritedId/{id: Long[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.id == id;
+            projection  : InheritedIdProjection;
+        }
+    /inheritedId
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedIdProjection;
+        }
+}
