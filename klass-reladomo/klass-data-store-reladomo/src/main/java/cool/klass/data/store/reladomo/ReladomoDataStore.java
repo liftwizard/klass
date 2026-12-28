@@ -78,6 +78,7 @@ import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.mutable.ConcurrentHashMap;
 import org.eclipse.collections.impl.tuple.Tuples;
+import org.eclipse.collections.impl.utility.Iterate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -1128,7 +1129,7 @@ public class ReladomoDataStore
 				)
 			);
 		List<?> inMemory = operation.applyOperationToPartialCache();
-		return inMemory == null || inMemory.isEmpty() ? null : inMemory.get(0);
+		return Iterate.isEmpty(inMemory) ? null : inMemory.getFirst();
 	}
 
 	private Klass getMostSpecificSubclassByRelationship(MithraObject persistentInstance, Klass klass)
