@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -83,7 +84,7 @@ public class AntlrThisMemberReferencePath
 
 	public void reportErrors(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull ImmutableList<IAntlrElement> klassReferences
+		@Nonnull ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> klassReferences
 	)
 	{
 		AntlrClass currentClass = this.reportErrorsAssociationEnds(compilerAnnotationHolder, klassReferences);
