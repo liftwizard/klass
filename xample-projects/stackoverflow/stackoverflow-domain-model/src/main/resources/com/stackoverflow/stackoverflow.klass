@@ -154,7 +154,7 @@ class Answer
 // TODO: Error message if versions doesn't point to a version class
 association QuestionHasAnswer
 {
-    question               : Question[1..1] final;
+    question               : Question[1..1] final display(this.title);
     answers                : Answer[0..*]
         orderBy: this.id ascending;
 }
