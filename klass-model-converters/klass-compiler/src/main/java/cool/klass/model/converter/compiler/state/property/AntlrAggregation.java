@@ -140,8 +140,8 @@ public class AntlrAggregation
 			.reportMemberNotFound(
 				compilerAnnotationHolder,
 				"ERR_AGG_END",
-				this.owningProperty,
-				this.getElementContext().associationEndReference()
+				this.associationEndReference,
+				Lists.immutable.empty()
 			);
 	}
 
@@ -285,8 +285,8 @@ public class AntlrAggregation
 			aggregatedClass.reportMemberNotFound(
 				compilerAnnotationHolder,
 				"ERR_AGG_PRP",
-				this.owningProperty,
-				reference.getElementContext()
+				reference,
+				Lists.immutable.empty()
 			);
 			return;
 		}

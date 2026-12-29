@@ -26,6 +26,8 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -46,6 +48,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
+import cool.klass.model.converter.compiler.state.value.AntlrEnumerationLiteralReference;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
@@ -412,23 +415,39 @@ public class CriteriaPhase
 		if (this.getOwner() instanceof AntlrLiteralListValue || domainModel.isEnumerationLiteral(ctx))
 		{
 			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
-			this.enterExpressionValue(
-				new AntlrEnumerationLiteralValue(
-					ctx,
-					enumeration,
-					enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
-					this.getOwner()
+			var enumerationLiteralValue = new AntlrEnumerationLiteralValue(ctx, enumeration, this.getOwner());
+			enumerationLiteralValue.enterEnumerationReference(
+				new AntlrDataTypeReference(ctx.classReference(), enumerationLiteralValue)
+			);
+			for (AssociationEndReferenceContext associationEndReference : ctx.associationEndReference())
+			{
+				enumerationLiteralValue.enterAssociationEndReference(
+					new AntlrAssociationEndReference(
+						associationEndReference,
+						enumerationLiteralValue,
+						AntlrAssociationEnd.NOT_FOUND
+					)
+				);
+			}
+			DataTypePropertyReferenceContext enumerationLiteralReference = ctx.dataTypePropertyReference();
+			enumerationLiteralValue.enterEnumerationLiteralReference(
+				new AntlrEnumerationLiteralReference(
+					enumerationLiteralReference,
+					enumerationLiteralValue,
+					enumeration.getEnumerationLiteralByName(enumerationLiteralReference.identifier().getText())
 				)
 			);
+			this.enterExpressionValue(enumerationLiteralValue);
 			return;
 		}
 
-		this.memberReferencePath = new AntlrTypeMemberReferencePath(
-			ctx,
-			domainModel.getClassByName(className),
-			this.getOwner()
+		AntlrClass klass = domainModel.getClassByName(className);
+		var typeMemberReferencePath = new AntlrTypeMemberReferencePath(ctx, klass, this.getOwner());
+		typeMemberReferencePath.enterClassReference(
+			new AntlrClassReference(ctx.classReference(), typeMemberReferencePath, klass)
 		);
-		this.enterExpressionValue(this.memberReferencePath);
+		this.memberReferencePath = typeMemberReferencePath;
+		this.enterExpressionValue(typeMemberReferencePath);
 	}
 
 	@Override
