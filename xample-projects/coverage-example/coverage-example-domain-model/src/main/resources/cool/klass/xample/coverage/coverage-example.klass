@@ -3546,7 +3546,6 @@ class NotNullFilteredTarget
     optionalRank: Integer?;
 }
 
-// TODO: The filter is generated as an equality, so the source only has the targets whose rank is 1.
 association OperatorFilteredSourceHasNotEqualFilteredTargets
 {
     source: OperatorFilteredSource[0..1];
