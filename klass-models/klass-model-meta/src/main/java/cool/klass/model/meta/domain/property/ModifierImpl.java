@@ -58,11 +58,6 @@ public final class ModifierImpl
 	public Token getKeywordToken()
 	{
 		ParserRuleContext elementContext = this.getElementContext();
-		int childCount = elementContext.getChildCount();
-		if (childCount != 1)
-		{
-			throw new AssertionError();
-		}
 		return elementContext.getStart();
 	}
 

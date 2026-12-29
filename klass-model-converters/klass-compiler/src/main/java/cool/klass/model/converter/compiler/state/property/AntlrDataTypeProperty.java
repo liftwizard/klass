@@ -756,7 +756,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	private void reportInterfaceObjectStorage(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		// TODO: Once AntlrMemberReferencePath supports classifiers, where it currently only supports classes, create an AntlrObjectStorage for interface properties too. Then report this error from AntlrObjectStorage, and underline only the objectStorage keyword instead of the whole modifier.
+		// TODO: Once AntlrMemberReferencePath supports classifiers, where it currently only supports classes, create an AntlrObjectStorage for interface properties too. Then report this error from AntlrObjectStorage.
 		ImmutableList<AntlrModifier> modifiers = this.getModifiersByName("objectStorage");
 		if (modifiers.isEmpty() || !(this.owningClassifier instanceof AntlrInterface owningInterface))
 		{
@@ -764,7 +764,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		String message = String.format("'objectStorage' property '%s' may not be declared on an interface.", this);
-		ImmutableList<ParserRuleContext> offendingContexts = modifiers.collect(AntlrModifier::getElementContext);
+		ImmutableList<ParserRuleContext> offendingContexts = modifiers
+			.collect(AntlrModifier::getModifierKeyword)
+			.collect(AntlrModifierKeyword::getElementContext);
 		compilerAnnotationHolder.add(
 			"ERR_OBS_INT",
 			message,

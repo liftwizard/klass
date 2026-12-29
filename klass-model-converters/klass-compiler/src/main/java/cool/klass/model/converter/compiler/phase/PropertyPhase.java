@@ -34,6 +34,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSig
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.converter.compiler.state.property.AntlrOptionalMarker;
 import cool.klass.model.converter.compiler.state.property.AntlrPrimitiveProperty;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLengthPropertyValidation;
@@ -52,8 +53,10 @@ import cool.klass.model.meta.grammar.KlassParser.MaxValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinLengthValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
+import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 
 public class PropertyPhase
 	extends AbstractCompilerPhase
@@ -227,11 +230,32 @@ public class PropertyPhase
 	}
 
 	@Override
-	public void enterDataTypePropertyModifier(DataTypePropertyModifierContext ctx)
+	public void enterDataTypePropertyModifier(@Nonnull DataTypePropertyModifierContext ctx)
 	{
 		super.enterDataTypePropertyModifier(ctx);
+		this.addDataTypePropertyModifier(ctx, ctx);
+	}
+
+	@Override
+	public void enterObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
+	{
+		super.enterObjectStorageModifier(ctx);
+		this.addDataTypePropertyModifier(ctx, ctx.objectStorageKeyword());
+	}
+
+	private void addDataTypePropertyModifier(
+		@Nonnull ParserRuleContext modifierContext,
+		@Nonnull ParserRuleContext keywordContext
+	)
+	{
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var modifier = new AntlrModifier(ctx, dataTypeProperty.getNumModifiers() + 1, dataTypeProperty);
+		var keyword = new AntlrModifierKeyword(keywordContext, dataTypeProperty);
+		var modifier = new AntlrModifier(
+			modifierContext,
+			dataTypeProperty.getNumModifiers() + 1,
+			dataTypeProperty,
+			keyword
+		);
 		dataTypeProperty.enterModifier(modifier);
 	}
 
@@ -248,10 +272,12 @@ public class PropertyPhase
 			return;
 		}
 
+		var keyword = new AntlrModifierKeyword(ctx, associationEndSignature);
 		var antlrAssociationEndModifier = new AntlrModifier(
 			ctx,
 			associationEndSignature.getNumModifiers() + 1,
-			associationEndSignature
+			associationEndSignature,
+			keyword
 		);
 		associationEndSignature.enterModifier(antlrAssociationEndModifier);
 	}

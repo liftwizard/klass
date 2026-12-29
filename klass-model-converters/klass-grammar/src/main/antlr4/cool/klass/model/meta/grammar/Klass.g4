@@ -104,9 +104,9 @@ verb: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 interfaceMember: dataTypeProperty | parameterizedPropertySignature | associationEndSignature;
 classMember: dataTypeProperty | parameterizedProperty | associationEndSignature;
 dataTypeProperty: primitiveProperty | enumerationProperty;
-primitiveProperty: identifier ':' primitiveType optionalMarker? dataTypePropertyModifier* dataTypePropertyValidation* (aggregation | end=';')?
+primitiveProperty: identifier ':' primitiveType optionalMarker? (dataTypePropertyModifier | objectStorageModifier)* dataTypePropertyValidation* (aggregation | end=';')?
     {if ($aggregation.ctx == null && $end == null) notifyErrorListeners("Missing semi-colon after primitive property declaration.");};
-enumerationProperty: identifier ':' enumerationReference optionalMarker? dataTypePropertyModifier* dataTypePropertyValidation* (aggregation | end=';')?
+enumerationProperty: identifier ':' enumerationReference optionalMarker? (dataTypePropertyModifier | objectStorageModifier)* dataTypePropertyValidation* (aggregation | end=';')?
     {if ($aggregation.ctx == null && $end == null) notifyErrorListeners("Missing semi-colon after enumeration property declaration.");};
 parameterizedProperty: identifier '(' (parameterDeclaration (',' parameterDeclaration)*)? ')' ':' classReference multiplicity parameterizedPropertyModifier* orderByDeclaration? '{' criteriaExpression '}';
 parameterizedPropertySignature: identifier '(' (parameterDeclaration (',' parameterDeclaration)*)? ')' ':' classifierReference multiplicity parameterizedPropertyModifier* ';';
@@ -174,7 +174,7 @@ classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'version
       | serviceCategoryModifier
       | inOperator | stringOperator
       ) {notifyErrorListeners(_input.LT(-1), "Unrecognized Classifier modifier: " + _input.LT(-1).getText(), null);};
-dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | objectStorageModifier | 'final' | 'private'
+dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | 'final' | 'private'
     | ( Identifier
       | 'package'
       | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'

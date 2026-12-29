@@ -24,6 +24,7 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.meta.grammar.KlassParser.AbstractDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
@@ -111,7 +112,8 @@ public class ClassifierPhase
 
 		int ordinal = this.classifier.getNumClassifierModifiers();
 
-		var modifier = new AntlrModifier(ctx, ordinal + 1, this.classifier);
+		var keyword = new AntlrModifierKeyword(ctx, this.classifier);
+		var modifier = new AntlrModifier(ctx, ordinal + 1, this.classifier, keyword);
 
 		this.classifier.enterModifier(modifier);
 	}

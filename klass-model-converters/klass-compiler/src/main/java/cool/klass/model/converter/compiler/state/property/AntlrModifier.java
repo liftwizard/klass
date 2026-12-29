@@ -20,7 +20,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
@@ -29,7 +28,6 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -40,13 +38,15 @@ public class AntlrModifier
 	public static final AntlrModifier AMBIGUOUS = new AntlrModifier(
 		new ClassifierModifierContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AntlrClassifier.AMBIGUOUS
+		AntlrClassifier.AMBIGUOUS,
+		AntlrModifierKeyword.AMBIGUOUS
 	);
 
 	public static final AntlrModifier NOT_FOUND = new AntlrModifier(
 		new ClassifierModifierContext(NOT_FOUND_PARENT, -1),
 		-1,
-		AntlrClassifier.NOT_FOUND
+		AntlrClassifier.NOT_FOUND,
+		AntlrModifierKeyword.NOT_FOUND
 	);
 
 	public static final ImmutableList<String> AUDIT_PROPERTY_NAMES = Lists.immutable.with(
@@ -70,20 +70,21 @@ public class AntlrModifier
 	);
 
 	private final AntlrNamedElement surroundingElement;
+	private final AntlrModifierKeyword modifierKeyword;
+	private final String keyword;
 	private ModifierBuilder elementBuilder;
-
-	// Cached because Token.getText() copies the text out of the char stream on every call
-	@Nullable
-	private String keyword;
 
 	public AntlrModifier(
 		@Nonnull ParserRuleContext elementContext,
 		int ordinal,
-		@Nonnull AntlrNamedElement surroundingElement
+		@Nonnull AntlrNamedElement surroundingElement,
+		@Nonnull AntlrModifierKeyword modifierKeyword
 	)
 	{
 		super(elementContext, ordinal);
-		this.surroundingElement = surroundingElement;
+		this.surroundingElement = Objects.requireNonNull(surroundingElement);
+		this.modifierKeyword = Objects.requireNonNull(modifierKeyword);
+		this.keyword = modifierKeyword.getText();
 	}
 
 	@Nonnull
@@ -93,23 +94,14 @@ public class AntlrModifier
 		return Optional.of(this.surroundingElement);
 	}
 
-	public Token getKeywordToken()
+	@Nonnull
+	public AntlrModifierKeyword getModifierKeyword()
 	{
-		ParserRuleContext elementContext = this.getElementContext();
-		int childCount = elementContext.getChildCount();
-		if (childCount != 1)
-		{
-			throw new AssertionError();
-		}
-		return elementContext.getStart();
+		return this.modifierKeyword;
 	}
 
 	public String getKeyword()
 	{
-		if (this.keyword == null)
-		{
-			this.keyword = this.getKeywordToken().getText();
-		}
 		return this.keyword;
 	}
 

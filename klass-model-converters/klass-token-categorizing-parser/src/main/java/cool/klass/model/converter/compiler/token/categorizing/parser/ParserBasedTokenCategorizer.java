@@ -53,6 +53,7 @@ import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.InvalidParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
+import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDirectionContext;
@@ -252,6 +253,12 @@ public class ParserBasedTokenCategorizer
 
 	@Override
 	public void enterDataTypePropertyModifier(DataTypePropertyModifierContext ctx)
+	{
+		this.put(ctx.getStart(), TokenCategory.DATA_TYPE_PROPERTY_MODIFIER);
+	}
+
+	@Override
+	public void enterObjectStorageModifier(ObjectStorageModifierContext ctx)
 	{
 		this.put(ctx.getStart(), TokenCategory.DATA_TYPE_PROPERTY_MODIFIER);
 	}
