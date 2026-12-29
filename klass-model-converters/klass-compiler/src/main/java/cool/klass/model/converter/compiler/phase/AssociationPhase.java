@@ -23,13 +23,10 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
-import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
-import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AssociationPhase
 	extends ReferencePropertyPhase
@@ -112,21 +109,6 @@ public class AssociationPhase
 	public void enterAssociationEndModifier(@Nonnull AssociationEndModifierContext ctx)
 	{
 		super.enterAssociationEndModifier(ctx);
-		this.addAssociationEndModifier(ctx, ctx);
-	}
-
-	@Override
-	public void enterDisplayModifier(@Nonnull DisplayModifierContext ctx)
-	{
-		super.enterDisplayModifier(ctx);
-		this.addAssociationEndModifier(ctx, ctx.displayKeyword());
-	}
-
-	private void addAssociationEndModifier(
-		@Nonnull ParserRuleContext modifierContext,
-		@Nonnull ParserRuleContext keywordContext
-	)
-	{
 		// The modifiers of an association end signature in a class or interface are handled by PropertyPhase.
 		AntlrAssociationEnd associationEnd = this.compilerState.getCompilerWalk().getAssociationEnd();
 		if (associationEnd == null)
@@ -134,13 +116,7 @@ public class AssociationPhase
 			return;
 		}
 
-		var keyword = new AntlrModifierKeyword(keywordContext, associationEnd);
-		var modifier = new AntlrModifier(
-			modifierContext,
-			associationEnd.getNumModifiers() + 1,
-			associationEnd,
-			keyword
-		);
+		var modifier = new AntlrModifier(ctx, associationEnd.getNumModifiers() + 1, associationEnd);
 		associationEnd.enterModifier(modifier);
 	}
 }

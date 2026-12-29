@@ -179,14 +179,23 @@ public abstract class AntlrProperty
 				if (modifiersWithKeyword.size() > 1)
 				{
 					ImmutableList<AntlrModifier> duplicates = Lists.immutable.withAll(modifiersWithKeyword);
-					compilerAnnotationHolder.add(
-						"ERR_DUP_MOD",
-						"Duplicate modifier '%s'.".formatted(keyword),
-						duplicates.collect(AntlrModifier::getModifierKeyword),
-						AnnotationSeverity.ERROR
-					);
+					AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, keyword, duplicates);
 				}
 			});
+	}
+
+	protected static void reportDuplicateModifier(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String keyword,
+		@Nonnull ImmutableList<? extends IAntlrElement> duplicates
+	)
+	{
+		compilerAnnotationHolder.add(
+			"ERR_DUP_MOD",
+			"Duplicate modifier '%s'.".formatted(keyword),
+			duplicates,
+			AnnotationSeverity.ERROR
+		);
 	}
 
 	protected void reportDuplicateAuditModifiers(CompilerAnnotationHolder compilerAnnotationHolder)

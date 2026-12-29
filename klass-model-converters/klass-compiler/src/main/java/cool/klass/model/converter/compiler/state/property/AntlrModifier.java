@@ -38,15 +38,13 @@ public class AntlrModifier
 	public static final AntlrModifier AMBIGUOUS = new AntlrModifier(
 		new ClassifierModifierContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AntlrClassifier.AMBIGUOUS,
-		AntlrModifierKeyword.AMBIGUOUS
+		AntlrClassifier.AMBIGUOUS
 	);
 
 	public static final AntlrModifier NOT_FOUND = new AntlrModifier(
 		new ClassifierModifierContext(NOT_FOUND_PARENT, -1),
 		-1,
-		AntlrClassifier.NOT_FOUND,
-		AntlrModifierKeyword.NOT_FOUND
+		AntlrClassifier.NOT_FOUND
 	);
 
 	public static final ImmutableList<String> AUDIT_PROPERTY_NAMES = Lists.immutable.with(
@@ -70,21 +68,22 @@ public class AntlrModifier
 	);
 
 	private final AntlrNamedElement surroundingElement;
-	private final AntlrModifierKeyword modifierKeyword;
 	private final String keyword;
 	private ModifierBuilder elementBuilder;
 
 	public AntlrModifier(
 		@Nonnull ParserRuleContext elementContext,
 		int ordinal,
-		@Nonnull AntlrNamedElement surroundingElement,
-		@Nonnull AntlrModifierKeyword modifierKeyword
+		@Nonnull AntlrNamedElement surroundingElement
 	)
 	{
 		super(elementContext, ordinal);
 		this.surroundingElement = Objects.requireNonNull(surroundingElement);
-		this.modifierKeyword = Objects.requireNonNull(modifierKeyword);
-		this.keyword = modifierKeyword.getText();
+		if (elementContext.getChildCount() > 1)
+		{
+			throw new AssertionError(elementContext.getText());
+		}
+		this.keyword = elementContext.getText();
 	}
 
 	@Nonnull
@@ -92,12 +91,6 @@ public class AntlrModifier
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.surroundingElement);
-	}
-
-	@Nonnull
-	public AntlrModifierKeyword getModifierKeyword()
-	{
-		return this.modifierKeyword;
 	}
 
 	public String getKeyword()

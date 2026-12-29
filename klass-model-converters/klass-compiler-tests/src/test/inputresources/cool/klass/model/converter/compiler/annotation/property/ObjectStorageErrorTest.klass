@@ -225,3 +225,22 @@ class KeyDigestNonFinalContent
     digest : String key minLength(64) maxLength(64);
     content: String objectStorage(this.digest, "sha256");
 }
+
+class AggregateContent
+{
+    id     : Long id;
+    digest : String? minLength(64) maxLength(64);
+    content: String? objectStorage(this.digest, "sha256") { max(this.parts.name) }
+}
+
+class ContentPart
+{
+    aggregateContentId: Long key private;
+    name              : String key;
+}
+
+association AggregateContentHasParts
+{
+    aggregateContent: AggregateContent[1..1];
+    parts           : ContentPart[0..*];
+}

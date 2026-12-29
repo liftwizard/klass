@@ -28,7 +28,6 @@ import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
-import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrlConstant;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -107,10 +106,7 @@ public class ParameterPhase
 
 		if (this.parameter != null)
 		{
-			var keyword = new AntlrModifierKeyword(ctx, this.parameter);
-			this.parameter.enterModifier(
-				new AntlrModifier(ctx, this.parameter.getNumModifiers(), this.parameter, keyword)
-			);
+			this.parameter.enterModifier(new AntlrModifier(ctx, this.parameter.getNumModifiers(), this.parameter));
 		}
 	}
 

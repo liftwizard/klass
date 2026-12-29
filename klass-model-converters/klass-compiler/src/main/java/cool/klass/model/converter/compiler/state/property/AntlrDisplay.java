@@ -37,7 +37,7 @@ public class AntlrDisplay
 	implements AntlrExpressionValueOwner
 {
 	@Nonnull
-	private final AntlrAssociationEnd associationEnd;
+	private final AntlrReferenceProperty<?> associationEnd;
 
 	@Nonnull
 	private final AntlrModifierKeyword keyword;
@@ -46,7 +46,7 @@ public class AntlrDisplay
 
 	public AntlrDisplay(
 		@Nonnull DisplayModifierContext elementContext,
-		@Nonnull AntlrAssociationEnd associationEnd,
+		@Nonnull AntlrReferenceProperty<?> associationEnd,
 		@Nonnull AntlrModifierKeyword keyword
 	)
 	{
@@ -67,6 +67,12 @@ public class AntlrDisplay
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.associationEnd);
+	}
+
+	@Nonnull
+	public AntlrModifierKeyword getKeyword()
+	{
+		return this.keyword;
 	}
 
 	@Override

@@ -123,14 +123,14 @@ public class AntlrAssociationEndSignature
 		}
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
+		this.reportDuplicateDisplays(compilerAnnotationHolder);
 		this.reportDisplay(compilerAnnotationHolder);
 	}
 
 	private void reportDisplay(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		// TODO: Support display on association end signatures, and decide whether the association end that implements one inherits its display property
-		ImmutableList<AntlrModifier> modifiers = this.getModifiersByName("display");
-		if (modifiers.isEmpty())
+		if (this.displays.isEmpty())
 		{
 			return;
 		}
@@ -142,7 +142,7 @@ public class AntlrAssociationEndSignature
 		compilerAnnotationHolder.add(
 			"ERR_DSP_SIG",
 			message,
-			modifiers.collect(AntlrModifier::getModifierKeyword),
+			this.displays.collect(AntlrDisplay::getKeyword),
 			Lists.immutable.with(this.getOwningClassifier(), this)
 		);
 	}
