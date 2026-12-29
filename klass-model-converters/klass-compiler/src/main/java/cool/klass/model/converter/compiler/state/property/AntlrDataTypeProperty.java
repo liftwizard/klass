@@ -560,12 +560,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.aggregation.ifPresent((aggregation) ->
 			this.reportInvalidAggregation(compilerAnnotationHolder, aggregation)
 		);
-		// A second objectStorage(...) on one property is reported as ERR_DUP_MOD
-		if (this.objectStorages.size() == 1)
-		{
-			this.objectStorages.getOnly().reportErrors(compilerAnnotationHolder);
-		}
-		this.reportInterfaceObjectStorage(compilerAnnotationHolder);
+		this.reportObjectStorages(compilerAnnotationHolder);
 	}
 
 	private void reportOptionalKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -631,6 +626,17 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				message,
 				this,
 				Lists.immutable.with(modifier.getElementContext(), aggregation.getElementContext())
+			);
+		}
+
+		for (AntlrObjectStorage objectStorage : this.objectStorages)
+		{
+			String message = String.format("Aggregate property '%s' may not have modifier 'objectStorage'.", this);
+			compilerAnnotationHolder.add(
+				"ERR_AGG_MOD",
+				message,
+				Lists.immutable.with(objectStorage.getKeyword(), aggregation),
+				Lists.immutable.with(this.owningClassifier, this)
 			);
 		}
 
@@ -754,19 +760,36 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		);
 	}
 
-	private void reportInterfaceObjectStorage(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	private void reportObjectStorages(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		// TODO: Once AntlrMemberReferencePath supports classifiers, where it currently only supports classes, create an AntlrObjectStorage for interface properties too. Then report this error from AntlrObjectStorage.
-		ImmutableList<AntlrModifier> modifiers = this.getModifiersByName("objectStorage");
-		if (modifiers.isEmpty() || !(this.owningClassifier instanceof AntlrInterface owningInterface))
+		ImmutableList<AntlrModifierKeyword> keywords = this.objectStorages
+			.collect(AntlrObjectStorage::getKeyword)
+			.toImmutable();
+		if (keywords.size() > 1)
 		{
+			AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, "objectStorage", keywords);
+		}
+
+		if (keywords.notEmpty() && this.owningClassifier instanceof AntlrInterface owningInterface)
+		{
+			this.reportInterfaceObjectStorage(compilerAnnotationHolder, owningInterface, keywords);
 			return;
 		}
 
+		if (keywords.size() == 1)
+		{
+			this.objectStorages.getOnly().reportErrors(compilerAnnotationHolder);
+		}
+	}
+
+	private void reportInterfaceObjectStorage(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrInterface owningInterface,
+		@Nonnull ImmutableList<AntlrModifierKeyword> keywords
+	)
+	{
 		String message = String.format("'objectStorage' property '%s' may not be declared on an interface.", this);
-		ImmutableList<ParserRuleContext> offendingContexts = modifiers
-			.collect(AntlrModifier::getModifierKeyword)
-			.collect(AntlrModifierKeyword::getElementContext);
+		ImmutableList<ParserRuleContext> offendingContexts = keywords.collect(AntlrElement::getElementContext);
 		compilerAnnotationHolder.add(
 			"ERR_OBS_INT",
 			message,

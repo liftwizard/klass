@@ -78,6 +78,12 @@ public class AntlrObjectStorage
 	}
 
 	@Nonnull
+	public AntlrModifierKeyword getKeyword()
+	{
+		return this.keyword;
+	}
+
+	@Nonnull
 	public AntlrThisMemberReferencePath getDigestPath()
 	{
 		return this.digestPath;

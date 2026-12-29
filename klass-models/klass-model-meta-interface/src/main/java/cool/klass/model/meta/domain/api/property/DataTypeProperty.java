@@ -56,7 +56,7 @@ public interface DataTypeProperty
 
 	default boolean isObjectStorage()
 	{
-		return this.getModifiers().anySatisfy(Modifier::isObjectStorage);
+		return this.getObjectStorageAlgorithm().isPresent();
 	}
 
 	Optional<DataTypeProperty> getObjectStorageDigestProperty();

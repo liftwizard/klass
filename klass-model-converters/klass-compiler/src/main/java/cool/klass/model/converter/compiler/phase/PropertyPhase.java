@@ -34,7 +34,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSig
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
-import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.converter.compiler.state.property.AntlrOptionalMarker;
 import cool.klass.model.converter.compiler.state.property.AntlrPrimitiveProperty;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLengthPropertyValidation;
@@ -46,7 +45,6 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext;
-import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.IntegerLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationContext;
@@ -54,10 +52,8 @@ import cool.klass.model.meta.grammar.KlassParser.MaxValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinLengthValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
-import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 
 public class PropertyPhase
 	extends AbstractCompilerPhase
@@ -234,29 +230,8 @@ public class PropertyPhase
 	public void enterDataTypePropertyModifier(@Nonnull DataTypePropertyModifierContext ctx)
 	{
 		super.enterDataTypePropertyModifier(ctx);
-		this.addDataTypePropertyModifier(ctx, ctx);
-	}
-
-	@Override
-	public void enterObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
-	{
-		super.enterObjectStorageModifier(ctx);
-		this.addDataTypePropertyModifier(ctx, ctx.objectStorageKeyword());
-	}
-
-	private void addDataTypePropertyModifier(
-		@Nonnull ParserRuleContext modifierContext,
-		@Nonnull ParserRuleContext keywordContext
-	)
-	{
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var keyword = new AntlrModifierKeyword(keywordContext, dataTypeProperty);
-		var modifier = new AntlrModifier(
-			modifierContext,
-			dataTypeProperty.getNumModifiers() + 1,
-			dataTypeProperty,
-			keyword
-		);
+		var modifier = new AntlrModifier(ctx, dataTypeProperty.getNumModifiers() + 1, dataTypeProperty);
 		dataTypeProperty.enterModifier(modifier);
 	}
 
@@ -264,21 +239,6 @@ public class PropertyPhase
 	public void enterAssociationEndModifier(@Nonnull AssociationEndModifierContext ctx)
 	{
 		super.enterAssociationEndModifier(ctx);
-		this.addAssociationEndSignatureModifier(ctx, ctx);
-	}
-
-	@Override
-	public void enterDisplayModifier(@Nonnull DisplayModifierContext ctx)
-	{
-		super.enterDisplayModifier(ctx);
-		this.addAssociationEndSignatureModifier(ctx, ctx.displayKeyword());
-	}
-
-	private void addAssociationEndSignatureModifier(
-		@Nonnull ParserRuleContext modifierContext,
-		@Nonnull ParserRuleContext keywordContext
-	)
-	{
 		AntlrAssociationEndSignature associationEndSignature = this.compilerState
 			.getCompilerWalk()
 			.getAssociationEndSignature();
@@ -287,13 +247,7 @@ public class PropertyPhase
 			return;
 		}
 
-		var keyword = new AntlrModifierKeyword(keywordContext, associationEndSignature);
-		var modifier = new AntlrModifier(
-			modifierContext,
-			associationEndSignature.getNumModifiers() + 1,
-			associationEndSignature,
-			keyword
-		);
+		var modifier = new AntlrModifier(ctx, associationEndSignature.getNumModifiers() + 1, associationEndSignature);
 		associationEndSignature.enterModifier(modifier);
 	}
 

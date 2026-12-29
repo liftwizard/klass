@@ -23,7 +23,6 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
-import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyModifierContext;
@@ -99,12 +98,10 @@ public class ParameterizedPropertyPhase
 			return;
 		}
 
-		var keyword = new AntlrModifierKeyword(ctx, this.parameterizedProperty);
 		var modifier = new AntlrModifier(
 			ctx,
 			this.parameterizedProperty.getNumModifiers() + 1,
-			this.parameterizedProperty,
-			keyword
+			this.parameterizedProperty
 		);
 		this.parameterizedProperty.enterModifier(modifier);
 	}

@@ -20,9 +20,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.CompilerState;
-import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDisplay;
 import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
+import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 
 public class DisplayPhase
@@ -39,13 +39,8 @@ public class DisplayPhase
 	{
 		super.enterDisplayModifier(ctx);
 
-		AntlrAssociationEnd associationEnd = this.compilerState.getCompilerWalk().getAssociationEnd();
-		if (associationEnd == null)
-		{
-			return;
-		}
-
-		var keyword = new AntlrModifierKeyword(ctx.displayKeyword(), associationEnd);
-		associationEnd.addDisplay(new AntlrDisplay(ctx, associationEnd, keyword));
+		AntlrReferenceProperty<?> property = this.compilerState.getCompilerWalk().getReferenceProperty();
+		var keyword = new AntlrModifierKeyword(ctx.displayKeyword(), property);
+		property.addDisplay(new AntlrDisplay(ctx, property, keyword));
 	}
 }

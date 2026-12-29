@@ -20,6 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
@@ -31,9 +32,12 @@ import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferencePropertyBuilder;
+import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.impl.list.fixed.ArrayAdapter;
 
 public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
@@ -188,6 +192,9 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	@Nonnull
 	protected Optional<AntlrOrderBy> orderBy = Optional.empty();
 
+	@Nonnull
+	protected final MutableList<AntlrDisplay> displays = Lists.mutable.empty();
+
 	protected AntlrMultiplicity multiplicity;
 
 	protected AntlrReferenceProperty(
@@ -210,6 +217,17 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	public AntlrMultiplicity getMultiplicity()
 	{
 		return this.multiplicity;
+	}
+
+	public void addDisplay(@Nonnull AntlrDisplay display)
+	{
+		this.displays.add(display);
+	}
+
+	@Nullable
+	public AntlrDisplay getDisplayByContext(@Nonnull DisplayModifierContext ctx)
+	{
+		return this.displays.detect((display) -> display.getElementContext() == ctx);
 	}
 
 	public boolean isToOne()
@@ -235,6 +253,17 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	public boolean isOwned()
 	{
 		return this.getModifiers().anySatisfy(AntlrModifier::isOwned);
+	}
+
+	protected void reportDuplicateDisplays(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.displays.size() > 1)
+		{
+			ImmutableList<AntlrModifierKeyword> keywords = this.displays
+				.collect(AntlrDisplay::getKeyword)
+				.toImmutable();
+			AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, "display", keywords);
+		}
 	}
 
 	protected void reportInvalidMultiplicity(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

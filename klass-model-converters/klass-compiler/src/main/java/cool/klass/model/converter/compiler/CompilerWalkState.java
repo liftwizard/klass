@@ -45,6 +45,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrObjectStorage;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrPrimitiveProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
@@ -107,6 +108,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrAssociation association;
+
+	@Nullable
+	private AntlrReferenceProperty<?> referenceProperty;
 
 	@Nullable
 	private AntlrAssociationEnd associationEnd;
@@ -228,6 +232,12 @@ public class CompilerWalkState
 	public AntlrAssociation getAssociation()
 	{
 		return this.association;
+	}
+
+	@Nullable
+	public AntlrReferenceProperty<?> getReferenceProperty()
+	{
+		return this.referenceProperty;
 	}
 
 	@Nullable
@@ -373,6 +383,10 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.referenceProperty != null)
+		{
+			throw new AssertionError();
+		}
 		if (this.associationEnd != null)
 		{
 			throw new AssertionError();
@@ -486,6 +500,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.association != other.association)
+		{
+			throw new AssertionError();
+		}
+		if (this.referenceProperty != other.referenceProperty)
 		{
 			throw new AssertionError();
 		}
@@ -696,6 +714,7 @@ public class CompilerWalkState
 		@Override
 		public void enterAssociationEnd(@Nonnull AssociationEndContext ctx)
 		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.referenceProperty);
 			CompilerWalkState.assertNull(CompilerWalkState.this.associationEnd);
 			CompilerWalkState.assertNull(CompilerWalkState.this.thisReference);
 			CompilerWalkState.assertNull(CompilerWalkState.this.orderByOwner);
@@ -710,6 +729,7 @@ public class CompilerWalkState
 			{
 				return;
 			}
+			CompilerWalkState.this.referenceProperty = CompilerWalkState.this.associationEnd;
 			CompilerWalkState.this.orderByOwner = CompilerWalkState.this.associationEnd;
 			CompilerWalkState.this.thisReference = CompilerWalkState.this.associationEnd.getType();
 		}
@@ -717,6 +737,7 @@ public class CompilerWalkState
 		@Override
 		public void exitAssociationEnd(@Nonnull AssociationEndContext ctx)
 		{
+			CompilerWalkState.this.referenceProperty = null;
 			CompilerWalkState.this.associationEnd = null;
 			CompilerWalkState.this.orderByOwner = null;
 			CompilerWalkState.this.thisReference = null;
@@ -744,6 +765,7 @@ public class CompilerWalkState
 		@Override
 		public void enterAssociationEndSignature(@Nonnull AssociationEndSignatureContext ctx)
 		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.referenceProperty);
 			CompilerWalkState.assertNull(CompilerWalkState.this.associationEndSignature);
 			CompilerWalkState.assertNull(CompilerWalkState.this.orderByOwner);
 
@@ -758,12 +780,14 @@ public class CompilerWalkState
 			{
 				return;
 			}
+			CompilerWalkState.this.referenceProperty = CompilerWalkState.this.associationEndSignature;
 			CompilerWalkState.this.orderByOwner = CompilerWalkState.this.associationEndSignature;
 		}
 
 		@Override
 		public void exitAssociationEndSignature(@Nonnull AssociationEndSignatureContext ctx)
 		{
+			CompilerWalkState.this.referenceProperty = null;
 			CompilerWalkState.this.associationEndSignature = null;
 			CompilerWalkState.this.orderByOwner = null;
 		}
@@ -984,6 +1008,7 @@ public class CompilerWalkState
 		@Override
 		public void enterParameterizedProperty(@Nonnull ParameterizedPropertyContext ctx)
 		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.referenceProperty);
 			CompilerWalkState.assertNull(CompilerWalkState.this.parameterizedProperty);
 			CompilerWalkState.assertNull(CompilerWalkState.this.orderByOwner);
 			CompilerWalkState.assertNull(CompilerWalkState.this.parameterOwner);
@@ -995,6 +1020,7 @@ public class CompilerWalkState
 			}
 			CompilerWalkState.this.parameterizedProperty =
 				CompilerWalkState.this.klass.getParameterizedPropertyByContext(ctx);
+			CompilerWalkState.this.referenceProperty = CompilerWalkState.this.parameterizedProperty;
 			CompilerWalkState.this.orderByOwner = CompilerWalkState.this.parameterizedProperty;
 			CompilerWalkState.this.parameterOwner = CompilerWalkState.this.parameterizedProperty;
 			CompilerWalkState.this.criteriaOwner = CompilerWalkState.this.parameterizedProperty;
@@ -1003,6 +1029,7 @@ public class CompilerWalkState
 		@Override
 		public void exitParameterizedProperty(@Nonnull ParameterizedPropertyContext ctx)
 		{
+			CompilerWalkState.this.referenceProperty = null;
 			CompilerWalkState.this.parameterizedProperty = null;
 			CompilerWalkState.this.orderByOwner = null;
 			CompilerWalkState.this.parameterOwner = null;

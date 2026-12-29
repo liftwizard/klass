@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
@@ -337,7 +338,11 @@ public class CriteriaPhase
 	public void enterObjectStorageModifier(@Nonnull ObjectStorageModifierContext ctx)
 	{
 		super.enterObjectStorageModifier(ctx);
-		this.expressionValueOwners.push(this.compilerState.getCompilerWalk().getObjectStorage());
+		// TODO: Once AntlrMemberReferencePath supports classifiers, where it currently only supports classes, resolve the digest path of an interface property too.
+		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
+		this.expressionValueOwners.push(
+			compilerWalk.getThisReference() instanceof AntlrClass ? compilerWalk.getObjectStorage() : null
+		);
 	}
 
 	@Override
@@ -365,7 +370,7 @@ public class CriteriaPhase
 	public void enterDisplayModifier(@Nonnull DisplayModifierContext ctx)
 	{
 		super.enterDisplayModifier(ctx);
-		// TODO: Once AntlrMemberReferencePath supports classifiers, where it currently only supports classes, create an AntlrDisplay for association end signatures too. Until then a signature has none, and its path is skipped.
+		// TODO: Once AntlrMemberReferencePath supports classifiers, where it currently only supports classes, resolve the display path of an association end signature too.
 		this.expressionValueOwners.push(this.compilerState.getCompilerWalk().getDisplay());
 	}
 
