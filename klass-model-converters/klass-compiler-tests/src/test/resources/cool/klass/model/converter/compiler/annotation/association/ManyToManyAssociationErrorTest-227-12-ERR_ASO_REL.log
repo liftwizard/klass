@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
+[31mError: Association 'PersonClub' has no relationship[m
+
+At (ManyToManyAssociationErrorTest.klass:227:13)
+
+[39m  1║ [35mpackage [39mdummy
+[39m227║ [35massociation [39mPersonClub
+[39m   ║ [31m            ^^^^^^^^^^
+[39m228║ [36m{
+[39m231║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:227:13[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m227[m
+[36mCharacter: [m13
+═════════════════════════════════════════════════════════════════════════════════════════════
