@@ -12,3 +12,9 @@ class DummyClass
     string: String minimumLength(1) minLength(1) maximumLength(10) maxLength(10);
     enumeration: DummyEnumeration minimumLength(1) minLength(1) maximumLength(10) maxLength(10);
 }
+
+class DuplicateValidationAroundModifier
+{
+    id: Long id;
+    enumeration: DummyEnumeration maxLength(10) final maxLength(20);
+}

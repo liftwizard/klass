@@ -4,7 +4,7 @@ package cool.klass.model.converter.compiler.annotation.property
 
 class KeyDigest
 {
-    digest : String key minLength(64) maxLength(64);
+    digest : String minLength(64) key maxLength(64);
     content: String objectStorage(this.digest, "sha256") final;
 }
 
@@ -20,7 +20,7 @@ class OptionalDigestOptionalContent
 {
     id     : Long id;
     digest : String? minLength(64) maxLength(64);
-    content: String? objectStorage(this.digest, "sha256");
+    content: String? maxLength(1000) objectStorage(this.digest, "sha256") final;
 }
 
 class AbstractDigested

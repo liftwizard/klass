@@ -104,9 +104,9 @@ verb: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 interfaceMember: dataTypeProperty | parameterizedPropertySignature | associationEndSignature;
 classMember: dataTypeProperty | parameterizedProperty | associationEndSignature;
 dataTypeProperty: primitiveProperty | enumerationProperty;
-primitiveProperty: identifier ':' primitiveType optionalMarker? (dataTypePropertyModifier | objectStorageModifier)* dataTypePropertyValidation* (aggregation | end=';')?
+primitiveProperty: identifier ':' primitiveType optionalMarker? (dataTypePropertyModifier | objectStorageModifier | dataTypePropertyValidation)* (aggregation | end=';')?
     {if ($aggregation.ctx == null && $end == null) notifyErrorListeners("Missing semi-colon after primitive property declaration.");};
-enumerationProperty: identifier ':' enumerationReference optionalMarker? (dataTypePropertyModifier | objectStorageModifier)* dataTypePropertyValidation* (aggregation | end=';')?
+enumerationProperty: identifier ':' enumerationReference optionalMarker? (dataTypePropertyModifier | objectStorageModifier | dataTypePropertyValidation)* (aggregation | end=';')?
     {if ($aggregation.ctx == null && $end == null) notifyErrorListeners("Missing semi-colon after enumeration property declaration.");};
 parameterizedProperty: identifier '(' (parameterDeclaration (',' parameterDeclaration)*)? ')' ':' classReference multiplicity parameterizedPropertyModifier* orderByDeclaration? '{' criteriaExpression '}';
 parameterizedPropertySignature: identifier '(' (parameterDeclaration (',' parameterDeclaration)*)? ')' ':' classifierReference multiplicity parameterizedPropertyModifier* ';';
