@@ -32,6 +32,7 @@ import cool.klass.model.meta.domain.property.AssociationEndSignatureImpl.Associa
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrAssociationEndSignature
@@ -122,6 +123,28 @@ public class AntlrAssociationEndSignature
 		}
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
+		this.reportDisplay(compilerAnnotationHolder);
+	}
+
+	private void reportDisplay(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// TODO: Support display on association end signatures, and decide whether the association end that implements one inherits its display property
+		ImmutableList<AntlrModifier> modifiers = this.getModifiersByName("display");
+		if (modifiers.isEmpty())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Association end signature '%s' has a display property. Display properties on association end signatures are not supported yet.",
+			this
+		);
+		compilerAnnotationHolder.add(
+			"ERR_DSP_SIG",
+			message,
+			modifiers.collect(AntlrModifier::getModifierKeyword),
+			Lists.immutable.with(this.getOwningClassifier(), this)
+		);
 	}
 
 	@Nonnull

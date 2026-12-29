@@ -32,6 +32,8 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
 import cool.klass.model.meta.domain.api.source.property.AssociationEndWithSourceCode;
+import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
+import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 
@@ -44,6 +46,9 @@ public final class AssociationEndImpl
 	private final AssociationImpl owningAssociation;
 
 	private final boolean holdsForeignKey;
+
+	@Nonnull
+	private Optional<ThisMemberReferencePath> display = Optional.empty();
 
 	private AssociationEndImpl(
 		@Nonnull AssociationEndContext elementContext,
@@ -90,6 +95,18 @@ public final class AssociationEndImpl
 		return this.holdsForeignKey;
 	}
 
+	@Nonnull
+	@Override
+	public Optional<ThisMemberReferencePath> getDisplay()
+	{
+		return this.display;
+	}
+
+	private void setDisplay(@Nonnull Optional<ThisMemberReferencePath> display)
+	{
+		this.display = Objects.requireNonNull(display);
+	}
+
 	@Override
 	public String toString()
 	{
@@ -109,6 +126,9 @@ public final class AssociationEndImpl
 		private final AssociationBuilder owningAssociation;
 
 		private final boolean holdsForeignKey;
+
+		@Nonnull
+		private Optional<ThisMemberReferencePathBuilder> display = Optional.empty();
 
 		public AssociationEndBuilder(
 			@Nonnull AssociationEndContext elementContext,
@@ -135,6 +155,18 @@ public final class AssociationEndImpl
 			);
 			this.owningAssociation = Objects.requireNonNull(owningAssociation);
 			this.holdsForeignKey = holdsForeignKey;
+		}
+
+		public void setDisplay(@Nonnull Optional<ThisMemberReferencePathBuilder> display)
+		{
+			this.display = Objects.requireNonNull(display);
+		}
+
+		@Override
+		public void build2()
+		{
+			super.build2();
+			this.element.setDisplay(this.display.map(ThisMemberReferencePathBuilder::build));
 		}
 
 		@Override

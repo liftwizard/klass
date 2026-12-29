@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state.value;
 
-import java.util.List;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
@@ -29,7 +28,6 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.value.TypeMemberReferencePathImpl.TypeMemberReferencePathBuilder;
-import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
@@ -99,12 +97,7 @@ public class AntlrTypeMemberReferencePath
 			return;
 		}
 
-		List<AssociationEndReferenceContext> associationEndReferenceContexts =
-			this.getElementContext().associationEndReference();
-		AntlrClass currentClass = this.reportErrorsAssociationEnds(
-			compilerAnnotationHolder,
-			associationEndReferenceContexts
-		);
+		AntlrClass currentClass = this.reportErrorsAssociationEnds(compilerAnnotationHolder, Lists.immutable.empty());
 		if (currentClass == null)
 		{
 			return;

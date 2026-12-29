@@ -39,6 +39,7 @@ import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrDisplay;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrObjectStorage;
@@ -56,6 +57,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
+import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
@@ -111,6 +113,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrAssociationEndSignature associationEndSignature;
+
+	@Nullable
+	private AntlrDisplay display;
 
 	@Nullable
 	private AntlrProjection projection;
@@ -235,6 +240,12 @@ public class CompilerWalkState
 	public AntlrAssociationEndSignature getAssociationEndSignature()
 	{
 		return this.associationEndSignature;
+	}
+
+	@Nullable
+	public AntlrDisplay getDisplay()
+	{
+		return this.display;
 	}
 
 	@Nullable
@@ -366,6 +377,10 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.display != null)
+		{
+			throw new AssertionError();
+		}
 		if (this.projection != null)
 		{
 			throw new AssertionError();
@@ -479,6 +494,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.associationEndSignature != other.associationEndSignature)
+		{
+			throw new AssertionError();
+		}
+		if (this.display != other.display)
 		{
 			throw new AssertionError();
 		}
@@ -701,6 +720,25 @@ public class CompilerWalkState
 			CompilerWalkState.this.associationEnd = null;
 			CompilerWalkState.this.orderByOwner = null;
 			CompilerWalkState.this.thisReference = null;
+		}
+
+		@Override
+		public void enterDisplayModifier(@Nonnull DisplayModifierContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.display);
+
+			if (CompilerWalkState.this.associationEnd == null)
+			{
+				return;
+			}
+
+			CompilerWalkState.this.display = CompilerWalkState.this.associationEnd.getDisplayByContext(ctx);
+		}
+
+		@Override
+		public void exitDisplayModifier(@Nonnull DisplayModifierContext ctx)
+		{
+			CompilerWalkState.this.display = null;
 		}
 
 		@Override

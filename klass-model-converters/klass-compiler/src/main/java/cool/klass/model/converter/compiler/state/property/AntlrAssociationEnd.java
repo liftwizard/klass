@@ -22,6 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
@@ -34,7 +35,9 @@ import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyRefe
 import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
+import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
+import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
@@ -112,6 +115,8 @@ public class AntlrAssociationEnd
 	private AntlrClass owningClass;
 	private AntlrAssociationEnd opposite;
 
+	private final MutableList<AntlrDisplay> displays = Lists.mutable.empty();
+
 	private AssociationEndBuilder associationEnd;
 
 	private final MutableOrderedMap<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>> foreignKeys =
@@ -183,6 +188,9 @@ public class AntlrAssociationEnd
 	{
 		Optional<OrderByBuilder> orderBy = this.orderBy.map(AntlrOrderBy::build);
 		this.associationEnd.setOrderBy(orderBy);
+
+		Optional<ThisMemberReferencePathBuilder> display = this.displays.getFirstOptional().map(AntlrDisplay::build);
+		this.associationEnd.setDisplay(display);
 	}
 
 	@Nonnull
@@ -198,6 +206,10 @@ public class AntlrAssociationEnd
 		super.reportErrors(compilerAnnotationHolder);
 
 		this.orderBy.ifPresent((o) -> o.reportErrors(compilerAnnotationHolder));
+		if (this.displays.size() == 1)
+		{
+			this.displays.getOnly().reportErrors(compilerAnnotationHolder);
+		}
 
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
 		this.reportNonVersionEnd(compilerAnnotationHolder);
@@ -597,6 +609,17 @@ public class AntlrAssociationEnd
 			throw new IllegalStateException();
 		}
 		this.owningClass = Objects.requireNonNull(owningClass);
+	}
+
+	public void addDisplay(@Nonnull AntlrDisplay display)
+	{
+		this.displays.add(display);
+	}
+
+	@Nullable
+	public AntlrDisplay getDisplayByContext(@Nonnull DisplayModifierContext ctx)
+	{
+		return this.displays.detect((display) -> display.getElementContext() == ctx);
 	}
 
 	public boolean isVersioned()

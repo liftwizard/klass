@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state.value;
 
-import java.util.List;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
@@ -28,8 +27,6 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
-import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -81,12 +78,15 @@ public class AntlrThisMemberReferencePath
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		List<AssociationEndReferenceContext> associationEndReferenceContexts =
-			this.getElementContext().associationEndReference();
-		AntlrClass currentClass = this.reportErrorsAssociationEnds(
-			compilerAnnotationHolder,
-			associationEndReferenceContexts
-		);
+		this.reportErrors(compilerAnnotationHolder, Lists.immutable.empty());
+	}
+
+	public void reportErrors(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull ImmutableList<IAntlrElement> klassReferences
+	)
+	{
+		AntlrClass currentClass = this.reportErrorsAssociationEnds(compilerAnnotationHolder, klassReferences);
 		if (currentClass == null || currentClass.isAmbiguous())
 		{
 			// Covered by ERR_DUP_TOP
@@ -95,8 +95,12 @@ public class AntlrThisMemberReferencePath
 
 		if (this.getDataTypeProperty().isNotFound())
 		{
-			IdentifierContext identifier = this.getElementContext().dataTypePropertyReference().identifier();
-			currentClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_THS_MEM", this, identifier);
+			currentClass.reportMemberNotFound(
+				compilerAnnotationHolder,
+				"ERR_THS_MEM",
+				this.getDataTypePropertyReference(),
+				this.getOwnerReferences(this.getAssociationEndReferences().size(), klassReferences)
+			);
 		}
 	}
 

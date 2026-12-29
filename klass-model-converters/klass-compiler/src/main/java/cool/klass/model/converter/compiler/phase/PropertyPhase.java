@@ -46,6 +46,7 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.IntegerLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationContext;
@@ -263,7 +264,21 @@ public class PropertyPhase
 	public void enterAssociationEndModifier(@Nonnull AssociationEndModifierContext ctx)
 	{
 		super.enterAssociationEndModifier(ctx);
+		this.addAssociationEndSignatureModifier(ctx, ctx);
+	}
 
+	@Override
+	public void enterDisplayModifier(@Nonnull DisplayModifierContext ctx)
+	{
+		super.enterDisplayModifier(ctx);
+		this.addAssociationEndSignatureModifier(ctx, ctx.displayKeyword());
+	}
+
+	private void addAssociationEndSignatureModifier(
+		@Nonnull ParserRuleContext modifierContext,
+		@Nonnull ParserRuleContext keywordContext
+	)
+	{
 		AntlrAssociationEndSignature associationEndSignature = this.compilerState
 			.getCompilerWalk()
 			.getAssociationEndSignature();
@@ -272,14 +287,14 @@ public class PropertyPhase
 			return;
 		}
 
-		var keyword = new AntlrModifierKeyword(ctx, associationEndSignature);
-		var antlrAssociationEndModifier = new AntlrModifier(
-			ctx,
+		var keyword = new AntlrModifierKeyword(keywordContext, associationEndSignature);
+		var modifier = new AntlrModifier(
+			modifierContext,
 			associationEndSignature.getNumModifiers() + 1,
 			associationEndSignature,
 			keyword
 		);
-		associationEndSignature.enterModifier(antlrAssociationEndModifier);
+		associationEndSignature.enterModifier(modifier);
 	}
 
 	@Override

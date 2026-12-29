@@ -66,6 +66,7 @@ MODIFIER_PROPERTY_DERIVED         : 'derived';
 MODIFIER_PROPERTY_OBJECT_STORAGE  : 'objectStorage';
 
 MODIFIER_ASSOCIATION_END_OWNED   : 'owned';
+MODIFIER_ASSOCIATION_END_DISPLAY : 'display';
 MODIFIER_ASSOCIATION_END_FINAL   : 'final';
 
 // other modifiers (property AND parameter shared)

@@ -41,6 +41,7 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyValidationContext;
+import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
@@ -265,6 +266,12 @@ public class ParserBasedTokenCategorizer
 
 	@Override
 	public void enterAssociationEndModifier(AssociationEndModifierContext ctx)
+	{
+		this.put(ctx.getStart(), TokenCategory.ASSOCIATION_END_MODIFIER);
+	}
+
+	@Override
+	public void enterDisplayModifier(DisplayModifierContext ctx)
 	{
 		this.put(ctx.getStart(), TokenCategory.ASSOCIATION_END_MODIFIER);
 	}

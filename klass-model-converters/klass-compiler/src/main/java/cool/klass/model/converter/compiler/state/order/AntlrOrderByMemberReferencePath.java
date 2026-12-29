@@ -25,16 +25,12 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
-import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.order.OrderByMemberReferencePathImpl.OrderByMemberReferencePathBuilder;
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
-import org.eclipse.collections.api.factory.Lists;
-import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrOrderByMemberReferencePath
 	extends AntlrElement
@@ -106,42 +102,10 @@ public class AntlrOrderByMemberReferencePath
 	{
 		// TODO: ❗️ Redo context stack for error reporting
 		this.thisMemberReferencePath.reportErrors(compilerAnnotationHolder);
-		this.reportToManyAssociationEnds(compilerAnnotationHolder);
-	}
-
-	private void reportToManyAssociationEnds(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		ImmutableList<AntlrAssociationEndReference> toManyReferences = this.thisMemberReferencePath
-			.getAssociationEndReferences()
-			.select((each) -> each.getAssociationEnd().isToMany())
-			.toImmutableList();
-		if (toManyReferences.isEmpty())
-		{
-			return;
-		}
-
-		ImmutableList<AntlrAssociationEnd> toManyEnds = toManyReferences
-			.collect(AntlrAssociationEndReference::getAssociationEnd)
-			.distinct();
-		ImmutableList<String> names = toManyEnds.collect((each) -> String.format("'%s'", each));
-		String message =
-			names.size() == 1 ?
-				String.format(
-					"Association end %s is to-many, but an order-by path may only go through to-one association ends.",
-					names.getOnly()
-				) :
-				String.format(
-					"Association ends %s and %s are to-many, but an order-by path may only go through to-one association ends.",
-					names.take(names.size() - 1).makeString(),
-					names.getLast()
-				);
-		compilerAnnotationHolder.add(
+		this.thisMemberReferencePath.reportToManyAssociationEnds(
+			compilerAnnotationHolder,
 			"ERR_ORD_MNY",
-			message,
-			Lists.immutable
-				.<IAntlrElement>withAll(toManyReferences)
-				.newWithAll(toManyEnds.collect(AntlrAssociationEnd::getMultiplicity)),
-			toManyEnds.flatCollect(AntlrAssociationEnd::getQualifiedNameElements)
+			"an order-by path may only go through to-one association ends"
 		);
 	}
 
