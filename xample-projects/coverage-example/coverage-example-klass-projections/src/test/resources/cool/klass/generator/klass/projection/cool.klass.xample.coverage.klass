@@ -126,6 +126,13 @@ projection OwnedNaturalOneToOneTargetProjection on OwnedNaturalOneToOneTarget
     value: "OwnedNaturalOneToOneTarget value",
 }
 
+projection PrivateKeyOnlySourceProjection on PrivateKeyOnlySource
+{
+    key: "PrivateKeyOnlySource key",
+    target: PrivateKeyOnlyTargetProjection,
+    privateIdOnlyTargets: PrivateIdOnlyTargetProjection,
+}
+
 projection OwnedNaturalSelfOneToManyNodeProjection on OwnedNaturalSelfOneToManyNode
 {
     key: "OwnedNaturalSelfOneToManyNode key",
