@@ -1,0 +1,26 @@
+════════════════════════════════════════ [35mERR_ASS_COL[m ════════════════════════════════════════
+[31mError: Association ends 'Target.source' and 'Target.sources' collide. To-one association end 'source' reserves the name 'sources'.[m
+
+At (PluralAssociationTest.klass:115:5)
+
+[39m  1║ [35mpackage [39mdummy
+[39m107║ [35massociation [39mSourceHasTarget
+[39m108║ [36m{
+[39m109║     [39msources[36m: [39mSource[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m    ^^^^^^^
+[39m110║     [39mtarget[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m            [38;5;8m------[31m
+[39m111║ [36m}
+[39m113║ [35massociation [39mSourceHasTargets
+[39m114║ [36m{
+[39m115║     [39msource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
+[39m   ║ [31m    ^^^^^^        [38;5;8m-[31;38;5;8m-[31;38;5;8m--[31;38;5;8m-[31;38;5;8m-[31m
+[39m116║     [39mtargets[36m: [39mTarget[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m             [38;5;8m------[31m
+[39m117║ [36m}
+[m
+[36mLocation:  [mPluralAssociationTest.klass:115:5[m
+[36mFile:      [mPluralAssociationTest.klass[m
+[36mLine:      [m115[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

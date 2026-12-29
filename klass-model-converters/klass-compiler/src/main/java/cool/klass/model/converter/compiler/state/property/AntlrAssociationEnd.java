@@ -203,6 +203,7 @@ public class AntlrAssociationEnd
 		this.reportNonVersionEnd(compilerAnnotationHolder);
 		this.reportFinalWithoutForeignKeys(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
+		this.reportPluralNameCollision(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportForeignKeyMismatches(compilerAnnotationHolder);
@@ -361,6 +362,49 @@ public class AntlrAssociationEnd
 				);
 			}
 		}
+	}
+
+	private void reportPluralNameCollision(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String nameInList = this.getNameInList();
+		if (nameInList.equals(this.getName()))
+		{
+			return;
+		}
+
+		AntlrAssociationEnd collidingEnd = this.getOwningClassifier().getDeclaredAssociationEndByName(nameInList);
+		if (collidingEnd == AntlrAssociationEnd.NOT_FOUND || collidingEnd == AntlrAssociationEnd.AMBIGUOUS)
+		{
+			return;
+		}
+
+		String message =
+			"Association ends '%s' and '%s' collide. To-one association end '%s' reserves the name '%s'.".formatted(
+				this,
+				collidingEnd,
+				this.getName(),
+				nameInList
+			);
+		compilerAnnotationHolder.add(
+			"ERR_ASS_COL",
+			message,
+			Lists.immutable.with(this, collidingEnd),
+			this.getOwnerReferences().newWithAll(collidingEnd.getOwnerReferences()).newWith(this.multiplicity)
+		);
+	}
+
+	private String getNameInList()
+	{
+		String name = this.getName();
+		if (this.multiplicity.isToMany() || name.endsWith("s"))
+		{
+			return name;
+		}
+		if (name.endsWith("y"))
+		{
+			return name.substring(0, name.length() - 1) + "ies";
+		}
+		return name + "s";
 	}
 
 	private void reportDeclarationOrderTypes(CompilerAnnotationHolder compilerAnnotationHolder)
