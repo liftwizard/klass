@@ -41,7 +41,14 @@ class OperatorToRelationshipVisitor
 	@Override
 	public void visitEquality(@Nonnull EqualityOperator equalityOperator)
 	{
-		this.stringBuilder.append(" = ");
+		String operatorText = equalityOperator.getOperatorText();
+		String reladomoOperator = switch (operatorText)
+		{
+			case "==" -> " = ";
+			case "!=" -> " != ";
+			default -> throw new AssertionError(operatorText);
+		};
+		this.stringBuilder.append(reladomoOperator);
 	}
 
 	@Override
