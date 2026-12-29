@@ -55,9 +55,9 @@ associationDeclaration: 'association' identifier associationBlock;
 associationBlock: '{' associationBody '}';
 associationBody: (associationEnd associationEnd?)? relationship? ;
 associationEnd
-    : identifier ':' classReference multiplicity associationEndModifier* orderByDeclaration? ';'
-    | identifier ':' classReference multiplicity associationEndModifier* orderByDeclaration? {notifyErrorListeners("Missing semi-colon after association end declaration.");};
-associationEndSignature: identifier ':' classifierReference multiplicity associationEndModifier* ';';
+    : identifier ':' classReference multiplicity (associationEndModifier | displayModifier)* orderByDeclaration? ';'
+    | identifier ':' classReference multiplicity (associationEndModifier | displayModifier)* orderByDeclaration? {notifyErrorListeners("Missing semi-colon after association end declaration.");};
+associationEndSignature: identifier ':' classifierReference multiplicity (associationEndModifier | displayModifier)* ';';
 relationship: 'relationship' criteriaExpression;
 
 // projection
@@ -169,7 +169,7 @@ classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'version
       | aggregateFunction
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
       | 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'version' | 'derived' | 'objectStorage'
-      | 'owned' | 'final'
+      | 'owned' | 'display' | 'final'
       | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
       | serviceCategoryModifier
       | inOperator | stringOperator
@@ -185,7 +185,7 @@ dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'v
       | aggregateFunction
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
       | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
-      | 'owned'
+      | 'owned' | 'display'
       | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
       | serviceCategoryModifier
       | inOperator | stringOperator
@@ -211,6 +211,9 @@ associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'f
       | serviceCategoryModifier
       | inOperator | stringOperator
       ) {notifyErrorListeners(_input.LT(-1), "Unrecognized AssociationEnd modifier: " + _input.LT(-1).getText(), null);};
+displayModifier: displayKeyword '(' thisMemberReferencePath ')'
+    | displayKeyword ('(' ')')? {notifyErrorListeners($start, "display needs its property in parentheses, for example display(this.title).", null);};
+displayKeyword: 'display';
 parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
     | ( Identifier
       | 'package'
@@ -223,7 +226,7 @@ parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
       | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
       | 'key' | 'private' | 'userId' | 'id' | 'valid' | 'system' | 'from' | 'to' | 'createdOn' | 'version' | 'derived' | 'objectStorage'
-      | 'owned' | 'final'
+      | 'owned' | 'display' | 'final'
       | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
       | serviceCategoryModifier
       | inOperator | stringOperator
@@ -240,7 +243,7 @@ parameterModifier: 'id' | 'version' | 'userId'
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
       | 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'versioned' | 'audited' | 'transient'
       | 'key' | 'private' | 'valid' | 'system' | 'from' | 'to' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'derived' | 'objectStorage'
-      | 'owned' | 'final'
+      | 'owned' | 'display' | 'final'
       | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
       | serviceCategoryModifier
       | inOperator | stringOperator
@@ -316,7 +319,7 @@ keywordValidAsIdentifier
     // dataTypePropertyModifier
     | 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'version' | 'createdBy' | 'createdOn' | 'lastUpdatedBy' | 'userId' | 'derived' | 'objectStorage' | 'final' | 'private'
     // associationEndModifier
-    | 'owned'
+    | 'owned' | 'display'
     | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
     | 'read' | 'write' | 'create' | 'update' | 'delete'
     | 'in' | 'contains' | 'startsWith' | 'endsWith'

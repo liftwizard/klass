@@ -817,6 +817,21 @@ public abstract class AntlrClassifier
 		compilerAnnotationHolder.add(annotationCode, message, element, memberReference);
 	}
 
+	public void reportMemberNotFound(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull IAntlrElement memberReference,
+		@Nonnull ImmutableList<IAntlrElement> relatedElements
+	)
+	{
+		String message = String.format(
+			"Cannot find member '%s.%s'.",
+			this.getName(),
+			memberReference.getElementContext().getText()
+		);
+		compilerAnnotationHolder.add(annotationCode, message, Lists.immutable.with(memberReference), relatedElements);
+	}
+
 	private void reportRedundantInterface(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.interfaceReferencesByName.forEachKeyMultiValues((interfaceName, references) ->

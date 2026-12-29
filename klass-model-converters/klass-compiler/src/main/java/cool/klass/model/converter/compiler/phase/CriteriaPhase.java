@@ -70,6 +70,7 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionOrContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EqualityOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.FloatingPointLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.InOperatorContext;
@@ -358,6 +359,21 @@ public class CriteriaPhase
 	{
 		this.expressionValueOwners.pop();
 		super.exitOrderByMemberReferencePath(ctx);
+	}
+
+	@Override
+	public void enterDisplayModifier(@Nonnull DisplayModifierContext ctx)
+	{
+		super.enterDisplayModifier(ctx);
+		// TODO: Once AntlrMemberReferencePath supports classifiers, where it currently only supports classes, create an AntlrDisplay for association end signatures too. Until then a signature has none, and its path is skipped.
+		this.expressionValueOwners.push(this.compilerState.getCompilerWalk().getDisplay());
+	}
+
+	@Override
+	public void exitDisplayModifier(@Nonnull DisplayModifierContext ctx)
+	{
+		this.expressionValueOwners.pop();
+		super.exitDisplayModifier(ctx);
 	}
 
 	@Override

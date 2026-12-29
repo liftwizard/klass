@@ -56,6 +56,8 @@ import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyModifierContext
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.DigestAlgorithmContext;
+import cool.klass.model.meta.grammar.KlassParser.DisplayKeywordContext;
+import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationBodyContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
@@ -1497,6 +1499,34 @@ public class DelegatingKlassListener
 	public void exitAssociationEndModifier(AssociationEndModifierContext ctx)
 	{
 		this.getDelegate().exitAssociationEndModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterDisplayModifier(DisplayModifierContext ctx)
+	{
+		this.getDelegate().enterDisplayModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitDisplayModifier(DisplayModifierContext ctx)
+	{
+		this.getDelegate().exitDisplayModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterDisplayKeyword(DisplayKeywordContext ctx)
+	{
+		this.getDelegate().enterDisplayKeyword(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitDisplayKeyword(DisplayKeywordContext ctx)
+	{
+		this.getDelegate().exitDisplayKeyword(ctx);
 	}
 
 	@Override

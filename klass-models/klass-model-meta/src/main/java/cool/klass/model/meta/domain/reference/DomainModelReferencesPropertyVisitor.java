@@ -84,6 +84,7 @@ public class DomainModelReferencesPropertyVisitor
 		this.domainModelReferences.addClassReference(reference, klass);
 
 		associationEnd.getOrderBy().ifPresent(this::visitOrderBy);
+		associationEnd.getDisplay().ifPresent(this::visitThisMemberReferencePath);
 	}
 
 	@Override
@@ -118,8 +119,12 @@ public class DomainModelReferencesPropertyVisitor
 			orderBy.getOrderByMemberReferencePaths();
 		for (OrderByMemberReferencePath orderByMemberReferencePath : orderByMemberReferencePaths)
 		{
-			ThisMemberReferencePath thisMemberReferencePath = orderByMemberReferencePath.getThisMemberReferencePath();
-			thisMemberReferencePath.visit(new DomainModelReferencesExpressionValueVisitor(this.domainModelReferences));
+			this.visitThisMemberReferencePath(orderByMemberReferencePath.getThisMemberReferencePath());
 		}
+	}
+
+	private void visitThisMemberReferencePath(ThisMemberReferencePath thisMemberReferencePath)
+	{
+		thisMemberReferencePath.visit(new DomainModelReferencesExpressionValueVisitor(this.domainModelReferences));
 	}
 }

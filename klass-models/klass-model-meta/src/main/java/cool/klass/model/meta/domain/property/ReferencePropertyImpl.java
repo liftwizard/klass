@@ -21,6 +21,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
@@ -144,7 +145,8 @@ public abstract class ReferencePropertyImpl<T extends ClassifierWithSourceCode>
 			this.element.setModifiers(modifiers);
 		}
 
-		public final void build2()
+		@OverridingMethodsMustInvokeSuper
+		public void build2()
 		{
 			Optional<OrderBy> orderBy = this.orderBy.map(OrderByBuilder::build);
 			this.element.setOrderBy(orderBy);

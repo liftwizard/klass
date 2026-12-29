@@ -1,0 +1,109 @@
+package cool.klass.model.converter.compiler.annotation.association
+
+class Category
+{
+    id  : Long id;
+    name: String;
+}
+
+class Parent
+{
+    id         : Long id;
+    categoryId : Long private;
+    title      : String;
+    secretTitle: String private;
+}
+
+class Child
+{
+    id                    : Long id;
+    validParentId         : Long private final;
+    missingDisplayParentId: Long private;
+    privateDisplayParentId: Long private;
+    distantDisplayParentId: Long private;
+    doubleDisplayParentId : Long private;
+    display               : String;
+}
+
+association CategoryHasParents
+{
+    category: Category[1..1] display(this.name);
+    parents : Parent[0..*] display(this.title) orderBy: this.id ascending;
+}
+
+association ValidParentHasChildren
+{
+    validParent        : Parent[1..1] display(this.title) final;
+    validParentChildren: Child[0..*] display(this.display);
+
+    relationship this.id == Child.validParentId
+}
+
+association MissingDisplayParentHasChildren
+{
+    missingDisplayParent        : Parent[1..1] display(this.missing);
+    missingDisplayParentChildren: Child[0..*];
+
+    relationship this.id == Child.missingDisplayParentId
+}
+
+association PrivateDisplayParentHasChildren
+{
+    privateDisplayParent        : Parent[1..1] display(this.secretTitle);
+    privateDisplayParentChildren: Child[0..*];
+
+    relationship this.id == Child.privateDisplayParentId
+}
+
+association DistantDisplayParentHasChildren
+{
+    distantDisplayParent        : Parent[1..1] display(this.category.name);
+    distantDisplayParentChildren: Child[0..*];
+
+    relationship this.id == Child.distantDisplayParentId
+}
+
+association DoubleDisplayParentHasChildren
+{
+    doubleDisplayParent        : Parent[1..1] display(this.title) display(this.missing);
+    doubleDisplayParentChildren: Child[0..*];
+
+    relationship this.id == Child.doubleDisplayParentId
+}
+
+interface DisplaySignature
+{
+    signatureParent: Parent[1..1] display(this.title);
+}
+
+class Grandchild
+{
+    id                 : Long id;
+    twoHopChildId      : Long private;
+    missingHopParentId : Long private;
+    toManyHopCategoryId: Long private;
+}
+
+association TwoHopChildHasGrandchildren
+{
+    twoHopChild             : Child[1..1] display(this.validParent.category.name);
+    twoHopChildGrandchildren: Grandchild[0..*];
+
+    relationship this.id == Grandchild.twoHopChildId
+}
+
+association MissingHopParentHasGrandchildren
+{
+    missingHopParent             : Parent[1..1] display(this.missingEnd.name);
+    missingHopParentGrandchildren: Grandchild[0..*];
+
+    relationship this.id == Grandchild.missingHopParentId
+}
+
+association ToManyHopCategoryHasGrandchildren
+{
+    toManyHopCategory             : Category[1..1] display(this.parents.title);
+    toManyHopCategoryGrandchildren: Grandchild[0..*];
+
+    relationship this.id == Grandchild.toManyHopCategoryId
+}

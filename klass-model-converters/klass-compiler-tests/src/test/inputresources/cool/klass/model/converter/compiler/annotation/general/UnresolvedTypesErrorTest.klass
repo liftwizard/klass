@@ -27,7 +27,7 @@ association AssociationWithUnresolved1
 association AssociationWithUnresolved2
 {
     classWithUnresolved: ClassWithUnresolved[0..1];
-    associationEndToUnresolvedClass: UnresolvedClass[0..*];
+    associationEndToUnresolvedClass: UnresolvedClass[0..*] display(this.irrelevantProperty);
 
     relationship this.unresolvedEnumerationProperty == UnresolvedClass.unresolvedEnumerationProperty
 }

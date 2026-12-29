@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state.value;
 
-import java.util.List;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
@@ -29,8 +28,6 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.value.AbstractMemberReferencePath.AbstractMemberReferencePathBuilder;
-import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -144,7 +141,7 @@ public abstract class AntlrMemberReferencePath
 	@Nullable
 	protected AntlrClass reportErrorsAssociationEnds(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull List<AssociationEndReferenceContext> associationEndReferenceContexts
+		@Nonnull ImmutableList<IAntlrElement> klassReferences
 	)
 	{
 		AntlrClass currentClass = this.klass;
@@ -153,12 +150,69 @@ public abstract class AntlrMemberReferencePath
 			AntlrAssociationEnd associationEnd = this.associationEndReferences.get(i).getAssociationEnd();
 			if (associationEnd.isNotFound())
 			{
-				IdentifierContext identifier = associationEndReferenceContexts.get(i).identifier();
-				currentClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_MEM_EXP", this, identifier);
+				currentClass.reportMemberNotFound(
+					compilerAnnotationHolder,
+					"ERR_MEM_EXP",
+					this.associationEndReferences.get(i),
+					this.getOwnerReferences(i, klassReferences)
+				);
 				return null;
 			}
 			currentClass = associationEnd.getType();
 		}
 		return currentClass;
+	}
+
+	@Nonnull
+	protected ImmutableList<IAntlrElement> getOwnerReferences(
+		int numAssociationEnds,
+		@Nonnull ImmutableList<IAntlrElement> klassReferences
+	)
+	{
+		return numAssociationEnds == 0 ?
+			klassReferences :
+			Lists.immutable.with(
+				this.associationEndReferences
+					.get(numAssociationEnds - 1)
+					.getAssociationEnd()
+					.getTypeReference()
+			);
+	}
+
+	public void reportToManyAssociationEnds(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String expectation
+	)
+	{
+		ImmutableList<AntlrAssociationEndReference> toManyReferences = this.associationEndReferences
+			.select((each) -> each.getAssociationEnd().isToMany())
+			.toImmutableList();
+		if (toManyReferences.isEmpty())
+		{
+			return;
+		}
+
+		ImmutableList<AntlrAssociationEnd> toManyEnds = toManyReferences
+			.collect(AntlrAssociationEndReference::getAssociationEnd)
+			.distinct();
+		ImmutableList<String> names = toManyEnds.collect((each) -> String.format("'%s'", each));
+		String message =
+			names.size() == 1 ?
+				String.format("Association end %s is to-many, but %s.", names.getOnly(), expectation) :
+				String.format(
+					"Association ends %s and %s are to-many, but %s.",
+					names.take(names.size() - 1).makeString(),
+					names.getLast(),
+					expectation
+				);
+		compilerAnnotationHolder.add(
+			annotationCode,
+			message,
+			Lists.immutable
+				.<IAntlrElement>withAll(toManyReferences)
+				.newWithAll(toManyEnds.collect(AntlrAssociationEnd::getMultiplicity)),
+			toManyEnds.flatCollect(AntlrAssociationEnd::getQualifiedNameElements)
+		);
 	}
 }
