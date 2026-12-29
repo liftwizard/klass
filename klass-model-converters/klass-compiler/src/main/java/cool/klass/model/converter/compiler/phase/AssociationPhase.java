@@ -23,6 +23,7 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
@@ -117,7 +118,13 @@ public class AssociationPhase
 			return;
 		}
 
-		var antlrAssociationEndModifier = new AntlrModifier(ctx, associationEnd.getNumModifiers() + 1, associationEnd);
+		var keyword = new AntlrModifierKeyword(ctx, associationEnd);
+		var antlrAssociationEndModifier = new AntlrModifier(
+			ctx,
+			associationEnd.getNumModifiers() + 1,
+			associationEnd,
+			keyword
+		);
 		associationEnd.enterModifier(antlrAssociationEndModifier);
 	}
 }

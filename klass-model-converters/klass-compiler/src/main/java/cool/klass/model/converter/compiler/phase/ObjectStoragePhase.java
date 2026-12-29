@@ -23,6 +23,7 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrDigestAlgorithm;
+import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.converter.compiler.state.property.AntlrObjectStorage;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 
@@ -46,7 +47,8 @@ public class ObjectStoragePhase
 			return;
 		}
 
+		var keyword = new AntlrModifierKeyword(ctx.objectStorageKeyword(), property);
 		var algorithm = new AntlrDigestAlgorithm(ctx.digestAlgorithm(), property);
-		property.addObjectStorage(new AntlrObjectStorage(ctx, property, algorithm));
+		property.addObjectStorage(new AntlrObjectStorage(ctx, property, keyword, algorithm));
 	}
 }

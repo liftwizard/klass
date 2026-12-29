@@ -43,7 +43,7 @@ public class AntlrObjectStorage
 	private final AntlrDataTypeProperty<?> owningProperty;
 
 	@Nonnull
-	private final AntlrObjectStorageKeyword keyword;
+	private final AntlrModifierKeyword keyword;
 
 	@Nonnull
 	private final AntlrDigestAlgorithm algorithm;
@@ -53,12 +53,13 @@ public class AntlrObjectStorage
 	public AntlrObjectStorage(
 		@Nonnull ObjectStorageModifierContext elementContext,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty,
+		@Nonnull AntlrModifierKeyword keyword,
 		@Nonnull AntlrDigestAlgorithm algorithm
 	)
 	{
 		super(elementContext);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
-		this.keyword = new AntlrObjectStorageKeyword(elementContext.objectStorageKeyword(), owningProperty);
+		this.keyword = Objects.requireNonNull(keyword);
 		this.algorithm = Objects.requireNonNull(algorithm);
 	}
 

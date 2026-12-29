@@ -182,8 +182,8 @@ public abstract class AntlrProperty
 					compilerAnnotationHolder.add(
 						"ERR_DUP_MOD",
 						"Duplicate modifier '%s'.".formatted(keyword),
-						duplicates.getFirst(),
-						duplicates.collect(AntlrElement::getElementContext)
+						duplicates.collect(AntlrModifier::getModifierKeyword),
+						AnnotationSeverity.ERROR
 					);
 				}
 			});
