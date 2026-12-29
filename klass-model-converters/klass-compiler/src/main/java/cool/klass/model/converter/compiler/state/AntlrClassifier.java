@@ -821,7 +821,7 @@ public abstract class AntlrClassifier
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull String annotationCode,
 		@Nonnull IAntlrElement memberReference,
-		@Nonnull ImmutableList<IAntlrElement> relatedElements
+		@Nonnull ImmutableList<? extends IAntlrElement> relatedElements
 	)
 	{
 		String message = String.format(

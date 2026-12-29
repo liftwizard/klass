@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -141,7 +142,7 @@ public abstract class AntlrMemberReferencePath
 	@Nullable
 	protected AntlrClass reportErrorsAssociationEnds(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull ImmutableList<IAntlrElement> klassReferences
+		@Nonnull ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> klassReferences
 	)
 	{
 		AntlrClass currentClass = this.klass;
@@ -164,9 +165,9 @@ public abstract class AntlrMemberReferencePath
 	}
 
 	@Nonnull
-	protected ImmutableList<IAntlrElement> getOwnerReferences(
+	protected ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> getOwnerReferences(
 		int numAssociationEnds,
-		@Nonnull ImmutableList<IAntlrElement> klassReferences
+		@Nonnull ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> klassReferences
 	)
 	{
 		return numAssociationEnds == 0 ?
