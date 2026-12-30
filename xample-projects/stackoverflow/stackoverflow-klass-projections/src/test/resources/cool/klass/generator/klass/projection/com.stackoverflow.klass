@@ -30,10 +30,22 @@ projection QuestionProjection on Question
     title: "Question title",
     status: "Question status",
     deleted: "Question deleted",
+    numberOfUpVotes: "Question numberOfUpVotes",
+    numberOfDownVotes: "Question numberOfDownVotes",
     answers: {
         id: "Answer id",
     },
     votes: {
+        createdBy: {
+            userId: "User userId",
+        },
+    },
+    upVotes: {
+        createdBy: {
+            userId: "User userId",
+        },
+    },
+    downVotes: {
         createdBy: {
             userId: "User userId",
         },
@@ -77,6 +89,12 @@ projection QuestionVoteProjection on QuestionVote
     createdOn: "QuestionVote createdOn",
     direction: "Vote direction",
     question: {
+        id: "Question id",
+    },
+    upVotedQuestion: {
+        id: "Question id",
+    },
+    downVotedQuestion: {
         id: "Question id",
     },
     createdBy: {

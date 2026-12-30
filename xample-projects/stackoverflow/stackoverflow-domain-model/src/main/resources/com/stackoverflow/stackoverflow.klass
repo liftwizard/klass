@@ -107,17 +107,10 @@ class Question
     {
         this.id == QuestionVote.questionId
     }
-
-    upvotes: Integer
-    {
-        count(this.votes.direction == VoteDirection.UP)
-    }
-
-    downvotes: Integer
-    {
-        count(this.votes.direction == VoteDirection.DOWN)
-    }
     */
+
+    numberOfUpVotes: Long { count(this.upVotes) }
+    numberOfDownVotes: Long { count(this.downVotes) }
 }
 
 // The _Version class is implied by the versioned annotation, and not supposed to actually be declared
@@ -184,7 +177,6 @@ interface Vote
     direction              : VoteDirection;
 }
 
-// TODO Aggregation for number of upvotes and downvotes
 class QuestionVote
     implements Vote
     systemTemporal
@@ -198,6 +190,22 @@ association QuestionHasVotes
 {
     question               : Question[1..1];
     votes                  : QuestionVote[0..*];
+}
+
+association QuestionHasUpVotes
+{
+    upVotedQuestion        : Question[0..1];
+    upVotes                : QuestionVote[0..*];
+
+    relationship this.id == QuestionVote.questionId && QuestionVote.direction == VoteDirection.UP
+}
+
+association QuestionHasDownVotes
+{
+    downVotedQuestion      : Question[0..1];
+    downVotes              : QuestionVote[0..*];
+
+    relationship this.id == QuestionVote.questionId && QuestionVote.direction == VoteDirection.DOWN
 }
 
 projection QuestionVoteWriteProjection on QuestionVote
@@ -334,6 +342,8 @@ projection QuestionReadProjection on Question
     body           : "Question body",
     status         : "Question status",
     deleted        : "Question is deleted",
+    numberOfUpVotes: "Question number of up votes",
+    numberOfDownVotes: "Question number of down votes",
     answers: AnswerProjection,
     tags: QuestionTagMappingProjection,
     version: QuestionVersionProjection,

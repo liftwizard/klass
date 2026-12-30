@@ -23,9 +23,15 @@ public class QuestionDTO
     private StatusDTO status;
     @NotNull
     private Boolean deleted;
+    @NotNull
+    private Long numberOfUpVotes;
+    @NotNull
+    private Long numberOfDownVotes;
 
     private List<AnswerDTO> answers;
     private List<QuestionVoteDTO> votes;
+    private List<QuestionVoteDTO> upVotes;
+    private List<QuestionVoteDTO> downVotes;
     private List<QuestionTagMappingDTO> tags;
     private QuestionVersionDTO version;
     private UserDTO createdBy;
@@ -111,6 +117,26 @@ public class QuestionDTO
         this.deleted = deleted;
     }
 
+    public Long getNumberOfUpVotes()
+    {
+        return this.numberOfUpVotes;
+    }
+
+    public void setNumberOfUpVotes(Long numberOfUpVotes)
+    {
+        this.numberOfUpVotes = numberOfUpVotes;
+    }
+
+    public Long getNumberOfDownVotes()
+    {
+        return this.numberOfDownVotes;
+    }
+
+    public void setNumberOfDownVotes(Long numberOfDownVotes)
+    {
+        this.numberOfDownVotes = numberOfDownVotes;
+    }
+
     public List<AnswerDTO> getAnswers()
     {
         return this.answers;
@@ -129,6 +155,26 @@ public class QuestionDTO
     public void setVotes(List<QuestionVoteDTO> votes)
     {
         this.votes = votes;
+    }
+
+    public List<QuestionVoteDTO> getUpVotes()
+    {
+        return this.upVotes;
+    }
+
+    public void setUpVotes(List<QuestionVoteDTO> upVotes)
+    {
+        this.upVotes = upVotes;
+    }
+
+    public List<QuestionVoteDTO> getDownVotes()
+    {
+        return this.downVotes;
+    }
+
+    public void setDownVotes(List<QuestionVoteDTO> downVotes)
+    {
+        this.downVotes = downVotes;
     }
 
     public List<QuestionTagMappingDTO> getTags()

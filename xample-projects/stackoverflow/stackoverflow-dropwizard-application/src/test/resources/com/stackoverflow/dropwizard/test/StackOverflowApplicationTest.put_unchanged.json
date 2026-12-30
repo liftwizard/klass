@@ -16,6 +16,8 @@
 		"body": "test body 1",
 		"status": "Open",
 		"deleted": false,
+		"numberOfUpVotes": 0,
+		"numberOfDownVotes": 0,
 		"answers": [],
 		"tags": [
 			{

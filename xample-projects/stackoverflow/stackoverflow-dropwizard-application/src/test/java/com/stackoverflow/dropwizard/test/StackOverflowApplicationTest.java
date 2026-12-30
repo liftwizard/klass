@@ -50,6 +50,7 @@ class StackOverflowApplicationTest
 		this.post_duplicate_tags();
 		this.post_generated_duplicate_tags();
 		this.get_votes_by_direction();
+		this.get_number_of_votes();
 	}
 
 	private void post_vote()
@@ -410,5 +411,30 @@ class StackOverflowApplicationTest
 			.get();
 
 		this.assertResponse(testName, Status.OK, response);
+	}
+
+	private void get_number_of_votes()
+	{
+		Client client = this.getClient("get_number_of_votes");
+
+		String json = FileSlurper.slurp(this.getClass().getSimpleName() + ".post_down_vote.json5", this.getClass());
+
+		Response postResponse = client
+			.target("http://localhost:{port}/api/vote")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.request()
+			.header("Authorization", "Impersonation test user 2")
+			.post(Entity.json(json));
+
+		this.assertResponse("post_down_vote", Status.CREATED, postResponse);
+
+		Response getResponse = client
+			.target("http://localhost:{port}/api/user/{userId}/questions")
+			.resolveTemplate("port", this.appExtension.getLocalPort())
+			.resolveTemplate("userId", "test user 1")
+			.request()
+			.get();
+
+		this.assertResponse("get_number_of_votes", Status.OK, getResponse);
 	}
 }
