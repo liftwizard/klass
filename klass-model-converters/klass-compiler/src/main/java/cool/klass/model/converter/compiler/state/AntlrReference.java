@@ -18,9 +18,18 @@ package cool.klass.model.converter.compiler.state;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+
 public interface AntlrReference<T extends IAntlrElement>
 	extends IAntlrElement
 {
 	@Nonnull
 	T getReferencedDeclaration();
+
+	default void reportNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		throw new UnsupportedOperationException(
+			this.getClass().getSimpleName() + ".reportNotFound() not implemented yet"
+		);
+	}
 }

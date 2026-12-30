@@ -499,7 +499,6 @@ public abstract class AntlrClassifier
 			);
 		}
 		this.reportIdAndKeyProperties(compilerAnnotationHolder);
-		this.reportInterfaceNotFound(compilerAnnotationHolder);
 		this.reportCircularInheritance(compilerAnnotationHolder);
 		if (!this.inheritsFromCycle)
 		{
@@ -791,21 +790,6 @@ public abstract class AntlrClassifier
 			this.getSurroundingElements().newWithAll(offendingProperties),
 			offendingProperties.collect(AntlrNamedElement::getNameContext)
 		);
-	}
-
-	private void reportInterfaceNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
-		{
-			if (interfaceReference.getReferencedDeclaration().isNotFound())
-			{
-				String message = String.format(
-					"Cannot find interface '%s'.",
-					interfaceReference.getElementContext().getText()
-				);
-				compilerAnnotationHolder.add("ERR_IMP_INT", message, interfaceReference);
-			}
-		}
 	}
 
 	public void reportMemberNotFound(

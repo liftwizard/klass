@@ -26,9 +26,17 @@ public class AntlrClassifierReference
 	public AntlrClassifierReference(
 		@Nonnull ClassifierReferenceContext classifierReferenceContext,
 		@Nonnull AntlrClassifierReferenceOwner classifierReferenceOwner,
-		@Nonnull AntlrClassifier classifier
+		@Nonnull AntlrClassifier classifier,
+		@Nonnull String notFoundAnnotationCode
 	)
 	{
-		super(classifierReferenceContext, classifierReferenceOwner, classifier);
+		super(classifierReferenceContext, classifierReferenceOwner, classifier, notFoundAnnotationCode);
+	}
+
+	@Nonnull
+	@Override
+	protected String getReferencedKind()
+	{
+		return "classifier";
 	}
 }

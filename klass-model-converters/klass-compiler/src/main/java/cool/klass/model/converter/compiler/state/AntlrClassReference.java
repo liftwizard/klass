@@ -26,10 +26,18 @@ public class AntlrClassReference
 	public AntlrClassReference(
 		@Nonnull ClassReferenceContext classReferenceContext,
 		@Nonnull AntlrClassReferenceOwner classReferenceOwner,
-		@Nonnull AntlrClass klass
+		@Nonnull AntlrClass klass,
+		@Nonnull String notFoundAnnotationCode
 	)
 	{
-		super(classReferenceContext, classReferenceOwner, klass);
+		super(classReferenceContext, classReferenceOwner, klass, notFoundAnnotationCode);
+	}
+
+	@Nonnull
+	@Override
+	protected String getReferencedKind()
+	{
+		return "class";
 	}
 
 	@Nonnull

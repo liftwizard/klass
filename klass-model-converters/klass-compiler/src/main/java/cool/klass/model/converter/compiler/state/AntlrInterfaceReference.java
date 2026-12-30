@@ -26,9 +26,17 @@ public class AntlrInterfaceReference
 	public AntlrInterfaceReference(
 		@Nonnull InterfaceReferenceContext interfaceReferenceContext,
 		@Nonnull AntlrInterfaceReferenceOwner interfaceReferenceOwner,
-		@Nonnull AntlrInterface iface
+		@Nonnull AntlrInterface iface,
+		@Nonnull String notFoundAnnotationCode
 	)
 	{
-		super(interfaceReferenceContext, interfaceReferenceOwner, iface);
+		super(interfaceReferenceContext, interfaceReferenceOwner, iface, notFoundAnnotationCode);
+	}
+
+	@Nonnull
+	@Override
+	protected String getReferencedKind()
+	{
+		return "interface";
 	}
 }

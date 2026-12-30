@@ -262,7 +262,12 @@ public class PropertyPhase
 		String classifierName = ctx.identifier().getText();
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
 		AntlrClassifier classifier = domainModel.getClassifierByName(classifierName);
-		var classifierReference = new AntlrClassifierReference(ctx, this.classifierReferenceOwner, classifier);
+		var classifierReference = new AntlrClassifierReference(
+			ctx,
+			this.classifierReferenceOwner,
+			classifier,
+			"ERR_REF_TYP"
+		);
 
 		this.classifierReferenceOwner.enterClassifierReference(classifierReference);
 	}

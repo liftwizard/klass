@@ -48,6 +48,7 @@ import cool.klass.model.converter.compiler.phase.ParameterizedPropertyPhase;
 import cool.klass.model.converter.compiler.phase.ProjectionDeclarationPhase;
 import cool.klass.model.converter.compiler.phase.ProjectionPhase;
 import cool.klass.model.converter.compiler.phase.PropertyPhase;
+import cool.klass.model.converter.compiler.phase.ReferenceErrorPhase;
 import cool.klass.model.converter.compiler.phase.RelationshipInferencePhase;
 import cool.klass.model.converter.compiler.phase.RelationshipPhase;
 import cool.klass.model.converter.compiler.phase.ServiceCriteriaInferencePhase;
@@ -104,7 +105,8 @@ public class KlassCompiler
 			KeyAssociationEndModifierInferencePhase::new,
 			VariableResolutionPhase::new,
 			OrderByDirectionPhase::new,
-			OrderByDirectionInferencePhase::new
+			OrderByDirectionInferencePhase::new,
+			ReferenceErrorPhase::new
 		);
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(KlassCompiler.class);

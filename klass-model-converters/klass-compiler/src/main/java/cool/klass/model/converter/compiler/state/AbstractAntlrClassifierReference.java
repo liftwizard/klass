@@ -21,6 +21,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public abstract class AbstractAntlrClassifierReference<
@@ -37,16 +38,24 @@ public abstract class AbstractAntlrClassifierReference<
 	@Nonnull
 	private final ClassifierType classifier;
 
+	@Nonnull
+	private final String notFoundAnnotationCode;
+
 	protected AbstractAntlrClassifierReference(
 		@Nonnull ContextType elementContext,
 		@Nonnull OwnerType owner,
-		@Nonnull ClassifierType classifier
+		@Nonnull ClassifierType classifier,
+		@Nonnull String notFoundAnnotationCode
 	)
 	{
 		super(elementContext);
 		this.owner = Objects.requireNonNull(owner);
 		this.classifier = Objects.requireNonNull(classifier);
+		this.notFoundAnnotationCode = Objects.requireNonNull(notFoundAnnotationCode);
 	}
+
+	@Nonnull
+	protected abstract String getReferencedKind();
 
 	@Nonnull
 	@Override
@@ -60,5 +69,16 @@ public abstract class AbstractAntlrClassifierReference<
 	public ClassifierType getReferencedDeclaration()
 	{
 		return this.classifier;
+	}
+
+	@Override
+	public void reportNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format(
+			"Cannot find %s '%s'.",
+			this.getReferencedKind(),
+			this.getElementContext().getText()
+		);
+		compilerAnnotationHolder.add(this.notFoundAnnotationCode, message, this);
 	}
 }
