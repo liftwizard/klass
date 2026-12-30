@@ -81,6 +81,14 @@ public interface Classifier
 
 	ImmutableList<DataTypeProperty> getKeyProperties();
 
+	default ImmutableList<AssociationEnd> getKeyReferences()
+	{
+		return this.getKeyProperties()
+			.select(DataTypeProperty::isForeignKeyToAnotherClass)
+			.flatCollect((keyProperty) -> keyProperty.getKeysMatchingThisForeignKey().keysView())
+			.distinct();
+	}
+
 	@Nonnull
 	ImmutableList<DataTypeProperty> getDataTypeProperties();
 

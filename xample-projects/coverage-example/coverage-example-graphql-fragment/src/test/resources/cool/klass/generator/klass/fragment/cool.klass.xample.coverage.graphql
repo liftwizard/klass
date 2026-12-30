@@ -477,10 +477,6 @@ fragment CompositeKeyReferenceTargetFragment on CompositeKeyReferenceTarget
 		{
 			key
 		}
-		target
-		{
-			name
-		}
 	}
 }
 
@@ -595,7 +591,7 @@ fragment UnownedNaturalOneToOneSourceFragment on UnownedNaturalOneToOneSource
 	value
 	target
 	{
-		...UnownedNaturalOneToOneTargetFragment
+		key
 	}
 }
 
@@ -641,7 +637,7 @@ fragment UnownedSyntheticOneToOneSourceFragment on UnownedSyntheticOneToOneSourc
 	value
 	target
 	{
-		...UnownedSyntheticOneToOneTargetFragment
+		id
 	}
 }
 
@@ -833,11 +829,17 @@ fragment SharedKeySourceFragment on SharedKeySource
 	value
 	detail
 	{
-		...SharedKeySourceDetailFragment
+		source
+		{
+			id
+		}
 	}
 	moreDetail
 	{
-		...SharedKeySourceMoreDetailFragment
+		source
+		{
+			id
+		}
 	}
 }
 

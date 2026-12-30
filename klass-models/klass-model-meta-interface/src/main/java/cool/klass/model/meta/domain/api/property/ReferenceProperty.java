@@ -98,6 +98,11 @@ public interface ReferenceProperty
 		return false;
 	}
 
+	default ImmutableList<AssociationEnd> getKeyReferencesOfType()
+	{
+		return this.getType().getKeyReferences();
+	}
+
 	default boolean isToSelf()
 	{
 		return this.getOwningClassifier().equals(this.getType());
