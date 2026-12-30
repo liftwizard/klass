@@ -849,17 +849,11 @@ fragment SharedKeySourceFragment on SharedKeySource
 	value
 	detail
 	{
-		source
-		{
-			id
-		}
+		...SharedKeySourceDetailFragment
 	}
 	moreDetail
 	{
-		source
-		{
-			id
-		}
+		...SharedKeySourceMoreDetailFragment
 	}
 }
 

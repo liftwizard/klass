@@ -6,7 +6,7 @@ At (InvalidNamesErrorTest.klass:43:5)
 [39m 1║ [35mpackage [39mBADPACKAGE
 [39m40║ [35massociation [39mbadAssociation
 [39m41║ [36m{
-[39m43║     [39mBadAssociationEndTarget[36m: [39mbadClass[36m[[34m0[36m..[34m1[36m][36m;
+[39m43║     [39mBadAssociationEndTarget[36m: [39mbadClass[36m[[34m0[36m..[34m1[36m] [32mowned[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^
 [39m46║ [36m}
 [m

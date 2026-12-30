@@ -303,7 +303,7 @@ class PersistentWriterValidatorTest
 		this.validate(createSharedKeySourceDetail, "validate_source_with_detail", 1);
 
 		ValidationCase updateSharedKeySource = this.updateCase("Update_SharedKeySource", "SharedKeySource", "id");
-		this.validate(updateSharedKeySource, "validate_both_details", 0);
+		this.validate(updateSharedKeySource, "validate_both_details", 2);
 
 		ValidationCase updateCompositeKeyReferenceSource = this.updateCase(
 			"Update_CompositeKeyReferenceSource",

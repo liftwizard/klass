@@ -1,4 +1,1 @@
-[
-	"Warning at SharedKeySource.detail. Did not expect value for property 'SharedKeySource.detail: SharedKeySourceDetail[0..1]' because it's outside the owned projection and it has no keys other than foreign keys.",
-	"Warning at SharedKeySource.moreDetail. Did not expect value for property 'SharedKeySource.moreDetail: SharedKeySourceMoreDetail[0..1]' because it's outside the owned projection and it has no keys other than foreign keys."
-]
+[]

@@ -216,7 +216,48 @@ public class AntlrAssociationEnd
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportForeignKeyMismatches(compilerAnnotationHolder);
 		this.reportForeignKeysPartlyInKey(compilerAnnotationHolder);
+		this.reportUnownedSharedKey(compilerAnnotationHolder);
 		this.reportFinalImpliedByForeignKeys(compilerAnnotationHolder);
+	}
+
+	private void reportUnownedSharedKey(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (
+			!this.isToOneOptional() ||
+			!this.opposite.isToOneRequired() ||
+			this.isOwned() ||
+			this.opposite.isOwned() ||
+			!this.opposite.isFinalImpliedByForeignKeys() ||
+			!this.getType().getAllKeyProperties().allSatisfy(this.opposite.foreignKeys::containsKey)
+		)
+		{
+			return;
+		}
+
+		ImmutableList<AntlrDataTypeProperty<?>> oppositeForeignKeys = this.opposite.foreignKeys
+			.keysView()
+			.toImmutableList();
+		ImmutableList<AntlrDataTypeProperty<?>> matchedKeys = this.opposite.foreignKeys.valuesView().toImmutableList();
+		String message = String.format(
+			"Association end '%s' must be owned, because '%s' cannot exist without its '%s'. Its whole key %s is a foreign key to %s.",
+			this,
+			this.getType().getName(),
+			this.opposite.getType().getName(),
+			oppositeForeignKeys,
+			matchedKeys
+		);
+		ImmutableList<AntlrDataTypeProperty<?>> sharedKeys = matchedKeys.newWithAll(oppositeForeignKeys);
+		compilerAnnotationHolder.add(
+			"ERR_OWN_KEY",
+			message,
+			Lists.immutable.with(this),
+			Lists.immutable
+				.<IAntlrElement>with(this.opposite.classReference, this.getType())
+				.newWithAll(sharedKeys)
+				.newWithAll(sharedKeys.flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey))
+				.newWithAll(oppositeForeignKeys.flatCollect(this.opposite::getForeignKeyReferences))
+				.newWithAll(oppositeForeignKeys.flatCollect(this.opposite::getKeyReferences))
+		);
 	}
 
 	private void reportFinalImpliedByForeignKeys(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
