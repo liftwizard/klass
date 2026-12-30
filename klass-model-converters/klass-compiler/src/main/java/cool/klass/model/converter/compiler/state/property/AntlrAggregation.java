@@ -56,13 +56,7 @@ public class AntlrAggregation
 	private final AntlrAssociationEndReference associationEndReference;
 
 	@Nonnull
-	private final AntlrAssociationEnd associationEnd;
-
-	@Nonnull
 	private final Optional<AntlrDataTypePropertyReference> aggregatedPropertyReference;
-
-	@Nonnull
-	private final Optional<AntlrDataTypeProperty<?>> aggregatedProperty;
 
 	public AntlrAggregation(
 		@Nonnull AggregationContext elementContext,
@@ -77,11 +71,7 @@ public class AntlrAggregation
 		this.function = Objects.requireNonNull(function);
 		this.functionKeyword = new AntlrAggregateFunction(elementContext.aggregateFunction(), this);
 		this.associationEndReference = Objects.requireNonNull(associationEndReference);
-		this.associationEnd = associationEndReference.getReferencedDeclaration();
 		this.aggregatedPropertyReference = Objects.requireNonNull(aggregatedPropertyReference);
-		this.aggregatedProperty = aggregatedPropertyReference.map(
-			AntlrDataTypePropertyReference::getReferencedDeclaration
-		);
 	}
 
 	@Nonnull
@@ -102,17 +92,17 @@ public class AntlrAggregation
 	{
 		this.reportInvalidAggregateOptionality(compilerAnnotationHolder, this.function);
 
-		if (this.associationEnd == AntlrAssociationEnd.AMBIGUOUS)
+		if (this.associationEndReference.getReferencedDeclaration() == AntlrAssociationEnd.AMBIGUOUS)
 		{
 			// Covered by ERR_DUP_PRP
 			return;
 		}
-		if (this.associationEnd == AntlrAssociationEnd.NOT_FOUND)
+		if (this.associationEndReference.getReferencedDeclaration() == AntlrAssociationEnd.NOT_FOUND)
 		{
 			this.reportAssociationEndNotFound(compilerAnnotationHolder);
 			return;
 		}
-		if (!this.associationEnd.isToMany())
+		if (!this.associationEndReference.getReferencedDeclaration().isToMany())
 		{
 			this.reportToOneAssociationEnd(compilerAnnotationHolder);
 			return;
@@ -153,23 +143,29 @@ public class AntlrAggregation
 			"Aggregation '%s' requires a to-many association end, but '%s.%s' is to-one, with multiplicity [%s].",
 			this.function.getPrettyName(),
 			this.owningProperty.getOwningClassifier().getName(),
-			this.associationEnd.getName(),
-			this.associationEnd.getMultiplicity().getMultiplicity().getPrettyName()
+			this.associationEndReference.getReferencedDeclaration().getName(),
+			this.associationEndReference.getReferencedDeclaration().getMultiplicity().getMultiplicity().getPrettyName()
 		);
 		compilerAnnotationHolder.add(
 			"ERR_AGG_MUL",
 			message,
 			this.associationEndReference,
-			Lists.immutable.with(this.functionKeyword, this.associationEnd.getMultiplicity()),
-			this.associationEnd.getQualifiedNameElements().newWith(this.associationEndReference),
+			Lists.immutable.with(
+				this.functionKeyword,
+				this.associationEndReference.getReferencedDeclaration().getMultiplicity()
+			),
+			this.associationEndReference
+				.getReferencedDeclaration()
+				.getQualifiedNameElements()
+				.newWith(this.associationEndReference),
 			AnnotationSeverity.ERROR
 		);
 	}
 
 	private void reportUnsupportedJoin(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AntlrAssociation association = this.associationEnd.getOwningAssociation();
-		if (!this.associationEnd.getOpposite().hasForeignKeys())
+		AntlrAssociation association = this.associationEndReference.getReferencedDeclaration().getOwningAssociation();
+		if (!this.associationEndReference.getReferencedDeclaration().getOpposite().hasForeignKeys())
 		{
 			this.reportUnsupportedJoin(
 				compilerAnnotationHolder,
@@ -190,7 +186,7 @@ public class AntlrAggregation
 		String message = String.format(
 			"Aggregations on reference properties require simple joins, but association end '%s.%s' %s.",
 			this.owningProperty.getOwningClassifier().getName(),
-			this.associationEnd.getName(),
+			this.associationEndReference.getReferencedDeclaration().getName(),
 			reason
 		);
 		ImmutableList<IAntlrElement> declarations = unsupportedCriteria.flatCollect(
@@ -205,8 +201,8 @@ public class AntlrAggregation
 				.<IAntlrElement>with(this.associationEndReference)
 				.newWithAll(
 					unsupportedCriteria.isEmpty() ?
-						this.associationEnd.getQualifiedNameElements() :
-						Lists.immutable.with(this.associationEnd)
+						this.associationEndReference.getReferencedDeclaration().getQualifiedNameElements() :
+						Lists.immutable.with(this.associationEndReference.getReferencedDeclaration())
 				)
 				.newWithAll(declarations)
 				.newWithAll(
@@ -225,7 +221,7 @@ public class AntlrAggregation
 	)
 	{
 		String functionName = this.function.getPrettyName();
-		String associationEndName = this.associationEnd.getName();
+		String associationEndName = this.associationEndReference.getReferencedDeclaration().getName();
 		String message = String.format(
 			"Aggregation '%s' takes a reference property, like '%s.%s', not a data type property of it. Remove '.%s', as in '%s(this.%s)'.",
 			functionName,
@@ -248,7 +244,7 @@ public class AntlrAggregation
 	private void reportMissingAggregatedProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		String functionName = this.function.getPrettyName();
-		String associationEndName = this.associationEnd.getName();
+		String associationEndName = this.associationEndReference.getReferencedDeclaration().getName();
 		String message = String.format(
 			"Aggregation '%s' takes a primitive property of a reference property, like '%s.%s.<property>'. Name it, as in '%s(this.%s.<property>)'.",
 			functionName,
@@ -262,7 +258,7 @@ public class AntlrAggregation
 			message,
 			this.associationEndReference,
 			Lists.immutable.with(this.functionKeyword, this.associationEndReference),
-			this.associationEnd.getQualifiedNameElements(),
+			this.associationEndReference.getReferencedDeclaration().getQualifiedNameElements(),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -276,7 +272,7 @@ public class AntlrAggregation
 		String functionName = function.getPrettyName();
 		AntlrDataTypeProperty<?> aggregatedProperty = reference.getReferencedDeclaration();
 		String aggregatedPropertyName = reference.getElementContext().getText();
-		AntlrClass aggregatedClass = this.associationEnd.getType();
+		AntlrClass aggregatedClass = this.associationEndReference.getReferencedDeclaration().getType();
 		if (aggregatedProperty == AntlrDataTypeProperty.AMBIGUOUS)
 		{
 			// Covered by ERR_DUP_PRP
@@ -533,8 +529,9 @@ public class AntlrAggregation
 	{
 		return new AggregationBuilder(
 			this.function,
-			this.associationEnd.getElementBuilder(),
-			this.aggregatedProperty
+			this.associationEndReference.getReferencedDeclaration().getElementBuilder(),
+			this.aggregatedPropertyReference
+				.map(AntlrDataTypePropertyReference::getReferencedDeclaration)
 				.map(AntlrPrimitiveProperty.class::cast)
 				.map(AntlrPrimitiveProperty::getElementBuilder)
 		);
