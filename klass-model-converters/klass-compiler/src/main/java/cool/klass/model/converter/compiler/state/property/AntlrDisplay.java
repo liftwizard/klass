@@ -22,27 +22,21 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
-import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
-import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
+import cool.klass.model.converter.compiler.state.value.AbstractAntlrThisMemberReferencePathOwner;
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrDisplay
-	extends AntlrElement
-	implements AntlrExpressionValueOwner
+	extends AbstractAntlrThisMemberReferencePathOwner
 {
 	@Nonnull
 	private final AntlrReferenceProperty<?> associationEnd;
 
 	@Nonnull
 	private final AntlrModifierKeyword keyword;
-
-	private AntlrThisMemberReferencePath thisMemberReferencePath;
 
 	public AntlrDisplay(
 		@Nonnull DisplayModifierContext elementContext,
@@ -73,16 +67,6 @@ public class AntlrDisplay
 	public AntlrModifierKeyword getKeyword()
 	{
 		return this.keyword;
-	}
-
-	@Override
-	public void enterExpressionValue(@Nonnull AntlrExpressionValue expressionValue)
-	{
-		if (this.thisMemberReferencePath != null)
-		{
-			throw new IllegalStateException();
-		}
-		this.thisMemberReferencePath = (AntlrThisMemberReferencePath) Objects.requireNonNull(expressionValue);
 	}
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
