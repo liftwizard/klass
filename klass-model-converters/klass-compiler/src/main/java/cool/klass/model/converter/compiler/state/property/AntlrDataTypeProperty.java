@@ -521,7 +521,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		Optional<AntlrObjectStorage> objectStorage = this.objectStorages.getFirstOptional();
 		this.getElementBuilder().setObjectStorageDigestPropertyBuilder(
 			objectStorage
-				.map(AntlrObjectStorage::getDigestPath)
+				.map(AntlrObjectStorage::getThisMemberReferencePath)
 				.map(AntlrThisMemberReferencePath::getDataTypeProperty)
 				.<DataTypePropertyBuilder<?, ?, ?>>map(AntlrDataTypeProperty::getElementBuilder)
 		);

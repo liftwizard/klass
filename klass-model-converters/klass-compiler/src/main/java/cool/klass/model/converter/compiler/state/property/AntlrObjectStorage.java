@@ -26,9 +26,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.validation.AbstractAntlrNumericPropertyValidation;
-import cool.klass.model.converter.compiler.state.value.AntlrExpressionValue;
-import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueOwner;
-import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
+import cool.klass.model.converter.compiler.state.value.AbstractAntlrThisMemberReferencePathOwner;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -36,8 +34,7 @@ import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 
 public class AntlrObjectStorage
-	extends AntlrElement
-	implements AntlrExpressionValueOwner
+	extends AbstractAntlrThisMemberReferencePathOwner
 {
 	@Nonnull
 	private final AntlrDataTypeProperty<?> owningProperty;
@@ -47,8 +44,6 @@ public class AntlrObjectStorage
 
 	@Nonnull
 	private final AntlrDigestAlgorithm algorithm;
-
-	private AntlrThisMemberReferencePath digestPath;
 
 	public AntlrObjectStorage(
 		@Nonnull ObjectStorageModifierContext elementContext,
@@ -84,22 +79,6 @@ public class AntlrObjectStorage
 	}
 
 	@Nonnull
-	public AntlrThisMemberReferencePath getDigestPath()
-	{
-		return this.digestPath;
-	}
-
-	@Override
-	public void enterExpressionValue(@Nonnull AntlrExpressionValue expressionValue)
-	{
-		if (this.digestPath != null)
-		{
-			throw new IllegalStateException();
-		}
-		this.digestPath = (AntlrThisMemberReferencePath) Objects.requireNonNull(expressionValue);
-	}
-
-	@Nonnull
 	public AntlrDigestAlgorithm getAlgorithm()
 	{
 		return this.algorithm;
@@ -107,17 +86,17 @@ public class AntlrObjectStorage
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.digestPath.getAssociationEnds().notEmpty())
+		if (this.thisMemberReferencePath.getAssociationEnds().notEmpty())
 		{
 			this.reportAssociationEndHop(compilerAnnotationHolder);
 			return;
 		}
 
-		this.digestPath.reportErrors(compilerAnnotationHolder);
+		this.thisMemberReferencePath.reportErrors(compilerAnnotationHolder);
 		this.algorithm.reportErrors(compilerAnnotationHolder);
 		this.reportNonStringContent(compilerAnnotationHolder);
 
-		AntlrDataTypeProperty<?> digest = this.digestPath.getDataTypeProperty();
+		AntlrDataTypeProperty<?> digest = this.thisMemberReferencePath.getDataTypeProperty();
 		if (digest.isNotFound())
 		{
 			return;
@@ -146,8 +125,8 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_HOP",
 			message,
-			this.digestPath.getAssociationEndReferences(),
-			this.digestPath.getAssociationEnds().reject(AntlrAssociationEnd::isNotFound)
+			this.thisMemberReferencePath.getAssociationEndReferences(),
+			this.thisMemberReferencePath.getAssociationEnds().reject(AntlrAssociationEnd::isNotFound)
 		);
 	}
 
@@ -184,7 +163,7 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_SLF",
 			message,
-			Lists.immutable.with(this.digestPath.getDataTypePropertyReference()),
+			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference()),
 			Lists.immutable.with(this.owningProperty)
 		);
 	}
@@ -207,11 +186,11 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_OBS",
 			message,
-			this.digestPath.getDataTypePropertyReference(),
+			this.thisMemberReferencePath.getDataTypePropertyReference(),
 			Lists.immutable
 				.with(this.keyword)
 				.newWithAll(digest.getObjectStorages().collect((objectStorage) -> objectStorage.keyword)),
-			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest),
+			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -236,9 +215,9 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_DTY",
 			message,
-			this.digestPath.getDataTypePropertyReference(),
+			this.thisMemberReferencePath.getDataTypePropertyReference(),
 			Lists.immutable.with(this.keyword, digest.getDataTypeReference()),
-			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest),
+			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -272,9 +251,9 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_MOD",
 			message,
-			this.digestPath.getDataTypePropertyReference(),
+			this.thisMemberReferencePath.getDataTypePropertyReference(),
 			Lists.mutable.<IAntlrElement>with(this.keyword).withAll(computedElements),
-			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest),
+			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -310,7 +289,7 @@ public class AntlrObjectStorage
 				"neither" :
 				lengthValidations.collect((each) -> each.getElementContext().getText()).makeString(" ")
 		);
-		AntlrElement reference = this.digestPath.getDataTypePropertyReference();
+		AntlrElement reference = this.thisMemberReferencePath.getDataTypePropertyReference();
 		if (lengthValidations.isEmpty())
 		{
 			compilerAnnotationHolder.add(
@@ -355,7 +334,7 @@ public class AntlrObjectStorage
 				message,
 				Lists.immutable.with(this.owningProperty.getOptionalMarker()),
 				Lists.mutable
-					.<IAntlrElement>with(this.digestPath.getDataTypePropertyReference(), digest)
+					.<IAntlrElement>with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest)
 					.withAll(digest.getModifiersByName("key"))
 			);
 			return;
@@ -373,7 +352,7 @@ public class AntlrObjectStorage
 				AntlrObjectStorage.getOptionalityElement(this.owningProperty),
 				AntlrObjectStorage.getOptionalityElement(digest)
 			),
-			Lists.immutable.with(this.digestPath.getDataTypePropertyReference(), digest)
+			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest)
 		);
 	}
 
@@ -403,7 +382,7 @@ public class AntlrObjectStorage
 			message,
 			Lists.immutable.with(this.owningProperty),
 			Lists.mutable
-				.<IAntlrElement>with(this.digestPath.getDataTypePropertyReference(), digest)
+				.<IAntlrElement>with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest)
 				.withAll(digest.getModifiersByName("key"))
 		);
 	}

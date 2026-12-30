@@ -504,7 +504,7 @@ public class AntlrClass
 		this.getAllDataTypeProperties()
 			.collect(AntlrDataTypeProperty::getObjectStorages)
 			.select((objectStorages) -> objectStorages.size() == 1)
-			.collect((objectStorages) -> objectStorages.getOnly().getDigestPath())
+			.collect((objectStorages) -> objectStorages.getOnly().getThisMemberReferencePath())
 			.reject((digestPath) -> digestPath.getAssociationEnds().notEmpty())
 			.reject((digestPath) -> digestPath.getDataTypeProperty().isNotFound())
 			.groupBy(AntlrThisMemberReferencePath::getDataTypeProperty)
