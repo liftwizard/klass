@@ -22,12 +22,14 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 
 public class AntlrDataTypePropertyReference
 	extends AntlrElement
+	implements AntlrReference<AntlrDataTypeProperty<?>>
 {
 	@Nonnull
 	private final IAntlrElement surroundingElement;
@@ -47,6 +49,7 @@ public class AntlrDataTypePropertyReference
 	}
 
 	@Nonnull
+	@Override
 	public AntlrDataTypeProperty<?> getReferencedDeclaration()
 	{
 		return this.dataTypeProperty;

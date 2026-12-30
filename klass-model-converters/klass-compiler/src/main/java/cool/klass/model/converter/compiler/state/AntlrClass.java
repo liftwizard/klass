@@ -321,6 +321,16 @@ public class AntlrClass
         */
 	}
 
+	public AntlrParameterizedProperty getParameterizedPropertyByName(@Nonnull String name)
+	{
+		AntlrParameterizedProperty declaredProperty = this.declaredParameterizedPropertiesByName.get(name);
+		return declaredProperty == null ?
+			this.getSuperClass()
+				.map((superClass) -> superClass.getParameterizedPropertyByName(name))
+				.orElse(AntlrParameterizedProperty.NOT_FOUND) :
+			declaredProperty;
+	}
+
 	public AntlrParameterizedProperty getParameterizedPropertyByContext(ParameterizedPropertyContext ctx)
 	{
 		return this.declaredParameterizedPropertiesByContext.get(ctx);

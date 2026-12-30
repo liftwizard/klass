@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionBlock;
@@ -32,6 +33,7 @@ import cool.klass.model.converter.compiler.state.projection.AntlrProjectionProje
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
@@ -179,11 +181,10 @@ public class ProjectionPhase
 			referenceProperty.getType(),
 			projectionParent,
 			classifier,
-			referenceProperty,
-			projection
+			referenceProperty
 		);
 		projectionProjectionReference.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference)
+			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference, projection)
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionProjectionReference);
@@ -213,7 +214,10 @@ public class ProjectionPhase
 			projectionParent.getNumChildren() + 1,
 			ctx.identifier(),
 			projectionParent,
-			classifier
+			classifier,
+			classifier instanceof AntlrClass klass ?
+				klass.getParameterizedPropertyByName(ctx.identifier().getText()) :
+				AntlrParameterizedProperty.NOT_FOUND
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionParameterizedProperty);

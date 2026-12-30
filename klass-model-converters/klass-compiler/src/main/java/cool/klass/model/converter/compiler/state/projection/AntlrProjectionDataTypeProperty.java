@@ -84,6 +84,7 @@ public class AntlrProjectionDataTypeProperty
 	}
 
 	@Nonnull
+	@Override
 	public AntlrDataTypeProperty<?> getReferencedDeclaration()
 	{
 		return this.dataTypeProperty;

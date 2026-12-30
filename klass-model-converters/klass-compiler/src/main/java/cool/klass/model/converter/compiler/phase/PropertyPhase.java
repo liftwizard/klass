@@ -122,7 +122,7 @@ public class PropertyPhase
 		);
 
 		primitiveProperty.enterPrimitiveTypeReference(
-			new AntlrDataTypeReference(ctx.primitiveType(), primitiveProperty)
+			new AntlrDataTypeReference(ctx.primitiveType(), primitiveProperty, primitiveTypeState)
 		);
 		this.getClassifier().enterDataTypeProperty(primitiveProperty);
 
@@ -148,7 +148,7 @@ public class PropertyPhase
 		);
 
 		enumerationProperty.enterEnumerationReference(
-			new AntlrDataTypeReference(ctx.enumerationReference(), enumerationProperty)
+			new AntlrDataTypeReference(ctx.enumerationReference(), enumerationProperty, enumeration)
 		);
 		this.getClassifier().enterDataTypeProperty(enumerationProperty);
 

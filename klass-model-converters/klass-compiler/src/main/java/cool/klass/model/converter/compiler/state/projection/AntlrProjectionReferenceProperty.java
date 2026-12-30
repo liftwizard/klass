@@ -83,6 +83,7 @@ public class AntlrProjectionReferenceProperty
 	}
 
 	@Nonnull
+	@Override
 	public AntlrReferenceProperty<?> getReferencedDeclaration()
 	{
 		return this.referenceProperty;
