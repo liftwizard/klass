@@ -312,7 +312,7 @@ class BlueprintVoteSummary
 association BlueprintHasBlueprintVoteSummary
 {
     blueprint: Blueprint[1..1];
-    voteSummary  : BlueprintVoteSummary[0..1];
+    voteSummary  : BlueprintVoteSummary[0..1] owned;
 
     relationship this.key == BlueprintVoteSummary.key
 }
