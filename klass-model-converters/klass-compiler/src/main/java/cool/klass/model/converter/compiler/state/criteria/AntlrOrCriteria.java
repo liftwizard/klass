@@ -90,7 +90,7 @@ public class AntlrOrCriteria
 			return;
 		}
 
-		String problem =
+		var problem =
 			"filters both classes inside one '||', and every filter inside one '||' has to be on the same class";
 		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
 			relationship.reportUnsupported(
