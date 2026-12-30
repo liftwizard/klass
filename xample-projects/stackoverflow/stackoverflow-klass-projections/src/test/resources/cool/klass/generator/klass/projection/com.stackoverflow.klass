@@ -33,6 +33,11 @@ projection QuestionProjection on Question
     answers: {
         id: "Answer id",
     },
+    votes: {
+        createdBy: {
+            userId: "User userId",
+        },
+    },
     tags: QuestionTagMappingProjection,
     version: QuestionVersionProjection,
     createdBy: {

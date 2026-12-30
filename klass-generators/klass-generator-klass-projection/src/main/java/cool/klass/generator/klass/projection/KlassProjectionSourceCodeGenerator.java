@@ -150,7 +150,7 @@ public final class KlassProjectionSourceCodeGenerator
 
 	private static String getReferencePropertySourceCode(ReferenceProperty referenceProperty, boolean subClassMode)
 	{
-		if (referenceProperty.isOwned() || isOneRequiredToOneOptional(referenceProperty))
+		if (referenceProperty.isOwned())
 		{
 			String prefix = subClassMode ? referenceProperty.getOwningClassifier().getName() + "." : "";
 			return String.format(
@@ -161,36 +161,52 @@ public final class KlassProjectionSourceCodeGenerator
 			);
 		}
 
-		String prefix = subClassMode ? referenceProperty.getOwningClassifier().getName() + "." : "";
-		Classifier classifier = referenceProperty.getType();
+		return KlassProjectionSourceCodeGenerator.getKeysSourceCode(referenceProperty, subClassMode, "    ");
+	}
 
-		ImmutableList<String> keyPropertiesSourceCode = classifier
+	private static String getKeysSourceCode(
+		ReferenceProperty referenceProperty,
+		boolean subClassMode,
+		String indentation
+	)
+	{
+		String keyPropertiesSourceCode = referenceProperty
+			.getType()
 			.getKeyProperties()
 			.reject(DataTypeProperty::isPrivate)
 			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
-			.collectWith(KlassProjectionSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
+			.collect(
+				(keyProperty) ->
+					indentation +
+					KlassProjectionSourceCodeGenerator.getDataTypePropertySourceCode(keyProperty, subClassMode)
+			)
+			.makeString("");
 
-		if (keyPropertiesSourceCode.isEmpty())
+		String keysSourceCode = keyPropertiesSourceCode.isEmpty() ?
+			referenceProperty
+				.getKeyReferencesOfType()
+				.collect((associationEnd) ->
+					KlassProjectionSourceCodeGenerator.getKeysSourceCode(
+						associationEnd,
+						subClassMode,
+						indentation + "    "
+					)
+				)
+				.makeString("") :
+			keyPropertiesSourceCode;
+
+		if (keysSourceCode.isEmpty())
 		{
 			return "";
 		}
 
-		String result = "    %s%s: {%n%s    },%n".formatted(
+		String prefix = subClassMode ? referenceProperty.getOwningClassifier().getName() + "." : "";
+		return "%s%s%s: {%n%s%s},%n".formatted(
+			indentation,
 			prefix,
 			referenceProperty.getName(),
-			keyPropertiesSourceCode.makeString("    ", "    ", "")
-		);
-		return result;
-	}
-
-	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			associationEnd.getMultiplicity().isToOne() &&
-			!associationEnd.getMultiplicity().isRequired() &&
-			associationEnd.getOpposite().getMultiplicity().isToOne() &&
-			associationEnd.getOpposite().getMultiplicity().isRequired()
+			keysSourceCode,
+			indentation
 		);
 	}
 

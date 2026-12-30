@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public interface AssociationEnd
@@ -77,6 +78,20 @@ public interface AssociationEnd
 	default boolean hasForeignKey(@Nonnull DataTypeProperty dataTypeProperty)
 	{
 		return dataTypeProperty.isForeignKeyOf(this.getOpposite());
+	}
+
+	@Override
+	default ImmutableList<AssociationEnd> getKeyReferencesOfType()
+	{
+		ImmutableList<DataTypeProperty> realKeys = this.getType().getKeyProperties().reject(this::hasForeignKey);
+		if (realKeys.isEmpty())
+		{
+			return Lists.immutable.with(this.getOpposite());
+		}
+		return ReferenceProperty.super.getKeyReferencesOfType().selectWith(
+			(keyReference, keys) -> keys.anySatisfyWith(DataTypeProperty::isForeignKeyOf, keyReference),
+			realKeys
+		);
 	}
 
 	default boolean isVersioned()

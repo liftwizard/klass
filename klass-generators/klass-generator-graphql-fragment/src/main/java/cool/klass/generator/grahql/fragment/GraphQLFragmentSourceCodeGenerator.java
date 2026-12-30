@@ -165,10 +165,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 	{
 		String indentation = subClassMode ? "\t" : "";
 
-		if (
-			referenceProperty.isOwned() ||
-			GraphQLFragmentSourceCodeGenerator.isOneRequiredToOneOptional(referenceProperty)
-		)
+		if (referenceProperty.isOwned())
 		{
 			return indentation + "\t\t..." + referenceProperty.getType().getName() + "Fragment\n";
 		}
@@ -177,18 +174,18 @@ public final class GraphQLFragmentSourceCodeGenerator
 			indentation + "\t\t__typename\n" + indentation + "\t\t_klassTypeName\n" :
 			"";
 
-		return typeNameString + getKeysSourceCode(referenceProperty.getType(), indentation + "\t\t");
+		return typeNameString + getKeysSourceCode(referenceProperty, indentation + "\t\t");
 	}
 
 	/**
 	 * Returns the selection of a type's key.
 	 * A key property that is a foreign key is selected through the reference it points along, to any depth, because the foreign key itself is not in the schema.
 	 */
-	private static String getKeysSourceCode(Classifier type, String indentation)
+	private static String getKeysSourceCode(ReferenceProperty referenceProperty, String indentation)
 	{
-		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
-
-		String keyPropertiesSourceCode = keyProperties
+		String keyPropertiesSourceCode = referenceProperty
+			.getType()
+			.getKeyProperties()
 			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collect((dataTypeProperty) -> String.format("%s%s%n", indentation, dataTypeProperty.getName()))
 			.makeString("");
@@ -197,9 +194,8 @@ public final class GraphQLFragmentSourceCodeGenerator
 			return keyPropertiesSourceCode;
 		}
 
-		return keyProperties
-			.flatCollect((dataTypeProperty) -> dataTypeProperty.getKeysMatchingThisForeignKey().keysView())
-			.distinct()
+		return referenceProperty
+			.getKeyReferencesOfType()
 			.collect(
 				(associationEnd) ->
 					indentation +
@@ -207,22 +203,11 @@ public final class GraphQLFragmentSourceCodeGenerator
 					"\n" +
 					indentation +
 					"{\n" +
-					getKeysSourceCode(associationEnd.getType(), indentation + "\t") +
+					getKeysSourceCode(associationEnd, indentation + "\t") +
 					indentation +
 					"}\n"
 			)
 			.makeString("");
-	}
-
-	private static boolean isOneRequiredToOneOptional(ReferenceProperty referenceProperty)
-	{
-		return (
-			referenceProperty instanceof AssociationEnd associationEnd &&
-			associationEnd.getMultiplicity().isToOne() &&
-			!associationEnd.getMultiplicity().isRequired() &&
-			associationEnd.getOpposite().getMultiplicity().isToOne() &&
-			associationEnd.getOpposite().getMultiplicity().isRequired()
-		);
 	}
 
 	private static boolean includeInProjection(ReferenceProperty referenceProperty)

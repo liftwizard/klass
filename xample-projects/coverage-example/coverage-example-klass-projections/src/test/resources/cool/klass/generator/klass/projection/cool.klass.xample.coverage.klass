@@ -386,6 +386,11 @@ projection CompositeKeyReferenceTargetProjection on CompositeKeyReferenceTarget
     parent: {
         key: "CompositeKeyReferenceTargetParent key",
     },
+    mappings: {
+        source: {
+            key: "CompositeKeyReferenceSource key",
+        },
+    },
 }
 
 projection CompositeKeyReferenceSourceProjection on CompositeKeyReferenceSource
@@ -486,7 +491,9 @@ projection UnownedNaturalOneToOneSourceProjection on UnownedNaturalOneToOneSourc
 {
     key: "UnownedNaturalOneToOneSource key",
     value: "UnownedNaturalOneToOneSource value",
-    target: UnownedNaturalOneToOneTargetProjection,
+    target: {
+        key: "UnownedNaturalOneToOneTarget key",
+    },
 }
 
 projection UnownedNaturalOneToOneTargetProjection on UnownedNaturalOneToOneTarget
@@ -526,7 +533,9 @@ projection UnownedSyntheticOneToOneSourceProjection on UnownedSyntheticOneToOneS
 {
     id: "UnownedSyntheticOneToOneSource id",
     value: "UnownedSyntheticOneToOneSource value",
-    target: UnownedSyntheticOneToOneTargetProjection,
+    target: {
+        id: "UnownedSyntheticOneToOneTarget id",
+    },
 }
 
 projection UnownedSyntheticOneToOneTargetProjection on UnownedSyntheticOneToOneTarget
@@ -696,8 +705,16 @@ projection SharedKeySourceProjection on SharedKeySource
 {
     id: "SharedKeySource id",
     value: "SharedKeySource value",
-    detail: SharedKeySourceDetailProjection,
-    moreDetail: SharedKeySourceMoreDetailProjection,
+    detail: {
+        source: {
+            id: "SharedKeySource id",
+        },
+    },
+    moreDetail: {
+        source: {
+            id: "SharedKeySource id",
+        },
+    },
 }
 
 projection SharedKeySourceDetailProjection on SharedKeySourceDetail
