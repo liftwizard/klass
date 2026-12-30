@@ -40,6 +40,14 @@ public class LegendPureGenerator
 		this.associationJoins = domainModel.getAssociations().collect(LegendPureAssociationJoins::of);
 	}
 
+	@Nonnull
+	public ImmutableList<String> getUnsupportedAssociationMessages()
+	{
+		return this.associationJoins
+			.reject(LegendPureAssociationJoins::isSupported)
+			.collect(LegendPureAssociationJoins::getUnsupportedMessage);
+	}
+
 	public void writeLegendPureFile(@Nonnull Path outputPath)
 	{
 		this.writeFile(outputPath, this.rootPackageName, this.applicationName + ".pure", this.getSourceCode());

@@ -2,7 +2,9 @@
 
 Generates [FINOS Legend](https://legend.finos.org/) grammar from a Klass domain model.
 
-`LegendPureGenerator` takes a root package name and an application name, and writes one file, `<rootPackageName as directories>/<applicationName>.pure`.
+The Maven goal is `klass-generator-legend-pure:generate-legend-pure`, in the plugin `klass-generator-legend-pure-plugin`. It takes `rootPackageName` and `applicationName`, and writes one file, `<rootPackageName as directories>/<applicationName>.pure`, to `target/generated-resources/legend-pure`.
+
+The goal logs a warning for each association that the output leaves out, with every reason, and still writes the file.
 
 Nothing checks the output against Legend itself. The tests compare it with a recorded file.
 
