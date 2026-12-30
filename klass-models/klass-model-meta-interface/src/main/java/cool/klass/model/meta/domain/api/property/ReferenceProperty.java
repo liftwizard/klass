@@ -81,6 +81,12 @@ public interface ReferenceProperty
 		return this.getModifiers().anySatisfy(Modifier::isLastUpdatedBy);
 	}
 
+	@Override
+	default boolean isWritable()
+	{
+		return !this.isAudit();
+	}
+
 	default boolean isFinal()
 	{
 		return this.getModifiers().anySatisfy(Modifier::isFinal);

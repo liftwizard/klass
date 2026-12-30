@@ -210,6 +210,12 @@ public interface DataTypeProperty
 		return this.isDerived() || this.isAggregate();
 	}
 
+	@Override
+	default boolean isWritable()
+	{
+		return !this.isForeignKey() && !this.isAudit() && !this.isTemporal() && !this.isComputed();
+	}
+
 	@Nonnull
 	default Optional<Aggregation> getAggregation()
 	{
