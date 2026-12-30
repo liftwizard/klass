@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrClassifierReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
+import cool.klass.model.converter.compiler.state.AntlrEnumerationReference;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
@@ -145,9 +146,14 @@ public class PropertyPhase
 			isOptional
 		);
 
-		enumerationProperty.enterEnumerationReference(
-			new AntlrDataTypeReference<>(ctx.enumerationReference(), enumerationProperty, enumeration)
+		var enumerationReference = new AntlrEnumerationReference(
+			ctx.enumerationReference(),
+			enumerationProperty,
+			enumeration,
+			"ERR_ENM_PRP"
 		);
+		domainModel.enterReference(enumerationReference);
+		enumerationProperty.enterEnumerationReference(enumerationReference);
 		this.getClassifier().enterDataTypeProperty(enumerationProperty);
 
 		super.enterEnumerationProperty(ctx);

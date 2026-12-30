@@ -20,6 +20,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 
@@ -35,6 +36,13 @@ public class ReferenceErrorPhase
 	public void enterClassReference(@Nonnull ClassReferenceContext ctx)
 	{
 		super.enterClassReference(ctx);
+		this.reportNotFound(ctx);
+	}
+
+	@Override
+	public void enterEnumerationReference(@Nonnull EnumerationReferenceContext ctx)
+	{
+		super.enterEnumerationReference(ctx);
 		this.reportNotFound(ctx);
 	}
 

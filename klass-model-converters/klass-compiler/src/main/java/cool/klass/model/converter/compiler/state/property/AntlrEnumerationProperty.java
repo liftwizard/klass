@@ -28,7 +28,6 @@ import cool.klass.model.meta.domain.EnumerationImpl;
 import cool.klass.model.meta.domain.property.EnumerationPropertyImpl.EnumerationPropertyBuilder;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
-import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -155,20 +154,7 @@ public class AntlrEnumerationProperty
 	{
 		super.reportErrors(compilerAnnotationHolder);
 
-		this.reportTypeNotFound(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
-	}
-
-	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (!this.getType().isNotFound())
-		{
-			return;
-		}
-
-		EnumerationReferenceContext offendingToken = this.getElementContext().enumerationReference();
-		String message = String.format("Cannot find enumeration '%s'.", offendingToken.getText());
-		compilerAnnotationHolder.add("ERR_ENM_PRP", message, this, offendingToken);
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
