@@ -700,6 +700,17 @@ public class AntlrAssociationEnd
 		return this.foreignKeys;
 	}
 
+	@Nonnull
+	public String getKeyRelationship()
+	{
+		return this.foreignKeys
+			.keyValuesView()
+			.collect((pair) ->
+				"this.%s == %s.%s".formatted(pair.getOne().getName(), this.getType().getName(), pair.getTwo().getName())
+			)
+			.makeString(" && ");
+	}
+
 	public void addForeignKeyPropertyMatchingProperty(
 		@Nonnull AntlrDataTypeProperty<?> foreignKeyProperty,
 		@Nonnull AntlrDataTypeProperty<?> keyProperty,
