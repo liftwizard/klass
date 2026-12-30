@@ -22,6 +22,8 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public abstract class AbstractAntlrClassifierReference<
 	ContextType extends ParserRuleContext,
@@ -58,5 +60,12 @@ public abstract class AbstractAntlrClassifierReference<
 	public ClassifierType getClassifier()
 	{
 		return this.classifier;
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.with(this.classifier);
 	}
 }

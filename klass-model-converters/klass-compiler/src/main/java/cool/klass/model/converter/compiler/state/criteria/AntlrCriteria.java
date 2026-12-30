@@ -95,11 +95,5 @@ public abstract class AntlrCriteria
 		return this.filtersRows() ? Lists.immutable.with(this) : Lists.immutable.empty();
 	}
 
-	@Nonnull
-	public ImmutableList<IAntlrElement> getReferencedDeclarations()
-	{
-		return Lists.immutable.empty();
-	}
-
 	public abstract void visit(AntlrCriteriaVisitor visitor);
 }

@@ -608,7 +608,7 @@ public abstract class AntlrClassifier
 		);
 	}
 
-	private ImmutableList<AntlrProperty> getMembersNamed(String name)
+	public ImmutableList<AntlrProperty> getMembersNamed(String name)
 	{
 		return this.getHierarchy()
 			.flatCollect((each) -> each.getDeclaredPropertiesNamed(name))

@@ -183,7 +183,7 @@ public class ProjectionPhase
 			projection
 		);
 		projectionProjectionReference.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference)
+			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference, projection)
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionProjectionReference);

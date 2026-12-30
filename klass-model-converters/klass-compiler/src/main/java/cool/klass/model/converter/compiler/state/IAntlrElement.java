@@ -77,6 +77,12 @@ public interface IAntlrElement
 	}
 
 	@Nonnull
+	default ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.empty();
+	}
+
+	@Nonnull
 	default ImmutableList<IAntlrElement> getSurroundingElements()
 	{
 		MutableList<IAntlrElement> result = Lists.mutable.empty();

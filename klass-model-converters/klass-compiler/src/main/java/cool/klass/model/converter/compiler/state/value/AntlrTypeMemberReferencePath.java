@@ -23,6 +23,8 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
+import cool.klass.model.converter.compiler.state.AntlrClassReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -36,7 +38,10 @@ import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrTypeMemberReferencePath
 	extends AntlrMemberReferencePath
+	implements AntlrClassReferenceOwner
 {
+	private AntlrClassReference classReference;
+
 	private TypeMemberReferencePathBuilder elementBuilder;
 
 	public AntlrTypeMemberReferencePath(
@@ -46,6 +51,22 @@ public class AntlrTypeMemberReferencePath
 	)
 	{
 		super(elementContext, klass, expressionValueOwner);
+	}
+
+	@Override
+	public void enterClassReference(@Nonnull AntlrClassReference classReference)
+	{
+		if (this.classReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.classReference = Objects.requireNonNull(classReference);
+	}
+
+	@Nonnull
+	public AntlrClassReference getClassReference()
+	{
+		return Objects.requireNonNull(this.classReference);
 	}
 
 	@Nonnull
