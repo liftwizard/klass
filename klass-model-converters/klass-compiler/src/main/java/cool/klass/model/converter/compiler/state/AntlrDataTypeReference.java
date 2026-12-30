@@ -23,20 +23,20 @@ import javax.annotation.Nonnull;
 
 import org.antlr.v4.runtime.ParserRuleContext;
 
-public class AntlrDataTypeReference
+public class AntlrDataTypeReference<T extends AntlrType>
 	extends AntlrElement
-	implements AntlrReference<AntlrType>
+	implements AntlrReference<T>
 {
 	@Nonnull
 	private final IAntlrElement dataTypeReferenceOwner;
 
 	@Nonnull
-	private final AntlrType dataType;
+	private final T dataType;
 
 	public AntlrDataTypeReference(
 		@Nonnull ParserRuleContext dataTypeReferenceContext,
 		@Nonnull IAntlrElement dataTypeReferenceOwner,
-		@Nonnull AntlrType dataType
+		@Nonnull T dataType
 	)
 	{
 		super(dataTypeReferenceContext);
@@ -53,7 +53,7 @@ public class AntlrDataTypeReference
 
 	@Nonnull
 	@Override
-	public AntlrType getReferencedDeclaration()
+	public T getReferencedDeclaration()
 	{
 		return this.dataType;
 	}

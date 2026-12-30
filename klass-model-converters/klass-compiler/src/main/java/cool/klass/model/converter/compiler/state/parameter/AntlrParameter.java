@@ -52,10 +52,16 @@ public class AntlrParameter
 		new ParserRuleContext(AMBIGUOUS_PARENT, -1),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
-		AntlrEnumeration.AMBIGUOUS,
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
 	{
+		@Nonnull
+		@Override
+		public AntlrType getType()
+		{
+			return AntlrEnumeration.AMBIGUOUS;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -67,10 +73,16 @@ public class AntlrParameter
 		new ParserRuleContext(NOT_FOUND_PARENT, -1),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
-		AntlrEnumeration.NOT_FOUND,
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
 	{
+		@Nonnull
+		@Override
+		public AntlrType getType()
+		{
+			return AntlrEnumeration.NOT_FOUND;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -81,16 +93,13 @@ public class AntlrParameter
 	@Nonnull
 	private final AntlrParameterOwner parameterOwner;
 
-	@Nonnull
-	private final AntlrType type;
-
 	// TODO: Factor modifiers into type checking
 	private final MutableList<AntlrModifier> modifiers = Lists.mutable.empty();
 
 	@Nullable
 	private AntlrMultiplicity multiplicity;
 
-	private AntlrDataTypeReference dataTypeReference;
+	private AntlrDataTypeReference<?> dataTypeReference;
 
 	@Nullable
 	private ParameterBuilder elementBuilder;
@@ -99,12 +108,10 @@ public class AntlrParameter
 		@Nonnull ParserRuleContext elementContext,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
-		@Nonnull AntlrType type,
 		@Nonnull AntlrParameterOwner parameterOwner
 	)
 	{
 		super(elementContext, ordinal, nameContext);
-		this.type = Objects.requireNonNull(type);
 		this.parameterOwner = Objects.requireNonNull(parameterOwner);
 	}
 
@@ -156,7 +163,7 @@ public class AntlrParameter
 
 	private void reportTypeErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.type.isNotFound())
+		if (!this.getType().isNotFound())
 		{
 			return;
 		}
@@ -170,7 +177,7 @@ public class AntlrParameter
 
 	// </editor-fold>
 
-	public void enterDataTypeReference(@Nonnull AntlrDataTypeReference dataTypeReference)
+	public void enterDataTypeReference(@Nonnull AntlrDataTypeReference<?> dataTypeReference)
 	{
 		if (this.dataTypeReference != null)
 		{
@@ -180,7 +187,7 @@ public class AntlrParameter
 	}
 
 	@Nonnull
-	public AntlrDataTypeReference getDataTypeReference()
+	public AntlrDataTypeReference<?> getDataTypeReference()
 	{
 		return this.dataTypeReference;
 	}
@@ -188,7 +195,7 @@ public class AntlrParameter
 	@Nonnull
 	public AntlrType getType()
 	{
-		return this.type;
+		return this.dataTypeReference.getReferencedDeclaration();
 	}
 
 	@Nonnull
@@ -205,7 +212,7 @@ public class AntlrParameter
 			this.ordinal,
 			this.getNameContext(),
 			// TODO: Fuller interface hierarchy with AntlrType, AntlrDataType, etc.
-			(DataTypeGetter) this.type.getElementBuilder(),
+			(DataTypeGetter) this.getType().getElementBuilder(),
 			this.multiplicity.getMultiplicity()
 		);
 		return this.elementBuilder;

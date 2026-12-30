@@ -39,10 +39,7 @@ import org.eclipse.collections.api.list.ListIterable;
 public class AntlrPrimitiveProperty
 	extends AntlrDataTypeProperty<PrimitiveType>
 {
-	@Nonnull
-	private final AntlrPrimitiveType antlrPrimitiveType;
-
-	private AntlrDataTypeReference primitiveTypeReference;
+	private AntlrDataTypeReference<AntlrPrimitiveType> primitiveTypeReference;
 
 	private PrimitivePropertyBuilder elementBuilder;
 
@@ -51,19 +48,17 @@ public class AntlrPrimitiveProperty
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
-		boolean isOptional,
-		@Nonnull AntlrPrimitiveType primitiveType
+		boolean isOptional
 	)
 	{
 		super(elementContext, ordinal, nameContext, owningClassifier, isOptional);
-		this.antlrPrimitiveType = Objects.requireNonNull(primitiveType);
 	}
 
 	@Nonnull
 	@Override
 	public AntlrPrimitiveType getType()
 	{
-		return this.antlrPrimitiveType;
+		return this.primitiveTypeReference.getReferencedDeclaration();
 	}
 
 	@Override
@@ -72,7 +67,7 @@ public class AntlrPrimitiveProperty
 		return this.getElementContext().primitiveType();
 	}
 
-	public void enterPrimitiveTypeReference(@Nonnull AntlrDataTypeReference primitiveTypeReference)
+	public void enterPrimitiveTypeReference(@Nonnull AntlrDataTypeReference<AntlrPrimitiveType> primitiveTypeReference)
 	{
 		if (this.primitiveTypeReference != null)
 		{
@@ -83,7 +78,7 @@ public class AntlrPrimitiveProperty
 
 	@Nonnull
 	@Override
-	public AntlrDataTypeReference getDataTypeReference()
+	public AntlrDataTypeReference<AntlrPrimitiveType> getDataTypeReference()
 	{
 		return this.primitiveTypeReference;
 	}
@@ -103,7 +98,7 @@ public class AntlrPrimitiveProperty
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),
-			this.antlrPrimitiveType.getPrimitiveType(),
+			this.getType().getPrimitiveType(),
 			this.owningClassifier.getElementBuilder(),
 			this.isOptional
 		);
@@ -152,7 +147,7 @@ public class AntlrPrimitiveProperty
 	@Override
 	protected void reportInvalidIdProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
+		PrimitiveType primitiveType = this.getType().getPrimitiveType();
 		if (primitiveType.isId())
 		{
 			this.reportOverriddenIdProperty(compilerAnnotationHolder);
@@ -165,7 +160,7 @@ public class AntlrPrimitiveProperty
 
 	private void reportInvalidTypeIdProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
+		PrimitiveType primitiveType = this.getType().getPrimitiveType();
 
 		ListIterable<AntlrModifier> idModifiers = this.getModifiersByName("id");
 		for (AntlrModifier idModifier : idModifiers)
@@ -230,12 +225,12 @@ public class AntlrPrimitiveProperty
 	@Override
 	protected Optional<PrimitiveType> getPrimitiveType()
 	{
-		return Optional.of(this.antlrPrimitiveType.getPrimitiveType());
+		return Optional.of(this.getType().getPrimitiveType());
 	}
 
 	private void reportInvalidTemporalMultiplicity(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
+		PrimitiveType primitiveType = this.getType().getPrimitiveType();
 		if (!primitiveType.isTemporal())
 		{
 			return;
@@ -255,7 +250,7 @@ public class AntlrPrimitiveProperty
 
 	private void reportInvalidTemporalVisibility(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
+		PrimitiveType primitiveType = this.getType().getPrimitiveType();
 		if (primitiveType != PrimitiveType.TEMPORAL_RANGE)
 		{
 			return;
@@ -276,7 +271,7 @@ public class AntlrPrimitiveProperty
 
 	private void reportInvalidStringValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
+		PrimitiveType primitiveType = this.getType().getPrimitiveType();
 		if (primitiveType == PrimitiveType.STRING)
 		{
 			return;
@@ -288,7 +283,7 @@ public class AntlrPrimitiveProperty
 
 	private void reportInvalidNumericValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
+		PrimitiveType primitiveType = this.getType().getPrimitiveType();
 		if (primitiveType.isNumeric())
 		{
 			return;
@@ -300,7 +295,7 @@ public class AntlrPrimitiveProperty
 
 	private void reportBooleanPropertyWithIsPrefix(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		PrimitiveType primitiveType = this.antlrPrimitiveType.getPrimitiveType();
+		PrimitiveType primitiveType = this.getType().getPrimitiveType();
 		if (primitiveType != PrimitiveType.BOOLEAN)
 		{
 			return;
