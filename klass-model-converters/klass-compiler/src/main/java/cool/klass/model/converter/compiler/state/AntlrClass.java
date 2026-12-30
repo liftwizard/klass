@@ -695,6 +695,12 @@ public class AntlrClass
 	}
 
 	@Override
+	protected String getClassifierKind()
+	{
+		return "Class";
+	}
+
+	@Override
 	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
 		return (
