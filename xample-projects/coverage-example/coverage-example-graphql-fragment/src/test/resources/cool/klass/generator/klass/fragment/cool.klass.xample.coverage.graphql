@@ -1380,6 +1380,26 @@ fragment DisplaySourceFragment on DisplaySource
 	key
 }
 
+fragment EscapedPrettyNameSourceFragment on EscapedPrettyNameSource
+{
+	key
+	value
+	quoteAndBackslashTargets
+	{
+		key
+	}
+	allTargets
+	{
+		key
+	}
+}
+
+fragment EscapedPrettyNameTargetFragment on EscapedPrettyNameTarget
+{
+	key
+	escapedPrettyName
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

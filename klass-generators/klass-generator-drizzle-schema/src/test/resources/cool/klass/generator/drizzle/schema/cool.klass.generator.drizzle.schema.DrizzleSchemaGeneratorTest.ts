@@ -50,7 +50,7 @@ export const question = sqliteTable(
 		status: text(
 			"status",
 			{
-				enum: ["draft", "published"],
+				enum: ["draft", "published", "withdrawn \\ \u00E9"],
 			},
 		).notNull(),
 		score: integer("score").notNull(),

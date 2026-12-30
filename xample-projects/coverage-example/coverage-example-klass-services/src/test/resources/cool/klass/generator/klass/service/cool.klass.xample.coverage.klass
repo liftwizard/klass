@@ -1821,3 +1821,39 @@ service DisplaySourceResource on DisplaySource
             projection  : DisplaySourceProjection;
         }
 }
+
+service EscapedPrettyNameSourceResource on EscapedPrettyNameSource
+{
+    /escapedPrettyNameSource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : EscapedPrettyNameSourceProjection;
+        }
+    /escapedPrettyNameSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : EscapedPrettyNameSourceProjection;
+        }
+}
+
+service EscapedPrettyNameTargetResource on EscapedPrettyNameTarget
+{
+    /escapedPrettyNameTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : EscapedPrettyNameTargetProjection;
+        }
+    /escapedPrettyNameTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : EscapedPrettyNameTargetProjection;
+        }
+}
