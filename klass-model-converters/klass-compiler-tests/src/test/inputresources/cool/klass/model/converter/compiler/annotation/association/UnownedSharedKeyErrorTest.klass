@@ -1,0 +1,100 @@
+package dummy
+
+class OwnedSharedKeyOKSource
+{
+    ownedSharedKeyOKSourceId: Long key;
+}
+
+class OwnedSharedKeyOKTarget
+{
+    ownedSharedKeyOKSourceId: Long key private;
+    value: String;
+}
+
+association OwnedSharedKeyOK
+{
+    source: OwnedSharedKeyOKSource[1..1];
+    target: OwnedSharedKeyOKTarget[0..1] owned;
+
+    relationship this.ownedSharedKeyOKSourceId == OwnedSharedKeyOKTarget.ownedSharedKeyOKSourceId
+}
+
+class UnownedSeparateKeyOKSource
+{
+    unownedSeparateKeyOKSourceId: Long key;
+}
+
+class UnownedSeparateKeyOKTarget
+{
+    unownedSeparateKeyOKTargetId: Long key;
+    unownedSeparateKeyOKSourceId: Long private;
+    value: String;
+}
+
+association UnownedSeparateKeyOK
+{
+    source: UnownedSeparateKeyOKSource[1..1];
+    target: UnownedSeparateKeyOKTarget[0..1];
+
+    relationship this.unownedSeparateKeyOKSourceId == UnownedSeparateKeyOKTarget.unownedSeparateKeyOKSourceId
+}
+
+class PartOfKeyOKSource
+{
+    partOfKeySourceId: Long key;
+}
+
+class PartOfKeyOKTarget
+{
+    partOfKeySourceId: Long key private;
+    ordinal: Integer key;
+}
+
+association PartOfKeyOK
+{
+    source: PartOfKeyOKSource[1..1];
+    target: PartOfKeyOKTarget[0..1];
+
+    relationship this.partOfKeySourceId == PartOfKeyOKTarget.partOfKeySourceId
+}
+
+class SharedKeySource
+{
+    sharedKeySourceId: Long key;
+}
+
+class SharedKeyTarget
+{
+    sharedKeySourceId: Long key private;
+    value: String;
+}
+
+association SharedKey
+{
+    source: SharedKeySource[1..1];
+    target: SharedKeyTarget[0..1];
+
+    relationship this.sharedKeySourceId == SharedKeyTarget.sharedKeySourceId
+}
+
+class CompoundSharedKeySource
+{
+    firstId: Long key;
+    secondId: Long key;
+}
+
+class CompoundSharedKeyTarget
+{
+    sourceFirstId: Long key private;
+    sourceSecondId: Long key private;
+    value: String;
+}
+
+association CompoundSharedKey
+{
+    source: CompoundSharedKeySource[1..1];
+    target: CompoundSharedKeyTarget[0..1];
+
+    relationship this.firstId == CompoundSharedKeyTarget.sourceFirstId
+            && this.secondId == CompoundSharedKeyTarget.sourceSecondId
+}

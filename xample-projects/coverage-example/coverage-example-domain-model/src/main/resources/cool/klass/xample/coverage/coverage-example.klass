@@ -2324,7 +2324,7 @@ class SharedKeySourceMoreDetail
 association SharedKeySourceHasDetail
 {
     source: SharedKeySource[1..1];
-    detail: SharedKeySourceDetail[0..1];
+    detail: SharedKeySourceDetail[0..1] owned;
 
     relationship this.id == SharedKeySourceDetail.sourceId
 }
@@ -2332,7 +2332,7 @@ association SharedKeySourceHasDetail
 association SharedKeySourceHasMoreDetail
 {
     source: SharedKeySource[1..1];
-    moreDetail: SharedKeySourceMoreDetail[0..1];
+    moreDetail: SharedKeySourceMoreDetail[0..1] owned;
 
     relationship this.id == SharedKeySourceMoreDetail.sourceId
 }

@@ -724,16 +724,8 @@ projection SharedKeySourceProjection on SharedKeySource
 {
     id: "SharedKeySource id",
     value: "SharedKeySource value",
-    detail: {
-        source: {
-            id: "SharedKeySource id",
-        },
-    },
-    moreDetail: {
-        source: {
-            id: "SharedKeySource id",
-        },
-    },
+    detail: SharedKeySourceDetailProjection,
+    moreDetail: SharedKeySourceMoreDetailProjection,
 }
 
 projection SharedKeySourceDetailProjection on SharedKeySourceDetail

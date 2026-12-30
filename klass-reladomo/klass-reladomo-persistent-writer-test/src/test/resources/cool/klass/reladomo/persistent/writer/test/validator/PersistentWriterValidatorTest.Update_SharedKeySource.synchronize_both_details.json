@@ -3,10 +3,10 @@
 	"value": "changed source value",
 	"detail":
 	{
-		"detail": "detail 1"
+		"detail": "changed detail"
 	},
 	"moreDetail":
 	{
-		"moreDetail": "more detail 1"
+		"moreDetail": "changed more detail"
 	}
 }
