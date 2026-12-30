@@ -101,6 +101,7 @@ public class EdgePointAntlrCriteria
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		this.memberExpressionValue.reportRelationshipProblem(compilerAnnotationHolder, this);
 		this.memberExpressionValue.reportErrors(compilerAnnotationHolder);
 		ListIterable<AntlrType> possibleTypes = this.memberExpressionValue.getPossibleTypes();
 		if (possibleTypes.anySatisfy((each) -> each.getTypeGetter() == PrimitiveType.TEMPORAL_RANGE))
@@ -123,6 +124,12 @@ public class EdgePointAntlrCriteria
 	public void resolveTypes()
 	{
 		// Intentionally blank
+	}
+
+	@Override
+	public boolean hasRelationshipProblem()
+	{
+		return this.memberExpressionValue.hasRelationshipProblem();
 	}
 
 	@Override

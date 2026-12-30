@@ -110,7 +110,6 @@ class FilterTarget
     status: String?;
 }
 
-// TODO: Report a compiler error.
 association SourceHasMixedSideOrTargets
 {
     mixedSideOrSource: Source[0..1];
@@ -120,7 +119,6 @@ association SourceHasMixedSideOrTargets
             && (this.key == "a" || FilterTarget.status == "b")
 }
 
-// TODO: Report a compiler error.
 association SourceHasStartsWithTargets
 {
     startsWithSource: Source[0..1];
@@ -130,7 +128,6 @@ association SourceHasStartsWithTargets
             && FilterTarget.status startsWith "a"
 }
 
-// TODO: Report that null must be on the right.
 association SourceHasLeftNullTargets
 {
     leftNullSource: Source[0..1];
@@ -140,7 +137,6 @@ association SourceHasLeftNullTargets
             && null == FilterTarget.status
 }
 
-// TODO: Report a compiler error.
 association SourceHasLessThanNullTargets
 {
     lessThanNullSource: Source[0..1];
@@ -150,7 +146,6 @@ association SourceHasLessThanNullTargets
             && FilterTarget.status < null
 }
 
-// TODO: Report a compiler error.
 association SourceHasUserTargets
 {
     userSource: Source[0..1];
@@ -160,7 +155,6 @@ association SourceHasUserTargets
             && FilterTarget.status == user
 }
 
-// TODO: Report a compiler error.
 association SourceHasOtherClassJoinTargets
 {
     otherClassJoinSource: Source[0..1];

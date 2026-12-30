@@ -90,6 +90,18 @@ public abstract class AntlrExpressionValue
 		return Lists.immutable.with(this);
 	}
 
+	public boolean hasRelationshipProblem()
+	{
+		return false;
+	}
+
+	public void reportRelationshipProblem(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull IAntlrElement criteria
+	)
+	{
+	}
+
 	public boolean allowsForeignKeys()
 	{
 		return true;

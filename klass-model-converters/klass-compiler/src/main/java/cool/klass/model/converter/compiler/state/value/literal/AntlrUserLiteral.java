@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
@@ -92,6 +93,23 @@ public class AntlrUserLiteral
 	public UserLiteralBuilder getElementBuilder()
 	{
 		return Objects.requireNonNull(this.elementBuilder);
+	}
+
+	@Override
+	public boolean hasRelationshipProblem()
+	{
+		return true;
+	}
+
+	@Override
+	public void reportRelationshipProblem(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull IAntlrElement criteria
+	)
+	{
+		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
+			relationship.reportUnsupported(compilerAnnotationHolder, "ERR_REL_CRT", criteria, "cannot use 'user'")
+		);
 	}
 
 	@Nonnull

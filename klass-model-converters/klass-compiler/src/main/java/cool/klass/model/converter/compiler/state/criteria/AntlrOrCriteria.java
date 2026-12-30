@@ -21,9 +21,12 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.criteria.OrCriteriaImpl.OrCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionOrContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrOrCriteria
 	extends AntlrBinaryCriteria
@@ -73,7 +76,31 @@ public class AntlrOrCriteria
 		// TODO: Error if both clauses are identical, or if any left true subclause is a subclause of the right
 		// Java | Probable bugs | Constant conditions & exceptions
 
+		this.reportFiltersOnBothSides(compilerAnnotationHolder);
 		super.reportErrors(compilerAnnotationHolder);
+	}
+
+	private void reportFiltersOnBothSides(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<OperatorAntlrCriteria> filters = this.getMemberFilters();
+		boolean filtersThis = filters.anySatisfy((filter) -> filter.getFilteredMember().isThisMember());
+		boolean filtersType = filters.anySatisfy((filter) -> !filter.getFilteredMember().isThisMember());
+		if (!filtersThis || !filtersType || this.isInsideOr())
+		{
+			return;
+		}
+
+		String problem =
+			"filters both classes inside one '||', and every filter inside one '||' has to be on the same class";
+		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
+			relationship.reportUnsupported(
+				compilerAnnotationHolder,
+				"ERR_REL_CRT",
+				filters,
+				Lists.immutable.empty(),
+				problem
+			)
+		);
 	}
 
 	@Override

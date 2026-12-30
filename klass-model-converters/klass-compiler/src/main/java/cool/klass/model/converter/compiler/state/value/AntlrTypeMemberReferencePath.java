@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -46,6 +47,12 @@ public class AntlrTypeMemberReferencePath
 	)
 	{
 		super(elementContext, klass, expressionValueOwner);
+	}
+
+	@Override
+	public boolean isThisMember()
+	{
+		return false;
 	}
 
 	@Nonnull
@@ -116,6 +123,42 @@ public class AntlrTypeMemberReferencePath
 	{
 		AntlrType type = this.getDataTypeProperty().getType();
 		return type.isError() ? Lists.immutable.empty() : Lists.immutable.with(type);
+	}
+
+	@Override
+	public boolean hasRelationshipProblem()
+	{
+		return (
+			!this.klass.isError() &&
+			this.getSurroundingElement(AntlrAssociation.class)
+				.map((association) -> association.getTargetEnd().getType())
+				.filter((targetType) -> targetType != this.klass && !targetType.isError())
+				.isPresent()
+		);
+	}
+
+	@Override
+	public void reportRelationshipProblem(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull IAntlrElement criteria
+	)
+	{
+		if (!this.hasRelationshipProblem())
+		{
+			return;
+		}
+
+		this.getSurroundingElement(AntlrRelationship.class).ifPresent((relationship) ->
+			relationship.reportUnsupported(
+				compilerAnnotationHolder,
+				"ERR_REL_CRT",
+				Lists.immutable.with(criteria),
+				relationship.getAssociation().getAssociationEnds().collect(AntlrAssociationEnd::getTypeReference),
+				"can only reference 'this' and '%s'".formatted(
+					relationship.getAssociation().getTargetEnd().getType().getName()
+				)
+			)
+		);
 	}
 
 	@Override

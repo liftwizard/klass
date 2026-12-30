@@ -30,6 +30,7 @@ import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.Trees;
+import org.eclipse.collections.api.list.ListIterable;
 
 public class AntlrRelationship
 	extends AntlrElement
@@ -112,7 +113,7 @@ public class AntlrRelationship
 
 	private void reportMissingJoin(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.criteria.isMissingJoin())
+		if (this.criteria.isMissingJoin() && !this.criteria.hasRelationshipProblem())
 		{
 			this.reportUnsupported(
 				compilerAnnotationHolder,
@@ -136,6 +137,21 @@ public class AntlrRelationship
 		{
 			String message = "Relationship in association '%s' %s.".formatted(this.association.getName(), problem);
 			compilerAnnotationHolder.add(annotationCode, message, element);
+		}
+	}
+
+	public void reportUnsupported(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull ListIterable<? extends IAntlrElement> elements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
+		@Nonnull String problem
+	)
+	{
+		if (!this.association.isManyToMany())
+		{
+			String message = "Relationship in association '%s' %s.".formatted(this.association.getName(), problem);
+			compilerAnnotationHolder.add(annotationCode, message, elements, relatedElements);
 		}
 	}
 

@@ -92,10 +92,23 @@ public abstract class AntlrBinaryCriteria
 		this.right.reportErrors(compilerAnnotationHolder);
 	}
 
+	@Nonnull
+	@Override
+	public final ImmutableList<OperatorAntlrCriteria> getMemberFilters()
+	{
+		return this.left.getMemberFilters().newWithAll(this.right.getMemberFilters());
+	}
+
 	@Override
 	public final boolean isMissingJoin()
 	{
 		return this.left.isMissingJoin() && this.right.isMissingJoin();
+	}
+
+	@Override
+	public final boolean hasRelationshipProblem()
+	{
+		return this.left.hasRelationshipProblem() || this.right.hasRelationshipProblem();
 	}
 
 	@Override
