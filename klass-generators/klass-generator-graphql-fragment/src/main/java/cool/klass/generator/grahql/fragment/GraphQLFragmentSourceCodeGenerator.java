@@ -138,6 +138,10 @@ public final class GraphQLFragmentSourceCodeGenerator
 
 		return properties
 			.select(ReferenceProperty::isIncludedInDefaultProjection)
+			.reject(
+				(referenceProperty) ->
+					referenceProperty.isOwned() && !referenceProperty.getType().hasDefaultProjection()
+			)
 			.collectWith(GraphQLFragmentSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
 	}
 

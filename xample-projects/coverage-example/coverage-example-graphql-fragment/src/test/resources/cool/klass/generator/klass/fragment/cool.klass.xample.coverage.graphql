@@ -152,14 +152,6 @@ fragment OwnedNaturalOneToOneTargetFragment on OwnedNaturalOneToOneTarget
 fragment PrivateKeyOnlySourceFragment on PrivateKeyOnlySource
 {
 	key
-	target
-	{
-		...PrivateKeyOnlyTargetFragment
-	}
-	privateIdOnlyTargets
-	{
-		...PrivateIdOnlyTargetFragment
-	}
 }
 
 fragment OwnedNaturalSelfOneToManyNodeFragment on OwnedNaturalSelfOneToManyNode
