@@ -79,6 +79,8 @@ public class QuestionResource
 
         QuestionList result = QuestionFinder.findMany(queryOperation);
         // Deep fetch using projection QuestionReadProjection
+        result.deepFetch(QuestionFinder.upVotes());
+        result.deepFetch(QuestionFinder.downVotes());
         result.deepFetch(QuestionFinder.answers());
         result.deepFetch(QuestionFinder.tags());
         result.deepFetch(QuestionFinder.version());
@@ -239,6 +241,8 @@ public class QuestionResource
 
         QuestionList result = QuestionFinder.findMany(queryOperation);
         // Deep fetch using projection QuestionReadProjection
+        result.deepFetch(QuestionFinder.upVotes());
+        result.deepFetch(QuestionFinder.downVotes());
         result.deepFetch(QuestionFinder.answers());
         result.deepFetch(QuestionFinder.tags());
         result.deepFetch(QuestionFinder.version());
@@ -329,6 +333,8 @@ public class QuestionResource
 
         QuestionList result = QuestionFinder.findMany(queryOperation);
         // Deep fetch using projection QuestionReadProjection
+        result.deepFetch(QuestionFinder.upVotes());
+        result.deepFetch(QuestionFinder.downVotes());
         result.deepFetch(QuestionFinder.answers());
         result.deepFetch(QuestionFinder.tags());
         result.deepFetch(QuestionFinder.version());

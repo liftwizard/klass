@@ -18,6 +18,7 @@ package cool.klass.model.reladomo.projection;
 
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Type;
+import cool.klass.model.meta.domain.api.property.Aggregation;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Stacks;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -55,7 +56,11 @@ public interface ProjectionElementReladomoNode
 
 	default boolean isLeaf()
 	{
-		return this.getChildren().allSatisfy(ProjectionDataTypePropertyReladomoNode.class::isInstance);
+		return this.getChildren().allSatisfy(
+			(child) ->
+				child instanceof ProjectionDataTypePropertyReladomoNode dataTypePropertyNode &&
+				!dataTypePropertyNode.getProperty().isAggregate()
+		);
 	}
 
 	default ImmutableList<String> getDeepFetchStrings()
@@ -67,7 +72,7 @@ public interface ProjectionElementReladomoNode
 		MutableList<String> result = Lists.mutable.empty();
 		MutableStack<String> stack = Stacks.mutable.empty();
 		this.getDeepFetchStrings(result, stack);
-		return result.toImmutable();
+		return result.distinct().toImmutable();
 	}
 
 	private void getDeepFetchStrings(MutableList<String> result, MutableStack<String> stack)
@@ -83,15 +88,21 @@ public interface ProjectionElementReladomoNode
 			boolean isOwnPathAdded = stack.size() == 1;
 			for (ProjectionElementReladomoNode child : this.getChildren())
 			{
-				if (!(child instanceof ProjectionDataTypePropertyReladomoNode))
+				if (!(child instanceof ProjectionDataTypePropertyReladomoNode dataTypePropertyNode))
 				{
 					child.getDeepFetchStrings(result, stack);
+					continue;
 				}
-				else if (!isOwnPathAdded)
+				if (!isOwnPathAdded)
 				{
 					result.add(string);
 					isOwnPathAdded = true;
 				}
+				dataTypePropertyNode
+					.getProperty()
+					.getAggregation()
+					.map(Aggregation::getAssociationEnd)
+					.ifPresent((associationEnd) -> result.add(string + "." + associationEnd.getName() + "()"));
 			}
 		}
 		stack.pop();

@@ -785,17 +785,17 @@ class CoverageExampleApplicationTest
 				.put(Entity.json(this.slurp("aggregatePropertiesSource.put.json5")))
 		);
 
-		this.assertUrlReturns("aggregatePropertiesSource.get", "aggregatePropertiesSource", 1);
-		this.assertUrlReturns("aggregatePropertiesSource.getWithTargets", "aggregatePropertiesSource/withTargets", 1);
+		this.assertUrlReturns("aggregatePropertiesSource.get", "aggregatePropertiesSource", 2);
+		this.assertUrlReturns("aggregatePropertiesSource.getWithTargets", "aggregatePropertiesSource/withTargets", 2);
 		this.assertUrlReturns(
 			"aggregatePropertiesSource.getWithoutTargets",
 			"aggregatePropertiesSource/withoutTargets",
-			1
+			2
 		);
 		this.assertUrlReturns(
 			"aggregatePropertiesSource.getVersions",
 			"aggregatePropertiesSource/AggregatePropertiesSource key 1 ☝/versions",
-			1
+			2
 		);
 	}
 
