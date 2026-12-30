@@ -977,7 +977,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		compilerAnnotationHolder.add(
 			"ERR_FOR_REQ",
 			message,
-			exclusiveEnds.flatCollectWith(AntlrAssociationEnd::getKeyReferences, this),
+			Lists.immutable
+				.<IAntlrElement>withAll(exclusiveEnds.flatCollectWith(AntlrAssociationEnd::getKeyReferences, this))
+				.newWithAll(key.getModifiersByName("key")),
 			Lists.mutable
 				.<IAntlrElement>with(this, key)
 				.withAll(types.flatCollectWith(AntlrClass::getSuperClassifierReferencesTo, key.getOwningClassifier()))
