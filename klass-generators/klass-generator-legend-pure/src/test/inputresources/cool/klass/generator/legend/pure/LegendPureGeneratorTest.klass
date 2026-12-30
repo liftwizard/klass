@@ -1,0 +1,107 @@
+package cool.klass.generator.legend.pure
+
+enumeration Status
+{
+    OPEN("Open"),
+    ON_HOLD("On hold"),
+}
+
+interface Document
+{
+    id: Long key;
+    body: String;
+}
+
+class Question
+    implements Document
+    systemTemporal
+{
+    id: Long key;
+    title: String;
+    status: Status;
+    score: Integer?;
+    rating: Double?;
+    weight: Float?;
+    deleted: Boolean;
+    askedOn: LocalDate?;
+    editedAt: Instant?;
+    upperTitle: String derived;
+    answerCount: Long { count(this.answers) }
+}
+
+class Answer
+    implements Document
+    systemTemporal
+{
+    id: Long key;
+    questionId: Long private;
+}
+
+association QuestionHasAnswers
+{
+    question: Question[1..1];
+    answers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+}
+
+class Category
+{
+    name: String key;
+    parentName: String? private;
+}
+
+association CategoryHasChildren
+{
+    parent: Category[0..1];
+    children: Category[0..*];
+
+    relationship this.name == Category.parentName
+}
+
+class Booking
+    validTemporal
+{
+    id: Long key;
+}
+
+class Price
+    bitemporal
+{
+    id: Long key;
+}
+
+enumeration CredentialKind
+{
+    PASSWORD("Password"),
+    TOKEN("Token"),
+}
+
+class Vault
+{
+    code: String key private;
+}
+
+class Credential
+    abstract
+{
+    secret: String key private;
+    vaultCode: String private;
+    kind: CredentialKind private;
+    label: String?;
+}
+
+class ApiKey
+    extends Credential
+{
+    scope: String? private;
+    note: String?;
+}
+
+association VaultHasCredentials
+{
+    vault: Vault[1..1];
+    credentials: Credential[1..*] private;
+
+    relationship this.code == Credential.vaultCode
+}
