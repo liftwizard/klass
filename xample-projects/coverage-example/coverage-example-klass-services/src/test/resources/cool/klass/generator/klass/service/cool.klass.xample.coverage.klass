@@ -1785,3 +1785,39 @@ service InheritedIdResource on InheritedId
             projection  : InheritedIdProjection;
         }
 }
+
+service DisplayTargetResource on DisplayTarget
+{
+    /displayTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : DisplayTargetProjection;
+        }
+    /displayTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : DisplayTargetProjection;
+        }
+}
+
+service DisplaySourceResource on DisplaySource
+{
+    /displaySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : DisplaySourceProjection;
+        }
+    /displaySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : DisplaySourceProjection;
+        }
+}

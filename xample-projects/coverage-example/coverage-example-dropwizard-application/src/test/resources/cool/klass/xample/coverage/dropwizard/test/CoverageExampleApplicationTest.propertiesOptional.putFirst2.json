@@ -1,6 +1,6 @@
 {
 	"propertiesOptionalId": 1,
-	"systemFrom": "2001-04-03T23:59:59Z",
+	"systemFrom": "2001-04-05T23:59:59Z",
 	"systemTo": null,
 	"createdOn": "1999-12-31T23:59:00Z",
 	"optionalString": "quote \" backslash \\ unicode ☝ repeated A octal \u0000 \u001F ÿ  0 \u00078",
@@ -14,7 +14,7 @@
 	"optionalDerived": "cool.klass.xample.coverage.PropertiesOptional.getOptionalDerived",
 	"version":
 	{
-		"systemFrom": "2001-04-03T23:59:59Z",
+		"systemFrom": "2001-04-05T23:59:59Z",
 		"systemTo": null,
 		"createdOn": "1999-12-31T23:59:00Z",
 		"number": 2,

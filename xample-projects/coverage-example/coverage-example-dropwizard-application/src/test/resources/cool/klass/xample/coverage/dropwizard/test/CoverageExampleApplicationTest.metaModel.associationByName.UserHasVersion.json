@@ -15,7 +15,8 @@
 					"keyword": "final"
 				}
 			],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		},
 		{
 			"name": "version",
@@ -33,7 +34,8 @@
 					"keyword": "version"
 				}
 			],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		}
 	],
 	"criteria":

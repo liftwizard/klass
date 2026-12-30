@@ -661,6 +661,7 @@ enumeration OrderByDirection
     DESCENDING("descending"),
 }
 
+// TODO: Support orderBy on the other reference properties, association end signatures and parameterized properties, as ReferencePropertyOrderBy
 class AssociationEndOrderBy
 {
     associationEndClassName: String key private maximumLength(256);
@@ -683,6 +684,29 @@ association AssociationEndHasOrderBy
 association AssociationEndOrderByHasMemberReferencePath
 {
     associationEndOrderBy: AssociationEndOrderBy[0..1];
+    thisMemberReferencePath: ThisMemberReferencePath[1..1];
+}
+
+// TODO: Support display on the other reference properties, association end signatures and parameterized properties, as ReferencePropertyDisplay
+class AssociationEndDisplay
+{
+    associationEndClassName: String key private maximumLength(256);
+    associationEndName: String key private maximumLength(256);
+    thisMemberReferencePathId: Long private;
+}
+
+association AssociationEndHasDisplay
+{
+    associationEnd: AssociationEnd[1..1];
+    display: AssociationEndDisplay[0..1] owned;
+
+    relationship this.owningClassifierName == AssociationEndDisplay.associationEndClassName
+            && this.name == AssociationEndDisplay.associationEndName
+}
+
+association AssociationEndDisplayHasMemberReferencePath
+{
+    associationEndDisplay: AssociationEndDisplay[0..1];
     thisMemberReferencePath: ThisMemberReferencePath[1..1];
 }
 
@@ -1480,6 +1504,15 @@ projection AssociationEndOrderByProjection on AssociationEndOrderBy
     },
 }
 
+projection AssociationEndDisplayProjection on AssociationEndDisplay
+{
+    thisMemberReferencePath: {
+        dataTypeProperty: {
+            name: "NamedElement name",
+        },
+    },
+}
+
 projection ReferencePropertyProjection on ReferenceProperty
 {
     name: "NamedElement name",
@@ -1499,6 +1532,7 @@ projection AssociationEndProjection on AssociationEnd
     },
     associationEndModifiers: AssociationEndModifierProjection,
     orderBys: AssociationEndOrderByProjection,
+    display: AssociationEndDisplayProjection,
 }
 
 projection MemberReferencePathAssociationEndMappingProjection on MemberReferencePathAssociationEndMapping

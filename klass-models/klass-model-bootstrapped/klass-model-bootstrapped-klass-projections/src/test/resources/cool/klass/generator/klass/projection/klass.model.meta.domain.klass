@@ -476,6 +476,7 @@ projection ReferencePropertyProjection on ReferenceProperty
     },
     AssociationEnd.associationEndModifiers: AssociationEndModifierProjection,
     AssociationEnd.orderBys: AssociationEndOrderByProjection,
+    AssociationEnd.display: AssociationEndDisplayProjection,
 }
 
 projection AssociationEndSignatureProjection on AssociationEndSignature
@@ -508,6 +509,7 @@ projection AssociationEndProjection on AssociationEnd
     },
     associationEndModifiers: AssociationEndModifierProjection,
     orderBys: AssociationEndOrderByProjection,
+    display: AssociationEndDisplayProjection,
 }
 
 projection AssociationEndModifierProjection on AssociationEndModifier
@@ -587,6 +589,22 @@ projection AssociationEndOrderByProjection on AssociationEndOrderBy
 {
     orderByDirection: "AssociationEndOrderBy orderByDirection",
     ordinal: "AssociationEndOrderBy ordinal",
+    associationEnd: {
+        name: "NamedElement name",
+        owningClassifier: {
+            name: "NamedElement name",
+        },
+        owningClass: {
+            name: "NamedElement name",
+        },
+    },
+    thisMemberReferencePath: {
+        id: "ExpressionValue id",
+    },
+}
+
+projection AssociationEndDisplayProjection on AssociationEndDisplay
+{
     associationEnd: {
         name: "NamedElement name",
         owningClassifier: {

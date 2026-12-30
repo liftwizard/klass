@@ -11,7 +11,8 @@
 			},
 			"direction": "source",
 			"associationEndModifiers": [],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		},
 		{
 			"name": "lastUpdatedBy",
@@ -26,7 +27,8 @@
 					"keyword": "lastUpdatedBy"
 				}
 			],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		}
 	],
 	"criteria":

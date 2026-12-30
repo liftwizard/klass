@@ -57,6 +57,8 @@ import cool.klass.model.meta.domain.api.service.ServiceProjectionDispatch;
 import cool.klass.model.meta.domain.api.service.url.Url;
 import cool.klass.model.meta.domain.api.value.ExpressionValue;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
+import klass.model.meta.domain.AssociationEndDisplay;
+import klass.model.meta.domain.AssociationEndDisplayList;
 import klass.model.meta.domain.AssociationEndList;
 import klass.model.meta.domain.AssociationEndModifier;
 import klass.model.meta.domain.AssociationEndModifierList;
@@ -229,6 +231,10 @@ public class KlassBootstrapWriter
 		ImmutableList<AssociationEnd> associationEnds = this.domainModel
 			.getAssociations()
 			.flatCollect(Association::getAssociationEnds);
+		ImmutableList<ThisMemberReferencePath> displayReferencePaths = associationEnds
+			.collect(AssociationEnd::getDisplay)
+			.reject(Optional::isEmpty)
+			.collect(Optional::get);
 		ImmutableList<ThisMemberReferencePath> orderByReferencePaths = associationEnds
 			.collect(AssociationEnd::getOrderBy)
 			.newWithAll(services.collect(Service::getOrderBy))
@@ -242,6 +248,7 @@ public class KlassBootstrapWriter
 
 		allCriteria.each((criteria) -> criteria.visit(criteriaVisitor1));
 		orderByReferencePaths.each(expressionValueVisitor1::visitThisMember);
+		displayReferencePaths.each(expressionValueVisitor1::visitThisMember);
 
 		expressionValueVisitor1.getBootstrappedExpressionValues().insertAll();
 
@@ -253,6 +260,7 @@ public class KlassBootstrapWriter
 
 		allCriteria.each((criteria) -> criteria.visit(criteriaVisitor2));
 		orderByReferencePaths.each(expressionValueVisitor2::visitThisMember);
+		displayReferencePaths.each(expressionValueVisitor2::visitThisMember);
 
 		new MemberReferencePathList(expressionValueVisitor2.getBootstrappedMemberReferencePaths()).insertAll();
 		new ThisMemberReferencePathList(expressionValueVisitor2.getBootstrappedThisMemberReferencePaths()).insertAll();
@@ -323,6 +331,11 @@ public class KlassBootstrapWriter
 						),
 				new AssociationEndOrderByList()
 			)
+			.insertAll();
+
+		associationEnds
+			.select((associationEnd) -> associationEnd.getDisplay().isPresent())
+			.collectWith(this::handleDisplay, expressionValuesByExpressionValue, new AssociationEndDisplayList())
 			.insertAll();
 
 		MutableMap<Projection, klass.model.meta.domain.ProjectionElement> rootProjectionByProjection =
@@ -742,6 +755,26 @@ public class KlassBootstrapWriter
 			orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection().getPrettyName()
 		);
 		return associationEndOrderBy;
+	}
+
+	@Nonnull
+	private AssociationEndDisplay handleDisplay(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ImmutableMap<
+			ExpressionValue,
+			klass.model.meta.domain.ExpressionValue
+		> expressionValuesByExpressionValue
+	)
+	{
+		ThisMemberReferencePath thisMemberReferencePath = associationEnd.getDisplay().get();
+
+		var associationEndDisplay = new AssociationEndDisplay();
+		associationEndDisplay.setAssociationEndClassName(associationEnd.getOwningClassifier().getName());
+		associationEndDisplay.setAssociationEndName(associationEnd.getName());
+		associationEndDisplay.setThisMemberReferencePathId(
+			expressionValuesByExpressionValue.get(thisMemberReferencePath).getId()
+		);
+		return associationEndDisplay;
 	}
 
 	@Nonnull

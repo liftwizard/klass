@@ -11,7 +11,8 @@
 			},
 			"direction": "source",
 			"associationEndModifiers": [],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		},
 		{
 			"name": "orFilteredTargets",
@@ -22,7 +23,8 @@
 			},
 			"direction": "target",
 			"associationEndModifiers": [],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		}
 	],
 	"criteria":

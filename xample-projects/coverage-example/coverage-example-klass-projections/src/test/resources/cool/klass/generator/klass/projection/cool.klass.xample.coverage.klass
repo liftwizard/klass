@@ -1117,6 +1117,20 @@ projection InheritedIdProjection on InheritedId
     value: "InheritedId value",
 }
 
+projection DisplayTargetProjection on DisplayTarget
+{
+    key: "DisplayTarget key",
+    label: "DisplayTarget label",
+    sources: {
+        key: "DisplaySource key",
+    },
+}
+
+projection DisplaySourceProjection on DisplaySource
+{
+    key: "DisplaySource key",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
