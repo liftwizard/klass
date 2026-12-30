@@ -1108,10 +1108,10 @@ public abstract class AntlrClassifier
 			if (this.isForwardReference(iface))
 			{
 				String message = String.format(
-					"Class '%s' is declared on line %d and has a forward reference to implemented interface '%s' which is declared later in the source file '%s' on line %d.",
+					"Class '%s' has a forward reference to implemented interface '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 					this.getName(),
-					this.getElementContext().getStart().getLine(),
 					iface.getName(),
+					interfaceReference.getElementContext().getStart().getLine(),
 					this.getCompilationUnit().get().getSourceName(),
 					iface.getElementContext().getStart().getLine()
 				);

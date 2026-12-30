@@ -216,10 +216,10 @@ public class AntlrProjection
 		if (this.isForwardReference(this.classifier))
 		{
 			String message = String.format(
-				"Projection '%s' is declared on line %d and has a forward reference to classifier '%s' which is declared later in the source file '%s' on line %d.",
+				"Projection '%s' has a forward reference to classifier '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 				this.getName(),
-				this.getElementContext().getStart().getLine(),
 				this.classifier.getName(),
+				this.classifierReference.getElementContext().getStart().getLine(),
 				this.getCompilationUnit().get().getSourceName(),
 				this.classifier.getElementContext().getStart().getLine()
 			);
