@@ -35,6 +35,9 @@ import org.eclipse.collections.api.list.ImmutableList;
 public class AntlrThisMemberReferencePath
 	extends AntlrMemberReferencePath
 {
+	@Nonnull
+	private final AntlrClass klass;
+
 	private ThisMemberReferencePathBuilder elementBuilder;
 
 	public AntlrThisMemberReferencePath(
@@ -43,7 +46,15 @@ public class AntlrThisMemberReferencePath
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, klass, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
+		this.klass = Objects.requireNonNull(klass);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrClass getKlass()
+	{
+		return this.klass;
 	}
 
 	@Nonnull

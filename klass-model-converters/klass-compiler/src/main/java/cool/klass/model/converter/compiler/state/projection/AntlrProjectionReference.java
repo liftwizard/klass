@@ -22,22 +22,29 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 
 public class AntlrProjectionReference
 	extends AntlrElement
+	implements AntlrReference<AntlrProjection>
 {
 	@Nonnull
 	private final AntlrProjectionProjectionReference owner;
 
+	@Nonnull
+	private final AntlrProjection projection;
+
 	public AntlrProjectionReference(
 		@Nonnull ProjectionReferenceContext elementContext,
-		@Nonnull AntlrProjectionProjectionReference owner
+		@Nonnull AntlrProjectionProjectionReference owner,
+		@Nonnull AntlrProjection projection
 	)
 	{
 		super(elementContext);
 		this.owner = Objects.requireNonNull(owner);
+		this.projection = Objects.requireNonNull(projection);
 	}
 
 	@Nonnull
@@ -45,5 +52,12 @@ public class AntlrProjectionReference
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.owner);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrProjection getReferencedDeclaration()
+	{
+		return this.projection;
 	}
 }

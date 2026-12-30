@@ -25,17 +25,23 @@ import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrDataTypeReference
 	extends AntlrElement
+	implements AntlrReference<AntlrType>
 {
 	@Nonnull
 	private final IAntlrElement dataTypeReferenceOwner;
 
+	@Nonnull
+	private final AntlrType dataType;
+
 	public AntlrDataTypeReference(
 		@Nonnull ParserRuleContext dataTypeReferenceContext,
-		@Nonnull IAntlrElement dataTypeReferenceOwner
+		@Nonnull IAntlrElement dataTypeReferenceOwner,
+		@Nonnull AntlrType dataType
 	)
 	{
 		super(dataTypeReferenceContext);
 		this.dataTypeReferenceOwner = Objects.requireNonNull(dataTypeReferenceOwner);
+		this.dataType = Objects.requireNonNull(dataType);
 	}
 
 	@Nonnull
@@ -43,5 +49,12 @@ public class AntlrDataTypeReference
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.dataTypeReferenceOwner);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrType getReferencedDeclaration()
+	{
+		return this.dataType;
 	}
 }

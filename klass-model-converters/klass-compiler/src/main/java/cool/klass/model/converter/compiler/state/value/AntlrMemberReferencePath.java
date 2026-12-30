@@ -38,28 +38,20 @@ import org.eclipse.collections.api.list.MutableList;
 public abstract class AntlrMemberReferencePath
 	extends AntlrExpressionValue
 {
-	@Nonnull
-	protected final AntlrClass klass;
-
 	private final MutableList<AntlrAssociationEndReference> associationEndReferences = Lists.mutable.empty();
 
 	private AntlrDataTypePropertyReference dataTypePropertyReference;
 
 	protected AntlrMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull AntlrClass klass,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
 		super(elementContext, expressionValueOwner);
-		this.klass = Objects.requireNonNull(klass);
 	}
 
 	@Nonnull
-	public AntlrClass getKlass()
-	{
-		return this.klass;
-	}
+	public abstract AntlrClass getKlass();
 
 	@Nonnull
 	public ImmutableList<AntlrAssociationEnd> getAssociationEnds()
@@ -79,7 +71,7 @@ public abstract class AntlrMemberReferencePath
 	public AntlrClass getReferencedClass()
 	{
 		return this.associationEndReferences.isEmpty() ?
-			this.klass :
+			this.getKlass() :
 			this.associationEndReferences.getLast().getReferencedDeclaration().getType();
 	}
 
@@ -147,7 +139,7 @@ public abstract class AntlrMemberReferencePath
 		@Nonnull ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> klassReferences
 	)
 	{
-		AntlrClass currentClass = this.klass;
+		AntlrClass currentClass = this.getKlass();
 		for (var i = 0; i < this.associationEndReferences.size(); i++)
 		{
 			AntlrAssociationEnd associationEnd = this.associationEndReferences.get(i).getReferencedDeclaration();

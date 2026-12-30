@@ -24,11 +24,12 @@ import javax.annotation.Nonnull;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public abstract class AbstractAntlrClassifierReference<
-	ContextType extends ParserRuleContext,
-	OwnerType extends IAntlrElement,
-	ClassifierType extends AntlrClassifier
->
+		ContextType extends ParserRuleContext,
+		OwnerType extends IAntlrElement,
+		ClassifierType extends AntlrClassifier
+	>
 	extends AntlrElement
+	implements AntlrReference<ClassifierType>
 {
 	@Nonnull
 	private final OwnerType owner;
@@ -55,6 +56,7 @@ public abstract class AbstractAntlrClassifierReference<
 	}
 
 	@Nonnull
+	@Override
 	public ClassifierType getReferencedDeclaration()
 	{
 		return this.classifier;

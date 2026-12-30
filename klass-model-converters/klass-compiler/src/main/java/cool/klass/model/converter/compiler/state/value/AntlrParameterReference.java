@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -33,6 +34,7 @@ import org.eclipse.collections.api.map.OrderedMap;
 
 public class AntlrParameterReference
 	extends AntlrExpressionValue
+	implements AntlrReference<AntlrParameter>
 {
 	@Nonnull
 	private final String variableName;
@@ -53,6 +55,7 @@ public class AntlrParameterReference
 	}
 
 	@Nonnull
+	@Override
 	public AntlrParameter getReferencedDeclaration()
 	{
 		return this.antlrParameter;

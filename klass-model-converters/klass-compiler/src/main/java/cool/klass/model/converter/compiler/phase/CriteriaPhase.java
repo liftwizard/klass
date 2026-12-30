@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -64,6 +65,7 @@ import cool.klass.model.converter.compiler.state.value.literal.AntlrUserLiteral;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.BooleanLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.CharacterLiteralContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionAndContext;
@@ -423,11 +425,7 @@ public class CriteriaPhase
 			return;
 		}
 
-		this.memberReferencePath = new AntlrTypeMemberReferencePath(
-			ctx,
-			domainModel.getClassByName(className),
-			this.getOwner()
-		);
+		this.memberReferencePath = new AntlrTypeMemberReferencePath(ctx, this.getOwner());
 		this.enterExpressionValue(this.memberReferencePath);
 	}
 
@@ -436,6 +434,17 @@ public class CriteriaPhase
 	{
 		this.memberReferencePath = null;
 		super.exitTypeMemberReferencePath(ctx);
+	}
+
+	@Override
+	public void enterClassReference(@Nonnull ClassReferenceContext ctx)
+	{
+		super.enterClassReference(ctx);
+		if (this.memberReferencePath instanceof AntlrTypeMemberReferencePath typeMemberReferencePath)
+		{
+			AntlrClass klass = this.compilerState.getDomainModel().getClassByName(ctx.identifier().getText());
+			typeMemberReferencePath.enterClassReference(new AntlrClassReference(ctx, typeMemberReferencePath, klass));
+		}
 	}
 
 	@Override

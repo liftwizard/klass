@@ -130,7 +130,7 @@ public class ParameterPhase
 			type,
 			parameterOwner
 		);
-		this.parameter.enterDataTypeReference(new AntlrDataTypeReference(typeContext, this.parameter));
+		this.parameter.enterDataTypeReference(new AntlrDataTypeReference(typeContext, this.parameter, type));
 		parameterOwner.enterParameterDeclaration(this.parameter);
 	}
 

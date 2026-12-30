@@ -23,6 +23,8 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
+import cool.klass.model.converter.compiler.state.AntlrClassReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -36,16 +38,41 @@ import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrTypeMemberReferencePath
 	extends AntlrMemberReferencePath
+	implements AntlrClassReferenceOwner
 {
+	private AntlrClassReference classReference;
+
 	private TypeMemberReferencePathBuilder elementBuilder;
 
 	public AntlrTypeMemberReferencePath(
 		@Nonnull TypeMemberReferencePathContext elementContext,
-		@Nonnull AntlrClass klass,
 		@Nonnull IAntlrElement expressionValueOwner
 	)
 	{
-		super(elementContext, klass, expressionValueOwner);
+		super(elementContext, expressionValueOwner);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrClass getKlass()
+	{
+		return this.getClassReference().getReferencedDeclaration();
+	}
+
+	@Override
+	public void enterClassReference(@Nonnull AntlrClassReference classReference)
+	{
+		if (this.classReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.classReference = Objects.requireNonNull(classReference);
+	}
+
+	@Nonnull
+	public AntlrClassReference getClassReference()
+	{
+		return Objects.requireNonNull(this.classReference);
 	}
 
 	@Nonnull
@@ -64,7 +91,7 @@ public class AntlrTypeMemberReferencePath
 			(TypeMemberReferencePathContext) this.elementContext,
 			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
-			this.klass.getElementBuilder(),
+			this.getKlass().getElementBuilder(),
 			associationEndBuilders,
 			this.getDataTypeProperty().getElementBuilder()
 		);
@@ -81,13 +108,14 @@ public class AntlrTypeMemberReferencePath
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.klass.isAmbiguous())
+		AntlrClass klass = this.getKlass();
+		if (klass.isAmbiguous())
 		{
 			// Covered by ERR_DUP_TOP
 			return;
 		}
 
-		if (this.klass.isNotFound())
+		if (klass.isNotFound())
 		{
 			ClassReferenceContext offendingToken = this.getElementContext().classReference();
 
@@ -124,8 +152,8 @@ public class AntlrTypeMemberReferencePath
 		AntlrAssociation association = this.getSurroundingElement(AntlrAssociation.class).get();
 		return (
 			this.getAssociationEnds().isEmpty() &&
-			this.klass == association.getTargetEnd().getType() &&
-			!this.klass.isError()
+			this.getKlass() == association.getTargetEnd().getType() &&
+			!this.getKlass().isError()
 		);
 	}
 

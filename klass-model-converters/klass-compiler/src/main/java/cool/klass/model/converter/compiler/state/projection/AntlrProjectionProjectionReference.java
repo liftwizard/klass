@@ -54,9 +54,6 @@ public class AntlrProjectionProjectionReference
 	@Nonnull
 	private final AntlrReferenceProperty<?> referenceProperty;
 
-	@Nonnull
-	private final AntlrProjection referencedProjection;
-
 	private AntlrProjectionReference projectionReference;
 
 	private ProjectionProjectionReferenceBuilder projectionProjectionReferenceBuilder;
@@ -68,8 +65,7 @@ public class AntlrProjectionProjectionReference
 		@Nonnull AntlrClassifier classifier,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
 		@Nonnull AntlrClassifier classifierState,
-		@Nonnull AntlrReferenceProperty<?> referenceProperty,
-		@Nonnull AntlrProjection referencedProjection
+		@Nonnull AntlrReferenceProperty<?> referenceProperty
 	)
 	{
 		super(elementContext, ordinal, nameContext);
@@ -77,7 +73,6 @@ public class AntlrProjectionProjectionReference
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
 		this.referenceProperty = Objects.requireNonNull(referenceProperty);
-		this.referencedProjection = Objects.requireNonNull(referencedProjection);
 	}
 
 	public void enterProjectionReference(@Nonnull AntlrProjectionReference projectionReference)
@@ -94,6 +89,13 @@ public class AntlrProjectionProjectionReference
 	public AntlrClassifier getDeclaringClassifier()
 	{
 		return this.classifierState;
+	}
+
+	@Nonnull
+	@Override
+	public AntlrReferenceProperty<?> getReferencedDeclaration()
+	{
+		return this.referenceProperty;
 	}
 
 	@Nonnull
@@ -148,7 +150,9 @@ public class AntlrProjectionProjectionReference
 	@Override
 	public void build2()
 	{
-		ProjectionBuilder referencedProjectionBuilder = this.referencedProjection.getElementBuilder();
+		ProjectionBuilder referencedProjectionBuilder = this.projectionReference
+			.getReferencedDeclaration()
+			.getElementBuilder();
 		this.projectionProjectionReferenceBuilder.setReferencedProjectionBuilder(referencedProjectionBuilder);
 	}
 
@@ -175,7 +179,7 @@ public class AntlrProjectionProjectionReference
 			return;
 		}
 
-		if (this.referencedProjection.isAmbiguous() || this.referenceProperty.isAmbiguous())
+		if (this.projectionReference.getReferencedDeclaration().isAmbiguous() || this.referenceProperty.isAmbiguous())
 		{
 			return;
 		}
@@ -198,7 +202,7 @@ public class AntlrProjectionProjectionReference
 					this.getNameContext()
 				);
 			}
-			else if (this.referencedProjection.isNotFound())
+			else if (this.projectionReference.getReferencedDeclaration().isNotFound())
 			{
 				this.reportProjectionNotFound(compilerAnnotationHolder);
 			}
@@ -206,7 +210,7 @@ public class AntlrProjectionProjectionReference
 			{
 				String message =
 					"Projection reference '%s' requires a reference property, but found a data type property '%s.%s' with type '%s'.".formatted(
-						this.referencedProjection.getName(),
+						this.projectionReference.getReferencedDeclaration().getName(),
 						parentClassifier.getName(),
 						this.getName(),
 						dataTypeProperty.getTypeName()
@@ -222,7 +226,7 @@ public class AntlrProjectionProjectionReference
 				);
 			}
 		}
-		else if (this.referencedProjection.isNotFound())
+		else if (this.projectionReference.getReferencedDeclaration().isNotFound())
 		{
 			this.reportProjectionNotFound(compilerAnnotationHolder);
 		}
@@ -255,8 +259,8 @@ public class AntlrProjectionProjectionReference
 	private void reportTypeMismatch(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (
-			this.classifier == this.referencedProjection.getClassifier() ||
-			this.classifier.isSubTypeOf(this.referencedProjection.getClassifier())
+			this.classifier == this.projectionReference.getReferencedDeclaration().getClassifier() ||
+			this.classifier.isSubTypeOf(this.projectionReference.getReferencedDeclaration().getClassifier())
 		)
 		{
 			return;
@@ -266,8 +270,8 @@ public class AntlrProjectionProjectionReference
 			"Type mismatch: '%s' has type '%s' but '%s' has type '%s'.",
 			this.getName(),
 			this.classifier.getName(),
-			this.referencedProjection.getName(),
-			this.referencedProjection.getClassifier().getName()
+			this.projectionReference.getReferencedDeclaration().getName(),
+			this.projectionReference.getReferencedDeclaration().getClassifier().getName()
 		);
 		compilerAnnotationHolder.add(
 			"ERR_PRR_KLS",
@@ -276,15 +280,18 @@ public class AntlrProjectionProjectionReference
 				this,
 				this.projectionReference,
 				this.referenceProperty.getTypeReference(),
-				this.referencedProjection.getClassifierReference()
+				this.projectionReference.getReferencedDeclaration().getClassifierReference()
 			),
-			Lists.immutable.with(this.referenceProperty, this.referencedProjection)
+			Lists.immutable.with(this.referenceProperty, this.projectionReference.getReferencedDeclaration())
 		);
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.referenceProperty.isToOneRequired() || !this.isForwardReference(this.referencedProjection))
+		if (
+			!this.referenceProperty.isToOneRequired() ||
+			!this.isForwardReference(this.projectionReference.getReferencedDeclaration())
+		)
 		{
 			return;
 		}
@@ -298,9 +305,9 @@ public class AntlrProjectionProjectionReference
 			"Projection property '%s' is declared on line %d and has a forward reference to projection '%s' which is declared later in the source file '%s' on line %d.",
 			this.getName(),
 			this.getElementContext().getStart().getLine(),
-			this.referencedProjection.getName(),
+			this.projectionReference.getReferencedDeclaration().getName(),
 			this.getCompilationUnit().get().getSourceName(),
-			this.referencedProjection.getElementContext().getStart().getLine()
+			this.projectionReference.getReferencedDeclaration().getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().projectionReference());
 	}
