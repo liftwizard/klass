@@ -16,6 +16,8 @@
 		"body": "edited body 1",
 		"status": "On hold",
 		"deleted": true,
+		"numberOfUpVotes": 0,
+		"numberOfDownVotes": 0,
 		"answers": [],
 		"tags": [
 			{

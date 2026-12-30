@@ -34,4 +34,14 @@ public class Question
 	{
 		this(UtcInfinityTimestamp.getDefaultInfinity());
 	}
+
+	public long getNumberOfUpVotes()
+	{
+		return this.getUpVotes().count();
+	}
+
+	public long getNumberOfDownVotes()
+	{
+		return this.getDownVotes().count();
+	}
 }
