@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_MOD[m ════════════════════════════════════════
-[31mError: Aggregate property 'keyCount' may not have modifier 'key'.[m
+[31mError: Aggregate property 'ModifiedScoreboard.keyCount' may not have modifier 'key'.[m
 
 At (InvalidAggregationErrorTest.klass:185:20)
 

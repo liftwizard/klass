@@ -301,10 +301,11 @@ public class AntlrProjectionReferenceProperty
 		}
 
 		String message = String.format(
-			"Projection property '%s' is declared on line %d and has a forward reference to property '%s' which is declared later in the source file '%s' on line %d.",
+			"Projection '%s' includes '%s', declared on line %d, which is a forward reference to property '%s', declared later in the source file '%s' on line %d.",
+			this.getEnclosingProjection().getName(),
 			this.getName(),
 			this.getElementContext().getStart().getLine(),
-			this.referenceProperty.getName(),
+			this.referenceProperty,
 			this.getCompilationUnit().get().getSourceName(),
 			this.referenceProperty.getElementContext().getStart().getLine()
 		);

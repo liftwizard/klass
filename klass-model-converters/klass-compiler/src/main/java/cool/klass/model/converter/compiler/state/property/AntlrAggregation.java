@@ -334,7 +334,7 @@ public class AntlrAggregation
 			String message = String.format(
 				"Aggregation '%s' produces null when there are no rows, so property '%s' must be optional, as in '%s?'.",
 				function.getPrettyName(),
-				this.owningProperty.getName(),
+				this.owningProperty,
 				this.owningProperty.getTypeName()
 			);
 			compilerAnnotationHolder.add(
@@ -349,7 +349,7 @@ public class AntlrAggregation
 			String message = String.format(
 				"Aggregation '%s' always produces a value, so property '%s' must be required, as in '%s'.",
 				function.getPrettyName(),
-				this.owningProperty.getName(),
+				this.owningProperty,
 				this.owningProperty.getTypeName()
 			);
 			compilerAnnotationHolder.add(
@@ -415,7 +415,7 @@ public class AntlrAggregation
 			"Aggregation '%s' produces %s, so property '%s' must have type %s, but its type is %s.",
 			function.getPrettyName(),
 			expectedTypes.size() == 1 ? "a " + expectedTypes.getOnly().getPrettyName() : "a number",
-			this.owningProperty.getName(),
+			this.owningProperty,
 			expectedTypes.collect(PrimitiveType::getPrettyName).makeString(" or "),
 			this.owningProperty.getTypeName()
 		);
@@ -433,7 +433,7 @@ public class AntlrAggregation
 								property,
 								property.getTypeName(),
 								expectedType,
-								this.owningProperty.getName(),
+								this.owningProperty,
 								expectedType,
 								this.owningProperty.getTypeName()
 							) :
@@ -442,7 +442,7 @@ public class AntlrAggregation
 								function.getPrettyName(),
 								property,
 								property.getTypeName(),
-								this.owningProperty.getName(),
+								this.owningProperty,
 								expectedType,
 								this.owningProperty.getTypeName()
 							);

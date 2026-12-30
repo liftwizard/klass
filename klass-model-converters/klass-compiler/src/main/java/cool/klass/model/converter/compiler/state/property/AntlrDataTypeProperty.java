@@ -598,7 +598,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			{
 				String message = String.format(
 					"Aggregate property '%s' may not have modifier 'derived'. The database computes its value, and 'derived' marks a property computed in application code.",
-					this.getName()
+					this
 				);
 				compilerAnnotationHolder.add(
 					"ERR_AGG_MOD",
@@ -617,7 +617,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 			String message = String.format(
 				"Aggregate property '%s' may not have modifier '%s'.",
-				this.getName(),
+				this,
 				modifier.getKeyword()
 			);
 			String annotationCode = modifier.isPrivate() ? "ERR_AGG_PRI" : "ERR_AGG_MOD";
@@ -644,7 +644,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		{
 			String message = String.format(
 				"Aggregate property '%s' may not have validation '%s'. The database computes its value, so there is no input to validate.",
-				this.getName(),
+				this,
 				validation.getKeywordToken().getText()
 			);
 			compilerAnnotationHolder.add(

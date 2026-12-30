@@ -266,7 +266,7 @@ public class AntlrProjectionProjectionReference
 
 		String message = String.format(
 			"Type mismatch: '%s' has type '%s' but '%s' has type '%s'.",
-			this.getName(),
+			this.referenceProperty,
 			this.classifier.getName(),
 			this.referencedProjection.getName(),
 			this.referencedProjection.getClassifier().getName()
@@ -299,7 +299,8 @@ public class AntlrProjectionProjectionReference
 		}
 
 		String message = String.format(
-			"Projection property '%s' is declared on line %d and has a forward reference to projection '%s' which is declared later in the source file '%s' on line %d.",
+			"Projection '%s' includes '%s', declared on line %d, which is a forward reference to projection '%s', declared later in the source file '%s' on line %d.",
+			this.getEnclosingProjection().getName(),
 			this.getName(),
 			this.getElementContext().getStart().getLine(),
 			this.referencedProjection.getName(),

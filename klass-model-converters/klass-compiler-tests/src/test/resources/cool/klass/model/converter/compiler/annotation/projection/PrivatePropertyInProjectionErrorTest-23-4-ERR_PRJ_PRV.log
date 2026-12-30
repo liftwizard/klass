@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_PRJ_PRV[m ════════════════════════════════════════
-[31mError: Projection includes private property 'RelatedClass.classWithPrivatePropertyId'.[m
+[31mError: Projection 'ProjectionOnPrivateProperty' includes private property 'RelatedClass.classWithPrivatePropertyId'.[m
 
 At (PrivatePropertyInProjectionErrorTest.klass:23:5)
 

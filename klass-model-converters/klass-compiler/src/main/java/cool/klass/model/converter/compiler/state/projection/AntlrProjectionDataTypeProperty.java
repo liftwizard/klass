@@ -247,7 +247,8 @@ public class AntlrProjectionDataTypeProperty
 		if (this.dataTypeProperty.getType() == AntlrPrimitiveType.TEMPORAL_RANGE)
 		{
 			String message = String.format(
-				"Projection includes temporal range property '%s.%s'.",
+				"Projection '%s' includes temporal range property '%s.%s'.",
+				this.getEnclosingProjection().getName(),
 				this.dataTypeProperty.getOwningClassifier().getName(),
 				this.getName()
 			);
@@ -268,7 +269,8 @@ public class AntlrProjectionDataTypeProperty
 		}
 
 		String message = String.format(
-			"Projection property '%s' is declared on line %d and has a forward reference to property '%s' which is declared later in the source file '%s' on line %d.",
+			"Projection '%s' includes '%s', declared on line %d, which is a forward reference to property '%s', declared later in the source file '%s' on line %d.",
+			this.getEnclosingProjection().getName(),
 			this.getName(),
 			this.getElementContext().getStart().getLine(),
 			this.dataTypeProperty,
