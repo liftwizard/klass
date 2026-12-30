@@ -56,8 +56,8 @@ import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OperatorContext;
-import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDirectionContext;
+import cool.klass.model.meta.grammar.KlassParser.OrderByKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageNameContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
@@ -398,9 +398,9 @@ public class ParserBasedTokenCategorizer
 	}
 
 	@Override
-	public void enterOrderByDeclaration(OrderByDeclarationContext ctx)
+	public void enterOrderByKeyword(OrderByKeywordContext ctx)
 	{
-		this.put(ctx.KEYWORD_ORDER_BY().getSymbol(), TokenCategory.KEYWORD_ORDER_BY);
+		this.put(ctx.getStart(), TokenCategory.KEYWORD_ORDER_BY);
 	}
 
 	@Override

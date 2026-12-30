@@ -48,6 +48,8 @@ public class AntlrOrderBy
 	@Nonnull
 	private final AntlrOrderByOwner orderByOwner;
 
+	private AntlrOrderByKeyword keyword;
+
 	@Nonnull
 	private final MutableList<AntlrOrderByMemberReferencePath> orderByMemberReferencePaths = Lists.mutable.empty();
 
@@ -81,6 +83,21 @@ public class AntlrOrderBy
 	public boolean isContext()
 	{
 		return this.orderByOwner instanceof AntlrService;
+	}
+
+	public void enterOrderByKeyword(@Nonnull AntlrOrderByKeyword keyword)
+	{
+		if (this.keyword != null)
+		{
+			throw new AssertionError();
+		}
+		this.keyword = Objects.requireNonNull(keyword);
+	}
+
+	@Nonnull
+	public AntlrOrderByKeyword getKeyword()
+	{
+		return Objects.requireNonNull(this.keyword);
 	}
 
 	@Nonnull

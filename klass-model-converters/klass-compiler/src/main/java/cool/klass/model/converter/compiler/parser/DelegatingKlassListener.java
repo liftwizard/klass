@@ -108,6 +108,7 @@ import cool.klass.model.meta.grammar.KlassParser.OperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDirectionContext;
+import cool.klass.model.meta.grammar.KlassParser.OrderByKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageNameContext;
@@ -1569,6 +1570,20 @@ public class DelegatingKlassListener
 	public void exitOrderByDeclaration(OrderByDeclarationContext ctx)
 	{
 		this.getDelegate().exitOrderByDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterOrderByKeyword(OrderByKeywordContext ctx)
+	{
+		this.getDelegate().enterOrderByKeyword(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitOrderByKeyword(OrderByKeywordContext ctx)
+	{
+		this.getDelegate().exitOrderByKeyword(ctx);
 	}
 
 	@Override

@@ -391,8 +391,8 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		compilerAnnotationHolder.add(
 			"ERR_REF_ORD",
 			message,
-			Lists.immutable.with(this.orderBy.get()),
-			Lists.immutable.<IAntlrElement>with(this.multiplicity).newWithAll(this.getOwnerReferences())
+			Lists.immutable.with(this.orderBy.get().getKeyword(), this.multiplicity),
+			this.getOwnerReferences()
 		);
 	}
 

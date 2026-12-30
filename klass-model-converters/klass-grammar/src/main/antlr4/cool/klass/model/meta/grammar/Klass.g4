@@ -250,7 +250,8 @@ parameterModifier: 'id' | 'version' | 'userId'
       ) {notifyErrorListeners(_input.LT(-1), "Unrecognized Parameter modifier: " + _input.LT(-1).getText(), null);};
 
 // order by
-orderByDeclaration: 'orderBy' ':' orderByMemberReferencePath (',' orderByMemberReferencePath)*;
+orderByDeclaration: orderByKeyword ':' orderByMemberReferencePath (',' orderByMemberReferencePath)*;
+orderByKeyword: 'orderBy';
 orderByMemberReferencePath: thisMemberReferencePath orderByDirection?;
 orderByDirection: 'ascending' | 'descending';
 
