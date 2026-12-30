@@ -174,10 +174,6 @@ fragment OwnedNaturalSelfOneToManyNodeFragment on OwnedNaturalSelfOneToManyNode
 	{
 		...OwnedNaturalSelfOneToManyNodeFragment
 	}
-	source
-	{
-		key
-	}
 }
 
 fragment OwnedNaturalSelfOneToOneNodeFragment on OwnedNaturalSelfOneToOneNode
@@ -187,10 +183,6 @@ fragment OwnedNaturalSelfOneToOneNodeFragment on OwnedNaturalSelfOneToOneNode
 	target
 	{
 		...OwnedNaturalSelfOneToOneNodeFragment
-	}
-	source
-	{
-		key
 	}
 }
 
@@ -234,10 +226,6 @@ fragment OwnedSyntheticSelfOneToManyNodeFragment on OwnedSyntheticSelfOneToManyN
 	{
 		...OwnedSyntheticSelfOneToManyNodeFragment
 	}
-	source
-	{
-		id
-	}
 }
 
 fragment OwnedSyntheticSelfOneToOneNodeFragment on OwnedSyntheticSelfOneToOneNode
@@ -247,10 +235,6 @@ fragment OwnedSyntheticSelfOneToOneNodeFragment on OwnedSyntheticSelfOneToOneNod
 	target
 	{
 		...OwnedSyntheticSelfOneToOneNodeFragment
-	}
-	source
-	{
-		id
 	}
 }
 
@@ -431,10 +415,6 @@ fragment TemporalOwnedSyntheticSelfOneToManyNodeFragment on TemporalOwnedSynthet
 	{
 		...TemporalOwnedSyntheticSelfOneToManyNodeFragment
 	}
-	source
-	{
-		id
-	}
 }
 
 fragment TemporalUnownedNaturalSelfOneToManyNodeFragment on TemporalUnownedNaturalSelfOneToManyNode
@@ -444,10 +424,6 @@ fragment TemporalUnownedNaturalSelfOneToManyNodeFragment on TemporalUnownedNatur
 	systemTo
 	value
 	targets
-	{
-		key
-	}
-	source
 	{
 		key
 	}
@@ -463,10 +439,6 @@ fragment TemporalOwnedNaturalSelfOneToOneNodeFragment on TemporalOwnedNaturalSel
 	{
 		...TemporalOwnedNaturalSelfOneToOneNodeFragment
 	}
-	source
-	{
-		key
-	}
 }
 
 fragment TemporalUnownedSyntheticSelfOneToManyNodeFragment on TemporalUnownedSyntheticSelfOneToManyNode
@@ -476,10 +448,6 @@ fragment TemporalUnownedSyntheticSelfOneToManyNodeFragment on TemporalUnownedSyn
 	systemTo
 	value
 	targets
-	{
-		id
-	}
-	source
 	{
 		id
 	}
@@ -657,10 +625,6 @@ fragment UnownedNaturalSelfOneToManyNodeFragment on UnownedNaturalSelfOneToManyN
 	{
 		key
 	}
-	source
-	{
-		key
-	}
 }
 
 fragment UnownedSyntheticOneToManySourceFragment on UnownedSyntheticOneToManySource
@@ -716,10 +680,6 @@ fragment UnownedSyntheticSelfOneToManyNodeFragment on UnownedSyntheticSelfOneToM
 	id
 	value
 	targets
-	{
-		id
-	}
-	source
 	{
 		id
 	}
@@ -807,15 +767,7 @@ fragment SharedNaturalForeignKeyTwoSelfFragment on SharedNaturalForeignKeyTwoSel
 	{
 		key
 	}
-	source
-	{
-		key
-	}
 	activeTargets
-	{
-		key
-	}
-	sourceWhenActive
 	{
 		key
 	}
@@ -1254,10 +1206,6 @@ fragment AbstractSelfOwningNodeFragment on AbstractSelfOwningNode
 		{
 			...SelfOwningSubclassNodeFragment
 		}
-		parent
-		{
-			key
-		}
 	}
 }
 
@@ -1268,10 +1216,6 @@ fragment SelfOwningSubclassNodeFragment on SelfOwningSubclassNode
 	children
 	{
 		...SelfOwningSubclassNodeFragment
-	}
-	parent
-	{
-		key
 	}
 }
 
