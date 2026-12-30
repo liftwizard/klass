@@ -22,9 +22,11 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
+import cool.klass.model.converter.compiler.state.order.AntlrOrderByKeyword;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.OrderByKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceOrderByDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -84,6 +86,19 @@ public class OrderByPhase
 	{
 		this.orderBy = null;
 		super.exitOrderByDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterOrderByKeyword(@Nonnull OrderByKeywordContext ctx)
+	{
+		super.enterOrderByKeyword(ctx);
+		if (this.compilerState.getCompilerWalk().getOrderByOwner() == null)
+		{
+			return;
+		}
+
+		this.orderBy.enterOrderByKeyword(new AntlrOrderByKeyword(ctx, this.orderBy));
 	}
 
 	@Override
