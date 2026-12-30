@@ -15,7 +15,8 @@
 					"keyword": "final"
 				}
 			],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		},
 		{
 			"name": "enumerationLiterals",
@@ -51,7 +52,8 @@
 						}
 					}
 				}
-			]
+			],
+			"display": null
 		}
 	],
 	"criteria":

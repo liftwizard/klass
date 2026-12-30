@@ -1365,6 +1365,21 @@ fragment InheritedIdFragment on InheritedId
 	value
 }
 
+fragment DisplayTargetFragment on DisplayTarget
+{
+	key
+	label
+	sources
+	{
+		key
+	}
+}
+
+fragment DisplaySourceFragment on DisplaySource
+{
+	key
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

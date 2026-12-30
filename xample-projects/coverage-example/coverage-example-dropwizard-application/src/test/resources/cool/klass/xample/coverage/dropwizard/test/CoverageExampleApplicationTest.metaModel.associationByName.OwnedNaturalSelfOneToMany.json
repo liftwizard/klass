@@ -11,7 +11,8 @@
 			},
 			"direction": "source",
 			"associationEndModifiers": [],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		},
 		{
 			"name": "targets",
@@ -26,7 +27,8 @@
 					"keyword": "owned"
 				}
 			],
-			"orderBys": []
+			"orderBys": [],
+			"display": null
 		}
 	],
 	"criteria":

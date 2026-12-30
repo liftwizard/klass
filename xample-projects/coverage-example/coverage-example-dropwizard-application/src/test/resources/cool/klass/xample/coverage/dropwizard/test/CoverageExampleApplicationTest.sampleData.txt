@@ -136,6 +136,16 @@ key                                        , value
 "CompositeKeyReferenceTargetParent key 1 ☝", "CompositeKeyReferenceTargetParent value 1 ☝"
 "CompositeKeyReferenceTargetParent key 2 ✌", "CompositeKeyReferenceTargetParent value 2 ✌"
 
+class cool.klass.xample.coverage.DisplaySource
+key                    , targetKey
+"DisplaySource key 1 ☝", "DisplayTarget key 1 ☝"
+"DisplaySource key 2 ✌", null
+
+class cool.klass.xample.coverage.DisplayTarget
+key                    , label
+"DisplayTarget key 1 ☝", "DisplayTarget label 1 ☝"
+"DisplayTarget key 2 ✌", "DisplayTarget label 2 ✌"
+
 class cool.klass.xample.coverage.EdgePointFilteredTarget
 systemFrom             , systemTo, key                              , sourceKey               , value
 "1999-12-31 23:59:00.0", null    , "EdgePointFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "EdgePointFilteredTarget value 1 ☝"

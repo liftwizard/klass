@@ -1,0 +1,78 @@
+{
+	"name": "DisplaySourceHasTarget",
+	"packageName": "cool.klass.xample.coverage",
+	"associationEnds": [
+		{
+			"name": "target",
+			"multiplicity": "0..1",
+			"resultType":
+			{
+				"name": "DisplayTarget"
+			},
+			"direction": "source",
+			"associationEndModifiers": [],
+			"orderBys": [],
+			"display":
+			{
+				"thisMemberReferencePath":
+				{
+					"dataTypeProperty":
+					{
+						"name": "label"
+					}
+				}
+			}
+		},
+		{
+			"name": "sources",
+			"multiplicity": "0..*",
+			"resultType":
+			{
+				"name": "DisplaySource"
+			},
+			"direction": "target",
+			"associationEndModifiers": [],
+			"orderBys": [],
+			"display": null
+		}
+	],
+	"criteria":
+	{
+		"__typename": "klass.model.meta.domain.OperatorCriteria",
+		"operator": "==",
+		"sourceExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+			"klass":
+			{
+				"name": "DisplayTarget"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "DisplayTarget"
+				},
+				"name": "key"
+			}
+		},
+		"targetExpressionValue":
+		{
+			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+			"klass":
+			{
+				"name": "DisplaySource"
+			},
+			"associationEnds": [],
+			"dataTypeProperty":
+			{
+				"owningClassifier":
+				{
+					"name": "DisplaySource"
+				},
+				"name": "targetKey"
+			}
+		}
+	}
+}

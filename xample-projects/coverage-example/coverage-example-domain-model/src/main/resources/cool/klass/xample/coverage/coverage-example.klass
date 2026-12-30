@@ -3423,3 +3423,23 @@ class InheritedId
 {
     value: String;
 }
+
+class DisplayTarget
+{
+    key  : String key;
+    label: String;
+}
+
+class DisplaySource
+{
+    key      : String key;
+    targetKey: String? private;
+}
+
+association DisplaySourceHasTarget
+{
+    target : DisplayTarget[0..1] display(this.label);
+    sources: DisplaySource[0..*];
+
+    relationship this.key == DisplaySource.targetKey
+}

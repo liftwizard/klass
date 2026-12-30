@@ -375,6 +375,10 @@ class CoverageExampleApplicationTest
 		);
 		this.assertMetaUrlReturns("metaModel.associationByName.UserHasVersion", "association/UserHasVersion");
 		this.assertMetaUrlReturns(
+			"metaModel.associationByName.DisplaySourceHasTarget",
+			"association/DisplaySourceHasTarget"
+		);
+		this.assertMetaUrlReturns(
 			"metaModel.projectionByName.VersionedOwnedSourceProjection",
 			"projection/VersionedOwnedSourceProjection"
 		);
