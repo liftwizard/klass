@@ -148,7 +148,7 @@ public class AntlrAggregation
 	private void reportToOneAssociationEnd(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		String message = String.format(
-			"Aggregation '%s' requires a to-many association end, but '%s.%s' has multiplicity %s.",
+			"Aggregation '%s' requires a to-many association end, but '%s.%s' is to-one, with multiplicity [%s].",
 			this.function.getPrettyName(),
 			this.owningProperty.getOwningClassifier().getName(),
 			this.associationEnd.getName(),

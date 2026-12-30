@@ -420,7 +420,7 @@ public class AntlrAssociation
 		}
 
 		String message = String.format(
-			"Association end '%s' has multiplicity [%s] but must be optional, since the relationship of association '%s' has criteria beyond matching keys, and an object they exclude has no '%s'.",
+			"Association end '%s' is required, with multiplicity [%s], but must be optional, since the relationship of association '%s' has criteria beyond matching keys, and an object they exclude has no '%s'.",
 			associationEnd,
 			associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
 			this.getName(),
