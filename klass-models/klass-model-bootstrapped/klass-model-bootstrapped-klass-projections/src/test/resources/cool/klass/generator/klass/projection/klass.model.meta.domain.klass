@@ -629,9 +629,6 @@ projection ProjectionElementProjection on ProjectionElement
     ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
-    parent: {
-        id: "ProjectionElement id",
-    },
     RootProjection.classifier: {
         NamedElement.name: "NamedElement name",
     },
@@ -665,9 +662,6 @@ projection RootProjectionProjection on RootProjection
     ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
-    parent: {
-        id: "ProjectionElement id",
-    },
     classifier: {
         name: "NamedElement name",
     },
@@ -687,9 +681,6 @@ projection ProjectionChildProjection on ProjectionChild
     ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
-    parent: {
-        id: "ProjectionElement id",
-    },
     qualifyingClassifier: {
         name: "NamedElement name",
     },
@@ -720,9 +711,6 @@ projection ProjectionWithReferencePropertyProjection on ProjectionWithReferenceP
     ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
-    parent: {
-        id: "ProjectionElement id",
-    },
     qualifyingClassifier: {
         name: "NamedElement name",
     },
@@ -746,9 +734,6 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
     ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
-    parent: {
-        id: "ProjectionElement id",
-    },
     qualifyingClassifier: {
         name: "NamedElement name",
     },
@@ -769,9 +754,6 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
     ordinal: "NamedElement ordinal",
     name: "ProjectionElement name",
     children: ProjectionElementProjection,
-    parent: {
-        id: "ProjectionElement id",
-    },
     qualifyingClassifier: {
         name: "NamedElement name",
     },
@@ -796,9 +778,6 @@ projection ProjectionDataTypePropertyProjection on ProjectionDataTypeProperty
     name: "ProjectionElement name",
     headerText: "ProjectionDataTypeProperty headerText",
     children: ProjectionElementProjection,
-    parent: {
-        id: "ProjectionElement id",
-    },
     qualifyingClassifier: {
         name: "NamedElement name",
     },
