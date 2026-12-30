@@ -663,6 +663,7 @@ public abstract class AntlrClassifier
 				members,
 				inheritedOwners
 					.flatCollect(this::getInheritancePathTo)
+					.newWithAll(inheritedOwners)
 					.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences))
 					.distinct(),
 				AnnotationSeverity.ERROR
