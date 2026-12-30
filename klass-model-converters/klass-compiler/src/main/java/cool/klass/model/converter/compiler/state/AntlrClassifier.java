@@ -459,14 +459,14 @@ public abstract class AntlrClassifier
 
 	protected LazyIterable<AntlrInterface> getDeclaredInterfaces()
 	{
-		return this.interfaceReferences.asLazy().collect(AntlrInterfaceReference::getClassifier);
+		return this.interfaceReferences.asLazy().collect(AntlrInterfaceReference::getReferencedDeclaration);
 	}
 
 	@Override
 	public void enterInterfaceReference(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
 		this.interfaceReferences.add(Objects.requireNonNull(interfaceReference));
-		AntlrInterface iface = interfaceReference.getClassifier();
+		AntlrInterface iface = interfaceReference.getReferencedDeclaration();
 		if (!iface.isNotFound())
 		{
 			this.interfaceReferencesByName.put(iface.getName(), interfaceReference);
@@ -552,7 +552,9 @@ public abstract class AntlrClassifier
 		ImmutableList<IAntlrElement> relatedElements = Lists.immutable.<IAntlrElement>withAll(
 			this.getSuperClassifierReferences().select((each) ->
 				ambiguous.anySatisfy((inherited) ->
-					inherited.contains(each.getClassifier().getPropertyByName(inherited.getFirst().getName()))
+					inherited.contains(
+						each.getReferencedDeclaration().getPropertyByName(inherited.getFirst().getName())
+					)
 				)
 			)
 		);
@@ -648,7 +650,7 @@ public abstract class AntlrClassifier
 			ImmutableList<AntlrClassifier> inheritedOwners = inherited.collect(AntlrProperty::getOwningClassifier);
 			ImmutableList<IAntlrElement> parentReferences = Lists.immutable.withAll(
 				this.getSuperClassifierReferences().select((each) ->
-					each.getClassifier().getHierarchy().anySatisfy(inheritedOwners::contains)
+					each.getReferencedDeclaration().getHierarchy().anySatisfy(inheritedOwners::contains)
 				)
 			);
 			compilerAnnotationHolder.add(
@@ -676,7 +678,7 @@ public abstract class AntlrClassifier
 	{
 		return this.getHierarchy()
 			.flatCollect(AntlrClassifier::getSuperClassifierReferences)
-			.select((each) -> each.getClassifier().getHierarchy().contains(superClassifier))
+			.select((each) -> each.getReferencedDeclaration().getHierarchy().contains(superClassifier))
 			.toImmutableList();
 	}
 
@@ -795,7 +797,7 @@ public abstract class AntlrClassifier
 	{
 		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			if (interfaceReference.getClassifier().isNotFound())
+			if (interfaceReference.getReferencedDeclaration().isNotFound())
 			{
 				String message = String.format(
 					"Cannot find interface '%s'.",
@@ -849,7 +851,7 @@ public abstract class AntlrClassifier
 
 		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			AntlrInterface iface = interfaceReference.getClassifier();
+			AntlrInterface iface = interfaceReference.getReferencedDeclaration();
 			if (!iface.isNotFound() && this.isInterfaceRedundant(interfaceReference))
 			{
 				String message = String.format(
@@ -961,7 +963,7 @@ public abstract class AntlrClassifier
 			.<ImmutableList<AntlrClassifier>>map(Lists.immutable::with)
 			.orElseGet(Lists.immutable::empty)
 			.asLazy()
-			.concatenate(this.interfaceReferences.asLazy().collect(AntlrInterfaceReference::getClassifier));
+			.concatenate(this.interfaceReferences.asLazy().collect(AntlrInterfaceReference::getReferencedDeclaration));
 	}
 
 	protected void reportCircularInheritance(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -1092,7 +1094,7 @@ public abstract class AntlrClassifier
 	{
 		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			AntlrInterface iface = interfaceReference.getClassifier();
+			AntlrInterface iface = interfaceReference.getReferencedDeclaration();
 			if (this.isForwardReference(iface))
 			{
 				String message = String.format(
@@ -1122,8 +1124,8 @@ public abstract class AntlrClassifier
 		return this.interfaceReferences
 			.asLazy()
 			.reject(interfaceReference::equals)
-			.collect(AntlrInterfaceReference::getClassifier)
-			.anySatisfyWith(AntlrClassifier::implementsInterface, interfaceReference.getClassifier());
+			.collect(AntlrInterfaceReference::getReferencedDeclaration)
+			.anySatisfyWith(AntlrClassifier::implementsInterface, interfaceReference.getReferencedDeclaration());
 	}
 
 	protected Bag<String> getDuplicatePropertyNames()

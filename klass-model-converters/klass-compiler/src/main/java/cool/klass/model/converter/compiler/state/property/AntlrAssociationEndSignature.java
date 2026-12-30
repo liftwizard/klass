@@ -184,7 +184,7 @@ public class AntlrAssociationEndSignature
 	@Override
 	public AntlrClassifier getType()
 	{
-		return this.classifierReference.getClassifier();
+		return this.classifierReference.getReferencedDeclaration();
 	}
 
 	@Override

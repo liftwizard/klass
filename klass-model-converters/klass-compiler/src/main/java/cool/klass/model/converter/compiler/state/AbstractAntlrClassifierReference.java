@@ -55,7 +55,7 @@ public abstract class AbstractAntlrClassifierReference<
 	}
 
 	@Nonnull
-	public ClassifierType getClassifier()
+	public ClassifierType getReferencedDeclaration()
 	{
 		return this.classifier;
 	}

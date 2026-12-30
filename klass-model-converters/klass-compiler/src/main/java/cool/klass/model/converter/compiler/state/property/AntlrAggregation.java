@@ -77,9 +77,11 @@ public class AntlrAggregation
 		this.function = Objects.requireNonNull(function);
 		this.functionKeyword = new AntlrAggregateFunction(elementContext.aggregateFunction(), this);
 		this.associationEndReference = Objects.requireNonNull(associationEndReference);
-		this.associationEnd = associationEndReference.getAssociationEnd();
+		this.associationEnd = associationEndReference.getReferencedDeclaration();
 		this.aggregatedPropertyReference = Objects.requireNonNull(aggregatedPropertyReference);
-		this.aggregatedProperty = aggregatedPropertyReference.map(AntlrDataTypePropertyReference::getDataTypeProperty);
+		this.aggregatedProperty = aggregatedPropertyReference.map(
+			AntlrDataTypePropertyReference::getReferencedDeclaration
+		);
 	}
 
 	@Nonnull
@@ -238,7 +240,7 @@ public class AntlrAggregation
 			message,
 			reference,
 			Lists.immutable.with(this.functionKeyword, reference),
-			Lists.immutable.with(reference.getDataTypeProperty()).reject(IAntlrElement::isError),
+			Lists.immutable.with(reference.getReferencedDeclaration()).reject(IAntlrElement::isError),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -272,7 +274,7 @@ public class AntlrAggregation
 	)
 	{
 		String functionName = function.getPrettyName();
-		AntlrDataTypeProperty<?> aggregatedProperty = reference.getDataTypeProperty();
+		AntlrDataTypeProperty<?> aggregatedProperty = reference.getReferencedDeclaration();
 		String aggregatedPropertyName = reference.getElementContext().getText();
 		AntlrClass aggregatedClass = this.associationEnd.getType();
 		if (aggregatedProperty == AntlrDataTypeProperty.AMBIGUOUS)

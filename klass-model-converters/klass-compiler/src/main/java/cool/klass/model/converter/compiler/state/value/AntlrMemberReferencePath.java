@@ -64,13 +64,15 @@ public abstract class AntlrMemberReferencePath
 	@Nonnull
 	public ImmutableList<AntlrAssociationEnd> getAssociationEnds()
 	{
-		return this.associationEndReferences.collect(AntlrAssociationEndReference::getAssociationEnd).toImmutable();
+		return this.associationEndReferences
+			.collect(AntlrAssociationEndReference::getReferencedDeclaration)
+			.toImmutable();
 	}
 
 	@Nonnull
 	public AntlrDataTypeProperty<?> getDataTypeProperty()
 	{
-		return this.dataTypePropertyReference.getDataTypeProperty();
+		return this.dataTypePropertyReference.getReferencedDeclaration();
 	}
 
 	@Nonnull
@@ -78,7 +80,7 @@ public abstract class AntlrMemberReferencePath
 	{
 		return this.associationEndReferences.isEmpty() ?
 			this.klass :
-			this.associationEndReferences.getLast().getAssociationEnd().getType();
+			this.associationEndReferences.getLast().getReferencedDeclaration().getType();
 	}
 
 	@Nonnull
@@ -148,7 +150,7 @@ public abstract class AntlrMemberReferencePath
 		AntlrClass currentClass = this.klass;
 		for (var i = 0; i < this.associationEndReferences.size(); i++)
 		{
-			AntlrAssociationEnd associationEnd = this.associationEndReferences.get(i).getAssociationEnd();
+			AntlrAssociationEnd associationEnd = this.associationEndReferences.get(i).getReferencedDeclaration();
 			if (associationEnd.isNotFound())
 			{
 				currentClass.reportMemberNotFound(
@@ -175,7 +177,7 @@ public abstract class AntlrMemberReferencePath
 			Lists.immutable.with(
 				this.associationEndReferences
 					.get(numAssociationEnds - 1)
-					.getAssociationEnd()
+					.getReferencedDeclaration()
 					.getTypeReference()
 			);
 	}
@@ -187,7 +189,7 @@ public abstract class AntlrMemberReferencePath
 	)
 	{
 		ImmutableList<AntlrAssociationEndReference> toManyReferences = this.associationEndReferences
-			.select((each) -> each.getAssociationEnd().isToMany())
+			.select((each) -> each.getReferencedDeclaration().isToMany())
 			.toImmutableList();
 		if (toManyReferences.isEmpty())
 		{
@@ -195,7 +197,7 @@ public abstract class AntlrMemberReferencePath
 		}
 
 		ImmutableList<AntlrAssociationEnd> toManyEnds = toManyReferences
-			.collect(AntlrAssociationEndReference::getAssociationEnd)
+			.collect(AntlrAssociationEndReference::getReferencedDeclaration)
 			.distinct();
 		ImmutableList<String> names = toManyEnds.collect((each) -> String.format("'%s'", each));
 		String message =
