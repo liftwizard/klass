@@ -169,8 +169,8 @@ public final class ObjectNodeTypeCheckingValidator
 			childJsonNode,
 			concreteClass
 				.getProperties()
+				.select(Property::isWritable)
 				.reject(Property::isPrivate)
-				.reject(Property::isTemporalRange)
 				.collect(NamedElement::getName)
 				.makeString()
 		);

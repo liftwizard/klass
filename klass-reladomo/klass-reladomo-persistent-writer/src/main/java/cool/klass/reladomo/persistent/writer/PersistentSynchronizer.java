@@ -244,10 +244,7 @@ public abstract class PersistentSynchronizer
 	private boolean shouldSkipDataTypeProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
 		return (
-			dataTypeProperty.isForeignKey() ||
-			dataTypeProperty.isAudit() ||
-			dataTypeProperty.isTemporal() ||
-			dataTypeProperty.isComputed() ||
+			!dataTypeProperty.isWritable() ||
 			(dataTypeProperty.isKey() && !this.shouldWriteKey()) ||
 			(dataTypeProperty.isID() && !this.shouldWriteId())
 		);

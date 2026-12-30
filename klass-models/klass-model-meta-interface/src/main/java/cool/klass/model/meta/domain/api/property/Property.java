@@ -40,6 +40,8 @@ public interface Property
 		return this.isDerived();
 	}
 
+	boolean isWritable();
+
 	boolean isPrivate();
 
 	boolean isTemporalRange();

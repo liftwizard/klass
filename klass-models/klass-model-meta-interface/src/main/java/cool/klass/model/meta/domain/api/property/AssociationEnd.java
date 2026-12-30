@@ -109,6 +109,16 @@ public interface AssociationEnd
 		);
 	}
 
+	@Override
+	default boolean isWritable()
+	{
+		return (
+			ReferenceProperty.super.isWritable() &&
+			this.getUnfilteredEndWithSameForeignKey().isEmpty() &&
+			(this.holdsForeignKey() || this.isOwned() || !this.getOwningAssociation().getCriteria().filtersRows())
+		);
+	}
+
 	/**
 	 * Returns whether the class that owns this end holds the foreign key for the association.
 	 */
