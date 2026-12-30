@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FLT_MUL[m ════════════════════════════════════════
-[31mError: Association end 'DummyRequiredFilteredSource.activeTarget' has multiplicity [1..1] but must be optional, since the relationship of association 'RequiredFilteredSourceHasActiveTarget' has criteria beyond matching keys, and an object they exclude has no 'activeTarget'.[m
+[31mError: Association end 'DummyRequiredFilteredSource.activeTarget' is required, with multiplicity [1..1], but must be optional, since the relationship of association 'RequiredFilteredSourceHasActiveTarget' has criteria beyond matching keys, and an object they exclude has no 'activeTarget'.[m
 
 At (ForeignKeyMultiplicityErrorTest.klass:105:38)
 

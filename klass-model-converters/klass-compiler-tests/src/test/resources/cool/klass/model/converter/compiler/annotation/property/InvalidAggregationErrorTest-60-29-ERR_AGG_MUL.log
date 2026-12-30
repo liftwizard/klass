@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_MUL[m ════════════════════════════════════════
-[31mError: Aggregation 'count' requires a to-many association end, but 'Vote.question' has multiplicity 1..1.[m
+[31mError: Aggregation 'count' requires a to-many association end, but 'Vote.question' is to-one, with multiplicity [1..1].[m
 
 At (InvalidAggregationErrorTest.klass:60:30)
 

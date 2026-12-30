@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FOR_MUL[m ════════════════════════════════════════
-[31mError: Association end 'DummyOptionalCompoundSource.requiredTarget' has multiplicity [1..1] but foreign keys [DummyOptionalCompoundSource.targetFirstId, DummyOptionalCompoundSource.targetSecondId] are optional. The properties must match.[m
+[31mError: Association end 'DummyOptionalCompoundSource.requiredTarget' is required, with multiplicity [1..1], but foreign keys [DummyOptionalCompoundSource.targetFirstId, DummyOptionalCompoundSource.targetSecondId] are optional. The properties must match.[m
 
 At (ForeignKeyMultiplicityErrorTest.klass:145:40)
 

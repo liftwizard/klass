@@ -486,7 +486,7 @@ public class AntlrAssociationEnd
 				compilerAnnotationHolder,
 				"ERR_FOR_MUL",
 				AntlrAssociationEnd.getMismatch(
-					"has multiplicity [" + multiplicity + "]",
+					"is required, with multiplicity [" + multiplicity + "],",
 					"optional",
 					optionalForeignKeys
 				),
@@ -506,7 +506,7 @@ public class AntlrAssociationEnd
 			this.reportForeignKeyMismatch(
 				compilerAnnotationHolder,
 				"ERR_FOR_MUL",
-				"has multiplicity [" + multiplicity + "] so %s ought to be optional.",
+				"is optional, with multiplicity [" + multiplicity + "], so %s ought to be optional.",
 				requiredForeignKeys,
 				Lists.immutable
 					.<IAntlrElement>with(this.getMultiplicity())
