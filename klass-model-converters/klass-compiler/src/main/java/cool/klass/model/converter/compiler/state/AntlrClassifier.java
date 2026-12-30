@@ -922,13 +922,21 @@ public abstract class AntlrClassifier
 		@Nonnull MutableList<AntlrDataTypeProperty<?>> foreignKeys
 	)
 	{
+		AntlrAssociationEnd associationEnd = associationEnds.getFirst();
+		String suggestion = "Add an association from '%s' to '%s' with the relationship '%s'.".formatted(
+			associationEnd.getOwningClassifier().getName(),
+			associationEnd.getType().getName(),
+			associationEnd.getKeyRelationship()
+		);
 		String message =
 			foreignKeys.size() == 1 ?
-				"Foreign key '%s' is only matched in relationships that have criteria beyond matching keys, so no association end can set it. It must also be matched in a plain join relationship.".formatted(
-					foreignKeys.getOnly()
+				"Foreign key '%s' is only matched in relationships that have criteria beyond matching keys, so no association end can set it. %s".formatted(
+					foreignKeys.getOnly(),
+					suggestion
 				) :
-				"Foreign keys %s are only matched in relationships that have criteria beyond matching keys, so no association end can set them. They must also be matched in a plain join relationship.".formatted(
-					foreignKeys
+				"Foreign keys %s are only matched in relationships that have criteria beyond matching keys, so no association end can set them. %s".formatted(
+					foreignKeys,
+					suggestion
 				);
 		compilerAnnotationHolder.add(
 			"ERR_FOR_FLT",
