@@ -189,12 +189,8 @@ public final class GraphQLFragmentSourceCodeGenerator
 			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
 			.collect((dataTypeProperty) -> String.format("%s%s%n", indentation, dataTypeProperty.getName()))
 			.makeString("");
-		if (!keyPropertiesSourceCode.isEmpty())
-		{
-			return keyPropertiesSourceCode;
-		}
 
-		return referenceProperty
+		String keyReferencesSourceCode = referenceProperty
 			.getKeyReferencesOfType()
 			.collect(
 				(associationEnd) ->
@@ -208,5 +204,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 					"}\n"
 			)
 			.makeString("");
+
+		return keyPropertiesSourceCode + keyReferencesSourceCode;
 	}
 }
