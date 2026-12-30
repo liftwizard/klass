@@ -1380,6 +1380,66 @@ fragment DisplaySourceFragment on DisplaySource
 	key
 }
 
+fragment InheritedForeignKeyTargetFragment on InheritedForeignKeyTarget
+{
+	key
+	value
+}
+
+fragment AbstractInheritedForeignKeySourceFragment on AbstractInheritedForeignKeySource
+{
+	__typename
+	_klassTypeName
+	key
+	value
+	... on InheritedForeignKeySource
+	{
+		subclassValue
+		target
+		{
+			key
+		}
+	}
+}
+
+fragment InheritedForeignKeySourceFragment on InheritedForeignKeySource
+{
+	key
+	value
+	subclassValue
+	target
+	{
+		key
+	}
+}
+
+fragment AbstractInheritedForeignKeySelfFragment on AbstractInheritedForeignKeySelf
+{
+	__typename
+	_klassTypeName
+	id
+	value
+	... on InheritedForeignKeySelf
+	{
+		subclassValue
+		targets
+		{
+			id
+		}
+	}
+}
+
+fragment InheritedForeignKeySelfFragment on InheritedForeignKeySelf
+{
+	id
+	value
+	subclassValue
+	targets
+	{
+		id
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

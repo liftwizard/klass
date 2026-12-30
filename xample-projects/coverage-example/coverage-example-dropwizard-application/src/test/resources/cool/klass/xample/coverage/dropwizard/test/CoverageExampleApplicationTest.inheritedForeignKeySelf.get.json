@@ -1,0 +1,24 @@
+[
+	{
+		"id": 1,
+		"value": "AbstractInheritedForeignKeySelf value 1 ☝",
+		"subclassValue": "InheritedForeignKeySelf subclassValue 1 ☝",
+		"source":
+		{
+			"id": 1
+		},
+		"targets": [
+			{
+				"id": 1,
+				"value": "AbstractInheritedForeignKeySelf value 1 ☝"
+			}
+		]
+	},
+	{
+		"id": 2,
+		"value": "AbstractInheritedForeignKeySelf value 2 ✌",
+		"subclassValue": "InheritedForeignKeySelf subclassValue 2 ✌",
+		"source": null,
+		"targets": []
+	}
+]
