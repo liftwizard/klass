@@ -42,6 +42,13 @@ public interface AntlrProjectionChild
 	@Nullable
 	ClassifierReferenceContext getClassifierReferenceContext();
 
+	@Nonnull
+	@Override
+	default ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.withAll(this.getDeclaringClassifier().getMembersNamed(this.getName()));
+	}
+
 	default boolean isClassifierQualifierNotFound()
 	{
 		AntlrClassifier declaringClassifier = this.getDeclaringClassifier();

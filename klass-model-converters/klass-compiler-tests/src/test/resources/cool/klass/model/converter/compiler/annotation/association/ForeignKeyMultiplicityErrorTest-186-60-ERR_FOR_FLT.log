@@ -5,6 +5,7 @@ At (ForeignKeyMultiplicityErrorTest.klass:186:61)
 
 [39m  1║ [35mpackage [39mdummy
 [39m175║ [35mclass [39mDummyOnlyFilteredSource
+[39m   ║ [31m      [38;5;8m-----------------------[31m
 [39m176║ [36m{
 [39m178║     [39mtargetId[36m: [35mLong [32mprivate[36m;
 [39m   ║ [31m    [38;5;8m--------[31m

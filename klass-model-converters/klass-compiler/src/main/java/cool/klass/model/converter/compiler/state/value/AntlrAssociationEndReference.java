@@ -25,6 +25,8 @@ import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrAssociationEndReference
 	extends AntlrElement
@@ -57,5 +59,12 @@ public class AntlrAssociationEndReference
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.surroundingElement);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.with(this.associationEnd);
 	}
 }

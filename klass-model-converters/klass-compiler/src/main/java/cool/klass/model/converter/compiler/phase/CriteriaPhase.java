@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -423,11 +424,12 @@ public class CriteriaPhase
 			return;
 		}
 
-		this.memberReferencePath = new AntlrTypeMemberReferencePath(
-			ctx,
-			domainModel.getClassByName(className),
-			this.getOwner()
+		AntlrClass klass = domainModel.getClassByName(className);
+		var typeMemberReferencePath = new AntlrTypeMemberReferencePath(ctx, klass, this.getOwner());
+		typeMemberReferencePath.enterClassReference(
+			new AntlrClassReference(ctx.classReference(), typeMemberReferencePath, klass)
 		);
+		this.memberReferencePath = typeMemberReferencePath;
 		this.enterExpressionValue(this.memberReferencePath);
 	}
 

@@ -22,6 +22,8 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrDataTypeReference
 	extends AntlrElement
@@ -29,13 +31,18 @@ public class AntlrDataTypeReference
 	@Nonnull
 	private final IAntlrElement dataTypeReferenceOwner;
 
+	@Nonnull
+	private final AntlrType dataType;
+
 	public AntlrDataTypeReference(
 		@Nonnull ParserRuleContext dataTypeReferenceContext,
-		@Nonnull IAntlrElement dataTypeReferenceOwner
+		@Nonnull IAntlrElement dataTypeReferenceOwner,
+		@Nonnull AntlrType dataType
 	)
 	{
 		super(dataTypeReferenceContext);
 		this.dataTypeReferenceOwner = Objects.requireNonNull(dataTypeReferenceOwner);
+		this.dataType = Objects.requireNonNull(dataType);
 	}
 
 	@Nonnull
@@ -43,5 +50,12 @@ public class AntlrDataTypeReference
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.dataTypeReferenceOwner);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	{
+		return Lists.immutable.with(this.dataType);
 	}
 }
