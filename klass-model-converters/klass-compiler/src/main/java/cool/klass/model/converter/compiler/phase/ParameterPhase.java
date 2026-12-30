@@ -127,10 +127,9 @@ public class ParameterPhase
 			ctx,
 			parameterOwner.getNextParameterOrdinal(),
 			identifierContext,
-			type,
 			parameterOwner
 		);
-		this.parameter.enterDataTypeReference(new AntlrDataTypeReference(typeContext, this.parameter, type));
+		this.parameter.enterDataTypeReference(new AntlrDataTypeReference<>(typeContext, this.parameter, type));
 		parameterOwner.enterParameterDeclaration(this.parameter);
 	}
 

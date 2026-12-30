@@ -43,10 +43,16 @@ public class AntlrEnumerationProperty
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrClassifier.NOT_FOUND,
-		false,
-		AntlrEnumeration.NOT_FOUND
+		false
 	)
 	{
+		@Nonnull
+		@Override
+		public AntlrEnumeration getType()
+		{
+			return AntlrEnumeration.NOT_FOUND;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -56,11 +62,7 @@ public class AntlrEnumerationProperty
 
 	// </editor-fold>
 
-	// TODO: Check that it's not NOT_FOUND
-	@Nonnull
-	private final AntlrEnumeration enumeration;
-
-	private AntlrDataTypeReference enumerationReference;
+	private AntlrDataTypeReference<AntlrEnumeration> enumerationReference;
 
 	private EnumerationPropertyBuilder elementBuilder;
 
@@ -69,19 +71,17 @@ public class AntlrEnumerationProperty
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
-		boolean isOptional,
-		@Nonnull AntlrEnumeration enumeration
+		boolean isOptional
 	)
 	{
 		super(elementContext, ordinal, nameContext, owningClassifier, isOptional);
-		this.enumeration = Objects.requireNonNull(enumeration);
 	}
 
 	@Nonnull
 	@Override
 	public AntlrEnumeration getType()
 	{
-		return this.enumeration;
+		return this.enumerationReference.getReferencedDeclaration();
 	}
 
 	@Override
@@ -90,7 +90,7 @@ public class AntlrEnumerationProperty
 		return this.getElementContext().enumerationReference();
 	}
 
-	public void enterEnumerationReference(@Nonnull AntlrDataTypeReference enumerationReference)
+	public void enterEnumerationReference(@Nonnull AntlrDataTypeReference<AntlrEnumeration> enumerationReference)
 	{
 		if (this.enumerationReference != null)
 		{
@@ -101,7 +101,7 @@ public class AntlrEnumerationProperty
 
 	@Nonnull
 	@Override
-	public AntlrDataTypeReference getDataTypeReference()
+	public AntlrDataTypeReference<AntlrEnumeration> getDataTypeReference()
 	{
 		return this.enumerationReference;
 	}
@@ -121,7 +121,7 @@ public class AntlrEnumerationProperty
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),
-			this.enumeration.getElementBuilder(),
+			this.getType().getElementBuilder(),
 			this.owningClassifier.getElementBuilder(),
 			this.isOptional
 		);
@@ -161,7 +161,7 @@ public class AntlrEnumerationProperty
 
 	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.enumeration.isNotFound())
+		if (!this.getType().isNotFound())
 		{
 			return;
 		}
@@ -173,7 +173,7 @@ public class AntlrEnumerationProperty
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference(this.enumeration))
+		if (!this.isForwardReference(this.getType()))
 		{
 			return;
 		}
@@ -182,9 +182,9 @@ public class AntlrEnumerationProperty
 			"Enumeration property '%s' is declared on line %d and has a forward reference to enumeration '%s' which is declared later in the source file '%s' on line %d.",
 			this,
 			this.getElementContext().getStart().getLine(),
-			this.enumeration.getName(),
+			this.getType().getName(),
 			this.getCompilationUnit().get().getSourceName(),
-			this.enumeration.getElementContext().getStart().getLine()
+			this.getType().getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().enumerationReference());
 	}

@@ -117,12 +117,11 @@ public class PropertyPhase
 			compilerWalk.getNumClassifierMembers(),
 			ctx.identifier(),
 			this.getClassifier(),
-			isOptional,
-			primitiveTypeState
+			isOptional
 		);
 
 		primitiveProperty.enterPrimitiveTypeReference(
-			new AntlrDataTypeReference(ctx.primitiveType(), primitiveProperty, primitiveTypeState)
+			new AntlrDataTypeReference<>(ctx.primitiveType(), primitiveProperty, primitiveTypeState)
 		);
 		this.getClassifier().enterDataTypeProperty(primitiveProperty);
 
@@ -143,12 +142,11 @@ public class PropertyPhase
 			compilerWalk.getNumClassifierMembers(),
 			ctx.identifier(),
 			this.getClassifier(),
-			isOptional,
-			enumeration
+			isOptional
 		);
 
 		enumerationProperty.enterEnumerationReference(
-			new AntlrDataTypeReference(ctx.enumerationReference(), enumerationProperty, enumeration)
+			new AntlrDataTypeReference<>(ctx.enumerationReference(), enumerationProperty, enumeration)
 		);
 		this.getClassifier().enterDataTypeProperty(enumerationProperty);
 

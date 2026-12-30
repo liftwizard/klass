@@ -97,7 +97,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		@Override
-		public AntlrDataTypeReference getDataTypeReference()
+		public AntlrDataTypeReference<?> getDataTypeReference()
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".getDataTypeReference() not implemented yet"
@@ -163,7 +163,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		@Override
-		public AntlrDataTypeReference getDataTypeReference()
+		public AntlrDataTypeReference<?> getDataTypeReference()
 		{
 			throw new UnsupportedOperationException(
 				this.getClass().getSimpleName() + ".getDataTypeReference() not implemented yet"
@@ -267,7 +267,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	protected abstract ParserRuleContext getTypeParserRuleContext();
 
 	@Nonnull
-	public abstract AntlrDataTypeReference getDataTypeReference();
+	public abstract AntlrDataTypeReference<?> getDataTypeReference();
 
 	public void addObjectStorage(@Nonnull AntlrObjectStorage objectStorage)
 	{
