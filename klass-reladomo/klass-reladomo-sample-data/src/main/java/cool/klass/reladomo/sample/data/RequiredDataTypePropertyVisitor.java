@@ -20,10 +20,18 @@ import java.time.LocalDateTime;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.meta.domain.api.Klass;
+import org.eclipse.collections.api.list.ImmutableList;
+
 public class RequiredDataTypePropertyVisitor
 	extends AbstractDataTypePropertyVisitor
 {
 	private static final LocalDateTime LOCAL_DATE_TIME = LocalDateTime.of(1999, 12, 31, 23, 59);
+
+	public RequiredDataTypePropertyVisitor(@Nonnull ImmutableList<Klass> classes)
+	{
+		super(classes);
+	}
 
 	@Nonnull
 	@Override

@@ -1,0 +1,20 @@
+[
+	{
+		"key": "InheritedKeySubclassSource key 1 ☝",
+		"secondSubclassKey": "AbstractInheritedProperties key 3 ☝",
+		"secondSubclass":
+		{
+			"key": "AbstractInheritedProperties key 3 ☝",
+			"secondRequiredString": "InheritedPropertiesSecondSubclass secondRequiredString 1 ☝"
+		}
+	},
+	{
+		"key": "InheritedKeySubclassSource key 2 ✌",
+		"secondSubclassKey": "AbstractInheritedProperties key 4 ✌",
+		"secondSubclass":
+		{
+			"key": "AbstractInheritedProperties key 4 ✌",
+			"secondRequiredString": "InheritedPropertiesSecondSubclass secondRequiredString 2 ✌"
+		}
+	}
+]

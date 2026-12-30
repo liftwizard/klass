@@ -1380,6 +1380,30 @@ fragment DisplaySourceFragment on DisplaySource
 	key
 }
 
+fragment InheritedKeySubclassSourceFragment on InheritedKeySubclassSource
+{
+	key
+	secondSubclass
+	{
+		key
+	}
+}
+
+fragment InheritedKeySuperAndSubclassSourceFragment on InheritedKeySuperAndSubclassSource
+{
+	key
+	superclass
+	{
+		__typename
+		_klassTypeName
+		key
+	}
+	secondSubclass
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
