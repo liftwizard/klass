@@ -302,7 +302,12 @@ public class AntlrProjectionProjectionReference
 			this.getCompilationUnit().get().getSourceName(),
 			this.referencedProjection.getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().projectionReference());
+		compilerAnnotationHolder.add(
+			"ERR_FWD_REF",
+			message,
+			Lists.immutable.with(this.projectionReference),
+			Lists.immutable.with(this, this.referencedProjection)
+		);
 	}
 
 	@Override

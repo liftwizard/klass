@@ -1116,7 +1116,12 @@ public abstract class AntlrClassifier
 					this.getCompilationUnit().get().getSourceName(),
 					iface.getElementContext().getStart().getLine()
 				);
-				compilerAnnotationHolder.add("ERR_FWD_REF", message, interfaceReference);
+				compilerAnnotationHolder.add(
+					"ERR_FWD_REF",
+					message,
+					Lists.immutable.with(interfaceReference),
+					Lists.immutable.with(iface)
+				);
 			}
 		}
 	}
