@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import org.eclipse.collections.api.factory.Lists;
@@ -118,9 +117,7 @@ public final class KlassProjectionSourceCodeGenerator
 			classifier.getDataTypeProperties();
 
 		return dataTypeProperties
-			.reject(DataTypeProperty::isPrivate)
-			.reject(DataTypeProperty::isTemporalRange)
-			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
+			.select(DataTypeProperty::isIncludedInDefaultProjection)
 			.collectWith(KlassProjectionSourceCodeGenerator::getDataTypePropertySourceCode, subClassMode);
 	}
 
@@ -143,8 +140,7 @@ public final class KlassProjectionSourceCodeGenerator
 			classifier.getReferenceProperties();
 
 		return properties
-			.select(KlassProjectionSourceCodeGenerator::includeInProjection)
-			.reject(ReferenceProperty::isPrivate)
+			.select(ReferenceProperty::isIncludedInDefaultProjection)
 			.collectWith(KlassProjectionSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
 	}
 
@@ -207,15 +203,6 @@ public final class KlassProjectionSourceCodeGenerator
 			referenceProperty.getName(),
 			keysSourceCode,
 			indentation
-		);
-	}
-
-	private static boolean includeInProjection(ReferenceProperty referenceProperty)
-	{
-		return (
-			!(referenceProperty instanceof AssociationEnd associationEnd) ||
-			associationEnd.getOwningAssociation().getTargetAssociationEnd() == associationEnd ||
-			(associationEnd.isToSelf() && associationEnd.getMultiplicity().isToOne())
 		);
 	}
 }

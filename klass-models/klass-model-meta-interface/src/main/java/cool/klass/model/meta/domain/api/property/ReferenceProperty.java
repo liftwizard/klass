@@ -107,4 +107,9 @@ public interface ReferenceProperty
 	{
 		return this.getOwningClassifier().equals(this.getType());
 	}
+
+	default boolean isIncludedInDefaultProjection()
+	{
+		return !this.isPrivate();
+	}
 }

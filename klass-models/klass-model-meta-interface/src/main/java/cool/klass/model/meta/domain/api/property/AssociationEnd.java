@@ -99,6 +99,16 @@ public interface AssociationEnd
 		return this.getOpposite().isVersion();
 	}
 
+	@Override
+	default boolean isIncludedInDefaultProjection()
+	{
+		return (
+			ReferenceProperty.super.isIncludedInDefaultProjection() &&
+			(this.getOwningAssociation().getTargetAssociationEnd() == this ||
+				(this.isToSelf() && this.getMultiplicity().isToOne()))
+		);
+	}
+
 	/**
 	 * Returns whether the class that owns this end holds the foreign key for the association.
 	 */
