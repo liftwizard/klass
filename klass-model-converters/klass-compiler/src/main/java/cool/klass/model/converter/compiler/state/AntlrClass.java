@@ -666,10 +666,10 @@ public class AntlrClass
 		if (this.isForwardReference(klass))
 		{
 			String message = String.format(
-				"Class '%s' is declared on line %d and has a forward reference to super class '%s' which is declared later in the source file '%s' on line %d.",
+				"Class '%s' has a forward reference to super class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 				this.getName(),
-				this.getElementContext().getStart().getLine(),
 				klass.getName(),
+				this.superClassReference.getElementContext().getStart().getLine(),
 				this.getCompilationUnit().get().getSourceName(),
 				klass.getElementContext().getStart().getLine()
 			);

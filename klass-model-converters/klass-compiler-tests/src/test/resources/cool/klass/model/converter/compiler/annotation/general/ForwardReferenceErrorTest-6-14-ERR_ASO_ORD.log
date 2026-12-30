@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_ASO_ORD[m ════════════════════════════════════════
-[31mError: Association end 'ClassWithEnumerationProperty.children' is declared on line 6 and has a forward reference to type 'ClassWithEnumerationProperty' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 27.[m
+[31mError: Association end 'ClassWithEnumerationProperty.children' has a forward reference to type 'ClassWithEnumerationProperty' on line 6, which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 27.[m
 
 At (ForwardReferenceErrorTest.klass:6:15)
 

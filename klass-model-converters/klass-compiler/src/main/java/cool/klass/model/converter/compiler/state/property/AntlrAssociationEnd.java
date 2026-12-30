@@ -449,10 +449,10 @@ public class AntlrAssociationEnd
 			return;
 		}
 		String message = String.format(
-			"Association end '%s' is declared on line %d and has a forward reference to type '%s' which is declared later in the source file '%s' on line %d.",
+			"Association end '%s' has a forward reference to type '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this,
-			this.getElementContext().getStart().getLine(),
 			this.getType().getName(),
+			this.classReference.getElementContext().getStart().getLine(),
 			this.getCompilationUnit().get().getSourceName(),
 			this.getType().getElementContext().getStart().getLine()
 		);

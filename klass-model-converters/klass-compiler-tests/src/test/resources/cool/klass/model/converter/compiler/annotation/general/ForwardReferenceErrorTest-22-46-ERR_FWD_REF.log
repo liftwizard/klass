@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FWD_REF[m ════════════════════════════════════════
-[31mError: Projection 'ProjectionWithForwardReferences' is declared on line 22 and has a forward reference to classifier 'ClassWithEnumerationProperty' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 27.[m
+[31mError: Projection 'ProjectionWithForwardReferences' has a forward reference to classifier 'ClassWithEnumerationProperty' on line 22, which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 27.[m
 
 At (ForwardReferenceErrorTest.klass:22:47)
 
