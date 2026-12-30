@@ -29,7 +29,12 @@ public interface StringLiteralValue
 	@Nonnull
 	default String getQuotedValue()
 	{
-		String value = this.getValue();
+		return StringLiteralValue.quote(this.getValue());
+	}
+
+	@Nonnull
+	static String quote(@Nonnull String value)
+	{
 		var result = new StringBuilder(value.length() + 2);
 		result.append('"');
 		for (var i = 0; i < value.length(); i++)
