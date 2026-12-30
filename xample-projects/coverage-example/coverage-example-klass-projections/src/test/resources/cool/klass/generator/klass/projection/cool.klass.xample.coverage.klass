@@ -144,9 +144,6 @@ projection OwnedNaturalSelfOneToManyNodeProjection on OwnedNaturalSelfOneToManyN
     key: "OwnedNaturalSelfOneToManyNode key",
     value: "OwnedNaturalSelfOneToManyNode value",
     targets: OwnedNaturalSelfOneToManyNodeProjection,
-    source: {
-        key: "OwnedNaturalSelfOneToManyNode key",
-    },
 }
 
 projection OwnedNaturalSelfOneToOneNodeProjection on OwnedNaturalSelfOneToOneNode
@@ -154,9 +151,6 @@ projection OwnedNaturalSelfOneToOneNodeProjection on OwnedNaturalSelfOneToOneNod
     key: "OwnedNaturalSelfOneToOneNode key",
     value: "OwnedNaturalSelfOneToOneNode value",
     target: OwnedNaturalSelfOneToOneNodeProjection,
-    source: {
-        key: "OwnedNaturalSelfOneToOneNode key",
-    },
 }
 
 projection OwnedSyntheticOneToManySourceProjection on OwnedSyntheticOneToManySource
@@ -190,9 +184,6 @@ projection OwnedSyntheticSelfOneToManyNodeProjection on OwnedSyntheticSelfOneToM
     id: "OwnedSyntheticSelfOneToManyNode id",
     value: "OwnedSyntheticSelfOneToManyNode value",
     targets: OwnedSyntheticSelfOneToManyNodeProjection,
-    source: {
-        id: "OwnedSyntheticSelfOneToManyNode id",
-    },
 }
 
 projection OwnedSyntheticSelfOneToOneNodeProjection on OwnedSyntheticSelfOneToOneNode
@@ -200,9 +191,6 @@ projection OwnedSyntheticSelfOneToOneNodeProjection on OwnedSyntheticSelfOneToOn
     id: "OwnedSyntheticSelfOneToOneNode id",
     value: "OwnedSyntheticSelfOneToOneNode value",
     target: OwnedSyntheticSelfOneToOneNodeProjection,
-    source: {
-        id: "OwnedSyntheticSelfOneToOneNode id",
-    },
 }
 
 projection VersionedOwnedSourceProjection on VersionedOwnedSource
@@ -352,9 +340,6 @@ projection TemporalOwnedSyntheticSelfOneToManyNodeProjection on TemporalOwnedSyn
     systemTo: "TemporalOwnedSyntheticSelfOneToManyNode systemTo",
     value: "TemporalOwnedSyntheticSelfOneToManyNode value",
     targets: TemporalOwnedSyntheticSelfOneToManyNodeProjection,
-    source: {
-        id: "TemporalOwnedSyntheticSelfOneToManyNode id",
-    },
 }
 
 projection TemporalUnownedNaturalSelfOneToManyNodeProjection on TemporalUnownedNaturalSelfOneToManyNode
@@ -366,9 +351,6 @@ projection TemporalUnownedNaturalSelfOneToManyNodeProjection on TemporalUnownedN
     targets: {
         key: "TemporalUnownedNaturalSelfOneToManyNode key",
     },
-    source: {
-        key: "TemporalUnownedNaturalSelfOneToManyNode key",
-    },
 }
 
 projection TemporalOwnedNaturalSelfOneToOneNodeProjection on TemporalOwnedNaturalSelfOneToOneNode
@@ -378,9 +360,6 @@ projection TemporalOwnedNaturalSelfOneToOneNodeProjection on TemporalOwnedNatura
     systemTo: "TemporalOwnedNaturalSelfOneToOneNode systemTo",
     value: "TemporalOwnedNaturalSelfOneToOneNode value",
     target: TemporalOwnedNaturalSelfOneToOneNodeProjection,
-    source: {
-        key: "TemporalOwnedNaturalSelfOneToOneNode key",
-    },
 }
 
 projection TemporalUnownedSyntheticSelfOneToManyNodeProjection on TemporalUnownedSyntheticSelfOneToManyNode
@@ -390,9 +369,6 @@ projection TemporalUnownedSyntheticSelfOneToManyNodeProjection on TemporalUnowne
     systemTo: "TemporalUnownedSyntheticSelfOneToManyNode systemTo",
     value: "TemporalUnownedSyntheticSelfOneToManyNode value",
     targets: {
-        id: "TemporalUnownedSyntheticSelfOneToManyNode id",
-    },
-    source: {
         id: "TemporalUnownedSyntheticSelfOneToManyNode id",
     },
 }
@@ -548,9 +524,6 @@ projection UnownedNaturalSelfOneToManyNodeProjection on UnownedNaturalSelfOneToM
     targets: {
         key: "UnownedNaturalSelfOneToManyNode key",
     },
-    source: {
-        key: "UnownedNaturalSelfOneToManyNode key",
-    },
 }
 
 projection UnownedSyntheticOneToManySourceProjection on UnownedSyntheticOneToManySource
@@ -603,9 +576,6 @@ projection UnownedSyntheticSelfOneToManyNodeProjection on UnownedSyntheticSelfOn
     id: "UnownedSyntheticSelfOneToManyNode id",
     value: "UnownedSyntheticSelfOneToManyNode value",
     targets: {
-        id: "UnownedSyntheticSelfOneToManyNode id",
-    },
-    source: {
         id: "UnownedSyntheticSelfOneToManyNode id",
     },
 }
@@ -684,13 +654,7 @@ projection SharedNaturalForeignKeyTwoSelfProjection on SharedNaturalForeignKeyTw
     targets: {
         key: "SharedNaturalForeignKeyTwoSelf key",
     },
-    source: {
-        key: "SharedNaturalForeignKeyTwoSelf key",
-    },
     activeTargets: {
-        key: "SharedNaturalForeignKeyTwoSelf key",
-    },
-    sourceWhenActive: {
         key: "SharedNaturalForeignKeyTwoSelf key",
     },
 }
@@ -1037,9 +1001,6 @@ projection AbstractSelfOwningNodeProjection on AbstractSelfOwningNode
     key: "AbstractSelfOwningNode key",
     value: "AbstractSelfOwningNode value",
     SelfOwningSubclassNode.children: SelfOwningSubclassNodeProjection,
-    SelfOwningSubclassNode.parent: {
-        AbstractSelfOwningNode.key: "AbstractSelfOwningNode key",
-    },
 }
 
 projection SelfOwningSubclassNodeProjection on SelfOwningSubclassNode
@@ -1047,9 +1008,6 @@ projection SelfOwningSubclassNodeProjection on SelfOwningSubclassNode
     key: "AbstractSelfOwningNode key",
     value: "AbstractSelfOwningNode value",
     children: SelfOwningSubclassNodeProjection,
-    parent: {
-        key: "AbstractSelfOwningNode key",
-    },
 }
 
 projection AggregatePropertiesSourceProjection on AggregatePropertiesSource
