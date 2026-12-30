@@ -1,5 +1,5 @@
 {
 	value: "source value 1",
-	detail: { detail: "changed detail" },
-	moreDetail: { moreDetail: "changed more detail" },
+	detail: {detail: "changed detail"},
+	moreDetail: {moreDetail: "changed more detail"},
 }
