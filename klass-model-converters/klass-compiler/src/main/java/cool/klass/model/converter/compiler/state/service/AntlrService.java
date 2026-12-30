@@ -212,7 +212,7 @@ public class AntlrService
 		ImmutableList<AntlrParameter> urlParameters = this.url.getFormalParametersByName().toImmutableList();
 
 		MutableSet<AntlrParameter> referencedParameters = this.parameterReferences
-			.collect(AntlrParameterReference::getAntlrParameter)
+			.collect(AntlrParameterReference::getReferencedDeclaration)
 			.toSet();
 
 		for (AntlrParameter parameter : urlParameters)

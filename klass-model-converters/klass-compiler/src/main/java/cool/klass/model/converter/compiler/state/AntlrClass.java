@@ -698,7 +698,7 @@ public class AntlrClass
 	{
 		return (
 			(this.superClass.isPresent() &&
-				this.superClass.get().implementsInterface(interfaceReference.getClassifier())) ||
+				this.superClass.get().implementsInterface(interfaceReference.getReferencedDeclaration())) ||
 			this.anotherInterfaceImplements(interfaceReference)
 		);
 	}

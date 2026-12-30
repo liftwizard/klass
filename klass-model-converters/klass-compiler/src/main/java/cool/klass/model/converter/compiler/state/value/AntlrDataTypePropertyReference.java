@@ -47,7 +47,7 @@ public class AntlrDataTypePropertyReference
 	}
 
 	@Nonnull
-	public AntlrDataTypeProperty<?> getDataTypeProperty()
+	public AntlrDataTypeProperty<?> getReferencedDeclaration()
 	{
 		return this.dataTypeProperty;
 	}

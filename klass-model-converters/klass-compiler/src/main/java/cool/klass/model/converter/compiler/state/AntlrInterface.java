@@ -262,7 +262,7 @@ public class AntlrInterface
 
 		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
-			AntlrInterface iface = interfaceReference.getClassifier();
+			AntlrInterface iface = interfaceReference.getReferencedDeclaration();
 			if (iface.stronglyConnectedComponentRoot == this.stronglyConnectedComponentRoot)
 			{
 				String message = String.format(

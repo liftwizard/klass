@@ -47,7 +47,7 @@ public class AntlrAssociationEndReference
 	}
 
 	@Nonnull
-	public AntlrAssociationEnd getAssociationEnd()
+	public AntlrAssociationEnd getReferencedDeclaration()
 	{
 		return this.associationEnd;
 	}

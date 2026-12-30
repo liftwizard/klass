@@ -53,7 +53,7 @@ public class AntlrParameterReference
 	}
 
 	@Nonnull
-	public AntlrParameter getAntlrParameter()
+	public AntlrParameter getReferencedDeclaration()
 	{
 		return this.antlrParameter;
 	}
