@@ -113,6 +113,14 @@ public class AntlrProjection
 	}
 
 	@Nonnull
+	@Override
+	public AntlrProjection getEnclosingProjection()
+	{
+		return this;
+	}
+
+	@Nonnull
+	@Override
 	public AntlrClassifierReference getClassifierReference()
 	{
 		return Objects.requireNonNull(this.classifierReference);

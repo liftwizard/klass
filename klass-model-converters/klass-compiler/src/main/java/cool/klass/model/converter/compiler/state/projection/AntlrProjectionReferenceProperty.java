@@ -25,6 +25,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
@@ -137,6 +138,29 @@ public class AntlrProjectionReferenceProperty
 
 	@Nonnull
 	@Override
+	public AntlrProjection getEnclosingProjection()
+	{
+		return this.getParent().getEnclosingProjection();
+	}
+
+	@Nonnull
+	@Override
+	public AbstractAntlrClassifierReference<?, ?, ?> getClassifierReference()
+	{
+		return this.referenceProperty.getTypeReference();
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getClassifierPathElements()
+	{
+		return this.getPropertyNameElements(this.referenceProperty)
+			.newWith(this)
+			.newWith(this.getClassifierReference());
+	}
+
+	@Nonnull
+	@Override
 	public ProjectionReferencePropertyBuilder build()
 	{
 		if (this.projectionReferencePropertyBuilder != null)
@@ -233,7 +257,9 @@ public class AntlrProjectionReferenceProperty
 					message,
 					this,
 					Lists.immutable.with(this.block, dataTypeProperty.getDataTypeReference()),
-					Lists.immutable.<IAntlrElement>with(this).newWithAll(dataTypeProperty.getQualifiedNameElements()),
+					Lists.immutable
+						.<IAntlrElement>with(this)
+						.newWithAll(this.getPropertyNameElements(dataTypeProperty)),
 					AnnotationSeverity.ERROR
 				);
 			}
@@ -282,7 +308,12 @@ public class AntlrProjectionReferenceProperty
 			this.getCompilationUnit().get().getSourceName(),
 			this.referenceProperty.getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().identifier());
+		compilerAnnotationHolder.add(
+			"ERR_FWD_REF",
+			message,
+			Lists.immutable.with(this),
+			this.getPropertyNameElements(this.referenceProperty)
+		);
 	}
 
 	@Override
