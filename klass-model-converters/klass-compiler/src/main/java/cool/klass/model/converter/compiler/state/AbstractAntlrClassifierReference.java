@@ -63,6 +63,16 @@ public abstract class AbstractAntlrClassifierReference<
 	}
 
 	@Nonnull
+	public ImmutableList<IAntlrElement> getPathTo(@Nonnull AntlrClassifier owningClassifier)
+	{
+		return this.classifier == owningClassifier ?
+			Lists.immutable.with(this) :
+			Lists.immutable
+				.<IAntlrElement>with(this, this.classifier)
+				.newWithAll(this.classifier.getInheritancePathTo(owningClassifier));
+	}
+
+	@Nonnull
 	@Override
 	public ImmutableList<IAntlrElement> getReferencedDeclarations()
 	{

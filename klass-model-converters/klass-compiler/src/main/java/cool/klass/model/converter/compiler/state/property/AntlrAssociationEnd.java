@@ -252,7 +252,7 @@ public class AntlrAssociationEnd
 			message,
 			Lists.immutable.with(this),
 			Lists.immutable
-				.<IAntlrElement>with(this.opposite.classReference, this.getType())
+				.<IAntlrElement>with(this.opposite.classReference, this.classReference)
 				.newWithAll(sharedKeys)
 				.newWithAll(sharedKeys.flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey))
 				.newWithAll(oppositeForeignKeys.flatCollect(this.opposite::getForeignKeyReferences))
@@ -323,7 +323,7 @@ public class AntlrAssociationEnd
 				"ERR_VER_END",
 				message,
 				Lists.immutable.<IAntlrElement>with(this.classReference).newWithAll(this.getModifiersByName("version")),
-				Lists.immutable.<IAntlrElement>with(this.getType(), this.opposite.classReference)
+				Lists.immutable.with(this.opposite.classReference)
 			);
 		}
 		if (
@@ -460,7 +460,7 @@ public class AntlrAssociationEnd
 			"ERR_ASO_ORD",
 			message,
 			Lists.immutable.with(this.classReference),
-			this.getOwnerReferences()
+			this.getOwnerReferences().newWith(this.getType())
 		);
 	}
 

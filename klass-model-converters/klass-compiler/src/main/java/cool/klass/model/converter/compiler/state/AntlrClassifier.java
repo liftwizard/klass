@@ -556,12 +556,16 @@ public abstract class AntlrClassifier
 				)
 			)
 		);
+		ImmutableList<AntlrProperty> ambiguousProperties = ambiguous.flatCollect((inherited) -> inherited);
 		compilerAnnotationHolder.add(
 			"ERR_OVR_AMB",
 			message,
 			relatedElements.getFirst(),
-			ambiguous.flatCollect((inherited) -> inherited),
-			relatedElements,
+			ambiguousProperties,
+			ambiguousProperties
+				.collect(AntlrProperty::getOwningClassifier)
+				.flatCollect(this::getInheritancePathTo)
+				.distinct(),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -656,7 +660,10 @@ public abstract class AntlrClassifier
 				message,
 				declared.isEmpty() ? parentReferences.getFirst() : declared.getFirst(),
 				members,
-				parentReferences.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences)),
+				inheritedOwners
+					.flatCollect(this::getInheritancePathTo)
+					.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences))
+					.distinct(),
 				AnnotationSeverity.ERROR
 			);
 		}
@@ -678,6 +685,15 @@ public abstract class AntlrClassifier
 			.flatCollect(AntlrClassifier::getSuperClassifierReferences)
 			.select((each) -> each.getClassifier().getHierarchy().contains(superClassifier))
 			.toImmutableList();
+	}
+
+	public ImmutableList<IAntlrElement> getInheritancePathTo(@Nonnull AntlrClassifier superClassifier)
+	{
+		return this.getSuperClassifierReferencesTo(superClassifier).flatCollect((reference) ->
+			reference.getClassifier() == superClassifier ?
+				Lists.immutable.<IAntlrElement>with(reference) :
+				Lists.immutable.<IAntlrElement>with(reference, reference.getClassifier())
+		);
 	}
 
 	private void reportDuplicatePropertyNames(
@@ -1103,7 +1119,12 @@ public abstract class AntlrClassifier
 					this.getCompilationUnit().get().getSourceName(),
 					iface.getElementContext().getStart().getLine()
 				);
-				compilerAnnotationHolder.add("ERR_FWD_REF", message, interfaceReference);
+				compilerAnnotationHolder.add(
+					"ERR_FWD_REF",
+					message,
+					Lists.immutable.with(interfaceReference),
+					Lists.immutable.with(iface)
+				);
 			}
 		}
 	}

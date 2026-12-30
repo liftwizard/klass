@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionChild;
+import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -326,6 +327,11 @@ public class CompilerAnnotationHolder
 			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted());
 		return surroundingElements
 			.newWithAll(relationships.flatCollect((relationship) -> relationship.getAssociation().getAssociationEnds()))
+			.newWithAll(
+				surroundingElements
+					.selectInstancesOf(AntlrAssociationEnd.class)
+					.flatCollect((associationEnd) -> associationEnd.getOwningAssociation().getAssociationEnds())
+			)
 			.distinct();
 	}
 

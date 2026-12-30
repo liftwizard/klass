@@ -217,7 +217,9 @@ public class AntlrProjectionProjectionReference
 					message,
 					this,
 					Lists.immutable.with(this.projectionReference, dataTypeProperty.getDataTypeReference()),
-					Lists.immutable.<IAntlrElement>with(this).newWithAll(dataTypeProperty.getQualifiedNameElements()),
+					Lists.immutable
+						.<IAntlrElement>with(this)
+						.newWithAll(this.getPropertyNameElements(dataTypeProperty)),
 					AnnotationSeverity.ERROR
 				);
 			}
@@ -272,13 +274,15 @@ public class AntlrProjectionProjectionReference
 		compilerAnnotationHolder.add(
 			"ERR_PRR_KLS",
 			message,
-			Lists.immutable.<IAntlrElement>with(
-				this,
-				this.projectionReference,
+			this,
+			Lists.immutable.with(
 				this.referenceProperty.getTypeReference(),
 				this.referencedProjection.getClassifierReference()
 			),
-			Lists.immutable.with(this.referenceProperty, this.referencedProjection)
+			this.getPropertyNameElements(this.referenceProperty).newWithAll(
+				Lists.immutable.with(this, this.projectionReference, this.referencedProjection)
+			),
+			AnnotationSeverity.ERROR
 		);
 	}
 
@@ -302,7 +306,12 @@ public class AntlrProjectionProjectionReference
 			this.getCompilationUnit().get().getSourceName(),
 			this.referencedProjection.getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().projectionReference());
+		compilerAnnotationHolder.add(
+			"ERR_FWD_REF",
+			message,
+			Lists.immutable.with(this.projectionReference),
+			Lists.immutable.with(this, this.referencedProjection)
+		);
 	}
 
 	@Override

@@ -6,6 +6,7 @@ At (CascadeOrphanWarningTest.klass:30:5)
 [39m 1║ [35mpackage [39mdummy
 [39m27║ [35massociation [39mOrphanedRefReferencesOwnedChild
 [39m28║ [36m{
+[39m29║     [39mownedChild[36m: [39mOwnedChild[36m[[34m1[36m..[34m1[36m][36m;
 [39m30║     [39morphanedRefs[36m: [39mOrphanedRef[36m[[34m0[36m..[34m*[36m][36m;
 [39m  ║ [33m    ^^^^^^^^^^^^
 [39m34║ [36m}

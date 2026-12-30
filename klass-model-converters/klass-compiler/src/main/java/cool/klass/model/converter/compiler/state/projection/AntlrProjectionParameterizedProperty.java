@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
@@ -109,6 +110,15 @@ public class AntlrProjectionParameterizedProperty
 	public ClassifierReferenceContext getClassifierReferenceContext()
 	{
 		return this.getElementContext().classifierReference();
+	}
+
+	@Nonnull
+	@Override
+	public AbstractAntlrClassifierReference<?, ?, ?> getClassifierReference()
+	{
+		throw new UnsupportedOperationException(
+			this.getClass().getSimpleName() + ".getClassifierReference() not implemented yet"
+		);
 	}
 
 	@Nonnull

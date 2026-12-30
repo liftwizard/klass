@@ -27,12 +27,14 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.domain.property.PrimitivePropertyImpl.PrimitivePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitiveTypeContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -209,19 +211,24 @@ public class AntlrPrimitiveProperty
 				owningClass.getName(),
 				overriddenPropertyOwningClass.getName()
 			);
+		ImmutableList<IAntlrElement> relatedElements = this.getQualifiedNameElements()
+			.newWithAll(owningClass.getInheritancePathTo(overriddenPropertyOwningClass))
+			.newWithAll(overriddenProperty.getQualifiedNameElements())
+			.newWithAll(overriddenProperty.getModifiersByName("id"))
+			.distinct();
 		ListIterable<AntlrModifier> idModifiers = this.getModifiersByName("id");
 		if (idModifiers.notEmpty())
 		{
 			for (AntlrModifier idModifier : idModifiers)
 			{
-				compilerAnnotationHolder.add("ERR_OVR_IDP", message, idModifier);
+				compilerAnnotationHolder.add("ERR_OVR_IDP", message, Lists.immutable.with(idModifier), relatedElements);
 			}
 		}
 		else
 		{
 			if (overriddenProperty.isId())
 			{
-				compilerAnnotationHolder.add("ERR_OVR_IDP", message, this);
+				compilerAnnotationHolder.add("ERR_OVR_IDP", message, Lists.immutable.with(this), relatedElements);
 			}
 		}
 	}
@@ -324,7 +331,7 @@ public class AntlrPrimitiveProperty
 			propertyName,
 			suggestedName
 		);
-		compilerAnnotationHolder.add("WRN_BOL_PFX", message, this, this.getNameContext(), AnnotationSeverity.WARNING);
+		compilerAnnotationHolder.add("WRN_BOL_PFX", message, Lists.immutable.with(this), AnnotationSeverity.WARNING);
 	}
 	// </editor-fold>
 }

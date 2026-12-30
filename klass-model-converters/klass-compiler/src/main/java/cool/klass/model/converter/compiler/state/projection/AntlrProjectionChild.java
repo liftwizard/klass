@@ -20,6 +20,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
@@ -41,6 +42,28 @@ public interface AntlrProjectionChild
 
 	@Nullable
 	ClassifierReferenceContext getClassifierReferenceContext();
+
+	@Nonnull
+	default AntlrProjection getEnclosingProjection()
+	{
+		return this.getSurroundingElements().selectInstancesOf(AntlrProjection.class).getOnly();
+	}
+
+	@Nonnull
+	default ImmutableList<IAntlrElement> getPropertyNameElements(@Nonnull AntlrProperty property)
+	{
+		AntlrClassifier owningClassifier = property.getOwningClassifier();
+		return Lists.immutable
+			.<AbstractAntlrClassifierReference<?, ?, ?>>with(
+				this.getEnclosingProjection().getClassifierReference(),
+				this.getParent().getClassifierReference()
+			)
+			.distinct()
+			.select((reference) -> reference.getClassifier().getHierarchy().contains(owningClassifier))
+			.flatCollect((reference) -> reference.getPathTo(owningClassifier))
+			.newWithAll(property.getQualifiedNameElements())
+			.distinct();
+	}
 
 	@Nonnull
 	@Override
@@ -78,6 +101,7 @@ public interface AntlrProjectionChild
 
 	default void reportParameterizedProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		ImmutableList<AntlrParameterizedProperty> parameterizedProperties = this.getParameterizedProperties();
 		String message = String.format(
 			"Projection includes parameterized property '%s'. Projections with parameterized properties are not supported yet.",
 			this.getName()
@@ -86,7 +110,7 @@ public interface AntlrProjectionChild
 			"ERR_PRJ_PPR",
 			message,
 			Lists.immutable.with(this),
-			this.getParameterizedProperties()
+			parameterizedProperties.flatCollect(this::getPropertyNameElements).distinct()
 		);
 	}
 
@@ -109,7 +133,7 @@ public interface AntlrProjectionChild
 			"ERR_PRJ_PRV",
 			message,
 			Lists.immutable.<IAntlrElement>with(this).newWithAll(property.getModifiersByName("private")),
-			property.getQualifiedNameElements()
+			this.getPropertyNameElements(property)
 		);
 	}
 

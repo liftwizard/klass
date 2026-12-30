@@ -9,6 +9,10 @@ At (ForwardReferenceErrorTest.klass:29:26)
 [39m29║     [39menumerationProperty[36m: [39mExampleEnumeration [32mkey[36m;
 [39m  ║ [31m                         ^^^^^^^^^^^^^^^^^^
 [39m31║ [36m}
+[39m38║ [35menumeration [39mExampleEnumeration
+[39m  ║ [31m            [38;5;8m------------------[31m
+[39m39║ [36m{
+[39m41║ [36m}
 [m
 [36mLocation:  [mForwardReferenceErrorTest.klass:29:26[m
 [36mFile:      [mForwardReferenceErrorTest.klass[m

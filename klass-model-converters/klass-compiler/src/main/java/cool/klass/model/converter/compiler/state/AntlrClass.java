@@ -675,8 +675,8 @@ public class AntlrClass
 			compilerAnnotationHolder.add(
 				"ERR_FWD_REF",
 				message,
-				this,
-				this.getElementContext().classHeader().extendsDeclaration().classReference()
+				Lists.immutable.with(this.superClassReference),
+				Lists.immutable.with(klass)
 			);
 		}
 	}
