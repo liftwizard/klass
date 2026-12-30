@@ -26,6 +26,7 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.AntlrUtils;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -928,19 +929,23 @@ public abstract class AntlrClassifier
 				"Foreign keys %s are only matched in relationships that have criteria beyond matching keys, so no association end can set them. They must also be matched in a plain join relationship.".formatted(
 					foreignKeys
 				);
+		ImmutableList<AntlrCriteria> filterCriteria = associationEnds
+			.collect(AntlrAssociationEnd::getOwningAssociation)
+			.flatCollect(AntlrAssociation::getFilterCriteria);
 		compilerAnnotationHolder.add(
 			"ERR_FOR_FLT",
 			message,
-			associationEnds
-				.collect(AntlrAssociationEnd::getOwningAssociation)
-				.flatCollect(AntlrAssociation::getFilterCriteria),
+			filterCriteria.getFirst(),
+			filterCriteria,
+			Lists.immutable.empty(),
 			Lists.mutable
 				.<IAntlrElement>withAll(foreignKeys)
 				.withAll(
 					foreignKeys.flatCollect((foreignKey) ->
 						associationEnds.flatCollectWith(AntlrAssociationEnd::getForeignKeyReferences, foreignKey)
 					)
-				)
+				),
+			AnnotationSeverity.ERROR
 		);
 	}
 

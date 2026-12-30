@@ -191,9 +191,6 @@ public class AntlrAggregation
 			this.associationEnd.getName(),
 			reason
 		);
-		ImmutableList<IAntlrElement> declarations = unsupportedCriteria.flatCollect(
-			AntlrCriteria::getReferencedDeclarations
-		);
 		compilerAnnotationHolder.add(
 			"ERR_AGG_FKY",
 			message,
@@ -205,14 +202,8 @@ public class AntlrAggregation
 					unsupportedCriteria.isEmpty() ?
 						this.associationEnd.getQualifiedNameElements() :
 						Lists.immutable.with(this.associationEnd)
-				)
-				.newWithAll(declarations)
-				.newWithAll(
-					declarations
-						.selectInstancesOf(AntlrProperty.class)
-						.flatCollect(AntlrProperty::getModifiers)
-						.select(AntlrModifier::isKey)
 				),
+			unsupportedCriteria.flatCollect(AntlrCriteria::getReferencedDeclarations),
 			AnnotationSeverity.ERROR
 		);
 	}

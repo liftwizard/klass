@@ -5,6 +5,7 @@ At (InvalidModifierErrorTest.klass:89:46)
 
 [39m 1║ [35mpackage [39mtest
 [39m79║ [35mclass [39mCompoundAnswer
+[39m  ║ [31m      [38;5;8m--------------[31m
 [39m80║ [36m{
 [39m82║     [39mquestionFirstId[36m: [35mLong [32mprivate[36m;
 [39m  ║ [31m    ^^^^^^^^^^^^^^^
