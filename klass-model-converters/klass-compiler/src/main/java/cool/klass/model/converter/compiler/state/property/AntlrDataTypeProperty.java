@@ -600,12 +600,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					"Aggregate property '%s' may not have modifier 'derived'. The database computes its value, and 'derived' marks a property computed in application code.",
 					this.getName()
 				);
-				compilerAnnotationHolder.add(
-					"ERR_AGG_MOD",
-					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext(), aggregation.getElementContext())
-				);
+				compilerAnnotationHolder.add("ERR_AGG_MOD", message, Lists.immutable.with(modifier, aggregation));
 				continue;
 			}
 
@@ -621,12 +616,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				modifier.getKeyword()
 			);
 			String annotationCode = modifier.isPrivate() ? "ERR_AGG_PRI" : "ERR_AGG_MOD";
-			compilerAnnotationHolder.add(
-				annotationCode,
-				message,
-				this,
-				Lists.immutable.with(modifier.getElementContext(), aggregation.getElementContext())
-			);
+			compilerAnnotationHolder.add(annotationCode, message, Lists.immutable.with(modifier, aggregation));
 		}
 
 		for (AntlrObjectStorage objectStorage : this.objectStorages)
@@ -635,8 +625,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add(
 				"ERR_AGG_MOD",
 				message,
-				Lists.immutable.with(objectStorage.getKeyword(), aggregation),
-				Lists.immutable.with(this.owningClassifier, this)
+				Lists.immutable.with(objectStorage.getKeyword(), aggregation)
 			);
 		}
 
@@ -647,12 +636,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				this.getName(),
 				validation.getKeywordToken().getText()
 			);
-			compilerAnnotationHolder.add(
-				"ERR_AGG_VLD",
-				message,
-				this,
-				Lists.immutable.with(validation.getElementContext(), aggregation.getElementContext())
-			);
+			compilerAnnotationHolder.add("ERR_AGG_VLD", message, Lists.immutable.with(validation, aggregation));
 		}
 
 		// TODO: Support aggregate properties on interfaces

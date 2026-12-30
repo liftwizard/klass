@@ -33,6 +33,7 @@ import cool.klass.model.meta.domain.property.PrimitivePropertyImpl.PrimitiveProp
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitiveTypeContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -319,7 +320,7 @@ public class AntlrPrimitiveProperty
 			propertyName,
 			suggestedName
 		);
-		compilerAnnotationHolder.add("WRN_BOL_PFX", message, this, this.getNameContext(), AnnotationSeverity.WARNING);
+		compilerAnnotationHolder.add("WRN_BOL_PFX", message, Lists.immutable.with(this), AnnotationSeverity.WARNING);
 	}
 	// </editor-fold>
 }
