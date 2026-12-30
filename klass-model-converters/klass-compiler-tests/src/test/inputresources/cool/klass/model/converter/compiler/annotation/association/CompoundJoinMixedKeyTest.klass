@@ -3,13 +3,13 @@ package dummy
 class Source
 {
     id: Long key;
-    extraId: Long?;
+    targetId: Long?;
 }
 
 class Target
 {
     id: Long key;
-    extraId: Long?;
+    sourceId: Long?;
 }
 
 association MixedKeyJoin
@@ -17,7 +17,7 @@ association MixedKeyJoin
     mixedSource: Source[0..1];
     mixedTarget: Target[0..1] owned;
 
-    relationship this.id == Target.extraId && this.extraId == Target.id
+    relationship this.id == Target.sourceId && this.targetId == Target.id
 }
 
 class RepeatedMatchSource
