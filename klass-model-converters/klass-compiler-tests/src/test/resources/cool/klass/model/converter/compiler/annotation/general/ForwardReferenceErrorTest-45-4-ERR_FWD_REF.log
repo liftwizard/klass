@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FWD_REF[m ════════════════════════════════════════
-[31mError: Projection property 'laterChildren' is declared on line 45 and has a forward reference to property 'laterChildren' which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 59.[m
+[31mError: Projection 'ProjectionWithForwardReferenceProperty' includes 'laterChildren', declared on line 45, which is a forward reference to property 'ClassWithForwardReferenceProperty.laterChildren', declared later in the source file 'ForwardReferenceErrorTest.klass' on line 59.[m
 
 At (ForwardReferenceErrorTest.klass:45:5)
 

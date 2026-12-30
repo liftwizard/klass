@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_PRJ_PRV[m ════════════════════════════════════════
-[31mError: Projection includes private property 'ClassWithPrivateProperty.privateEnd'.[m
+[31mError: Projection 'ProjectionReferenceOnPrivateAssociationEnd' includes private property 'ClassWithPrivateProperty.privateEnd'.[m
 
 At (PrivatePropertyInProjectionErrorTest.klass:43:5)
 

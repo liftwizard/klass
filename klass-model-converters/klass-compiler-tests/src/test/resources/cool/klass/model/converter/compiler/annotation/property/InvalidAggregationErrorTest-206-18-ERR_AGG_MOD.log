@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_MOD[m ════════════════════════════════════════
-[31mError: Aggregate property 'idCount' may not have modifier 'id'.[m
+[31mError: Aggregate property 'IdScoreboard.idCount' may not have modifier 'id'.[m
 
 At (InvalidAggregationErrorTest.klass:206:19)
 
