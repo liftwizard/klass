@@ -1,0 +1,12 @@
+[
+	{
+		"key": "EscapedPrettyNameSource key 1 ☝",
+		"value": "EscapedPrettyNameSource value 1 ☝",
+		"quoteAndBackslashTargets": []
+	},
+	{
+		"key": "EscapedPrettyNameSource key 2 ✌",
+		"value": "EscapedPrettyNameSource value 2 ✌",
+		"quoteAndBackslashTargets": []
+	}
+]

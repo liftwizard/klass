@@ -151,6 +151,16 @@ systemFrom             , systemTo, key                              , sourceKey 
 "1999-12-31 23:59:00.0", null    , "EdgePointFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "EdgePointFilteredTarget value 1 ☝"
 "1999-12-31 23:59:00.0", null    , "EdgePointFilteredTarget key 2 ✌", "FilteredSource key 2 ✌", "EdgePointFilteredTarget value 2 ✌"
 
+class cool.klass.xample.coverage.EscapedPrettyNameSource
+key                              , value
+"EscapedPrettyNameSource key 1 ☝", "EscapedPrettyNameSource value 1 ☝"
+"EscapedPrettyNameSource key 2 ✌", "EscapedPrettyNameSource value 2 ✌"
+
+class cool.klass.xample.coverage.EscapedPrettyNameTarget
+key                              , sourceKey                        , escapedPrettyName
+"EscapedPrettyNameTarget key 1 ☝", "EscapedPrettyNameSource key 1 ☝", "quote \" backslash \\"
+"EscapedPrettyNameTarget key 2 ✌", "EscapedPrettyNameSource key 2 ✌", "unicode \u00E9"
+
 class cool.klass.xample.coverage.EveryTypeForeignKeyProperty
 systemFrom             , systemTo, id, foreignKeyString                    , foreignKeyInteger, foreignKeyLong, foreignKeyDouble, foreignKeyFloat, foreignKeyBoolean, foreignKeyInstant      , foreignKeyLocalDate, data
 "1999-12-31 23:59:00.0", null    ,  1, "EveryTypeKeyProperty keyString 1 ☝",                 1,              1,     1.0123456789,       1.0123457,              true, "1999-12-31 23:59:00.0", "1999-12-31"       , "EveryTypeForeignKeyProperty data 1 ☝"

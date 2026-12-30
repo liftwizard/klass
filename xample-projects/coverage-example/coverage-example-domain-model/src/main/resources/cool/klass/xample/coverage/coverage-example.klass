@@ -3443,3 +3443,81 @@ association DisplaySourceHasTarget
 
     relationship this.key == DisplaySource.targetKey
 }
+
+// TODO: Replace the escape sequences in a pretty name, which keeps them as written.
+enumeration EscapedPrettyName
+{
+    QUOTE_AND_BACKSLASH("quote \" backslash \\"),
+    UNICODE_ESCAPE("unicode \u00E9"),
+}
+
+class EscapedPrettyNameSource
+{
+    key: String key;
+    value: String;
+}
+
+class EscapedPrettyNameTarget
+{
+    key: String key;
+    sourceKey: String private;
+    escapedPrettyName: EscapedPrettyName;
+}
+
+// TODO: The filter matches no target, because the stored pretty name keeps its escape sequences.
+association EscapedPrettyNameSourceHasQuoteAndBackslashTargets
+{
+    source: EscapedPrettyNameSource[0..1];
+    quoteAndBackslashTargets: EscapedPrettyNameTarget[0..*];
+
+    relationship this.key == EscapedPrettyNameTarget.sourceKey
+            && EscapedPrettyNameTarget.escapedPrettyName == EscapedPrettyName.QUOTE_AND_BACKSLASH
+}
+
+association EscapedPrettyNameSourceHasAllTargets
+{
+    unfilteredSource: EscapedPrettyNameSource[1..1];
+    allTargets: EscapedPrettyNameTarget[0..*];
+
+    relationship this.key == EscapedPrettyNameTarget.sourceKey
+}
+
+projection EscapedPrettyNameSourceProjection on EscapedPrettyNameSource
+{
+    key  : "EscapedPrettyNameSource key",
+    value: "EscapedPrettyNameSource value",
+    quoteAndBackslashTargets:
+    {
+        key              : "EscapedPrettyNameTarget key",
+        escapedPrettyName: "EscapedPrettyNameTarget escapedPrettyName",
+    },
+}
+
+projection EscapedPrettyNameTargetProjection on EscapedPrettyNameTarget
+{
+    key              : "EscapedPrettyNameTarget key",
+    escapedPrettyName: "EscapedPrettyNameTarget escapedPrettyName",
+}
+
+service EscapedPrettyNameSourceResource on EscapedPrettyNameSource
+{
+    /escapedPrettyNameSource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : EscapedPrettyNameSourceProjection;
+        }
+}
+
+// TODO: The criteria matches no target, because the stored pretty name keeps its escape sequences.
+service EscapedPrettyNameTargetResource on EscapedPrettyNameTarget
+{
+    /escapedPrettyNameTarget/unicodeEscape
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.escapedPrettyName == EscapedPrettyName.UNICODE_ESCAPE;
+            projection  : EscapedPrettyNameTargetProjection;
+        }
+}

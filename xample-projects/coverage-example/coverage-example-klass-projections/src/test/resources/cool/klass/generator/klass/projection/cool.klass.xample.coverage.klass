@@ -1131,6 +1131,24 @@ projection DisplaySourceProjection on DisplaySource
     key: "DisplaySource key",
 }
 
+projection EscapedPrettyNameSourceProjection on EscapedPrettyNameSource
+{
+    key: "EscapedPrettyNameSource key",
+    value: "EscapedPrettyNameSource value",
+    quoteAndBackslashTargets: {
+        key: "EscapedPrettyNameTarget key",
+    },
+    allTargets: {
+        key: "EscapedPrettyNameTarget key",
+    },
+}
+
+projection EscapedPrettyNameTargetProjection on EscapedPrettyNameTarget
+{
+    key: "EscapedPrettyNameTarget key",
+    escapedPrettyName: "EscapedPrettyNameTarget escapedPrettyName",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

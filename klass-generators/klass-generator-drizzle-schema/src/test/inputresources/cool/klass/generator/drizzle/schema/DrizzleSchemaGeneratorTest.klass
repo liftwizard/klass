@@ -11,6 +11,7 @@ enumeration QuestionStatus
 {
     DRAFT("draft"),
     PUBLISHED("published"),
+    WITHDRAWN("withdrawn \\ \u00E9"),
 }
 
 class Question

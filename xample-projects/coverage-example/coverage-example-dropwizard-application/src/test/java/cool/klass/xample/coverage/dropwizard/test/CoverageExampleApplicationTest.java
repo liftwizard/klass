@@ -140,6 +140,8 @@ class CoverageExampleApplicationTest
 		);
 		this.assertUrlReturns("propertiesOptional.getLiterals", "propertiesOptional/literals", 3);
 		this.assertUrlReturns("filteredSource.get", "filteredSource", 4);
+		this.assertUrlReturns("escapedPrettyNameSource.get", "escapedPrettyNameSource", 2);
+		this.assertUrlReturns("escapedPrettyNameTarget.getUnicodeEscape", "escapedPrettyNameTarget/unicodeEscape", 1);
 		this.assertUrlReturns(
 			"ownedSyntheticOneToOneSource.searchByTargetValue",
 			"ownedSyntheticOneToOneSource/search-by-target-value?targetValue=target%20value%201",
@@ -215,6 +217,7 @@ class CoverageExampleApplicationTest
 			"temporalTargetUnownedNaturalManyToOneSource",
 			2
 		);
+		this.assertMetaUrlReturns("metaModel.enumerationByName.EscapedPrettyName", "enumeration/EscapedPrettyName");
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.inheritedPropertiesSecondSubclassSuperclassProjection();
 		this.inheritedTemporalSubclassWrites();
