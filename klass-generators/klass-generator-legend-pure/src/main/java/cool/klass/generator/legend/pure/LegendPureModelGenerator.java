@@ -110,7 +110,7 @@ final class LegendPureModelGenerator
 	}
 
 	@Nonnull
-	private static ImmutableList<DataTypeProperty> getModelProperties(@Nonnull Classifier classifier)
+	static ImmutableList<DataTypeProperty> getModelProperties(@Nonnull Classifier classifier)
 	{
 		return classifier
 			.getDataTypeProperties()

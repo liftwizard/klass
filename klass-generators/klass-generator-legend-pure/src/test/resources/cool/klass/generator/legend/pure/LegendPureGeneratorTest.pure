@@ -3,7 +3,8 @@
 Enum cool::klass::generator::legend::pure::model::Status
 {
   OPEN,
-  ON_HOLD
+  ON_HOLD,
+  WONT_FIX
 }
 
 Enum cool::klass::generator::legend::pure::model::CredentialKind
@@ -74,6 +75,16 @@ Class cool::klass::generator::legend::pure::model::ApiKey extends cool::klass::g
 {
   key: String[1];
   note: String[0..1];
+}
+
+Class cool::klass::generator::legend::pure::model::RotatingCredential extends cool::klass::generator::legend::pure::model::Credential
+{
+  rotatedOn: StrictDate[0..1];
+}
+
+Class cool::klass::generator::legend::pure::model::Certificate extends cool::klass::generator::legend::pure::model::RotatingCredential
+{
+  fingerprint: String[1];
 }
 
 Association cool::klass::generator::legend::pure::model::QuestionHasAnswers
@@ -199,10 +210,153 @@ Database cool::klass::generator::legend::pure::store::TestDatabase
     NOTE VARCHAR(255)
   )
 
+  Table ROTATING_CREDENTIAL
+  (
+    SECRET VARCHAR(255) PRIMARY KEY,
+    ROTATED_ON DATE
+  )
+
+  Table CERTIFICATE
+  (
+    SECRET VARCHAR(255) PRIMARY KEY,
+    FINGERPRINT VARCHAR(255)
+  )
+
   Join ApiKey_Credential(API_KEY.SECRET = CREDENTIAL.SECRET)
+  Join RotatingCredential_Credential(ROTATING_CREDENTIAL.SECRET = CREDENTIAL.SECRET)
+  Join Certificate_RotatingCredential(CERTIFICATE.SECRET = ROTATING_CREDENTIAL.SECRET)
   Join QuestionHasAnswers(QUESTION.ID = ANSWER.QUESTION_ID)
   Join QuestionHasUnratedAnswers(QUESTION.ID = ANSWER.QUESTION_ID and ANSWER.RATING is null)
   Join CategoryHasChildren_parent({target}.NAME = CATEGORY.PARENT_NAME)
   Join CategoryHasChildren_children(CATEGORY.NAME = {target}.PARENT_NAME)
   Join VaultHasCredentials(VAULT.CODE = CREDENTIAL.VAULT_CODE)
+)
+
+###Mapping
+Mapping cool::klass::generator::legend::pure::mapping::TestMapping
+(
+  cool::klass::generator::legend::pure::model::Status: EnumerationMapping Status
+  {
+    OPEN: ['Open'],
+    ON_HOLD: ['On hold'],
+    WONT_FIX: ['Won\'t fix']
+  }
+
+  cool::klass::generator::legend::pure::model::User: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]"USER"
+    userId: [cool::klass::generator::legend::pure::store::TestDatabase]"USER".USER_ID,
+    email: [cool::klass::generator::legend::pure::store::TestDatabase]"USER".EMAIL
+  }
+
+  cool::klass::generator::legend::pure::model::Question: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION
+    id: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.ID,
+    body: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.BODY,
+    title: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.TITLE,
+    status: EnumerationMapping Status: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.STATUS,
+    score: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.SCORE,
+    rating: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.RATING,
+    weight: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.WEIGHT,
+    deleted: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.DELETED,
+    askedOn: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.ASKED_ON,
+    editedAt: [cool::klass::generator::legend::pure::store::TestDatabase]QUESTION.EDITED_AT
+  }
+
+  cool::klass::generator::legend::pure::model::Answer: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]ANSWER
+    id: [cool::klass::generator::legend::pure::store::TestDatabase]ANSWER.ID,
+    body: [cool::klass::generator::legend::pure::store::TestDatabase]ANSWER.BODY,
+    rating: [cool::klass::generator::legend::pure::store::TestDatabase]ANSWER.RATING
+  }
+
+  cool::klass::generator::legend::pure::model::Category: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]CATEGORY
+    name: [cool::klass::generator::legend::pure::store::TestDatabase]CATEGORY.NAME
+  }
+
+  cool::klass::generator::legend::pure::model::Booking: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]BOOKING
+    id: [cool::klass::generator::legend::pure::store::TestDatabase]BOOKING.ID
+  }
+
+  cool::klass::generator::legend::pure::model::Price: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]PRICE
+    id: [cool::klass::generator::legend::pure::store::TestDatabase]PRICE.ID
+  }
+
+  cool::klass::generator::legend::pure::model::Vault: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]VAULT
+  }
+
+  cool::klass::generator::legend::pure::model::Credential: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]CREDENTIAL
+    label: [cool::klass::generator::legend::pure::store::TestDatabase]CREDENTIAL.LABEL
+  }
+
+  cool::klass::generator::legend::pure::model::ApiKey: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]API_KEY
+    label: [cool::klass::generator::legend::pure::store::TestDatabase]@ApiKey_Credential | CREDENTIAL.LABEL,
+    key: [cool::klass::generator::legend::pure::store::TestDatabase]API_KEY."KEY",
+    note: [cool::klass::generator::legend::pure::store::TestDatabase]API_KEY.NOTE
+  }
+
+  cool::klass::generator::legend::pure::model::RotatingCredential: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]ROTATING_CREDENTIAL
+    label: [cool::klass::generator::legend::pure::store::TestDatabase]@RotatingCredential_Credential | CREDENTIAL.LABEL,
+    rotatedOn: [cool::klass::generator::legend::pure::store::TestDatabase]ROTATING_CREDENTIAL.ROTATED_ON
+  }
+
+  cool::klass::generator::legend::pure::model::Certificate: Relational
+  {
+    ~mainTable [cool::klass::generator::legend::pure::store::TestDatabase]CERTIFICATE
+    label: [cool::klass::generator::legend::pure::store::TestDatabase]@Certificate_RotatingCredential > @RotatingCredential_Credential | CREDENTIAL.LABEL,
+    rotatedOn: [cool::klass::generator::legend::pure::store::TestDatabase]@Certificate_RotatingCredential | ROTATING_CREDENTIAL.ROTATED_ON,
+    fingerprint: [cool::klass::generator::legend::pure::store::TestDatabase]CERTIFICATE.FINGERPRINT
+  }
+
+  cool::klass::generator::legend::pure::model::QuestionHasAnswers: Relational
+  {
+    AssociationMapping
+    (
+      question: [cool::klass::generator::legend::pure::store::TestDatabase]@QuestionHasAnswers,
+      answers: [cool::klass::generator::legend::pure::store::TestDatabase]@QuestionHasAnswers
+    )
+  }
+
+  cool::klass::generator::legend::pure::model::QuestionHasUnratedAnswers: Relational
+  {
+    AssociationMapping
+    (
+      ratedQuestion: [cool::klass::generator::legend::pure::store::TestDatabase]@QuestionHasUnratedAnswers,
+      unratedAnswers: [cool::klass::generator::legend::pure::store::TestDatabase]@QuestionHasUnratedAnswers
+    )
+  }
+
+  cool::klass::generator::legend::pure::model::CategoryHasChildren: Relational
+  {
+    AssociationMapping
+    (
+      parent: [cool::klass::generator::legend::pure::store::TestDatabase]@CategoryHasChildren_parent,
+      children: [cool::klass::generator::legend::pure::store::TestDatabase]@CategoryHasChildren_children
+    )
+  }
+
+  cool::klass::generator::legend::pure::model::VaultHasCredentials: Relational
+  {
+    AssociationMapping
+    (
+      vault: [cool::klass::generator::legend::pure::store::TestDatabase]@VaultHasCredentials,
+      credentials: [cool::klass::generator::legend::pure::store::TestDatabase]@VaultHasCredentials
+    )
+  }
 )

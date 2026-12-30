@@ -4,6 +4,7 @@ enumeration Status
 {
     OPEN("Open"),
     ON_HOLD("On hold"),
+    WONT_FIX("Won't fix"),
 }
 
 interface Document
@@ -173,6 +174,19 @@ class ApiKey
     key: String;
     scope: String? private;
     note: String?;
+}
+
+class RotatingCredential
+    abstract
+    extends Credential
+{
+    rotatedOn: LocalDate?;
+}
+
+class Certificate
+    extends RotatingCredential
+{
+    fingerprint: String;
 }
 
 association VaultHasCredentials

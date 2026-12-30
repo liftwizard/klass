@@ -34,7 +34,7 @@ The model leaves out:
 - Services, projections, and parameterized properties.
 - Derived and aggregate properties.
 - Private properties. A private property, typically a foreign key, belongs to the store and not to the model. A class whose properties are all private is an empty `Class`.
-- An association that the store cannot join. A comment that lists every reason takes its place.
+- An association that the store cannot join, because the mapping needs its joins. A comment that lists every reason takes its place.
 - The `private` modifier on an association end. Legend requires an `Association` to have both of its ends, so a private end is generated like any other.
 - The temporal properties `system`, `systemFrom`, `systemTo`, `valid`, `validFrom`, and `validTo`. Pure supplies the milestoning dates of a temporal class itself.
 
@@ -66,3 +66,21 @@ The store leaves out:
 - Tables for interfaces and for transient classes.
 - Columns for derived and aggregate properties.
 - The joins of an association whose relationship is more than equalities between columns of the two tables and comparisons of a column to null, joined with `&&`. An association that involves a transient class, or a column that is in the table of a superclass, has no joins either.
+
+## Mapping
+
+The `###Mapping` section holds one mapping, `com::example::mapping::<applicationName>Mapping`, between the model and the store.
+
+| Klass         | Legend                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------ |
+| `enumeration` | `EnumerationMapping` from each literal's pretty name, which is what the column stores                        |
+| `class`       | `Relational` class mapping. It reaches the columns of a superclass table through the join to the superclass. |
+| `association` | `AssociationMapping` over the joins of the association                                                       |
+
+The mapping leaves out:
+
+- Interfaces and transient classes, which have no table.
+- Private properties. A class whose properties are all private has a mapping with only `~mainTable`. An enumeration that only private properties use has no `EnumerationMapping`.
+- The mapping of an inherited association end on a subclass. The end is mapped only for the class that declares it.
+
+The file has no `###Connection` or `###Runtime`, because those depend on the deployment.
