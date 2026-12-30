@@ -5,6 +5,7 @@ At (InvalidOverridesErrorTest.klass:106:5)
 
 [39m  1║ [35mpackage [39mexample
 [39m 95║ [35mclass [39mSuperClassWithChainedName
+[39m   ║ [31m      [38;5;8m-------------------------[31m
 [39m 96║     [35mabstract
 [39m 97║ [36m{
 [39m 99║     [39mchainedName[36m: [35mString[36m;
