@@ -162,8 +162,6 @@ public class AntlrClass
 	private KlassBuilder klassBuilder;
 
 	@Nonnull
-	private Optional<AntlrClass> superClass = Optional.empty();
-
 	private AntlrClassReference superClassReference;
 
 	@Nonnull
@@ -200,7 +198,7 @@ public class AntlrClass
 			return Lists.immutable.empty();
 		}
 
-		ImmutableList<AntlrProperty> superClassProperties = this.superClass
+		ImmutableList<AntlrProperty> superClassProperties = this.getSuperClass()
 			.map(AntlrClass::getAllProperties)
 			.orElseGet(Lists.immutable::empty);
 
@@ -219,7 +217,7 @@ public class AntlrClass
 			return Lists.immutable.empty();
 		}
 
-		ImmutableList<AntlrDataTypeProperty<?>> superClassProperties = this.superClass
+		ImmutableList<AntlrDataTypeProperty<?>> superClassProperties = this.getSuperClass()
 			.map(AntlrClass::getAllDataTypeProperties)
 			.orElseGet(Lists.immutable::empty);
 
@@ -238,7 +236,7 @@ public class AntlrClass
 			return Lists.immutable.empty();
 		}
 
-		ImmutableList<AntlrModifier> superClassModifiers = this.superClass
+		ImmutableList<AntlrModifier> superClassModifiers = this.getSuperClass()
 			.map(AntlrClass::getAllModifiers)
 			.orElseGet(Lists.immutable::empty);
 
@@ -259,7 +257,7 @@ public class AntlrClass
 		}
 
 		// TODO: Require a class that implements an interface to declare an association end for each of its association end signatures.
-		return this.superClass
+		return this.getSuperClass()
 			.<AntlrReferenceProperty<?>>map((superClass) -> superClass.getReferencePropertyByName(name))
 			.orElse(AntlrReferenceProperty.NOT_FOUND);
 	}
@@ -346,16 +344,6 @@ public class AntlrClass
 		this.isAbstract = isAbstract;
 	}
 
-	public void enterExtendsDeclaration(@Nonnull AntlrClass superClass)
-	{
-		if (this.superClass.isPresent())
-		{
-			throw new AssertionError();
-		}
-		this.superClass = Optional.of(superClass);
-		superClass.subClasses.add(this);
-	}
-
 	@Override
 	public void enterClassReference(@Nonnull AntlrClassReference classReference)
 	{
@@ -364,6 +352,7 @@ public class AntlrClass
 			throw new AssertionError();
 		}
 		this.superClassReference = Objects.requireNonNull(classReference);
+		classReference.getReferencedDeclaration().subClasses.add(this);
 	}
 
 	@Nonnull
@@ -381,7 +370,9 @@ public class AntlrClass
 			return true;
 		}
 
-		return this.superClass.map((klass) -> klass.implementsInterface(iface)).orElse(false);
+		return this.getSuperClass()
+			.map((klass) -> klass.implementsInterface(iface))
+			.orElse(false);
 	}
 
 	public KlassBuilder build1()
@@ -451,7 +442,7 @@ public class AntlrClass
 			.toImmutableList();
 		this.klassBuilder.setDeclaredInterfaces(declaredInterfaces);
 
-		Optional<KlassBuilder> superClass = this.superClass.map(AntlrClass::getElementBuilder);
+		Optional<KlassBuilder> superClass = this.getSuperClass().map(AntlrClass::getElementBuilder);
 		this.klassBuilder.setSuperClass(superClass);
 
 		ImmutableList<KlassBuilder> subClasses = this.subClasses.collect(AntlrClass::getElementBuilder).toImmutable();
@@ -584,7 +575,7 @@ public class AntlrClass
 
 	private void reportSuperClassNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.superClass.map(AntlrClass::isNotFound).orElse(false))
+		if (this.getSuperClass().map(AntlrClass::isNotFound).orElse(false))
 		{
 			ClassReferenceContext offendingToken = this.getElementContext()
 				.classHeader()
@@ -597,12 +588,12 @@ public class AntlrClass
 
 	private void reportExtendsConcrete(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.inheritsFromCycle || this.superClass.map(AntlrClass::isError).orElse(true))
+		if (this.inheritsFromCycle || this.getSuperClass().map(AntlrClass::isError).orElse(true))
 		{
 			return;
 		}
 
-		if (!this.superClass.get().isAbstract)
+		if (!this.getSuperClass().get().isAbstract)
 		{
 			ClassReferenceContext offendingToken = this.getElementContext()
 				.classHeader()
@@ -618,8 +609,8 @@ public class AntlrClass
 		if (
 			this.inheritsFromCycle ||
 			this.isTransient() ||
-			this.superClass.isEmpty() ||
-			!this.superClass.get().isTransient()
+			this.getSuperClass().isEmpty() ||
+			!this.getSuperClass().get().isTransient()
 		)
 		{
 			return;
@@ -666,12 +657,12 @@ public class AntlrClass
 	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		super.reportForwardReference(compilerAnnotationHolder);
-		if (this.superClass.isEmpty())
+		if (this.getSuperClass().isEmpty())
 		{
 			return;
 		}
 
-		AntlrClass klass = this.superClass.get();
+		AntlrClass klass = this.getSuperClass().get();
 		if (this.isForwardReference(klass))
 		{
 			String message = String.format(
@@ -707,8 +698,8 @@ public class AntlrClass
 	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
 		return (
-			(this.superClass.isPresent() &&
-				this.superClass.get().implementsInterface(interfaceReference.getReferencedDeclaration())) ||
+			(this.getSuperClass().isPresent() &&
+				this.getSuperClass().get().implementsInterface(interfaceReference.getReferencedDeclaration())) ||
 			this.anotherInterfaceImplements(interfaceReference)
 		);
 	}
@@ -734,12 +725,12 @@ public class AntlrClass
 			return false;
 		}
 
-		if (this.superClass.isEmpty())
+		if (this.getSuperClass().isEmpty())
 		{
 			return false;
 		}
 
-		AntlrClass superClass = this.superClass.get();
+		AntlrClass superClass = this.getSuperClass().get();
 		if (superClass == klass)
 		{
 			return true;
@@ -761,7 +752,7 @@ public class AntlrClass
 	@Override
 	public Optional<AntlrClass> getSuperClass()
 	{
-		return this.superClass;
+		return Optional.ofNullable(this.superClassReference).map(AntlrClassReference::getReferencedDeclaration);
 	}
 
 	@Nonnull

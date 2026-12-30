@@ -53,7 +53,6 @@ public class InheritancePhase
 
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
 		AntlrClass klass = compilerWalk.getKlass();
-		klass.enterExtendsDeclaration(superClass);
 		klass.enterClassReference(new AntlrClassReference(classReferenceContext, klass, superClass));
 	}
 
