@@ -32,11 +32,13 @@ import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.block.predicate.Predicate;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
+import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -113,6 +115,48 @@ public interface Classifier
 	ImmutableList<ReferenceProperty> getReferenceProperties();
 
 	boolean isUniquelyOwned();
+
+	default boolean hasDefaultProjection()
+	{
+		return this.hasDefaultProjection(Sets.immutable.empty());
+	}
+
+	private boolean hasDefaultProjection(ImmutableSet<Classifier> classifiersAbove)
+	{
+		if (classifiersAbove.contains(this))
+		{
+			return false;
+		}
+
+		ImmutableSet<Classifier> classifiersAboveWithThis = classifiersAbove.newWith(this);
+		return (
+			this.getDataTypeProperties().anySatisfy(DataTypeProperty::isIncludedInDefaultProjection) ||
+			this.getReferenceProperties()
+				.select(ReferenceProperty::isIncludedInDefaultProjection)
+				.anySatisfyWith(Classifier::hasTypeInDefaultProjection, classifiersAboveWithThis) ||
+			(this instanceof Klass klass &&
+				klass.getSubClasses().anySatisfyWith(Classifier::hasDefaultProjection, classifiersAboveWithThis))
+		);
+	}
+
+	private static boolean hasTypeInDefaultProjection(
+		ReferenceProperty referenceProperty,
+		ImmutableSet<Classifier> classifiersAbove
+	)
+	{
+		Classifier type = referenceProperty.getType();
+		return referenceProperty.isOwned() ?
+			type.hasDefaultProjection(classifiersAbove) :
+			type.hasKeysInDefaultProjection();
+	}
+
+	private boolean hasKeysInDefaultProjection()
+	{
+		return (
+			this.getKeyProperties().anySatisfy(DataTypeProperty::isIncludedInDefaultProjection) ||
+			this.getKeyReferences().collect(AssociationEnd::getType).anySatisfy(Classifier::hasKeysInDefaultProjection)
+		);
+	}
 
 	default boolean isTemporal()
 	{

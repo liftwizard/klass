@@ -141,6 +141,10 @@ public final class KlassProjectionSourceCodeGenerator
 
 		return properties
 			.select(ReferenceProperty::isIncludedInDefaultProjection)
+			.reject(
+				(referenceProperty) ->
+					referenceProperty.isOwned() && !referenceProperty.getType().hasDefaultProjection()
+			)
 			.collectWith(KlassProjectionSourceCodeGenerator::getReferencePropertySourceCode, subClassMode);
 	}
 
