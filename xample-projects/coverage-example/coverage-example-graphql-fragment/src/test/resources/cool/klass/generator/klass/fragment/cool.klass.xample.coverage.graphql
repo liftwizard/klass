@@ -1400,6 +1400,54 @@ fragment EscapedPrettyNameTargetFragment on EscapedPrettyNameTarget
 	escapedPrettyName
 }
 
+fragment OperatorFilteredSourceFragment on OperatorFilteredSource
+{
+	key
+	value
+	notEqualFilteredTargets
+	{
+		key
+	}
+	allNotEqualFilteredTargets
+	{
+		key
+	}
+	rangeFilteredTargets
+	{
+		key
+	}
+	allRangeFilteredTargets
+	{
+		key
+	}
+	notNullFilteredTargets
+	{
+		key
+	}
+	allNotNullFilteredTargets
+	{
+		key
+	}
+}
+
+fragment NotEqualFilteredTargetFragment on NotEqualFilteredTarget
+{
+	key
+	rank
+}
+
+fragment RangeFilteredTargetFragment on RangeFilteredTarget
+{
+	key
+	rank
+}
+
+fragment NotNullFilteredTargetFragment on NotNullFilteredTarget
+{
+	key
+	optionalRank
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

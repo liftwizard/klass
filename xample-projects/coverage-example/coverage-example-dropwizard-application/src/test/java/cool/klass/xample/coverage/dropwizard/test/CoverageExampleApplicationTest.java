@@ -218,6 +218,7 @@ class CoverageExampleApplicationTest
 			2
 		);
 		this.assertMetaUrlReturns("metaModel.enumerationByName.EscapedPrettyName", "enumeration/EscapedPrettyName");
+		this.assertUrlReturns("operatorFilteredSource.get", "operatorFilteredSource");
 		this.inheritedPropertiesFirstSubclassWrites();
 		this.inheritedPropertiesSecondSubclassSuperclassProjection();
 		this.inheritedTemporalSubclassWrites();
@@ -367,6 +368,14 @@ class CoverageExampleApplicationTest
 		this.assertMetaUrlReturns(
 			"metaModel.associationByName.FilteredSourceHasInFilteredTargets",
 			"association/FilteredSourceHasInFilteredTargets"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.OperatorFilteredSourceHasNotEqualFilteredTargets",
+			"association/OperatorFilteredSourceHasNotEqualFilteredTargets"
+		);
+		this.assertMetaUrlReturns(
+			"metaModel.associationByName.OperatorFilteredSourceHasRangeFilteredTargets",
+			"association/OperatorFilteredSourceHasRangeFilteredTargets"
 		);
 		this.assertMetaUrlReturns(
 			"metaModel.associationByName.PropertiesRequiredHasCreatedBy",
