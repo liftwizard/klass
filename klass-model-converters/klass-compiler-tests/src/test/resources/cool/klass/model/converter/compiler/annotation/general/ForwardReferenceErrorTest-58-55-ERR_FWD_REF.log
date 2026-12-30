@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FWD_REF[m ════════════════════════════════════════
-[31mError: Class 'InterfaceImplementsLaterInterface' has a forward reference to implemented interface 'LaterInterface' on line 58, which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 63.[m
+[31mError: Interface 'InterfaceImplementsLaterInterface' has a forward reference to implemented interface 'LaterInterface' on line 58, which is declared later in the source file 'ForwardReferenceErrorTest.klass' on line 63.[m
 
 At (ForwardReferenceErrorTest.klass:58:56)
 

@@ -277,6 +277,12 @@ public class AntlrInterface
 	// </editor-fold>
 
 	@Override
+	protected String getClassifierKind()
+	{
+		return "Interface";
+	}
+
+	@Override
 	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
 		return this.anotherInterfaceImplements(interfaceReference);

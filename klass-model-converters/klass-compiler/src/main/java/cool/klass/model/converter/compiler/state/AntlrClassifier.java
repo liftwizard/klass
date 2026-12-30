@@ -541,7 +541,7 @@ public abstract class AntlrClassifier
 		);
 		String message = String.format(
 			"%s '%s' inherits %s. Expected '%s' to declare %s.",
-			this instanceof AntlrClass ? "Class" : "Interface",
+			this.getClassifierKind(),
 			this.getName(),
 			descriptions.size() == 1 ?
 				descriptions.getOnly() :
@@ -641,7 +641,7 @@ public abstract class AntlrClassifier
 				isMixOfKinds ?
 					"%s '%s' has members named '%s' of different kinds: %s and %s." :
 					"%s '%s' has multiple association ends named '%s': %s and %s.",
-				this instanceof AntlrClass ? "Class" : "Interface",
+				this.getClassifierKind(),
 				this.getName(),
 				name,
 				descriptions.take(descriptions.size() - 1).makeString(),
@@ -1108,7 +1108,8 @@ public abstract class AntlrClassifier
 			if (this.isForwardReference(iface))
 			{
 				String message = String.format(
-					"Class '%s' has a forward reference to implemented interface '%s' on line %d, which is declared later in the source file '%s' on line %d.",
+					"%s '%s' has a forward reference to implemented interface '%s' on line %d, which is declared later in the source file '%s' on line %d.",
+					this.getClassifierKind(),
 					this.getName(),
 					iface.getName(),
 					interfaceReference.getElementContext().getStart().getLine(),
@@ -1121,6 +1122,13 @@ public abstract class AntlrClassifier
 	}
 
 	// </editor-fold>
+
+	protected String getClassifierKind()
+	{
+		throw new UnsupportedOperationException(
+			this.getClass().getSimpleName() + ".getClassifierKind() not implemented yet"
+		);
+	}
 
 	protected boolean isInterfaceRedundant(@Nonnull AntlrInterfaceReference interfaceReference)
 	{
