@@ -21,7 +21,9 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceProjectionDispatch;
@@ -69,6 +71,7 @@ public class ServicePhase
 			nameContext,
 			klass
 		);
+		this.serviceGroup.enterClassReference(new AntlrClassReference(ctx.classReference(), this.serviceGroup, klass));
 	}
 
 	@Override
@@ -122,6 +125,9 @@ public class ServicePhase
 		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
 
 		var projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service, projection);
+		projectionDispatch.enterProjectionReference(
+			new AntlrProjectionReference(projectionReferenceContext, projectionDispatch, projection)
+		);
 
 		this.service.enterServiceProjectionDispatch(projectionDispatch);
 	}
