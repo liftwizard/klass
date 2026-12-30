@@ -489,7 +489,6 @@ public class AntlrClass
 			compilerAnnotationHolder
 		);
 		this.reportMissingKeyProperty(compilerAnnotationHolder);
-		this.reportSuperClassNotFound(compilerAnnotationHolder);
 		this.reportExtendsConcrete(compilerAnnotationHolder);
 		this.reportMultipleOppositesWithModifier(compilerAnnotationHolder, "version", AnnotationSeverity.ERROR);
 		this.reportMultipleOppositesWithModifier(compilerAnnotationHolder, "owned", AnnotationSeverity.WARNING);
@@ -570,19 +569,6 @@ public class AntlrClass
 		{
 			String message = String.format("Class '%s' must have at least one key property.", this.getName());
 			compilerAnnotationHolder.add("ERR_CLS_KEY", message, this);
-		}
-	}
-
-	private void reportSuperClassNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (this.getSuperClass().map(AntlrClass::isNotFound).orElse(false))
-		{
-			ClassReferenceContext offendingToken = this.getElementContext()
-				.classHeader()
-				.extendsDeclaration()
-				.classReference();
-			String message = String.format("Cannot find class '%s'.", offendingToken.getText());
-			compilerAnnotationHolder.add("ERR_EXT_CLS", message, this, offendingToken);
 		}
 	}
 

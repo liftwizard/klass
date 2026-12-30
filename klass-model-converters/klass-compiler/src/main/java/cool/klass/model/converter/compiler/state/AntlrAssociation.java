@@ -316,9 +316,6 @@ public class AntlrAssociation
 
 		if (this.getSourceEnd().getType().isNotFound() || this.getTargetEnd().getType().isNotFound())
 		{
-			this.getSourceEnd().reportTypeNotFound(compilerAnnotationHolder);
-			this.getTargetEnd().reportTypeNotFound(compilerAnnotationHolder);
-
 			return;
 		}
 
