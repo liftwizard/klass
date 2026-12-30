@@ -12,6 +12,13 @@ interface Document
     body: String;
 }
 
+user User
+    systemTemporal
+{
+    userId: String key userId;
+    email: String?;
+}
+
 class Question
     implements Document
     systemTemporal
@@ -35,6 +42,7 @@ class Answer
 {
     id: Long key;
     questionId: Long private;
+    rating: Integer?;
 }
 
 association QuestionHasAnswers
@@ -43,6 +51,66 @@ association QuestionHasAnswers
     answers: Answer[0..*];
 
     relationship this.id == Answer.questionId
+}
+
+association QuestionHasUnratedAnswers
+{
+    ratedQuestion: Question[0..1];
+    unratedAnswers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && Answer.rating == null
+}
+
+association QuestionHasHighlyRatedOrUnratedAnswers
+{
+    highlightedQuestions: Question[0..*];
+    highlyRatedOrUnratedAnswers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && (Answer.rating > 3 || Answer.rating == null)
+}
+
+association QuestionHasEveryAnswerVersion
+{
+    versionedQuestions: Question[0..*];
+    answerVersions: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && Answer.system equalsEdgePoint
+}
+
+association QuestionHasNullAnswers
+{
+    nullQuestion: Question[0..1];
+    nullAnswers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && Answer.rating > null
+}
+
+association QuestionHasLowestOrHighestRatedAnswers
+{
+    extremeQuestion: Question[0..1];
+    lowestOrHighestRatedAnswers: Answer[0..*];
+
+    relationship this.id == Answer.questionId
+        && Answer.rating in (1, 5)
+}
+
+class Draft
+    transient
+{
+    id: Long key;
+    questionId: Long private;
+}
+
+association QuestionHasDrafts
+{
+    draftedQuestion: Question[0..1];
+    drafts: Draft[0..*];
+
+    relationship this.id == Draft.questionId
 }
 
 class Category
@@ -57,6 +125,14 @@ association CategoryHasChildren
     children: Category[0..*];
 
     relationship this.name == Category.parentName
+}
+
+association QuestionHasEveryCategory
+{
+    everyQuestion: Question[0..*];
+    everyCategory: Category[0..*];
+
+    relationship all
 }
 
 class Booking
@@ -94,6 +170,7 @@ class Credential
 class ApiKey
     extends Credential
 {
+    key: String;
     scope: String? private;
     note: String?;
 }
@@ -104,4 +181,12 @@ association VaultHasCredentials
     credentials: Credential[1..*] private;
 
     relationship this.code == Credential.vaultCode
+}
+
+association VaultHasApiKeys
+{
+    apiKeyVault: Vault[0..1];
+    apiKeys: ApiKey[0..*];
+
+    relationship this.code == ApiKey.vaultCode
 }
