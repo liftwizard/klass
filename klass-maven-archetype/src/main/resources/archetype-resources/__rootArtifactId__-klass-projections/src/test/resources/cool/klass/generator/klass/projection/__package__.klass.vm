@@ -45,6 +45,9 @@ projection DeleteMeExampleTypeVersionProjection on DeleteMeExampleTypeVersion
     systemTo: "DeleteMeExampleTypeVersion systemTo",
     createdOn: "DeleteMeExampleTypeVersion createdOn",
     number: "DeleteMeExampleTypeVersion number",
+    deleteMeExampleType: {
+        id: "DeleteMeExampleType id",
+    },
     createdBy: {
         userId: "User userId",
     },

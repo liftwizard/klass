@@ -173,8 +173,7 @@ public final class KlassProjectionSourceCodeGenerator
 		String keyPropertiesSourceCode = referenceProperty
 			.getType()
 			.getKeyProperties()
-			.reject(DataTypeProperty::isPrivate)
-			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
+			.select(DataTypeProperty::isIncludedInDefaultProjection)
 			.collect(
 				(keyProperty) ->
 					indentation +
@@ -182,7 +181,8 @@ public final class KlassProjectionSourceCodeGenerator
 			)
 			.makeString("");
 
-		String keysSourceCode = keyPropertiesSourceCode.isEmpty() ?
+		String keysSourceCode =
+			keyPropertiesSourceCode +
 			referenceProperty
 				.getKeyReferencesOfType()
 				.collect((associationEnd) ->
@@ -192,8 +192,7 @@ public final class KlassProjectionSourceCodeGenerator
 						indentation + "    "
 					)
 				)
-				.makeString("") :
-			keyPropertiesSourceCode;
+				.makeString("");
 
 		if (keysSourceCode.isEmpty())
 		{
