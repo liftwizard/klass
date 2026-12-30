@@ -35,8 +35,6 @@ import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder.AggregationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AggregationContext;
-import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -203,7 +201,6 @@ public class AntlrAggregation
 						this.associationEnd.getQualifiedNameElements() :
 						Lists.immutable.with(this.associationEnd)
 				),
-			unsupportedCriteria.flatCollect(AntlrCriteria::getReferencedDeclarations),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -343,11 +340,8 @@ public class AntlrAggregation
 			compilerAnnotationHolder.add(
 				"ERR_AGG_OPT",
 				message,
-				this.owningProperty,
-				Lists.immutable.with(
-					this.owningProperty.getTypeParserRuleContext(),
-					this.getElementContext().aggregateFunction()
-				)
+				Lists.immutable.with(this.owningProperty.getDataTypeReference(), this.functionKeyword),
+				this.owningProperty.getQualifiedNameElements()
 			);
 		}
 		else if (!function.isNullWhenEmpty() && this.owningProperty.isOptional())
@@ -358,18 +352,15 @@ public class AntlrAggregation
 				this.owningProperty.getName(),
 				this.owningProperty.getTypeName()
 			);
-			ParserRuleContext optionalMarker = this.owningProperty
-				.getElementContext()
-				.getRuleContext(OptionalMarkerContext.class, 0);
 			compilerAnnotationHolder.add(
 				"ERR_AGG_OPT",
 				message,
-				this.owningProperty,
 				Lists.immutable.with(
-					this.owningProperty.getTypeParserRuleContext(),
-					optionalMarker,
-					this.getElementContext().aggregateFunction()
-				)
+					this.owningProperty.getDataTypeReference(),
+					this.owningProperty.getOptionalMarker(),
+					this.functionKeyword
+				),
+				this.owningProperty.getQualifiedNameElements()
 			);
 		}
 	}
@@ -455,24 +446,26 @@ public class AntlrAggregation
 								expectedType,
 								this.owningProperty.getTypeName()
 							);
-					this.owningProperty.addAggregationError(
-						compilerAnnotationHolder,
+					compilerAnnotationHolder.add(
 						"ERR_AGG_TYP",
 						propertyMessage,
-						this.owningProperty.getTypeParserRuleContext(),
-						property,
-						property.getTypeParserRuleContext()
+						Lists.immutable.with(
+							this.owningProperty.getDataTypeReference(),
+							property.getDataTypeReference()
+						),
+						this.owningProperty
+							.getQualifiedNameElements()
+							.newWithAll(property.getQualifiedNameElements())
+							.newWith(this.functionKeyword)
+							.newWith(this.aggregatedPropertyReference.orElseThrow())
 					);
 				},
 				() ->
 					compilerAnnotationHolder.add(
 						"ERR_AGG_TYP",
 						message,
-						this.owningProperty,
-						Lists.immutable.with(
-							this.owningProperty.getTypeParserRuleContext(),
-							this.getElementContext().aggregateFunction()
-						)
+						Lists.immutable.with(this.owningProperty.getDataTypeReference(), this.functionKeyword),
+						this.owningProperty.getQualifiedNameElements()
 					)
 			);
 	}

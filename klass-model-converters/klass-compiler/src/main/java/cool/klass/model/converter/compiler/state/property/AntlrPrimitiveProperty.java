@@ -331,7 +331,7 @@ public class AntlrPrimitiveProperty
 			propertyName,
 			suggestedName
 		);
-		compilerAnnotationHolder.add("WRN_BOL_PFX", message, this, this.getNameContext(), AnnotationSeverity.WARNING);
+		compilerAnnotationHolder.add("WRN_BOL_PFX", message, Lists.immutable.with(this), AnnotationSeverity.WARNING);
 	}
 	// </editor-fold>
 }

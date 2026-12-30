@@ -603,8 +603,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				compilerAnnotationHolder.add(
 					"ERR_AGG_MOD",
 					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext(), aggregation.getElementContext())
+					Lists.immutable.with(modifier, aggregation),
+					this.getQualifiedNameElements()
 				);
 				continue;
 			}
@@ -624,8 +624,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add(
 				annotationCode,
 				message,
-				this,
-				Lists.immutable.with(modifier.getElementContext(), aggregation.getElementContext())
+				Lists.immutable.with(modifier, aggregation),
+				this.getQualifiedNameElements()
 			);
 		}
 
@@ -636,7 +636,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				"ERR_AGG_MOD",
 				message,
 				Lists.immutable.with(objectStorage.getKeyword(), aggregation),
-				Lists.immutable.with(this.owningClassifier, this)
+				this.getQualifiedNameElements()
 			);
 		}
 
@@ -650,8 +650,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add(
 				"ERR_AGG_VLD",
 				message,
-				this,
-				Lists.immutable.with(validation.getElementContext(), aggregation.getElementContext())
+				Lists.immutable.with(validation, aggregation),
+				this.getQualifiedNameElements()
 			);
 		}
 
