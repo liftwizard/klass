@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_FOR_FLT[m ════════════════════════════════════════
-[31mError: Foreign keys [DummyCompoundOnlyFilteredSource.targetId1, DummyCompoundOnlyFilteredSource.targetId2] are only matched in relationships that have criteria beyond matching keys, so no association end can set them. They must also be matched in a plain join relationship.[m
+[31mError: Foreign keys [DummyCompoundOnlyFilteredSource.targetId1, DummyCompoundOnlyFilteredSource.targetId2] are only matched in relationships that have criteria beyond matching keys, so no association end can set them. Add an association from 'DummyCompoundOnlyFilteredSource' to 'DummyCompoundFilteredTarget' with the relationship 'this.targetId1 == DummyCompoundFilteredTarget.key1 && this.targetId2 == DummyCompoundFilteredTarget.key2'.[m
 
 At (ForeignKeyMultiplicityErrorTest.klass:232:16)
 

@@ -231,3 +231,23 @@ association CompoundOnlyFilteredSourceHasInactiveTarget
             && this.targetId2 == DummyCompoundFilteredTarget.key2
             && DummyCompoundFilteredTarget.status == "inactive"
 }
+
+class DummyFilteredParent
+{
+    id: Long key;
+}
+
+class DummyFilteredChild
+{
+    id: Long key;
+    parentId: Long private;
+    status: String;
+}
+
+association FilteredParentHasActiveChildren
+{
+    parentOfActiveChildren: DummyFilteredParent[0..1];
+    activeChildren: DummyFilteredChild[0..*];
+
+    relationship this.id == DummyFilteredChild.parentId && DummyFilteredChild.status == "active"
+}
