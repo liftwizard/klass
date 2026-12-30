@@ -158,8 +158,8 @@ key                              , value
 
 class cool.klass.xample.coverage.EscapedPrettyNameTarget
 key                              , sourceKey                        , escapedPrettyName
-"EscapedPrettyNameTarget key 1 ☝", "EscapedPrettyNameSource key 1 ☝", "quote \" backslash \\"
-"EscapedPrettyNameTarget key 2 ✌", "EscapedPrettyNameSource key 2 ✌", "unicode \u00E9"
+"EscapedPrettyNameTarget key 1 ☝", "EscapedPrettyNameSource key 1 ☝", "quote " backslash \"
+"EscapedPrettyNameTarget key 2 ✌", "EscapedPrettyNameSource key 2 ✌", "unicode é"
 
 class cool.klass.xample.coverage.EveryTypeForeignKeyProperty
 systemFrom             , systemTo, id, foreignKeyString                    , foreignKeyInteger, foreignKeyLong, foreignKeyDouble, foreignKeyFloat, foreignKeyBoolean, foreignKeyInstant      , foreignKeyLocalDate, data

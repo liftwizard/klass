@@ -115,7 +115,7 @@ class ExpressionValueToRelationshipVisitor
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
 		String prettyName = enumerationLiteralValue.getEnumerationLiteral().getPrettyName();
-		this.stringBuilder.append('"').append(prettyName).append('"');
+		this.stringBuilder.append(StringLiteralValue.quote(prettyName));
 	}
 
 	@Override

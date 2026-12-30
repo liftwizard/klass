@@ -3444,7 +3444,6 @@ association DisplaySourceHasTarget
     relationship this.key == DisplaySource.targetKey
 }
 
-// TODO: Replace the escape sequences in a pretty name, which keeps them as written.
 enumeration EscapedPrettyName
 {
     QUOTE_AND_BACKSLASH("quote \" backslash \\"),
@@ -3464,7 +3463,6 @@ class EscapedPrettyNameTarget
     escapedPrettyName: EscapedPrettyName;
 }
 
-// TODO: The filter matches no target, because the stored pretty name keeps its escape sequences.
 association EscapedPrettyNameSourceHasQuoteAndBackslashTargets
 {
     source: EscapedPrettyNameSource[0..1];
@@ -3510,7 +3508,6 @@ service EscapedPrettyNameSourceResource on EscapedPrettyNameSource
         }
 }
 
-// TODO: The criteria matches no target, because the stored pretty name keeps its escape sequences.
 service EscapedPrettyNameTargetResource on EscapedPrettyNameTarget
 {
     /escapedPrettyNameTarget/unicodeEscape

@@ -22,6 +22,7 @@ import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.visitor.DataTypePropertyVisitor;
+import org.apache.commons.text.StringEscapeUtils;
 
 /**
  * Produces the Drizzle SQLite column builder call for a property, such as {@code text("name")}.
@@ -72,7 +73,7 @@ public class DrizzleSchemaGeneratorDataTypePropertyVisitor
 			.getType()
 			.getEnumerationLiterals()
 			.collect(EnumerationLiteral::getPrettyName)
-			.collect((prettyName) -> '"' + prettyName + '"')
+			.collect((prettyName) -> '"' + StringEscapeUtils.escapeEcmaScript(prettyName) + '"')
 			.makeString(", ");
 		this.withOption("text", "enum: [" + literals + "]");
 	}

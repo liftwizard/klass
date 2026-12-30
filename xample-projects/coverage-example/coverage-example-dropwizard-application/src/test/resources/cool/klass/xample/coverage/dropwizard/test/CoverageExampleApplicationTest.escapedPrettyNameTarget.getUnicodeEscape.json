@@ -1,1 +1,6 @@
-[]
+[
+	{
+		"key": "EscapedPrettyNameTarget key 2 ✌",
+		"escapedPrettyName": "unicode é"
+	}
+]

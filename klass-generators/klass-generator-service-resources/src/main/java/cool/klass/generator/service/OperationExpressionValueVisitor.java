@@ -150,9 +150,8 @@ public class OperationExpressionValueVisitor
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		this.stringBuilder.append('"');
-		this.stringBuilder.append(enumerationLiteralValue.getEnumerationLiteral().getPrettyName());
-		this.stringBuilder.append('"');
+		String prettyName = enumerationLiteralValue.getEnumerationLiteral().getPrettyName();
+		this.stringBuilder.append(StringLiteralValue.quote(prettyName));
 	}
 
 	@Override

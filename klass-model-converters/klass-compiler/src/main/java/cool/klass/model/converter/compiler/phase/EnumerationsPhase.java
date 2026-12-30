@@ -24,6 +24,7 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrEnumerationLiteral;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrStringLiteralValue;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPrettyNameContext;
@@ -70,7 +71,7 @@ public class EnumerationsPhase
 
 		Optional<EnumerationPrettyNameContext> prettyNameContext = Optional.ofNullable(ctx.enumerationPrettyName());
 
-		Optional<String> prettyName = prettyNameContext.map(RuleContext::getText).map(this::trimQuotes);
+		Optional<String> prettyName = prettyNameContext.map(RuleContext::getText).map(AntlrStringLiteralValue::unquote);
 
 		var enumerationLiteral = new AntlrEnumerationLiteral(
 			ctx,
@@ -80,11 +81,5 @@ public class EnumerationsPhase
 			this.enumeration
 		);
 		this.enumeration.enterEnumerationLiteral(enumerationLiteral);
-	}
-
-	@Nonnull
-	private String trimQuotes(@Nonnull String text)
-	{
-		return text.substring(1, text.length() - 1);
 	}
 }
