@@ -23,6 +23,8 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
+import cool.klass.model.converter.compiler.state.AntlrClassReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrPackageableElement;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
@@ -45,7 +47,7 @@ import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrServiceGroup
 	extends AntlrPackageableElement
-	implements AntlrTopLevelElement
+	implements AntlrTopLevelElement, AntlrClassReferenceOwner
 {
 	public static final AntlrServiceGroup AMBIGUOUS = new AntlrServiceGroup(
 		new ServiceGroupDeclarationContext(AMBIGUOUS_PARENT, -1),
@@ -57,6 +59,8 @@ public class AntlrServiceGroup
 
 	@Nonnull
 	private final AntlrClass klass;
+
+	private AntlrClassReference classReference;
 
 	private final MutableList<AntlrUrl> urls = Lists.mutable.empty();
 	private final MutableOrderedMap<UrlDeclarationContext, AntlrUrl> urlsByContext = OrderedMapAdapter.adapt(
@@ -83,6 +87,16 @@ public class AntlrServiceGroup
 	public AntlrClass getKlass()
 	{
 		return this.klass;
+	}
+
+	@Override
+	public void enterClassReference(@Nonnull AntlrClassReference classReference)
+	{
+		if (this.classReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.classReference = Objects.requireNonNull(classReference);
 	}
 
 	public AntlrUrl getUrlByContext(UrlDeclarationContext ctx)
@@ -199,7 +213,12 @@ public class AntlrServiceGroup
 			this.getCompilationUnit().get().getSourceName(),
 			this.klass.getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().classReference());
+		compilerAnnotationHolder.add(
+			"ERR_FWD_REF",
+			message,
+			Lists.immutable.with(this.classReference),
+			Lists.immutable.with(this.klass)
+		);
 	}
 
 	// </editor-fold>
