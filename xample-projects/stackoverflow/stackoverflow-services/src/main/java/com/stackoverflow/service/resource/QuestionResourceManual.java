@@ -139,6 +139,8 @@ public class QuestionResourceManual
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.tags().tag());
 		result.deepFetch(QuestionFinder.version());
+		result.deepFetch(QuestionFinder.upVotes());
+		result.deepFetch(QuestionFinder.downVotes());
 
 		if (result.isEmpty())
 		{
@@ -338,6 +340,8 @@ public class QuestionResourceManual
 		// Deep fetch using projection QuestionReadProjection
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.version());
+		result.deepFetch(QuestionFinder.upVotes());
+		result.deepFetch(QuestionFinder.downVotes());
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
@@ -372,6 +376,8 @@ public class QuestionResourceManual
 		// Deep fetch using projection QuestionReadProjection
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.version());
+		result.deepFetch(QuestionFinder.upVotes());
+		result.deepFetch(QuestionFinder.downVotes());
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
@@ -410,6 +416,8 @@ public class QuestionResourceManual
 		QuestionList result = QuestionFinder.findMany(queryOperation);
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.version());
+		result.deepFetch(QuestionFinder.upVotes());
+		result.deepFetch(QuestionFinder.downVotes());
 		// TODO: Deep fetch using projection QuestionWriteProjection
 
 		/*
@@ -581,6 +589,8 @@ public class QuestionResourceManual
 		// Deep fetch using projection QuestionReadProjection
 		result.deepFetch(QuestionFinder.answers());
 		result.deepFetch(QuestionFinder.version());
+		result.deepFetch(QuestionFinder.upVotes());
+		result.deepFetch(QuestionFinder.downVotes());
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
@@ -611,6 +621,8 @@ public class QuestionResourceManual
 		Operation queryOperation = QuestionFinder.createdById().eq(userId);
 
 		QuestionList result = QuestionFinder.findMany(queryOperation);
+		result.deepFetch(QuestionFinder.upVotes());
+		result.deepFetch(QuestionFinder.downVotes());
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
