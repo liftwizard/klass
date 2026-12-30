@@ -658,7 +658,9 @@ public abstract class AntlrClassifier
 				message,
 				declared.isEmpty() ? parentReferences.getFirst() : declared.getFirst(),
 				members,
-				parentReferences.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences)),
+				parentReferences
+					.newWithAll(inheritedOwners)
+					.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences)),
 				AnnotationSeverity.ERROR
 			);
 		}
