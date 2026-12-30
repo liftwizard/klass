@@ -105,7 +105,8 @@ public interface AssociationEnd
 		return (
 			ReferenceProperty.super.isIncludedInDefaultProjection() &&
 			(this.getOwningAssociation().getTargetAssociationEnd() == this ||
-				(this.isToSelf() && this.getMultiplicity().isToOne()))
+				(this.isToSelf() && this.getMultiplicity().isToOne()) ||
+				this.getOwningClassifier().getKeyReferences().contains(this))
 		);
 	}
 

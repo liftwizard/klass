@@ -152,6 +152,18 @@ fragment OwnedNaturalOneToOneTargetFragment on OwnedNaturalOneToOneTarget
 fragment PrivateKeyOnlySourceFragment on PrivateKeyOnlySource
 {
 	key
+	target
+	{
+		...PrivateKeyOnlyTargetFragment
+	}
+}
+
+fragment PrivateKeyOnlyTargetFragment on PrivateKeyOnlyTarget
+{
+	source
+	{
+		key
+	}
 }
 
 fragment OwnedNaturalSelfOneToManyNodeFragment on OwnedNaturalSelfOneToManyNode
@@ -276,6 +288,10 @@ fragment VersionedOwnedOneToOneTargetFragment on VersionedOwnedOneToOneTarget
 	systemFrom
 	systemTo
 	value
+	source
+	{
+		key
+	}
 }
 
 fragment VersionedOwnedOneToManyTargetFragment on VersionedOwnedOneToManyTarget
@@ -284,6 +300,10 @@ fragment VersionedOwnedOneToManyTargetFragment on VersionedOwnedOneToManyTarget
 	systemFrom
 	systemTo
 	value
+	source
+	{
+		key
+	}
 	grandchild
 	{
 		...VersionedOwnedOneToOneGrandchildFragment
@@ -299,6 +319,14 @@ fragment VersionedOwnedOneToOneGrandchildFragment on VersionedOwnedOneToOneGrand
 	systemFrom
 	systemTo
 	value
+	item
+	{
+		name
+		source
+		{
+			key
+		}
+	}
 }
 
 fragment VersionedOwnedOneToManyGrandchildFragment on VersionedOwnedOneToManyGrandchild
@@ -307,6 +335,14 @@ fragment VersionedOwnedOneToManyGrandchildFragment on VersionedOwnedOneToManyGra
 	systemFrom
 	systemTo
 	value
+	item
+	{
+		name
+		source
+		{
+			key
+		}
+	}
 }
 
 fragment TemporalUnownedNaturalManyToOneTargetFragment on TemporalUnownedNaturalManyToOneTarget
@@ -479,6 +515,10 @@ fragment CompositeKeyReferenceSourceFragment on CompositeKeyReferenceSource
 	target
 	{
 		name
+		parent
+		{
+			key
+		}
 	}
 	mappings
 	{
@@ -490,6 +530,18 @@ fragment CompositeKeyReferenceMappingFragment on CompositeKeyReferenceMapping
 {
 	systemFrom
 	systemTo
+	source
+	{
+		key
+	}
+	target
+	{
+		name
+		parent
+		{
+			key
+		}
+	}
 }
 
 fragment FinalReferenceKeyCategoryFragment on FinalReferenceKeyCategory
@@ -511,6 +563,10 @@ fragment FinalReferenceKeySourceFragment on FinalReferenceKeySource
 fragment FinalReferenceKeyTargetFragment on FinalReferenceKeyTarget
 {
 	value
+	source
+	{
+		key
+	}
 	category
 	{
 		key
@@ -773,16 +829,36 @@ fragment SharedKeyForeignKeyParentFragment on SharedKeyForeignKeyParent
 	firstChildren
 	{
 		name
+		secondParent
+		{
+			groupKey
+			name
+		}
 	}
 	secondChildren
 	{
 		name
+		firstParent
+		{
+			groupKey
+			name
+		}
 	}
 }
 
 fragment SharedKeyForeignKeyChildFragment on SharedKeyForeignKeyChild
 {
 	name
+	firstParent
+	{
+		groupKey
+		name
+	}
+	secondParent
+	{
+		groupKey
+		name
+	}
 }
 
 fragment ClassOwningClassWithDerivedPropertyFragment on ClassOwningClassWithDerivedProperty
@@ -838,11 +914,19 @@ fragment SharedKeySourceFragment on SharedKeySource
 fragment SharedKeySourceDetailFragment on SharedKeySourceDetail
 {
 	detail
+	source
+	{
+		id
+	}
 }
 
 fragment SharedKeySourceMoreDetailFragment on SharedKeySourceMoreDetail
 {
 	moreDetail
+	source
+	{
+		id
+	}
 }
 
 fragment AbstractInheritedPropertiesFragment on AbstractInheritedProperties
@@ -1217,6 +1301,10 @@ fragment AggregatePropertiesTargetFragment on AggregatePropertiesTarget
 	systemTo
 	quantity
 	addedOn
+	source
+	{
+		key
+	}
 }
 
 fragment AbstractInheritedTemporalFragment on AbstractInheritedTemporal
@@ -1344,6 +1432,10 @@ fragment UserVersionFragment on UserVersion
 	systemFrom
 	systemTo
 	number
+	user
+	{
+		userId
+	}
 }
 
 fragment PropertiesRequiredVersionFragment on PropertiesRequiredVersion
@@ -1352,6 +1444,10 @@ fragment PropertiesRequiredVersionFragment on PropertiesRequiredVersion
 	systemTo
 	createdOn
 	number
+	propertiesRequired
+	{
+		propertiesRequiredId
+	}
 	createdBy
 	{
 		userId
@@ -1368,6 +1464,10 @@ fragment PropertiesOptionalVersionFragment on PropertiesOptionalVersion
 	systemTo
 	createdOn
 	number
+	propertiesOptional
+	{
+		propertiesOptionalId
+	}
 	createdBy
 	{
 		userId
@@ -1384,6 +1484,17 @@ fragment EveryTypeKeyPropertyVersionFragment on EveryTypeKeyPropertyVersion
 	systemTo
 	createdOn
 	number
+	everyTypeKeyProperty
+	{
+		keyString
+		keyInteger
+		keyLong
+		keyDouble
+		keyFloat
+		keyBoolean
+		keyInstant
+		keyLocalDate
+	}
 	createdBy
 	{
 		userId
@@ -1400,6 +1511,10 @@ fragment VersionedOwnedSourceVersionFragment on VersionedOwnedSourceVersion
 	systemTo
 	createdOn
 	number
+	versionedOwnedSource
+	{
+		key
+	}
 	createdBy
 	{
 		userId

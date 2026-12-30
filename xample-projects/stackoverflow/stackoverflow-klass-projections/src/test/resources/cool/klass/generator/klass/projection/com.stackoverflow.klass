@@ -76,6 +76,9 @@ projection QuestionVoteProjection on QuestionVote
     systemTo: "QuestionVote systemTo",
     createdOn: "QuestionVote createdOn",
     direction: "Vote direction",
+    question: {
+        id: "Question id",
+    },
     createdBy: {
         userId: "User userId",
     },
@@ -104,6 +107,9 @@ projection QuestionTagMappingProjection on QuestionTagMapping
 {
     systemFrom: "QuestionTagMapping systemFrom",
     systemTo: "QuestionTagMapping systemTo",
+    question: {
+        id: "Question id",
+    },
     tag: {
         name: "Tag name",
     },
@@ -115,6 +121,9 @@ projection QuestionVersionProjection on QuestionVersion
     systemTo: "QuestionVersion systemTo",
     createdOn: "QuestionVersion createdOn",
     number: "QuestionVersion number",
+    question: {
+        id: "Question id",
+    },
     createdBy: {
         userId: "User userId",
     },
@@ -129,6 +138,9 @@ projection AnswerVersionProjection on AnswerVersion
     systemTo: "AnswerVersion systemTo",
     createdOn: "AnswerVersion createdOn",
     number: "AnswerVersion number",
+    answer: {
+        id: "Answer id",
+    },
     createdBy: {
         userId: "User userId",
     },
@@ -143,6 +155,9 @@ projection TagVersionProjection on TagVersion
     systemTo: "TagVersion systemTo",
     createdOn: "TagVersion createdOn",
     number: "TagVersion number",
+    tag: {
+        name: "Tag name",
+    },
     createdBy: {
         userId: "User userId",
     },
