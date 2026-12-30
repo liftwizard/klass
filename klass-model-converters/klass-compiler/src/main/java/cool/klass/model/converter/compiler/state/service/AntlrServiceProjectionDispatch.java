@@ -28,10 +28,12 @@ import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.ServiceProjectionDispatchBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ArgumentListContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
+import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrServiceProjectionDispatch
 	extends AntlrElement
@@ -41,6 +43,8 @@ public class AntlrServiceProjectionDispatch
 
 	@Nonnull
 	private final AntlrProjection projection;
+
+	private AntlrProjectionReference projectionReference;
 
 	private ServiceProjectionDispatchBuilder elementBuilder;
 
@@ -78,6 +82,15 @@ public class AntlrServiceProjectionDispatch
 	public AntlrProjection getProjection()
 	{
 		return this.projection;
+	}
+
+	public void enterProjectionReference(@Nonnull AntlrProjectionReference projectionReference)
+	{
+		if (this.projectionReference != null)
+		{
+			throw new AssertionError();
+		}
+		this.projectionReference = Objects.requireNonNull(projectionReference);
 	}
 
 	// <editor-fold desc="Report Compiler Errors">
@@ -135,14 +148,19 @@ public class AntlrServiceProjectionDispatch
 		}
 
 		String message = String.format(
-			"Service group '%s' is declared on line %d and has a forward reference to projection '%s' which is declared later in the source file '%s' on line %d.",
-			this,
-			this.getElementContext().getStart().getLine(),
+			"Service group '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
+			this.service.getUrl().getServiceGroup(),
 			this.projection.getName(),
+			this.projectionReference.getElementContext().getStart().getLine(),
 			this.getCompilationUnit().get().getSourceName(),
 			this.projection.getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().projectionReference());
+		compilerAnnotationHolder.add(
+			"ERR_FWD_REF",
+			message,
+			Lists.immutable.with(this.projectionReference),
+			Lists.immutable.with(this.projection)
+		);
 	}
 
 	public boolean hasArguments()

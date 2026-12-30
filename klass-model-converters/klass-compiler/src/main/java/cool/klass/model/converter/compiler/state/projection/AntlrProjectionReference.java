@@ -31,14 +31,14 @@ public class AntlrProjectionReference
 	implements AntlrReference<AntlrProjection>
 {
 	@Nonnull
-	private final AntlrProjectionProjectionReference owner;
+	private final IAntlrElement owner;
 
 	@Nonnull
 	private final AntlrProjection projection;
 
 	public AntlrProjectionReference(
 		@Nonnull ProjectionReferenceContext elementContext,
-		@Nonnull AntlrProjectionProjectionReference owner,
+		@Nonnull IAntlrElement owner,
 		@Nonnull AntlrProjection projection
 	)
 	{
