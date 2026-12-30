@@ -50,6 +50,12 @@ public abstract class AntlrCriteria
 		return Optional.of(this.criteriaOwner);
 	}
 
+	@Override
+	public boolean isReference()
+	{
+		return false;
+	}
+
 	@Nonnull
 	public abstract AbstractCriteriaBuilder<?> build();
 

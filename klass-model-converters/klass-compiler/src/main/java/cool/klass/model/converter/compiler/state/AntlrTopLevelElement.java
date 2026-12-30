@@ -64,6 +64,12 @@ public interface AntlrTopLevelElement
 	}
 
 	@Override
+	default boolean isTopLevelDeclarationOf(@Nonnull IAntlrElement element)
+	{
+		return element.getSurroundingElements().contains(this);
+	}
+
+	@Override
 	default boolean isContext()
 	{
 		return true;

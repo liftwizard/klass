@@ -30,6 +30,8 @@ import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.Trees;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrRelationship
 	extends AntlrElement
@@ -81,6 +83,29 @@ public class AntlrRelationship
 			.anyMatch(
 				(path) -> path == context || Trees.isAncestorOf(path, context) || Trees.isAncestorOf(context, path)
 			);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getClassReferences(@Nonnull ImmutableList<ParserRuleContext> underlinedContexts)
+	{
+		return !this.isGrafted() && underlinedContexts.anySatisfy(this::isThisReferencedIn) ?
+			Lists.immutable.with(this.association.getSourceEnd().getTypeReference()) :
+			Lists.immutable.empty();
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getElementsShownTogether()
+	{
+		return this.isGrafted() ?
+			Lists.immutable.empty() :
+			Lists.immutable.withAll(this.association.getAssociationEnds());
+	}
+
+	private boolean isGrafted()
+	{
+		return this.getCompilationUnit().orElseThrow().isGrafted();
 	}
 
 	@Nonnull

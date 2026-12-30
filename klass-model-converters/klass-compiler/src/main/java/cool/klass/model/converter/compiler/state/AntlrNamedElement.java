@@ -128,6 +128,19 @@ public abstract class AntlrNamedElement
 		return this.name;
 	}
 
+	@Override
+	public boolean isDeclaration()
+	{
+		return this.getReferencedDeclarations().isEmpty();
+	}
+
+	@Nonnull
+	@Override
+	public ParserRuleContext getUnderlinedContext()
+	{
+		return this.getNameContext();
+	}
+
 	// TODO: 💡 Some name errors should really just be warnings. Rename CompilerError to CompilerAnnotation and implement severity.
 	public void reportNameErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{

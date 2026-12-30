@@ -22,13 +22,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.parser.SyntaxError;
-import cool.klass.model.converter.compiler.state.AntlrNamedElement;
-import cool.klass.model.converter.compiler.state.AntlrRelationship;
-import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
-import cool.klass.model.converter.compiler.state.projection.AntlrProjectionChild;
-import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -63,7 +57,7 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		this.add(annotationCode, message, element, CompilerAnnotationHolder.getUnderlinedContext(element), severity);
+		this.add(annotationCode, message, element, element.getUnderlinedContext(), severity);
 	}
 
 	public void add(
@@ -228,9 +222,16 @@ public class CompilerAnnotationHolder
 		ImmutableList<IAntlrElement> givenElements = Lists.immutable
 			.<IAntlrElement>withAll(offendingElements)
 			.newWithAll(relatedElements);
+		ImmutableList<ParserRuleContext> underlinedContexts = givenElements.collect(
+			IAntlrElement::getUnderlinedContext
+		);
 		ImmutableList<IAntlrElement> shownElements = givenElements
-			.newWithAll(CompilerAnnotationHolder.getThisClassReferences(givenElements))
-			.newWithAll(CompilerAnnotationHolder.getTypeClassReferences(givenElements))
+			.newWithAll(
+				givenElements
+					.flatCollect(IAntlrElement::getSurroundingElements)
+					.distinct()
+					.flatCollectWith(IAntlrElement::getClassReferences, underlinedContexts)
+			)
 			.distinct();
 		ImmutableList<IAntlrElement> underlinedElements = CompilerAnnotationHolder.getRelatedUnderlinedElements(
 			Lists.immutable.withAll(offendingElements),
@@ -265,10 +266,10 @@ public class CompilerAnnotationHolder
 			snippets.add(
 				CompilerAnnotationHolder.createSnippet(
 					snippetSource,
-					CompilerAnnotationHolder.getUnderlinedContext(located),
-					offending.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
-					related.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
-					CompilerAnnotationHolder.getSurroundingElements(elements)
+					located.getUnderlinedContext(),
+					offending.collect(IAntlrElement::getUnderlinedContext).toImmutable(),
+					related.collect(IAntlrElement::getUnderlinedContext).toImmutable(),
+					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
 				)
 			);
 		}
@@ -326,29 +327,10 @@ public class CompilerAnnotationHolder
 			locatedContext,
 			offendingContexts,
 			relatedContexts,
-			CompilerAnnotationHolder.withBothAssociationEnds(surroundingElements)
+			surroundingElements
+				.newWithAll(surroundingElements.flatCollect(IAntlrElement::getElementsShownTogether))
+				.distinct()
 		);
-	}
-
-	@Nonnull
-	private static ImmutableList<IAntlrElement> getSurroundingElements(@Nonnull ImmutableList<IAntlrElement> elements)
-	{
-		return CompilerAnnotationHolder.withBothAssociationEnds(
-			elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
-		);
-	}
-
-	@Nonnull
-	private static ImmutableList<IAntlrElement> withBothAssociationEnds(
-		@Nonnull ImmutableList<IAntlrElement> surroundingElements
-	)
-	{
-		ImmutableList<AntlrRelationship> relationships = surroundingElements
-			.selectInstancesOf(AntlrRelationship.class)
-			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted());
-		return surroundingElements
-			.newWithAll(relationships.flatCollect((relationship) -> relationship.getAssociation().getAssociationEnds()))
-			.distinct();
 	}
 
 	@Nonnull
@@ -358,15 +340,16 @@ public class CompilerAnnotationHolder
 		@Nonnull IAntlrElement locatedElement
 	)
 	{
-		ImmutableSet<IAntlrElement> shownDeclarations = CompilerAnnotationHolder.getSurroundingElements(shownElements)
-			.select(CompilerAnnotationHolder::isDeclaration)
-			.reject((element) -> CompilerAnnotationHolder.isEnclosingDeclaration(element, locatedElement))
+		ImmutableSet<IAntlrElement> shownDeclarations = shownElements
+			.flatCollect(IAntlrElement::getShownElements)
+			.select(IAntlrElement::isDeclaration)
+			.rejectWith(IAntlrElement::isTopLevelDeclarationOf, locatedElement)
 			.toImmutableSet();
 		ImmutableList<IAntlrElement> relatedElements = shownElements
-			.reject(CompilerAnnotationHolder::isDeclaration)
+			.reject(IAntlrElement::isDeclaration)
 			.reject(
 				(element) ->
-					CompilerAnnotationHolder.isReference(element) &&
+					element.isReference() &&
 					element.getReferencedDeclarations().noneSatisfy(shownDeclarations::contains)
 			);
 		return relatedElements
@@ -378,54 +361,6 @@ public class CompilerAnnotationHolder
 			)
 			.distinct()
 			.reject(offendingElements::contains);
-	}
-
-	@Nonnull
-	private static ImmutableList<IAntlrElement> getThisClassReferences(@Nonnull ImmutableList<IAntlrElement> elements)
-	{
-		ImmutableList<ParserRuleContext> underlinedContexts = elements.collect(
-			CompilerAnnotationHolder::getUnderlinedContext
-		);
-		return elements
-			.flatCollect(IAntlrElement::getSurroundingElements)
-			.distinct()
-			.selectInstancesOf(AntlrRelationship.class)
-			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted())
-			.select((relationship) -> underlinedContexts.anySatisfy(relationship::isThisReferencedIn))
-			.collect((relationship) -> relationship.getAssociation().getSourceEnd().getTypeReference());
-	}
-
-	@Nonnull
-	private static ImmutableList<IAntlrElement> getTypeClassReferences(@Nonnull ImmutableList<IAntlrElement> elements)
-	{
-		return elements
-			.flatCollect(IAntlrElement::getSurroundingElements)
-			.distinct()
-			.selectInstancesOf(AntlrTypeMemberReferencePath.class)
-			.collect(AntlrTypeMemberReferencePath::getClassReference);
-	}
-
-	private static boolean isDeclaration(@Nonnull IAntlrElement element)
-	{
-		return element instanceof AntlrNamedElement && !(element instanceof AntlrProjectionChild);
-	}
-
-	private static boolean isReference(@Nonnull IAntlrElement element)
-	{
-		return element.getReferencedDeclarations().notEmpty() && !(element instanceof AntlrCriteria);
-	}
-
-	private static boolean isEnclosingDeclaration(@Nonnull IAntlrElement element, @Nonnull IAntlrElement locatedElement)
-	{
-		return element instanceof AntlrTopLevelElement && locatedElement.getSurroundingElements().contains(element);
-	}
-
-	@Nonnull
-	private static ParserRuleContext getUnderlinedContext(@Nonnull IAntlrElement element)
-	{
-		return element instanceof AntlrNamedElement namedElement ?
-			namedElement.getNameContext() :
-			element.getElementContext();
 	}
 
 	public void addSyntaxError(@Nonnull SyntaxError syntaxError)

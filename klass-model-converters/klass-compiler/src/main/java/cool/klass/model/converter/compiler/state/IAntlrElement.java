@@ -82,6 +82,50 @@ public interface IAntlrElement
 		return Lists.immutable.empty();
 	}
 
+	default boolean isReference()
+	{
+		return this.getReferencedDeclarations().notEmpty();
+	}
+
+	default boolean isDeclaration()
+	{
+		return false;
+	}
+
+	default boolean isTopLevelDeclarationOf(@Nonnull IAntlrElement element)
+	{
+		return false;
+	}
+
+	@Nonnull
+	default ParserRuleContext getUnderlinedContext()
+	{
+		return this.getElementContext();
+	}
+
+	@Nonnull
+	default ImmutableList<IAntlrElement> getClassReferences(
+		@Nonnull ImmutableList<ParserRuleContext> underlinedContexts
+	)
+	{
+		return Lists.immutable.empty();
+	}
+
+	@Nonnull
+	default ImmutableList<IAntlrElement> getElementsShownTogether()
+	{
+		return Lists.immutable.empty();
+	}
+
+	@Nonnull
+	default ImmutableList<IAntlrElement> getShownElements()
+	{
+		ImmutableList<IAntlrElement> surroundingElements = this.getSurroundingElements();
+		return surroundingElements
+			.newWithAll(surroundingElements.flatCollect(IAntlrElement::getElementsShownTogether))
+			.distinct();
+	}
+
 	@Nonnull
 	default ImmutableList<IAntlrElement> getSurroundingElements()
 	{

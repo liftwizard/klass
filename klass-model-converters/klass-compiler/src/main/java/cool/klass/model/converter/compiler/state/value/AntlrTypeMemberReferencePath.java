@@ -33,6 +33,7 @@ import cool.klass.model.meta.domain.value.TypeMemberReferencePathImpl.TypeMember
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -67,6 +68,13 @@ public class AntlrTypeMemberReferencePath
 	public AntlrClassReference getClassReference()
 	{
 		return Objects.requireNonNull(this.classReference);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getClassReferences(@Nonnull ImmutableList<ParserRuleContext> underlinedContexts)
+	{
+		return Lists.immutable.with(this.getClassReference());
 	}
 
 	@Nonnull
