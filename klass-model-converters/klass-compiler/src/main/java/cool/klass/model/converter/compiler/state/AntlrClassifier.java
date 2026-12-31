@@ -536,17 +536,17 @@ public abstract class AntlrClassifier
 			String.format(
 				"property '%s' from unrelated interfaces %s",
 				inherited.getFirst().getName(),
-				inherited.collect((each) -> "'" + each.getOwningClassifier().getName() + "'").makeString(" and ")
+				inherited.collect((each) -> "'" + each.getOwningClassifier() + "'").makeString(" and ")
 			)
 		);
 		String message = String.format(
 			"%s '%s' inherits %s. Expected '%s' to declare %s.",
 			this.getClassifierKind(),
-			this.getName(),
+			this,
 			descriptions.size() == 1 ?
 				descriptions.getOnly() :
 				descriptions.take(descriptions.size() - 1).makeString(", ") + ", and " + descriptions.getLast(),
-			this.getName(),
+			this,
 			descriptions.size() == 1 ? "it" : "them"
 		);
 		ImmutableList<IAntlrElement> relatedElements = Lists.immutable.<IAntlrElement>withAll(
@@ -632,7 +632,7 @@ public abstract class AntlrClassifier
 					"%s%s '%s.%s'",
 					inherited.contains(each) ? "inherited " : "",
 					AntlrProperty.getPropertyKind(each),
-					each.getOwningClassifier().getName(),
+					each.getOwningClassifier(),
 					name
 				)
 			);
@@ -642,7 +642,7 @@ public abstract class AntlrClassifier
 					"%s '%s' has members named '%s' of different kinds: %s and %s." :
 					"%s '%s' has multiple association ends named '%s': %s and %s.",
 				this.getClassifierKind(),
-				this.getName(),
+				this,
 				name,
 				descriptions.take(descriptions.size() - 1).makeString(),
 				descriptions.getLast()
@@ -760,7 +760,7 @@ public abstract class AntlrClassifier
 			return;
 		}
 
-		String message = String.format("Multiple properties on '%s' with modifiers %s.", this.getName(), modifiers);
+		String message = String.format("Multiple properties on '%s' with modifiers %s.", this, modifiers);
 		compilerAnnotationHolder.add(
 			"ERR_PRP_MOD",
 			message,
@@ -788,7 +788,7 @@ public abstract class AntlrClassifier
 
 		String message = String.format(
 			"Class '%s' may have id properties or non-id key properties, but not both. Id properties: %s. Non-id key properties: %s.",
-			this.getName(),
+			this,
 			idProperties.collect(AntlrNamedElement::getName).makeString(),
 			nonIdKeyProperties.collect(AntlrNamedElement::getName).makeString()
 		);
@@ -854,7 +854,7 @@ public abstract class AntlrClassifier
 				String message = String.format(
 					"Interface '%s' appears more than once in the implements clause of '%s'.",
 					interfaceName,
-					this.getName()
+					this
 				);
 				compilerAnnotationHolder.add("ERR_DUP_INT", message, references.toList());
 			}
@@ -889,7 +889,7 @@ public abstract class AntlrClassifier
 
 		String message = String.format(
 			"Class '%s' has redundant temporal modifiers. The 'bitemporal' modifier is redundant with 'systemTemporal' and 'validTemporal'.",
-			this.getName()
+			this
 		);
 
 		compilerAnnotationHolder.add(
@@ -935,8 +935,8 @@ public abstract class AntlrClassifier
 	{
 		AntlrAssociationEnd associationEnd = associationEnds.getFirst();
 		String suggestion = "Add an association from '%s' to '%s' with the relationship '%s'.".formatted(
-			associationEnd.getOwningClassifier().getName(),
-			associationEnd.getType().getName(),
+			associationEnd.getOwningClassifier(),
+			associationEnd.getType(),
 			associationEnd.getKeyRelationship()
 		);
 		String message =
@@ -1080,7 +1080,7 @@ public abstract class AntlrClassifier
 
 			String message = String.format(
 				"The properties of class '%s' are not declared in the correct order. Expected '%s' but found '%s'.%n%s",
-				this.getName(),
+				this,
 				orderedDataTypeProperties.collect(AntlrNamedElement::getName),
 				dataTypeProperties.collect(AntlrNamedElement::getName),
 				allAdditionalContext
@@ -1112,10 +1112,10 @@ public abstract class AntlrClassifier
 				String message = String.format(
 					"%s '%s' has a forward reference to implemented interface '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 					this.getClassifierKind(),
-					this.getName(),
-					iface.getName(),
+					this,
+					iface,
 					interfaceReference.getElementContext().getStart().getLine(),
-					this.getCompilationUnit().get().getSourceName(),
+					this.getCompilationUnit().get(),
 					iface.getElementContext().getStart().getLine()
 				);
 				compilerAnnotationHolder.add("ERR_FWD_REF", message, interfaceReference);

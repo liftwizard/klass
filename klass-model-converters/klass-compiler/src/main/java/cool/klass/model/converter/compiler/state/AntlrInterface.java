@@ -188,7 +188,7 @@ public class AntlrInterface
 
 		if (RELADOMO_TYPES.contains(this.getName()))
 		{
-			String message = String.format("'%s' is a Reladomo type.", this.getName());
+			String message = String.format("'%s' is a Reladomo type.", this);
 			compilerAnnotationHolder.add("ERR_REL_NME", message, this);
 		}
 

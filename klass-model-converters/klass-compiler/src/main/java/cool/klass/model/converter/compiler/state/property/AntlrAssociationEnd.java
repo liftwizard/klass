@@ -241,8 +241,8 @@ public class AntlrAssociationEnd
 		String message = String.format(
 			"Association end '%s' must be owned, because '%s' cannot exist without its '%s'. Its whole key %s is a foreign key to %s.",
 			this,
-			this.getType().getName(),
-			this.opposite.getType().getName(),
+			this.getType(),
+			this.opposite.getType(),
 			oppositeForeignKeys,
 			matchedKeys
 		);
@@ -317,7 +317,7 @@ public class AntlrAssociationEnd
 			String message = String.format(
 				"Expected version association end '%s' to have version type, but %s has no version property.",
 				this,
-				this.getType().getName()
+				this.getType()
 			);
 			compilerAnnotationHolder.add(
 				"ERR_VER_END",
@@ -337,7 +337,7 @@ public class AntlrAssociationEnd
 			String message = String.format(
 				"Association end '%s' has version type %s, but is missing the version modifier.",
 				this,
-				this.getType().getName()
+				this.getType()
 			);
 			compilerAnnotationHolder.add(
 				"ERR_VER_TYP",
@@ -370,7 +370,7 @@ public class AntlrAssociationEnd
 			"Association end '%s' may not be final because it has no foreign keys. The foreign keys %s of association '%s' belong to association end '%s'.",
 			this,
 			oppositeForeignKeys,
-			this.owningAssociation.getName(),
+			this.owningAssociation,
 			this.opposite
 		);
 		compilerAnnotationHolder.add(
@@ -428,14 +428,14 @@ public class AntlrAssociationEnd
 		{
 			String message = String.format(
 				"Association '%s' establishes that type '%s' requires type '%s', so it ought to be declared later in the source file. '%s' is declared on line %d and '%s' is declared on line %d in source file '%s'.",
-				this.owningAssociation.getName(),
-				this.opposite.getType().getName(),
-				this.getType().getName(),
-				this.opposite.getType().getName(),
+				this.owningAssociation,
+				this.opposite.getType(),
+				this.getType(),
+				this.opposite.getType(),
 				this.opposite.getType().getElementContext().getStart().getLine(),
-				this.getType().getName(),
+				this.getType(),
 				this.getType().getElementContext().getStart().getLine(),
-				this.getCompilationUnit().get().getSourceName()
+				this.getCompilationUnit().get()
 			);
 			compilerAnnotationHolder.add("ERR_ASO_ORD", message, this, this.getElementContext().classReference());
 		}
@@ -450,9 +450,9 @@ public class AntlrAssociationEnd
 		String message = String.format(
 			"Association end '%s' has a forward reference to type '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this,
-			this.getType().getName(),
+			this.getType(),
 			this.classReference.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get().getSourceName(),
+			this.getCompilationUnit().get(),
 			this.getType().getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add(
@@ -576,7 +576,7 @@ public class AntlrAssociationEnd
 		}
 
 		ImmutableList<String> names = mismatchedForeignKeys.collect((foreignKey) ->
-			"%s.%s".formatted(foreignKey.getOwningClassifier().getName(), foreignKey.getName())
+			"%s.%s".formatted(foreignKey.getOwningClassifier(), foreignKey.getName())
 		);
 		String message = String.format(
 			"Association end '%s' " + mismatch,

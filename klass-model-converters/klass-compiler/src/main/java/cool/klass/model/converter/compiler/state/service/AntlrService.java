@@ -225,7 +225,7 @@ public class AntlrService
 			{
 				String message = String.format(
 					"URL parameter '%s' is not referenced in any criteria or order by.",
-					parameter.getName()
+					parameter
 				);
 				compilerAnnotationHolder.add("ERR_URL_REF", message, parameter);
 			}

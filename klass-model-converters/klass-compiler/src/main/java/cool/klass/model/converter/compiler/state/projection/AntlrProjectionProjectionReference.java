@@ -210,9 +210,9 @@ public class AntlrProjectionProjectionReference
 			{
 				String message =
 					"Projection reference '%s' requires a reference property, but found a data type property '%s.%s' with type '%s'.".formatted(
-						this.projectionReference.getReferencedDeclaration().getName(),
-						parentClassifier.getName(),
-						this.getName(),
+						this.projectionReference.getReferencedDeclaration(),
+						parentClassifier,
+						this,
 						dataTypeProperty.getTypeName()
 					);
 
@@ -312,7 +312,7 @@ public class AntlrProjectionProjectionReference
 		String message = String.format(
 			"Projection '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this.getEnclosingProjection(),
-			this.projectionReference.getReferencedDeclaration().getName(),
+			this.projectionReference.getReferencedDeclaration(),
 			this.projectionReference.getElementContext().getStart().getLine(),
 			this.getCompilationUnit().get(),
 			this.projectionReference.getReferencedDeclaration().getElementContext().getStart().getLine()

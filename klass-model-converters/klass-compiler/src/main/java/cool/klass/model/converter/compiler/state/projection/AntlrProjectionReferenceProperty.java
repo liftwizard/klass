@@ -249,8 +249,8 @@ public class AntlrProjectionReferenceProperty
 			{
 				String message =
 					"Nested projection nodes require a reference property, but found a data type property '%s.%s' with type '%s'.".formatted(
-						parentClassifier.getName(),
-						this.getName(),
+						parentClassifier,
+						this,
 						dataTypeProperty.getTypeName()
 					);
 				compilerAnnotationHolder.add(

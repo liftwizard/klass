@@ -172,7 +172,7 @@ public class AntlrServiceGroup
 				String message = String.format(
 					"Duplicate URL: '%s' in service group for class '%s'.",
 					duplicates.getFirst().getElementContext().url().getText(),
-					this.klass.getName()
+					this.klass
 				);
 				compilerAnnotationHolder.add(
 					"ERR_DUP_URL",
@@ -208,9 +208,9 @@ public class AntlrServiceGroup
 		String message = String.format(
 			"Service group '%s' has a forward reference to class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this,
-			this.klass.getName(),
+			this.klass,
 			this.classReference.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get().getSourceName(),
+			this.getCompilationUnit().get(),
 			this.klass.getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add(

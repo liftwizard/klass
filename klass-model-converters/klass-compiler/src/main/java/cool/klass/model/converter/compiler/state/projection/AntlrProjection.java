@@ -225,10 +225,10 @@ public class AntlrProjection
 		{
 			String message = String.format(
 				"Projection '%s' has a forward reference to classifier '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-				this.getName(),
-				this.classifier.getName(),
+				this,
+				this.classifier,
 				this.classifierReference.getElementContext().getStart().getLine(),
-				this.getCompilationUnit().get().getSourceName(),
+				this.getCompilationUnit().get(),
 				this.classifier.getElementContext().getStart().getLine()
 			);
 			compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().classifierReference());
@@ -243,7 +243,7 @@ public class AntlrProjection
 		{
 			String message = String.format(
 				"Projection '%s' has parameters. Projections with parameters are not supported yet.",
-				this.getName()
+				this
 			);
 			compilerAnnotationHolder.add("ERR_PRJ_PAR", message, this, parameterDeclarationList);
 		}

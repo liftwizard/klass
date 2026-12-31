@@ -209,7 +209,7 @@ public class AntlrProjectionDataTypeProperty
 			{
 				String message =
 					"Leaf projection nodes require a data type property, but found a reference property '%s.%s' with type '%s'".formatted(
-						parentClassifier.getName(),
+						parentClassifier,
 						referenceProperty.getName(),
 						referenceProperty.getTypeName()
 					);

@@ -140,7 +140,7 @@ public class AntlrAggregation
 		String message = String.format(
 			"Aggregation '%s' requires a to-many association end, but '%s.%s' is to-one, with multiplicity [%s].",
 			this.function.getPrettyName(),
-			this.owningProperty.getOwningClassifier().getName(),
+			this.owningProperty.getOwningClassifier(),
 			this.associationEndReference.getReferencedDeclaration().getName(),
 			this.associationEndReference.getReferencedDeclaration().getMultiplicity().getMultiplicity().getPrettyName()
 		);
@@ -183,7 +183,7 @@ public class AntlrAggregation
 	{
 		String message = String.format(
 			"Aggregations on reference properties require simple joins, but association end '%s.%s' %s.",
-			this.owningProperty.getOwningClassifier().getName(),
+			this.owningProperty.getOwningClassifier(),
 			this.associationEndReference.getReferencedDeclaration().getName(),
 			reason
 		);
@@ -213,7 +213,7 @@ public class AntlrAggregation
 		String message = String.format(
 			"Aggregation '%s' takes a reference property, like '%s.%s', not a data type property of it. Remove '.%s', as in '%s(this.%s)'.",
 			functionName,
-			this.owningProperty.getOwningClassifier().getName(),
+			this.owningProperty.getOwningClassifier(),
 			associationEndName,
 			reference.getElementContext().getText(),
 			functionName,
@@ -236,7 +236,7 @@ public class AntlrAggregation
 		String message = String.format(
 			"Aggregation '%s' takes a primitive property of a reference property, like '%s.%s.<property>'. Name it, as in '%s(this.%s.<property>)'.",
 			functionName,
-			this.owningProperty.getOwningClassifier().getName(),
+			this.owningProperty.getOwningClassifier(),
 			associationEndName,
 			functionName,
 			associationEndName
@@ -282,7 +282,7 @@ public class AntlrAggregation
 			String message = String.format(
 				"Aggregation '%s' reads property '%s.%s' in the database, but that property is derived, so application code computes it and the database never stores it.",
 				functionName,
-				aggregatedClass.getName(),
+				aggregatedClass,
 				aggregatedPropertyName
 			);
 			compilerAnnotationHolder.add(
@@ -306,7 +306,7 @@ public class AntlrAggregation
 				String message = String.format(
 					"Aggregation '%s' reads property '%s.%s', but that property is an aggregate. Aggregations of aggregate properties are not supported yet.",
 					functionName,
-					aggregatedClass.getName(),
+					aggregatedClass,
 					aggregatedPropertyName
 				);
 				compilerAnnotationHolder.add(

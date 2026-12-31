@@ -119,7 +119,7 @@ public class AntlrRelationship
 				"ERR_REL_CRT",
 				this.criteria,
 				"needs a join between a property of 'this' and a property of '%s'".formatted(
-					this.association.getTargetEnd().getType().getName()
+					this.association.getTargetEnd().getType()
 				)
 			);
 		}
@@ -134,7 +134,7 @@ public class AntlrRelationship
 	{
 		if (!this.association.isManyToMany())
 		{
-			String message = "Relationship in association '%s' %s.".formatted(this.association.getName(), problem);
+			String message = "Relationship in association '%s' %s.".formatted(this.association, problem);
 			compilerAnnotationHolder.add(annotationCode, message, element);
 		}
 	}
@@ -159,9 +159,7 @@ public class AntlrRelationship
 		{
 			compilerAnnotationHolder.add(
 				"ERR_REL_INF",
-				"Relationship in association '%s' is inferred and can be removed.".formatted(
-					this.association.getName()
-				),
+				"Relationship in association '%s' is inferred and can be removed.".formatted(this.association),
 				this.criteria,
 				criteriaExpressionContext,
 				AnnotationSeverity.WARNING

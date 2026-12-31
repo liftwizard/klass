@@ -231,11 +231,7 @@ public class AntlrAssociation
 		int numAssociationEnds = this.associationEnds.size();
 		if (numAssociationEnds != 2)
 		{
-			String message = String.format(
-				"Association '%s' should have 2 ends. Found %d",
-				this.getName(),
-				numAssociationEnds
-			);
+			String message = String.format("Association '%s' should have 2 ends. Found %d", this, numAssociationEnds);
 			compilerAnnotationHolder.add("ERR_ASO_END", message, this);
 			return;
 		}
@@ -244,7 +240,7 @@ public class AntlrAssociation
 		{
 			String message = String.format(
 				"Both association ends are owned in '%s'. At most one end may be owned.",
-				this.getName()
+				this
 			);
 			AntlrModifier sourceOwnedModifier = this.getSourceEnd().getModifiers().detect(AntlrModifier::isOwned);
 			AntlrModifier targetOwnedModifier = this.getTargetEnd().getModifiers().detect(AntlrModifier::isOwned);
@@ -297,7 +293,7 @@ public class AntlrAssociation
 		{
 			String message = String.format(
 				"Association '%s' is perfectly symmetrical, so foreign keys cannot be inferred. To break the symmetry, make one end owned, or make one end required and the other end optional.",
-				this.getName()
+				this
 			);
 			compilerAnnotationHolder.add(
 				"ERR_ASO_SYM",
@@ -329,7 +325,7 @@ public class AntlrAssociation
 
 		if (this.relationship == null)
 		{
-			String message = String.format("Association '%s' has no relationship", this.getName());
+			String message = String.format("Association '%s' has no relationship", this);
 			compilerAnnotationHolder.add("ERR_ASO_REL", message, this);
 		}
 		else
@@ -352,9 +348,9 @@ public class AntlrAssociation
 		AntlrClass targetType = duplicateAssociations.getFirst().getTargetEnd().getType();
 		String joinedClasses =
 			sourceType == targetType ?
-				"'%s' to itself".formatted(sourceType.getName()) :
-				"'%s' and '%s'".formatted(sourceType.getName(), targetType.getName());
-		var associationNames = duplicateAssociations.collect((association) -> "'%s'".formatted(association.getName()));
+				"'%s' to itself".formatted(sourceType) :
+				"'%s' and '%s'".formatted(sourceType, targetType);
+		var associationNames = duplicateAssociations.collect((association) -> "'%s'".formatted(association));
 		String message = String.format(
 			"Associations %s and %s join %s with the same relationship.",
 			associationNames.take(associationNames.size() - 1).makeString(),
@@ -423,7 +419,7 @@ public class AntlrAssociation
 			"Association end '%s' is required, with multiplicity [%s], but must be optional, since the relationship of association '%s' has criteria beyond matching keys, and an object they exclude has no '%s'.",
 			associationEnd,
 			associationEnd.getMultiplicity().getMultiplicity().getPrettyName(),
-			this.getName(),
+			this,
 			associationEnd.getName()
 		);
 		compilerAnnotationHolder.add(

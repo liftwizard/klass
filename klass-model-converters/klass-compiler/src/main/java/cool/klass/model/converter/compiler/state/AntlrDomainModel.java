@@ -482,7 +482,7 @@ public class AntlrDomainModel
 				{
 					String message = "Multiple service groups for class: '%s.%s'.".formatted(
 						klass.getPackageName(),
-						klass.getName()
+						klass
 					);
 					compilerAnnotationHolder.add("ERR_DUP_SVC", message, Lists.immutable.withAll(serviceGroupsOfClass));
 				}
@@ -573,8 +573,8 @@ public class AntlrDomainModel
 			"Association end '%s' is not owned. " +
 				"'%s' rows would be orphaned when '%s' is deleted. Consider adding 'owned' to this end.",
 			oppositeEnd,
-			fkHolderClass.getName(),
-			fkTargetClass.getName()
+			fkHolderClass,
+			fkTargetClass
 		);
 		compilerAnnotationHolder.add("WRN_ORP_CSC", message, oppositeEnd, AnnotationSeverity.WARNING);
 	}
