@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.domain.property.PrimitivePropertyImpl.PrimitivePropertyBuilder;
@@ -205,19 +206,24 @@ public class AntlrPrimitiveProperty
 				owningClass,
 				overriddenPropertyOwningClass
 			);
+		ImmutableList<IAntlrElement> relatedElements = this.getQualifiedNameElements()
+			.newWithAll(owningClass.getInheritancePathTo(overriddenPropertyOwningClass))
+			.newWithAll(overriddenProperty.getQualifiedNameElements())
+			.newWithAll(overriddenProperty.getModifiersByName("id"))
+			.distinct();
 		ListIterable<AntlrModifier> idModifiers = this.getModifiersByName("id");
 		if (idModifiers.notEmpty())
 		{
 			for (AntlrModifier idModifier : idModifiers)
 			{
-				compilerAnnotationHolder.add("ERR_OVR_IDP", message, idModifier);
+				compilerAnnotationHolder.add("ERR_OVR_IDP", message, Lists.immutable.with(idModifier), relatedElements);
 			}
 		}
 		else
 		{
 			if (overriddenProperty.isId())
 			{
-				compilerAnnotationHolder.add("ERR_OVR_IDP", message, this);
+				compilerAnnotationHolder.add("ERR_OVR_IDP", message, Lists.immutable.with(this), relatedElements);
 			}
 		}
 	}

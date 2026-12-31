@@ -13,3 +13,17 @@ class ConcreteSubClass
 {
     key: Long id;
 }
+
+class AbstractMiddleClass
+    abstract
+    extends AbstractSuperClass
+{
+    number: Long;
+}
+
+class ConcreteGrandchildClass
+    extends AbstractMiddleClass
+    transient
+{
+    key: Long id;
+}
