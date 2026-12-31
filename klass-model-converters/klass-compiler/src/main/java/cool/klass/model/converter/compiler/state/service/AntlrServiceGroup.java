@@ -28,16 +28,13 @@ import cool.klass.model.converter.compiler.state.AntlrClassReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrPackageableElement;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
-import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.meta.domain.service.ServiceGroupImpl.ServiceGroupBuilder;
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -147,13 +144,8 @@ public class AntlrServiceGroup
 			return;
 		}
 
-		ClassReferenceContext reference = this.getElementContext().classReference();
-		compilerAnnotationHolder.add(
-			"ERR_SRG_TYP",
-			String.format("Cannot find class '%s'", reference.getText()),
-			this,
-			reference
-		);
+		String message = String.format("Cannot find class '%s'", this.classReference);
+		compilerAnnotationHolder.add("ERR_SRG_TYP", message, this.classReference);
 	}
 
 	private void reportDuplicateUrls(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -168,13 +160,7 @@ public class AntlrServiceGroup
 					duplicates.getFirst().getElementContext().url().getText(),
 					this.classReference.getReferencedDeclaration()
 				);
-				compilerAnnotationHolder.add(
-					"ERR_DUP_URL",
-					message,
-					duplicates.getFirst(),
-					duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-					duplicates.<ParserRuleContext>collect((url) -> url.getElementContext().url())
-				);
+				compilerAnnotationHolder.add("ERR_DUP_URL", message, duplicates);
 			}
 		});
 	}

@@ -237,12 +237,7 @@ public class AntlrProjectionReferenceProperty
 
 			if (dataTypeProperty.isNotFound())
 			{
-				parentClassifier.reportMemberNotFound(
-					compilerAnnotationHolder,
-					"ERR_PRP_NFD",
-					this,
-					this.getNameContext()
-				);
+				parentClassifier.reportMemberNotFound(compilerAnnotationHolder, "ERR_PRP_NFD", this);
 			}
 			else if (!dataTypeProperty.isAmbiguous())
 			{

@@ -35,6 +35,15 @@ public interface IAntlrElement
 	@Nonnull
 	ParserRuleContext getElementContext();
 
+	/**
+	 * {@return the part of this element that an annotation about it underlines}
+	 */
+	@Nonnull
+	default ParserRuleContext getUnderlinedContext()
+	{
+		return this.getElementContext();
+	}
+
 	@Nonnull
 	Optional<IAntlrElement> getSurroundingElement();
 
@@ -142,8 +151,7 @@ public interface IAntlrElement
 
 	default void reportAuditErrors(
 		CompilerAnnotationHolder compilerAnnotationHolder,
-		ListIterable<AntlrModifier> modifiers,
-		IAntlrElement element
+		ListIterable<AntlrModifier> modifiers
 	)
 	{
 		ImmutableList<AntlrModifier> offendingModifiers = modifiers
@@ -158,11 +166,6 @@ public interface IAntlrElement
 			"Modifiers %s require one 'user' class in the domain model.",
 			offendingModifiers.collect(AntlrModifier::getKeyword)
 		);
-		compilerAnnotationHolder.add(
-			"ERR_ADT_MOD",
-			message,
-			element,
-			offendingModifiers.collect(AntlrElement::getElementContext)
-		);
+		compilerAnnotationHolder.add("ERR_ADT_MOD", message, offendingModifiers);
 	}
 }

@@ -65,7 +65,7 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		this.add(annotationCode, message, element, CompilerAnnotationHolder.getUnderlinedContext(element), severity);
+		this.add(annotationCode, message, element, element.getUnderlinedContext(), severity);
 	}
 
 	public void add(
@@ -246,11 +246,9 @@ public class CompilerAnnotationHolder
 			snippets.add(
 				CompilerAnnotationHolder.createSnippet(
 					snippetSource,
-					CompilerAnnotationHolder.getUnderlinedContext(locatedInRootCompilationUnit),
-					offendingInRootCompilationUnit
-						.collect(CompilerAnnotationHolder::getUnderlinedContext)
-						.toImmutable(),
-					relatedInRootCompilationUnit.collect(CompilerAnnotationHolder::getUnderlinedContext),
+					locatedInRootCompilationUnit.getUnderlinedContext(),
+					offendingInRootCompilationUnit.collect(IAntlrElement::getUnderlinedContext).toImmutable(),
+					relatedInRootCompilationUnit.collect(IAntlrElement::getUnderlinedContext),
 					givenInRootCompilationUnit.flatCollect(IAntlrElement::getSurroundingElements).distinct()
 				)
 			);
@@ -378,14 +376,6 @@ public class CompilerAnnotationHolder
 			.newWithAll(
 				pairedReferences.collect(AntlrReference::getReferencedDeclaration).select(shownDeclarations::contains)
 			);
-	}
-
-	@Nonnull
-	static ParserRuleContext getUnderlinedContext(@Nonnull IAntlrElement element)
-	{
-		return element instanceof AntlrNamedElement namedElement ?
-			namedElement.getNameContext() :
-			element.getElementContext();
 	}
 
 	public void addSyntaxError(@Nonnull SyntaxError syntaxError)

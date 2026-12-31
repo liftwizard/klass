@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaKeywordContext;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrServiceCriteria
@@ -92,6 +93,13 @@ public class AntlrServiceCriteria
 	}
 
 	@Nonnull
+	@Override
+	public ServiceCriteriaKeywordContext getUnderlinedContext()
+	{
+		return this.getElementContext().serviceCriteriaKeyword();
+	}
+
+	@Nonnull
 	public String getServiceCriteriaKeyword()
 	{
 		return this.serviceCriteriaKeyword;
@@ -110,7 +118,7 @@ public class AntlrServiceCriteria
 				this.service.getVerb().getVerb(),
 				allowedCriteriaTypes
 			);
-			compilerAnnotationHolder.add("ERR_VRB_CRT", error, this, this.getElementContext().serviceCriteriaKeyword());
+			compilerAnnotationHolder.add("ERR_VRB_CRT", error, this);
 		}
 	}
 }

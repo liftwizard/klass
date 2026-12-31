@@ -194,12 +194,7 @@ public class AntlrProjectionProjectionReference
 			AntlrDataTypeProperty<?> dataTypeProperty = parentClassifier.getDataTypePropertyByName(this.getName());
 			if (dataTypeProperty.isNotFound())
 			{
-				parentClassifier.reportMemberNotFound(
-					compilerAnnotationHolder,
-					"ERR_PPR_NFD",
-					this,
-					this.getNameContext()
-				);
+				parentClassifier.reportMemberNotFound(compilerAnnotationHolder, "ERR_PPR_NFD", this);
 			}
 			else if (this.projectionReference.getReferencedDeclaration().isNotFound())
 			{
@@ -242,8 +237,8 @@ public class AntlrProjectionProjectionReference
 
 	private void reportProjectionNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		String message = String.format("Not found: '%s'.", this.getElementContext().projectionReference().getText());
-		compilerAnnotationHolder.add("ERR_PPR_NFD", message, this, this.getElementContext().projectionReference());
+		String message = String.format("Not found: '%s'.", this.projectionReference);
+		compilerAnnotationHolder.add("ERR_PPR_NFD", message, this.projectionReference);
 	}
 
 	private void reportRedundantClassifierQualifier(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

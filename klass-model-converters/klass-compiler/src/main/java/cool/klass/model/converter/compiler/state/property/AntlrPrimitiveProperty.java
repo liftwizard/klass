@@ -33,7 +33,6 @@ import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.domain.property.PrimitivePropertyImpl.PrimitivePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
-import cool.klass.model.meta.grammar.KlassParser.PrimitiveTypeContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -61,12 +60,6 @@ public class AntlrPrimitiveProperty
 	public AntlrPrimitiveType getType()
 	{
 		return this.primitiveTypeReference.getReferencedDeclaration();
-	}
-
-	@Override
-	protected PrimitiveTypeContext getTypeParserRuleContext()
-	{
-		return this.getElementContext().primitiveType();
 	}
 
 	public void enterPrimitiveTypeReference(@Nonnull AntlrDataTypeReference<AntlrPrimitiveType> primitiveTypeReference)
@@ -251,7 +244,7 @@ public class AntlrPrimitiveProperty
 			"Primitive properties with type %s may not be required.",
 			primitiveType.getPrettyName()
 		);
-		compilerAnnotationHolder.add("ERR_REQ_TMP", message, this, this.getTypeParserRuleContext());
+		compilerAnnotationHolder.add("ERR_REQ_TMP", message, this.getDataTypeReference());
 	}
 
 	private void reportInvalidTemporalVisibility(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -272,7 +265,7 @@ public class AntlrPrimitiveProperty
 			primitiveType.getPrettyName()
 		);
 		AntlrModifier privateModifier = this.getModifiers().detect(AntlrModifier::isPrivate);
-		compilerAnnotationHolder.add("ERR_TMP_PRV", message, this, privateModifier.getElementContext());
+		compilerAnnotationHolder.add("ERR_TMP_PRV", message, privateModifier);
 	}
 
 	private void reportInvalidStringValidations(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

@@ -210,9 +210,8 @@ public abstract class AntlrProperty
 			ImmutableList<AntlrModifier> modifiers = this.getModifiers()
 				.select((modifier) -> modifier.isCreatedBy() || modifier.isLastUpdatedBy())
 				.toImmutable();
-			ImmutableList<ParserRuleContext> modifierContexts = modifiers.collect(AntlrElement::getElementContext);
 			var message = "Property may not have both 'createdBy' and lastUpdatedBy' modifiers.";
-			compilerAnnotationHolder.add("ERR_CBY_LBY", message, this, modifierContexts);
+			compilerAnnotationHolder.add("ERR_CBY_LBY", message, modifiers);
 		}
 	}
 
@@ -328,7 +327,7 @@ public abstract class AntlrProperty
 	@OverridingMethodsMustInvokeSuper
 	public void reportAuditErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.reportAuditErrors(compilerAnnotationHolder, this.modifiers, this);
+		this.reportAuditErrors(compilerAnnotationHolder, this.modifiers);
 	}
 
 	public void reportUnreferencedPrivateProperty(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -368,8 +367,7 @@ public abstract class AntlrProperty
 			compilerAnnotationHolder.add(
 				"ERR_DRV_PRI",
 				message,
-				this,
-				Lists.immutable.with(derivedModifier.getElementContext(), privateModifier.getElementContext())
+				Lists.immutable.with(derivedModifier, privateModifier)
 			);
 		}
 	}
@@ -386,10 +384,7 @@ public abstract class AntlrProperty
 		compilerAnnotationHolder.add(
 			"ERR_DRV_AUD",
 			message,
-			this,
-			Lists.immutable
-				.with(derivedModifier.getElementContext())
-				.newWithAll(this.getModifiers().select(AntlrModifier::isAudit).collect(AntlrElement::getElementContext))
+			Lists.immutable.with(derivedModifier).newWithAll(this.getModifiers().select(AntlrModifier::isAudit))
 		);
 	}
 

@@ -143,13 +143,7 @@ public abstract class AntlrProjectionParent
 		this.getDuplicateMembers().forEachKeyMultiValues((name, membersWithName) ->
 		{
 			ImmutableList<AntlrProjectionChild> duplicates = Lists.immutable.withAll(membersWithName);
-			compilerAnnotationHolder.add(
-				"ERR_DUP_PRJ",
-				"Duplicate member: '%s'.".formatted(name),
-				duplicates.getFirst(),
-				duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-				duplicates.collect(AntlrProjectionElement::getNameContext)
-			);
+			compilerAnnotationHolder.add("ERR_DUP_PRJ", "Duplicate member: '%s'.".formatted(name), duplicates);
 		});
 	}
 }
