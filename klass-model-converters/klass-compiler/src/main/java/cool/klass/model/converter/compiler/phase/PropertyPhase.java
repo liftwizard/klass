@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrClassifierReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
+import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
@@ -35,6 +36,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrEnumerationProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrOptionalMarker;
+import cool.klass.model.converter.compiler.state.property.AntlrParameterizedPropertySignature;
 import cool.klass.model.converter.compiler.state.property.AntlrPrimitiveProperty;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLengthPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxPropertyValidation;
@@ -53,6 +55,7 @@ import cool.klass.model.meta.grammar.KlassParser.MinLengthValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MinValidationContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
+import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertySignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 
 public class PropertyPhase
@@ -101,6 +104,29 @@ public class PropertyPhase
 		this.classifierReferenceOwner = null;
 		this.multiplicityOwner = null;
 		super.exitAssociationEndSignature(ctx);
+	}
+
+	@Override
+	public void enterParameterizedPropertySignature(@Nonnull ParameterizedPropertySignatureContext ctx)
+	{
+		if (this.classifierReferenceOwner != null)
+		{
+			throw new IllegalStateException();
+		}
+
+		AntlrInterface owningInterface = this.compilerState.getCompilerWalk().getInterface();
+		var parameterizedPropertySignature = new AntlrParameterizedPropertySignature(ctx, owningInterface);
+		this.classifierReferenceOwner = parameterizedPropertySignature;
+		owningInterface.enterParameterizedPropertySignature(parameterizedPropertySignature);
+
+		super.enterParameterizedPropertySignature(ctx);
+	}
+
+	@Override
+	public void exitParameterizedPropertySignature(@Nonnull ParameterizedPropertySignatureContext ctx)
+	{
+		this.classifierReferenceOwner = null;
+		super.exitParameterizedPropertySignature(ctx);
 	}
 
 	@Override

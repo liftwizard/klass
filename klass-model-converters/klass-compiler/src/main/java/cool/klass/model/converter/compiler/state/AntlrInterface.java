@@ -25,6 +25,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.property.AntlrParameterizedPropertySignature;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.InterfaceImpl.InterfaceBuilder;
@@ -36,7 +37,9 @@ import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferenceProp
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.MutableList;
 
 public class AntlrInterface
 	extends AntlrClassifier
@@ -91,6 +94,9 @@ public class AntlrInterface
             OrderedMapAdapter.adapt(new LinkedHashMap<>());
     */
 
+	private final MutableList<AntlrParameterizedPropertySignature> declaredParameterizedPropertySignatures =
+		Lists.mutable.empty();
+
 	private InterfaceBuilder interfaceBuilder;
 
 	public AntlrInterface(
@@ -101,6 +107,13 @@ public class AntlrInterface
 	)
 	{
 		super(elementContext, compilationUnitState, ordinal, nameContext);
+	}
+
+	public void enterParameterizedPropertySignature(
+		@Nonnull AntlrParameterizedPropertySignature parameterizedPropertySignature
+	)
+	{
+		this.declaredParameterizedPropertySignatures.add(parameterizedPropertySignature);
 	}
 
 	public InterfaceBuilder build1()
@@ -201,6 +214,10 @@ public class AntlrInterface
 		super.reportErrors(compilerAnnotationHolder);
 
 		this.reportTransientModifier(compilerAnnotationHolder);
+		this.declaredParameterizedPropertySignatures.forEachWith(
+			AntlrParameterizedPropertySignature::reportErrors,
+			compilerAnnotationHolder
+		);
 		// this.reportDuplicateParameterizedPropertyNames(compilerAnnotationHolder);
 		// this.reportDuplicateAssociationEndNames(compilerAnnotationHolder);
 	}
