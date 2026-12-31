@@ -3012,6 +3012,13 @@ service AbstractTypeNameOnlyResource on AbstractTypeNameOnly
         }
 }
 
+// A projection on a subclass whose only inherited member is the key.
+projection InheritedPropertiesSecondSubclassPropertiesProjection on InheritedPropertiesSecondSubclass
+{
+    key                 : "InheritedPropertiesSecondSubclass key",
+    secondRequiredString: "InheritedPropertiesSecondSubclass secondRequiredString",
+}
+
 // A service on a subclass that reads and writes it through a projection on its abstract superclass.
 service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSubclass
 {
@@ -3026,6 +3033,13 @@ service InheritedPropertiesSecondSubclassResource on InheritedPropertiesSecondSu
         {
             multiplicity: one;
             projection  : AbstractInheritedPropertiesProjection;
+        }
+    /inheritedPropertiesSecondSubclass/subclassProperties
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : InheritedPropertiesSecondSubclassPropertiesProjection;
         }
 }
 
