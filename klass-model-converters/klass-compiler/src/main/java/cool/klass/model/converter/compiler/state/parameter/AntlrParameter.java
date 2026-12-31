@@ -159,18 +159,6 @@ public abstract class AntlrParameter
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportNameErrors(compilerAnnotationHolder);
-		this.reportTypeErrors(compilerAnnotationHolder);
-	}
-
-	private void reportTypeErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (!this.dataTypeReference.getReferencedDeclaration().isNotFound())
-		{
-			return;
-		}
-
-		String message = String.format("Cannot find enumeration '%s'.", this.dataTypeReference);
-		compilerAnnotationHolder.add("ERR_ENM_PAR", message, this.dataTypeReference);
 	}
 
 	// </editor-fold>

@@ -152,19 +152,7 @@ public class AntlrEnumerationProperty
 	{
 		super.reportErrors(compilerAnnotationHolder);
 
-		this.reportTypeNotFound(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
-	}
-
-	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (!this.getType().isNotFound())
-		{
-			return;
-		}
-
-		String message = String.format("Cannot find enumeration '%s'.", this.enumerationReference);
-		compilerAnnotationHolder.add("ERR_ENM_PRP", message, this.enumerationReference);
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)

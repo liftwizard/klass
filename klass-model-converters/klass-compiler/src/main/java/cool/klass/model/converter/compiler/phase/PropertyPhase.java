@@ -16,6 +16,8 @@
 
 package cool.klass.model.converter.compiler.phase;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -152,7 +154,12 @@ public class PropertyPhase
 		);
 
 		enumerationProperty.enterEnumerationReference(
-			new AntlrDataTypeReference<>(ctx.enumerationReference(), enumerationProperty, enumeration)
+			new AntlrDataTypeReference<>(
+				ctx.enumerationReference(),
+				enumerationProperty,
+				enumeration,
+				Optional.of("ERR_ENM_PRP")
+			)
 		);
 		this.getClassifier().enterDataTypeProperty(enumerationProperty);
 
