@@ -14,7 +14,7 @@ At (ForwardReferenceErrorTest.klass:18:27)
 [39m19║         [36m}
 [39m20║ [36m}
 [39m22║ [35mprojection [39mProjectionWithForwardReferences [35mon [39mClassWithEnumerationProperty
-[39m  ║ [31m           [38;5;8m-------------------------------[31m
+[39m  ║ [31m           [38;5;8m-------------------------------
 [39m23║ [36m{
 [39m25║ [36m}
 [m

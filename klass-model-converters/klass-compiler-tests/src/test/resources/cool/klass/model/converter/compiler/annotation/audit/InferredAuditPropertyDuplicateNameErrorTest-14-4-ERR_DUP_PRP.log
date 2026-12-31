@@ -8,7 +8,7 @@ At (InferredAuditPropertyDuplicateNameErrorTest.klass:14:5)
 [39m 9║     [32msystemTemporal
 [39m10║     [32mversioned
 [39m11║     [32maudited
-[39m  ║ [31m    [32m^^^^^^^[31m
+[39m  ║ [31m    [32m^^^^^^^
 [39m12║ [36m{
 [39m14║     [39mcreatedOn[36m: [35mString[36m;
 [39m  ║ [31m    ^^^^^^^^^

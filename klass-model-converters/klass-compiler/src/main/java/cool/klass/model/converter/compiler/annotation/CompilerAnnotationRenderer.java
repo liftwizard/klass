@@ -312,27 +312,31 @@ public final class CompilerAnnotationRenderer
 		);
 		int remaining = segments.makeString("").stripTrailing().length();
 
+		Consumer<Ansi> relatedColor = this.colorScheme::annotationRelated;
+		Consumer<Ansi> macroColor = this.colorScheme::annotationMacro;
 		Ansi ansi = Ansi.ansi();
-		caretColor.accept(ansi);
+		Consumer<Ansi> currentColor = caretColor;
+		currentColor.accept(ansi);
 		for (var i = 0; i < segments.size() && remaining > 0; i++)
 		{
 			String segment = segments.get(i).substring(0, Math.min(remaining, segments.get(i).length()));
 			remaining -= segment.length();
 			Token token = tokens.get(i);
+			Consumer<Ansi> segmentColor = caretColor;
 			if (relatedTokens.contains(token))
 			{
-				this.colorScheme.annotationRelated(ansi);
-				caretColor.accept(ansi.a(segment));
+				segmentColor = relatedColor;
 			}
 			else if (macroTokens.contains(token) && !underlinedTokens.contains(token))
 			{
-				this.colorScheme.annotationMacro(ansi);
-				caretColor.accept(ansi.a(segment));
+				segmentColor = macroColor;
 			}
-			else
+			if (segmentColor != currentColor)
 			{
-				ansi.a(segment);
+				segmentColor.accept(ansi);
+				currentColor = segmentColor;
 			}
+			ansi.a(segment);
 		}
 		return ansi.a("\n").toString();
 	}
