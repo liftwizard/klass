@@ -7,16 +7,16 @@ At (AssociationEndDisplayErrorTest.klass:60:61)
 [39m28║ [35massociation [39mCategoryHasParents
 [39m29║ [36m{
 [39m30║     [39mcategory[36m: [39mCategory[36m[[34m1[36m..[34m1[36m] [32mdisplay[36m([32mthis[36m.[39mname[36m)[36m;
-[39m  ║ [31m    [38;5;8m--------[31m
+[39m  ║ [31m    [38;5;8m--------
 [39m31║     [39mparents [36m: [39mParent[36m[[34m0[36m..[34m*[36m] [32mdisplay[36m([32mthis[36m.[39mtitle[36m) [35morderBy[36m: [32mthis[36m.[39mid [35mascending[36m;
-[39m  ║ [31m              [38;5;8m------[31m
+[39m  ║ [31m              [38;5;8m------
 [39m32║ [36m}
 [39m58║ [35massociation [39mDistantDisplayParentHasChildren
 [39m59║ [36m{
 [39m60║     [39mdistantDisplayParent        [36m: [39mParent[36m[[34m1[36m..[34m1[36m] [32mdisplay[36m([32mthis[36m.[39mcategory[36m.[39mname[36m)[36m;
 [39m  ║ [31m    [38;5;8m--------------------[31m          [38;5;8m------[31m                    ^^^^^^^^
 [39m61║     [39mdistantDisplayParentChildren[36m: [39mChild[36m[[34m0[36m..[34m*[36m][36m;
-[39m  ║ [31m                                  [38;5;8m-----[31m
+[39m  ║ [31m                                  [38;5;8m-----
 [39m64║ [36m}
 [m
 [36mLocation:  [mAssociationEndDisplayErrorTest.klass:60:61[m
