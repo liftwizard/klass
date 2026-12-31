@@ -51,6 +51,29 @@ public interface Table
 	@Nonnull
 	ImmutableList<Column> getPrimaryKeyColumns();
 
+	@Nonnull
+	default Column getSystemFromColumn()
+	{
+		return this.getSystemColumn("systemFrom", "SYSTEM_FROM");
+	}
+
+	@Nonnull
+	default Column getSystemToColumn()
+	{
+		return this.getSystemColumn("systemTo", "SYSTEM_TO");
+	}
+
+	private Column getSystemColumn(@Nonnull String propertyName, @Nonnull String linkColumnName)
+	{
+		return this.getClassMapping()
+			.map((classMapping) ->
+				classMapping
+					.getPropertyMapping(classMapping.getKlass().getDataTypePropertyByName(propertyName))
+					.getColumn()
+			)
+			.orElseGet(() -> this.getColumnByName(linkColumnName));
+	}
+
 	default boolean isTemporal()
 	{
 		return this.getColumns().anySatisfy(Column::isTemporalTo);
