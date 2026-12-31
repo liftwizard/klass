@@ -142,6 +142,10 @@ public abstract class AntlrMemberReferencePath
 		AntlrClass currentClass = this.getKlass();
 		for (var i = 0; i < this.associationEndReferences.size(); i++)
 		{
+			if (currentClass.isError())
+			{
+				return null;
+			}
 			AntlrAssociationEnd associationEnd = this.associationEndReferences.get(i).getReferencedDeclaration();
 			if (associationEnd.isNotFound())
 			{
@@ -155,7 +159,7 @@ public abstract class AntlrMemberReferencePath
 			}
 			currentClass = associationEnd.getType();
 		}
-		return currentClass;
+		return currentClass.isError() ? null : currentClass;
 	}
 
 	@Nonnull
