@@ -21,7 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
-import cool.klass.model.converter.compiler.state.AntlrReference;
+import cool.klass.model.converter.compiler.state.AntlrSelfReportingReference;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -34,7 +34,7 @@ import org.eclipse.collections.api.map.OrderedMap;
 
 public class AntlrParameterReference
 	extends AntlrExpressionValue
-	implements AntlrReference<AntlrParameter>
+	implements AntlrSelfReportingReference<AntlrParameter>
 {
 	@Nonnull
 	private final String variableName;
@@ -87,16 +87,20 @@ public class AntlrParameterReference
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.antlrParameter.isAmbiguous())
-		{
-			return;
-		}
+	}
 
-		if (this.antlrParameter.isNotFound())
-		{
-			String message = String.format("Cannot find parameter '%s'.", this.elementContext.getText());
-			compilerAnnotationHolder.add("ERR_VAR_REF", message, this);
-		}
+	@Nonnull
+	@Override
+	public String getReferenceKind()
+	{
+		return "parameter";
+	}
+
+	@Nonnull
+	@Override
+	public String getNotFoundAnnotationCode()
+	{
+		return "ERR_VAR_REF";
 	}
 
 	@Nonnull
