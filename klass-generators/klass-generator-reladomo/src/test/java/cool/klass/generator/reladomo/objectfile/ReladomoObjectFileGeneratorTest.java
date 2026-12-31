@@ -51,6 +51,21 @@ class ReladomoObjectFileGeneratorTest
 		this.assertObjectFiles(outputPath, "relationshipWithLiteralList", "Survey", "SurveyAnswer");
 	}
 
+	@Test
+	void storage(@TempDir Path outputPath)
+		throws IOException
+	{
+		this.assertObjectFiles(
+			outputPath,
+			"storage",
+			"MappedSource",
+			"MappedSourceVersion",
+			"MappedTarget",
+			"MappedVote",
+			"MappedSourceHasTargets"
+		);
+	}
+
 	private void assertObjectFiles(Path outputPath, String testName, String... objectNames)
 		throws IOException
 	{

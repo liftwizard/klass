@@ -37,17 +37,23 @@ import com.gs.fw.common.mithra.generator.metamodel.RelationshipType;
 import com.gs.fw.common.mithra.generator.metamodel.TimezoneConversionType;
 import cool.klass.generator.reladomo.AbstractReladomoGenerator;
 import cool.klass.generator.reladomo.CriteriaToRelationshipVisitor;
+import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
+import cool.klass.model.meta.domain.api.PackageableElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
+import cool.klass.model.meta.domain.api.criteria.AndCriteria;
 import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.criteria.CriteriaVisitor;
+import cool.klass.model.meta.domain.api.criteria.OperatorCriteria;
+import cool.klass.model.meta.domain.api.mapping.PropertyMapping;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import cool.klass.model.meta.domain.api.property.EnumerationProperty;
-import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
-import cool.klass.model.meta.domain.api.property.validation.NumericPropertyValidation;
+import cool.klass.model.meta.domain.api.store.Column;
+import cool.klass.model.meta.domain.api.store.Join;
+import cool.klass.model.meta.domain.api.store.Table;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 // TODO: ⬆ Generate default order-bys (or infer default order-bys) and generate order-bys on association ends.
@@ -56,12 +62,6 @@ public class ReladomoObjectFileGenerator
 	extends AbstractReladomoGenerator
 {
 	public static final Converter<String, String> TO_LOWER = CaseFormat.UPPER_CAMEL.converterTo(CaseFormat.LOWER_CAMEL);
-	public static final Converter<String, String> TABLE_NAME_CONVERTER = CaseFormat.UPPER_CAMEL.converterTo(
-		CaseFormat.UPPER_UNDERSCORE
-	);
-	public static final Converter<String, String> COLUMN_NAME_CONVERTER = CaseFormat.LOWER_CAMEL.converterTo(
-		CaseFormat.UPPER_UNDERSCORE
-	);
 
 	public ReladomoObjectFileGenerator(@Nonnull DomainModel domainModel)
 	{
@@ -75,6 +75,23 @@ public class ReladomoObjectFileGenerator
 		{
 			this.writeObjectFile(outputPath, klass);
 		}
+		for (Association association : this.domainModel.getAssociations().select(Association::isManyToMany))
+		{
+			this.writeLinkObjectFile(outputPath, association);
+		}
+	}
+
+	private void writeLinkObjectFile(@Nonnull Path outputPath, @Nonnull Association association)
+		throws IOException
+	{
+		var mithraGeneratorMarshaller = new MithraGeneratorMarshaller();
+		mithraGeneratorMarshaller.setIndent(true);
+		var stringBuilder = new StringBuilder();
+
+		mithraGeneratorMarshaller.marshall(stringBuilder, this.convertToLinkObject(association));
+
+		Path fullPath = outputPath.resolve(association.getName() + ".xml");
+		this.writeFile(fullPath, this.sanitizeXmlString(stringBuilder));
 	}
 
 	private void writeObjectFile(@Nonnull Path outputPath, @Nonnull Klass klass)
@@ -122,11 +139,13 @@ public class ReladomoObjectFileGenerator
 		ImmutableList<AsOfAttributePureType> asOfAttributeTypes = klass
 			.getDataTypeProperties()
 			.select(DataTypeProperty::isTemporalRange)
-			.collect(this::convertToAsOfAttributePureType);
+			.collect((dataTypeProperty) -> this.convertToAsOfAttributePureType(klass, dataTypeProperty));
 
 		ImmutableList<AttributePureType> attributeTypes = klass
-			.getStoredDataTypeProperties()
-			.collect((dataTypeProperty) -> this.convertToAttributePureType(klass, dataTypeProperty));
+			.getMapping()
+			.getTable()
+			.getColumns()
+			.collect(this::convertToAttributePureType);
 
 		// TODO: Test that private properties are not included in Projections
 		// TODO: Add foreign keys
@@ -145,7 +164,8 @@ public class ReladomoObjectFileGenerator
 		var mithraObject = new MithraObject();
 		this.convertCommonObject(klass, mithraObject);
 
-		mithraObject.setDefaultTable(quote(TABLE_NAME_CONVERTER.convert(klass.getName())));
+		Table table = klass.getMapping().getTable();
+		mithraObject.setDefaultTable(ReladomoObjectFileGenerator.quote(table.getName()));
 
 		ImmutableList<String> superInterfaceNames = klass.getInterfaces().collect(NamedElement::getName);
 		mithraObject.setMithraInterfaces(superInterfaceNames.castToList());
@@ -153,35 +173,67 @@ public class ReladomoObjectFileGenerator
 		ImmutableList<AsOfAttributeType> asOfAttributeTypes = klass
 			.getDataTypeProperties()
 			.select(DataTypeProperty::isTemporalRange)
-			.collect(this::convertToAsOfAttributeType);
-
-		ImmutableList<AttributeType> attributeTypes = klass
-			.getStoredDataTypeProperties()
-			.reject(DataTypeProperty::isTemporal)
-			.collect((dataTypeProperty) -> this.convertToAttributeType(klass, dataTypeProperty));
+			.collect((dataTypeProperty) -> this.convertToAsOfAttributeType(klass, dataTypeProperty));
 
 		mithraObject.setAsOfAttributes(asOfAttributeTypes.castToList());
-		mithraObject.setAttributes(attributeTypes.castToList());
+		mithraObject.setAttributes(this.convertAttributes(table));
 
 		mithraObject.setRelationships(this.convertRelationships(klass));
 
 		return mithraObject;
 	}
 
-	private void convertCommonObject(@Nonnull Klass klass, @Nonnull MithraCommonObjectType mithraCommonObject)
+	@Nonnull
+	private MithraObject convertToLinkObject(@Nonnull Association association)
+	{
+		Table linkTable = association.getMapping().getLinkTable().orElseThrow();
+		var mithraObject = new MithraObject();
+		this.convertCommonObject(association, mithraObject);
+		mithraObject.setDefaultTable(ReladomoObjectFileGenerator.quote(linkTable.getName()));
+
+		if (linkTable.isSystemTemporal())
+		{
+			var asOfAttributeType = new AsOfAttributeType();
+			this.convertToAsOfAttributeType(
+				"system",
+				linkTable.getSystemFromColumn(),
+				linkTable.getSystemToColumn(),
+				asOfAttributeType
+			);
+			mithraObject.setAsOfAttributes(List.of(asOfAttributeType));
+		}
+		mithraObject.setAttributes(this.convertAttributes(linkTable));
+		return mithraObject;
+	}
+
+	private List<AttributeType> convertAttributes(@Nonnull Table table)
+	{
+		return table
+			.getColumns()
+			.reject((column) -> column.getType() == PrimitiveType.TEMPORAL_INSTANT)
+			.collect(this::convertToAttributeType)
+			.castToList();
+	}
+
+	private void convertCommonObject(
+		@Nonnull PackageableElement packageableElement,
+		@Nonnull MithraCommonObjectType mithraCommonObject
+	)
 	{
 		var objectType = new ObjectType();
 		objectType.with("transactional", mithraCommonObject);
 		mithraCommonObject.setObjectType(objectType);
 
-		mithraCommonObject.setPackageName(klass.getPackageName());
-		mithraCommonObject.setClassName(klass.getName());
+		mithraCommonObject.setPackageName(packageableElement.getPackageName());
+		mithraCommonObject.setClassName(packageableElement.getName());
 		mithraCommonObject.setInitializePrimitivesToNull(true);
 	}
 
 	private List<RelationshipType> convertRelationships(@Nonnull Klass klass)
 	{
-		ImmutableList<AssociationEnd> associationEnds = klass.getDeclaredAssociationEnds();
+		ImmutableList<AssociationEnd> associationEnds = klass
+			.getDeclaredAssociationEnds()
+			.reject(AssociationEnd::isManyToMany);
 
 		for (AssociationEnd associationEnd : associationEnds)
 		{
@@ -220,8 +272,14 @@ public class ReladomoObjectFileGenerator
 			.getSubClasses()
 			.collect(this::convertSubClassRelationship);
 
+		ImmutableList<RelationshipType> manyToManyRelationships = klass
+			.getDeclaredAssociationEnds()
+			.select(AssociationEnd::isManyToMany)
+			.collect(this::convertManyToManyRelationship);
+
 		return relationshipTypes
 			.newWithAll(reverseAbstractRelationshipTypes)
+			.newWithAll(manyToManyRelationships)
 			.newWithAll(subClassRelationships)
 			.castToList();
 	}
@@ -266,12 +324,42 @@ public class ReladomoObjectFileGenerator
 		relationshipType.setCardinality(this.getCardinality(associationEnd, opposite));
 		relationshipType.setRelatedIsDependent(associationEnd.isOwned());
 		relationshipType.setRelatedObject(associationEnd.getType().getName());
-		String relationshipString = this.getRelationshipString(
-			associationEnd.getOwningAssociation().getCriteria().orElseThrow(),
-			reverse
-		);
-		relationshipType._setValue(relationshipString);
+		relationshipType._setValue(this.getRelationshipString(associationEnd, reverse));
 		return relationshipType;
+	}
+
+	@Nonnull
+	private RelationshipType convertManyToManyRelationship(@Nonnull AssociationEnd associationEnd)
+	{
+		String linkName = associationEnd.getOwningAssociation().getName();
+		String relatedName = associationEnd.getType().getName();
+		ImmutableList<Join> joins = associationEnd.getMapping().getJoins();
+
+		var relationshipType = new RelationshipType();
+		relationshipType.setName(associationEnd.getName());
+		relationshipType.setCardinality(this.getCardinality(associationEnd, associationEnd.getOpposite()));
+		relationshipType.setRelatedIsDependent(false);
+		relationshipType.setRelatedObject(relatedName);
+		relationshipType._setValue(
+			ReladomoObjectFileGenerator.getJoinClauses("this", joins.getFirst(), linkName)
+				.newWithAll(ReladomoObjectFileGenerator.getJoinClauses(linkName, joins.getLast(), relatedName))
+				.makeString(" and ")
+		);
+		return relationshipType;
+	}
+
+	private static ImmutableList<String> getJoinClauses(String sourceName, Join join, String targetName)
+	{
+		return join
+			.getColumnPairs()
+			.collect((pair) ->
+				"%s.%s = %s.%s".formatted(
+					sourceName,
+					pair.source().getAttributeName(),
+					targetName,
+					pair.target().getAttributeName()
+				)
+			);
 	}
 
 	private RelationshipType convertSubClassRelationship(Klass subClass)
@@ -285,22 +373,55 @@ public class ReladomoObjectFileGenerator
 		relationshipType.setRelatedIsDependent(true);
 		relationshipType.setRelatedObject(subClass.getName());
 
-		String relationshipString = superClass
-			.getKeyProperties()
-			.collectWith(this::getRelationshipClause, subClass)
-			.makeString(" and ");
+		Join join = subClass.getMapping().getSuperClassJoin().orElseThrow().reverse();
+		String relationshipString = ReladomoObjectFileGenerator.getJoinClauses(
+			"this",
+			join,
+			subClass.getName()
+		).makeString(" and ");
 
 		relationshipType._setValue(relationshipString);
 		return relationshipType;
 	}
 
-	private String getRelationshipClause(DataTypeProperty keyProperty, Klass subClass)
+	private String getRelationshipString(@Nonnull AssociationEnd associationEnd, boolean reverse)
 	{
-		return "this.%s = %s.%s".formatted(keyProperty.getName(), subClass.getName(), keyProperty.getName());
+		ImmutableList<String> joinClauses = associationEnd
+			.getMapping()
+			.getJoins()
+			.flatCollect((join) ->
+				ReladomoObjectFileGenerator.getJoinClauses("this", join, associationEnd.getType().getName())
+			);
+		ImmutableList<String> criteriaClauses = associationEnd
+			.getOwningAssociation()
+			.getCriteria()
+			.map(ReladomoObjectFileGenerator::getConjuncts)
+			.orElseGet(Lists.immutable::empty)
+			.reject((criteria) -> joinClauses.notEmpty() && ReladomoObjectFileGenerator.isJoinEquality(criteria))
+			.collect((criteria) -> ReladomoObjectFileGenerator.getCriteriaString(criteria, reverse));
+		return joinClauses.newWithAll(criteriaClauses).makeString(" and ");
+	}
+
+	private static ImmutableList<Criteria> getConjuncts(@Nonnull Criteria criteria)
+	{
+		return criteria instanceof AndCriteria andCriteria ?
+			ReladomoObjectFileGenerator.getConjuncts(andCriteria.getLeft()).newWithAll(
+				ReladomoObjectFileGenerator.getConjuncts(andCriteria.getRight())
+			) :
+			Lists.immutable.with(criteria);
+	}
+
+	private static boolean isJoinEquality(@Nonnull Criteria criteria)
+	{
+		return (
+			criteria instanceof OperatorCriteria operatorCriteria &&
+			operatorCriteria.joinsRows() &&
+			"==".equals(operatorCriteria.getOperator().getOperatorText())
+		);
 	}
 
 	@Nonnull
-	private String getRelationshipString(@Nonnull Criteria criteria, boolean reverse)
+	private static String getCriteriaString(@Nonnull Criteria criteria, boolean reverse)
 	{
 		var stringBuilder = new StringBuilder();
 		CriteriaVisitor visitor = new CriteriaToRelationshipVisitor(stringBuilder, reverse);
@@ -309,28 +430,42 @@ public class ReladomoObjectFileGenerator
 	}
 
 	@Nonnull
-	private AsOfAttributeType convertToAsOfAttributeType(@Nonnull DataTypeProperty dataTypeProperty)
+	private AsOfAttributeType convertToAsOfAttributeType(
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty dataTypeProperty
+	)
 	{
 		var asOfAttributeType = new AsOfAttributeType();
-		this.convertToAsOfAttributeType(dataTypeProperty, asOfAttributeType);
+		this.convertToAsOfAttributeType(klass, dataTypeProperty, asOfAttributeType);
 		return asOfAttributeType;
 	}
 
 	private void convertToAsOfAttributeType(
+		@Nonnull Klass klass,
 		@Nonnull DataTypeProperty dataTypeProperty,
 		@Nonnull AsOfAttributePureType asOfAttributeType
 	)
 	{
 		String propertyName = dataTypeProperty.getName();
 		// TODO: Use actual temporal properties
-		String fromName = propertyName + "From";
-		String toName = propertyName + "To";
-		String fromColumnName = quote(COLUMN_NAME_CONVERTER.convert(fromName));
-		String toColumnName = quote(COLUMN_NAME_CONVERTER.convert(toName));
+		this.convertToAsOfAttributeType(
+			propertyName,
+			ReladomoObjectFileGenerator.getColumn(klass, propertyName + "From"),
+			ReladomoObjectFileGenerator.getColumn(klass, propertyName + "To"),
+			asOfAttributeType
+		);
+	}
 
+	private void convertToAsOfAttributeType(
+		@Nonnull String propertyName,
+		@Nonnull Column fromColumn,
+		@Nonnull Column toColumn,
+		@Nonnull AsOfAttributePureType asOfAttributeType
+	)
+	{
 		asOfAttributeType.setName(propertyName);
-		asOfAttributeType.setFromColumnName(fromColumnName);
-		asOfAttributeType.setToColumnName(toColumnName);
+		asOfAttributeType.setFromColumnName(ReladomoObjectFileGenerator.quote(fromColumn.getName()));
+		asOfAttributeType.setToColumnName(ReladomoObjectFileGenerator.quote(toColumn.getName()));
 		asOfAttributeType.setToIsInclusive(false);
 		asOfAttributeType.setInfinityDate(
 			"[cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp.getDefaultInfinity()]"
@@ -361,73 +496,63 @@ public class ReladomoObjectFileGenerator
 		}
 	}
 
+	private static Column getColumn(@Nonnull Klass klass, @Nonnull String propertyName)
+	{
+		return klass.getMapping().getPropertyMapping(klass.getDataTypePropertyByName(propertyName)).getColumn();
+	}
+
 	@Nonnull
-	private AsOfAttributePureType convertToAsOfAttributePureType(@Nonnull DataTypeProperty dataTypeProperty)
+	private AsOfAttributePureType convertToAsOfAttributePureType(
+		@Nonnull Klass klass,
+		@Nonnull DataTypeProperty dataTypeProperty
+	)
 	{
 		var asOfAttributeType = new AsOfAttributePureType();
-		this.convertToAsOfAttributeType(dataTypeProperty, asOfAttributeType);
+		this.convertToAsOfAttributeType(klass, dataTypeProperty, asOfAttributeType);
 		return asOfAttributeType;
 	}
 
 	@Nonnull
-	private AttributeType convertToAttributeType(@Nonnull Klass owningClass, @Nonnull DataTypeProperty dataTypeProperty)
+	private AttributeType convertToAttributeType(@Nonnull Column column)
 	{
 		var attributeType = new AttributeType();
-		this.convertToAttributeType(owningClass, dataTypeProperty, attributeType);
+		this.convertToAttributeType(column, attributeType);
 		return attributeType;
 	}
 
-	private void convertToAttributeType(
-		@Nonnull Klass owningClass,
-		@Nonnull DataTypeProperty dataTypeProperty,
-		@Nonnull AttributePureType attributeType
-	)
+	private void convertToAttributeType(@Nonnull Column column, @Nonnull AttributePureType attributeType)
 	{
-		String propertyName = dataTypeProperty.getName();
-		attributeType.setName(propertyName);
-		attributeType.setColumnName(quote(COLUMN_NAME_CONVERTER.convert(propertyName)));
-		attributeType.setPrimaryKey(dataTypeProperty.isKey());
-		attributeType.setNullable(dataTypeProperty.isOptional());
-		if (dataTypeProperty.isKey() || dataTypeProperty.isFinal())
+		attributeType.setName(column.getAttributeName());
+		attributeType.setColumnName(ReladomoObjectFileGenerator.quote(column.getName()));
+		attributeType.setPrimaryKey(column.isKey());
+		attributeType.setNullable(column.isOptional());
+		boolean isFinal = column
+			.getPropertyMapping()
+			.map(PropertyMapping::getProperty)
+			.filter(DataTypeProperty::isFinal)
+			.isPresent();
+		if (column.isKey() || isFinal)
 		{
 			attributeType.setFinalGetter(true);
 		}
 
-		this.handleType(owningClass, dataTypeProperty, attributeType);
-	}
-
-	private void handleType(
-		@Nonnull Klass owningClass,
-		@Nonnull DataTypeProperty dataTypeProperty,
-		@Nonnull AttributePureType attributeType
-	)
-	{
-		if (dataTypeProperty instanceof EnumerationProperty)
+		if (column.getType() instanceof PrimitiveType primitiveType)
+		{
+			primitiveType.visit(new AttributeTypeVisitor(column, attributeType));
+		}
+		else
 		{
 			attributeType.setJavaType("String");
 			attributeType.setTrim(false);
-
-			dataTypeProperty
-				.getMaxLengthPropertyValidation()
-				.map(NumericPropertyValidation::getNumber)
-				.ifPresent(attributeType::setMaxLength);
-		}
-
-		if (dataTypeProperty instanceof PrimitiveProperty primitiveProperty)
-		{
-			PrimitiveType primitiveType = primitiveProperty.getType();
-			primitiveType.visit(new AttributeTypeVisitor(owningClass, primitiveProperty, attributeType));
+			column.getMaxLength().ifPresent(attributeType::setMaxLength);
 		}
 	}
 
 	@Nonnull
-	private AttributePureType convertToAttributePureType(
-		@Nonnull Klass owningClass,
-		@Nonnull DataTypeProperty dataTypeProperty
-	)
+	private AttributePureType convertToAttributePureType(@Nonnull Column column)
 	{
 		var attributeType = new AttributePureType();
-		this.convertToAttributeType(owningClass, dataTypeProperty, attributeType);
+		this.convertToAttributeType(column, attributeType);
 		return attributeType;
 	}
 

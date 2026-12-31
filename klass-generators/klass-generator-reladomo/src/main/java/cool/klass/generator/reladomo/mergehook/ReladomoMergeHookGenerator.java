@@ -27,7 +27,7 @@ import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.model.meta.domain.api.store.ColumnPair;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.MutableList;
@@ -73,8 +73,13 @@ public class ReladomoMergeHookGenerator
 		String versionName = versionClass.getName();
 
 		String setKeyPropertiesSourceCode = klass
-			.getKeyProperties()
-			.collect(this::getKeyPropertySourceCode)
+			.getVersionProperty()
+			.orElseThrow()
+			.getMapping()
+			.getJoins()
+			.getOnly()
+			.getColumnPairs()
+			.collect(this::getKeySourceCode)
 			.makeString("");
 
 		String setAuditPropertiesOnCreateSourceCode = klass.isAudited() ?
@@ -300,10 +305,11 @@ public class ReladomoMergeHookGenerator
 			});
 	}
 
-	private String getKeyPropertySourceCode(DataTypeProperty keyProperty)
+	private String getKeySourceCode(ColumnPair columnPair)
 	{
-		String name = LOWER_CAMEL_TO_UPPER_CAMEL.convert(keyProperty.getName());
-		String prefix = keyProperty.getType() == PrimitiveType.BOOLEAN ? "is" : "get";
-		return "        version.set" + name + "(newObject." + prefix + name + "());\n";
+		String getterPrefix = columnPair.source().getType() == PrimitiveType.BOOLEAN ? "is" : "get";
+		String getterName = getterPrefix + LOWER_CAMEL_TO_UPPER_CAMEL.convert(columnPair.source().getAttributeName());
+		String setterName = "set" + LOWER_CAMEL_TO_UPPER_CAMEL.convert(columnPair.target().getAttributeName());
+		return "        version." + setterName + "(newObject." + getterName + "());\n";
 	}
 }
