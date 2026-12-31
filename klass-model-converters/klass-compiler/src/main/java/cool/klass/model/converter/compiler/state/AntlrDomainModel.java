@@ -577,7 +577,18 @@ public class AntlrDomainModel
 			fkHolderClass,
 			fkTargetClass
 		);
-		compilerAnnotationHolder.add("WRN_ORP_CSC", message, oppositeEnd, AnnotationSeverity.WARNING);
+		ImmutableList<AntlrDataTypeProperty<?>> foreignKeys = fkEnd.getForeignKeys().keysView().toImmutableList();
+		compilerAnnotationHolder.add(
+			"WRN_ORP_CSC",
+			message,
+			Lists.immutable.with(oppositeEnd),
+			Lists.immutable
+				.<IAntlrElement>withAll(foreignKeys)
+				.newWithAll(fkEnd.getForeignKeys().valuesView())
+				.newWithAll(foreignKeys.flatCollect(fkEnd::getForeignKeyReferences))
+				.newWithAll(foreignKeys.flatCollect(fkEnd::getKeyReferences)),
+			AnnotationSeverity.WARNING
+		);
 	}
 
 	private MutableSet<AntlrClass> getClassesWithDeleteService()
