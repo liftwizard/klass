@@ -736,6 +736,10 @@ public class CompilerWalkState
 		public void exitClassReference(@Nonnull ClassReferenceContext ctx)
 		{
 			CompilerWalkState.this.classReferenceOwner = null;
+			if (CompilerWalkState.this.associationEnd != null)
+			{
+				CompilerWalkState.this.thisReference = CompilerWalkState.this.associationEnd.getType();
+			}
 		}
 
 		@Override
@@ -784,7 +788,6 @@ public class CompilerWalkState
 			}
 			CompilerWalkState.this.referenceProperty = CompilerWalkState.this.associationEnd;
 			CompilerWalkState.this.orderByOwner = CompilerWalkState.this.associationEnd;
-			CompilerWalkState.this.thisReference = CompilerWalkState.this.associationEnd.getType();
 		}
 
 		@Override
