@@ -38,40 +38,18 @@ import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
-import org.eclipse.collections.api.factory.Stacks;
-import org.eclipse.collections.api.stack.MutableStack;
 
 public class ProjectionPhase
 	extends AbstractCompilerPhase
 {
-	private final MutableStack<AntlrProjectionParent> elementStack = Stacks.mutable.empty();
-
 	public ProjectionPhase(@Nonnull CompilerState compilerState)
 	{
 		super(compilerState);
-	}
-
-	@Override
-	public void enterProjectionDeclaration(@Nonnull ProjectionDeclarationContext ctx)
-	{
-		super.enterProjectionDeclaration(ctx);
-
-		AntlrProjection projection = this.compilerState.getCompilerWalk().getProjection();
-		Objects.requireNonNull(projection);
-		this.elementStack.push(projection);
-	}
-
-	@Override
-	public void exitProjectionDeclaration(@Nonnull ProjectionDeclarationContext ctx)
-	{
-		this.elementStack.pop();
-		super.exitProjectionDeclaration(ctx);
 	}
 
 	@Override
@@ -79,7 +57,7 @@ public class ProjectionPhase
 	{
 		super.enterProjectionPrimitiveMember(ctx);
 
-		AntlrProjectionParent projectionParent = this.elementStack.peek();
+		AntlrProjectionParent projectionParent = this.compilerState.getCompilerWalk().getProjectionParent();
 		Objects.requireNonNull(projectionParent);
 
 		IdentifierContext nameContext = ctx.dataTypePropertyReference().identifier();
@@ -114,9 +92,7 @@ public class ProjectionPhase
 	@Override
 	public void enterProjectionReferenceProperty(@Nonnull ProjectionReferencePropertyContext ctx)
 	{
-		super.enterProjectionReferenceProperty(ctx);
-
-		AntlrProjectionParent projectionParent = this.elementStack.peek();
+		AntlrProjectionParent projectionParent = this.compilerState.getCompilerWalk().getProjectionParent();
 
 		IdentifierContext nameContext = ctx.referencePropertyReference().identifier();
 		String name = nameContext.getText();
@@ -143,14 +119,7 @@ public class ProjectionPhase
 
 		projectionParent.enterAntlrProjectionMember(projectionReferenceProperty);
 
-		this.elementStack.push(projectionReferenceProperty);
-	}
-
-	@Override
-	public void exitProjectionReferenceProperty(@Nonnull ProjectionReferencePropertyContext ctx)
-	{
-		this.elementStack.pop();
-		super.exitProjectionReferenceProperty(ctx);
+		super.enterProjectionReferenceProperty(ctx);
 	}
 
 	@Override
@@ -158,7 +127,7 @@ public class ProjectionPhase
 	{
 		super.enterProjectionProjectionReference(ctx);
 
-		AntlrProjectionParent projectionParent = this.elementStack.peek();
+		AntlrProjectionParent projectionParent = this.compilerState.getCompilerWalk().getProjectionParent();
 
 		IdentifierContext nameContext = ctx.referencePropertyReference().identifier();
 		String name = nameContext.getText();
@@ -191,17 +160,9 @@ public class ProjectionPhase
 	}
 
 	@Override
-	public void exitProjectionProjectionReference(@Nonnull ProjectionProjectionReferenceContext ctx)
-	{
-		super.exitProjectionProjectionReference(ctx);
-	}
-
-	@Override
 	public void enterProjectionParameterizedProperty(@Nonnull ProjectionParameterizedPropertyContext ctx)
 	{
-		super.enterProjectionParameterizedProperty(ctx);
-
-		AntlrProjectionParent projectionParent = this.elementStack.peek();
+		AntlrProjectionParent projectionParent = this.compilerState.getCompilerWalk().getProjectionParent();
 
 		ClassifierReferenceContext classifierReferenceContext = ctx.classifierReference();
 		AntlrClassifier classifier =
@@ -222,13 +183,6 @@ public class ProjectionPhase
 
 		projectionParent.enterAntlrProjectionMember(projectionParameterizedProperty);
 
-		this.elementStack.push(projectionParameterizedProperty);
-	}
-
-	@Override
-	public void exitProjectionParameterizedProperty(@Nonnull ProjectionParameterizedPropertyContext ctx)
-	{
-		this.elementStack.pop();
-		super.exitProjectionParameterizedProperty(ctx);
+		super.enterProjectionParameterizedProperty(ctx);
 	}
 }

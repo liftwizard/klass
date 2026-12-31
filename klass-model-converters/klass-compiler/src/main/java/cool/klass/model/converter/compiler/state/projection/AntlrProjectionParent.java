@@ -16,6 +16,7 @@
 
 package cool.klass.model.converter.compiler.state.projection;
 
+import java.util.LinkedHashMap;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
@@ -35,8 +36,10 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
 import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public abstract class AntlrProjectionParent
 	extends AntlrIdentifierElement
@@ -45,6 +48,8 @@ public abstract class AntlrProjectionParent
 	protected final AntlrClassifier classifier;
 
 	protected final MutableList<AntlrProjectionChild> children = Lists.mutable.empty();
+	private final MutableOrderedMap<ParserRuleContext, AntlrProjectionChild> childrenByContext =
+		OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	protected AntlrProjectionParent(
 		@Nonnull ParserRuleContext elementContext,
@@ -89,9 +94,15 @@ public abstract class AntlrProjectionParent
 		return this.children.size();
 	}
 
+	public AntlrProjectionChild getChildByContext(@Nonnull ParserRuleContext ctx)
+	{
+		return this.childrenByContext.get(ctx);
+	}
+
 	public void enterAntlrProjectionMember(@Nonnull AntlrProjectionChild child)
 	{
 		this.children.add(child);
+		this.childrenByContext.put(child.getElementContext(), child);
 	}
 
 	protected MutableListMultimap<String, AntlrProjectionChild> getDuplicateMembers()

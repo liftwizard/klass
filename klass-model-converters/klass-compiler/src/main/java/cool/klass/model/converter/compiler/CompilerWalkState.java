@@ -38,6 +38,7 @@ import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferen
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParent;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -77,12 +78,17 @@ import cool.klass.model.meta.grammar.KlassParser.PackageNameContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
+import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Stacks;
+import org.eclipse.collections.api.stack.MutableStack;
 
 public class CompilerWalkState
 {
@@ -129,6 +135,8 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrProjection projection;
+
+	private final MutableStack<AntlrProjectionParent> projectionParents = Stacks.mutable.empty();
 
 	@Nullable
 	private AntlrServiceGroup serviceGroup;
@@ -274,6 +282,12 @@ public class CompilerWalkState
 	public AntlrProjection getProjection()
 	{
 		return this.projection;
+	}
+
+	@Nullable
+	public AntlrProjectionParent getProjectionParent()
+	{
+		return this.projectionParents.peek();
 	}
 
 	@Nullable
@@ -423,6 +437,10 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.projectionParents.notEmpty())
+		{
+			throw new AssertionError();
+		}
 		if (this.serviceGroup != null)
 		{
 			throw new AssertionError();
@@ -552,6 +570,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.projection != other.projection)
+		{
+			throw new AssertionError();
+		}
+		if (!this.projectionParents.equals(other.projectionParents))
 		{
 			throw new AssertionError();
 		}
@@ -886,12 +908,46 @@ public class CompilerWalkState
 			CompilerWalkState.assertNull(CompilerWalkState.this.projection);
 
 			CompilerWalkState.this.projection = CompilerWalkState.this.domainModel.getProjectionByContext(ctx);
+			CompilerWalkState.this.projectionParents.push(CompilerWalkState.this.projection);
 		}
 
 		@Override
 		public void exitProjectionDeclaration(@Nonnull ProjectionDeclarationContext ctx)
 		{
 			CompilerWalkState.this.projection = null;
+			CompilerWalkState.this.projectionParents.pop();
+		}
+
+		@Override
+		public void enterProjectionReferenceProperty(@Nonnull ProjectionReferencePropertyContext ctx)
+		{
+			this.enterProjectionParent(ctx);
+		}
+
+		@Override
+		public void exitProjectionReferenceProperty(@Nonnull ProjectionReferencePropertyContext ctx)
+		{
+			CompilerWalkState.this.projectionParents.pop();
+		}
+
+		@Override
+		public void enterProjectionParameterizedProperty(@Nonnull ProjectionParameterizedPropertyContext ctx)
+		{
+			this.enterProjectionParent(ctx);
+		}
+
+		@Override
+		public void exitProjectionParameterizedProperty(@Nonnull ProjectionParameterizedPropertyContext ctx)
+		{
+			CompilerWalkState.this.projectionParents.pop();
+		}
+
+		private void enterProjectionParent(@Nonnull ParserRuleContext ctx)
+		{
+			AntlrProjectionParent projectionParent = CompilerWalkState.this.projectionParents.peek();
+			CompilerWalkState.this.projectionParents.push(
+				projectionParent == null ? null : (AntlrProjectionParent) projectionParent.getChildByContext(ctx)
+			);
 		}
 
 		@Override
