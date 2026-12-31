@@ -303,9 +303,10 @@ public class KlassBootstrapWriter
 		associationEndSignatures
 			.collect(this::handleAssociationEndSignature, new AssociationEndSignatureList())
 			.insertAll();
-		new MemberReferencePathAssociationEndMappingList(
+		var memberReferencePathAssociationEndMappings = new MemberReferencePathAssociationEndMappingList(
 			expressionValueVisitor2.getBootstrappedMemberReferencePathAssociationEndMappings()
-		).insertAll();
+		);
+		memberReferencePathAssociationEndMappings.insertAll();
 		associationEnds
 			.flatCollect(
 				(associationEnd) ->
@@ -390,7 +391,7 @@ public class KlassBootstrapWriter
 			)
 			.insertAll();
 
-		urls.flatCollect(
+		UrlParameterList pathUrlParameters = urls.flatCollect(
 			(url) ->
 				url
 					.getPathParameters()
@@ -398,9 +399,10 @@ public class KlassBootstrapWriter
 						this.handleUrlParameter(url, eachPathParameter, "path", bootstrappedParametersByParameter)
 					),
 			new UrlParameterList()
-		).insertAll();
+		);
+		pathUrlParameters.insertAll();
 
-		urls.flatCollect(
+		UrlParameterList queryUrlParameters = urls.flatCollect(
 			(url) ->
 				url
 					.getQueryParameters()
@@ -408,7 +410,8 @@ public class KlassBootstrapWriter
 						this.handleUrlParameter(url, eachQueryParameter, "query", bootstrappedParametersByParameter)
 					),
 			new UrlParameterList()
-		).insertAll();
+		);
+		queryUrlParameters.insertAll();
 
 		ImmutableList<Parameter> parameters = urls.flatCollect(Url::getParameters);
 

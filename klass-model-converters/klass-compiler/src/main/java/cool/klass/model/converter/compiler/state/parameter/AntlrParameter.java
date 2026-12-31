@@ -168,9 +168,8 @@ public class AntlrParameter
 			return;
 		}
 
-		EnumerationReferenceContext offendingToken = (
-			(EnumerationParameterDeclarationContext) this.getElementContext()
-		).enumerationReference();
+		var elementContext = (EnumerationParameterDeclarationContext) this.getElementContext();
+		EnumerationReferenceContext offendingToken = elementContext.enumerationReference();
 		String message = String.format("Cannot find enumeration '%s'.", offendingToken.getText());
 		compilerAnnotationHolder.add("ERR_ENM_PAR", message, this, offendingToken);
 	}

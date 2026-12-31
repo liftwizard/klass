@@ -363,9 +363,8 @@ public class CompilerAnnotationHolder
 			return new SnippetSource(compilationUnit, compilationUnit, graftedCompilationUnits.toImmutableList());
 		}
 
-		MutableList<CompilationUnit> rootCompilationUnits = IAntlrElement.getCompilationUnits(
-			surroundingElements
-		).reject(CompilationUnit::isGrafted);
+		MutableList<CompilationUnit> compilationUnits = IAntlrElement.getCompilationUnits(surroundingElements);
+		MutableList<CompilationUnit> rootCompilationUnits = compilationUnits.reject(CompilationUnit::isGrafted);
 		if (rootCompilationUnits.size() != 1)
 		{
 			throw new AssertionError(

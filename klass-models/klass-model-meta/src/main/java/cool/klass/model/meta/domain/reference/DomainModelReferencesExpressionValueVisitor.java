@@ -145,9 +145,8 @@ public class DomainModelReferencesExpressionValueVisitor
 	@Override
 	public void visitEnumerationLiteral(@Nonnull EnumerationLiteralValue enumerationLiteralValue)
 	{
-		TypeMemberReferencePathContext elementContext = (
-			(EnumerationLiteralValueImpl) enumerationLiteralValue
-		).getElementContext();
+		var enumerationLiteralValueImpl = (EnumerationLiteralValueImpl) enumerationLiteralValue;
+		TypeMemberReferencePathContext elementContext = enumerationLiteralValueImpl.getElementContext();
 		this.domainModelReferences.addEnumerationLiteralReference(
 			elementContext,
 			(EnumerationLiteralWithSourceCode) enumerationLiteralValue.getEnumerationLiteral()

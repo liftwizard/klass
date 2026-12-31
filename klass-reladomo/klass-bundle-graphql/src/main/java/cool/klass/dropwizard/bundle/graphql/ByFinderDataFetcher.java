@@ -70,11 +70,12 @@ public class ByFinderDataFetcher
 		Object inputOperation = arguments.get("operation");
 		Operation operation = this.getOperation((Map<String, ?>) inputOperation);
 		Object inputOrderBy = arguments.get("orderBy");
-		OrderBy orderBy = ByFinderDataFetcher.getOrderBys(
+		Optional<OrderBy> requestedOrderBy = ByFinderDataFetcher.getOrderBys(
 			this.finder,
 			this.klass,
 			(List<Map<String, ?>>) inputOrderBy
-		).orElseGet(() -> this.dataStore.getKeyOrderBy(this.klass));
+		);
+		OrderBy orderBy = requestedOrderBy.orElseGet(() -> this.dataStore.getKeyOrderBy(this.klass));
 		MithraList<?> result = this.finder.findMany(operation);
 		result.setOrderBy(orderBy);
 
