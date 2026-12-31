@@ -760,9 +760,9 @@ public class AntlrAssociation
 					.getOpposite()
 					.getType()
 					.getAllKeyProperties()
-					.allSatisfy(
+					.noneSatisfy(
 						(keyProperty) ->
-							!foreignKeyEnd
+							foreignKeyEnd
 								.getType()
 								.getDataTypePropertyByName(
 									AntlrAssociation.getForeignKeyName(
