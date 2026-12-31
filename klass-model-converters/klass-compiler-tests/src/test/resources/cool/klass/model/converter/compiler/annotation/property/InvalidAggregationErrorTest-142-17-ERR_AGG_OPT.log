@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_OPT[m ════════════════════════════════════════
-[31mError: Aggregation 'sum' always produces a value, so property 'optionalSum' must be required, as in 'Long'.[m
+[31mError: Aggregation 'sum' always produces a value, so property 'Scoreboard.optionalSum' must be required, as in 'Long'.[m
 
 At (InvalidAggregationErrorTest.klass:142:18)
 

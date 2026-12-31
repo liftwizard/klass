@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_TYP[m ════════════════════════════════════════
-[31mError: Aggregation 'sum' of 'Score.bonus', which has type Integer, produces a Long, so property 'sumOfInteger' must have type Long, but its type is Integer.[m
+[31mError: Aggregation 'sum' of 'Score.bonus', which has type Integer, produces a Long, so property 'Scoreboard.sumOfInteger' must have type Long, but its type is Integer.[m
 
 At (InvalidAggregationErrorTest.klass:139:19)
 

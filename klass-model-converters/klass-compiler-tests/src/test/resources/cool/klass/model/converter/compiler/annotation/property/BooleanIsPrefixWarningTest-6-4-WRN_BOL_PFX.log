@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mWRN_BOL_PFX[m ════════════════════════════════════════
-[33mWarning: Boolean property 'isEnabled' should not have prefix "is". Consider renaming to 'enabled'.[m
+[33mWarning: Boolean property 'ClassWithBooleanIsPrefix.isEnabled' should not have prefix "is". Consider renaming to 'enabled'.[m
 
 At (BooleanIsPrefixWarningTest.klass:6:5)
 

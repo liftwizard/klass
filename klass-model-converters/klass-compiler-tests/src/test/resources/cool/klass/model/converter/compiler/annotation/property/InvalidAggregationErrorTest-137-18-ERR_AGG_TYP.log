@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_TYP[m ════════════════════════════════════════
-[31mError: Aggregation 'exists' produces a Boolean, so property 'existsAsLong' must have type Boolean, but its type is Long.[m
+[31mError: Aggregation 'exists' produces a Boolean, so property 'Scoreboard.existsAsLong' must have type Boolean, but its type is Long.[m
 
 At (InvalidAggregationErrorTest.klass:137:19)
 

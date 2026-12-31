@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_VLD[m ════════════════════════════════════════
-[31mError: Aggregate property 'minLengthName' may not have validation 'minLength'. The database computes its value, so there is no input to validate.[m
+[31mError: Aggregate property 'ModifiedScoreboard.minLengthName' may not have validation 'minLength'. The database computes its value, so there is no input to validate.[m
 
 At (InvalidAggregationErrorTest.klass:186:28)
 

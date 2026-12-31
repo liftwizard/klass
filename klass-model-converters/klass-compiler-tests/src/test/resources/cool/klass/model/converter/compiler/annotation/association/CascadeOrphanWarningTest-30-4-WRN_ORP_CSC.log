@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mWRN_ORP_CSC[m ════════════════════════════════════════
-[33mWarning: Association end 'OrphanedRefReferencesOwnedChild.orphanedRefs' is not owned. 'OrphanedRef' rows would be orphaned when 'OwnedChild' is deleted. Consider adding 'owned' to this end.[m
+[33mWarning: Association end 'OwnedChild.orphanedRefs' is not owned. 'OrphanedRef' rows would be orphaned when 'OwnedChild' is deleted. Consider adding 'owned' to this end.[m
 
 At (CascadeOrphanWarningTest.klass:30:5)
 
