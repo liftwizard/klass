@@ -245,6 +245,11 @@ class CoverageExampleApplicationTest
 		this.versionedOwnedSourcePutNewItem();
 		this.inheritedPropertiesFirstSubclassPostMultipleWithProjection();
 		this.aggregatePropertiesSourceWritesThenReads();
+		this.assertUrlReturns(
+			"inheritedPropertiesSecondSubclass.getSubclassProperties",
+			"inheritedPropertiesSecondSubclass/subclassProperties",
+			2
+		);
 	}
 
 	/**

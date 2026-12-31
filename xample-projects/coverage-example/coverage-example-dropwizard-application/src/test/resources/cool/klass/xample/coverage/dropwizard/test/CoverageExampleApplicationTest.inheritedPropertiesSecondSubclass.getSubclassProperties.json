@@ -1,0 +1,14 @@
+[
+	{
+		"key": "AbstractInheritedProperties key 3 ☝",
+		"secondRequiredString": "InheritedPropertiesSecondSubclass secondRequiredString 1 ☝"
+	},
+	{
+		"key": "AbstractInheritedProperties key 4 ✌",
+		"secondRequiredString": "InheritedPropertiesSecondSubclass secondRequiredString 2 ✌"
+	},
+	{
+		"key": "posted second key",
+		"secondRequiredString": "posted second required"
+	}
+]
