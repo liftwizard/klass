@@ -18,3 +18,52 @@ user User
     userId1: String key userId maximumLength(256);
     userId2: String key userId maximumLength(256);
 }
+
+class ExampleTemporal
+{
+    id: Long key;
+    system: TemporalRange? system;
+    systemFrom1: TemporalInstant? system from;
+    systemFrom2: TemporalInstant? system from;
+    systemTo: TemporalInstant? system to;
+    valid: TemporalRange? valid;
+    validFrom: TemporalInstant? valid from;
+    validTo1: TemporalInstant? valid to;
+    validTo2: TemporalInstant? valid to;
+    validTo3: TemporalInstant? valid to;
+}
+
+class ExampleAudited
+{
+    id: Long key;
+    createdById: String createdBy maximumLength(256);
+    createdById2: String createdBy maximumLength(256);
+    createdOn1: Instant createdOn;
+    createdOn2: Instant createdOn;
+    lastUpdatedById: String lastUpdatedBy maximumLength(256);
+    lastUpdatedById2: String lastUpdatedBy maximumLength(256);
+}
+
+association ExampleAuditedHasCreatedBy
+{
+    createdExamples: ExampleAudited[0..*];
+    createdBy: User[1..1] createdBy;
+
+    relationship this.createdById == User.userId1 && this.createdById2 == User.userId2
+}
+
+association ExampleAuditedHasLastUpdatedBy
+{
+    lastUpdatedExamples: ExampleAudited[0..*];
+    lastUpdatedBy: User[1..1] lastUpdatedBy;
+
+    relationship this.lastUpdatedById == User.userId1 && this.lastUpdatedById2 == User.userId2
+}
+
+interface ExampleAuditedInterface
+{
+    createdBy1: User[1..1] createdBy;
+    createdBy2: User[1..1] createdBy;
+    lastUpdatedBy1: User[1..1] lastUpdatedBy;
+    lastUpdatedBy2: User[1..1] lastUpdatedBy;
+}
