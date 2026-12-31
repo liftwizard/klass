@@ -101,6 +101,13 @@ public abstract class AntlrBinaryCriteria
 		return this.left.getMemberFilters().newWithAll(this.right.getMemberFilters());
 	}
 
+	@Nonnull
+	@Override
+	public final ImmutableList<OperatorAntlrCriteria> getJoins()
+	{
+		return this.left.getJoins().newWithAll(this.right.getJoins());
+	}
+
 	@Override
 	public final boolean isMissingJoin()
 	{

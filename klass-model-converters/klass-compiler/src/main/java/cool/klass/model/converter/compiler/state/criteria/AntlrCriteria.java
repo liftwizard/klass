@@ -78,6 +78,12 @@ public abstract class AntlrCriteria
 		return Lists.immutable.empty();
 	}
 
+	@Nonnull
+	public ImmutableList<OperatorAntlrCriteria> getJoins()
+	{
+		return Lists.immutable.empty();
+	}
+
 	public abstract void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName);
 
 	public abstract void resolveTypes();
