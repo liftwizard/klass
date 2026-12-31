@@ -140,6 +140,8 @@ public abstract class AntlrMemberReferencePath
 		return this.dataTypePropertyReference;
 	}
 
+	public abstract boolean isThisMember();
+
 	@Nonnull
 	@Override
 	public abstract AbstractMemberReferencePathBuilder<?> build();

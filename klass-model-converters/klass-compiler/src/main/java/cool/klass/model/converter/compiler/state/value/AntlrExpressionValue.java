@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrRelationship.RelationshipProblem;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -88,6 +89,12 @@ public abstract class AntlrExpressionValue
 	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
 	{
 		return Lists.immutable.with(this);
+	}
+
+	@Nonnull
+	public ImmutableList<RelationshipProblem> getRelationshipProblems(@Nonnull IAntlrElement criteria)
+	{
+		return Lists.immutable.empty();
 	}
 
 	public boolean allowsForeignKeys()

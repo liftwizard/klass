@@ -58,6 +58,12 @@ public class AntlrThisMemberReferencePath
 		return this.klass;
 	}
 
+	@Override
+	public boolean isThisMember()
+	{
+		return true;
+	}
+
 	@Nonnull
 	@Override
 	protected AntlrAssociationEnd getAssociationEnd(@Nonnull AntlrAssociation association)

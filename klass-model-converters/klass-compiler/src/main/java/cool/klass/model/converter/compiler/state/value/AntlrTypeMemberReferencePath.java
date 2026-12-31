@@ -25,6 +25,7 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.AntlrClassReferenceOwner;
+import cool.klass.model.converter.compiler.state.AntlrRelationship.RelationshipProblem;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -87,6 +88,12 @@ public class AntlrTypeMemberReferencePath
 	public AntlrClassReference getClassReference()
 	{
 		return Objects.requireNonNull(this.classReference);
+	}
+
+	@Override
+	public boolean isThisMember()
+	{
+		return false;
 	}
 
 	@Nonnull
@@ -158,6 +165,35 @@ public class AntlrTypeMemberReferencePath
 	{
 		AntlrType type = this.getDataTypePropertyReference().getReferencedDeclaration().getType();
 		return type.isError() ? Lists.immutable.empty() : Lists.immutable.with(type);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<RelationshipProblem> getRelationshipProblems(@Nonnull IAntlrElement criteria)
+	{
+		if (this.getKlass().isError())
+		{
+			return Lists.immutable.empty();
+		}
+
+		return this.getSurroundingElement(AntlrAssociation.class)
+			.filter(this::isNotTargetTypeOf)
+			.map((association) ->
+				Lists.immutable.with(
+					new RelationshipProblem(
+						Lists.immutable.with(criteria),
+						association.getAssociationEnds().collect(AntlrAssociationEnd::getTypeReference),
+						"can only reference 'this' and '%s'".formatted(association.getTargetEnd().getType().getName())
+					)
+				)
+			)
+			.orElseGet(Lists.immutable::empty);
+	}
+
+	private boolean isNotTargetTypeOf(@Nonnull AntlrAssociation association)
+	{
+		AntlrClass targetType = association.getTargetEnd().getType();
+		return targetType != this.getKlass() && !targetType.isError();
 	}
 
 	@Override
