@@ -251,19 +251,7 @@ public class AntlrService
 			}
 
 			String message = String.format("Duplicate service criteria: '%s'.", keyword);
-			ImmutableList<IAntlrElement> surroundingElements = Lists.immutable
-				.<IAntlrElement>withAll(duplicates)
-				.newWithAll(this.getSurroundingElements());
-			for (AntlrServiceCriteria duplicate : duplicates)
-			{
-				compilerAnnotationHolder.add(
-					"ERR_DUP_CRI",
-					message,
-					duplicate,
-					surroundingElements,
-					Lists.immutable.with(duplicate.getElementContext().serviceCriteriaKeyword())
-				);
-			}
+			compilerAnnotationHolder.add("ERR_DUP_CRI", message, duplicates);
 		}
 	}
 
