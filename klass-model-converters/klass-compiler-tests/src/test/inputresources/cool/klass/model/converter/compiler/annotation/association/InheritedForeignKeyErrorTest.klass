@@ -1,0 +1,121 @@
+package dummy
+
+class Target
+{
+    id: Long key;
+}
+
+class SuperSource
+    abstract
+{
+    inheritedKeyTargetId: Long key private;
+    id                  : Long key;
+    inheritedTargetId   : Long private;
+}
+
+association SuperSourceHasTargetOK
+{
+    superSources     : SuperSource[0..*];
+    superSourceTarget: Target[1..1];
+
+    relationship this.inheritedTargetId == Target.id
+}
+
+class DeclaredForeignKeySource
+    extends SuperSource
+{
+    declaredTargetId: Long private;
+}
+
+association DeclaredForeignKeySourceHasTargetOK
+{
+    declaredForeignKeySources: DeclaredForeignKeySource[0..*];
+    declaredForeignKeyTarget : Target[1..1];
+
+    relationship this.declaredTargetId == Target.id
+}
+
+class InheritedKeyForeignKeySource
+    extends SuperSource
+{
+}
+
+association InheritedKeyForeignKeySourceHasTargetOK
+{
+    inheritedKeyForeignKeySources: InheritedKeyForeignKeySource[0..*];
+    inheritedKeyForeignKeyTarget : Target[1..1];
+
+    relationship this.inheritedKeyTargetId == Target.id
+}
+
+interface ForeignKeyInterface
+{
+    interfaceTargetId: Long private;
+}
+
+class ImplementedForeignKeySource
+    implements ForeignKeyInterface
+{
+    id: Long key;
+}
+
+association ImplementedForeignKeySourceHasTargetOK
+{
+    implementedForeignKeySources: ImplementedForeignKeySource[0..*];
+    implementedForeignKeyTarget : Target[1..1];
+
+    relationship this.interfaceTargetId == Target.id
+}
+
+class InheritedForeignKeySource
+    extends SuperSource
+{
+}
+
+association InheritedForeignKeySourceHasTarget
+{
+    inheritedForeignKeySources: InheritedForeignKeySource[0..*];
+    inheritedForeignKeyTarget : Target[1..1];
+
+    relationship this.inheritedTargetId == Target.id
+}
+
+class SuperNode
+    abstract
+{
+    id      : Long key;
+    parentId: Long? private;
+}
+
+class InheritedForeignKeyNode
+    extends SuperNode
+{
+}
+
+association InheritedForeignKeyNodeHasChildren
+{
+    parent  : InheritedForeignKeyNode[0..1];
+    children: InheritedForeignKeyNode[0..*];
+
+    relationship this.id == InheritedForeignKeyNode.parentId
+}
+
+class SuperImplementedSource
+    abstract
+    implements ForeignKeyInterface
+{
+    id: Long key;
+}
+
+class InheritedInterfaceForeignKeySource
+    extends SuperImplementedSource
+{
+}
+
+association InheritedInterfaceForeignKeySourceHasTarget
+{
+    inheritedInterfaceForeignKeySources: InheritedInterfaceForeignKeySource[0..*];
+    inheritedInterfaceForeignKeyTarget : Target[1..1];
+
+    relationship this.interfaceTargetId == Target.id
+}
