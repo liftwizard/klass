@@ -824,19 +824,17 @@ public class ReladomoDataStore
 		Klass eachKlass = klass;
 		for (AssociationEnd associationEnd : thisMemberReferencePath.getAssociationEnds())
 		{
-			finder = ReladomoDataStore.getSuperClassFinderWith(
+			RelatedFinder<?> owningFinder = ReladomoDataStore.getSuperClassFinderWith(
 				finder,
 				eachKlass,
 				associationEnd
-			).getRelationshipFinderByName(associationEnd.getName());
+			);
+			finder = owningFinder.getRelationshipFinderByName(associationEnd.getName());
 			eachKlass = associationEnd.getType();
 		}
 		DataTypeProperty property = thisMemberReferencePath.getProperty();
-		Attribute<?, ?> attribute = ReladomoDataStore.getSuperClassFinderWith(
-			finder,
-			eachKlass,
-			property
-		).getAttributeByName(property.getName());
+		RelatedFinder<?> owningFinder = ReladomoDataStore.getSuperClassFinderWith(finder, eachKlass, property);
+		Attribute<?, ?> attribute = owningFinder.getAttributeByName(property.getName());
 		return switch (orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection())
 		{
 			case ASCENDING -> attribute.ascendingOrderBy();

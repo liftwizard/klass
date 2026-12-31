@@ -84,17 +84,19 @@ final class EquivalenceKeyCriteriaVisitor
 	@Override
 	public void visitAnd(@Nonnull AntlrAndCriteria andCriteria)
 	{
-		this.key = this.getTermKeys(andCriteria, (termKey) ->
+		Optional<ImmutableSet<CriteriaEquivalenceKey>> termKeys = this.getTermKeys(andCriteria, (termKey) ->
 			termKey instanceof Conjunction conjunction ? conjunction.terms() : Sets.immutable.with(termKey)
-		).map(Conjunction::new);
+		);
+		this.key = termKeys.map(Conjunction::new);
 	}
 
 	@Override
 	public void visitOr(@Nonnull AntlrOrCriteria orCriteria)
 	{
-		this.key = this.getTermKeys(orCriteria, (termKey) ->
+		Optional<ImmutableSet<CriteriaEquivalenceKey>> termKeys = this.getTermKeys(orCriteria, (termKey) ->
 			termKey instanceof Disjunction disjunction ? disjunction.terms() : Sets.immutable.with(termKey)
-		).map(Disjunction::new);
+		);
+		this.key = termKeys.map(Disjunction::new);
 	}
 
 	/**

@@ -649,11 +649,14 @@ public class IncomingUpdateDataModelValidator
 		{
 			if (jsonNode instanceof ObjectNode objectNode && associationEnd.hasRealKeys())
 			{
-				ImmutableList<Object> keys = this.getKeysFromJsonNode(
+				Optional<ImmutableList<Object>> optionalKeys = this.getKeysFromJsonNode(
 					objectNode,
 					associationEnd,
 					this.objectNode
-				).orElseThrow(() -> this.getMissingKeyAssertion(associationEnd, objectNode));
+				);
+				ImmutableList<Object> keys = optionalKeys.orElseThrow(() ->
+					this.getMissingKeyAssertion(associationEnd, objectNode)
+				);
 
 				// PersistentSynchronizer points the reference at the instance with the incoming key
 				MutableOrderedMap<DataTypeProperty, Object> keysByProperty = OrderedMapAdapter.adapt(

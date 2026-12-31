@@ -1220,9 +1220,10 @@ public abstract class AntlrClassifier
 		{
 			return self;
 		}
-		return LazyIterate.concatenate(
+		LazyIterable<AntlrClassifier> hierarchy = LazyIterate.concatenate(
 			self,
 			this.getDeclaredSuperClassifiers().flatCollect(AntlrClassifier::getHierarchy)
-		).distinct();
+		);
+		return hierarchy.distinct();
 	}
 }
