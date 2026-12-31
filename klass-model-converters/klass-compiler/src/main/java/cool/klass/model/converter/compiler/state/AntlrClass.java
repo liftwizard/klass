@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
+import cool.klass.model.converter.compiler.state.store.StoredColumn;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.InterfaceImpl.InterfaceBuilder;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
@@ -158,6 +159,9 @@ public class AntlrClass
 	private final boolean isUser;
 
 	private boolean isAbstract;
+
+	@Nonnull
+	private ImmutableList<StoredColumn> keyColumns = Lists.immutable.empty();
 
 	private KlassBuilder klassBuilder;
 
@@ -537,6 +541,7 @@ public class AntlrClass
 	)
 	{
 		MutableList<AntlrModifier> modifiers = this.declaredAssociationEnds
+			.reject((associationEnd) -> associationEnd.getOwningAssociation().isManyToMany())
 			.collectWith(
 				(associationEnd, keyword) ->
 					associationEnd.getOpposite().getModifiers().detectWith(AntlrModifier::is, keyword),
@@ -564,9 +569,26 @@ public class AntlrClass
 		}
 	}
 
+	public boolean hasKey()
+	{
+		return this.hasKeyProperty() || this.hasIDProperty() || this.keyColumns.notEmpty();
+	}
+
+	@Nonnull
+	public ImmutableList<StoredColumn> getKeyColumns()
+	{
+		return this.keyColumns;
+	}
+
+	public void setKeyColumns(@Nonnull ImmutableList<StoredColumn> keyColumns)
+	{
+		this.keyColumns = Objects.requireNonNull(keyColumns);
+	}
+
 	private void reportMissingKeyProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.hasKeyProperty() && !this.hasIDProperty())
+		// The version of a class without a key would only repeat its error
+		if (!this.hasKey() && !this.hasMacro())
 		{
 			String message = String.format("Class '%s' must have at least one key property.", this.getName());
 			compilerAnnotationHolder.add("ERR_CLS_KEY", message, this);

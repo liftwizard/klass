@@ -22,9 +22,9 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.mapping.AssociationEndMapping;
 import cool.klass.model.meta.domain.api.mapping.AssociationMapping;
+import cool.klass.model.meta.domain.api.store.Column;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -97,6 +97,17 @@ public interface AssociationEnd
 		);
 	}
 
+	@Override
+	default boolean isOwned()
+	{
+		return !this.getOwningAssociation().isManyToMany() && ReferenceProperty.super.isOwned();
+	}
+
+	default boolean ownsLinks()
+	{
+		return this.getOwningAssociation().isManyToMany() && ReferenceProperty.super.isOwned();
+	}
+
 	default boolean isVersioned()
 	{
 		return this.getOpposite().isVersion();
@@ -118,9 +129,7 @@ public interface AssociationEnd
 		return (
 			ReferenceProperty.super.isWritable() &&
 			this.getUnfilteredEndWithSameForeignKey().isEmpty() &&
-			(this.holdsForeignKey() ||
-				this.isOwned() ||
-				this.getOwningAssociation().getCriteria().filter(Criteria::filtersRows).isEmpty())
+			(this.holdsForeignKey() || this.isOwned() || !this.getOwningAssociation().filtersRows())
 		);
 	}
 
@@ -144,25 +153,24 @@ public interface AssociationEnd
 	@Nonnull
 	default Optional<AssociationEnd> getUnfilteredEndWithSameForeignKey()
 	{
-		if (
-			!this.holdsForeignKey() || this.getOwningAssociation().getCriteria().filter(Criteria::filtersRows).isEmpty()
-		)
+		if (!this.holdsForeignKey() || !this.getOwningAssociation().filtersRows())
 		{
 			return Optional.empty();
 		}
 
-		ImmutableList<DataTypeProperty> foreignKeys = this.getOwningClassifier()
-			.getDataTypeProperties()
-			.selectWith(DataTypeProperty::isForeignKeyOf, this);
+		ImmutableList<Column> foreignKeyColumns = this.getMapping().getJoins().getOnly().getSourceColumns();
 		return this.getOwningClassifier()
 			.getAssociationEnds()
 			.detectOptional(
 				(associationEnd) ->
+					associationEnd.holdsForeignKey() &&
+					!associationEnd.getOwningAssociation().filtersRows() &&
 					associationEnd
-						.getOwningAssociation()
-						.getCriteria()
-						.filter((criteria) -> !criteria.filtersRows())
-						.isPresent() && foreignKeys.allSatisfyWith(DataTypeProperty::isForeignKeyOf, associationEnd)
+						.getMapping()
+						.getJoins()
+						.getOnly()
+						.getSourceColumns()
+						.containsAllIterable(foreignKeyColumns)
 			);
 	}
 }

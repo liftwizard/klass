@@ -1,0 +1,69 @@
+table LABEL
+{
+    NAME: String key maxLength(30);
+}
+
+table MEMBER_ACCOUNT
+{
+    DISPLAY_NAME: String? maxLength(50);
+    USER_ID: String key maxLength(20);
+}
+
+table POST
+{
+    CREATED_BY_ID: String maxLength(20);
+    KEY: String key maxLength(10);
+    REVIEWER_USER_ID: String? maxLength(20);
+    TITLE: String maxLength(100);
+}
+
+table POST_HAS_LABELS
+{
+    LABEL_NAME: String key maxLength(30);
+    POST_KEY: String key maxLength(10);
+}
+
+table POST_TOPIC external
+{
+    LABEL: String key maxLength(30);
+    POST: String key maxLength(10);
+}
+
+map class Label to LABEL
+{
+    name: NAME;
+}
+
+map class Member to MEMBER_ACCOUNT
+{
+    nickname: DISPLAY_NAME;
+    userId: USER_ID;
+}
+
+map class Post to POST
+{
+    key: KEY;
+    title: TITLE;
+}
+
+map association MemberHasPosts
+{
+    join MEMBER_ACCOUNT.USER_ID == POST.CREATED_BY_ID;
+}
+
+map association MemberHasReviews
+{
+    join MEMBER_ACCOUNT.USER_ID == POST.REVIEWER_USER_ID;
+}
+
+map association PostHasLabels
+{
+    join POST.KEY == POST_HAS_LABELS.POST_KEY;
+    join POST_HAS_LABELS.LABEL_NAME == LABEL.NAME;
+}
+
+map association PostHasTopics
+{
+    join POST.KEY == POST_TOPIC.POST;
+    join POST_TOPIC.LABEL == LABEL.NAME;
+}

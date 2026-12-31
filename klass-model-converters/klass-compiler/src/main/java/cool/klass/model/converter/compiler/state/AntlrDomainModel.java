@@ -619,7 +619,7 @@ public class AntlrDomainModel
 		MutableSet<AntlrClass> classesWithDeleteService
 	)
 	{
-		if (!fkEnd.hasForeignKeys())
+		if (!fkEnd.holdsReference())
 		{
 			return;
 		}

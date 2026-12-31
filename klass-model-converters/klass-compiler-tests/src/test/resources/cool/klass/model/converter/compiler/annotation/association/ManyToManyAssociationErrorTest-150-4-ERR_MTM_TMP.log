@@ -1,0 +1,30 @@
+════════════════════════════════════════ [35mERR_MTM_TMP[m ════════════════════════════════════════
+[31mError: Many-to-many association 'MixedTemporality' must relate two systemTemporal classes or none, but 'Event' is systemTemporal and 'Venue' is not.[m
+
+At (ManyToManyAssociationErrorTest.klass:150:5)
+
+[39m  1║ [35mpackage [39mdummy
+[39m149║ [35mclass [39mEvent
+[39m   ║ [31m      [38;5;8m-----[31m
+[39m150║     [32msystemTemporal
+[39m   ║ [31m    ^^^^^^^^^^^^^^
+[39m151║ [36m{
+[39m153║ [36m}
+[39m155║ [35mclass [39mVenue
+[39m   ║ [31m      ^^^^^
+[39m156║ [36m{
+[39m158║ [36m}
+[39m160║ [35massociation [39mMixedTemporality
+[39m   ║ [31m            [38;5;8m----------------[31m
+[39m161║ [36m{
+[39m162║     [39mevents[36m: [39mEvent[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m            [38;5;8m-----[31m
+[39m163║     [39mvenues[36m: [39mVenue[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
+[39m   ║ [31m            [38;5;8m-----[31m
+[39m164║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:150:5[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m150[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

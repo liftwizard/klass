@@ -163,7 +163,10 @@ public class AntlrAggregation
 	private void reportUnsupportedJoin(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		AntlrAssociation association = this.associationEndReference.getReferencedDeclaration().getOwningAssociation();
-		if (!this.associationEndReference.getReferencedDeclaration().getOpposite().hasForeignKeys())
+		if (
+			!association.isMissingReportedJoin() &&
+			!this.associationEndReference.getReferencedDeclaration().getOpposite().holdsReference()
+		)
 		{
 			this.reportUnsupportedJoin(
 				compilerAnnotationHolder,

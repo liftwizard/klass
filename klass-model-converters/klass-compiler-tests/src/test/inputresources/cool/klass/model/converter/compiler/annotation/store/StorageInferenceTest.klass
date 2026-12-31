@@ -1,0 +1,144 @@
+package example
+
+user Member
+{
+    userId: String key userId maxLength(20);
+    name: String? maxLength(50);
+}
+
+class Post
+    systemTemporal
+    versioned
+{
+    key: String key maxLength(10);
+    title: String maxLength(100);
+}
+
+class Label
+    systemTemporal
+{
+    name: String key maxLength(30);
+}
+
+class PostComment
+{
+    id: Long id;
+    body: String;
+    hidden: Boolean;
+}
+
+enumeration Direction
+{
+    UP("up"),
+    DOWN("down"),
+}
+
+class CommentVote
+    versioned
+{
+    direction: Direction;
+}
+
+class Attachment
+    abstract
+{
+    id: Long id;
+    fileName: String;
+}
+
+class ImageAttachment
+    extends Attachment
+{
+    width: Integer;
+}
+
+association MemberHasPosts
+{
+    author: Member[1..1];
+    posts: Post[0..*];
+}
+
+association PostHasLabels
+{
+    posts: Post[0..*];
+    labels: Label[0..*] owned;
+}
+
+association PostHasVisibleComments
+{
+    post: Post[0..1];
+    visibleComments: PostComment[0..*];
+
+    relationship PostComment.hidden == false
+}
+
+association CommentHasReplies
+{
+    parent: PostComment[0..1];
+    replies: PostComment[0..*];
+}
+
+association MemberHasCommentVotes
+{
+    voter: Member[1..1];
+    commentVotes: CommentVote[0..*];
+}
+
+association PostCommentHasVotes
+{
+    comment: PostComment[1..1];
+    votes: CommentVote[0..*] owned;
+}
+
+association PostCommentHasImage
+{
+    postComment: PostComment[1..1];
+    image: ImageAttachment[0..1] owned;
+}
+
+class DeclaredTemporal
+    systemTemporal
+{
+    id: Long key;
+}
+
+table DECLARED_TEMPORAL systemTemporal
+{
+    ID: Long key;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant;
+}
+
+class Discussion
+    abstract
+{
+}
+
+class ModeratedDiscussion
+    extends Discussion
+{
+}
+
+association PostHasDiscussion
+{
+    discussedPost: Post[1..1];
+    discussion: Discussion[0..1] owned;
+}
+
+association MemberHasModeratedDiscussions
+{
+    moderator: Member[1..1];
+    moderatedDiscussions: ModeratedDiscussion[0..*];
+}
+
+class News
+    systemTemporal
+{
+    headline: String key;
+}
+
+association PostHasNews
+{
+    newsPosts: Post[0..*];
+    latestNews: News[0..*] owned;
+}

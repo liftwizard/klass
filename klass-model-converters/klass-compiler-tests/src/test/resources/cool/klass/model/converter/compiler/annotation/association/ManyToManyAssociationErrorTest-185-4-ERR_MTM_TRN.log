@@ -1,0 +1,24 @@
+════════════════════════════════════════ [35mERR_MTM_TRN[m ════════════════════════════════════════
+[31mError: Many-to-many association 'TransientEnd' must not relate transient class 'Draft'.[m
+
+At (ManyToManyAssociationErrorTest.klass:185:5)
+
+[39m  1║ [35mpackage [39mdummy
+[39m184║ [35mclass [39mDraft
+[39m   ║ [31m      [38;5;8m-----[31m
+[39m185║     [32mtransient
+[39m   ║ [31m    ^^^^^^^^^
+[39m186║ [36m{
+[39m188║ [36m}
+[39m195║ [35massociation [39mTransientEnd
+[39m   ║ [31m            [38;5;8m------------[31m
+[39m196║ [36m{
+[39m197║     [39mdrafts   [36m: [39mDraft[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m               ^^^^^
+[39m199║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:185:5[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m185[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════
