@@ -8,7 +8,7 @@ At (AssociationEndDisplayErrorTest.klass:105:65)
 [39m 29║ [36m{
 [39m 30║     [39mcategory[36m: [39mCategory[36m[[34m1[36m..[34m1[36m] [32mdisplay[36m([32mthis[36m.[39mname[36m)[36m;
 [39m 31║     [39mparents [36m: [39mParent[36m[[34m0[36m..[34m*[36m] [32mdisplay[36m([32mthis[36m.[39mtitle[36m) [35morderBy[36m: [32mthis[36m.[39mid [35mascending[36m;
-[39m   ║ [31m    [38;5;8m-------[31m         ^^^^^^
+[39m   ║ [31m    [38;5;8m-------         [31m^^^^^^
 [39m 32║ [36m}
 [39m103║ [35massociation [39mToManyHopCategoryHasGrandchildren
 [39m104║ [36m{

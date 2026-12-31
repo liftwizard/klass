@@ -331,7 +331,7 @@ public final class CompilerAnnotationRenderer
 			{
 				segmentColor = macroColor;
 			}
-			if (segmentColor != currentColor)
+			if (!segment.isBlank() && segmentColor != currentColor)
 			{
 				segmentColor.accept(ansi);
 				currentColor = segmentColor;
