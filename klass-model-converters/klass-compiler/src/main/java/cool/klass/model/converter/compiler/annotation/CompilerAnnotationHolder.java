@@ -303,7 +303,10 @@ public class CompilerAnnotationHolder
 		@Nonnull ImmutableList<IAntlrElement> surroundingElements
 	)
 	{
-		ImmutableList<AntlrRelationship> relationships = surroundingElements
+		ImmutableList<IAntlrElement> shownElements = surroundingElements
+			.newWithAll(snippetSource.getMacroElements().flatCollect(IAntlrElement::getSurroundingElements))
+			.distinct();
+		ImmutableList<AntlrRelationship> relationships = shownElements
 			.selectInstancesOf(AntlrRelationship.class)
 			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted());
 		return new Snippet(
@@ -311,12 +314,12 @@ public class CompilerAnnotationHolder
 			locatedContext,
 			offendingContexts,
 			relatedContexts,
-			surroundingElements
+			shownElements
 				.newWithAll(
 					relationships.flatCollect((relationship) -> relationship.getAssociation().getAssociationEnds())
 				)
 				.newWithAll(
-					surroundingElements
+					shownElements
 						.selectInstancesOf(AntlrAssociationEnd.class)
 						.flatCollect((associationEnd) -> associationEnd.getOwningAssociation().getAssociationEnds())
 				)

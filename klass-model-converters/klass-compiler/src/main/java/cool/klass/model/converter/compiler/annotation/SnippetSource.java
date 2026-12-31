@@ -19,6 +19,7 @@ package cool.klass.model.converter.compiler.annotation;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
@@ -90,6 +91,20 @@ public record SnippetSource(
 		throw new AssertionError("Expected " + graftedCompilationUnit + " to be grafted into " + rootCompilationUnit);
 	}
 
+	@Nonnull
+	public ImmutableList<AntlrElement> getMacroElements()
+	{
+		return this.graftedCompilationUnits
+			.flatCollect(CompilationUnit::getMacroElements)
+			.select((each) -> this.getCompilationUnits().contains(each.getCompilationUnit().orElseThrow()));
+	}
+
+	@Nonnull
+	private ImmutableList<CompilationUnit> getCompilationUnits()
+	{
+		return this.graftedCompilationUnits.newWith(this.rootCompilationUnit);
+	}
+
 	/**
 	 * {@return the compilation unit whose token stream produced the token}
 	 * @throws AssertionError if the token comes from none of this source's compilation units
@@ -97,8 +112,7 @@ public record SnippetSource(
 	@Nonnull
 	public CompilationUnit getCompilationUnit(@Nonnull Token token)
 	{
-		return this.graftedCompilationUnits
-			.newWith(this.rootCompilationUnit)
+		return this.getCompilationUnits()
 			.detectOptional((each) -> each.getTokenStream().getTokenSource() == token.getTokenSource())
 			.orElseThrow(() -> new AssertionError("Expected token " + token + " to come from " + this));
 	}
@@ -127,10 +141,14 @@ public record SnippetSource(
 				graftedCompilationUnit,
 				this.rootCompilationUnit
 			);
-			Token macroStop = graftedCompilationUnit.getMacroElement().orElseThrow().getElementContext().getStop();
+			Token spliceStop = graftedCompilationUnit
+				.getSpliceLocationElement()
+				.orElseThrow()
+				.getElementContext()
+				.getStop();
 			if (
-				graftContext.getStart().getLine() == macroStop.getLine() &&
-				graftContext.getStop().getLine() == macroStop.getLine()
+				graftContext.getStart().getLine() == spliceStop.getLine() &&
+				graftContext.getStop().getLine() == spliceStop.getLine()
 			)
 			{
 				ParserRuleContext graftedContext = graftedCompilationUnit.getParserContext();
@@ -140,7 +158,7 @@ public record SnippetSource(
 						graftedContext.getStop().getTokenIndex()
 					)
 				);
-				tokenLines = tokenLines.collect((tokenLine) -> tokenLine.withSplice(macroStop, graftedTokens));
+				tokenLines = tokenLines.collect((tokenLine) -> tokenLine.withSplice(spliceStop, graftedTokens));
 			}
 			else
 			{

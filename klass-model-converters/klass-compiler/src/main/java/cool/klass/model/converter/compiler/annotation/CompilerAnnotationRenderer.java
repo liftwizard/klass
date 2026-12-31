@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.AnsiTokenColorizer;
@@ -285,9 +285,9 @@ public final class CompilerAnnotationRenderer
 	@Nonnull
 	private static MutableSet<Token> getMacroTokens(@Nonnull SnippetSource snippetSource)
 	{
-		ImmutableList<CompilationUnit> macroCompilationUnits = snippetSource.graftedCompilationUnits();
-		return macroCompilationUnits
-			.collect((each) -> each.getMacroElement().orElseThrow().getElementContext())
+		return snippetSource
+			.getMacroElements()
+			.collect(AntlrElement::getElementContext)
 			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)
 			.toSet();
 	}

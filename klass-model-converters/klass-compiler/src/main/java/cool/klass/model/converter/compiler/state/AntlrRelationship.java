@@ -21,7 +21,6 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
@@ -141,7 +140,7 @@ public class AntlrRelationship
 
 	private void reportInferredRelationship(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.compilationUnit.flatMap(CompilationUnit::getMacroElement).isPresent())
+		if (this.hasMacro())
 		{
 			return;
 		}
