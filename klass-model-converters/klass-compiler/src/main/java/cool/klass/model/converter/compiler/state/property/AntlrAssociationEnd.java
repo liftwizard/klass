@@ -705,6 +705,19 @@ public class AntlrAssociationEnd
 			.toImmutableList();
 	}
 
+	@Override
+	protected ImmutableList<IAntlrElement> getInferredFinalRelatedElements()
+	{
+		if (this.getModifiersByName("final").noneSatisfy(AntlrElement::hasMacro))
+		{
+			return Lists.immutable.empty();
+		}
+		ImmutableList<AntlrDataTypeProperty<?>> foreignKeyProperties = this.foreignKeys.keysView().toImmutableList();
+		return Lists.immutable
+			.<IAntlrElement>withAll(foreignKeyProperties)
+			.newWithAll(foreignKeyProperties.flatCollect(this::getForeignKeyReferences));
+	}
+
 	public MutableOrderedMap<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>> getForeignKeys()
 	{
 		return this.foreignKeys;

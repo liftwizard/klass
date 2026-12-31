@@ -88,6 +88,11 @@ public abstract class AntlrProperty
 		return Lists.immutable.empty();
 	}
 
+	protected ImmutableList<IAntlrElement> getInferredFinalRelatedElements()
+	{
+		return Lists.immutable.empty();
+	}
+
 	public boolean isVersion()
 	{
 		return this.getModifiers().anySatisfy(AntlrModifier::isVersion);
@@ -227,7 +232,12 @@ public abstract class AntlrProperty
 				)
 			);
 			String message = String.format("Expected lastUpdatedBy property '%s' to not be final.", this);
-			compilerAnnotationHolder.add("ERR_LUB_NFI", message, modifiers, this.getOwnerReferences());
+			compilerAnnotationHolder.add(
+				"ERR_LUB_NFI",
+				message,
+				modifiers,
+				this.getOwnerReferences().newWithAll(this.getInferredFinalRelatedElements())
+			);
 		}
 	}
 
