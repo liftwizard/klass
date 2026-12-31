@@ -14,6 +14,7 @@ At (AssociationEndDisplayErrorTest.klass:105:65)
 [39m104║ [36m{
 [39m105║     [39mtoManyHopCategory             [36m: [39mCategory[36m[[34m1[36m..[34m1[36m] [32mdisplay[36m([32mthis[36m.[39mparents[36m.[39mtitle[36m)[36m;
 [39m   ║ [31m                                                                ^^^^^^^
+[39m106║     [39mtoManyHopCategoryGrandchildren[36m: [39mGrandchild[36m[[34m0[36m..[34m*[36m][36m;
 [39m109║ [36m}
 [m
 [36mLocation:  [mAssociationEndDisplayErrorTest.klass:105:65[m

@@ -18,6 +18,7 @@ At (ToManyOrderByPathErrorTest.klass:117:23)
 [39m111║ [36m}
 [39m113║ [35massociation [39mTwoToManyPaths
 [39m114║ [36m{
+[39m115║     [39msource[36m: [39mTwoToManyPathsSource[36m[[34m1[36m..[34m1[36m][36m;
 [39m116║     [39mtargets[36m: [39mTwoToManyPathsTarget[36m[[34m0[36m..[34m*[36m]
 [39m117║         [35morderBy[36m: [32mthis[36m.[39mtags[36m.[39mlabels[36m.[39mrank [35mascending[36m;
 [39m   ║ [31m                      ^^^^ ^^^^^^

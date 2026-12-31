@@ -6,6 +6,7 @@ At (UnresolvedTypesErrorTest.klass:83:23)
 [39m 1║ [35mpackage [39mdummy
 [39m79║ [35massociation [39mParentHasChild
 [39m80║ [36m{
+[39m81║     [39mparent[36m: [39mParent[36m[[34m0[36m..[34m1[36m][36m;
 [39m82║     [39mchildren[36m: [39mChild[36m[[34m0[36m..[34m*[36m]
 [39m83║         [35morderBy[36m: [32mthis[36m.[39munresolvedMember [35mascending[36m;
 [39m  ║ [31m                      ^^^^^^^^^^^^^^^^
