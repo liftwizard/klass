@@ -16,14 +16,8 @@
 
 package cool.klass.generator.relational.schema;
 
-import javax.annotation.Nonnull;
-
-import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.NamedElement;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.MutableOrderedMap;
+import cool.klass.model.meta.domain.api.store.Table;
+import cool.klass.model.meta.domain.api.store.TableIndex;
 
 public final class IdxGenerator
 {
@@ -32,83 +26,23 @@ public final class IdxGenerator
 		throw new AssertionError("Suppress default constructor for noninstantiability");
 	}
 
-	public static String getIdx(Klass klass)
+	public static String getIdx(Table table)
 	{
-		String tableName = DdlGenerator.getTableName(klass);
-		String constraintName = tableName + "_PK";
-
-		String primaryKeyColumnNames = getPrimaryKeyColumnNames(klass);
-
 		String primaryKeyIndex = "alter table %s add constraint %s primary key (%s);%n".formatted(
-			tableName,
-			constraintName,
-			primaryKeyColumnNames
+			table.getName(),
+			table.getName() + "_PK",
+			DdlGenerator.getColumnNames(table.getPrimaryKeyColumns())
 		);
-
-		// Association ends that share foreign key columns share one index.
-		String foreignKeyIndexes = klass
-			.getForeignKeysDistinctBy((keyValuePair) -> keyValuePair.getTwo().keysView().toList())
-			.collect((keyValuePair) ->
-				getForeignKeyIndex(keyValuePair.getOne(), keyValuePair.getTwo(), klass, tableName)
-			)
-			.makeString("");
-
-		return primaryKeyIndex + foreignKeyIndexes;
+		return primaryKeyIndex + table.getIndexes().collect(IdxGenerator::getIndex).makeString("");
 	}
 
-	private static String getForeignKeyIndex(
-		AssociationEnd associationEnd,
-		MutableOrderedMap<DataTypeProperty, DataTypeProperty> dataTypeProperties,
-		Klass klass,
-		String tableName
-	)
+	private static String getIndex(TableIndex index)
 	{
-		String constraintName =
-			tableName + "_IDX_" + DdlGenerator.TABLE_NAME_CONVERTER.convert(associationEnd.getName());
-
-		ImmutableList<DataTypeProperty> toProperties = klass.getDataTypeProperties().select(DataTypeProperty::isTo);
-
-		ImmutableList<DataTypeProperty> allKeyProperties = dataTypeProperties
-			.keysView()
-			.asLazy()
-			.concatenate(toProperties)
-			.toImmutableList();
-
-		if (isPrefixList(allKeyProperties, getAllKeyProperties(klass)))
-		{
-			return "";
-		}
-
-		String foreignKeyColumnNames = allKeyProperties
-			.collect(DataTypeProperty::getName)
-			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
-
-		return "create index %s on %s(%s);%n".formatted(constraintName, tableName, foreignKeyColumnNames);
-	}
-
-	private static boolean isPrefixList(ImmutableList<DataTypeProperty> list1, ImmutableList<DataTypeProperty> list2)
-	{
-		if (list1.size() > list2.size())
-		{
-			return false;
-		}
-
-		return list1.equals(list2.subList(0, list1.size()));
-	}
-
-	@Nonnull
-	private static String getPrimaryKeyColumnNames(Klass klass)
-	{
-		return getAllKeyProperties(klass)
-			.collect(NamedElement::getName)
-			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
-	}
-
-	private static ImmutableList<DataTypeProperty> getAllKeyProperties(Klass klass)
-	{
-		ImmutableList<DataTypeProperty> toProperties = klass.getDataTypeProperties().select(DataTypeProperty::isTo);
-		return klass.getKeyProperties().newWithAll(toProperties);
+		String tableName = index.table().getName();
+		return "create index %s on %s(%s);%n".formatted(
+			tableName + "_IDX_" + index.name(),
+			tableName,
+			DdlGenerator.getColumnNames(index.columns())
+		);
 	}
 }

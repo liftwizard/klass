@@ -21,19 +21,13 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import com.google.common.base.CaseFormat;
-import com.google.common.base.Converter;
 import cool.klass.generator.file.AbstractFileGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
-import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.store.Table;
 
 public class RelationalSchemaGenerator
 	extends AbstractFileGenerator
 {
-	private static final Converter<String, String> CONVERTER = CaseFormat.UPPER_CAMEL.converterTo(
-		CaseFormat.UPPER_UNDERSCORE
-	);
-
 	public RelationalSchemaGenerator(DomainModel domainModel)
 	{
 		super(domainModel);
@@ -41,28 +35,28 @@ public class RelationalSchemaGenerator
 
 	public void writeRelationalSchema(@Nonnull Path path)
 	{
-		for (Klass klass : this.domainModel.getClasses())
+		for (Table table : this.domainModel.getTables().reject(Table::isExternal))
 		{
-			String tableName = CONVERTER.convert(klass.getName());
+			String tableName = table.getName();
 
-			Path parentPath = this.getPackageDirectory(path, klass.getPackageName());
+			Path parentPath = this.getPackageDirectory(path, table.getPackageName());
 
 			Path ddlOutputPath = parentPath.resolve(tableName + ".ddl");
 			if (!ddlOutputPath.toFile().exists())
 			{
-				this.writeFile(ddlOutputPath, DdlGenerator.getDdl(klass));
+				this.writeFile(ddlOutputPath, DdlGenerator.getDdl(table));
 			}
 
 			Path idxOutputPath = parentPath.resolve(tableName + ".idx");
 			if (!idxOutputPath.toFile().exists())
 			{
-				this.writeFile(idxOutputPath, IdxGenerator.getIdx(klass));
+				this.writeFile(idxOutputPath, IdxGenerator.getIdx(table));
 			}
 
 			Path fkOutputPath = parentPath.resolve(tableName + ".fk");
 			if (!fkOutputPath.toFile().exists())
 			{
-				Optional<String> sourceCode = FkGenerator.getFk(klass);
+				Optional<String> sourceCode = FkGenerator.getFk(table);
 				sourceCode.ifPresent((s) -> this.writeFile(fkOutputPath, s));
 			}
 		}

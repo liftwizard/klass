@@ -1,0 +1,13 @@
+alter table MAPPED_SOURCE add constraint MAPPED_SOURCE_FK_MAIN_TARGET foreign key (
+    main_target_target_code
+)
+references RENAMED_TARGET(
+    target_code
+);
+
+alter table MAPPED_SOURCE add constraint MAPPED_SOURCE_FK_EXTERNAL_TARGET foreign key (
+    external_target_id
+)
+references EXTERNAL_TARGET(
+    id
+);
