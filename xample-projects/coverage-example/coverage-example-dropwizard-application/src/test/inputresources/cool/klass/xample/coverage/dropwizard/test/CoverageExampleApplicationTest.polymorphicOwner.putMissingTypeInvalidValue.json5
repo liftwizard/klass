@@ -1,0 +1,10 @@
+{
+	value: "put missing type invalid value",
+	children: [
+		{
+			key: "AbstractPolymorphicChild key 1 ☝",
+			value: "put missing type invalid value child value",
+			firstValue: 1,
+		},
+	],
+}

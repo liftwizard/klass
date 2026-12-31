@@ -250,6 +250,7 @@ class CoverageExampleApplicationTest
 			"inheritedPropertiesSecondSubclass/subclassProperties",
 			1
 		);
+		this.polymorphicOwnerPutMissingTypeInvalidValue();
 	}
 
 	/**
@@ -1193,6 +1194,20 @@ class CoverageExampleApplicationTest
 		this.assertEmptyResponse(Status.NO_CONTENT, expectedDatabaseCount, () ->
 			client
 				.target("http://localhost:{port}/api/polymorphicOwner/" + key)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation test-user")
+				.put(Entity.json(this.slurp(testName + ".json5")))
+		);
+	}
+
+	private void polymorphicOwnerPutMissingTypeInvalidValue()
+	{
+		var testName = "polymorphicOwner.putMissingTypeInvalidValue";
+		Client client = this.getClient(testName);
+		this.assertResponse(testName, Status.BAD_REQUEST, 4, () ->
+			client
+				.target("http://localhost:{port}/api/polymorphicOwner/PolymorphicOwner key 1 ☝")
 				.resolveTemplate("port", this.appExtension.getLocalPort())
 				.request()
 				.header("Authorization", "Impersonation test-user")
