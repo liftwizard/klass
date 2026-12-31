@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_COL_TYP[m ════════════════════════════════════════
+[31mError: Column 'MISMATCHED_COLUMNS.RANGE' has type 'TemporalRange', which no column can store.[m
+
+At (StorageErrorTest.klass:247:12)
+
+[39m  1║ [35mpackage [39mexample
+[39m239║ [35mtable [39mMISMATCHED_COLUMNS
+[39m   ║ [31m      [38;5;8m------------------[31m
+[39m240║ [36m{
+[39m247║     [39mRANGE[36m: [35mTemporalRange[36m?[36m;
+[39m   ║ [31m    [38;5;8m-----[31m  ^^^^^^^^^^^^^
+[39m248║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:247:12[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m247[m
+[36mCharacter: [m12
+═════════════════════════════════════════════════════════════════════════════════════════════

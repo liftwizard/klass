@@ -1,0 +1,23 @@
+════════════════════════════════════════ [35mERR_KEY_MNY[m ════════════════════════════════════════
+[31mError: Association end 'ReusedColumnParent.onlyReferences' is to-many, but the whole key of 'OnlyReferenceIsKey' is the reference 'onlyReferenceParent'.[m
+
+At (StorageErrorTest.klass:267:39)
+
+[39m  1║ [35mpackage [39mexample
+[39m259║ [35mclass [39mOnlyReferenceIsKey
+[39m   ║ [31m      [38;5;8m------------------[31m
+[39m260║ [36m{
+[39m262║ [36m}
+[39m264║ [35massociation [39mParentHasManyWithoutKey
+[39m265║ [36m{
+[39m266║     [39monlyReferenceParent[36m: [39mReusedColumnParent[36m[[34m1[36m..[34m1[36m][36m;
+[39m   ║ [31m    [38;5;8m-------------------[31m  [38;5;8m------------------[31m
+[39m267║     [39monlyReferences[36m: [39mOnlyReferenceIsKey[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m    [38;5;8m--------------[31m                    ^^^^^^
+[39m268║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:267:39[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m267[m
+[36mCharacter: [m39
+═════════════════════════════════════════════════════════════════════════════════════════════

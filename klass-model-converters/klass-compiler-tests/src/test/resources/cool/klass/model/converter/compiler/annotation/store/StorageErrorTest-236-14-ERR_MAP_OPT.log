@@ -1,0 +1,24 @@
+════════════════════════════════════════ [35mERR_MAP_OPT[m ════════════════════════════════════════
+[31mError: Property 'MismatchedColumns.required' is required but 'MISMATCHED_COLUMNS.REQUIRED' is optional.[m
+
+At (StorageErrorTest.klass:236:15)
+
+[39m  1║ [35mpackage [39mexample
+[39m232║ [35mclass [39mMismatchedColumns
+[39m   ║ [31m      [38;5;8m-----------------[31m
+[39m233║ [36m{
+[39m236║     [39mrequired[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m--------[31m  ^^^^^^
+[39m237║ [36m}
+[39m239║ [35mtable [39mMISMATCHED_COLUMNS
+[39m   ║ [31m      [38;5;8m------------------[31m
+[39m240║ [36m{
+[39m243║     [39mREQUIRED[36m: [35mString[36m?[36m;
+[39m   ║ [31m    [38;5;8m--------[31m        ^
+[39m248║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:236:15[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m236[m
+[36mCharacter: [m15
+═════════════════════════════════════════════════════════════════════════════════════════════
