@@ -15,11 +15,12 @@ At (AssociationEndDisplayErrorTest.klass:89:56)
 [39m36║     [39mvalidParent        [36m: [39mParent[36m[[34m1[36m..[34m1[36m] [32mdisplay[36m([32mthis[36m.[39mtitle[36m) [32mfinal[36m;
 [39m  ║ [31m    [38;5;8m-----------
 [39m37║     [39mvalidParentChildren[36m: [39mChild[36m[[34m0[36m..[34m*[36m] [32mdisplay[36m([32mthis[36m.[39mdisplay[36m)[36m;
+[39m  ║ [31m                         [38;5;8m-----
 [39m40║ [36m}
 [39m87║ [35massociation [39mTwoHopChildHasGrandchildren
 [39m88║ [36m{
 [39m89║     [39mtwoHopChild             [36m: [39mChild[36m[[34m1[36m..[34m1[36m] [32mdisplay[36m([32mthis[36m.[39mvalidParent[36m.[39mcategory[36m.[39mname[36m)[36m;
-[39m  ║ [31m                                                       ^^^^^^^^^^^ ^^^^^^^^
+[39m  ║ [31m                              [38;5;8m-----                    [31m^^^^^^^^^^^ ^^^^^^^^
 [39m90║     [39mtwoHopChildGrandchildren[36m: [39mGrandchild[36m[[34m0[36m..[34m*[36m][36m;
 [39m93║ [36m}
 [m
