@@ -64,3 +64,34 @@ interface LaterInterface
 {
     laterInterfaceId: Long key;
 }
+
+class ClassWithForwardReferenceProperty
+{
+    id: Long key;
+    parentId: Long;
+}
+
+projection ProjectionWithForwardReferenceProperty on ClassWithForwardReferenceProperty
+{
+    laterChildren: {
+        parentId: "Parent id",
+    },
+}
+
+association AssociationAfterProjection
+{
+    laterParent: ClassWithForwardReferenceProperty[1..1];
+    laterChildren: ClassWithForwardReferenceProperty[0..*];
+
+    relationship this.id == ClassWithForwardReferenceProperty.parentId
+}
+
+projection ProjectionWithForwardReferenceToProjection on ClassWithForwardReferenceProperty
+{
+    laterParent: LaterProjection,
+}
+
+projection LaterProjection on ClassWithForwardReferenceProperty
+{
+    id: "Id",
+}
