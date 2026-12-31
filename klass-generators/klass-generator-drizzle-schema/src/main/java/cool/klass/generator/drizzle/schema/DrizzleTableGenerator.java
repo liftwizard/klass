@@ -258,7 +258,7 @@ public final class DrizzleTableGenerator
 
 	private static String getRelationshipComment(String name, Join join)
 	{
-		return "// Relationship %s: %s (%s) -> %s (%s)\n".formatted(
+		return "// Relationship %s: %s (%s) -> %s (%s)%n".formatted(
 			name,
 			DrizzleTableGenerator.getSqlName(join.getSource().getName()),
 			DrizzleTableGenerator.getColumnNames(join.getSourceColumns()),
