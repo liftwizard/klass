@@ -37,6 +37,7 @@ import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.dropwizard.configuration.domain.model.loader.compiler.DomainModelCompilerFactory;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.projection.Projection;
@@ -67,6 +68,7 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
+import org.eclipse.collections.impl.tuple.Tuples;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
@@ -369,7 +371,7 @@ class PersistentWriterValidatorTest
 			unownedNaturalOneToManySource,
 			OperationMode.REPLACE,
 			unownedNaturalOneToManySourceKeys,
-			this.reladomoDataStore.findByKey(unownedNaturalOneToManySource, unownedNaturalOneToManySourceKeys)
+			this.findByKey(unownedNaturalOneToManySource, unownedNaturalOneToManySourceKeys)
 		);
 		this.validate(updateUnownedNaturalOneToMany, "validate_existing_target", 1);
 		this.validate(updateUnownedNaturalOneToMany, "validate_new_target_with_key", 1);
@@ -1129,7 +1131,7 @@ class PersistentWriterValidatorTest
 		);
 		var persistentCreator = new PersistentCreator(mutationContext, this.reladomoDataStore);
 		Klass klass = validationCase.klass();
-		MapIterable<DataTypeProperty, Object> keys = persistentCreator.resolveKeysForCreate(klass, incomingInstance);
+		MapIterable<KeyPart, Object> keys = persistentCreator.resolveKeysForCreate(klass, incomingInstance);
 		return persistentCreator.create(klass, keys, incomingInstance);
 	}
 
@@ -1187,8 +1189,16 @@ class PersistentWriterValidatorTest
 		Klass klass = this.domainModel.getClassByName(className);
 		DataTypeProperty keyProperty = klass.getDataTypePropertyByName(keyPropertyName);
 		ImmutableMap<DataTypeProperty, Object> keys = Maps.immutable.with(keyProperty, key);
-		Object persistentInstance = this.reladomoDataStore.findByKey(klass, keys);
+		Object persistentInstance = this.findByKey(klass, keys);
 		return new ValidationCase(caseName, klass, operationMode, keys, persistentInstance);
+	}
+
+	private Object findByKey(Klass klass, ImmutableMap<DataTypeProperty, Object> keyProperties)
+	{
+		return this.reladomoDataStore.findByKey(
+			klass,
+			keyProperties.collect((property, value) -> Tuples.pair(KeyPart.of(property), value))
+		);
 	}
 
 	@Nonnull
@@ -1201,7 +1211,7 @@ class PersistentWriterValidatorTest
 			klass.getDataTypePropertyByName("categoryKey"),
 			"category 1"
 		);
-		Object persistentInstance = this.reladomoDataStore.findByKey(klass, keys);
+		Object persistentInstance = this.findByKey(klass, keys);
 		return new ValidationCase(caseName, klass, operationMode, keys, persistentInstance);
 	}
 

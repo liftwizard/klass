@@ -29,6 +29,7 @@ import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Enumeration;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -204,9 +205,9 @@ public class ServiceResourceGenerator
 				+ "import com.gs.fw.common.mithra.finder.*;\n"
 				+ "import cool.klass.data.store.*;\n"
 				+ "import cool.klass.model.meta.domain.api.DomainModel;\n"
+				+ "import cool.klass.model.meta.domain.api.KeyPart;\n"
 				+ "import cool.klass.model.meta.domain.api.Klass;\n"
 				+ "import cool.klass.model.meta.domain.api.Multiplicity;\n"
-				+ "import cool.klass.model.meta.domain.api.property.DataTypeProperty;\n"
 				+ jsr310Import
 				+ writeImports
 				+ deepFetcherImport
@@ -621,7 +622,7 @@ public class ServiceResourceGenerator
 			+ "        JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->\n"
 			+ "        {\n"
 			+ "            " + createSourceCode
-			+ "            MapIterable<DataTypeProperty, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);\n"
+			+ "            MapIterable<KeyPart, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);\n"
 			+ "            " + klassName + "List result = (" + klassName + "List) (List) this.dataStore.findByKeyReturningList(klass, allKeys);\n"
 			+ deepFetchSourceCode
 			+ "\n"
@@ -787,7 +788,7 @@ public class ServiceResourceGenerator
 				"\n" +
 				getErrorCheck() +
 				"\n" +
-				"        MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, " +
+				"        MapIterable<KeyPart, Object> resolvedKeys = creator.resolveKeysForCreate(klass, " +
 				incomingInstanceParameterName +
 				");\n"
 			);
@@ -857,7 +858,7 @@ public class ServiceResourceGenerator
 			singularName +
 			" = (ObjectNode) finalIncomingInstances.get(i);\n" +
 			"\n" +
-			"                MapIterable<DataTypeProperty, Object> keys = creator.resolveKeysForCreate(klass, " +
+			"                MapIterable<KeyPart, Object> keys = creator.resolveKeysForCreate(klass, " +
 			singularName +
 			");\n" +
 			"                instances.add(creator.create(klass, keys, " +
@@ -1569,9 +1570,10 @@ public class ServiceResourceGenerator
 		}
 
 		return klass
-			.getKeyProperties()
+			.getKey()
+			.collectWith(KeyPart::getColumn, klass)
 			.collectWith(
-				(keyProperty, klassName) -> klassName + "Finder." + keyProperty.getName() + "().ascendingOrderBy()",
+				(column, klassName) -> klassName + "Finder." + column.getAttributeName() + "().ascendingOrderBy()",
 				klass.getName()
 			);
 	}

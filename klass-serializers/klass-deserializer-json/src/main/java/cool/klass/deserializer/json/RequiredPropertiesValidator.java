@@ -16,6 +16,7 @@
 
 package cool.klass.deserializer.json;
 
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -33,12 +34,15 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.model.meta.domain.api.store.Column;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Bags;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 /**
  * Validates that the json of an incoming instance has the values that its class requires for the operation, and none that the operation forbids.
@@ -315,6 +319,68 @@ public class RequiredPropertiesValidator
 		this.addError(error);
 	}
 
+	private void handleReferencesThatDisagree(@Nonnull Klass owningClass)
+	{
+		owningClass
+			.getMapping()
+			.getTable()
+			.getColumns()
+			.select((column) -> column.getPropertyMapping().isEmpty())
+			.each((column) -> this.handleReferencesThatDisagree(owningClass, column));
+	}
+
+	private void handleReferencesThatDisagree(@Nonnull Klass owningClass, @Nonnull Column column)
+	{
+		MutableOrderedMap<AssociationEnd, Object> keys = OrderedMapAdapter.adapt(new LinkedHashMap<>());
+		for (AssociationEnd associationEnd : owningClass.getDeclaredAssociationEnds())
+		{
+			if (!associationEnd.holdsForeignKey() || associationEnd.getUnfilteredEndWithSameForeignKey().isPresent())
+			{
+				continue;
+			}
+
+			JsonNode reference = this.objectNode.path(associationEnd.getName());
+			associationEnd
+				.getMapping()
+				.getJoins()
+				.getOnly()
+				.getColumnPairs()
+				.select((columnPair) -> columnPair.source() == column)
+				.flatCollect((columnPair) ->
+					associationEnd
+						.getType()
+						.getKey()
+						.select((keyPart) -> keyPart.getColumn(associationEnd.getType()) == columnPair.target())
+				)
+				.each((keyPart) ->
+					JsonKeyReader.readTypeCheckedKey(keyPart, reference).ifPresent((key) ->
+						keys.put(associationEnd, key)
+					)
+				);
+		}
+
+		if (keys.valuesView().toSet().size() <= 1)
+		{
+			return;
+		}
+
+		String error = String.format(
+			"Expected association ends %s to agree on the column they share, '%s: %s%s', but their keys were %s.",
+			keys
+				.keysView()
+				.collect((associationEnd) -> "'" + associationEnd.getName() + "'")
+				.makeString(),
+			column,
+			column.getType(),
+			column.isOptional() ? "?" : "",
+			keys
+				.valuesView()
+				.collect((key) -> "'" + key + "'")
+				.makeString()
+		);
+		this.addError(error);
+	}
+
 	protected void handleIdProperty(@Nonnull DataTypeProperty dataTypeProperty)
 	{
 		if (this.operationMode == OperationMode.CREATE)
@@ -565,6 +631,8 @@ public class RequiredPropertiesValidator
 	// region AssociationEnds
 	protected void handleAssociationEnds()
 	{
+		this.klass.getSuperClassChainWithThis().each(this::handleReferencesThatDisagree);
+
 		for (AssociationEnd associationEnd : this.klass.getAssociationEnds())
 		{
 			var contextNode = new ContextNode(associationEnd);
@@ -579,6 +647,10 @@ public class RequiredPropertiesValidator
 		if (this.isBackward(associationEnd))
 		{
 			this.handleIfPresent(associationEnd, "opposite");
+		}
+		else if (associationEnd.isManyToMany())
+		{
+			this.handleManyToManyAssociationEnd(associationEnd);
 		}
 		else if (associationEnd.isVersion())
 		{
@@ -596,6 +668,49 @@ public class RequiredPropertiesValidator
 		{
 			this.handleAssociationEndOutsideComposite(associationEnd);
 		}
+	}
+
+	private void handleManyToManyAssociationEnd(@Nonnull AssociationEnd associationEnd)
+	{
+		if (!associationEnd.ownsLinks())
+		{
+			this.handleIfPresent(associationEnd, "opposite many-to-many");
+			return;
+		}
+
+		if (this.operationMode == OperationMode.REFERENCE_OUTSIDE_PROJECTION)
+		{
+			this.handleIfPresent(associationEnd, "many-to-many");
+			return;
+		}
+
+		JsonNode jsonNode = this.objectNode.path(associationEnd.getName());
+		boolean isPatchWithoutLinks = this.operationMode == OperationMode.PATCH && jsonNode.isMissingNode();
+		if (isPatchWithoutLinks)
+		{
+			return;
+		}
+
+		if (jsonNode.isMissingNode() || jsonNode.isNull())
+		{
+			this.handleAbsent(associationEnd, jsonNode, "many-to-many", Severity.ERROR);
+			return;
+		}
+
+		if (jsonNode instanceof ArrayNode && jsonNode.isEmpty() && associationEnd.isRequired())
+		{
+			String error = String.format(
+				"Expected at least one link for many-to-many association end '%s.%s: %s[%s]' but value was an empty array.",
+				associationEnd.getOwningClassifier().getName(),
+				associationEnd.getName(),
+				associationEnd.getType(),
+				associationEnd.getMultiplicity().getPrettyName()
+			);
+			this.addError(error);
+			return;
+		}
+
+		this.handleToManyOutsideComposite(associationEnd, jsonNode);
 	}
 
 	private void handleFilteredAssociationEnd(@Nonnull AssociationEnd associationEnd)
@@ -782,7 +897,7 @@ public class RequiredPropertiesValidator
 	{
 		return (
 			this.isChildOfToMany() &&
-			this.klass.getKeyProperties().anySatisfyWith(DataTypeProperty::isForeignKeyOf, associationEnd)
+			this.klass.getKey().anySatisfy((keyPart) -> keyPart.findReferencedPart(associationEnd).isPresent())
 		);
 	}
 
@@ -1057,11 +1172,11 @@ public class RequiredPropertiesValidator
 			associationEnd.getMultiplicity().isToMany() &&
 			associationEnd
 				.getType()
-				.getKeyProperties()
+				.getKey()
 				.allSatisfy(
-					(keyProperty) ->
-						keyProperty.getKeysMatchingThisForeignKey().isEmpty() &&
-						JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, objectNode)
+					(keyPart) ->
+						!keyPart.isReference() &&
+						JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyPart.property(), objectNode)
 				);
 		return hasNoKeys ? Optional.of(OperationMode.CREATE) : Optional.empty();
 	}

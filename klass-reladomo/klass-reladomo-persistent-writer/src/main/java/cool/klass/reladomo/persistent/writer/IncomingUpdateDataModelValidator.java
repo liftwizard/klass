@@ -37,6 +37,7 @@ import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -49,7 +50,6 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.list.mutable.ListAdapter;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
@@ -649,20 +649,16 @@ public class IncomingUpdateDataModelValidator
 		{
 			if (jsonNode instanceof ObjectNode objectNode && associationEnd.hasRealKeys())
 			{
-				ImmutableList<Object> keys = this.getKeysFromJsonNode(
-					objectNode,
-					associationEnd,
-					this.objectNode
-				).orElseThrow(() -> this.getMissingKeyAssertion(associationEnd, objectNode));
+				ImmutableList<Object> keys = this.getKeysFromJsonNode(objectNode, associationEnd).orElseThrow(() ->
+					this.getMissingKeyAssertion(associationEnd, objectNode)
+				);
 
 				// PersistentSynchronizer points the reference at the instance with the incoming key
-				MutableOrderedMap<DataTypeProperty, Object> keysByProperty = OrderedMapAdapter.adapt(
-					new LinkedHashMap<>()
-				);
+				MutableOrderedMap<KeyPart, Object> keysByProperty = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 				associationEnd
 					.getType()
-					.getKeyProperties()
-					.forEachWithIndex((keyProperty, index) -> keysByProperty.put(keyProperty, keys.get(index)));
+					.getKey()
+					.forEachWithIndex((keyPart, index) -> keysByProperty.put(keyPart, keys.get(index)));
 
 				Object childPersistentInstance = this.dataStore.findByKey(associationEnd.getType(), keysByProperty);
 				if (childPersistentInstance == null)
@@ -698,23 +694,30 @@ public class IncomingUpdateDataModelValidator
 
 	private boolean changesFinalReference(@Nonnull AssociationEnd associationEnd, @Nonnull Object incomingInstance)
 	{
-		return this.klass
-			.getDataTypeProperties()
-			.select(DataTypeProperty::isFinal)
-			.selectWith(DataTypeProperty::isForeignKeyOf, associationEnd)
-			.anySatisfy((foreignKey) -> this.changesForeignKey(associationEnd, foreignKey, incomingInstance));
-	}
+		if (!associationEnd.holdsForeignKey())
+		{
+			return false;
+		}
 
-	private boolean changesForeignKey(
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull DataTypeProperty foreignKey,
-		@Nonnull Object incomingInstance
-	)
-	{
-		DataTypeProperty key = foreignKey.getKeysMatchingThisForeignKey().get(associationEnd);
-		Object incomingValue = this.dataStore.getDataTypeProperty(incomingInstance, associationEnd.getType(), key);
-		Object persistentValue = this.dataStore.getDataTypeProperty(this.persistentInstance, this.klass, foreignKey);
-		return !incomingValue.equals(persistentValue);
+		return associationEnd
+			.getMapping()
+			.getJoins()
+			.getOnly()
+			.getColumnPairs()
+			.select((columnPair) ->
+				columnPair
+					.source()
+					.getPropertyMapping()
+					.map((propertyMapping) -> propertyMapping.getProperty().isFinal())
+					.orElseGet(() -> columnPair.source().isKey() || associationEnd.isFinal())
+			)
+			.anySatisfy(
+				(columnPair) ->
+					!Objects.equals(
+						this.dataStore.getColumn(incomingInstance, associationEnd.getType(), columnPair.target()),
+						this.dataStore.getColumn(this.persistentInstance, this.klass, columnPair.source())
+					)
+			);
 	}
 
 	public void handleToManyOutsideComposite(@Nonnull AssociationEnd associationEnd, JsonNode incomingChildInstances)
@@ -854,7 +857,7 @@ public class IncomingUpdateDataModelValidator
 			.collect((incomingInstance) ->
 				this.jsonNodeNeedsIdInferredOnInsert(incomingInstance, associationEnd) ?
 					Optional.<ImmutableList<Object>>empty() :
-					this.getKeysFromJsonNode(incomingInstance, associationEnd, this.objectNode)
+					this.getKeysFromJsonNode(incomingInstance, associationEnd)
 			);
 	}
 
@@ -871,8 +874,8 @@ public class IncomingUpdateDataModelValidator
 	protected ImmutableList<Object> getKeysFromPersistentInstance(Object persistentInstance, @Nonnull Klass klass)
 	{
 		return klass
-			.getKeyProperties()
-			.collect((keyProperty) -> this.dataStore.getDataTypeProperty(persistentInstance, klass, keyProperty));
+			.getKey()
+			.collect((keyPart) -> this.dataStore.getColumn(persistentInstance, klass, keyPart.getColumn(klass)));
 	}
 
 	@Nonnull
@@ -907,31 +910,14 @@ public class IncomingUpdateDataModelValidator
 	{
 		return associationEnd
 			.getType()
-			.getKeyProperties()
-			.allSatisfy((keyProperty) -> this.jsonNodeNeedsIdInferredOnInsert(keyProperty, jsonNode, associationEnd));
+			.getKey()
+			.allSatisfy((keyPart) -> this.jsonNodeNeedsIdInferredOnInsert(keyPart, jsonNode));
 	}
 
-	private boolean jsonNodeNeedsIdInferredOnInsert(
-		@Nonnull DataTypeProperty keyProperty,
-		JsonNode jsonNode,
-		@Nonnull AssociationEnd associationEnd
-	)
+	private boolean jsonNodeNeedsIdInferredOnInsert(@Nonnull KeyPart keyPart, JsonNode jsonNode)
 	{
-		OrderedMap<AssociationEnd, DataTypeProperty> keyMatchingThisForeignKey =
-			keyProperty.getKeysMatchingThisForeignKey();
-
-		if (associationEnd.hasForeignKey(keyProperty))
+		if (keyPart.isReference())
 		{
-			return false;
-		}
-
-		if (keyMatchingThisForeignKey.notEmpty())
-		{
-			if (keyMatchingThisForeignKey.size() != 1)
-			{
-				throw new AssertionError();
-			}
-
 			return false;
 		}
 
@@ -940,15 +926,16 @@ public class IncomingUpdateDataModelValidator
 			throw new AssertionError(this.getJsonTypeError("object", jsonNode));
 		}
 
-		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, jsonObjectNode);
+		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyPart.property(), jsonObjectNode);
 	}
 
 	private AssertionError getMissingKeyAssertion(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode jsonNode)
 	{
 		DataTypeProperty keyProperty = associationEnd
 			.getType()
-			.getKeyProperties()
-			.detect((each) -> this.getKeyFromJsonNode(each, jsonNode, associationEnd, this.objectNode).isEmpty());
+			.getKey()
+			.detect((keyPart) -> this.getKeyFromJsonNode(keyPart, jsonNode, associationEnd).isEmpty())
+			.property();
 		String error = String.format(
 			"Error at %s. Expected value for key property '%s.%s: %s%s' but value was null. %s must run first, and its errors must stop the request.",
 			this.getContextString(),
@@ -1031,43 +1018,28 @@ public class IncomingUpdateDataModelValidator
 
 	private Optional<ImmutableList<Object>> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull JsonNode parentJsonNode
+		@Nonnull AssociationEnd associationEnd
 	)
 	{
 		Klass type = associationEnd.getType();
-		ImmutableList<DataTypeProperty> keyProperties = type.getKeyProperties();
-		ImmutableList<Object> keys = keyProperties.flatCollect((keyProperty) ->
-			this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode).stream().toList()
+		ImmutableList<KeyPart> key = type.getKey();
+		ImmutableList<Object> keys = key.flatCollect((keyPart) ->
+			this.getKeyFromJsonNode(keyPart, jsonNode, associationEnd).stream().toList()
 		);
-		return Optional.of(keys).filter((each) -> each.size() == keyProperties.size());
+		return Optional.of(keys).filter((values) -> values.size() == key.size());
 	}
 
 	private Optional<Object> getKeyFromJsonNode(
-		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull KeyPart keyPart,
 		@Nonnull JsonNode jsonNode,
-		@Nonnull AssociationEnd associationEnd,
-		@Nonnull JsonNode parentJsonNode
+		@Nonnull AssociationEnd associationEnd
 	)
 	{
-		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
-			keyProperty.getKeysMatchingThisForeignKey();
-
-		AssociationEnd opposite = associationEnd.getOpposite();
-
-		DataTypeProperty oppositeForeignKeys = keysMatchingThisForeignKey.get(opposite);
-
-		if (oppositeForeignKeys != null)
-		{
-			Object result = this.dataStore.getDataTypeProperty(
-				this.persistentInstance,
-				this.klass,
-				oppositeForeignKeys
-			);
-			return Optional.of(result);
-		}
-
 		// The caller asserts that the json validation rejected a missing key
-		return JsonKeyReader.readKey(keyProperty, jsonNode);
+		return keyPart
+			.findReferencedPart(associationEnd.getOpposite())
+			.map((parentKeyPart) -> parentKeyPart.getColumn(this.klass))
+			.map((column) -> Optional.of(this.dataStore.getColumn(this.persistentInstance, this.klass, column)))
+			.orElseGet(() -> JsonKeyReader.readKey(keyPart, jsonNode));
 	}
 }

@@ -34,19 +34,19 @@ import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.type.IncomingTypeResolver;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
+import cool.klass.model.meta.domain.api.store.Column;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.partition.list.PartitionImmutableList;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
@@ -176,6 +176,33 @@ public abstract class PersistentSynchronizer
 			String userId = optionalUserId.orElseThrow(() -> new AssertionError(primitiveProperty));
 			this.dataStore.setDataTypeProperty(persistentInstance, klass, primitiveProperty, userId);
 		});
+
+		klass
+			.getAssociationEnds()
+			.select(AssociationEnd::isLastUpdatedBy)
+			.each((associationEnd) -> this.setAuditReference(persistentInstance, klass, associationEnd));
+	}
+
+	protected void setAuditReference(
+		Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd
+	)
+	{
+		Column column = associationEnd.getMapping().getJoins().getOnly().getSourceColumns().getOnly();
+		if (column.getPropertyMapping().isPresent())
+		{
+			return;
+		}
+
+		String userId = this.mutationContext
+			.getUserId()
+			.orElseThrow(() ->
+				new AssertionError(
+					"Mutation context has no userId, but found an audit reference: '%s'".formatted(associationEnd)
+				)
+			);
+		this.dataStore.setColumn(persistentInstance, klass, column, userId);
 	}
 
 	/**
@@ -347,7 +374,7 @@ public abstract class PersistentSynchronizer
 				return false;
 			}
 
-			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+			MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
 				incomingChildInstance,
 				associationEnd,
 				persistentParentInstance,
@@ -437,7 +464,7 @@ public abstract class PersistentSynchronizer
 		@Nonnull AssociationEnd associationEnd
 	)
 	{
-		MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+		MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
 			incomingChildInstance,
 			associationEnd,
 			persistentParentInstance,
@@ -450,7 +477,7 @@ public abstract class PersistentSynchronizer
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
 		JsonNode incomingChildInstance,
-		MapIterable<DataTypeProperty, Object> keys
+		MapIterable<KeyPart, Object> keys
 	)
 	{
 		Klass resultType = IncomingTypeResolver.resolve(associationEnd.getType(), incomingChildInstance);
@@ -489,7 +516,7 @@ public abstract class PersistentSynchronizer
 			.withAll(incomingChildInstances)
 			.rejectWith(this::jsonNodeNeedsIdInferredOnInsert, associationEnd);
 
-		MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> incomingChildInstancesByKey =
+		MapIterable<MapIterable<KeyPart, Object>, JsonNode> incomingChildInstancesByKey =
 			this.indexIncomingJsonInstances(
 				incomingInstancesForUpdate,
 				associationEnd,
@@ -504,7 +531,7 @@ public abstract class PersistentSynchronizer
 		);
 		for (Object persistentChildInstance : persistentChildInstances)
 		{
-			ImmutableMap<DataTypeProperty, Object> keys = this.getKeysFromPersistentInstance(
+			MapIterable<KeyPart, Object> keys = this.dataStore.getKey(
 				persistentChildInstance,
 				associationEnd.getType()
 			);
@@ -523,8 +550,10 @@ public abstract class PersistentSynchronizer
 			associationEnd
 		);
 
-		MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentChildInstancesByKey =
-			this.indexPersistentInstances(nonTerminatedPersistentChildInstances, associationEnd.getType());
+		MapIterable<MapIterable<KeyPart, Object>, Object> persistentChildInstancesByKey = this.indexPersistentInstances(
+			nonTerminatedPersistentChildInstances,
+			associationEnd.getType()
+		);
 		this.deepFetchSubClasses(
 			nonTerminatedPersistentChildInstances,
 			associationEnd.getType(),
@@ -548,7 +577,7 @@ public abstract class PersistentSynchronizer
 					throw new AssertionError();
 				}
 
-				MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+				MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
 					incomingChildInstance,
 					associationEnd,
 					persistentParentInstance,
@@ -575,12 +604,12 @@ public abstract class PersistentSynchronizer
 	private void deepFetchSubClasses(
 		@Nonnull List<Object> persistentChildInstances,
 		@Nonnull Klass declaredClass,
-		@Nonnull MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentChildInstancesByKey,
-		@Nonnull MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> incomingChildInstancesByKey
+		@Nonnull MapIterable<MapIterable<KeyPart, Object>, Object> persistentChildInstancesByKey,
+		@Nonnull MapIterable<MapIterable<KeyPart, Object>, JsonNode> incomingChildInstancesByKey
 	)
 	{
 		MutableSet<Klass> incomingClasses = Sets.mutable.empty();
-		for (MapIterable<DataTypeProperty, Object> keys : persistentChildInstancesByKey.keysView())
+		for (MapIterable<KeyPart, Object> keys : persistentChildInstancesByKey.keysView())
 		{
 			JsonNode incomingChildInstance = incomingChildInstancesByKey.get(keys);
 			if (incomingChildInstance != null)
@@ -600,7 +629,7 @@ public abstract class PersistentSynchronizer
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
 		@Nonnull Klass parentKlass,
-		@Nonnull MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentChildInstancesByKey,
+		@Nonnull MapIterable<MapIterable<KeyPart, Object>, Object> persistentChildInstancesByKey,
 		@Nonnull JsonNode incomingChildInstance
 	)
 	{
@@ -609,7 +638,7 @@ public abstract class PersistentSynchronizer
 			return null;
 		}
 
-		MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+		MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
 			incomingChildInstance,
 			associationEnd,
 			persistentParentInstance,
@@ -637,7 +666,7 @@ public abstract class PersistentSynchronizer
 
 		// TODO: Test null where an array goes
 
-		MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> incomingChildInstancesByKey =
+		MapIterable<MapIterable<KeyPart, Object>, JsonNode> incomingChildInstancesByKey =
 			this.indexIncomingJsonInstances(
 				incomingChildInstances,
 				associationEnd,
@@ -652,7 +681,7 @@ public abstract class PersistentSynchronizer
 		);
 		for (Object persistentChildInstance : persistentChildInstances)
 		{
-			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromPersistentInstance(
+			MapIterable<KeyPart, Object> keys = this.dataStore.getKey(
 				persistentChildInstance,
 				associationEnd.getType()
 			);
@@ -664,12 +693,14 @@ public abstract class PersistentSynchronizer
 			}
 		}
 
-		MapIterable<MapIterable<DataTypeProperty, Object>, Object> persistentChildInstancesByKey =
-			this.indexPersistentInstances(persistentChildInstances, associationEnd.getType());
+		MapIterable<MapIterable<KeyPart, Object>, Object> persistentChildInstancesByKey = this.indexPersistentInstances(
+			persistentChildInstances,
+			associationEnd.getType()
+		);
 
 		for (JsonNode incomingChildInstance : incomingChildInstances)
 		{
-			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+			MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
 				incomingChildInstance,
 				associationEnd,
 				persistentParentInstance,
@@ -716,19 +747,19 @@ public abstract class PersistentSynchronizer
 	}
 
 	@Nonnull
-	private MapIterable<MapIterable<DataTypeProperty, Object>, JsonNode> indexIncomingJsonInstances(
+	private MapIterable<MapIterable<KeyPart, Object>, JsonNode> indexIncomingJsonInstances(
 		@Nonnull Iterable<JsonNode> incomingInstances,
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
 		@Nonnull Klass parentKlass
 	)
 	{
-		MutableOrderedMap<MapIterable<DataTypeProperty, Object>, JsonNode> result = OrderedMapAdapter.adapt(
+		MutableOrderedMap<MapIterable<KeyPart, Object>, JsonNode> result = OrderedMapAdapter.adapt(
 			new LinkedHashMap<>()
 		);
 		for (JsonNode incomingInstance : incomingInstances)
 		{
-			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+			MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
 				incomingInstance,
 				associationEnd,
 				persistentParentInstance,
@@ -739,51 +770,43 @@ public abstract class PersistentSynchronizer
 		return result.asUnmodifiable();
 	}
 
-	protected ImmutableMap<DataTypeProperty, Object> getKeysFromPersistentInstance(
-		Object persistentInstance,
-		@Nonnull Klass klass
-	)
-	{
-		return klass
-			.getKeyProperties()
-			.toImmutableMap(
-				(keyProperty) -> keyProperty,
-				(keyProperty) -> this.dataStore.getDataTypeProperty(persistentInstance, klass, keyProperty)
-			);
-	}
-
 	@Nonnull
 	protected abstract PersistentSynchronizer determineNextMode(OperationMode nextMode);
 
 	// endregion
 
 	private Object getKeyFromJsonNode(
-		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull KeyPart keyPart,
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
 		@Nonnull Klass parentKlass
 	)
 	{
-		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
-			keyProperty.getKeysMatchingThisForeignKey();
+		return keyPart
+			.findReferencedPart(associationEnd.getOpposite())
+			.map((parentKeyPart) -> this.getParentKey(parentKeyPart, persistentParentInstance, parentKlass))
+			.orElseGet(() -> this.readKey(keyPart, jsonNode, associationEnd));
+	}
 
-		AssociationEnd opposite = associationEnd.getOpposite();
+	private Object getParentKey(
+		@Nonnull KeyPart parentKeyPart,
+		Object persistentParentInstance,
+		@Nonnull Klass parentKlass
+	)
+	{
+		Object result = this.mutationContext
+			.findKeyFromUrl(parentKeyPart)
+			.orElseGet(() ->
+				this.dataStore.getColumn(persistentParentInstance, parentKlass, parentKeyPart.getColumn(parentKlass))
+			);
+		return Objects.requireNonNull(result);
+	}
 
-		DataTypeProperty oppositeForeignKey = keysMatchingThisForeignKey.get(opposite);
-
-		if (oppositeForeignKey != null)
-		{
-			Object result = this.mutationContext
-				.getPropertyDataFromUrl()
-				.getIfAbsent(oppositeForeignKey, () ->
-					this.dataStore.getDataTypeProperty(persistentParentInstance, parentKlass, oppositeForeignKey)
-				);
-
-			return Objects.requireNonNull(result);
-		}
-
-		return JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() ->
+	private Object readKey(@Nonnull KeyPart keyPart, @Nonnull JsonNode jsonNode, @Nonnull AssociationEnd associationEnd)
+	{
+		DataTypeProperty keyProperty = keyPart.property();
+		return JsonKeyReader.readKey(keyPart, jsonNode).orElseThrow(() ->
 		{
 			String error = String.format(
 				"Expected value for key property '%s.%s: %s%s' of association end '%s' but value was null. %s, %s and %s must run first, and their errors must stop the request.",
@@ -801,18 +824,16 @@ public abstract class PersistentSynchronizer
 	}
 
 	@Nonnull
-	private MapIterable<MapIterable<DataTypeProperty, Object>, Object> indexPersistentInstances(
+	private MapIterable<MapIterable<KeyPart, Object>, Object> indexPersistentInstances(
 		@Nonnull List<Object> persistentInstances,
 		@Nonnull Klass klass
 	)
 	{
-		MutableOrderedMap<MapIterable<DataTypeProperty, Object>, Object> result = OrderedMapAdapter.adapt(
-			new LinkedHashMap<>()
-		);
+		MutableOrderedMap<MapIterable<KeyPart, Object>, Object> result = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 		ListIterate.groupByUniqueKey(
 			persistentInstances,
-			(persistentInstance) -> this.getKeysFromPersistentInstance(persistentInstance, klass),
+			(persistentInstance) -> this.dataStore.getKey(persistentInstance, klass),
 			result
 		);
 
@@ -823,64 +844,42 @@ public abstract class PersistentSynchronizer
 	{
 		return associationEnd
 			.getType()
-			.getKeyProperties()
-			.allSatisfy((keyProperty) -> this.jsonNodeNeedsIdInferredOnInsert(keyProperty, jsonNode, associationEnd));
+			.getKey()
+			.allSatisfy((keyPart) -> this.jsonNodeNeedsIdInferredOnInsert(keyPart, jsonNode));
 	}
 
-	private boolean jsonNodeNeedsIdInferredOnInsert(
-		@Nonnull DataTypeProperty keyProperty,
-		JsonNode jsonNode,
-		@Nonnull AssociationEnd associationEnd
-	)
+	private boolean jsonNodeNeedsIdInferredOnInsert(@Nonnull KeyPart keyPart, JsonNode jsonNode)
 	{
-		OrderedMap<AssociationEnd, DataTypeProperty> keyMatchingThisForeignKey =
-			keyProperty.getKeysMatchingThisForeignKey();
-
-		if (associationEnd.hasForeignKey(keyProperty))
-		{
-			return false;
-		}
-
-		if (keyMatchingThisForeignKey.notEmpty())
-		{
-			if (keyMatchingThisForeignKey.size() != 1)
-			{
-				throw new AssertionError();
-			}
-
-			return false;
-		}
-
-		return JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyProperty, (ObjectNode) jsonNode);
+		return (
+			!keyPart.isReference() &&
+			JsonDataTypeValueVisitor.dataTypePropertyIsNullInJson(keyPart.property(), (ObjectNode) jsonNode)
+		);
 	}
 
-	protected MapIterable<DataTypeProperty, Object> getKeysFromJsonNode(
+	protected MapIterable<KeyPart, Object> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
 		Object persistentParentInstance,
 		@Nonnull Klass parentKlass
 	)
 	{
-		MutableMap<DataTypeProperty, Object> result = MapAdapter.adapt(new LinkedHashMap<>());
+		MutableMap<KeyPart, Object> result = MapAdapter.adapt(new LinkedHashMap<>());
 
-		for (DataTypeProperty keyProperty : associationEnd.getType().getKeyProperties())
+		for (KeyPart keyPart : associationEnd.getType().getKey())
 		{
-			if (
-				!jsonNode.has(keyProperty.getName()) &&
-				this.jsonNodeNeedsIdInferredOnInsert(keyProperty, jsonNode, associationEnd)
-			)
+			if (!jsonNode.has(keyPart.property().getName()) && this.jsonNodeNeedsIdInferredOnInsert(keyPart, jsonNode))
 			{
 				continue;
 			}
 
 			Object key = this.getKeyFromJsonNode(
-				keyProperty,
+				keyPart,
 				jsonNode,
 				associationEnd,
 				persistentParentInstance,
 				parentKlass
 			);
-			result.put(keyProperty, key);
+			result.put(keyPart, key);
 		}
 
 		return result.asUnmodifiable();

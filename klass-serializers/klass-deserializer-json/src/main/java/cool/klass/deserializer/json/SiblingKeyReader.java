@@ -21,8 +21,8 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -49,20 +49,17 @@ final class SiblingKeyReader
 	)
 	{
 		// The foreign key back to the parent is the same for every child
-		ImmutableList<DataTypeProperty> siblingKeyProperties = associationEnd
-			.getType()
-			.getKeyProperties()
-			.reject(associationEnd::hasForeignKey);
+		ImmutableList<KeyPart> siblingKey = associationEnd.getType().getKey().reject(associationEnd::holdsParentKey);
 
 		MutableList<Object> keyValues = Lists.mutable.empty();
-		for (DataTypeProperty keyProperty : siblingKeyProperties)
+		for (KeyPart keyPart : siblingKey)
 		{
-			JsonKeyReader.readTypeCheckedKey(keyProperty, childJsonNode).ifPresent(keyValues::add);
+			JsonKeyReader.readTypeCheckedKey(keyPart, childJsonNode).ifPresent(keyValues::add);
 		}
 
 		// A key with an unreadable part does not identify the child
 		return Optional.of(keyValues.toImmutable()).filter(
-			(readKeyValues) -> readKeyValues.size() == siblingKeyProperties.size()
+			(readKeyValues) -> readKeyValues.size() == siblingKey.size()
 		);
 	}
 }

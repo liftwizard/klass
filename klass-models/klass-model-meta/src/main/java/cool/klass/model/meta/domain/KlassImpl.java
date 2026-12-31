@@ -24,6 +24,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Element;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.mapping.ClassMapping;
@@ -63,6 +64,7 @@ public final class KlassImpl
 	private ImmutableList<Klass> subClasses;
 
 	private ClassMapping mapping;
+	private ImmutableList<KeyPart> key;
 
 	private KlassImpl(
 		@Nonnull ClassDeclarationContext elementContext,
@@ -208,6 +210,17 @@ public final class KlassImpl
 			throw new IllegalStateException();
 		}
 		this.mapping = Objects.requireNonNull(mapping);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<KeyPart> getKey()
+	{
+		if (this.key == null)
+		{
+			this.key = KlassWithSourceCode.super.getKey();
+		}
+		return this.key;
 	}
 
 	@Nonnull
