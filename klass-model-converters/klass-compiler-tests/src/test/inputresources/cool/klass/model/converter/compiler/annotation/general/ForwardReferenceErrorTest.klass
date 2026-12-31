@@ -39,3 +39,28 @@ enumeration ExampleEnumeration
 {
     ENUMERATION_LITERAL,
 }
+
+class ClassExtendsLaterClass extends LaterSuperClass
+{
+    classExtendsLaterClassCode: String;
+}
+
+class LaterSuperClass abstract
+{
+    laterSuperClassId: Long key;
+}
+
+class ClassImplementsLaterInterface implements LaterInterface
+{
+    classImplementsLaterInterfaceCode: String;
+}
+
+interface InterfaceImplementsLaterInterface implements LaterInterface
+{
+    interfaceImplementsLaterInterfaceCode: String;
+}
+
+interface LaterInterface
+{
+    laterInterfaceId: Long key;
+}
