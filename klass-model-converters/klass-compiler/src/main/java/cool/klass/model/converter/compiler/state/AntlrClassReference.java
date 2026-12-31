@@ -16,20 +16,28 @@
 
 package cool.klass.model.converter.compiler.state;
 
+import java.util.Objects;
+
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 
 public class AntlrClassReference
 	extends AbstractAntlrClassifierReference<ClassReferenceContext, AntlrClassReferenceOwner, AntlrClass>
+	implements AntlrSelfReportingReference<AntlrClass>
 {
+	@Nonnull
+	private final String notFoundAnnotationCode;
+
 	public AntlrClassReference(
 		@Nonnull ClassReferenceContext classReferenceContext,
 		@Nonnull AntlrClassReferenceOwner classReferenceOwner,
-		@Nonnull AntlrClass klass
+		@Nonnull AntlrClass klass,
+		@Nonnull String notFoundAnnotationCode
 	)
 	{
 		super(classReferenceContext, classReferenceOwner, klass);
+		this.notFoundAnnotationCode = Objects.requireNonNull(notFoundAnnotationCode);
 	}
 
 	@Nonnull
@@ -37,5 +45,19 @@ public class AntlrClassReference
 	public ClassReferenceContext getElementContext()
 	{
 		return (ClassReferenceContext) super.getElementContext();
+	}
+
+	@Nonnull
+	@Override
+	public String getReferenceKind()
+	{
+		return "class";
+	}
+
+	@Nonnull
+	@Override
+	public String getNotFoundAnnotationCode()
+	{
+		return this.notFoundAnnotationCode;
 	}
 }

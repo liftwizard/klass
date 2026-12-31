@@ -22,6 +22,7 @@ import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 
 public class AntlrInterfaceReference
 	extends AbstractAntlrClassifierReference<InterfaceReferenceContext, AntlrInterfaceReferenceOwner, AntlrInterface>
+	implements AntlrSelfReportingReference<AntlrInterface>
 {
 	public AntlrInterfaceReference(
 		@Nonnull InterfaceReferenceContext interfaceReferenceContext,
@@ -30,5 +31,19 @@ public class AntlrInterfaceReference
 	)
 	{
 		super(interfaceReferenceContext, interfaceReferenceOwner, iface);
+	}
+
+	@Nonnull
+	@Override
+	public String getReferenceKind()
+	{
+		return "interface";
+	}
+
+	@Nonnull
+	@Override
+	public String getNotFoundAnnotationCode()
+	{
+		return "ERR_IMP_INT";
 	}
 }

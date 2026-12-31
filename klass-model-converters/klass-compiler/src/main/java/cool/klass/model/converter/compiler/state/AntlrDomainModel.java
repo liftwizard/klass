@@ -485,6 +485,8 @@ public class AntlrDomainModel
 			topLevelElement.reportErrors(compilerAnnotationHolder);
 		}
 
+		this.reportReferencesNotFound(compilerAnnotationHolder);
+
 		for (AntlrClassifier classifier : this.classifiers)
 		{
 			if (this.userClasses.isEmpty())
@@ -513,6 +515,15 @@ public class AntlrDomainModel
 		this.reportCascadeOrphanWarnings(compilerAnnotationHolder);
 
 		this.reportUnreferencedPrivateProperties(compilerAnnotationHolder);
+	}
+
+	private void reportReferencesNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		MutableList<IAntlrElement> elements = Lists.mutable.empty();
+		this.topLevelElements.forEachWith(IAntlrElement::visit, elements::add);
+		elements
+			.selectInstancesOf(AntlrSelfReportingReference.class)
+			.forEachWith(AntlrSelfReportingReference::reportNotFound, compilerAnnotationHolder);
 	}
 
 	private void reportDuplicateAssociationRelationships(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
