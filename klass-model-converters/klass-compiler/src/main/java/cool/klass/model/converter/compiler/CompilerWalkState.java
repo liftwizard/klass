@@ -23,6 +23,7 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
@@ -57,6 +58,7 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassMemberContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
@@ -64,6 +66,7 @@ import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.ExtendsDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
@@ -176,6 +179,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrCriteria criteria;
+
+	@Nullable
+	private AntlrClassReferenceOwner classReferenceOwner;
 
 	public CompilerWalkState(AntlrDomainModel domainModel)
 	{
@@ -365,6 +371,12 @@ public class CompilerWalkState
 		return this.criteria;
 	}
 
+	@Nullable
+	public AntlrClassReferenceOwner getClassReferenceOwner()
+	{
+		return this.classReferenceOwner;
+	}
+
 	public void assertEmpty()
 	{
 		if (this.packageNameContext != null)
@@ -476,6 +488,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.criteria != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.classReferenceOwner != null)
 		{
 			throw new AssertionError();
 		}
@@ -607,6 +623,10 @@ public class CompilerWalkState
 		{
 			throw new AssertionError();
 		}
+		if (this.classReferenceOwner != other.classReferenceOwner)
+		{
+			throw new AssertionError();
+		}
 	}
 
 	@Nonnull
@@ -703,6 +723,19 @@ public class CompilerWalkState
 			CompilerWalkState.this.klass = null;
 			CompilerWalkState.this.thisReference = null;
 			CompilerWalkState.this.numClassifierMembers = 0;
+		}
+
+		@Override
+		public void enterExtendsDeclaration(@Nonnull ExtendsDeclarationContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.classReferenceOwner);
+			CompilerWalkState.this.classReferenceOwner = CompilerWalkState.this.klass;
+		}
+
+		@Override
+		public void exitClassReference(@Nonnull ClassReferenceContext ctx)
+		{
+			CompilerWalkState.this.classReferenceOwner = null;
 		}
 
 		@Override
@@ -1061,6 +1094,7 @@ public class CompilerWalkState
 			CompilerWalkState.assertNull(CompilerWalkState.this.orderByOwner);
 			CompilerWalkState.assertNull(CompilerWalkState.this.parameterOwner);
 			CompilerWalkState.assertNull(CompilerWalkState.this.criteriaOwner);
+			CompilerWalkState.assertNull(CompilerWalkState.this.classReferenceOwner);
 
 			if (CompilerWalkState.this.klass == null)
 			{
@@ -1072,6 +1106,7 @@ public class CompilerWalkState
 			CompilerWalkState.this.orderByOwner = CompilerWalkState.this.parameterizedProperty;
 			CompilerWalkState.this.parameterOwner = CompilerWalkState.this.parameterizedProperty;
 			CompilerWalkState.this.criteriaOwner = CompilerWalkState.this.parameterizedProperty;
+			CompilerWalkState.this.classReferenceOwner = CompilerWalkState.this.parameterizedProperty;
 		}
 
 		@Override
