@@ -23,13 +23,17 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.parser.SyntaxError;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
+import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
+import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.set.ImmutableSet;
 
 public class CompilerAnnotationHolder
 {
@@ -199,38 +203,51 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
+		ImmutableList<IAntlrElement> givenElements = Lists.immutable
+			.<IAntlrElement>withAll(offendingElements)
+			.newWithAll(relatedElements);
+		ImmutableList<IAntlrElement> underlinedElements = Lists.immutable
+			.<IAntlrElement>withAll(relatedElements)
+			.newWithAll(CompilerAnnotationHolder.getPairedElements(locatedElement, givenElements))
+			.distinct()
+			.reject(offendingElements::contains);
 		ImmutableList<CompilationUnit> rootCompilationUnits = Lists.immutable
 			.with(locatedElement)
-			.newWithAll(offendingElements)
-			.newWithAll(relatedElements)
+			.newWithAll(givenElements)
 			.collect(IAntlrElement::getRootCompilationUnit)
 			.distinct();
 		MutableList<Snippet> snippets = Lists.mutable.empty();
 		for (CompilationUnit rootCompilationUnit : rootCompilationUnits)
 		{
-			ListIterable<? extends IAntlrElement> offending = offendingElements.select(
+			ListIterable<? extends IAntlrElement> offendingInRootCompilationUnit = offendingElements.select(
 				(element) -> element.getRootCompilationUnit() == rootCompilationUnit
 			);
-			ListIterable<? extends IAntlrElement> related = relatedElements.select(
+			ImmutableList<IAntlrElement> relatedInRootCompilationUnit = underlinedElements.select(
 				(element) -> element.getRootCompilationUnit() == rootCompilationUnit
 			);
-			ImmutableList<IAntlrElement> elements = Lists.immutable
-				.<IAntlrElement>withAll(offending)
-				.newWithAll(related);
-			IAntlrElement located =
-				locatedElement.getRootCompilationUnit() == rootCompilationUnit ? locatedElement : elements.getFirst();
+			ImmutableList<IAntlrElement> givenInRootCompilationUnit = givenElements.select(
+				(element) -> element.getRootCompilationUnit() == rootCompilationUnit
+			);
+			IAntlrElement locatedInRootCompilationUnit =
+				locatedElement.getRootCompilationUnit() == rootCompilationUnit ?
+					locatedElement :
+					givenInRootCompilationUnit.getFirst();
 			var snippetSource = new SnippetSource(
 				rootCompilationUnit,
-				located.getCompilationUnit().orElseThrow(),
-				IAntlrElement.getCompilationUnits(elements).select(CompilationUnit::isGrafted).toImmutable()
+				locatedInRootCompilationUnit.getCompilationUnit().orElseThrow(),
+				IAntlrElement.getCompilationUnits(givenInRootCompilationUnit)
+					.select(CompilationUnit::isGrafted)
+					.toImmutable()
 			);
 			snippets.add(
 				CompilerAnnotationHolder.createSnippet(
 					snippetSource,
-					CompilerAnnotationHolder.getUnderlinedContext(located),
-					offending.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
-					related.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
-					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
+					CompilerAnnotationHolder.getUnderlinedContext(locatedInRootCompilationUnit),
+					offendingInRootCompilationUnit
+						.collect(CompilerAnnotationHolder::getUnderlinedContext)
+						.toImmutable(),
+					relatedInRootCompilationUnit.collect(CompilerAnnotationHolder::getUnderlinedContext),
+					givenInRootCompilationUnit.flatCollect(IAntlrElement::getSurroundingElements).distinct()
 				)
 			);
 		}
@@ -304,6 +321,57 @@ public class CompilerAnnotationHolder
 				)
 				.distinct()
 		);
+	}
+
+	@Nonnull
+	private static ImmutableList<IAntlrElement> getPairedElements(
+		@Nonnull IAntlrElement locatedElement,
+		@Nonnull ImmutableList<IAntlrElement> givenElements
+	)
+	{
+		// TODO: Find a more object-oriented way to get references and declarations from surrounding elements
+		ImmutableList<IAntlrElement> shownElements = givenElements
+			.newWithAll(CompilerAnnotationHolder.getThisClassReferences(givenElements))
+			.newWithAll(CompilerAnnotationHolder.getTypeClassReferences(givenElements));
+		ImmutableSet<IAntlrElement> shownDeclarations = shownElements
+			.flatCollect(IAntlrElement::getSurroundingElements)
+			.select((element) -> element instanceof AntlrNamedElement && !(element instanceof AntlrReference))
+			.reject(
+				(element) ->
+					element instanceof AntlrTopLevelElement && locatedElement.getSurroundingElements().contains(element)
+			)
+			.toImmutableSet();
+		ImmutableList<AntlrReference<?>> pairedReferences = shownElements
+			.<AntlrReference<?>>collectIf(AntlrReference.class::isInstance, AntlrReference.class::cast)
+			.select((reference) -> shownDeclarations.contains(reference.getReferencedDeclaration()));
+		return Lists.immutable
+			.<IAntlrElement>withAll(pairedReferences)
+			.newWithAll(pairedReferences.collect(AntlrReference::getReferencedDeclaration));
+	}
+
+	@Nonnull
+	private static ImmutableList<IAntlrElement> getThisClassReferences(@Nonnull ImmutableList<IAntlrElement> elements)
+	{
+		ImmutableList<ParserRuleContext> underlinedContexts = elements.collect(
+			CompilerAnnotationHolder::getUnderlinedContext
+		);
+		return elements
+			.flatCollect(IAntlrElement::getSurroundingElements)
+			.distinct()
+			.selectInstancesOf(AntlrRelationship.class)
+			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted())
+			.select((relationship) -> underlinedContexts.anySatisfy(relationship::isThisReferencedIn))
+			.collect((relationship) -> relationship.getAssociation().getSourceEnd().getTypeReference());
+	}
+
+	@Nonnull
+	private static ImmutableList<IAntlrElement> getTypeClassReferences(@Nonnull ImmutableList<IAntlrElement> elements)
+	{
+		return elements
+			.flatCollect(IAntlrElement::getSurroundingElements)
+			.distinct()
+			.selectInstancesOf(AntlrTypeMemberReferencePath.class)
+			.collect(AntlrTypeMemberReferencePath::getClassReference);
 	}
 
 	@Nonnull
