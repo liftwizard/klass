@@ -306,9 +306,7 @@ public class CompilerAnnotationHolder
 		ImmutableList<IAntlrElement> shownElements = surroundingElements
 			.newWithAll(snippetSource.getMacroElements().flatCollect(IAntlrElement::getSurroundingElements))
 			.distinct();
-		ImmutableList<AntlrRelationship> relationships = shownElements
-			.selectInstancesOf(AntlrRelationship.class)
-			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted());
+		ImmutableList<AntlrRelationship> relationships = shownElements.selectInstancesOf(AntlrRelationship.class);
 		return new Snippet(
 			snippetSource,
 			locatedContext,
@@ -383,7 +381,6 @@ public class CompilerAnnotationHolder
 			.flatCollect(IAntlrElement::getSurroundingElements)
 			.distinct()
 			.selectInstancesOf(AntlrRelationship.class)
-			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted())
 			.select((relationship) -> underlinedContexts.anySatisfy(relationship::isThisReferencedIn))
 			.collect((relationship) -> relationship.getAssociation().getSourceEnd().getTypeReference());
 	}
@@ -399,7 +396,7 @@ public class CompilerAnnotationHolder
 	}
 
 	@Nonnull
-	private static ParserRuleContext getUnderlinedContext(@Nonnull IAntlrElement element)
+	static ParserRuleContext getUnderlinedContext(@Nonnull IAntlrElement element)
 	{
 		return element instanceof AntlrNamedElement namedElement ?
 			namedElement.getNameContext() :

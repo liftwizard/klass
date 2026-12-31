@@ -295,12 +295,7 @@ public class AntlrAssociationEnd
 				.newWithAll(
 					this.foreignKeys.keysView().flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey)
 				)
-				.newWithAll(
-					this.foreignKeys
-						.keysView()
-						.flatCollect(this::getForeignKeyReferences)
-						.reject(AntlrElement::hasMacro)
-				),
+				.newWithAll(this.foreignKeys.keysView().flatCollect(this::getForeignKeyReferences)),
 			AnnotationSeverity.WARNING
 		);
 	}
@@ -584,14 +579,12 @@ public class AntlrAssociationEnd
 			names.size() == 1 ? "foreign key '%s'".formatted(names.getOnly()) : "foreign keys %s".formatted(names)
 		);
 
-		// An inferred relationship is drawn by underlining its whole association, which would hide the conflicting parts.
-		ImmutableList<AntlrDataTypePropertyReference> references = mismatchedForeignKeys
-			.flatCollect(this::getForeignKeyReferences)
-			.reject(AntlrElement::hasMacro);
+		ImmutableList<AntlrDataTypePropertyReference> references = mismatchedForeignKeys.flatCollect(
+			this::getForeignKeyReferences
+		);
 		ImmutableList<IAntlrElement> relatedElements = Lists.immutable
 			.<IAntlrElement>withAll(mismatchedForeignKeys.reject(offendingElements::contains))
-			.newWithAll(references)
-			.newWithAll(references.isEmpty() ? this.getOwnerReferences() : Lists.immutable.empty());
+			.newWithAll(references);
 		compilerAnnotationHolder.add(annotationCode, message, offendingElements, relatedElements, severity);
 	}
 

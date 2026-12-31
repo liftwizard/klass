@@ -24,7 +24,6 @@ import java.util.function.Consumer;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.AnsiTokenColorizer;
@@ -287,7 +286,7 @@ public final class CompilerAnnotationRenderer
 	{
 		return snippetSource
 			.getMacroElements()
-			.collect(AntlrElement::getElementContext)
+			.collect(CompilerAnnotationHolder::getUnderlinedContext)
 			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)
 			.toSet();
 	}

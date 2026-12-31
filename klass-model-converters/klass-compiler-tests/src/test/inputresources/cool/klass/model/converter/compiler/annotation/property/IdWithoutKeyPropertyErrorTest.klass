@@ -75,3 +75,19 @@ association KeyReferenceWithFinal
     relationship this.targetFirstId == CompoundKeyTarget.firstId
             && this.targetSecondId == CompoundKeyTarget.secondId
 }
+
+class InferredRelationshipTarget
+{
+    key: Long key;
+}
+
+class InferredRelationshipSource
+{
+    inferredRelationshipTargetKey: Long key private;
+}
+
+association InferredRelationshipWithFinal
+{
+    inferredRelationshipSources: InferredRelationshipSource[0..*];
+    inferredRelationshipTarget: InferredRelationshipTarget[1..1] final;
+}
