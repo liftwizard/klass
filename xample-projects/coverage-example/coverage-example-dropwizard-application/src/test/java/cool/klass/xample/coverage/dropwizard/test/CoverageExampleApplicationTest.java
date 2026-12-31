@@ -16,6 +16,9 @@
 
 package cool.klass.xample.coverage.dropwizard.test;
 
+import java.util.function.Supplier;
+
+import javax.ws.rs.HttpMethod;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.Entity;
 import javax.ws.rs.core.MediaType;
@@ -245,6 +248,128 @@ class CoverageExampleApplicationTest
 		this.versionedOwnedSourcePutNewItem();
 		this.inheritedPropertiesFirstSubclassPostMultipleWithProjection();
 		this.aggregatePropertiesSourceWritesThenReads();
+		this.naturalManyToManyWrites();
+		this.syntheticManyToManyWrites();
+		this.manyToManySelfWrites();
+		this.manyToManyDeletes();
+	}
+
+	private void naturalManyToManyWrites()
+	{
+		var path = "naturalManyToManySource/source key 3";
+
+		this.assertUrlReturns("naturalManyToManySource.get", "naturalManyToManySource", 4);
+		this.assertUrlReturns("naturalManyToManyTarget.get", "naturalManyToManyTarget", 4);
+
+		this.write("naturalManyToManySource.post", "naturalManyToManySource", HttpMethod.POST, Status.CREATED, 6);
+		this.assertUrlReturns("naturalManyToManySource.getAfterPost", path, 4);
+
+		this.write("naturalManyToManySource.put", path, HttpMethod.PUT, Status.NO_CONTENT, 5);
+		this.assertUrlReturns("naturalManyToManySource.getAfterPut", path, 4);
+		this.assertUrlReturns("naturalManyToManyTarget.getAfterPut", "naturalManyToManyTarget", 4);
+
+		this.write("naturalManyToManySource.putWithoutTargets", path, HttpMethod.PUT, Status.BAD_REQUEST, 0);
+		this.assertUrlReturns("naturalManyToManySource.getAfterPutWithoutTargets", path, 4);
+
+		this.write("naturalManyToManySource.putNoTargets", path, HttpMethod.PUT, Status.NO_CONTENT, 3);
+		this.assertUrlReturns("naturalManyToManySource.getAfterPutNoTargets", path, 2);
+
+		this.write("naturalManyToManySource.putMissingTarget", path, HttpMethod.PUT, Status.BAD_REQUEST, 2);
+		this.assertUrlReturns("naturalManyToManySource.getAfterPutMissingTarget", path, 2);
+
+		this.write("naturalManyToManySource.putTargetsAgain", path, HttpMethod.PUT, Status.NO_CONTENT, 4);
+		this.assertUrlReturns("naturalManyToManySource.getAfterPutTargetsAgain", path, 4);
+	}
+
+	private void syntheticManyToManyWrites()
+	{
+		var path = "syntheticManyToManySource/1";
+
+		this.assertUrlReturns("syntheticManyToManySource.get", "syntheticManyToManySource", 4);
+		this.assertUrlReturns("syntheticManyToManyTarget.get", "syntheticManyToManyTarget", 3);
+
+		this.write("syntheticManyToManySource.put", path, HttpMethod.PUT, Status.NO_CONTENT, 5);
+		this.assertUrlReturns("syntheticManyToManySource.getAfterPut", path, 4);
+		this.assertUrlReturns("syntheticManyToManyTarget.getAfterPut", "syntheticManyToManyTarget", 3);
+
+		this.write(
+			"syntheticManyToManySource.postNoTargets",
+			"syntheticManyToManySource",
+			HttpMethod.POST,
+			Status.BAD_REQUEST,
+			0
+		);
+		this.write("syntheticManyToManySource.putNoTargets", path, HttpMethod.PUT, Status.BAD_REQUEST, 0);
+		this.write("syntheticManyToManySource.patchNoTargets", path, HttpMethod.PATCH, Status.BAD_REQUEST, 0);
+		this.assertUrlReturns("syntheticManyToManySource.getAfterRejectedWrites", path, 4);
+
+		this.write("syntheticManyToManySource.patch", path, HttpMethod.PATCH, Status.NO_CONTENT, 2);
+		this.assertUrlReturns("syntheticManyToManySource.getAfterPatch", path, 4);
+	}
+
+	private void manyToManySelfWrites()
+	{
+		var path = "manyToManySelf/ManyToManySelf key 1 ☝";
+
+		this.assertUrlReturns("manyToManySelf.get", "manyToManySelf", 3);
+
+		this.write("manyToManySelf.putWithManagers", path, HttpMethod.PUT, Status.BAD_REQUEST, 0);
+		this.assertUrlReturns("manyToManySelf.getAfterPutWithManagers", "manyToManySelf", 3);
+
+		this.write("manyToManySelf.put", path, HttpMethod.PUT, Status.NO_CONTENT, 3);
+		this.assertUrlReturns("manyToManySelf.getAfterPut", "manyToManySelf", 3);
+	}
+
+	private void manyToManyDeletes()
+	{
+		this.delete(
+			"naturalManyToManyTargetParent.delete",
+			"naturalManyToManyTargetParent/NaturalManyToManyTargetParent key 1 ☝",
+			3
+		);
+		this.assertUrlReturns("naturalManyToManySource.getAfterParentDelete", "naturalManyToManySource", 4);
+
+		this.delete("naturalManyToManySource.delete", "naturalManyToManySource/NaturalManyToManySource key 1 ☝", 2);
+		this.assertUrlReturns("naturalManyToManyTarget.getAfterDelete", "naturalManyToManyTarget", 4);
+
+		this.delete("manyToManySelf.delete", "manyToManySelf/ManyToManySelf key 2 ✌", 3);
+		this.assertUrlReturns("manyToManySelf.getAfterDelete", "manyToManySelf", 3);
+
+		this.delete("syntheticManyToManySource.delete", "syntheticManyToManySource/2", 3);
+		this.assertUrlReturns("syntheticManyToManyTarget.getAfterDelete", "syntheticManyToManyTarget", 3);
+	}
+
+
+	private void write(String testName, String path, String method, Status expectedStatus, int expectedDatabaseCount)
+	{
+		Supplier<Response> request = () ->
+			this.getClient(testName)
+				.target("http://localhost:{port}/api/" + path)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.method(method, Entity.json(this.slurp(testName + ".json5")));
+
+		if (expectedStatus == Status.NO_CONTENT)
+		{
+			this.assertEmptyResponse(expectedStatus, expectedDatabaseCount, request);
+		}
+		else
+		{
+			this.assertResponse(testName, expectedStatus, expectedDatabaseCount, request);
+		}
+	}
+
+	private void delete(String testName, String path, int expectedDatabaseCount)
+	{
+		this.assertEmptyResponse(Status.NO_CONTENT, expectedDatabaseCount, () ->
+			this.getClient(testName)
+				.target("http://localhost:{port}/api/" + path)
+				.resolveTemplate("port", this.appExtension.getLocalPort())
+				.request()
+				.header("Authorization", "Impersonation User userId 1")
+				.delete()
+		);
 	}
 
 	/**

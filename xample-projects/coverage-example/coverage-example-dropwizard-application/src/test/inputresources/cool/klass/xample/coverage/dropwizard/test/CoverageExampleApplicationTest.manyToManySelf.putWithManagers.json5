@@ -1,0 +1,16 @@
+{
+	value: "ManyToManySelf value 1 ☝",
+	managers: [
+		{
+			key: "ManyToManySelf key 2 ✌",
+		},
+	],
+	reports: [
+		{
+			key: "ManyToManySelf key 1 ☝",
+		},
+		{
+			key: "ManyToManySelf key 2 ✌",
+		},
+	],
+}
