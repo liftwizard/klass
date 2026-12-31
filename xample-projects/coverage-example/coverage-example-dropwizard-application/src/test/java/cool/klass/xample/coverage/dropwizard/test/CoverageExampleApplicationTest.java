@@ -339,7 +339,6 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns("syntheticManyToManyTarget.getAfterDelete", "syntheticManyToManyTarget", 3);
 	}
 
-
 	private void write(String testName, String path, String method, Status expectedStatus, int expectedDatabaseCount)
 	{
 		Supplier<Response> request = () ->
