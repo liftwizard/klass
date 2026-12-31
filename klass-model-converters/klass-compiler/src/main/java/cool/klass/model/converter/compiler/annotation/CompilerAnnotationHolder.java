@@ -335,24 +335,26 @@ public class CompilerAnnotationHolder
 		ImmutableList<IAntlrElement> shownElements = givenElements
 			.newWithAll(CompilerAnnotationHolder.getThisClassReferences(givenElements))
 			.newWithAll(CompilerAnnotationHolder.getTypeClassReferences(givenElements));
-		ImmutableSet<IAntlrElement> shownDeclarations = shownElements
-			.flatCollect(IAntlrElement::getSurroundingElements)
-			.select((element) -> element instanceof AntlrNamedElement && !(element instanceof AntlrReference))
-			.reject(
-				(element) ->
-					element instanceof AntlrTopLevelElement && locatedElement.getSurroundingElements().contains(element)
-			)
-			.toImmutableSet();
 		ImmutableList<AntlrReference<?>> references = shownElements
 			.<AntlrReference<?>>collectIf(AntlrReference.class::isInstance, AntlrReference.class::cast)
 			.distinct();
 		ListIterable<IAntlrElement> offendingOwnerReferences = offendingElements
 			.selectInstancesOf(AntlrProperty.class)
 			.flatCollect(AntlrProperty::getOwnerReferences);
-		ImmutableList<AntlrReference<?>> linkingReferences = references
-			.select(givenElements::contains)
+		ImmutableList<AntlrReference<?>> connectingReferences = references
 			.reject(offendingElements::contains)
 			.reject(offendingOwnerReferences::contains);
+		ImmutableList<AntlrReference<?>> linkingReferences = connectingReferences.select(givenElements::contains);
+		ImmutableSet<IAntlrElement> shownDeclarations = shownElements
+			.flatCollect(IAntlrElement::getSurroundingElements)
+			.select((element) -> element instanceof AntlrNamedElement && !(element instanceof AntlrReference))
+			.reject(
+				(element) ->
+					element instanceof AntlrTopLevelElement &&
+					locatedElement.getSurroundingElements().contains(element) &&
+					connectingReferences.noneSatisfy((reference) -> reference.getReferencedDeclaration() == element)
+			)
+			.toImmutableSet();
 		ImmutableList<AntlrReference<?>> pairedReferences = references.select(
 			(reference) ->
 				shownDeclarations.contains(reference.getReferencedDeclaration()) ||

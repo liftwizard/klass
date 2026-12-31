@@ -126,7 +126,15 @@ public class AntlrObjectStorage
 			"ERR_OBS_HOP",
 			message,
 			this.thisMemberReferencePath.getAssociationEndReferences(),
-			this.thisMemberReferencePath.getAssociationEnds().reject(AntlrAssociationEnd::isNotFound)
+			Lists.immutable
+				.<IAntlrElement>withAll(
+					this.thisMemberReferencePath.getAssociationEnds().reject(AntlrAssociationEnd::isNotFound)
+				)
+				.newWithAll(
+					this.thisMemberReferencePath
+						.getAssociationEnds()
+						.flatCollect(AntlrAssociationEnd::getOwnerReferences)
+				)
 		);
 	}
 
