@@ -1031,6 +1031,46 @@
         />
     </changeSet>
 
+    <changeSet author="Klass" id="initial-foreign-key-12-MIN_LENGTH_PROPERTY_VALIDATION_FK_DATA_TYPE_PROPERTY">
+        <addForeignKeyConstraint
+                constraintName="MIN_LENGTH_PROPERTY_VALIDATION_FK_DATA_TYPE_PROPERTY"
+                baseTableName="MIN_LENGTH_PROPERTY_VALIDATION"
+                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                referencedTableName="DATA_TYPE_PROPERTY"
+                referencedColumnNames="CLASSIFIER_NAME, NAME"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-13-MAX_LENGTH_PROPERTY_VALIDATION_FK_DATA_TYPE_PROPERTY">
+        <addForeignKeyConstraint
+                constraintName="MAX_LENGTH_PROPERTY_VALIDATION_FK_DATA_TYPE_PROPERTY"
+                baseTableName="MAX_LENGTH_PROPERTY_VALIDATION"
+                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                referencedTableName="DATA_TYPE_PROPERTY"
+                referencedColumnNames="CLASSIFIER_NAME, NAME"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-14-MIN_PROPERTY_VALIDATION_FK_PRIMITIVE_PROPERTY">
+        <addForeignKeyConstraint
+                constraintName="MIN_PROPERTY_VALIDATION_FK_PRIMITIVE_PROPERTY"
+                baseTableName="MIN_PROPERTY_VALIDATION"
+                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                referencedTableName="PRIMITIVE_PROPERTY"
+                referencedColumnNames="CLASSIFIER_NAME, NAME"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-15-MAX_PROPERTY_VALIDATION_FK_PRIMITIVE_PROPERTY">
+        <addForeignKeyConstraint
+                constraintName="MAX_PROPERTY_VALIDATION_FK_PRIMITIVE_PROPERTY"
+                baseTableName="MAX_PROPERTY_VALIDATION"
+                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                referencedTableName="PRIMITIVE_PROPERTY"
+                referencedColumnNames="CLASSIFIER_NAME, NAME"
+        />
+    </changeSet>
+
     <changeSet author="Klass" id="initial-foreign-key-16-PROPERTY_MODIFIER_FK_DATA_TYPE_PROPERTY">
         <addForeignKeyConstraint
                 constraintName="PROPERTY_MODIFIER_FK_DATA_TYPE_PROPERTY"
@@ -1187,6 +1227,16 @@
                 baseTableName="REFERENCE_PROPERTY"
                 baseColumnNames="RESULT_TYPE_NAME"
                 referencedTableName="CLASSIFIER"
+                referencedColumnNames="NAME"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-43-ASSOCIATION_END_FK_OWNING_CLASS">
+        <addForeignKeyConstraint
+                constraintName="ASSOCIATION_END_FK_OWNING_CLASS"
+                baseTableName="ASSOCIATION_END"
+                baseColumnNames="OWNING_CLASSIFIER_NAME"
+                referencedTableName="KLASS"
                 referencedColumnNames="NAME"
         />
     </changeSet>

@@ -16,11 +16,9 @@
 
 package cool.klass.generator.liquibase.schema;
 
-import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.MutableOrderedMap;
+import cool.klass.model.meta.domain.api.store.Column;
+import cool.klass.model.meta.domain.api.store.Table;
+import cool.klass.model.meta.domain.api.store.TableIndex;
 
 public final class IndexGenerator
 {
@@ -29,81 +27,36 @@ public final class IndexGenerator
 		throw new AssertionError("Suppress default constructor for noninstantiability");
 	}
 
-	public static String getIndex(Klass klass, int ordinal)
+	public static String getIndex(Table table, int ordinal)
 	{
-		String tableName = TableGenerator.TABLE_NAME_CONVERTER.convert(klass.getName());
-
-		// Association ends that share foreign key columns share one index.
-		return klass
-			.getForeignKeysDistinctBy((keyValuePair) -> keyValuePair.getTwo().keysView().toList())
-			.collect((keyValuePair) ->
-				getForeignKeyIndex(keyValuePair.getOne(), keyValuePair.getTwo(), klass, tableName, ordinal)
-			)
-			.makeString("");
+		return table.getIndexes().collectWith(IndexGenerator::getIndex, ordinal).makeString("");
 	}
 
-	private static String getForeignKeyIndex(
-		AssociationEnd associationEnd,
-		MutableOrderedMap<DataTypeProperty, DataTypeProperty> dataTypeProperties,
-		Klass klass,
-		String tableName,
-		int ordinal
-	)
+	private static String getIndex(TableIndex index, int ordinal)
 	{
-		String constraintName =
-			tableName + "_IDX_" + TableGenerator.COLUMN_NAME_CONVERTER.convert(associationEnd.getName());
-
-		ImmutableList<DataTypeProperty> toProperties = klass.getDataTypeProperties().select(DataTypeProperty::isTo);
-
-		ImmutableList<DataTypeProperty> allKeyProperties = dataTypeProperties
-			.keysView()
-			.asLazy()
-			.concatenate(toProperties)
-			.toImmutableList();
-
-		if (isPrefixList(allKeyProperties, getAllKeyProperties(klass)))
-		{
-			return "";
-		}
-
-		ImmutableList<String> foreignKeyColumns = allKeyProperties
-			.collect(DataTypeProperty::getName)
-			.collect(TableGenerator.COLUMN_NAME_CONVERTER::convert)
-			.collect((columnName) -> "            <column name=\"" + columnName + "\" />\n");
+		String indexName = index.table().getName() + "_IDX_" + index.name();
 
 		// language=XML
 		return (
 			"    <changeSet author=\"Klass\" id=\"initial-indices-" +
 			ordinal +
 			"-" +
-			constraintName +
+			indexName +
 			"\">\n" +
 			"        <createIndex\n" +
 			"                indexName=\"" +
-			constraintName +
+			indexName +
 			"\"\n" +
 			"                tableName=\"" +
-			tableName +
+			index.table().getName() +
 			"\">\n" +
-			foreignKeyColumns.makeString("") +
+			index
+				.columns()
+				.collect(Column::getName)
+				.collect((columnName) -> "            <column name=\"" + columnName + "\" />\n")
+				.makeString("") +
 			"        </createIndex>\n" +
 			"    </changeSet>\n\n"
 		);
-	}
-
-	private static boolean isPrefixList(ImmutableList<DataTypeProperty> list1, ImmutableList<DataTypeProperty> list2)
-	{
-		if (list1.size() > list2.size())
-		{
-			return false;
-		}
-
-		return list1.equals(list2.subList(0, list1.size()));
-	}
-
-	private static ImmutableList<DataTypeProperty> getAllKeyProperties(Klass klass)
-	{
-		ImmutableList<DataTypeProperty> toProperties = klass.getDataTypeProperties().select(DataTypeProperty::isTo);
-		return klass.getKeyProperties().newWithAll(toProperties);
 	}
 }

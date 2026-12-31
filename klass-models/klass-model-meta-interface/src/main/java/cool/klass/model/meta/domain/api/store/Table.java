@@ -21,6 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.mapping.ClassMapping;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public interface Table
@@ -50,8 +51,40 @@ public interface Table
 	@Nonnull
 	ImmutableList<Column> getPrimaryKeyColumns();
 
+	default boolean isTemporal()
+	{
+		return this.getColumns().anySatisfy(Column::isTemporalTo);
+	}
+
 	@Nonnull
 	ImmutableList<ForeignKey> getForeignKeys();
+
+	/**
+	 * The key of a temporal table doesn't identify a row, so it can't be the target of a constraint.
+	 */
+	@Nonnull
+	default ImmutableList<ForeignKey> getConstrainedForeignKeys()
+	{
+		return this.isTemporal() ?
+			Lists.immutable.empty() :
+			this.getForeignKeys().reject((foreignKey) -> foreignKey.getJoin().getTarget().isTemporal());
+	}
+
+	@Nonnull
+	default ImmutableList<TableIndex> getIndexes()
+	{
+		ImmutableList<Column> temporalToColumns = this.getColumns().select(Column::isTemporalTo);
+		return this.getForeignKeys()
+			.distinctBy((foreignKey) -> foreignKey.getJoin().getSourceColumns())
+			.collect((foreignKey) ->
+				new TableIndex(
+					this,
+					foreignKey.getName(),
+					foreignKey.getJoin().getSourceColumns().newWithAll(temporalToColumns)
+				)
+			)
+			.reject(TableIndex::isServedByPrimaryKey);
+	}
 
 	@Nonnull
 	ImmutableList<ForeignKey> getReferencingForeignKeys();
