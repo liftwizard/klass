@@ -849,7 +849,9 @@ public class CompilerWalkState
 			{
 				return;
 			}
-			CompilerWalkState.this.thisReference = CompilerWalkState.this.serviceGroup.getKlass();
+			CompilerWalkState.this.thisReference = CompilerWalkState.this.serviceGroup
+				.getClassReference()
+				.getReferencedDeclaration();
 		}
 
 		@Override

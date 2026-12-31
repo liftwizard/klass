@@ -68,8 +68,7 @@ public class ServicePhase
 			ctx,
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
 			this.compilerState.getOrdinal(ctx),
-			nameContext,
-			klass
+			nameContext
 		);
 		this.serviceGroup.enterClassReference(new AntlrClassReference(ctx.classReference(), this.serviceGroup, klass));
 	}
@@ -124,7 +123,7 @@ public class ServicePhase
 		String projectionName = projectionReferenceContext.identifier().getText();
 		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
 
-		var projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service, projection);
+		var projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service);
 		projectionDispatch.enterProjectionReference(
 			new AntlrProjectionReference(projectionReferenceContext, projectionDispatch, projection)
 		);
