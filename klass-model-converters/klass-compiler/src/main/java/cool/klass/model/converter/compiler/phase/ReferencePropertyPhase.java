@@ -55,6 +55,7 @@ public class ReferencePropertyPhase
 		AntlrClass klass = domainModel.getClassByName(className);
 
 		var classReference = new AntlrClassReference(ctx, this.classReferenceOwner, klass);
+		domainModel.enterReference(classReference);
 
 		this.classReferenceOwner.enterClassReference(classReference);
 	}
