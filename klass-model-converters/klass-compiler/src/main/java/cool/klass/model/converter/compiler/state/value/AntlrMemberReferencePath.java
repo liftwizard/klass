@@ -27,7 +27,6 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
-import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.value.AbstractMemberReferencePath.AbstractMemberReferencePathBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -62,12 +61,6 @@ public abstract class AntlrMemberReferencePath
 	}
 
 	@Nonnull
-	public AntlrDataTypeProperty<?> getDataTypeProperty()
-	{
-		return this.dataTypePropertyReference.getReferencedDeclaration();
-	}
-
-	@Nonnull
 	public AntlrClass getReferencedClass()
 	{
 		return this.associationEndReferences.isEmpty() ?
@@ -79,7 +72,7 @@ public abstract class AntlrMemberReferencePath
 	@Override
 	public String getKindAndName()
 	{
-		return String.format("property '%s'", this.getDataTypeProperty());
+		return String.format("property '%s'", this.dataTypePropertyReference.getReferencedDeclaration());
 	}
 
 	@Nonnull
@@ -93,14 +86,14 @@ public abstract class AntlrMemberReferencePath
 	@Override
 	public ImmutableList<IAntlrElement> getReferencedDeclarations()
 	{
-		return Lists.immutable.with(this.getDataTypeProperty());
+		return Lists.immutable.with(this.dataTypePropertyReference.getReferencedDeclaration());
 	}
 
 	@Nonnull
 	@Override
 	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
 	{
-		return Lists.immutable.with(this.getDataTypeProperty().getDataTypeReference());
+		return Lists.immutable.with(this.dataTypePropertyReference.getReferencedDeclaration().getDataTypeReference());
 	}
 
 	public void enterAssociationEndReference(@Nonnull AntlrAssociationEndReference associationEndReference)

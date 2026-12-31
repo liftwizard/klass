@@ -41,6 +41,7 @@ import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLen
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinLengthPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinPropertyValidation;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -522,7 +523,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		this.getElementBuilder().setObjectStorageDigestPropertyBuilder(
 			objectStorage
 				.map(AntlrObjectStorage::getThisMemberReferencePath)
-				.map(AntlrThisMemberReferencePath::getDataTypeProperty)
+				.map(AntlrThisMemberReferencePath::getDataTypePropertyReference)
+				.map(AntlrDataTypePropertyReference::getReferencedDeclaration)
 				.<DataTypePropertyBuilder<?, ?, ?>>map(AntlrDataTypeProperty::getElementBuilder)
 		);
 		this.getElementBuilder().setObjectStorageAlgorithm(

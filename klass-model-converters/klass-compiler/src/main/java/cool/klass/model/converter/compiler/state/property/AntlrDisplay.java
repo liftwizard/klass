@@ -132,7 +132,9 @@ public class AntlrDisplay
 
 	private void reportPrivateProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AntlrDataTypeProperty<?> property = this.thisMemberReferencePath.getDataTypeProperty();
+		AntlrDataTypeProperty<?> property = this.thisMemberReferencePath
+			.getDataTypePropertyReference()
+			.getReferencedDeclaration();
 		if (!property.isPrivate())
 		{
 			return;
