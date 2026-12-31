@@ -28,6 +28,8 @@ import io.dropwizard.jersey.jsr310.*;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
+import cool.klass.model.meta.domain.api.order.OrderByDirection;
+import cool.klass.serialization.jackson.response.KlassResponseOrderBy;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -86,6 +88,20 @@ public class ShelfResource
                 projection,
                 Multiplicity.ZERO_TO_MANY,
                 UtcInfinityTimestamp.getDefaultInfinityInstant());
+        responseBuilder.setOrderBy(List.of(
+                new KlassResponseOrderBy("this.numberOfBooks", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.numberOfBooksInteger", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.hasBooks", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.hasNoBooks", OrderByDirection.ASCENDING),
+                new KlassResponseOrderBy("this.totalPages", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.totalWeight", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.averagePages", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.fewestPages", OrderByDirection.ASCENDING),
+                new KlassResponseOrderBy("this.highestRating", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.firstTitle", OrderByDirection.ASCENDING),
+                new KlassResponseOrderBy("this.lastAddedOn", OrderByDirection.DESCENDING),
+                new KlassResponseOrderBy("this.firstPublishedOn", OrderByDirection.ASCENDING),
+                new KlassResponseOrderBy("this.id", OrderByDirection.ASCENDING)));
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -132,6 +148,8 @@ public class ShelfResource
                 projection,
                 Multiplicity.ZERO_TO_MANY,
                 UtcInfinityTimestamp.getDefaultInfinityInstant());
+        responseBuilder.setOrderBy(List.of(
+                new KlassResponseOrderBy("this.id", OrderByDirection.ASCENDING)));
         return Response.ok(responseBuilder.build()).build();
     }
 }

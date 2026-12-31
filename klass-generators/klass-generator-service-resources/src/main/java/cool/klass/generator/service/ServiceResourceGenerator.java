@@ -169,6 +169,20 @@ public class ServiceResourceGenerator
 			"import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;\n" :
 			"";
 
+		boolean hasGetManyWithOrderBy = allServices.anySatisfy(
+			(service) ->
+				service.getVerb() == Verb.GET &&
+				service.getServiceMultiplicity() == ServiceMultiplicity.MANY &&
+				service.getOrderBy().isPresent()
+		);
+
+		String orderByImports = hasGetManyWithOrderBy ?
+			"""
+				import cool.klass.model.meta.domain.api.order.OrderByDirection;
+				import cool.klass.serialization.jackson.response.KlassResponseOrderBy;
+				""" :
+			"";
+
 		String objectMapperImports = hasWriteWithProjection ?
 			"""
 				import com.fasterxml.jackson.databind.JsonNode;
@@ -222,6 +236,7 @@ public class ServiceResourceGenerator
 				+ arrayNodeImport
 				+ projectionImports
 				+ infinityImport
+				+ orderByImports
 				+ objectMapperImports
 				+ "\n"
 				+ "import org.eclipse.collections.api.factory.Maps;\n"
@@ -402,7 +417,7 @@ public class ServiceResourceGenerator
 		String returnType = isMany ? "Response" : returnKlassName;
 		String jsonViewSourceCode = isMany ? "" : "    @JsonView(" + projection.getName() + "_JsonView.class)\n";
 		String returnStatement = isMany ?
-			ServiceResourceGenerator.getManyReturnStatement(klass, projection, superClassGetters) :
+			ServiceResourceGenerator.getManyReturnStatement(service, klass, projection, superClassGetters) :
 			this.getReturnStatement(superClassGetters);
 
 		ReladomoProjectionConverter reladomoProjectionConverter = ReladomoProjectionConverter.withTypeNames();
@@ -1083,6 +1098,7 @@ public class ServiceResourceGenerator
 
 	private static String getDeleteResponseSourceCode(@Nonnull Projection projection, boolean isOne)
 	{
+		// TODO: Report the order-by of a DELETE with multiplicity many in its response metadata
 		// @formatter:off
 		return (
 			""
@@ -1393,6 +1409,7 @@ public class ServiceResourceGenerator
 	}
 
 	private static String getManyReturnStatement(
+		@Nonnull Service service,
 		@Nonnull Klass klass,
 		@Nonnull Projection projection,
 		String superClassGetters
@@ -1402,6 +1419,10 @@ public class ServiceResourceGenerator
 		String dataSourceCode = superClassGetters.isEmpty() ?
 			"result" :
 			"result.asEcList().collect((each) -> each" + superClassGetters + ")";
+		String setOrderBySourceCode = service
+			.getOrderBy()
+			.map(ServiceResourceGenerator::getSetOrderBySourceCode)
+			.orElse("");
 
 		// @formatter:off
 		return ""
@@ -1414,8 +1435,44 @@ public class ServiceResourceGenerator
 				+ "                projection,\n"
 				+ "                Multiplicity.ZERO_TO_MANY,\n"
 				+ "                UtcInfinityTimestamp.getDefaultInfinityInstant());\n"
+				+ setOrderBySourceCode
 				+ "        return Response.ok(responseBuilder.build()).build();\n";
 		// @formatter:on
+	}
+
+	private static String getSetOrderBySourceCode(@Nonnull OrderBy orderBy)
+	{
+		String clauses = ServiceResourceGenerator.getStoredOrderByMemberReferencePaths(orderBy)
+			.collect(ServiceResourceGenerator::getResponseOrderBySourceCode)
+			.makeString(",\n");
+		return clauses.isEmpty() ? "" : "        responseBuilder.setOrderBy(List.of(\n" + clauses + "));\n";
+	}
+
+	private static ImmutableList<OrderByMemberReferencePath> getStoredOrderByMemberReferencePaths(
+		@Nonnull OrderBy orderBy
+	)
+	{
+		return orderBy
+			.getOrderByMemberReferencePaths()
+			// TODO: Support ordering by a derived property, and report it in the response metadata
+			.reject((each) -> each.getThisMemberReferencePath().getProperty().isDerived());
+	}
+
+	private static String getResponseOrderBySourceCode(@Nonnull OrderByMemberReferencePath orderByMemberReferencePath)
+	{
+		ThisMemberReferencePath thisMemberReferencePath = orderByMemberReferencePath.getThisMemberReferencePath();
+		String path = thisMemberReferencePath
+			.getAssociationEnds()
+			.collect(AssociationEnd::getName)
+			.newWith(thisMemberReferencePath.getProperty().getName())
+			.makeString("this.", ".", "");
+		OrderByDirection orderByDirection = orderByMemberReferencePath
+			.getOrderByDirectionDeclaration()
+			.getOrderByDirection();
+		return "                new KlassResponseOrderBy(\"%s\", OrderByDirection.%s)".formatted(
+			path,
+			orderByDirection.name()
+		);
 	}
 
 	@Nonnull
@@ -1585,10 +1642,9 @@ public class ServiceResourceGenerator
 
 	private ImmutableList<String> getOrderBySourceCodeClauses(@Nonnull OrderBy orderBy)
 	{
-		return orderBy
-			.getOrderByMemberReferencePaths()
-			.reject((each) -> each.getThisMemberReferencePath().getProperty().isDerived())
-			.collect(this::getOrderBySourceCode);
+		return ServiceResourceGenerator.getStoredOrderByMemberReferencePaths(orderBy).collect(
+			this::getOrderBySourceCode
+		);
 	}
 
 	private ImmutableList<String> getKeyOrderBySourceCodeClauses(@Nonnull Service service, @Nonnull Klass klass)

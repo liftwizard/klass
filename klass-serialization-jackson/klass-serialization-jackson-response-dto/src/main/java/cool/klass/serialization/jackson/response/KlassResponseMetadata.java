@@ -18,6 +18,7 @@ package cool.klass.serialization.jackson.response;
 
 import java.security.Principal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -36,7 +37,7 @@ public class KlassResponseMetadata
 	private final Optional<String> criteria;
 
 	@Nonnull
-	private final Optional<String> orderBy;
+	private final Optional<List<KlassResponseOrderBy>> orderBy;
 
 	@Nonnull
 	private final Multiplicity multiplicity;
@@ -58,7 +59,7 @@ public class KlassResponseMetadata
 
 	public KlassResponseMetadata(
 		@Nonnull Optional<String> criteria,
-		@Nonnull Optional<String> orderBy,
+		@Nonnull Optional<List<KlassResponseOrderBy>> orderBy,
 		@Nonnull Multiplicity multiplicity,
 		@Nonnull Klass klass,
 		@Nonnull Projection projection,
@@ -86,7 +87,7 @@ public class KlassResponseMetadata
 
 	@JsonProperty
 	@Nonnull
-	public Optional<String> getOrderBy()
+	public Optional<List<KlassResponseOrderBy>> getOrderBy()
 	{
 		return this.orderBy;
 	}
@@ -154,7 +155,7 @@ public class KlassResponseMetadata
 	public void withMDC(MultiMDCCloseable mdc)
 	{
 		mdc.put("klass.response.criteria", this.criteria.orElse(null));
-		mdc.put("klass.response.orderBy", this.orderBy.orElse(null));
+		mdc.put("klass.response.orderBy", this.orderBy.map(Object::toString).orElse(null));
 		mdc.put("klass.response.multiplicity", this.multiplicity.getPrettyName());
 		mdc.put("klass.response.projection.name", String.valueOf(this.projection));
 		mdc.put("klass.response.projection.classifier", this.projection.getClassifier().getFullyQualifiedName());
