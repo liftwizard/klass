@@ -107,6 +107,7 @@ public class ProjectionPhase
 			dataTypePropertyState
 		);
 		projectionPrimitiveMemberState.enterHeader(new AntlrProjectionHeader(header, projectionPrimitiveMemberState));
+		this.compilerState.getDomainModel().enterReference(projectionPrimitiveMemberState);
 
 		projectionParent.enterAntlrProjectionMember(projectionPrimitiveMemberState);
 	}
@@ -140,6 +141,7 @@ public class ProjectionPhase
 		projectionReferenceProperty.enterBlock(
 			new AntlrProjectionBlock(ctx.projectionBlock(), projectionReferenceProperty)
 		);
+		this.compilerState.getDomainModel().enterReference(projectionReferenceProperty);
 
 		projectionParent.enterAntlrProjectionMember(projectionReferenceProperty);
 
@@ -183,9 +185,13 @@ public class ProjectionPhase
 			classifier,
 			referenceProperty
 		);
-		projectionProjectionReference.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference, projection)
+		var projectionReference = new AntlrProjectionReference(
+			projectionReferenceContext,
+			projectionProjectionReference,
+			projection
 		);
+		this.compilerState.getDomainModel().enterReference(projectionReference);
+		projectionProjectionReference.enterProjectionReference(projectionReference);
 
 		projectionParent.enterAntlrProjectionMember(projectionProjectionReference);
 	}

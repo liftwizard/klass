@@ -21,6 +21,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -31,14 +32,14 @@ public class AntlrProjectionReference
 	implements AntlrReference<AntlrProjection>
 {
 	@Nonnull
-	private final IAntlrElement owner;
+	private final AntlrProjectionReferenceOwner owner;
 
 	@Nonnull
 	private final AntlrProjection projection;
 
 	public AntlrProjectionReference(
 		@Nonnull ProjectionReferenceContext elementContext,
-		@Nonnull IAntlrElement owner,
+		@Nonnull AntlrProjectionReferenceOwner owner,
 		@Nonnull AntlrProjection projection
 	)
 	{
@@ -59,5 +60,11 @@ public class AntlrProjectionReference
 	public AntlrProjection getReferencedDeclaration()
 	{
 		return this.projection;
+	}
+
+	@Override
+	public void reportForwardReference(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.owner.reportForwardReference(compilerAnnotationHolder, this);
 	}
 }

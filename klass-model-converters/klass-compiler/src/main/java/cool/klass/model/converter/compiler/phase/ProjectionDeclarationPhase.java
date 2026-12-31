@@ -53,9 +53,14 @@ public class ProjectionDeclarationPhase
 			classifier,
 			this.compilerState.getCompilerWalk().getPackageName()
 		);
-		this.projection.enterClassifierReference(
-			new AntlrClassifierReference(ctx.classifierReference(), this.projection, classifier)
+		var classifierReference = new AntlrClassifierReference(
+			ctx.classifierReference(),
+			this.projection,
+			classifier,
+			"ERR_PRJ_NFD"
 		);
+		this.compilerState.getDomainModel().enterReference(classifierReference);
+		this.projection.enterClassifierReference(classifierReference);
 	}
 
 	@Override

@@ -275,7 +275,6 @@ public class AntlrProjectionReferenceProperty
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
 		this.reportPrivateProperty(compilerAnnotationHolder, this.referenceProperty);
-		this.reportForwardReference(compilerAnnotationHolder);
 
 		for (AntlrProjectionChild child : this.children)
 		{
@@ -291,29 +290,6 @@ public class AntlrProjectionReferenceProperty
 			compilerAnnotationHolder,
 			this.getElementContext().classifierReference(),
 			parentResolvedProperty == this.referenceProperty
-		);
-	}
-
-	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (!this.isForwardReference(this.referenceProperty))
-		{
-			return;
-		}
-
-		String message = String.format(
-			"Projection '%s' has a forward reference to property '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-			this.getEnclosingProjection(),
-			this.referenceProperty,
-			this.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get(),
-			this.referenceProperty.getElementContext().getStart().getLine()
-		);
-		compilerAnnotationHolder.add(
-			"ERR_FWD_REF",
-			message,
-			Lists.immutable.with(this),
-			this.getPropertyPathElements(this.referenceProperty)
 		);
 	}
 

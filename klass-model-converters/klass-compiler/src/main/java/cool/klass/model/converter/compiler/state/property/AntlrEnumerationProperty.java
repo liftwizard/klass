@@ -28,10 +28,8 @@ import cool.klass.model.meta.domain.EnumerationImpl;
 import cool.klass.model.meta.domain.property.EnumerationPropertyImpl.EnumerationPropertyBuilder;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
-import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -151,50 +149,6 @@ public class AntlrEnumerationProperty
 	}
 
 	// <editor-fold desc="Report Compiler Errors">
-	@Override
-	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		super.reportErrors(compilerAnnotationHolder);
-
-		this.reportTypeNotFound(compilerAnnotationHolder);
-		this.reportForwardReference(compilerAnnotationHolder);
-	}
-
-	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (!this.getType().isNotFound())
-		{
-			return;
-		}
-
-		EnumerationReferenceContext offendingToken = this.getElementContext().enumerationReference();
-		String message = String.format("Cannot find enumeration '%s'.", offendingToken.getText());
-		compilerAnnotationHolder.add("ERR_ENM_PRP", message, this, offendingToken);
-	}
-
-	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (!this.isForwardReference(this.getType()))
-		{
-			return;
-		}
-
-		String message = String.format(
-			"Enumeration property '%s' has a forward reference to enumeration '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-			this,
-			this.getType().getName(),
-			this.getDataTypeReference().getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get(),
-			this.getType().getElementContext().getStart().getLine()
-		);
-		compilerAnnotationHolder.add(
-			"ERR_FWD_REF",
-			message,
-			Lists.immutable.with(this.getDataTypeReference()),
-			this.getQualifiedNameElements().newWith(this.getType())
-		);
-	}
-
 	@Override
 	protected void reportInvalidIdProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{

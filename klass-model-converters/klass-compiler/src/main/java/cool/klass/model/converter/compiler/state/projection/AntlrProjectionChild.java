@@ -71,6 +71,23 @@ public interface AntlrProjectionChild
 			.distinct();
 	}
 
+	@Override
+	default void reportForwardReference(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		AntlrProperty property = this.getReferencedDeclaration();
+		String description = String.format(
+			"Projection '%s' has a forward reference to property '%s'",
+			this.getEnclosingProjection(),
+			property
+		);
+		this.reportForwardReference(
+			compilerAnnotationHolder,
+			"ERR_FWD_REF",
+			description,
+			this.getPropertyPathElements(property)
+		);
+	}
+
 	default boolean isClassifierQualifierNotFound()
 	{
 		AntlrClassifier declaringClassifier = this.getDeclaringClassifier();

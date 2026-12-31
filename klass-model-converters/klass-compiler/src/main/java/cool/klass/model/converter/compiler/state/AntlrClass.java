@@ -489,7 +489,6 @@ public class AntlrClass
 			compilerAnnotationHolder
 		);
 		this.reportMissingKeyProperty(compilerAnnotationHolder);
-		this.reportSuperClassNotFound(compilerAnnotationHolder);
 		this.reportExtendsConcrete(compilerAnnotationHolder);
 		this.reportMultipleOppositesWithModifier(compilerAnnotationHolder, "version", AnnotationSeverity.ERROR);
 		this.reportMultipleOppositesWithModifier(compilerAnnotationHolder, "owned", AnnotationSeverity.WARNING);
@@ -573,19 +572,6 @@ public class AntlrClass
 		}
 	}
 
-	private void reportSuperClassNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (this.getSuperClass().map(AntlrClass::isNotFound).orElse(false))
-		{
-			ClassReferenceContext offendingToken = this.getElementContext()
-				.classHeader()
-				.extendsDeclaration()
-				.classReference();
-			String message = String.format("Cannot find class '%s'.", offendingToken.getText());
-			compilerAnnotationHolder.add("ERR_EXT_CLS", message, this, offendingToken);
-		}
-	}
-
 	private void reportExtendsConcrete(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (this.inheritsFromCycle || this.getSuperClass().map(AntlrClass::isError).orElse(true))
@@ -654,32 +640,22 @@ public class AntlrClass
 	}
 
 	@Override
-	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
+	public void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrClassReference classReference
+	)
 	{
-		super.reportForwardReference(compilerAnnotationHolder);
-		if (this.getSuperClass().isEmpty())
+		if (this.inheritsFromCycle)
 		{
 			return;
 		}
 
-		AntlrClass klass = this.getSuperClass().get();
-		if (this.isForwardReference(klass))
-		{
-			String message = String.format(
-				"Class '%s' has a forward reference to super class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-				this,
-				klass,
-				this.superClassReference.getElementContext().getStart().getLine(),
-				this.getCompilationUnit().get(),
-				klass.getElementContext().getStart().getLine()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_FWD_REF",
-				message,
-				Lists.immutable.with(this.superClassReference),
-				Lists.immutable.with(klass)
-			);
-		}
+		String description = String.format(
+			"Class '%s' has a forward reference to super class '%s'",
+			this,
+			classReference
+		);
+		classReference.reportForwardReference(compilerAnnotationHolder, "ERR_FWD_REF", description);
 	}
 
 	// </editor-fold>

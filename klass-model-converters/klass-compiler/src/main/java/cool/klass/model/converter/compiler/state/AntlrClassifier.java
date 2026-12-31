@@ -499,13 +499,11 @@ public abstract class AntlrClassifier
 			);
 		}
 		this.reportIdAndKeyProperties(compilerAnnotationHolder);
-		this.reportInterfaceNotFound(compilerAnnotationHolder);
 		this.reportCircularInheritance(compilerAnnotationHolder);
 		if (!this.inheritsFromCycle)
 		{
 			this.reportRedundantInterface(compilerAnnotationHolder);
 			this.reportAmbiguousInheritedProperties(compilerAnnotationHolder, mixedMemberNames);
-			this.reportForwardReference(compilerAnnotationHolder);
 		}
 		this.reportPropertyDeclarationOrder(compilerAnnotationHolder);
 		this.reportRedundantTemporalModifiers(compilerAnnotationHolder);
@@ -810,21 +808,6 @@ public abstract class AntlrClassifier
 		);
 	}
 
-	private void reportInterfaceNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
-		{
-			if (interfaceReference.getReferencedDeclaration().isNotFound())
-			{
-				String message = String.format(
-					"Cannot find interface '%s'.",
-					interfaceReference.getElementContext().getText()
-				);
-				compilerAnnotationHolder.add("ERR_IMP_INT", message, interfaceReference);
-			}
-		}
-	}
-
 	public void reportMemberNotFound(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull String annotationCode,
@@ -1108,30 +1091,24 @@ public abstract class AntlrClassifier
 		this.declaredDataTypeProperties.each((each) -> each.reportAuditErrors(compilerAnnotationHolder));
 	}
 
-	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
+	@Override
+	public void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrInterfaceReference interfaceReference
+	)
 	{
-		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
+		if (this.inheritsFromCycle)
 		{
-			AntlrInterface iface = interfaceReference.getReferencedDeclaration();
-			if (this.isForwardReference(iface))
-			{
-				String message = String.format(
-					"%s '%s' has a forward reference to implemented interface '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-					this.getClassifierKind(),
-					this,
-					iface,
-					interfaceReference.getElementContext().getStart().getLine(),
-					this.getCompilationUnit().get(),
-					iface.getElementContext().getStart().getLine()
-				);
-				compilerAnnotationHolder.add(
-					"ERR_FWD_REF",
-					message,
-					Lists.immutable.with(interfaceReference),
-					Lists.immutable.with(iface)
-				);
-			}
+			return;
 		}
+
+		String description = String.format(
+			"%s '%s' has a forward reference to implemented interface '%s'",
+			this.getClassifierKind(),
+			this,
+			interfaceReference
+		);
+		interfaceReference.reportForwardReference(compilerAnnotationHolder, "ERR_FWD_REF", description);
 	}
 
 	// </editor-fold>

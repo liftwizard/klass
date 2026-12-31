@@ -18,8 +18,17 @@ package cool.klass.model.converter.compiler.state;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+
 public interface AntlrClassifierReferenceOwner
 	extends IAntlrElement
 {
 	void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference);
+
+	default void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrClassifierReference classifierReference
+	)
+	{
+	}
 }

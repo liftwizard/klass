@@ -360,17 +360,6 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		}
 	}
 
-	public void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
-	{
-		if (!this.getType().isNotFound())
-		{
-			return;
-		}
-
-		String message = String.format("Cannot find class '%s'.", this.getTypeName());
-		compilerAnnotationHolder.add("ERR_REF_TYP", message, this.getTypeReference());
-	}
-
 	public void reportToOneOrderBy(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		if (!this.isToOne())

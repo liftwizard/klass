@@ -191,16 +191,16 @@ public abstract class AntlrElement
 		return this.compilationUnit;
 	}
 
-	public boolean isInSameCompilationUnit(AntlrElement other)
+	public boolean isInSameCompilationUnit(IAntlrElement other)
 	{
 		return (
 			this.compilationUnit.isPresent() &&
-			other.compilationUnit.isPresent() &&
-			this.compilationUnit.equals(other.compilationUnit)
+			other.getCompilationUnit().isPresent() &&
+			this.compilationUnit.equals(other.getCompilationUnit())
 		);
 	}
 
-	public boolean isForwardReference(AntlrElement other)
+	public boolean isForwardReference(IAntlrElement other)
 	{
 		return (
 			this.isInSameCompilationUnit(other) &&

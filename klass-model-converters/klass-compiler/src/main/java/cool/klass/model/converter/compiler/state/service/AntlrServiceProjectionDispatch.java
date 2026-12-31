@@ -29,14 +29,15 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceOwner;
 import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.ServiceProjectionDispatchBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ArgumentListContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
-import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrServiceProjectionDispatch
 	extends AntlrElement
+	implements AntlrProjectionReferenceOwner
 {
 	@Nonnull
 	private final AntlrService service;
@@ -130,32 +131,30 @@ public class AntlrServiceProjectionDispatch
 			compilerAnnotationHolder.add("ERR_SRV_PRJ", error, this, this.getElementContext().projectionReference());
 		}
 
-		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportArguments(compilerAnnotationHolder);
 	}
 
-	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
+	@Override
+	public void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrProjectionReference projectionReference
+	)
 	{
-		AntlrProjection projection = this.projectionReference.getReferencedDeclaration();
-		if (!this.isForwardReference(projection))
+		AntlrServiceGroup serviceGroup = this.service.getUrl().getServiceGroup();
+		if (
+			projectionReference.getReferencedDeclaration().getClassifier().isError() ||
+			serviceGroup.getClassReference().getReferencedDeclaration().isError()
+		)
 		{
 			return;
 		}
 
-		String message = String.format(
-			"Service group '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-			this.service.getUrl().getServiceGroup(),
-			projection,
-			this.projectionReference.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get(),
-			projection.getElementContext().getStart().getLine()
+		String description = String.format(
+			"Service group '%s' has a forward reference to projection '%s'",
+			serviceGroup,
+			projectionReference
 		);
-		compilerAnnotationHolder.add(
-			"ERR_FWD_REF",
-			message,
-			Lists.immutable.with(this.projectionReference),
-			Lists.immutable.with(projection)
-		);
+		projectionReference.reportForwardReference(compilerAnnotationHolder, "ERR_FWD_REF", description);
 	}
 
 	public boolean hasArguments()
