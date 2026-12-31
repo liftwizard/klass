@@ -115,6 +115,20 @@ public interface DataStore
 		Object persistentTargetInstance
 	);
 
+	void link(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentTargetInstance
+	);
+
+	void unlink(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentTargetInstance
+	);
+
 	void deleteOrTerminate(@Nonnull Object persistentInstance, @Nonnull Klass klass);
 
 	void purgeAll(@Nonnull Klass klass);

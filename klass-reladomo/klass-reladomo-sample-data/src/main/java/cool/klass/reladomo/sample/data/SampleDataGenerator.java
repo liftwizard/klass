@@ -17,13 +17,16 @@
 package cool.klass.reladomo.sample.data;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
 import cool.klass.data.store.DataStore;
+import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class SampleDataGenerator
@@ -62,6 +65,7 @@ public class SampleDataGenerator
 		{
 			transaction.setSystemTime(this.systemTime.toEpochMilli());
 			this.domainModel.getClasses().each(this::generate);
+			this.domainModel.getAssociations().select(Association::isManyToMany).each(this::generateLinks);
 			return null;
 		});
 	}
@@ -79,5 +83,24 @@ public class SampleDataGenerator
 		}
 		this.requiredDataGenerator.generateIfRequired(klass);
 		this.optionalDataGenerator.generateIfRequired(klass);
+	}
+
+	private void generateLinks(@Nonnull Association association)
+	{
+		if (this.skippedPackages.contains(association.getPackageName()))
+		{
+			return;
+		}
+
+		AssociationEnd owningEnd = association.getAssociationEnds().detect(AssociationEnd::ownsLinks);
+		Klass owningClass = owningEnd.getOwningClassifier();
+		List<Object> targets = this.dataStore.findAll(owningEnd.getType());
+		for (Object source : this.dataStore.findAll(owningClass))
+		{
+			for (Object target : targets)
+			{
+				this.dataStore.link(source, owningClass, owningEnd, target);
+			}
+		}
 	}
 }
