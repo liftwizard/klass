@@ -221,7 +221,9 @@ public class AntlrProjectionProjectionReference
 					message,
 					this,
 					Lists.immutable.with(this.projectionReference, dataTypeProperty.getDataTypeReference()),
-					Lists.immutable.<IAntlrElement>with(this).newWithAll(dataTypeProperty.getQualifiedNameElements()),
+					Lists.immutable
+						.<IAntlrElement>with(this)
+						.newWithAll(this.getPropertyPathElements(dataTypeProperty)),
 					AnnotationSeverity.ERROR
 				);
 			}
@@ -276,13 +278,19 @@ public class AntlrProjectionProjectionReference
 		compilerAnnotationHolder.add(
 			"ERR_PRR_KLS",
 			message,
-			Lists.immutable.<IAntlrElement>with(
-				this,
-				this.projectionReference,
+			this,
+			Lists.immutable.with(
 				this.referenceProperty.getTypeReference(),
 				this.projectionReference.getReferencedDeclaration().getClassifierReference()
 			),
-			Lists.immutable.with(this.referenceProperty, this.projectionReference.getReferencedDeclaration())
+			this.getPropertyPathElements(this.referenceProperty).newWithAll(
+				Lists.immutable.with(
+					this,
+					this.projectionReference,
+					this.projectionReference.getReferencedDeclaration()
+				)
+			),
+			AnnotationSeverity.ERROR
 		);
 	}
 

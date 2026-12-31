@@ -684,6 +684,15 @@ public abstract class AntlrClassifier
 			.toImmutableList();
 	}
 
+	public ImmutableList<IAntlrElement> getInheritancePathTo(@Nonnull AntlrClassifier superClassifier)
+	{
+		return this.getSuperClassifierReferencesTo(superClassifier).flatCollect((reference) ->
+			reference.getReferencedDeclaration() == superClassifier ?
+				Lists.immutable.<IAntlrElement>with(reference) :
+				Lists.immutable.<IAntlrElement>with(reference, reference.getReferencedDeclaration())
+		);
+	}
+
 	private void reportDuplicatePropertyNames(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull ImmutableList<String> mixedMemberNames
