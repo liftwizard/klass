@@ -73,7 +73,7 @@ public abstract class AbstractStorageTestCase
 
 	private static String print(Table table)
 	{
-		return "table %s%s%s\n{\n%s}\n\n".formatted(
+		return "table %s%s%s%n{%n%s}%n%n".formatted(
 			table.getName(),
 			table.isSystemTemporal() ? " systemTemporal" : "",
 			table.isExternal() ? " external" : "",
@@ -83,7 +83,7 @@ public abstract class AbstractStorageTestCase
 
 	private static String print(Column column)
 	{
-		return "    %s: %s%s%s%s;%s\n".formatted(
+		return "    %s: %s%s%s%s;%s%n".formatted(
 			column.getName(),
 			column.getType(),
 			column.isOptional() ? "?" : "",
@@ -95,7 +95,7 @@ public abstract class AbstractStorageTestCase
 
 	private static String print(ClassMapping classMapping)
 	{
-		return "map class %s to %s\n{\n%s%s}\n\n".formatted(
+		return "map class %s to %s%n{%n%s%s}%n%n".formatted(
 			classMapping.getKlass().getName(),
 			classMapping.getTable().getName(),
 			classMapping.getSuperClassJoin().map(AbstractStorageTestCase::print).orElse(""),
@@ -114,7 +114,7 @@ public abstract class AbstractStorageTestCase
 
 	private static String print(Association association)
 	{
-		return "map association %s\n{\n%s}\n\n".formatted(
+		return "map association %s%n{%n%s}%n%n".formatted(
 			association.getName(),
 			association.getMapping().getJoins().collect(AbstractStorageTestCase::print).makeString("")
 		);
@@ -122,7 +122,7 @@ public abstract class AbstractStorageTestCase
 
 	private static String print(Join join)
 	{
-		return "    join %s;\n".formatted(
+		return "    join %s;%n".formatted(
 			join
 				.getColumnPairs()
 				.collect((pair) ->
