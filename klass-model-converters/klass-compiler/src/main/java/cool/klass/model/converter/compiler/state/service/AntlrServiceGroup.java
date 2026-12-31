@@ -53,13 +53,11 @@ public class AntlrServiceGroup
 		new ServiceGroupDeclarationContext(AMBIGUOUS_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
-		AntlrClass.AMBIGUOUS
+		AMBIGUOUS_IDENTIFIER_CONTEXT
 	);
 
-	@Nonnull
-	private final AntlrClass klass;
-
+	// TODO: Should this be a classifier reference rather than a class reference?
+	// TODO: If so, there should also be an error for PUT/POST on an interface
 	private AntlrClassReference classReference;
 
 	private final MutableList<AntlrUrl> urls = Lists.mutable.empty();
@@ -73,20 +71,16 @@ public class AntlrServiceGroup
 		@Nonnull ServiceGroupDeclarationContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
-		@Nonnull AntlrClass klass
+		@Nonnull IdentifierContext nameContext
 	)
 	{
 		super(elementContext, compilationUnitState, ordinal, nameContext);
-		this.klass = Objects.requireNonNull(klass);
 	}
 
-	// TODO: Should this be a Classifier rather than a Class?
-	// TODO: If so, there should also be an error for PUT/POST on an interface
 	@Nonnull
-	public AntlrClass getKlass()
+	public AntlrClassReference getClassReference()
 	{
-		return this.klass;
+		return this.classReference;
 	}
 
 	@Override
@@ -140,7 +134,7 @@ public class AntlrServiceGroup
 			url.reportErrors(compilerAnnotationHolder);
 		}
 
-		if (this.klass.isNotFound())
+		if (this.classReference.getReferencedDeclaration().isNotFound())
 		{
 			this.reportTypeNotFound(compilerAnnotationHolder);
 		}
@@ -148,7 +142,7 @@ public class AntlrServiceGroup
 
 	private void reportTypeNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.klass.isNotFound())
+		if (!this.classReference.getReferencedDeclaration().isNotFound())
 		{
 			return;
 		}
@@ -172,7 +166,7 @@ public class AntlrServiceGroup
 				String message = String.format(
 					"Duplicate URL: '%s' in service group for class '%s'.",
 					duplicates.getFirst().getElementContext().url().getText(),
-					this.klass
+					this.classReference.getReferencedDeclaration()
 				);
 				compilerAnnotationHolder.add(
 					"ERR_DUP_URL",
@@ -200,7 +194,8 @@ public class AntlrServiceGroup
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference(this.klass))
+		AntlrClass klass = this.classReference.getReferencedDeclaration();
+		if (!this.isForwardReference(klass))
 		{
 			return;
 		}
@@ -208,16 +203,16 @@ public class AntlrServiceGroup
 		String message = String.format(
 			"Service group '%s' has a forward reference to class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this,
-			this.klass,
+			klass,
 			this.classReference.getElementContext().getStart().getLine(),
 			this.getCompilationUnit().get(),
-			this.klass.getElementContext().getStart().getLine()
+			klass.getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add(
 			"ERR_FWD_REF",
 			message,
 			Lists.immutable.with(this.classReference),
-			Lists.immutable.with(this.klass)
+			Lists.immutable.with(klass)
 		);
 	}
 
@@ -237,7 +232,7 @@ public class AntlrServiceGroup
 			this.ordinal,
 			this.getNameContext(),
 			this.getPackageName(),
-			this.klass.getElementBuilder()
+			this.classReference.getReferencedDeclaration().getElementBuilder()
 		);
 
 		ImmutableList<UrlBuilder> urlBuilders = this.urls.collect(AntlrUrl::build).toImmutable();

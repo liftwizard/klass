@@ -331,8 +331,9 @@ public class AntlrDomainModel
 	{
 		this.topLevelElements.add(serviceGroup);
 		this.serviceGroups.add(serviceGroup);
-		this.serviceGroupsByClass.compute(serviceGroup.getKlass(), (name, builder) ->
-			builder == null ? serviceGroup : AntlrServiceGroup.AMBIGUOUS
+		this.serviceGroupsByClass.compute(
+			serviceGroup.getClassReference().getReferencedDeclaration(),
+			(name, builder) -> builder == null ? serviceGroup : AntlrServiceGroup.AMBIGUOUS
 		);
 
 		AntlrServiceGroup duplicateServiceGroup = this.serviceGroupsByContext.put(
@@ -474,7 +475,7 @@ public class AntlrDomainModel
 		}
 
 		this.serviceGroups
-			.groupBy(AntlrServiceGroup::getKlass)
+			.groupBy((serviceGroup) -> serviceGroup.getClassReference().getReferencedDeclaration())
 			.rejectKeysValues((klass, serviceGroup) -> klass.isError())
 			.forEachKeyMultiValues((klass, serviceGroupsOfClass) ->
 			{
@@ -590,7 +591,7 @@ public class AntlrDomainModel
 				{
 					if (service.getVerb().getVerb() == Verb.DELETE)
 					{
-						result.add(serviceGroup.getKlass());
+						result.add(serviceGroup.getClassReference().getReferencedDeclaration());
 					}
 				}
 			}

@@ -41,22 +41,17 @@ public class AntlrServiceProjectionDispatch
 	@Nonnull
 	private final AntlrService service;
 
-	@Nonnull
-	private final AntlrProjection projection;
-
 	private AntlrProjectionReference projectionReference;
 
 	private ServiceProjectionDispatchBuilder elementBuilder;
 
 	public AntlrServiceProjectionDispatch(
 		@Nonnull ServiceProjectionDispatchContext elementContext,
-		@Nonnull AntlrService service,
-		@Nonnull AntlrProjection projection
+		@Nonnull AntlrService service
 	)
 	{
 		super(elementContext);
 		this.service = Objects.requireNonNull(service);
-		this.projection = Objects.requireNonNull(projection);
 	}
 
 	@Nonnull
@@ -78,12 +73,6 @@ public class AntlrServiceProjectionDispatch
 		return this.getEntireContext();
 	}
 
-	@Nonnull
-	public AntlrProjection getProjection()
-	{
-		return this.projection;
-	}
-
 	public void enterProjectionReference(@Nonnull AntlrProjectionReference projectionReference)
 	{
 		if (this.projectionReference != null)
@@ -96,7 +85,8 @@ public class AntlrServiceProjectionDispatch
 	// <editor-fold desc="Report Compiler Errors">
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.projection.isNotFound())
+		AntlrProjection projection = this.projectionReference.getReferencedDeclaration();
+		if (projection.isNotFound())
 		{
 			ProjectionReferenceContext reference = this.getElementContext().projectionReference();
 
@@ -108,7 +98,7 @@ public class AntlrServiceProjectionDispatch
 			);
 		}
 
-		AntlrClassifier projectionClassifier = this.projection.getClassifier();
+		AntlrClassifier projectionClassifier = projection.getClassifier();
 		if (projectionClassifier == AntlrClass.NOT_FOUND || projectionClassifier == AntlrClass.AMBIGUOUS)
 		{
 			throw new AssertionError();
@@ -119,7 +109,11 @@ public class AntlrServiceProjectionDispatch
 			return;
 		}
 
-		AntlrClass serviceGroupKlass = this.service.getUrl().getServiceGroup().getKlass();
+		AntlrClass serviceGroupKlass = this.service
+			.getUrl()
+			.getServiceGroup()
+			.getClassReference()
+			.getReferencedDeclaration();
 		if (serviceGroupKlass.isError())
 		{
 			return;
@@ -130,7 +124,7 @@ public class AntlrServiceProjectionDispatch
 			String error = String.format(
 				"Expected projection referencing '%s' but projection '%s' references '%s'.",
 				serviceGroupKlass,
-				this.projection,
+				projection,
 				projectionClassifier
 			);
 			compilerAnnotationHolder.add("ERR_SRV_PRJ", error, this, this.getElementContext().projectionReference());
@@ -142,7 +136,8 @@ public class AntlrServiceProjectionDispatch
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference(this.projection))
+		AntlrProjection projection = this.projectionReference.getReferencedDeclaration();
+		if (!this.isForwardReference(projection))
 		{
 			return;
 		}
@@ -150,16 +145,16 @@ public class AntlrServiceProjectionDispatch
 		String message = String.format(
 			"Service group '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this.service.getUrl().getServiceGroup(),
-			this.projection,
+			projection,
 			this.projectionReference.getElementContext().getStart().getLine(),
 			this.getCompilationUnit().get(),
-			this.projection.getElementContext().getStart().getLine()
+			projection.getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add(
 			"ERR_FWD_REF",
 			message,
 			Lists.immutable.with(this.projectionReference),
-			Lists.immutable.with(this.projection)
+			Lists.immutable.with(projection)
 		);
 	}
 
@@ -176,7 +171,7 @@ public class AntlrServiceProjectionDispatch
 		{
 			String message = String.format(
 				"Service passes arguments to projection '%s'. Projections with parameters are not supported yet.",
-				this.projection
+				this.projectionReference.getReferencedDeclaration()
 			);
 			compilerAnnotationHolder.add("ERR_SRV_ARG", message, this, this.getElementContext().argumentList());
 		}
@@ -202,7 +197,7 @@ public class AntlrServiceProjectionDispatch
 			(ServiceProjectionDispatchContext) this.elementContext,
 			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
-			this.projection.getElementBuilder()
+			this.projectionReference.getReferencedDeclaration().getElementBuilder()
 		);
 		return this.elementBuilder;
 	}
