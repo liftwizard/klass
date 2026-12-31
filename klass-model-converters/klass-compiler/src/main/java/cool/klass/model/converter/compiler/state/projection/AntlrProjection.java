@@ -35,6 +35,7 @@ import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrProjection
@@ -231,7 +232,12 @@ public class AntlrProjection
 				this.getCompilationUnit().get(),
 				this.classifier.getElementContext().getStart().getLine()
 			);
-			compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().classifierReference());
+			compilerAnnotationHolder.add(
+				"ERR_FWD_REF",
+				message,
+				Lists.immutable.with(this.classifierReference),
+				Lists.immutable.with(this.classifier)
+			);
 		}
 	}
 

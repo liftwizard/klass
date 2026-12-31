@@ -31,6 +31,7 @@ import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -186,7 +187,12 @@ public class AntlrEnumerationProperty
 			this.getCompilationUnit().get(),
 			this.getType().getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().enumerationReference());
+		compilerAnnotationHolder.add(
+			"ERR_FWD_REF",
+			message,
+			Lists.immutable.with(this.getDataTypeReference()),
+			this.getQualifiedNameElements().newWith(this.getType())
+		);
 	}
 
 	@Override
