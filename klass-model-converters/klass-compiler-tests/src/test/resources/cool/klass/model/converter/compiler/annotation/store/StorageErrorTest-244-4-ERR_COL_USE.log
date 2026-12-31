@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_COL_USE[m ════════════════════════════════════════
+[31mError: Column 'MISMATCHED_COLUMNS.UNFILLED' is required but stores no property or association.[m
+
+At (StorageErrorTest.klass:244:5)
+
+[39m  1║ [35mpackage [39mexample
+[39m239║ [35mtable [39mMISMATCHED_COLUMNS
+[39m240║ [36m{
+[39m244║     [39mUNFILLED[36m: [35mString[36m;
+[39m   ║ [31m    ^^^^^^^^
+[39m248║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:244:5[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m244[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

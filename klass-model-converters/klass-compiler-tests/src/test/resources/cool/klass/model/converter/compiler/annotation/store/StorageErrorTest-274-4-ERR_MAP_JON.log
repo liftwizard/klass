@@ -1,0 +1,30 @@
+════════════════════════════════════════ [35mERR_MAP_JON[m ════════════════════════════════════════
+[31mError: Relationship in association 'JoinedOnSeveralTables' joins on properties stored in several tables: 'KeyedSuperClass.code', 'HeldNote.code2'.[m
+
+At (StorageErrorTest.klass:274:5)
+
+[39m  1║ [35mpackage [39mexample
+[39m270║ [35mclass [39mKeyedSuperClass
+[39m   ║ [31m      [38;5;8m---------------[31m
+[39m271║     [35mabstract
+[39m272║ [36m{
+[39m274║     [39mcode[36m: [35mLong[36m?[36m;
+[39m   ║ [31m    ^^^^
+[39m275║ [36m}
+[39m371║ [35mclass [39mHeldNote
+[39m   ║ [31m      [38;5;8m--------[31m
+[39m372║     [35mextends [39mKeyedSuperClass
+[39m373║ [36m{
+[39m374║     [39mcode2[36m: [35mLong[36m?[36m;
+[39m   ║ [31m    ^^^^^
+[39m375║ [36m}
+[39m389║ [35massociation [39mJoinedOnSeveralTables
+[39m   ║ [31m            [38;5;8m---------------------[31m
+[39m390║ [36m{
+[39m396║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:274:5[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m274[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

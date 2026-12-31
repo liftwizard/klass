@@ -1,0 +1,24 @@
+════════════════════════════════════════ [35mERR_MAP_KEY[m ════════════════════════════════════════
+[31mError: Property 'Child.key' is a key but column 'CHILD.NO_SUCH_COLUMN' is not part of the key of its table: 'KEY'.[m
+
+At (StorageErrorTest.klass:11:5)
+
+[39m 1║ [35mpackage [39mexample
+[39m 9║ [35mclass [39mChild
+[39m  ║ [31m      [38;5;8m-----[31m
+[39m10║ [36m{
+[39m11║     [39mkey[36m: [35mString [32mkey[36m;
+[39m  ║ [31m    ^^^
+[39m13║ [36m}
+[39m56║ [35mtable [39mCHILD
+[39m  ║ [31m      [38;5;8m-----[31m
+[39m57║ [36m{
+[39m58║     [39mKEY[36m: [35mString [32mkey[36m;
+[39m  ║ [31m    ^^^
+[39m61║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:11:5[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m11[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

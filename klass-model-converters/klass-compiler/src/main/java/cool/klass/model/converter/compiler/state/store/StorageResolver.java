@@ -75,6 +75,8 @@ public class StorageResolver
 	private final MutableMap<String, AntlrAssociationMap> associationMapsByName = Maps.mutable.empty();
 	private final MutableOrderedMap<AntlrAssociation, ImmutableList<StoredJoin>> joinsByAssociation =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
+	private final MutableSet<StoredColumn> filledColumns = Sets.mutable.empty();
+	private final MutableSet<StoredTable> tablesWithMissingColumns = Sets.mutable.empty();
 	private final MutableSet<AntlrAssociation> associationsInProgress = Sets.mutable.empty();
 	private final MutableSet<AntlrClass> classesWithResolvedKeys = Sets.mutable.empty();
 	private final MutableSet<AntlrClass> classesWithKeysInProgress = Sets.mutable.empty();
@@ -116,6 +118,8 @@ public class StorageResolver
 			.each((storedClass) -> storedClass.klass().setKeyColumns(this.getOrderedKeyColumns(storedClass.table())));
 
 		this.reportUnusedTables();
+		this.reportUnfilledColumns();
+		this.joinsByAssociation.forEachKeyValue(this::reportSingleChild);
 	}
 
 	// <editor-fold desc="Queries">
@@ -158,6 +162,7 @@ public class StorageResolver
 			)
 		);
 		declarations.each((declaration) -> declaration.reportNameErrors(this.compilerAnnotationHolder));
+		declarations.each((declaration) -> declaration.reportModifierErrors(this.compilerAnnotationHolder));
 		declarations.distinctBy(AntlrNamedElement::getName).each(this::declareTable);
 	}
 
@@ -179,6 +184,7 @@ public class StorageResolver
 		{
 			column.reportNameErrors(this.compilerAnnotationHolder);
 			column.reportTypeNotFound(this.compilerAnnotationHolder);
+			column.reportModifierErrors(this.compilerAnnotationHolder);
 		});
 		columns
 			.distinctBy(AntlrNamedElement::getName)
@@ -293,6 +299,16 @@ public class StorageResolver
 		if (klass.isSystemTemporal())
 		{
 			table.setSystemTemporal(true);
+		}
+		else if (table.isSystemTemporal())
+		{
+			AntlrTable declaration = table.getDeclaration().orElseThrow();
+			this.compilerAnnotationHolder.add(
+				"ERR_TBL_TMP",
+				"Table '%s' is systemTemporal but class '%s' is not.".formatted(table, klass),
+				declaration.getModifiers("systemTemporal"),
+				Lists.immutable.<IAntlrElement>with(declaration, klass)
+			);
 		}
 
 		var storedClass = new StoredClass(
@@ -471,10 +487,15 @@ public class StorageResolver
 			return;
 		}
 		column.setMapped();
+		if (hasDeclaredKey)
+		{
+			this.reportPropertyKeyMismatch(property, column);
+		}
 		if (declaredColumn.isPresent())
 		{
 			column.setTemporalTo(property.isTo());
 			this.reportPropertyTypeMismatch(storedClass, property, column, propertyMap);
+			this.reportPropertyOptionalMismatch(property, column);
 			if (property.isKey() && !hasDeclaredKey)
 			{
 				column.setKey(true);
@@ -515,6 +536,51 @@ public class StorageResolver
 						)
 						.orElseGet(Lists.immutable::empty)
 				)
+		);
+	}
+
+	private void reportPropertyOptionalMismatch(AntlrDataTypeProperty<?> property, StoredColumn column)
+	{
+		if (property.isOptional() || !column.isOptional())
+		{
+			return;
+		}
+		this.compilerAnnotationHolder.add(
+			"ERR_MAP_OPT",
+			"Property '%s' is required but '%s' is optional.".formatted(property, column),
+			Lists.immutable
+				.<IAntlrElement>with(property.getDataTypeReference())
+				.newWithAll(this.getOptionalElements(column)),
+			Lists.immutable
+				.<IAntlrElement>with(property, property.getOwningClassifier())
+				.newWithAll(StorageResolver.getDeclarationElements(column))
+		);
+	}
+
+	private void reportPropertyKeyMismatch(AntlrDataTypeProperty<?> property, StoredColumn column)
+	{
+		if (!property.isKey() || column.isKey())
+		{
+			return;
+		}
+		ImmutableList<AntlrColumn> keyColumns = column
+			.getTable()
+			.getDeclaration()
+			.orElseThrow()
+			.getColumns()
+			.select(AntlrColumn::isKey)
+			.toImmutable();
+		this.compilerAnnotationHolder.add(
+			"ERR_MAP_KEY",
+			"Property '%s' is a key but column '%s' is not part of the key of its table: %s.".formatted(
+				property,
+				column,
+				keyColumns.collect((keyColumn) -> "'%s'".formatted(keyColumn.getName())).makeString()
+			),
+			Lists.immutable.<IAntlrElement>with(property).newWithAll(keyColumns),
+			Lists.immutable
+				.<IAntlrElement>with(property.getOwningClassifier())
+				.newWithAll(StorageResolver.getDeclarationElements(column))
 		);
 	}
 
@@ -667,8 +733,36 @@ public class StorageResolver
 				);
 				return;
 			}
+			this.reportSuperClassJoinKey(storedClass, superClass, declaredJoin, join);
 			storedClass.superClassJoins().add(join);
 		});
+	}
+
+	private void reportSuperClassJoinKey(
+		StoredClass storedClass,
+		StoredClass superClass,
+		AntlrJoin declaredJoin,
+		StoredJoin join
+	)
+	{
+		if (StorageResolver.isKey(superClass.table(), join.columnPairs().collect(Pair::getTwo)))
+		{
+			return;
+		}
+		ImmutableList<StoredColumn> keyColumns = this.getOrderedKeyColumns(superClass.table());
+		this.compilerAnnotationHolder.add(
+			"ERR_MAP_KEY",
+			"The join of class '%s' must match the key of superclass '%s': %s.".formatted(
+				storedClass.klass(),
+				superClass.klass(),
+				keyColumns.collect((column) -> "'%s'".formatted(column)).makeString()
+			),
+			declaredJoin.getColumnEqualities().collect((equality) -> equality.target().getColumnReference()),
+			Lists.immutable
+				.<IAntlrElement>with(declaredJoin.getSurroundingElement().orElseThrow(), superClass.klass())
+				.newWithAll(keyColumns.flatCollect(this::getNameElements))
+				.distinct()
+		);
 	}
 
 	private void inferSuperClassJoin(StoredClass storedClass, StoredClass superClass)
@@ -1476,6 +1570,7 @@ public class StorageResolver
 		{
 			this.reportMissingColumn(table, reference.getTableReference(), reference.getColumnReference());
 		}
+		column.ifPresent(this.filledColumns::add);
 		return column;
 	}
 
@@ -1497,6 +1592,7 @@ public class StorageResolver
 		AntlrColumnReference reference
 	)
 	{
+		this.tablesWithMissingColumns.add(table);
 		this.compilerAnnotationHolder.add(
 			"ERR_MAP_COL",
 			"Cannot find column '%s.%s'.".formatted(table, reference.getName()),
@@ -1618,6 +1714,73 @@ public class StorageResolver
 			Lists.immutable.with(property),
 			Lists.immutable.with(association, property.getOwningClassifier())
 		);
+	}
+
+	private void reportSingleChild(AntlrAssociation association, ImmutableList<StoredJoin> joins)
+	{
+		if (joins.size() != 1)
+		{
+			return;
+		}
+		StoredJoin join = joins.getOnly();
+		AntlrAssociationEnd childrenEnd = join.isReferenceHeldBySource() ?
+			association.getSourceEnd() :
+			association.getTargetEnd();
+		StoredTable holder = join.isReferenceHeldBySource() ? join.source() : join.target();
+		if (
+			!childrenEnd.isToMany() ||
+			!StorageResolver.isKey(holder, join.getReferenceColumns()) ||
+			join.getReferenceColumns().anySatisfy(StoredColumn::isMapped)
+		)
+		{
+			return;
+		}
+		AntlrAssociationEnd referenceEnd = childrenEnd.getOpposite();
+		this.compilerAnnotationHolder.add(
+			"ERR_KEY_MNY",
+			"Association end '%s' is to-many, but the whole key of '%s' is the reference '%s'.".formatted(
+				childrenEnd,
+				childrenEnd.getType().getName(),
+				referenceEnd.getName()
+			),
+			Lists.immutable.with(childrenEnd.getMultiplicity()),
+			Lists.immutable
+				.<IAntlrElement>withAll(childrenEnd.getQualifiedNameElements())
+				.newWith(childrenEnd.getType())
+				.newWith(referenceEnd)
+				.newWithAll(join.getReferenceColumns().flatCollect(StorageResolver::getDeclarationElements))
+				.distinct()
+		);
+	}
+
+	private void reportUnfilledColumns()
+	{
+		this.joinsByAssociation
+			.valuesView()
+			.each((joins) -> this.filledColumns.addAllIterable(joins.flatCollect(StoredJoin::getReferenceColumns)));
+		this.storedClasses
+			.valuesView()
+			.each((storedClass) ->
+				this.filledColumns.addAllIterable(
+					storedClass.superClassJoins().flatCollect(StoredJoin::getReferenceColumns)
+				)
+			);
+		this.tablesByName
+			.valuesView()
+			.select(StoredTable::isUsed)
+			.reject(StoredTable::isExternal)
+			.reject(this.tablesWithMissingColumns::contains)
+			.flatCollect(StoredTable::getColumns)
+			.select(StoredColumn::isDeclared)
+			.reject((column) -> column.isOptional() || column.isMapped() || this.filledColumns.contains(column))
+			.reject((column) -> column.getTable().isSystemTemporal() && SYSTEM_COLUMN_NAMES.contains(column.getName()))
+			.each((column) ->
+				this.compilerAnnotationHolder.add(
+					"ERR_COL_USE",
+					"Column '%s' is required but stores no property or association.".formatted(column),
+					column.getDeclaration().orElseThrow()
+				)
+			);
 	}
 
 	private void reportUnusedTables()

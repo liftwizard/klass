@@ -1,0 +1,30 @@
+════════════════════════════════════════ [35mERR_MAP_KEY[m ════════════════════════════════════════
+[31mError: Property 'MismatchedColumns.second' is a key but column 'MISMATCHED_COLUMNS.SECOND' is not part of the key of its table: 'FIRST', 'OPTIONAL_KEY', 'REPEATED_KEY'.[m
+
+At (StorageErrorTest.klass:235:5)
+
+[39m  1║ [35mpackage [39mexample
+[39m232║ [35mclass [39mMismatchedColumns
+[39m   ║ [31m      [38;5;8m-----------------[31m
+[39m233║ [36m{
+[39m235║     [39msecond[36m: [35mString [32mkey[36m;
+[39m   ║ [31m    ^^^^^^
+[39m237║ [36m}
+[39m239║ [35mtable [39mMISMATCHED_COLUMNS
+[39m   ║ [31m      [38;5;8m------------------[31m
+[39m240║ [36m{
+[39m241║     [39mFIRST[36m: [35mString [32mkey[36m;
+[39m   ║ [31m    ^^^^^
+[39m242║     [39mSECOND[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m------[31m
+[39m245║     [39mOPTIONAL_KEY[36m: [35mLong[36m? [32mkey[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^
+[39m246║     [39mREPEATED_KEY[36m: [35mLong [32mkey [32mkey[36m;
+[39m   ║ [31m    ^^^^^^^^^^^^
+[39m248║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:235:5[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m235[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_MAP_JON[m ════════════════════════════════════════
+[31mError: The mapping of association 'SwappedLinks' must lead from table 'JOIN_SOURCE' to table 'SWAPPED_LINK', but this join leads from 'SWAPPED_LINK' to 'JOIN_TARGET'.[m
+
+At (StorageErrorTest.klass:347:10)
+
+[39m  1║ [35mpackage [39mexample
+[39m345║ [35mmap [35massociation [39mSwappedLinks
+[39m   ║ [31m                [38;5;8m------------[31m
+[39m346║ [36m{
+[39m347║     [35mjoin [39mSWAPPED_LINK[36m.[39mTARGET_ID [35m== [39mJOIN_TARGET[36m.[39mID[36m;
+[39m   ║ [31m         ^^^^^^^^^^^^              ^^^^^^^^^^^
+[39m349║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:347:10[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m347[m
+[36mCharacter: [m10
+═════════════════════════════════════════════════════════════════════════════════════════════
