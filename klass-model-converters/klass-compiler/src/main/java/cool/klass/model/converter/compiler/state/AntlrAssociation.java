@@ -31,7 +31,6 @@ import cool.klass.model.converter.compiler.state.criteria.CriteriaEquivalenceKey
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
-import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
@@ -207,8 +206,10 @@ public class AntlrAssociation
 
 		this.associationBuilder.setAssociationEndBuilders(associationEndBuilders);
 
-		AbstractCriteriaBuilder<?> criteriaBuilder = this.relationship.getCriteria().build();
-		this.associationBuilder.setCriteriaBuilder(criteriaBuilder);
+		if (this.relationship != null)
+		{
+			this.associationBuilder.setCriteriaBuilder(this.relationship.getCriteria().build());
+		}
 
 		return this.associationBuilder;
 	}
@@ -478,7 +479,7 @@ public class AntlrAssociation
 	 * When both ends have the same to-one multiplicity, the owned end holds the foreign key to its owner.
 	 * Many-to-many, symmetrical, doubly-owned, and invalid multiplicities infer nothing.
 	 */
-	private Optional<AntlrAssociationEnd> getInferredForeignKeyEnd()
+	public Optional<AntlrAssociationEnd> getInferredForeignKeyEnd()
 	{
 		var sourceEnd = this.getSourceEnd();
 		var targetEnd = this.getTargetEnd();

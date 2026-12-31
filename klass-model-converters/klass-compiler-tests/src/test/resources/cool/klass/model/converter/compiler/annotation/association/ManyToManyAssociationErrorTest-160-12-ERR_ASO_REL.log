@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'EventVenue' has no relationship[m
+[31mError: Association 'MixedTemporality' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:160:13)
 
 [39m  1║ [35mpackage [39mdummy
-[39m160║ [35massociation [39mEventVenue
-[39m   ║ [31m            ^^^^^^^^^^
+[39m160║ [35massociation [39mMixedTemporality
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^
 [39m161║ [36m{
 [39m164║ [36m}
 [m

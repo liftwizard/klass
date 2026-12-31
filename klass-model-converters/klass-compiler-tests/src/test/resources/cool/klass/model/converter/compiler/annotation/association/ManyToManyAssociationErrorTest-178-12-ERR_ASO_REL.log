@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'ShiftWorker' has no relationship[m
+[31mError: Association 'ValidTemporalEnds' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:178:13)
 
 [39m  1║ [35mpackage [39mdummy
-[39m178║ [35massociation [39mShiftWorker
-[39m   ║ [31m            ^^^^^^^^^^^
+[39m178║ [35massociation [39mValidTemporalEnds
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^
 [39m179║ [36m{
 [39m182║ [36m}
 [m

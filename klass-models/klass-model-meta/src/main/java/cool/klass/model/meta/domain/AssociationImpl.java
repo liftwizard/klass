@@ -24,11 +24,11 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.criteria.Criteria;
+import cool.klass.model.meta.domain.api.mapping.AssociationMapping;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.source.AssociationWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
-import cool.klass.model.meta.domain.criteria.AbstractCriteria;
 import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
@@ -42,7 +42,11 @@ public final class AssociationImpl
 	private ImmutableList<AssociationEnd> associationEnds;
 	private AssociationEnd sourceAssociationEnd;
 	private AssociationEnd targetAssociationEnd;
-	private AbstractCriteria criteria;
+
+	@Nonnull
+	private Optional<Criteria> criteria = Optional.empty();
+
+	private AssociationMapping mapping;
 
 	private AssociationImpl(
 		@Nonnull AssociationDeclarationContext elementContext,
@@ -67,7 +71,7 @@ public final class AssociationImpl
 	@Nonnull
 	public Optional<Criteria> getCriteria()
 	{
-		return Optional.of(this.criteria);
+		return this.criteria;
 	}
 
 	@Override
@@ -87,7 +91,7 @@ public final class AssociationImpl
 		this.targetAssociationEnd = associationEnds.get(1);
 	}
 
-	private void setCriteria(@Nonnull AbstractCriteria criteria)
+	private void setCriteria(@Nonnull Optional<Criteria> criteria)
 	{
 		this.criteria = Objects.requireNonNull(criteria);
 	}
@@ -104,12 +108,28 @@ public final class AssociationImpl
 		return this.targetAssociationEnd;
 	}
 
+	public void setMapping(@Nonnull AssociationMapping mapping)
+	{
+		if (this.mapping != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.mapping = Objects.requireNonNull(mapping);
+	}
+
+	@Nonnull
+	@Override
+	public AssociationMapping getMapping()
+	{
+		return Objects.requireNonNull(this.mapping);
+	}
+
 	public static final class AssociationBuilder
 		extends PackageableElementBuilder<AssociationImpl>
 		implements TopLevelElementBuilderWithSourceCode
 	{
 		@Nonnull
-		private AbstractCriteriaBuilder<?> criteriaBuilder;
+		private Optional<AbstractCriteriaBuilder<?>> criteriaBuilder = Optional.empty();
 
 		private ImmutableList<AssociationEndBuilder> associationEndBuilders;
 
@@ -132,7 +152,7 @@ public final class AssociationImpl
 
 		public void setCriteriaBuilder(@Nonnull AbstractCriteriaBuilder<?> criteriaBuilder)
 		{
-			this.criteriaBuilder = Objects.requireNonNull(criteriaBuilder);
+			this.criteriaBuilder = Optional.of(criteriaBuilder);
 		}
 
 		@Nonnull
@@ -157,8 +177,7 @@ public final class AssociationImpl
 			);
 			this.element.setAssociationEnds(associationEnds);
 
-			AbstractCriteria criteria = this.criteriaBuilder.build();
-			this.element.setCriteria(criteria);
+			this.element.setCriteria(this.criteriaBuilder.map(AbstractCriteriaBuilder::build));
 		}
 
 		public void build2()

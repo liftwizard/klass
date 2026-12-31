@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'PersonClub' has no relationship[m
+[31mError: Association 'SameSingularEndNames' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:227:13)
 
 [39m  1║ [35mpackage [39mdummy
-[39m227║ [35massociation [39mPersonClub
-[39m   ║ [31m            ^^^^^^^^^^
+[39m227║ [35massociation [39mSameSingularEndNames
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^
 [39m228║ [36m{
 [39m231║ [36m}
 [m

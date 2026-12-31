@@ -18,7 +18,10 @@ package cool.klass.model.meta.domain.api;
 
 import java.util.Optional;
 
+import javax.annotation.Nonnull;
+
 import cool.klass.model.meta.domain.api.criteria.Criteria;
+import cool.klass.model.meta.domain.api.mapping.AssociationMapping;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -38,4 +41,17 @@ public interface Association
 	AssociationEnd getSourceAssociationEnd();
 
 	AssociationEnd getTargetAssociationEnd();
+
+	@Nonnull
+	AssociationMapping getMapping();
+
+	default boolean isManyToMany()
+	{
+		return this.getAssociationEnds().allSatisfy((associationEnd) -> associationEnd.getMultiplicity().isToMany());
+	}
+
+	default boolean filtersRows()
+	{
+		return this.getCriteria().filter(Criteria::filtersRows).isPresent();
+	}
 }

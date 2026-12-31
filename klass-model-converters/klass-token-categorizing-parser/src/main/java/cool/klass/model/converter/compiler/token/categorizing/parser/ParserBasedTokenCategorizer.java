@@ -30,11 +30,18 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
+import cool.klass.model.meta.grammar.KlassParser.AssociationMapDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.AssociationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassHeaderContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassMapDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassOrUserContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnMaxLengthContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaNativeContext;
@@ -52,6 +59,7 @@ import cool.klass.model.meta.grammar.KlassParser.ImplementsDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceHeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.InvalidParameterDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.JoinDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.NativeLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.NullLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
@@ -80,6 +88,9 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceMultiplicityContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceMultiplicityDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
+import cool.klass.model.meta.grammar.KlassParser.TableDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.TableModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.TableReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlConstantContext;
 import cool.klass.model.meta.grammar.KlassParser.VerbContext;
@@ -175,6 +186,80 @@ public class ParserBasedTokenCategorizer
 	{
 		this.put(ctx.KEYWORD_ASSOCIATION().getSymbol(), TokenCategory.KEYWORD_ASSOCIATION);
 		this.put(ctx.identifier().getStart(), TokenCategory.ASSOCIATION_NAME);
+	}
+
+	@Override
+	public void enterTableDeclaration(TableDeclarationContext ctx)
+	{
+		this.put(ctx.KEYWORD_TABLE().getSymbol(), TokenCategory.KEYWORD);
+		this.put(ctx.identifier().getStart(), TokenCategory.TOP_LEVEL_ELEMENT_NAME);
+	}
+
+	@Override
+	public void enterTableModifier(TableModifierContext ctx)
+	{
+		this.put(ctx.getStart(), TokenCategory.CLASSIFIER_MODIFIER);
+	}
+
+	@Override
+	public void enterColumnDeclaration(ColumnDeclarationContext ctx)
+	{
+		this.put(ctx.identifier().getStart(), TokenCategory.PROPERTY_NAME);
+		if (ctx.primitiveType() != null)
+		{
+			this.put(ctx.primitiveType().getStart(), TokenCategory.PRIMITIVE_TYPE);
+		}
+	}
+
+	@Override
+	public void enterColumnMaxLength(ColumnMaxLengthContext ctx)
+	{
+		this.put(ctx.getStart(), TokenCategory.VALIDATION_MODIFIER);
+	}
+
+	@Override
+	public void enterColumnModifier(ColumnModifierContext ctx)
+	{
+		this.put(ctx.getStart(), TokenCategory.DATA_TYPE_PROPERTY_MODIFIER);
+	}
+
+	@Override
+	public void enterClassMapDeclaration(ClassMapDeclarationContext ctx)
+	{
+		this.put(ctx.KEYWORD_MAP().getSymbol(), TokenCategory.KEYWORD);
+		this.put(ctx.KEYWORD_CLASS().getSymbol(), TokenCategory.KEYWORD_CLASS);
+		this.put(ctx.MODIFIER_PROPERTY_TO().getSymbol(), TokenCategory.KEYWORD);
+	}
+
+	@Override
+	public void enterAssociationMapDeclaration(AssociationMapDeclarationContext ctx)
+	{
+		this.put(ctx.KEYWORD_MAP().getSymbol(), TokenCategory.KEYWORD);
+		this.put(ctx.KEYWORD_ASSOCIATION().getSymbol(), TokenCategory.KEYWORD_ASSOCIATION);
+	}
+
+	@Override
+	public void enterJoinDeclaration(JoinDeclarationContext ctx)
+	{
+		this.put(ctx.KEYWORD_JOIN().getSymbol(), TokenCategory.KEYWORD);
+	}
+
+	@Override
+	public void enterAssociationReference(AssociationReferenceContext ctx)
+	{
+		this.put(ctx.identifier().getStart(), TokenCategory.ASSOCIATION_NAME);
+	}
+
+	@Override
+	public void enterTableReference(TableReferenceContext ctx)
+	{
+		this.put(ctx.identifier().getStart(), TokenCategory.TOP_LEVEL_ELEMENT_NAME);
+	}
+
+	@Override
+	public void enterColumnReference(ColumnReferenceContext ctx)
+	{
+		this.put(ctx.identifier().getStart(), TokenCategory.PROPERTY_REFERENCE);
 	}
 
 	@Override
