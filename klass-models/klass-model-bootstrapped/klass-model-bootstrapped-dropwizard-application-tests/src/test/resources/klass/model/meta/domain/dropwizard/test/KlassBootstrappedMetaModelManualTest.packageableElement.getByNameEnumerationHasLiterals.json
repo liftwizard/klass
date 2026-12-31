@@ -5,12 +5,12 @@
 	"associationEnds": [
 		{
 			"name": "enumeration",
+			"direction": "source",
 			"multiplicity": "1..1",
 			"resultType":
 			{
 				"name": "Enumeration"
 			},
-			"direction": "source",
 			"associationEndModifiers": [
 				{
 					"keyword": "final"
@@ -21,12 +21,12 @@
 		},
 		{
 			"name": "enumerationLiterals",
+			"direction": "target",
 			"multiplicity": "1..*",
 			"resultType":
 			{
 				"name": "EnumerationLiteral"
 			},
-			"direction": "target",
 			"associationEndModifiers": [
 				{
 					"keyword": "owned"

@@ -4,12 +4,12 @@
 	"associationEnds": [
 		{
 			"name": "target",
+			"direction": "source",
 			"multiplicity": "0..1",
 			"resultType":
 			{
 				"name": "DisplayTarget"
 			},
-			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": [],
 			"display":
@@ -25,12 +25,12 @@
 		},
 		{
 			"name": "sources",
+			"direction": "target",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "DisplaySource"
 			},
-			"direction": "target",
 			"associationEndModifiers": [],
 			"orderBys": [],
 			"display": null

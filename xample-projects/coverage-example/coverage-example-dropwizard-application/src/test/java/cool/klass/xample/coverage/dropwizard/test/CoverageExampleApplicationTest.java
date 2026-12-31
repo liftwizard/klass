@@ -248,7 +248,7 @@ class CoverageExampleApplicationTest
 		this.assertUrlReturns(
 			"inheritedPropertiesSecondSubclass.getSubclassProperties",
 			"inheritedPropertiesSecondSubclass/subclassProperties",
-			2
+			1
 		);
 	}
 

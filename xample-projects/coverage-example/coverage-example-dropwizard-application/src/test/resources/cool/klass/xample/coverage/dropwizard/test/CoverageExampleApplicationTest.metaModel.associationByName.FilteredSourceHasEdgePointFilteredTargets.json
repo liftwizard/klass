@@ -4,24 +4,24 @@
 	"associationEnds": [
 		{
 			"name": "source",
+			"direction": "source",
 			"multiplicity": "1..1",
 			"resultType":
 			{
 				"name": "FilteredSource"
 			},
-			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": [],
 			"display": null
 		},
 		{
 			"name": "edgePointFilteredTargets",
+			"direction": "target",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "EdgePointFilteredTarget"
 			},
-			"direction": "target",
 			"associationEndModifiers": [],
 			"orderBys": [],
 			"display": null

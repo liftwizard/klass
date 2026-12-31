@@ -4,24 +4,24 @@
 	"associationEnds": [
 		{
 			"name": "classOwningClassWithDerivedProperty",
+			"direction": "source",
 			"multiplicity": "1..1",
 			"resultType":
 			{
 				"name": "ClassOwningClassWithDerivedProperty"
 			},
-			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": [],
 			"display": null
 		},
 		{
 			"name": "classWithDerivedProperties",
+			"direction": "target",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "ClassWithDerivedProperty"
 			},
-			"direction": "target",
 			"associationEndModifiers": [
 				{
 					"keyword": "owned"
