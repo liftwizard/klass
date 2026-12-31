@@ -17,7 +17,6 @@ At (ProjectionOnAmbiguousReferencePropertyTest.klass:138:13)
 [39m 81║ [36m}
 [39m137║ [35mclass [39mSubClassInheritingUnrelatedItems
 [39m138║     [35mextends [39mSuperClassInheritingItems
-[39m   ║ [31m            [38;5;8m-------------------------
 [39m139║     [35mimplements [39mSecondInterfaceWithItems
 [39m   ║ [31m               [38;5;8m------------------------
 [39m140║ [36m{

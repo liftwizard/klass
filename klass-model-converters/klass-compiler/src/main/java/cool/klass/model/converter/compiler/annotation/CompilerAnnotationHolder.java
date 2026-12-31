@@ -208,6 +208,7 @@ public class CompilerAnnotationHolder
 			.newWithAll(relatedElements);
 		ImmutableList<IAntlrElement> underlinedElements = Lists.immutable
 			.<IAntlrElement>withAll(relatedElements)
+			.reject((element) -> element instanceof AntlrNamedElement || element instanceof AntlrReference)
 			.newWithAll(CompilerAnnotationHolder.getPairedElements(locatedElement, givenElements))
 			.distinct()
 			.reject(offendingElements::contains);
@@ -303,18 +304,11 @@ public class CompilerAnnotationHolder
 		ImmutableList<AntlrRelationship> relationships = surroundingElements
 			.selectInstancesOf(AntlrRelationship.class)
 			.reject((relationship) -> relationship.getCompilationUnit().orElseThrow().isGrafted());
-		ImmutableList<ParserRuleContext> underlinedContexts = offendingContexts.newWithAll(relatedContexts);
 		return new Snippet(
 			snippetSource,
 			locatedContext,
 			offendingContexts,
-			relatedContexts.newWithAll(
-				relationships
-					.select((relationship) -> underlinedContexts.anySatisfy(relationship::isThisReferencedIn))
-					.collect((relationship) ->
-						relationship.getAssociation().getSourceEnd().getElementContext().classReference()
-					)
-			),
+			relatedContexts,
 			surroundingElements
 				.newWithAll(
 					relationships.flatCollect((relationship) -> relationship.getAssociation().getAssociationEnds())

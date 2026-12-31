@@ -32,7 +32,6 @@ At (InvalidOverridesErrorTest.klass:284:5)
 [39m290║ [35massociation [39mSubClassWithFourKindsHasTarget
 [39m291║ [36m{
 [39m292║     [39msubClassesWithFourKinds[36m: [39mSubClassWithFourKinds[36m[[34m0[36m..[34m*[36m][36m;
-[39m   ║ [31m                             [38;5;8m---------------------
 [39m293║     [39mfourKinds[36m: [39mTarget[36m[[34m1[36m..[34m1[36m][36m;
 [39m   ║ [31m    ^^^^^^^^^
 [39m296║ [36m}

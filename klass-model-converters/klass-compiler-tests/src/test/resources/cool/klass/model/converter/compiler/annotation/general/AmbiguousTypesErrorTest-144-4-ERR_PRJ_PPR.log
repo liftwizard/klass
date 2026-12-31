@@ -8,7 +8,6 @@ At (AmbiguousTypesErrorTest.klass:144:5)
 [39m   ║ [31m      [38;5;8m---------
 [39m 20║ [36m{
 [39m 29║     [39mgoodParameterizedProperty1[36m([36m)[36m: [39mAmbiguousClass[36m[[34m1[36m..[34m1[36m]
-[39m   ║ [31m    [38;5;8m--------------------------
 [39m 30║     [36m{
 [39m 31║         [32mthis[36m.[39mirrelevant [35m== [39mIrrelevantClass[36m.[39mirrelevantDataTypeProperty
 [39m 32║     [36m}

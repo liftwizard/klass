@@ -7,7 +7,7 @@ At (AssociationEndDisplayErrorTest.klass:44:61)
 [39m42║ [35massociation [39mMissingDisplayParentHasChildren
 [39m43║ [36m{
 [39m44║     [39mmissingDisplayParent        [36m: [39mParent[36m[[34m1[36m..[34m1[36m] [32mdisplay[36m([32mthis[36m.[39mmissing[36m)[36m;
-[39m  ║ [31m                                  [38;5;8m------[31m                    ^^^^^^^
+[39m  ║ [31m                                                            ^^^^^^^
 [39m48║ [36m}
 [m
 [36mLocation:  [mAssociationEndDisplayErrorTest.klass:44:61[m
