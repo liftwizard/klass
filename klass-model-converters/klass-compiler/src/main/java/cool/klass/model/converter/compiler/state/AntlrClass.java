@@ -42,7 +42,6 @@ import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferencePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -576,12 +575,11 @@ public class AntlrClass
 	{
 		if (this.getSuperClass().map(AntlrClass::isNotFound).orElse(false))
 		{
-			ClassReferenceContext offendingToken = this.getElementContext()
-				.classHeader()
-				.extendsDeclaration()
-				.classReference();
-			String message = String.format("Cannot find class '%s'.", offendingToken.getText());
-			compilerAnnotationHolder.add("ERR_EXT_CLS", message, this, offendingToken);
+			this.superClassReference.ifPresent((reference) ->
+			{
+				String message = String.format("Cannot find class '%s'.", reference);
+				compilerAnnotationHolder.add("ERR_EXT_CLS", message, reference);
+			});
 		}
 	}
 
@@ -594,12 +592,11 @@ public class AntlrClass
 
 		if (!this.getSuperClass().get().isAbstract)
 		{
-			ClassReferenceContext offendingToken = this.getElementContext()
-				.classHeader()
-				.extendsDeclaration()
-				.classReference();
-			String message = String.format("Superclass must be abstract '%s'.", offendingToken.getText());
-			compilerAnnotationHolder.add("ERR_EXT_CCT", message, this, offendingToken);
+			this.superClassReference.ifPresent((reference) ->
+			{
+				String message = String.format("Superclass must be abstract '%s'.", reference);
+				compilerAnnotationHolder.add("ERR_EXT_CCT", message, reference);
+			});
 		}
 	}
 
@@ -615,15 +612,11 @@ public class AntlrClass
 			return;
 		}
 
-		ClassReferenceContext offendingToken = this.getElementContext()
-			.classHeader()
-			.extendsDeclaration()
-			.classReference();
-		String message = String.format(
-			"Must be transient to inherit from transient superclass '%s'.",
-			offendingToken.getText()
-		);
-		compilerAnnotationHolder.add("ERR_EXT_TNS", message, this, offendingToken);
+		this.superClassReference.ifPresent((reference) ->
+		{
+			String message = String.format("Must be transient to inherit from transient superclass '%s'.", reference);
+			compilerAnnotationHolder.add("ERR_EXT_TNS", message, reference);
+		});
 	}
 
 	private void reportTransientIdProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -643,12 +636,11 @@ public class AntlrClass
 	{
 		if (this.inheritsFromItself)
 		{
-			ClassReferenceContext offendingToken = this.getElementContext()
-				.classHeader()
-				.extendsDeclaration()
-				.classReference();
-			String message = String.format("Circular inheritance '%s'.", offendingToken.getText());
-			compilerAnnotationHolder.add("ERR_EXT_SLF", message, this, offendingToken);
+			this.superClassReference.ifPresent((reference) ->
+			{
+				String message = String.format("Circular inheritance '%s'.", reference);
+				compilerAnnotationHolder.add("ERR_EXT_SLF", message, reference);
+			});
 		}
 	}
 

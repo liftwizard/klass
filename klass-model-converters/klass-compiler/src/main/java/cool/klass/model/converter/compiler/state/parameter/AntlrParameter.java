@@ -34,8 +34,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.meta.domain.api.DataType.DataTypeGetter;
 import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
-import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -152,10 +150,8 @@ public class AntlrParameter
 			return;
 		}
 
-		var elementContext = (EnumerationParameterDeclarationContext) this.getElementContext();
-		EnumerationReferenceContext offendingToken = elementContext.enumerationReference();
-		String message = String.format("Cannot find enumeration '%s'.", offendingToken.getText());
-		compilerAnnotationHolder.add("ERR_ENM_PAR", message, this, offendingToken);
+		String message = String.format("Cannot find enumeration '%s'.", this.dataTypeReference);
+		compilerAnnotationHolder.add("ERR_ENM_PAR", message, this.dataTypeReference);
 	}
 
 	// </editor-fold>

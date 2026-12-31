@@ -431,7 +431,7 @@ public class AntlrAssociationEnd
 				this.getType().getElementContext().getStart().getLine(),
 				this.getCompilationUnit().get()
 			);
-			compilerAnnotationHolder.add("ERR_ASO_ORD", message, this, this.getElementContext().classReference());
+			compilerAnnotationHolder.add("ERR_ASO_ORD", message, this.classReference);
 		}
 	}
 

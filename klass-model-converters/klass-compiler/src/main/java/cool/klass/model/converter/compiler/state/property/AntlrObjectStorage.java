@@ -156,11 +156,7 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_CTY",
 			message,
-			this,
-			Lists.immutable.with(
-				this.owningProperty.getTypeParserRuleContext(),
-				this.getElementContext().objectStorageKeyword()
-			)
+			Lists.immutable.with(this.owningProperty.getDataTypeReference(), this.keyword)
 		);
 	}
 

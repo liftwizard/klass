@@ -30,7 +30,6 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
-import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
@@ -55,7 +54,6 @@ import cool.klass.model.meta.domain.property.validation.MinPropertyValidationImp
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
-import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
@@ -89,14 +87,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		false
 	)
 	{
-		@Override
-		protected ParserRuleContext getTypeParserRuleContext()
-		{
-			throw new UnsupportedOperationException(
-				this.getClass().getSimpleName() + ".getTypeParserRuleContext() not implemented yet"
-			);
-		}
-
 		@Override
 		public AntlrDataTypeReference<?> getDataTypeReference()
 		{
@@ -155,14 +145,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		false
 	)
 	{
-		@Override
-		protected ParserRuleContext getTypeParserRuleContext()
-		{
-			throw new UnsupportedOperationException(
-				this.getClass().getSimpleName() + ".getTypeParserRuleContext() not implemented yet"
-			);
-		}
-
 		@Override
 		public AntlrDataTypeReference<?> getDataTypeReference()
 		{
@@ -264,8 +246,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	{
 		return Optional.of(this.owningClassifier);
 	}
-
-	protected abstract ParserRuleContext getTypeParserRuleContext();
 
 	@Nonnull
 	public abstract AntlrDataTypeReference<?> getDataTypeReference();
@@ -573,13 +553,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		String message = String.format("Key property '%s' may not be optional.", this);
-		ParserRuleContext optionalMarker = this.getElementContext().getRuleContext(OptionalMarkerContext.class, 0);
 		AntlrModifier keyModifier = this.getModifiers().detect(AntlrModifier::isKey);
-		ImmutableList<ParserRuleContext> offendingContexts = Lists.immutable.with(
-			optionalMarker,
-			keyModifier.getElementContext()
+		compilerAnnotationHolder.add(
+			"ERR_OPT_KEY",
+			message,
+			Lists.immutable.with(this.getOptionalMarker(), keyModifier)
 		);
-		compilerAnnotationHolder.add("ERR_OPT_KEY", message, this, offendingContexts);
 	}
 
 	private void reportInvalidAggregation(
@@ -668,14 +647,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				this.getName()
 			);
 			AntlrModifier transientModifier = owningClass.getModifierByName("transient");
-			this.addAggregationError(
-				compilerAnnotationHolder,
-				"ERR_AGG_TNS",
-				message,
-				aggregation.getElementContext(),
-				transientModifier,
-				transientModifier.getElementContext()
-			);
+			compilerAnnotationHolder.add("ERR_AGG_TNS", message, Lists.immutable.with(aggregation, transientModifier));
 		}
 
 		// TODO: Support aggregate properties on abstract classes
@@ -1013,8 +985,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		compilerAnnotationHolder.add(
 			"ERR_USR_DTP",
 			message,
-			this,
-			Lists.immutable.with(modifier.getElementContext(), this.getTypeParserRuleContext())
+			Lists.immutable.with(modifier, this.getDataTypeReference())
 		);
 	}
 
@@ -1034,7 +1005,6 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
-		ParserRuleContext offendingToken = this.getTypeParserRuleContext();
 		AntlrModifier modifier = this.getModifiers().detect(AntlrModifier::isVersion);
 		String message = String.format(
 			"Expected types %s but was '%s' for '%s' property '%s'.",
@@ -1046,8 +1016,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		compilerAnnotationHolder.add(
 			"ERR_VER_DTP",
 			message,
-			modifier,
-			Lists.immutable.with(offendingToken, modifier.getElementContext())
+			Lists.immutable.with(this.getDataTypeReference(), modifier)
 		);
 	}
 
@@ -1057,21 +1026,18 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		{
 			if (this.getType() != AntlrPrimitiveType.TEMPORAL_RANGE)
 			{
-				ParserRuleContext offendingToken = this.getTypeParserRuleContext();
 				String message = String.format(
 					"Expected type '%s' for temporal property but found '%s'.",
 					AntlrPrimitiveType.TEMPORAL_RANGE,
-					offendingToken.getText()
+					this.getDataTypeReference()
 				);
 				ListIterable<AntlrModifier> modifiers = this.getModifiers().select(
 					(antlrModifier) -> antlrModifier.isSystem() || antlrModifier.isVersion()
 				);
-				ListIterable<ParserRuleContext> modifierContexts = modifiers.collect(AntlrElement::getElementContext);
 				compilerAnnotationHolder.add(
 					"ERR_TMP_RNG",
 					message,
-					this,
-					Lists.immutable.with(offendingToken).newWithAll(modifierContexts)
+					Lists.immutable.<IAntlrElement>with(this.getDataTypeReference()).newWithAll(modifiers)
 				);
 			}
 		}
@@ -1087,30 +1053,22 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					this,
 					modifiers
 				);
-				compilerAnnotationHolder.add(
-					"ERR_TMP_SYS",
-					message,
-					this,
-					modifiers.collect(AntlrElement::getElementContext)
-				);
+				compilerAnnotationHolder.add("ERR_TMP_SYS", message, modifiers);
 			}
 			else if (this.getType() != AntlrPrimitiveType.TEMPORAL_INSTANT)
 			{
-				ParserRuleContext offendingToken = this.getTypeParserRuleContext();
 				String message = String.format(
 					"Expected type '%s' for temporal property but found '%s'.",
 					AntlrPrimitiveType.TEMPORAL_INSTANT,
-					offendingToken.getText()
+					this.getDataTypeReference()
 				);
 				ListIterable<AntlrModifier> modifiers = this.getModifiers().select(
 					(modifier) -> modifier.isSystem() || modifier.isVersion() || modifier.isFrom() || modifier.isTo()
 				);
-				ListIterable<ParserRuleContext> modifierContexts = modifiers.collect(AntlrElement::getElementContext);
 				compilerAnnotationHolder.add(
 					"ERR_TMP_INS",
 					message,
-					this,
-					Lists.immutable.with(offendingToken).newWithAll(modifierContexts)
+					Lists.immutable.<IAntlrElement>with(this.getDataTypeReference()).newWithAll(modifiers)
 				);
 			}
 			else if (this.isFrom() && this.isTo())
@@ -1118,9 +1076,8 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				ImmutableList<AntlrModifier> modifiers = this.getModifiers()
 					.select((modifier) -> modifier.isFrom() || modifier.isTo())
 					.toImmutable();
-				ImmutableList<ParserRuleContext> modifierContexts = modifiers.collect(AntlrElement::getElementContext);
 				var message = "Property may not have both 'from' and to' modifiers.";
-				compilerAnnotationHolder.add("ERR_TMP_FTO", message, this, modifierContexts);
+				compilerAnnotationHolder.add("ERR_TMP_FTO", message, modifiers);
 			}
 		}
 	}
@@ -1140,12 +1097,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 					this,
 					modifier.getKeyword()
 				);
-				compilerAnnotationHolder.add(
-					"ERR_AUD_KEY",
-					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext())
-				);
+				compilerAnnotationHolder.add("ERR_AUD_KEY", message, modifier);
 			}
 		}
 
@@ -1170,8 +1122,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				compilerAnnotationHolder.add(
 					"ERR_AUD_DTP",
 					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext(), this.getTypeParserRuleContext())
+					Lists.immutable.with(modifier, this.getDataTypeReference())
 				);
 			}
 		}
@@ -1195,8 +1146,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				compilerAnnotationHolder.add(
 					"ERR_AUD_DTP",
 					message,
-					this,
-					Lists.immutable.with(modifier.getElementContext(), this.getTypeParserRuleContext())
+					Lists.immutable.with(modifier, this.getDataTypeReference())
 				);
 			}
 		}
@@ -1215,8 +1165,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				compilerAnnotationHolder.add(
 					"WRN_CRT_NAM",
 					message,
-					this,
-					Lists.immutable.with(this.getNameContext(), modifier.getElementContext()),
+					Lists.immutable.with(this, modifier),
 					AnnotationSeverity.WARNING
 				);
 			}
@@ -1234,8 +1183,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				compilerAnnotationHolder.add(
 					"WRN_LUB_NAM",
 					message,
-					this,
-					Lists.immutable.with(this.getNameContext(), modifier.getElementContext()),
+					Lists.immutable.with(this, modifier),
 					AnnotationSeverity.WARNING
 				);
 			}
@@ -1251,12 +1199,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		String message = String.format("Transient class '%s' may not have id properties.", this.owningClassifier);
-		compilerAnnotationHolder.add(
-			"ERR_TNS_IDP",
-			message,
-			this,
-			idModifiers.collect(AntlrElement::getElementContext)
-		);
+		compilerAnnotationHolder.add("ERR_TNS_IDP", message, idModifiers);
 	}
 
 	// </editor-fold>

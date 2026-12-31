@@ -148,7 +148,6 @@ public class AntlrRelationship
 				"ERR_REL_INF",
 				"Relationship in association '%s' is inferred and can be removed.".formatted(this.association),
 				this.criteria,
-				criteriaExpressionContext,
 				AnnotationSeverity.WARNING
 			);
 		}

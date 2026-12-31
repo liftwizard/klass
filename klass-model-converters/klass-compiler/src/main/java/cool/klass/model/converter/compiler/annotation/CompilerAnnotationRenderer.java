@@ -286,7 +286,7 @@ public final class CompilerAnnotationRenderer
 	{
 		return snippetSource
 			.getMacroElements()
-			.collect(CompilerAnnotationHolder::getUnderlinedContext)
+			.collect(IAntlrElement::getUnderlinedContext)
 			.flatCollectWith(CompilerAnnotationRenderer::getUnderlinedTokenRange, snippetSource)
 			.toSet();
 	}

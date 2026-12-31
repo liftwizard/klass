@@ -801,13 +801,7 @@ public abstract class AntlrClassifier
 		ImmutableList<AntlrDataTypeProperty<?>> offendingProperties = this.declaredDataTypeProperties
 			.select((property) -> property.isId() || property.isKey())
 			.toImmutable();
-		compilerAnnotationHolder.add(
-			"ERR_KEY_IDS",
-			message,
-			this,
-			this.getSurroundingElements().newWithAll(offendingProperties),
-			offendingProperties.collect(AntlrNamedElement::getNameContext)
-		);
+		compilerAnnotationHolder.add("ERR_KEY_IDS", message, offendingProperties);
 	}
 
 	private void reportInterfaceNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -828,12 +822,10 @@ public abstract class AntlrClassifier
 	public void reportMemberNotFound(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
 		@Nonnull String annotationCode,
-		@Nonnull IAntlrElement element,
-		@Nonnull ParserRuleContext memberReference
+		@Nonnull IAntlrElement memberReference
 	)
 	{
-		String message = String.format("Cannot find member '%s.%s'.", this.getName(), memberReference.getText());
-		compilerAnnotationHolder.add(annotationCode, message, element, memberReference);
+		this.reportMemberNotFound(compilerAnnotationHolder, annotationCode, memberReference, Lists.immutable.empty());
 	}
 
 	public void reportMemberNotFound(
@@ -846,7 +838,7 @@ public abstract class AntlrClassifier
 		String message = String.format(
 			"Cannot find member '%s.%s'.",
 			this.getName(),
-			memberReference.getElementContext().getText()
+			memberReference.getUnderlinedContext().getText()
 		);
 		compilerAnnotationHolder.add(annotationCode, message, Lists.immutable.with(memberReference), relatedElements);
 	}
@@ -898,12 +890,7 @@ public abstract class AntlrClassifier
 			this
 		);
 
-		compilerAnnotationHolder.add(
-			"ERR_RED_TMP",
-			message,
-			this,
-			temporalModifiers.collect(AntlrModifier::getElementContext).toImmutable()
-		);
+		compilerAnnotationHolder.add("ERR_RED_TMP", message, temporalModifiers);
 	}
 
 	private void reportForeignKeysMatchedOnlyByFilteredRelationships(
@@ -1104,7 +1091,7 @@ public abstract class AntlrClassifier
 	@OverridingMethodsMustInvokeSuper
 	public void reportAuditErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		this.reportAuditErrors(compilerAnnotationHolder, this.declaredModifiers, this);
+		this.reportAuditErrors(compilerAnnotationHolder, this.declaredModifiers);
 		this.declaredDataTypeProperties.each((each) -> each.reportAuditErrors(compilerAnnotationHolder));
 	}
 

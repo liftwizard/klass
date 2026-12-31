@@ -127,12 +127,7 @@ public class AntlrAggregation
 	{
 		this.owningProperty
 			.getOwningClassifier()
-			.reportMemberNotFound(
-				compilerAnnotationHolder,
-				"ERR_AGG_END",
-				this.owningProperty,
-				this.getElementContext().associationEndReference()
-			);
+			.reportMemberNotFound(compilerAnnotationHolder, "ERR_AGG_END", this.associationEndReference);
 	}
 
 	private void reportToOneAssociationEnd(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -268,12 +263,7 @@ public class AntlrAggregation
 		}
 		if (aggregatedProperty == AntlrEnumerationProperty.NOT_FOUND)
 		{
-			aggregatedClass.reportMemberNotFound(
-				compilerAnnotationHolder,
-				"ERR_AGG_PRP",
-				this.owningProperty,
-				reference.getElementContext()
-			);
+			aggregatedClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_AGG_PRP", reference);
 			return;
 		}
 
