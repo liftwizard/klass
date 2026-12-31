@@ -192,8 +192,8 @@ public class AntlrProjection
 		// TODO: Move not-found and ambiguous error checking from compiler phase here for consistency
 		if (this.classifier.isNotFound())
 		{
-			String message = "Projection type not found " + this.getElementContext().classifierReference().getText();
-			compilerAnnotationHolder.add("ERR_PRJ_NFD", message, this, this.getElementContext().classifierReference());
+			String message = "Projection type not found " + this.classifierReference;
+			compilerAnnotationHolder.add("ERR_PRJ_NFD", message, this.classifierReference);
 			return;
 		}
 
@@ -223,7 +223,7 @@ public class AntlrProjection
 				this.getCompilationUnit().get().getSourceName(),
 				this.classifier.getElementContext().getStart().getLine()
 			);
-			compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().classifierReference());
+			compilerAnnotationHolder.add("ERR_FWD_REF", message, this.classifierReference);
 		}
 	}
 

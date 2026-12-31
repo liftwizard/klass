@@ -174,9 +174,7 @@ public class AntlrEnumeration
 				compilerAnnotationHolder.add(
 					"ERR_DUP_ENM",
 					"Duplicate enumeration literal: '%s'.".formatted(name),
-					duplicates.getFirst(),
-					duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-					duplicates.collect(AntlrNamedElement::getNameContext)
+					duplicates
 				);
 			}
 		});

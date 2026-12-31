@@ -214,12 +214,7 @@ public class AntlrProjectionReferenceProperty
 
 			if (dataTypeProperty.isNotFound())
 			{
-				parentClassifier.reportMemberNotFound(
-					compilerAnnotationHolder,
-					"ERR_PRP_NFD",
-					this,
-					this.getNameContext()
-				);
+				parentClassifier.reportMemberNotFound(compilerAnnotationHolder, "ERR_PRP_NFD", this);
 			}
 			else if (!dataTypeProperty.isAmbiguous())
 			{
@@ -283,7 +278,7 @@ public class AntlrProjectionReferenceProperty
 			this.getCompilationUnit().get().getSourceName(),
 			this.referenceProperty.getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().identifier());
+		compilerAnnotationHolder.add("ERR_FWD_REF", message, this);
 	}
 
 	@Override

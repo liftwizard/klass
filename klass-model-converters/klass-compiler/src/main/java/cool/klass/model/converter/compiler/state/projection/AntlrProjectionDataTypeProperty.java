@@ -172,7 +172,7 @@ public class AntlrProjectionDataTypeProperty
 	{
 		if (this.headerText.trim().isEmpty())
 		{
-			compilerAnnotationHolder.add("ERR_PRJ_HDR", "Empty header string.", this, this.header.getElementContext());
+			compilerAnnotationHolder.add("ERR_PRJ_HDR", "Empty header string.", this.header);
 		}
 
 		AntlrClassifier parentClassifier = this.antlrProjectionParent.getClassifier();
@@ -198,12 +198,7 @@ public class AntlrProjectionDataTypeProperty
 			AntlrReferenceProperty<?> referenceProperty = parentClassifier.getReferencePropertyByName(this.getName());
 			if (referenceProperty.isNotFound())
 			{
-				parentClassifier.reportMemberNotFound(
-					compilerAnnotationHolder,
-					"ERR_PRJ_DTP",
-					this,
-					this.getNameContext()
-				);
+				parentClassifier.reportMemberNotFound(compilerAnnotationHolder, "ERR_PRJ_DTP", this);
 			}
 			else if (!referenceProperty.isAmbiguous())
 			{

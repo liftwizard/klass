@@ -38,6 +38,7 @@ import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
 import cool.klass.model.meta.domain.service.ServiceImpl.ServiceBuilder;
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.UrlContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -105,6 +106,13 @@ public class AntlrUrl
 	public TokenRange getContextBefore()
 	{
 		return new TokenRange(this.getElementContext().getStart(), this.getElementContext().url().getStop());
+	}
+
+	@Nonnull
+	@Override
+	public UrlContext getUnderlinedContext()
+	{
+		return this.getElementContext().url();
 	}
 
 	@Nonnull
@@ -197,9 +205,7 @@ public class AntlrUrl
 					compilerAnnotationHolder.add(
 						"ERR_DUP_PAR",
 						"Duplicate parameter: '%s'.".formatted(name),
-						duplicates.getFirst(),
-						duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-						duplicates.collect(AntlrNamedElement::getNameContext)
+						duplicates
 					);
 				}
 			});

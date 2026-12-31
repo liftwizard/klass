@@ -22,7 +22,6 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.parser.SyntaxError;
-import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -58,7 +57,7 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		this.add(annotationCode, message, element, CompilerAnnotationHolder.getUnderlinedContext(element), severity);
+		this.add(annotationCode, message, element, element.getUnderlinedContext(), severity);
 	}
 
 	public void add(
@@ -227,9 +226,9 @@ public class CompilerAnnotationHolder
 			snippets.add(
 				CompilerAnnotationHolder.createSnippet(
 					snippetSource,
-					CompilerAnnotationHolder.getUnderlinedContext(located),
-					offending.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
-					related.collect(CompilerAnnotationHolder::getUnderlinedContext).toImmutable(),
+					located.getUnderlinedContext(),
+					offending.collect(IAntlrElement::getUnderlinedContext).toImmutable(),
+					related.collect(IAntlrElement::getUnderlinedContext).toImmutable(),
 					elements.flatCollect(IAntlrElement::getSurroundingElements).distinct()
 				)
 			);
@@ -304,14 +303,6 @@ public class CompilerAnnotationHolder
 				)
 				.distinct()
 		);
-	}
-
-	@Nonnull
-	private static ParserRuleContext getUnderlinedContext(@Nonnull IAntlrElement element)
-	{
-		return element instanceof AntlrNamedElement namedElement ?
-			namedElement.getNameContext() :
-			element.getElementContext();
 	}
 
 	public void addSyntaxError(@Nonnull SyntaxError syntaxError)

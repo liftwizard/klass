@@ -119,6 +119,13 @@ public abstract class AntlrNamedElement
 	}
 
 	@Nonnull
+	@Override
+	public ParserRuleContext getUnderlinedContext()
+	{
+		return this.getNameContext();
+	}
+
+	@Nonnull
 	public String getName()
 	{
 		if (this.name == null)

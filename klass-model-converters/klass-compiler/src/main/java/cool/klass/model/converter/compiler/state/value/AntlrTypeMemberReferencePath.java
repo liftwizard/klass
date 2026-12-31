@@ -30,8 +30,6 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.domain.value.TypeMemberReferencePathImpl.TypeMemberReferencePathBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -117,11 +115,8 @@ public class AntlrTypeMemberReferencePath
 
 		if (klass.isNotFound())
 		{
-			ClassReferenceContext offendingToken = this.getElementContext().classReference();
-
-			String message = String.format("Cannot find class or enumeration '%s'.", offendingToken.getText());
-
-			compilerAnnotationHolder.add("ERR_MEM_TYP", message, this, offendingToken);
+			String message = String.format("Cannot find class or enumeration '%s'.", this.classReference);
+			compilerAnnotationHolder.add("ERR_MEM_TYP", message, this.classReference);
 			return;
 		}
 
@@ -133,8 +128,11 @@ public class AntlrTypeMemberReferencePath
 
 		if (this.getDataTypeProperty().isNotFound())
 		{
-			IdentifierContext identifier = this.getElementContext().dataTypePropertyReference().identifier();
-			currentClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_TYP_MEM", this, identifier);
+			currentClass.reportMemberNotFound(
+				compilerAnnotationHolder,
+				"ERR_TYP_MEM",
+				this.getDataTypePropertyReference()
+			);
 		}
 	}
 

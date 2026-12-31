@@ -302,15 +302,7 @@ public class AntlrAssociation
 			compilerAnnotationHolder.add(
 				"ERR_ASO_SYM",
 				message,
-				this,
-				Lists.immutable
-					.<IAntlrElement>with(this.getTargetEnd())
-					.newWithAll(this.getSourceEnd().getSurroundingElements())
-					.distinct(),
-				Lists.immutable.with(
-					this.getSourceEnd().getMultiplicity().getElementContext(),
-					this.getTargetEnd().getMultiplicity().getElementContext()
-				)
+				Lists.immutable.with(this.getSourceEnd().getMultiplicity(), this.getTargetEnd().getMultiplicity())
 			);
 		}
 

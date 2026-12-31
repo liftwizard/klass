@@ -28,9 +28,7 @@ import cool.klass.model.meta.domain.EnumerationImpl;
 import cool.klass.model.meta.domain.property.EnumerationPropertyImpl.EnumerationPropertyBuilder;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
-import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -82,12 +80,6 @@ public class AntlrEnumerationProperty
 	public AntlrEnumeration getType()
 	{
 		return this.enumerationReference.getReferencedDeclaration();
-	}
-
-	@Override
-	protected ParserRuleContext getTypeParserRuleContext()
-	{
-		return this.getElementContext().enumerationReference();
 	}
 
 	public void enterEnumerationReference(@Nonnull AntlrDataTypeReference<AntlrEnumeration> enumerationReference)
@@ -166,9 +158,8 @@ public class AntlrEnumerationProperty
 			return;
 		}
 
-		EnumerationReferenceContext offendingToken = this.getElementContext().enumerationReference();
-		String message = String.format("Cannot find enumeration '%s'.", offendingToken.getText());
-		compilerAnnotationHolder.add("ERR_ENM_PRP", message, this, offendingToken);
+		String message = String.format("Cannot find enumeration '%s'.", this.enumerationReference);
+		compilerAnnotationHolder.add("ERR_ENM_PRP", message, this.enumerationReference);
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -186,7 +177,7 @@ public class AntlrEnumerationProperty
 			this.getCompilationUnit().get().getSourceName(),
 			this.getType().getElementContext().getStart().getLine()
 		);
-		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().enumerationReference());
+		compilerAnnotationHolder.add("ERR_FWD_REF", message, this.enumerationReference);
 	}
 
 	@Override
@@ -196,7 +187,7 @@ public class AntlrEnumerationProperty
 		for (AntlrModifier idModifier : idModifiers)
 		{
 			var message = "Enumeration properties may not be auto-generated ids.";
-			compilerAnnotationHolder.add("ERR_ENM_IDP", message, this, idModifier.getElementContext());
+			compilerAnnotationHolder.add("ERR_ENM_IDP", message, idModifier);
 		}
 	}
 

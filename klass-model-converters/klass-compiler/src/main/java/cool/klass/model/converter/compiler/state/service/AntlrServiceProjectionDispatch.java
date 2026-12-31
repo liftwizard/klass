@@ -31,7 +31,6 @@ import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.ServiceProjectionDispatchBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ArgumentListContext;
-import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
 import org.eclipse.collections.api.factory.Lists;
 
@@ -98,14 +97,8 @@ public class AntlrServiceProjectionDispatch
 	{
 		if (this.projection.isNotFound())
 		{
-			ProjectionReferenceContext reference = this.getElementContext().projectionReference();
-
-			compilerAnnotationHolder.add(
-				"ERR_SER_PRJ",
-				String.format("Cannot find projection '%s'", reference.getText()),
-				this,
-				reference
-			);
+			String message = String.format("Cannot find projection '%s'", this.projectionReference);
+			compilerAnnotationHolder.add("ERR_SER_PRJ", message, this.projectionReference);
 		}
 
 		AntlrClassifier projectionClassifier = this.projection.getClassifier();
@@ -133,7 +126,7 @@ public class AntlrServiceProjectionDispatch
 				this.projection.getName(),
 				projectionClassifier.getName()
 			);
-			compilerAnnotationHolder.add("ERR_SRV_PRJ", error, this, this.getElementContext().projectionReference());
+			compilerAnnotationHolder.add("ERR_SRV_PRJ", error, this.projectionReference);
 		}
 
 		this.reportForwardReference(compilerAnnotationHolder);

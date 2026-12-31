@@ -163,7 +163,6 @@ public class AntlrRelationship
 					this.association.getName()
 				),
 				this.criteria,
-				criteriaExpressionContext,
 				AnnotationSeverity.WARNING
 			);
 		}

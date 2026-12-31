@@ -25,7 +25,6 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
-import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -130,13 +129,7 @@ public abstract class AntlrProjectionParent
 		this.getDuplicateMembers().forEachKeyMultiValues((name, membersWithName) ->
 		{
 			ImmutableList<AntlrProjectionChild> duplicates = Lists.immutable.withAll(membersWithName);
-			compilerAnnotationHolder.add(
-				"ERR_DUP_PRJ",
-				"Duplicate member: '%s'.".formatted(name),
-				duplicates.getFirst(),
-				duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-				duplicates.collect(AntlrProjectionElement::getNameContext)
-			);
+			compilerAnnotationHolder.add("ERR_DUP_PRJ", "Duplicate member: '%s'.".formatted(name), duplicates);
 		});
 	}
 }
