@@ -278,7 +278,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 			String message = String.format(
 				"Reference property '%s: %s[%s..%s]' has invalid multiplicity. Expected one of %s.",
 				this.getName(),
-				this.getOwningClassifier().getName(),
+				this.getOwningClassifier(),
 				this.multiplicity.getLowerBoundText(),
 				this.multiplicity.getUpperBoundText(),
 				multiplicityChoices
@@ -349,7 +349,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 				modifier.getKeyword(),
 				this.getKindName(),
 				this,
-				this.getType().getName()
+				this.getType()
 			);
 			compilerAnnotationHolder.add(
 				"ERR_AUD_USR",

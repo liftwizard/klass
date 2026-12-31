@@ -129,9 +129,9 @@ public class AntlrServiceProjectionDispatch
 		{
 			String error = String.format(
 				"Expected projection referencing '%s' but projection '%s' references '%s'.",
-				serviceGroupKlass.getName(),
-				this.projection.getName(),
-				projectionClassifier.getName()
+				serviceGroupKlass,
+				this.projection,
+				projectionClassifier
 			);
 			compilerAnnotationHolder.add("ERR_SRV_PRJ", error, this, this.getElementContext().projectionReference());
 		}
@@ -150,9 +150,9 @@ public class AntlrServiceProjectionDispatch
 		String message = String.format(
 			"Service group '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this.service.getUrl().getServiceGroup(),
-			this.projection.getName(),
+			this.projection,
 			this.projectionReference.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get().getSourceName(),
+			this.getCompilationUnit().get(),
 			this.projection.getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add(
@@ -176,7 +176,7 @@ public class AntlrServiceProjectionDispatch
 		{
 			String message = String.format(
 				"Service passes arguments to projection '%s'. Projections with parameters are not supported yet.",
-				this.projection.getName()
+				this.projection
 			);
 			compilerAnnotationHolder.add("ERR_SRV_ARG", message, this, this.getElementContext().argumentList());
 		}

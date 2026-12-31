@@ -644,7 +644,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		{
 			String message = String.format(
 				"Aggregate property '%s.%s' may not be declared on an interface. Declare it on each implementing class instead.",
-				owningInterface.getName(),
+				owningInterface,
 				this.getName()
 			);
 			this.addAggregationError(
@@ -662,7 +662,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		{
 			String message = String.format(
 				"Aggregate property '%s.%s' may not be declared on a transient class, which has no table for the database to compute it from.",
-				owningClass.getName(),
+				owningClass,
 				this.getName()
 			);
 			AntlrModifier transientModifier = owningClass.getModifierByName("transient");
@@ -681,7 +681,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		{
 			String message = String.format(
 				"Aggregate property '%s.%s' may not be declared on an abstract class. Declare it on each concrete subclass instead.",
-				owningClass.getName(),
+				owningClass,
 				this.getName()
 			);
 			this.addAggregationError(
@@ -841,7 +841,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			AntlrDataTypeProperty<?> oppositeForeignKey = oppositeEnd.getForeignKeys().keysView().getFirst();
 			String message = String.format(
 				"Association '%s' has foreign keys on both sides: '%s' and '%s'.",
-				associationEnd.getOwningAssociation().getName(),
+				associationEnd.getOwningAssociation(),
 				this,
 				oppositeForeignKey
 			);
@@ -879,7 +879,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		MutableList<String> keyNames = keys.collect((key) ->
-			"'%s.%s'".formatted(key.getOwningClassifier().getName(), key.getName())
+			"'%s.%s'".formatted(key.getOwningClassifier(), key.getName())
 		);
 		MutableList<String> keyClassNames = keys.collect((key) -> key.getOwningClassifier().getName()).distinct();
 		MutableList<String> classNames = Lists.mutable
@@ -945,10 +945,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 		AntlrDataTypeProperty<?> key = keys.getOnly();
 		ImmutableList<String> endNames = exclusiveEnds.collect((end) ->
-			"'%s.%s'".formatted(end.getOwningClassifier().getName(), end.getName())
+			"'%s.%s'".formatted(end.getOwningClassifier(), end.getName())
 		);
 		ImmutableList<AntlrClass> types = exclusiveEnds.collect(AntlrAssociationEnd::getType).distinct();
-		ImmutableList<String> typeNames = types.collect((type) -> "'%s'".formatted(type.getName()));
+		ImmutableList<String> typeNames = types.collect((type) -> "'%s'".formatted(type));
 		String message = String.format(
 			"Foreign key '%s' cannot be shared by required association ends %s and %s. Each value matches the inherited key '%s' of a single object, which cannot belong to classes %s and %s at the same time.",
 			this,
@@ -1247,10 +1247,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
-		String message = String.format(
-			"Transient class '%s' may not have id properties.",
-			this.owningClassifier.getName()
-		);
+		String message = String.format("Transient class '%s' may not have id properties.", this.owningClassifier);
 		compilerAnnotationHolder.add(
 			"ERR_TNS_IDP",
 			message,

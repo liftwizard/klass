@@ -458,7 +458,7 @@ public class AntlrClass
 
 		if (RELADOMO_TYPES.contains(this.getName()))
 		{
-			String message = String.format("'%s' is a Reladomo type.", this.getName());
+			String message = String.format("'%s' is a Reladomo type.", this);
 			compilerAnnotationHolder.add("ERR_REL_NME", message, this);
 		}
 
@@ -548,7 +548,7 @@ public class AntlrClass
 			return;
 		}
 
-		String message = String.format("Multiple %s association ends point at '%s'.", modifier, this.getName());
+		String message = String.format("Multiple %s association ends point at '%s'.", modifier, this);
 		compilerAnnotationHolder.add("ERR_DUP_END", message, modifiers, severity);
 	}
 
@@ -559,7 +559,7 @@ public class AntlrClass
 			this.declaredAssociationEnds.anySatisfy(AntlrAssociationEnd::isVersioned)
 		)
 		{
-			String message = String.format("Class '%s' is a version and has a version.", this.getName());
+			String message = String.format("Class '%s' is a version and has a version.", this);
 			compilerAnnotationHolder.add("ERR_VER_VER", message, this);
 		}
 	}
@@ -568,7 +568,7 @@ public class AntlrClass
 	{
 		if (!this.hasKeyProperty() && !this.hasIDProperty())
 		{
-			String message = String.format("Class '%s' must have at least one key property.", this.getName());
+			String message = String.format("Class '%s' must have at least one key property.", this);
 			compilerAnnotationHolder.add("ERR_CLS_KEY", message, this);
 		}
 	}
@@ -667,10 +667,10 @@ public class AntlrClass
 		{
 			String message = String.format(
 				"Class '%s' has a forward reference to super class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-				this.getName(),
-				klass.getName(),
+				this,
+				klass,
 				this.superClassReference.getElementContext().getStart().getLine(),
-				this.getCompilationUnit().get().getSourceName(),
+				this.getCompilationUnit().get(),
 				klass.getElementContext().getStart().getLine()
 			);
 			compilerAnnotationHolder.add(

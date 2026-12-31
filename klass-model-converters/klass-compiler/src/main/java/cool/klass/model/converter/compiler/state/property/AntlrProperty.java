@@ -337,7 +337,7 @@ public abstract class AntlrProperty
 	{
 		String message = "%s property '%s.%s' is not referenced in any criteria.".formatted(
 			prefix,
-			this.getOwningClassifier().getName(),
+			this.getOwningClassifier(),
 			this.getName()
 		);
 		compilerAnnotationHolder.add("ERR_PRP_REF", message, this, severity);

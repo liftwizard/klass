@@ -202,8 +202,8 @@ public class AntlrPrimitiveProperty
 		String message =
 			"'id' properties may not be overridden. The property '%s' in class '%s' overrides the 'id' property in class '%s'.".formatted(
 				this.getName(),
-				owningClass.getName(),
-				overriddenPropertyOwningClass.getName()
+				owningClass,
+				overriddenPropertyOwningClass
 			);
 		ListIterable<AntlrModifier> idModifiers = this.getModifiersByName("id");
 		if (idModifiers.notEmpty())

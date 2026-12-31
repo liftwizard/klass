@@ -183,7 +183,7 @@ public class AntlrEnumerationProperty
 			this,
 			this.getType().getName(),
 			this.getDataTypeReference().getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get().getSourceName(),
+			this.getCompilationUnit().get(),
 			this.getType().getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().enumerationReference());
