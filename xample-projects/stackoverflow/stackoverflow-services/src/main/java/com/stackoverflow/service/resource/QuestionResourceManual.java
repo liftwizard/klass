@@ -70,7 +70,6 @@ import cool.klass.reladomo.persistent.writer.MutationContext;
 import cool.klass.reladomo.persistent.writer.PersistentCreator;
 import cool.klass.reladomo.persistent.writer.PersistentReplacer;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
-import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
 import io.dropwizard.auth.Auth;
 import org.eclipse.collections.api.factory.Lists;
@@ -149,16 +148,9 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 		Object persistentInstance = Iterate.getOnly(result);
 
-		var responseBuilder = new KlassResponseBuilder(
-			persistentInstance,
-			klass,
-			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
-		);
+		var responseBuilder = new KlassResponseBuilder(persistentInstance, klass, projection, Multiplicity.ONE_TO_ONE);
 		responseBuilder.setCriteria(operation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
@@ -307,15 +299,8 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
-		var responseBuilder = new KlassResponseBuilder(
-			persistentInstance,
-			klass,
-			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
-		);
+		var responseBuilder = new KlassResponseBuilder(persistentInstance, klass, projection, Multiplicity.ONE_TO_ONE);
 		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
@@ -345,15 +330,8 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
-		var responseBuilder = new KlassResponseBuilder(
-			result,
-			klass,
-			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
-		);
+		var responseBuilder = new KlassResponseBuilder(result, klass, projection, Multiplicity.ONE_TO_ONE);
 		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
@@ -381,15 +359,8 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
-		var responseBuilder = new KlassResponseBuilder(
-			result,
-			klass,
-			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
-		);
+		var responseBuilder = new KlassResponseBuilder(result, klass, projection, Multiplicity.ONE_TO_ONE);
 		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
@@ -432,14 +403,12 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			Iterate.getOnly(result),
 			klass,
 			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
+			Multiplicity.ONE_TO_ONE
 		);
 		responseBuilder.setCriteria(queryOperation.toString());
 
@@ -483,14 +452,12 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
 		var responseBuilder = new KlassResponseBuilder(
 			Iterate.getOnly(result),
 			klass,
 			projection,
-			Multiplicity.ONE_TO_ONE,
-			transactionInstant
+			Multiplicity.ONE_TO_ONE
 		);
 		responseBuilder.setCriteria(queryOperation.toString());
 
@@ -594,15 +561,8 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
-		var responseBuilder = new KlassResponseBuilder(
-			result,
-			klass,
-			projection,
-			Multiplicity.ZERO_TO_MANY,
-			transactionInstant
-		);
+		var responseBuilder = new KlassResponseBuilder(result, klass, projection, Multiplicity.ZERO_TO_MANY);
 		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();
@@ -626,15 +586,8 @@ public class QuestionResourceManual
 
 		Klass klass = this.domainModel.getClassByName("Question");
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
-		Instant transactionInstant = UtcInfinityTimestamp.getDefaultInfinityInstant();
 
-		var responseBuilder = new KlassResponseBuilder(
-			result,
-			klass,
-			projection,
-			Multiplicity.ZERO_TO_MANY,
-			transactionInstant
-		);
+		var responseBuilder = new KlassResponseBuilder(result, klass, projection, Multiplicity.ZERO_TO_MANY);
 		responseBuilder.setCriteria(queryOperation.toString());
 
 		return Response.ok().entity(responseBuilder.build()).build();

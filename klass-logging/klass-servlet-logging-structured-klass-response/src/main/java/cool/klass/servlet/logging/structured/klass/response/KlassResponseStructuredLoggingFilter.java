@@ -70,7 +70,7 @@ public class KlassResponseStructuredLoggingFilter
 		structuredArgumentsMap.put("klass.model.multiplicity", metadata.getMultiplicity());
 		structuredArgumentsMap.put("klass.model.projection", metadata.getProjection());
 
-		structuredArgumentsMap.put("klass.request.transactionTimestamp", metadata.getTransactionTimestamp());
+		this.put(structuredArgumentsMap, "klass.request.transactionTimestamp", metadata.getTransactionTimestamp());
 		this.put(structuredArgumentsMap, "klass.request.principal", metadata.getPrincipal());
 
 		metadata.getPagination().ifPresent((pagination) -> this.setPagination(pagination, structuredArgumentsMap));

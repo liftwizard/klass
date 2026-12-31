@@ -24,7 +24,6 @@ import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
-import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -81,8 +80,7 @@ public class ListedValueResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -109,8 +107,7 @@ public class ListedValueResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -137,8 +134,7 @@ public class ListedValueResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -165,8 +161,7 @@ public class ListedValueResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -193,8 +188,7 @@ public class ListedValueResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 }

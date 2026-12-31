@@ -25,6 +25,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
@@ -49,7 +50,7 @@ public class KlassResponseMetadata
 	private final Projection projection;
 
 	@Nonnull
-	private final Instant transactionTimestamp;
+	private final Optional<Instant> transactionTimestamp;
 
 	@Nonnull
 	private final Optional<KlassResponsePagination> pagination;
@@ -63,7 +64,7 @@ public class KlassResponseMetadata
 		@Nonnull Multiplicity multiplicity,
 		@Nonnull Klass klass,
 		@Nonnull Projection projection,
-		@Nonnull Instant transactionTimestamp,
+		@Nonnull Optional<Instant> transactionTimestamp,
 		@Nonnull Optional<KlassResponsePagination> pagination,
 		@Nonnull Optional<? extends Principal> principal
 	)
@@ -117,8 +118,9 @@ public class KlassResponseMetadata
 	}
 
 	@JsonProperty
+	@JsonInclude(JsonInclude.Include.ALWAYS)
 	@Nonnull
-	public Instant getTransactionTimestamp()
+	public Optional<Instant> getTransactionTimestamp()
 	{
 		return this.transactionTimestamp;
 	}
@@ -146,7 +148,7 @@ public class KlassResponseMetadata
 			this.orderBy.orElse(null),
 			this.multiplicity.getPrettyName(),
 			this.projection,
-			this.transactionTimestamp,
+			this.transactionTimestamp.orElse(null),
 			this.pagination.orElse(null),
 			this.principal.orElse(null)
 		);
@@ -159,7 +161,7 @@ public class KlassResponseMetadata
 		mdc.put("klass.response.multiplicity", this.multiplicity.getPrettyName());
 		mdc.put("klass.response.projection.name", String.valueOf(this.projection));
 		mdc.put("klass.response.projection.classifier", this.projection.getClassifier().getFullyQualifiedName());
-		mdc.put("klass.response.transactionTimestamp", String.valueOf(this.transactionTimestamp));
+		mdc.put("klass.response.transactionTimestamp", this.transactionTimestamp.map(Instant::toString).orElse(null));
 		mdc.put("klass.response.principal", this.principal.map(Object::toString).orElse(null));
 		this.pagination.ifPresent((responsePagination) -> responsePagination.withMDC(mdc));
 	}

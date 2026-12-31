@@ -163,10 +163,6 @@ public class ServiceResourceGenerator
 					""" :
 				"";
 
-		String infinityImport = hasGet ?
-			"import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;\n" :
-			"";
-
 		boolean hasGetManyWithOrderBy = allServices.anySatisfy(
 			(service) ->
 				service.getVerb() == Verb.GET &&
@@ -231,7 +227,6 @@ public class ServiceResourceGenerator
 				+ deepFetcherImport
 				+ arrayNodeImport
 				+ projectionImports
-				+ infinityImport
 				+ orderByImports
 				+ objectMapperImports
 				+ "\n"
@@ -1444,8 +1439,7 @@ public class ServiceResourceGenerator
 				+ "                " + dataSourceCode + ",\n"
 				+ "                klass,\n"
 				+ "                projection,\n"
-				+ "                Multiplicity." + multiplicity.name() + ",\n"
-				+ "                UtcInfinityTimestamp.getDefaultInfinityInstant());\n"
+				+ "                Multiplicity." + multiplicity.name() + ");\n"
 				+ setOrderBySourceCode
 				+ "        return Response.ok(responseBuilder.build()).build();\n";
 		// @formatter:on

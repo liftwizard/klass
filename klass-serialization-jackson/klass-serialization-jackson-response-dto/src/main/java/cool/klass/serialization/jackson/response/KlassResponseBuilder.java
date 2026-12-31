@@ -64,7 +64,7 @@ public class KlassResponseBuilder
 	private final Multiplicity multiplicity;
 
 	@Nonnull
-	private final Instant transactionTimestamp;
+	private final Optional<Instant> transactionTimestamp;
 
 	@Nonnull
 	private Optional<KlassResponsePagination> pagination = Optional.empty();
@@ -82,8 +82,29 @@ public class KlassResponseBuilder
 		@Nullable Object data,
 		@Nonnull Klass klass,
 		@Nonnull Projection projection,
+		@Nonnull Multiplicity multiplicity
+	)
+	{
+		this(data, klass, projection, multiplicity, Optional.empty());
+	}
+
+	public KlassResponseBuilder(
+		@Nullable Object data,
+		@Nonnull Klass klass,
+		@Nonnull Projection projection,
 		@Nonnull Multiplicity multiplicity,
 		@Nonnull Instant transactionTimestamp
+	)
+	{
+		this(data, klass, projection, multiplicity, Optional.of(transactionTimestamp));
+	}
+
+	private KlassResponseBuilder(
+		@Nullable Object data,
+		@Nonnull Klass klass,
+		@Nonnull Projection projection,
+		@Nonnull Multiplicity multiplicity,
+		@Nonnull Optional<Instant> transactionTimestamp
 	)
 	{
 		this.data = data;
