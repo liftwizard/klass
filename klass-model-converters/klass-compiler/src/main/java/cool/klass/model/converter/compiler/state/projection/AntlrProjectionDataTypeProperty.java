@@ -218,7 +218,9 @@ public class AntlrProjectionDataTypeProperty
 					message,
 					this,
 					Lists.immutable.with(this.header, referenceProperty.getTypeReference()),
-					Lists.immutable.<IAntlrElement>with(this).newWithAll(referenceProperty.getQualifiedNameElements()),
+					Lists.immutable
+						.<IAntlrElement>with(this)
+						.newWithAll(this.getPropertyPathElements(referenceProperty)),
 					AnnotationSeverity.ERROR
 				);
 			}
@@ -254,7 +256,7 @@ public class AntlrProjectionDataTypeProperty
 				"ERR_PRJ_TMP",
 				message,
 				Lists.immutable.<IAntlrElement>with(this, this.dataTypeProperty.getDataTypeReference()),
-				this.dataTypeProperty.getQualifiedNameElements()
+				this.getPropertyPathElements(this.dataTypeProperty)
 			);
 		}
 	}
@@ -278,7 +280,7 @@ public class AntlrProjectionDataTypeProperty
 			"ERR_FWD_REF",
 			message,
 			Lists.immutable.with(this),
-			Lists.immutable.with(this.dataTypeProperty)
+			this.getPropertyPathElements(this.dataTypeProperty)
 		);
 	}
 

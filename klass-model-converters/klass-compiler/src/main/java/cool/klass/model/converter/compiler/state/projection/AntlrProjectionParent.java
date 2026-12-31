@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
@@ -69,6 +70,18 @@ public abstract class AntlrProjectionParent
 	public AntlrClassifier getClassifier()
 	{
 		return this.classifier;
+	}
+
+	@Nonnull
+	public abstract AntlrProjection getEnclosingProjection();
+
+	@Nonnull
+	public abstract AbstractAntlrClassifierReference<?, ?, ?> getClassifierReference();
+
+	@Nonnull
+	public ImmutableList<IAntlrElement> getClassifierPathElements()
+	{
+		return Lists.immutable.with(this.getClassifierReference());
 	}
 
 	public int getNumChildren()
