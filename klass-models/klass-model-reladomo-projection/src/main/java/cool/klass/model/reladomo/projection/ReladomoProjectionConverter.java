@@ -155,8 +155,12 @@ public final class ReladomoProjectionConverter
 			return;
 		}
 
-		ProjectionElementReladomoNode reladomoNode = projectionReladomoNode;
-		reladomoNode = getInheritancePath(reladomoNode, owningClassifier);
+		ProjectionElementReladomoNode reladomoNode = ReladomoProjectionConverter.hasKey(
+			projectionReladomoNode,
+			property
+		) ?
+			projectionReladomoNode :
+			ReladomoProjectionConverter.getInheritancePath(projectionReladomoNode, owningClassifier);
 		if (reladomoNode == null)
 		{
 			return;
@@ -194,6 +198,11 @@ public final class ReladomoProjectionConverter
 					projectionChild.getClass().getCanonicalName()
 			);
 		}
+	}
+
+	private static boolean hasKey(ProjectionElementReladomoNode reladomoNode, Property property)
+	{
+		return reladomoNode.getType() instanceof Klass klass && klass.getKeyProperties().contains(property);
 	}
 
 	private static ImmutableList<Klass> getTopmostClassesImplementing(

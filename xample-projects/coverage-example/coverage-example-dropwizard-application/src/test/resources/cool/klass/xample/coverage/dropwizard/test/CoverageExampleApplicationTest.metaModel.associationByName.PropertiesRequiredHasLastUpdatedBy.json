@@ -4,24 +4,24 @@
 	"associationEnds": [
 		{
 			"name": "propertiesRequiredLastUpdatedBy",
+			"direction": "source",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "PropertiesRequired"
 			},
-			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": [],
 			"display": null
 		},
 		{
 			"name": "lastUpdatedBy",
+			"direction": "target",
 			"multiplicity": "1..1",
 			"resultType":
 			{
 				"name": "User"
 			},
-			"direction": "target",
 			"associationEndModifiers": [
 				{
 					"keyword": "lastUpdatedBy"

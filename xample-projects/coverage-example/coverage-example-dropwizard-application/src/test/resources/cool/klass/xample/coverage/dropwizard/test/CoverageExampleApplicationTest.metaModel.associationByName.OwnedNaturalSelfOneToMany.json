@@ -4,24 +4,24 @@
 	"associationEnds": [
 		{
 			"name": "source",
+			"direction": "source",
 			"multiplicity": "0..1",
 			"resultType":
 			{
 				"name": "OwnedNaturalSelfOneToManyNode"
 			},
-			"direction": "source",
 			"associationEndModifiers": [],
 			"orderBys": [],
 			"display": null
 		},
 		{
 			"name": "targets",
+			"direction": "target",
 			"multiplicity": "0..*",
 			"resultType":
 			{
 				"name": "OwnedNaturalSelfOneToManyNode"
 			},
-			"direction": "target",
 			"associationEndModifiers": [
 				{
 					"keyword": "owned"
