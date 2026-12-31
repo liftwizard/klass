@@ -116,6 +116,7 @@ public class AntlrDisplay
 			this.thisMemberReferencePath.getAssociationEndReferences(),
 			this.getAssociationEndNames()
 				.newWithAll(associationEnds.flatCollect(AntlrAssociationEnd::getOwnerReferences))
+				.newWithAll(associationEnds.collect(AntlrAssociationEnd::getTypeReference))
 				.newWithAll(associationEnds)
 		);
 	}
