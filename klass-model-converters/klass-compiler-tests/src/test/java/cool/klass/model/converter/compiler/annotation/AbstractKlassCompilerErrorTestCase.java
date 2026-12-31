@@ -77,20 +77,21 @@ public abstract class AbstractKlassCompilerErrorTestCase
 	{
 		ImmutableList<CompilerAnnotation> compilerAnnotations = compilationResult.compilerAnnotations();
 		var renderer = new CompilerAnnotationRenderer(ColorSchemeProvider.getByName("dark"));
-		MutableList<String> expectedLogFileNames = Lists.mutable.empty();
+		MutableList<String> expectedFileNames = Lists.mutable.empty();
 
 		for (CompilerAnnotation compilerAnnotation : compilerAnnotations)
 		{
-			String annotationSourceName = "%s-%s-%d-%s.log".formatted(
+			String annotationSourceName = "%s-%s-%d-%s.md".formatted(
 				testName,
 				compilerAnnotation.getLines().toReversed().makeString("_"),
 				compilerAnnotation.getCharPositionInLine(),
 				compilerAnnotation.getAnnotationCode()
 			);
 
-			expectedLogFileNames.add(annotationSourceName);
+			expectedFileNames.add(annotationSourceName);
 
-			this.fileMatchExtension.assertFileContents(annotationSourceName, renderer.render(compilerAnnotation));
+			String expectedContents = "```ansi\n" + renderer.render(compilerAnnotation) + "```\n";
+			this.fileMatchExtension.assertFileContents(annotationSourceName, expectedContents);
 		}
 
 		ImmutableListMultimap<Object, CompilerAnnotation> annotationsByKey = compilerAnnotations.groupBy(
@@ -108,7 +109,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 			}
 		});
 
-		return expectedLogFileNames.toImmutable();
+		return expectedFileNames.toImmutable();
 	}
 
 	private ImmutableList<Object> getAnnotationKey(CompilerAnnotation compilerAnnotation)
@@ -130,7 +131,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 			return Lists.immutable.empty();
 		}
 
-		var annotationFilePattern = "-\\d+(_\\d+)*-\\d+-[A-Z]{3}_[A-Z]{3}_[A-Z]{2,3}\\.log";
+		var annotationFilePattern = "-\\d+(_\\d+)*-\\d+-[A-Z]{3}_[A-Z]{3}_[A-Z]{2,3}\\.md";
 		FilenameFilter annotationFileFilter = (dir, name) -> name.matches(this.getTestName() + annotationFilePattern);
 		File[] annotationFiles = resourcesDir.listFiles(annotationFileFilter);
 
@@ -143,7 +144,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 
 		assertThat(actualFileNames.toSortedListBy(CompilerAnnotationKey::parseAnnotationFilename))
 			.as(
-				"Extra or missing annotation log files found in src/test/resources/%s",
+				"Extra or missing annotation files found in src/test/resources/%s",
 				this.getClass().getPackage().getName().replace('.', '/')
 			)
 			.isEqualTo(expectedFileNames.toSortedListBy(CompilerAnnotationKey::parseAnnotationFilename));
@@ -161,11 +162,11 @@ public abstract class AbstractKlassCompilerErrorTestCase
 		);
 		CompilationResult compilationResult = ParseResult.combine(parseResults).compile();
 
-		ImmutableList<String> expectedLogFileNames = this.assertCompilerAnnotationsExist(
+		ImmutableList<String> expectedFileNames = this.assertCompilerAnnotationsExist(
 			compilationResult,
 			this.getTestName()
 		);
-		this.assertNoExtraAnnotationFilesExist(expectedLogFileNames);
+		this.assertNoExtraAnnotationFilesExist(expectedFileNames);
 
 		if (expectDomainModel)
 		{
@@ -199,9 +200,9 @@ public abstract class AbstractKlassCompilerErrorTestCase
 
 		public static CompilerAnnotationKey parseAnnotationFilename(String annotationFilename)
 		{
-			// TestName-LineNumbers-ColumnNumber-ErrorCode.log
+			// TestName-LineNumbers-ColumnNumber-ErrorCode.md
 			// Where LineNumbers can be a single number or multiple numbers joined by underscores
-			var regex = ".*?-(\\d+(?:_\\d+)*?)-(\\d+)-([A-Z]{3}_[A-Z]{3}_[A-Z]{2,3})\\.log";
+			var regex = ".*?-(\\d+(?:_\\d+)*?)-(\\d+)-([A-Z]{3}_[A-Z]{3}_[A-Z]{2,3})\\.md";
 			Pattern pattern = Pattern.compile(regex);
 			Matcher matcher = pattern.matcher(annotationFilename);
 

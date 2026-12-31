@@ -166,6 +166,3 @@ buildNumber.properties
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/java,maven,intellij+iml,visualstudiocode
-
-# Log files under src/ are test fixtures; this must follow the generated *.log rule above.
-!**/src/**/*.log
