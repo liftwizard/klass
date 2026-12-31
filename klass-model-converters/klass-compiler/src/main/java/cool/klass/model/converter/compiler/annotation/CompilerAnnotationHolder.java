@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -209,7 +210,7 @@ public class CompilerAnnotationHolder
 		ImmutableList<IAntlrElement> underlinedElements = Lists.immutable
 			.<IAntlrElement>withAll(relatedElements)
 			.reject((element) -> element instanceof AntlrNamedElement || element instanceof AntlrReference)
-			.newWithAll(CompilerAnnotationHolder.getPairedElements(locatedElement, givenElements))
+			.newWithAll(CompilerAnnotationHolder.getPairedElements(locatedElement, offendingElements, givenElements))
 			.distinct()
 			.reject(offendingElements::contains);
 		ImmutableList<CompilationUnit> rootCompilationUnits = Lists.immutable
@@ -320,6 +321,7 @@ public class CompilerAnnotationHolder
 	@Nonnull
 	private static ImmutableList<IAntlrElement> getPairedElements(
 		@Nonnull IAntlrElement locatedElement,
+		@Nonnull ListIterable<? extends IAntlrElement> offendingElements,
 		@Nonnull ImmutableList<IAntlrElement> givenElements
 	)
 	{
@@ -335,12 +337,29 @@ public class CompilerAnnotationHolder
 					element instanceof AntlrTopLevelElement && locatedElement.getSurroundingElements().contains(element)
 			)
 			.toImmutableSet();
-		ImmutableList<AntlrReference<?>> pairedReferences = shownElements
+		ImmutableList<AntlrReference<?>> references = shownElements
 			.<AntlrReference<?>>collectIf(AntlrReference.class::isInstance, AntlrReference.class::cast)
-			.select((reference) -> shownDeclarations.contains(reference.getReferencedDeclaration()));
+			.distinct();
+		ListIterable<IAntlrElement> offendingOwnerReferences = offendingElements
+			.selectInstancesOf(AntlrProperty.class)
+			.flatCollect(AntlrProperty::getOwnerReferences);
+		ImmutableList<AntlrReference<?>> linkingReferences = references
+			.select(givenElements::contains)
+			.reject(offendingElements::contains)
+			.reject(offendingOwnerReferences::contains);
+		ImmutableList<AntlrReference<?>> pairedReferences = references.select(
+			(reference) ->
+				shownDeclarations.contains(reference.getReferencedDeclaration()) ||
+				(linkingReferences.contains(reference) &&
+					linkingReferences.count(
+						(each) -> each.getReferencedDeclaration() == reference.getReferencedDeclaration()
+					) > 1)
+		);
 		return Lists.immutable
 			.<IAntlrElement>withAll(pairedReferences)
-			.newWithAll(pairedReferences.collect(AntlrReference::getReferencedDeclaration));
+			.newWithAll(
+				pairedReferences.collect(AntlrReference::getReferencedDeclaration).select(shownDeclarations::contains)
+			);
 	}
 
 	@Nonnull
