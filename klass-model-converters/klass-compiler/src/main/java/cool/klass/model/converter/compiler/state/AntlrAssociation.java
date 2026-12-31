@@ -36,6 +36,7 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -142,6 +143,17 @@ public class AntlrAssociation
 	public MutableList<AntlrAssociationEnd> getAssociationEnds()
 	{
 		return this.associationEnds.asUnmodifiable();
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.associationEnds.forEachWith(IAntlrElement::visit, procedure);
+		if (this.relationship != null)
+		{
+			this.relationship.visit(procedure);
+		}
 	}
 
 	public int getNumAssociationEnds()

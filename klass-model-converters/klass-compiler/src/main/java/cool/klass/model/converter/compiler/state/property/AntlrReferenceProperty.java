@@ -36,6 +36,7 @@ import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferenceProp
 import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -222,6 +223,15 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	@Nonnull
 	@Override
 	public abstract ReferencePropertyBuilder<?, ?, ?> build();
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.getTypeReference().visit(procedure);
+		this.orderBy.ifPresent((orderBy) -> orderBy.visit(procedure));
+		this.displays.forEachWith(IAntlrElement::visit, procedure);
+	}
 
 	public AntlrMultiplicity getMultiplicity()
 	{

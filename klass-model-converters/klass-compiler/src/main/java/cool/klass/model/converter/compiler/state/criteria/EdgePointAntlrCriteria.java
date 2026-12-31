@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.criteria.EdgePointCriteriaImpl.EdgePointCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -156,6 +157,13 @@ public class EdgePointAntlrCriteria
 	{
 		// An equalsEdgePoint criteria matches every version of a row, so it excludes none
 		return false;
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.getMemberExpressionValue().visit(procedure);
 	}
 
 	@Override

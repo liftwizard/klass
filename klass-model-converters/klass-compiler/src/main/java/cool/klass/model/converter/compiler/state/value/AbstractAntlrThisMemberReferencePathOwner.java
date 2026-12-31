@@ -21,7 +21,9 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 
 public abstract class AbstractAntlrThisMemberReferencePathOwner
 	extends AntlrElement
@@ -38,6 +40,16 @@ public abstract class AbstractAntlrThisMemberReferencePathOwner
 	public AntlrThisMemberReferencePath getThisMemberReferencePath()
 	{
 		return this.thisMemberReferencePath;
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		if (this.thisMemberReferencePath != null)
+		{
+			this.thisMemberReferencePath.visit(procedure);
+		}
 	}
 
 	@Override

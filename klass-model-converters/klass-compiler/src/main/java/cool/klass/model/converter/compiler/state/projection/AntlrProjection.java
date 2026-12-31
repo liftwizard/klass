@@ -34,6 +34,7 @@ import cool.klass.model.meta.domain.projection.AbstractProjectionElement.Project
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -128,6 +129,13 @@ public class AntlrProjection
 	public void enterParameterDeclarationList(@Nonnull AntlrParameterDeclarationList parameterDeclarationList)
 	{
 		this.parameterDeclarationList = Optional.of(parameterDeclarationList);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		super.visit(procedure);
+		this.classifierReference.visit(procedure);
 	}
 
 	@Nonnull

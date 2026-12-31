@@ -33,6 +33,7 @@ import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
 import cool.klass.model.meta.domain.order.OrderByMemberReferencePathImpl.OrderByMemberReferencePathBuilder;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -105,6 +106,13 @@ public class AntlrOrderBy
 	public ImmutableList<AntlrOrderByMemberReferencePath> getOrderByMemberReferencePaths()
 	{
 		return this.orderByMemberReferencePaths.toImmutable();
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.orderByMemberReferencePaths.forEachWith(IAntlrElement::visit, procedure);
 	}
 
 	@Override

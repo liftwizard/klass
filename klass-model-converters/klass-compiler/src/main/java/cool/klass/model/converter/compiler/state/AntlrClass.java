@@ -44,6 +44,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -359,6 +360,15 @@ public class AntlrClass
 	public Optional<AntlrToken> getAbstractKeyword()
 	{
 		return this.abstractKeyword;
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.superClassReference.ifPresent((reference) -> reference.visit(procedure));
+		this.visitInterfaceReferencesAndMembers(procedure);
+		this.declaredParameterizedProperties.forEachWith(IAntlrElement::visit, procedure);
 	}
 
 	@Override

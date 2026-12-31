@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.meta.domain.value.AbstractMemberReferencePath.AbstractMemberReferencePathBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -138,6 +139,17 @@ public abstract class AntlrMemberReferencePath
 	public AntlrDataTypePropertyReference getDataTypePropertyReference()
 	{
 		return this.dataTypePropertyReference;
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.associationEndReferences.forEachWith(IAntlrElement::visit, procedure);
+		if (this.dataTypePropertyReference != null)
+		{
+			this.dataTypePropertyReference.visit(procedure);
+		}
 	}
 
 	@Nonnull

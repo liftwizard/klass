@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 
 public class AntlrRelationship
 	extends AntlrElement
@@ -68,6 +69,13 @@ public class AntlrRelationship
 	public AntlrCriteria getCriteria()
 	{
 		return this.criteria;
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.criteria.visit(procedure);
 	}
 
 	@Nonnull

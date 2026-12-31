@@ -36,6 +36,7 @@ import cool.klass.model.meta.domain.api.DataType.DataTypeGetter;
 import cool.klass.model.meta.domain.parameter.ParameterImpl.ParameterBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
 
@@ -145,6 +146,13 @@ public abstract class AntlrParameter
 	public void enterModifier(AntlrModifier modifier)
 	{
 		this.modifiers.add(modifier);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.dataTypeReference.visit(procedure);
 	}
 
 	// <editor-fold desc="Report Compiler Errors">

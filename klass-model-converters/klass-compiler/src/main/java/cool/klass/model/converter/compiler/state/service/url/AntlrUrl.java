@@ -40,6 +40,7 @@ import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -119,6 +120,14 @@ public class AntlrUrl
 	public AntlrServiceGroup getServiceGroup()
 	{
 		return this.serviceGroup;
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.urlParameters.getParameters().forEachWith(IAntlrElement::visit, procedure);
+		this.services.forEachWith(IAntlrElement::visit, procedure);
 	}
 
 	public MutableList<AntlrService> getServices()

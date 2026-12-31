@@ -26,6 +26,7 @@ import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.criteria.AbstractBinaryCriteria.AbstractBinaryCriteriaBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
 
@@ -47,6 +48,14 @@ public abstract class AntlrBinaryCriteria
 	@Nonnull
 	@Override
 	public abstract AbstractBinaryCriteriaBuilder<?> getElementBuilder();
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.left.visit(procedure);
+		this.right.visit(procedure);
+	}
 
 	public AntlrCriteria getLeft()
 	{
