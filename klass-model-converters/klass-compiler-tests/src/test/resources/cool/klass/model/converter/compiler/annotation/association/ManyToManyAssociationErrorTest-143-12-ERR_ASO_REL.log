@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'ActorMovie' has no relationship[m
+[31mError: Association 'InvalidModifiers' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:143:13)
 
 [39m  1║ [35mpackage [39mdummy
-[39m143║ [35massociation [39mActorMovie
-[39m   ║ [31m            ^^^^^^^^^^
+[39m143║ [35massociation [39mInvalidModifiers
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^
 [39m144║ [36m{
 [39m147║ [36m}
 [m

@@ -45,8 +45,6 @@ public final class AssociationEndImpl
 	@Nonnull
 	private final AssociationImpl owningAssociation;
 
-	private final boolean holdsForeignKey;
-
 	@Nonnull
 	private Optional<ThisMemberReferencePath> display = Optional.empty();
 
@@ -59,13 +57,11 @@ public final class AssociationEndImpl
 		@Nonnull KlassImpl type,
 		@Nonnull KlassImpl owningClass,
 		@Nonnull AssociationImpl owningAssociation,
-		@Nonnull Multiplicity multiplicity,
-		boolean holdsForeignKey
+		@Nonnull Multiplicity multiplicity
 	)
 	{
 		super(elementContext, macroElement, sourceCode, ordinal, nameContext, type, owningClass, multiplicity);
 		this.owningAssociation = Objects.requireNonNull(owningAssociation);
-		this.holdsForeignKey = holdsForeignKey;
 	}
 
 	@Nonnull
@@ -87,12 +83,6 @@ public final class AssociationEndImpl
 	public AssociationImpl getOwningAssociation()
 	{
 		return this.owningAssociation;
-	}
-
-	@Override
-	public boolean holdsForeignKey()
-	{
-		return this.holdsForeignKey;
 	}
 
 	@Nonnull
@@ -125,8 +115,6 @@ public final class AssociationEndImpl
 		@Nonnull
 		private final AssociationBuilder owningAssociation;
 
-		private final boolean holdsForeignKey;
-
 		@Nonnull
 		private Optional<ThisMemberReferencePathBuilder> display = Optional.empty();
 
@@ -139,8 +127,7 @@ public final class AssociationEndImpl
 			@Nonnull KlassBuilder type,
 			@Nonnull KlassBuilder owningClassBuilder,
 			@Nonnull AssociationBuilder owningAssociation,
-			@Nonnull Multiplicity multiplicity,
-			boolean holdsForeignKey
+			@Nonnull Multiplicity multiplicity
 		)
 		{
 			super(
@@ -154,7 +141,6 @@ public final class AssociationEndImpl
 				multiplicity
 			);
 			this.owningAssociation = Objects.requireNonNull(owningAssociation);
-			this.holdsForeignKey = holdsForeignKey;
 		}
 
 		public void setDisplay(@Nonnull Optional<ThisMemberReferencePathBuilder> display)
@@ -182,8 +168,7 @@ public final class AssociationEndImpl
 				this.typeBuilder.getElement(),
 				(KlassImpl) this.owningClassifierBuilder.getElement(),
 				this.owningAssociation.getElement(),
-				this.multiplicity,
-				this.holdsForeignKey
+				this.multiplicity
 			);
 		}
 	}

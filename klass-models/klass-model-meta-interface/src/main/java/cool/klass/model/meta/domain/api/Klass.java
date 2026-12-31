@@ -20,6 +20,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.meta.domain.api.mapping.ClassMapping;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -197,6 +198,9 @@ public interface Klass
 	Optional<Klass> getSuperClass();
 
 	ImmutableList<Klass> getSubClasses();
+
+	@Nonnull
+	ClassMapping getMapping();
 
 	boolean isUser();
 

@@ -169,8 +169,7 @@ public class AntlrAssociationEnd
 			this.getType().getElementBuilder(),
 			this.owningClass.getElementBuilder(),
 			this.owningAssociation.getElementBuilder(),
-			this.multiplicity.getMultiplicity(),
-			this.hasForeignKeys()
+			this.multiplicity.getMultiplicity()
 		);
 
 		ImmutableList<ModifierBuilder> modifiers = this.getModifiers().collect(AntlrModifier::build).toImmutable();

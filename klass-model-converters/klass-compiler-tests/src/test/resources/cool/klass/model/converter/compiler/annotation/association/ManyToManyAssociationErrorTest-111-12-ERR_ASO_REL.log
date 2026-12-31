@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'StudentCourse' has no relationship[m
+[31mError: Association 'NeitherEndOwned' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:111:13)
 
 [39m  1║ [35mpackage [39mdummy
-[39m111║ [35massociation [39mStudentCourse
-[39m   ║ [31m            ^^^^^^^^^^^^^
+[39m111║ [35massociation [39mNeitherEndOwned
+[39m   ║ [31m            ^^^^^^^^^^^^^^^
 [39m112║ [36m{
 [39m115║ [36m}
 [m

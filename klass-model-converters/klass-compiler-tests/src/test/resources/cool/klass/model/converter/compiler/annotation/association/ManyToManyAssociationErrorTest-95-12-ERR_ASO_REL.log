@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'PlayerTeam' has no relationship[m
+[31mError: Association 'BothEndsOwned' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:95:13)
 
 [39m 1║ [35mpackage [39mdummy
-[39m95║ [35massociation [39mPlayerTeam
-[39m  ║ [31m            ^^^^^^^^^^
+[39m95║ [35massociation [39mBothEndsOwned
+[39m  ║ [31m            ^^^^^^^^^^^^^
 [39m96║ [36m{
 [39m99║ [36m}
 [m

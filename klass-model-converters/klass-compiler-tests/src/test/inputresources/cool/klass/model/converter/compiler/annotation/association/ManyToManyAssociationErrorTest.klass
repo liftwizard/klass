@@ -16,7 +16,7 @@ class TagNote
     tagName: String private;
 }
 
-association QuestionTag
+association QuestionTagOK
 {
     questions: Question[0..*]
         orderBy: this.id;
@@ -24,7 +24,7 @@ association QuestionTag
         orderBy: this.name;
 }
 
-association TagHasNotes
+association TagHasNotesOK
 {
     tag  : Tag[1..1];
     notes: TagNote[0..*];
@@ -41,13 +41,13 @@ class Label
     labelGroupName: String private;
 }
 
-association LabelGroupHasLabels
+association LabelGroupHasLabelsOK
 {
     labelGroup: LabelGroup[1..1];
     labels    : Label[0..*] owned;
 }
 
-association QuestionLabel
+association QuestionLabelOwnedTwiceOK
 {
     labeledQuestions: Question[0..*];
     questionLabels  : Label[0..*] owned;
@@ -58,7 +58,7 @@ class Employee
     id: Long id;
 }
 
-association ManagersHaveReports
+association SelfManyToManyOK
 {
     managers: Employee[0..*];
     reports : Employee[0..*] owned;
@@ -74,7 +74,7 @@ class Topic
     id: Long id;
 }
 
-association ArticleTopic
+association WithRelationship
 {
     articles: Article[0..*];
     topics  : Topic[0..*] owned;
@@ -92,7 +92,7 @@ class Team
     id: Long id;
 }
 
-association PlayerTeam
+association BothEndsOwned
 {
     players: Player[0..*] owned;
     teams  : Team[0..*] owned;
@@ -108,7 +108,7 @@ class Course
     id: Long id;
 }
 
-association StudentCourse
+association NeitherEndOwned
 {
     students: Student[0..*];
     courses : Course[0..*];
@@ -124,7 +124,7 @@ class Book
     id: Long id;
 }
 
-association AuthorBook
+association UnownedEndRequired
 {
     authors: Author[1..*];
     books  : Book[1..*] owned;
@@ -140,7 +140,7 @@ class Movie
     id: Long id;
 }
 
-association ActorMovie
+association InvalidModifiers
 {
     actors: Actor[0..*] private;
     movies: Movie[0..*] owned final;
@@ -157,7 +157,7 @@ class Venue
     id: Long id;
 }
 
-association EventVenue
+association MixedTemporality
 {
     events: Event[0..*];
     venues: Venue[0..*] owned;
@@ -175,7 +175,7 @@ class Worker
     id: Long id;
 }
 
-association ShiftWorker
+association ValidTemporalEnds
 {
     shifts : Shift[0..*];
     workers: Worker[0..*] owned;
@@ -192,7 +192,7 @@ class Reviewer
     key: String key;
 }
 
-association DraftReviewer
+association TransientEnd
 {
     drafts   : Draft[0..*];
     reviewers: Reviewer[0..*] owned;
@@ -208,7 +208,7 @@ class Ingredient
     name: String key;
 }
 
-association RecipeIngredient
+association IrregularPluralOK
 {
     recipes             : Recipe[0..*];
     ingredientCollection: Ingredient[0..*] owned;
@@ -224,7 +224,7 @@ class Club
     id: Long id;
 }
 
-association PersonClub
+association SameSingularEndNames
 {
     persons: Person[0..*];
     people : Club[0..*] owned;
@@ -242,7 +242,7 @@ class Meter
     id: Long id;
 }
 
-association GaugeMeter
+association LinkColumnMatchesSystemColumn
 {
     systems: Gauge[0..*];
     meters : Meter[0..*] owned;

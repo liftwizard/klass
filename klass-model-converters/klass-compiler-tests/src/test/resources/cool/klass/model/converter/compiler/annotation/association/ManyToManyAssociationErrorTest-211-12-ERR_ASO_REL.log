@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'RecipeIngredient' has no relationship[m
+[31mError: Association 'IrregularPluralOK' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:211:13)
 
 [39m  1║ [35mpackage [39mdummy
-[39m211║ [35massociation [39mRecipeIngredient
-[39m   ║ [31m            ^^^^^^^^^^^^^^^^
+[39m211║ [35massociation [39mIrregularPluralOK
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^
 [39m212║ [36m{
 [39m215║ [36m}
 [m

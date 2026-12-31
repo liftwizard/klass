@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'ManagersHaveReports' has no relationship[m
+[31mError: Association 'SelfManyToManyOK' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:61:13)
 
 [39m 1║ [35mpackage [39mdummy
-[39m61║ [35massociation [39mManagersHaveReports
-[39m  ║ [31m            ^^^^^^^^^^^^^^^^^^^
+[39m61║ [35massociation [39mSelfManyToManyOK
+[39m  ║ [31m            ^^^^^^^^^^^^^^^^
 [39m62║ [36m{
 [39m65║ [36m}
 [m

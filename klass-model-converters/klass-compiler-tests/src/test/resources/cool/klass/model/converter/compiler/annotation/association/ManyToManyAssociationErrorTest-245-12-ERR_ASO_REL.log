@@ -1,11 +1,11 @@
 ════════════════════════════════════════ [35mERR_ASO_REL[m ════════════════════════════════════════
-[31mError: Association 'GaugeMeter' has no relationship[m
+[31mError: Association 'LinkColumnMatchesSystemColumn' has no relationship[m
 
 At (ManyToManyAssociationErrorTest.klass:245:13)
 
 [39m  1║ [35mpackage [39mdummy
-[39m245║ [35massociation [39mGaugeMeter
-[39m   ║ [31m            ^^^^^^^^^^
+[39m245║ [35massociation [39mLinkColumnMatchesSystemColumn
+[39m   ║ [31m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [39m246║ [36m{
 [39m249║ [36m}
 [m
