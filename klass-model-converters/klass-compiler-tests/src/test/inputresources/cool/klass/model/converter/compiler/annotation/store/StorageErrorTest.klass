@@ -1,0 +1,213 @@
+package example
+
+class Parent
+{
+    key: String key;
+    name: String;
+}
+
+class Child
+{
+    key: String key;
+    age: Integer;
+}
+
+association ParentHasChildren
+{
+    parent: Parent[1..1];
+    children: Child[0..*];
+}
+
+table PARENT
+{
+    KEY: String key;
+    NAME: String;
+}
+
+table DUPLICATE_TABLE
+{
+}
+
+table DUPLICATE_TABLE
+{
+}
+
+table badTableName
+{
+    badColumnName: String;
+    UNKNOWN_TYPE: NoSuchEnumeration;
+    DUPLICATE_COLUMN: String;
+    DUPLICATE_COLUMN: Integer;
+}
+
+map class NoSuchClass to PARENT
+{
+}
+
+map association NoSuchAssociation
+{
+}
+
+map class Parent to PARENT
+{
+    name: NAME;
+}
+
+table CHILD
+{
+    KEY: String key;
+    YEARS: String;
+    OPTIONAL_PARENT_KEY: String?;
+}
+
+map class Child to CHILD
+{
+    join CHILD.KEY == PARENT.KEY;
+    noSuchProperty: KEY;
+    key: NO_SUCH_COLUMN;
+    age: YEARS;
+    age: KEY;
+}
+
+map association ParentHasChildren
+{
+    join PARENT.KEY == CHILD.OPTIONAL_PARENT_KEY;
+}
+
+class UnknownTable
+{
+    key: String key;
+}
+
+map class UnknownTable to NO_SUCH_TABLE
+{
+}
+
+class MappedTwice
+{
+    key: String key;
+}
+
+map class MappedTwice to MAPPED_TWICE
+{
+}
+
+map class MappedTwice to MAPPED_TWICE
+{
+}
+
+class SharedColumn
+{
+    key: String key;
+    first: String;
+    second: String;
+}
+
+table SHARED_COLUMN
+{
+    KEY: String key;
+    VALUE: String;
+}
+
+map class SharedColumn to SHARED_COLUMN
+{
+    first: VALUE;
+    second: VALUE;
+}
+
+class ExternalTable
+{
+    name: String key;
+}
+
+table EXTERNAL_TABLE external
+{
+}
+
+class SharedTable
+{
+    name: String key;
+}
+
+map class SharedTable to EXTERNAL_TABLE
+{
+}
+
+class JoinSource
+{
+    id: Long key;
+}
+
+class JoinTarget
+{
+    id: Long key;
+    sourceId: Long private;
+}
+
+association JoinedTwice
+{
+    joinedTwiceSource: JoinSource[1..1];
+    joinedTwiceTargets: JoinTarget[0..*];
+
+    relationship this.id == JoinTarget.sourceId
+}
+
+map association JoinedTwice
+{
+    join JOIN_SOURCE.ID == JOIN_TARGET.SOURCE_ID;
+}
+
+class JoinedClass
+{
+    id: Long key;
+}
+
+table JOINED_CLASS
+{
+    REVERSED_ID: Long;
+    TEXT_ID: String;
+}
+
+association MissingJoin
+{
+    missingJoinSource: JoinSource[1..1];
+    missingJoinTargets: JoinedClass[0..*];
+}
+
+map association MissingJoin
+{
+}
+
+association ReversedJoin
+{
+    reversedJoinSource: JoinSource[1..1];
+    reversedJoinTargets: JoinedClass[0..*];
+}
+
+map association ReversedJoin
+{
+    join JOINED_CLASS.REVERSED_ID == JOIN_SOURCE.ID;
+}
+
+association MismatchedJoinTypes
+{
+    mismatchedSource: JoinSource[1..1];
+    mismatchedTargets: JoinedClass[0..*];
+}
+
+map association MismatchedJoinTypes
+{
+    join JOIN_SOURCE.ID == JOINED_CLASS.TEXT_ID;
+}
+
+association UnknownLinks
+{
+    unknownLinkSources: JoinSource[0..*];
+    unknownLinkTargets: JoinTarget[0..*] owned;
+}
+
+map association UnknownLinks
+{
+    join JOIN_SOURCE.ID == NO_SUCH_LINK_TABLE.SOURCE_ID;
+    join JOIN_TARGET.NO_SUCH_KEY == JOIN_TARGET.ID;
+}

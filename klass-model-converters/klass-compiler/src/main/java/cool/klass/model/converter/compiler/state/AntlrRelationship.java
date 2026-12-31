@@ -112,7 +112,7 @@ public class AntlrRelationship
 
 	private void reportMissingJoin(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.criteria.isMissingJoin())
+		if (this.criteria.isMissingJoin() && !this.association.isJoined() && !this.association.hasMapping())
 		{
 			this.reportUnsupported(
 				compilerAnnotationHolder,

@@ -1,0 +1,18 @@
+════════════════════════════════════════ [35mERR_MAP_JON[m ════════════════════════════════════════
+[31mError: Class 'Child' has no superclass to join.[m
+
+At (StorageErrorTest.klass:65:5)
+
+[39m 1║ [35mpackage [39mexample
+[39m63║ [35mmap [35mclass [39mChild [35mto [39mCHILD
+[39m  ║ [31m          [38;5;8m-----[31m
+[39m64║ [36m{
+[39m65║     [35mjoin [39mCHILD[36m.[39mKEY [35m== [39mPARENT[36m.[39mKEY[36m;
+[39m  ║ [31m    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[39m70║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:65:5[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m65[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

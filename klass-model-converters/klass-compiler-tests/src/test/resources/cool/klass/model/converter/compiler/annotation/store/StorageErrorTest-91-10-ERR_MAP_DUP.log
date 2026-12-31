@@ -1,0 +1,20 @@
+════════════════════════════════════════ [35mERR_MAP_DUP[m ════════════════════════════════════════
+[31mError: Duplicate mapping of class 'MappedTwice'.[m
+
+At (StorageErrorTest.klass:91:11)
+
+[39m 1║ [35mpackage [39mexample
+[39m91║ [35mmap [35mclass [39mMappedTwice [35mto [39mMAPPED_TWICE
+[39m  ║ [31m          ^^^^^^^^^^^
+[39m92║ [36m{
+[39m93║ [36m}
+[39m95║ [35mmap [35mclass [39mMappedTwice [35mto [39mMAPPED_TWICE
+[39m  ║ [31m          ^^^^^^^^^^^
+[39m96║ [36m{
+[39m97║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:91:11[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m91[m
+[36mCharacter: [m11
+═════════════════════════════════════════════════════════════════════════════════════════════

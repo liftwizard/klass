@@ -1,0 +1,20 @@
+════════════════════════════════════════ [35mERR_MTM_MOD[m ════════════════════════════════════════
+[31mError: Expected the modifiers of 'Actor.movies', an end of many-to-many association 'InvalidModifiers', to be one of [owned] but found 'final'.[m
+
+At (ManyToManyAssociationErrorTest.klass:146:31)
+
+[39m  1║ [35mpackage [39mdummy
+[39m143║ [35massociation [39mInvalidModifiers
+[39m   ║ [31m            [38;5;8m----------------[31m
+[39m144║ [36m{
+[39m145║     [39mactors[36m: [39mActor[36m[[34m0[36m..[34m*[36m] [32mprivate[36m;
+[39m   ║ [31m            [38;5;8m-----[31m
+[39m146║     [39mmovies[36m: [39mMovie[36m[[34m0[36m..[34m*[36m] [32mowned [32mfinal[36m;
+[39m   ║ [31m    [38;5;8m------[31m                    ^^^^^
+[39m147║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:146:31[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m146[m
+[36mCharacter: [m31
+═════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,22 @@
+════════════════════════════════════════ [35mERR_TBL_EXT[m ════════════════════════════════════════
+[31mError: External table 'EXTERNAL_TABLE' has no column 'NAME' for property 'ExternalTable.name'.[m
+
+At (StorageErrorTest.klass:123:7)
+
+[39m  1║ [35mpackage [39mexample
+[39m118║ [35mclass [39mExternalTable
+[39m   ║ [31m      [38;5;8m-------------[31m
+[39m119║ [36m{
+[39m120║     [39mname[36m: [35mString [32mkey[36m;
+[39m   ║ [31m    [38;5;8m----[31m
+[39m121║ [36m}
+[39m123║ [35mtable [39mEXTERNAL_TABLE [32mexternal
+[39m   ║ [31m      ^^^^^^^^^^^^^^
+[39m124║ [36m{
+[39m125║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:123:7[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m123[m
+[36mCharacter: [m7
+═════════════════════════════════════════════════════════════════════════════════════════════

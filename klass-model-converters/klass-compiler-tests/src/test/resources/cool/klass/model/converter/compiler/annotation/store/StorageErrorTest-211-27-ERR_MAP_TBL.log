@@ -1,0 +1,17 @@
+════════════════════════════════════════ [35mERR_MAP_TBL[m ════════════════════════════════════════
+[31mError: Cannot find table 'NO_SUCH_LINK_TABLE'.[m
+
+At (StorageErrorTest.klass:211:28)
+
+[39m  1║ [35mpackage [39mexample
+[39m209║ [35mmap [35massociation [39mUnknownLinks
+[39m210║ [36m{
+[39m211║     [35mjoin [39mJOIN_SOURCE[36m.[39mID [35m== [39mNO_SUCH_LINK_TABLE[36m.[39mSOURCE_ID[36m;
+[39m   ║ [31m                           ^^^^^^^^^^^^^^^^^^
+[39m213║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:211:28[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m211[m
+[36mCharacter: [m28
+═════════════════════════════════════════════════════════════════════════════════════════════

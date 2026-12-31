@@ -375,6 +375,16 @@ public abstract class AntlrClassifier
 		return this.getAllModifiers().anySatisfy(AntlrModifier::isTransient);
 	}
 
+	public boolean isSystemTemporal()
+	{
+		return this.getAllDataTypeProperties().anySatisfy(AntlrDataTypeProperty::isSystemRange);
+	}
+
+	public boolean isValidTemporal()
+	{
+		return this.getAllDataTypeProperties().anySatisfy(AntlrDataTypeProperty::isValidRange);
+	}
+
 	public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 	{
 		Objects.requireNonNull(antlrDataTypeProperty);

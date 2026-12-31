@@ -1,0 +1,34 @@
+════════════════════════════════════════ [35mERR_MAP_COL[m ════════════════════════════════════════
+[31mError: Properties 'SharedColumn.first', 'SharedColumn.second' are stored in the same column 'SHARED_COLUMN.VALUE'.[m
+
+At (StorageErrorTest.klass:114:12)
+
+[39m  1║ [35mpackage [39mexample
+[39m 99║ [35mclass [39mSharedColumn
+[39m   ║ [31m      [38;5;8m------------[31m
+[39m100║ [36m{
+[39m102║     [39mfirst[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m-----[31m
+[39m103║     [39msecond[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m------[31m
+[39m104║ [36m}
+[39m106║ [35mtable [39mSHARED_COLUMN
+[39m   ║ [31m      [38;5;8m-------------[31m
+[39m107║ [36m{
+[39m109║     [39mVALUE[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m-----[31m
+[39m110║ [36m}
+[39m112║ [35mmap [35mclass [39mSharedColumn [35mto [39mSHARED_COLUMN
+[39m   ║ [31m                          [38;5;8m-------------[31m
+[39m113║ [36m{
+[39m114║     [39mfirst[36m: [39mVALUE[36m;
+[39m   ║ [31m           ^^^^^
+[39m115║     [39msecond[36m: [39mVALUE[36m;
+[39m   ║ [31m            ^^^^^
+[39m116║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:114:12[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m114[m
+[36mCharacter: [m12
+═════════════════════════════════════════════════════════════════════════════════════════════

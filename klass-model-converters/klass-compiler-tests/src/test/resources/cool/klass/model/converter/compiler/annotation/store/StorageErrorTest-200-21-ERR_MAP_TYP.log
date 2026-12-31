@@ -1,0 +1,28 @@
+════════════════════════════════════════ [35mERR_MAP_TYP[m ════════════════════════════════════════
+[31mError: Column 'JOIN_SOURCE.ID' has type 'Long' but column 'JOINED_CLASS.TEXT_ID' has type 'String'.[m
+
+At (StorageErrorTest.klass:200:22)
+
+[39m  1║ [35mpackage [39mexample
+[39m136║ [35mclass [39mJoinSource
+[39m137║ [36m{
+[39m138║     [39mid[36m: [35mLong [32mkey[36m;
+[39m   ║ [31m        ^^^^
+[39m139║ [36m}
+[39m165║ [35mtable [39mJOINED_CLASS
+[39m   ║ [31m      [38;5;8m------------[31m
+[39m166║ [36m{
+[39m168║     [39mTEXT_ID[36m: [35mString[36m;
+[39m   ║ [31m    [38;5;8m-------[31m  ^^^^^^
+[39m169║ [36m}
+[39m198║ [35mmap [35massociation [39mMismatchedJoinTypes
+[39m199║ [36m{
+[39m200║     [35mjoin [39mJOIN_SOURCE[36m.[39mID [35m== [39mJOINED_CLASS[36m.[39mTEXT_ID[36m;
+[39m   ║ [31m         [38;5;8m-----------[31m [38;5;8m--[31m    [38;5;8m------------[31m [38;5;8m-------[31m
+[39m201║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:200:22[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m200[m
+[36mCharacter: [m22
+═════════════════════════════════════════════════════════════════════════════════════════════

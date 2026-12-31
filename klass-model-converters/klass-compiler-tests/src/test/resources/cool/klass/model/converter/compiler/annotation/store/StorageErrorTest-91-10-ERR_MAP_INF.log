@@ -1,0 +1,16 @@
+════════════════════════════════════════ [35mERR_MAP_INF[m ════════════════════════════════════════
+[33mWarning: The mapping of class 'MappedTwice' is inferred and can be removed.[m
+
+At (StorageErrorTest.klass:91:11)
+
+[39m 1║ [35mpackage [39mexample
+[39m91║ [35mmap [35mclass [39mMappedTwice [35mto [39mMAPPED_TWICE
+[39m  ║ [33m          ^^^^^^^^^^^
+[39m92║ [36m{
+[39m93║ [36m}
+[m
+[36mLocation:  [mStorageErrorTest.klass:91:11[m
+[36mFile:      [mStorageErrorTest.klass[m
+[36mLine:      [m91[m
+[36mCharacter: [m11
+═════════════════════════════════════════════════════════════════════════════════════════════

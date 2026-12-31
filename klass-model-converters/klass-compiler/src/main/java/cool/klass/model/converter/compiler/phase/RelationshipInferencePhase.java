@@ -54,6 +54,10 @@ public class RelationshipInferencePhase
 		}
 
 		AntlrAssociation association = this.compilerState.getCompilerWalk().getAssociation();
+		if (!association.hasInferredForeignKeyProperties())
+		{
+			return;
+		}
 		association
 			.getInferredRelationshipText()
 			.ifPresent((text) -> this.runInPlaceCompilerMacro(inPlaceContext, "    relationship " + text));

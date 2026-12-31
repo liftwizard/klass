@@ -1,0 +1,20 @@
+════════════════════════════════════════ [35mERR_MTM_COL[m ════════════════════════════════════════
+[31mError: Ends 'persons' and 'person' of many-to-many association 'SameSingularEndNames' both store a value in 'PERSON_ID'.[m
+
+At (ManyToManyAssociationErrorTest.klass:229:5)
+
+[39m  1║ [35mpackage [39mdummy
+[39m227║ [35massociation [39mSameSingularEndNames
+[39m   ║ [31m            [38;5;8m--------------------[31m
+[39m228║ [36m{
+[39m229║     [39mpersons[36m: [39mPerson[36m[[34m0[36m..[34m*[36m][36m;
+[39m   ║ [31m    ^^^^^^^
+[39m230║     [39mperson [36m: [39mClub[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
+[39m   ║ [31m    ^^^^^^
+[39m231║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:229:5[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m229[m
+[36mCharacter: [m5
+═════════════════════════════════════════════════════════════════════════════════════════════

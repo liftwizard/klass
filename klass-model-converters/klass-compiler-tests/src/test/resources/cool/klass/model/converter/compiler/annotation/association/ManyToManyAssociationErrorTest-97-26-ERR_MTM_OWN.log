@@ -1,0 +1,20 @@
+════════════════════════════════════════ [35mERR_MTM_OWN[m ════════════════════════════════════════
+[31mError: Many-to-many association 'BothEndsOwned' must have exactly one owned end but 'players' and 'teams' are both owned.[m
+
+At (ManyToManyAssociationErrorTest.klass:97:27)
+
+[39m 1║ [35mpackage [39mdummy
+[39m95║ [35massociation [39mBothEndsOwned
+[39m  ║ [31m            [38;5;8m-------------[31m
+[39m96║ [36m{
+[39m97║     [39mplayers[36m: [39mPlayer[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
+[39m  ║ [31m    [38;5;8m-------[31m               ^^^^^
+[39m98║     [39mteams  [36m: [39mTeam[36m[[34m0[36m..[34m*[36m] [32mowned[36m;
+[39m  ║ [31m    [38;5;8m-----[31m               ^^^^^
+[39m99║ [36m}
+[m
+[36mLocation:  [mManyToManyAssociationErrorTest.klass:97:27[m
+[36mFile:      [mManyToManyAssociationErrorTest.klass[m
+[36mLine:      [m97[m
+[36mCharacter: [m27
+═════════════════════════════════════════════════════════════════════════════════════════════

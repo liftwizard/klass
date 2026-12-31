@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -57,6 +58,8 @@ import org.eclipse.collections.impl.tuple.Tuples;
 
 public class StorageResolver
 {
+	private static final ImmutableList<String> SYSTEM_COLUMN_NAMES = Lists.immutable.with("SYSTEM_FROM", "SYSTEM_TO");
+
 	@Nonnull
 	private final AntlrDomainModel domainModel;
 
@@ -102,30 +105,22 @@ public class StorageResolver
 			.select(this::canBeStored)
 			.toImmutable();
 		associations.each((association) ->
-			this.findExplicitJoins(association).ifPresent((joins) -> this.joinsByAssociation.put(association, joins))
+			this.findExplicitJoins(association).ifPresent((joins) -> this.putJoins(association, joins))
 		);
 		associations.each(this::resolveJoins);
 		this.storedClasses.keysView().each(this::resolveKey);
+		associations.select(AntlrElement::hasMacro).each(this::completeVersionJoin);
+
+		this.storedClasses
+			.valuesView()
+			.each((storedClass) -> storedClass.klass().setKeyColumns(this.getOrderedKeyColumns(storedClass.table())));
 
 		this.reportUnusedTables();
 	}
 
 	// <editor-fold desc="Queries">
 	@Nonnull
-	public Optional<ImmutableList<StoredJoin>> findJoins(@Nonnull AntlrAssociation association)
-	{
-		return Optional.ofNullable(this.joinsByAssociation.get(association));
-	}
-
-	@Nonnull
-	public ImmutableList<StoredColumn> getKeyColumns(@Nonnull AntlrClass klass)
-	{
-		StoredClass storedClass = this.storedClasses.get(klass);
-		return storedClass == null ? Lists.immutable.empty() : storedClass.table().getKeyColumns();
-	}
-
-	@Nonnull
-	public ImmutableList<StoredColumn> getReferenceColumns(@Nonnull AntlrAssociationEnd associationEnd)
+	private ImmutableList<StoredColumn> getReferenceColumns(@Nonnull AntlrAssociationEnd associationEnd)
 	{
 		ImmutableList<StoredJoin> joins = this.joinsByAssociation.get(associationEnd.getOwningAssociation());
 		if (joins == null || joins.size() != 1)
@@ -136,6 +131,17 @@ public class StorageResolver
 		return join.isReferenceHeldBySource() == associationEnd.isTargetEnd() ?
 			join.getReferenceColumns() :
 			Lists.immutable.empty();
+	}
+
+	private ImmutableList<StoredColumn> getOrderedKeyColumns(StoredTable table)
+	{
+		return table.getKeyColumns().toSortedList(ColumnOrder.comparator(this)).toImmutable();
+	}
+
+	private void putJoins(AntlrAssociation association, ImmutableList<StoredJoin> joins)
+	{
+		this.joinsByAssociation.put(association, joins);
+		association.setJoins(joins);
 	}
 
 	// </editor-fold>
@@ -221,8 +227,10 @@ public class StorageResolver
 			)
 		);
 		associationMaps.each((associationMap) ->
-			this.associationMapsByName.putIfAbsent(associationMap.getName(), associationMap)
-		);
+		{
+			this.domainModel.getAssociationByName(associationMap.getName()).setHasMapping();
+			this.associationMapsByName.putIfAbsent(associationMap.getName(), associationMap);
+		});
 	}
 
 	private static <ElementType extends AntlrNamedElement> ImmutableList<ImmutableList<ElementType>> getDuplicates(
@@ -282,7 +290,7 @@ public class StorageResolver
 			return;
 		}
 		table.setUsed();
-		if (klass.getAllDataTypeProperties().anySatisfy(AntlrDataTypeProperty::isSystemRange))
+		if (klass.isSystemTemporal())
 		{
 			table.setSystemTemporal(true);
 		}
@@ -321,13 +329,30 @@ public class StorageResolver
 			storedPropertyNames.contains(propertyMap.getName())
 		);
 		notStored.each((propertyMap) ->
+		{
+			AntlrDataTypeProperty<?> property = klass.getDataTypePropertyByName(propertyMap.getName());
 			this.compilerAnnotationHolder.add(
 				"ERR_MAP_PRP",
-				"Cannot find stored property '%s.%s'.".formatted(klass, propertyMap),
+				property.isNotFound() ?
+					"Cannot find member '%s.%s'.".formatted(klass, propertyMap) :
+					"Property '%s' is not stored in table '%s'.".formatted(
+						property,
+						classMap.orElseThrow().getTableReference().getName()
+					),
 				Lists.immutable.with(propertyMap),
-				Lists.immutable.withAll(classMap.stream().toList())
-			)
-		);
+				Lists.immutable
+					.<IAntlrElement>withAll(classMap.stream().toList())
+					.newWithAll(
+						property.isNotFound() ?
+							Lists.immutable.empty() :
+							Lists.immutable.with(
+								property,
+								property.getOwningClassifier(),
+								classMap.orElseThrow().getTableReference()
+							)
+					)
+			);
+		});
 		ImmutableList<AntlrPropertyMap> propertyMaps = declarations.newWithoutAll(notStored);
 		StorageResolver.getDuplicates(propertyMaps).each((duplicates) ->
 			this.compilerAnnotationHolder.add(
@@ -448,6 +473,7 @@ public class StorageResolver
 		column.setMapped();
 		if (declaredColumn.isPresent())
 		{
+			column.setTemporalTo(property.isTo());
 			this.reportPropertyTypeMismatch(storedClass, property, column, propertyMap);
 			if (property.isKey() && !hasDeclaredKey)
 			{
@@ -520,6 +546,16 @@ public class StorageResolver
 	// </editor-fold>
 
 	// <editor-fold desc="Keys">
+	private boolean inheritsKey(AntlrClass klass)
+	{
+		Optional<StoredTable> superClassTable = klass
+			.getSuperClass()
+			.map(this.storedClasses::get)
+			.map(StoredClass::table);
+		klass.getSuperClass().ifPresent(this::resolveKey);
+		return superClassTable.map(StoredTable::getKeyColumns).filter(ImmutableList::notEmpty).isPresent();
+	}
+
 	private void resolveKey(AntlrClass klass)
 	{
 		StoredClass storedClass = this.storedClasses.get(klass);
@@ -532,7 +568,7 @@ public class StorageResolver
 			return;
 		}
 
-		if (!storedClass.table().hasDeclaredKey())
+		if (!this.inheritsKey(klass) && !storedClass.table().hasDeclaredKey())
 		{
 			this.getKeyEnds(klass)
 				.reject((associationEnd) -> this.associationsInProgress.contains(associationEnd.getOwningAssociation()))
@@ -566,9 +602,13 @@ public class StorageResolver
 		{
 			return requiredEnds.select((end) -> end.getOpposite().isOwned());
 		}
-		return requiredEnds
+		ImmutableList<AntlrAssociationEnd> identifyingEnds = requiredEnds
 			.reject(AntlrAssociationEnd::isLastUpdatedBy)
 			.reject((end) -> end.getOwningAssociation().hasFilteredRelationship());
+		ImmutableList<AntlrAssociationEnd> onlyChildEnds = identifyingEnds.select(
+			(end) -> end.getOpposite().isOwned() && end.getOpposite().isToOne()
+		);
+		return onlyChildEnds.isEmpty() ? identifyingEnds : onlyChildEnds;
 	}
 
 	private boolean isReferenceHolder(AntlrAssociationEnd associationEnd)
@@ -633,23 +673,28 @@ public class StorageResolver
 
 	private void inferSuperClassJoin(StoredClass storedClass, StoredClass superClass)
 	{
-		ImmutableList<Pair<StoredColumn, StoredColumn>> columnPairs = superClass
-			.table()
-			.getKeyColumns()
-			.collect((keyColumn) ->
-				Tuples.pair(
-					this.getOrAddColumn(
-						storedClass.table(),
-						keyColumn.getName(),
-						keyColumn,
-						false,
-						true,
-						"the key of superclass '%s'".formatted(superClass.klass()),
-						Lists.immutable.with(superClass.klass())
+		ImmutableList<Pair<StoredColumn, StoredColumn>> columnPairs = this.getOrderedKeyColumns(
+			superClass.table()
+		).collect((keyColumn) ->
+			Tuples.pair(
+				storedClass
+					.table()
+					.findColumn(keyColumn.getName())
+					.filter(StoredColumn::isMapped)
+					.orElseGet(() ->
+						this.getOrAddColumn(
+							storedClass.table(),
+							keyColumn.getName(),
+							keyColumn,
+							false,
+							true,
+							"the key of superclass '%s'".formatted(superClass.klass()),
+							Lists.immutable.with(superClass.klass())
+						)
 					),
-					keyColumn
-				)
-			);
+				keyColumn
+			)
+		);
 		if (columnPairs.notEmpty())
 		{
 			storedClass
@@ -717,11 +762,21 @@ public class StorageResolver
 		{
 			Optional<StoredColumn> source = this.findColumn(association.getSourceEnd().getType(), pair.getOne());
 			Optional<StoredColumn> target = this.findColumn(association.getTargetEnd().getType(), pair.getTwo());
-			if (source.isEmpty() || target.isEmpty())
+			if (source.isEmpty())
 			{
-				return Optional.empty();
+				this.reportPropertyNotStored(association, association.getSourceEnd().getType(), pair.getOne());
 			}
-			columnPairs.add(Tuples.pair(source.get(), target.get()));
+			if (target.isEmpty())
+			{
+				this.reportPropertyNotStored(association, association.getTargetEnd().getType(), pair.getTwo());
+			}
+			source.ifPresent((sourceColumn) ->
+				target.ifPresent((targetColumn) -> columnPairs.add(Tuples.pair(sourceColumn, targetColumn)))
+			);
+		}
+		if (columnPairs.size() < joinedProperties.size())
+		{
+			return Optional.empty();
 		}
 		boolean isHeldBySource = association.getTargetEnd().hasForeignKeys();
 		return this.createJoin(association, columnPairs.toImmutable(), isHeldBySource);
@@ -739,15 +794,21 @@ public class StorageResolver
 		{
 			return Optional.of(new StoredJoin(sources.getOnly(), targets.getOnly(), columnPairs, isHeldBySource));
 		}
-		ImmutableList<StoredTable> tables = sources.size() == 1 ? targets : sources;
+		ImmutableList<StoredColumn> columns = columnPairs.collect(sources.size() == 1 ? Pair::getTwo : Pair::getOne);
 		this.compilerAnnotationHolder.add(
 			"ERR_MAP_JON",
-			"Relationship in association '%s' joins on columns of several tables: %s.".formatted(
+			"Relationship in association '%s' joins on properties stored in several tables: %s.".formatted(
 				association,
-				tables.collect((table) -> "'%s'".formatted(table)).makeString()
+				columns.collect((column) -> "'%s'".formatted(this.findProperty(column).orElseThrow())).makeString()
 			),
-			Lists.immutable.with(association),
-			tables.flatCollect((table) -> table.getDeclaration().stream().toList())
+			columns.collect((column) -> this.findProperty(column).orElseThrow()),
+			Lists.immutable
+				.<IAntlrElement>with(association)
+				.newWithAll(
+					columns
+						.collect((column) -> this.findProperty(column).orElseThrow().getOwningClassifier())
+						.distinct()
+				)
 		);
 		return Optional.empty();
 	}
@@ -759,12 +820,15 @@ public class StorageResolver
 		{
 			return Optional.empty();
 		}
-		return storedClass
-			.columnsByProperty()
-			.keyValuesView()
+		return klass
+			.getHierarchy()
+			.asLazy()
+			.selectInstancesOf(AntlrClass.class)
+			.collect(this.storedClasses::get)
+			.select(Objects::nonNull)
+			.flatCollect((hierarchyClass) -> hierarchyClass.columnsByProperty().keyValuesView())
 			.detectOptional((pair) -> pair.getOne().getName().equals(property.getName()))
-			.map(Pair::getTwo)
-			.or(() -> klass.getSuperClass().flatMap((superClass) -> this.findColumn(superClass, property)));
+			.map(Pair::getTwo);
 	}
 
 	private void resolveJoins(AntlrAssociation association)
@@ -779,13 +843,16 @@ public class StorageResolver
 			return;
 		}
 
-		boolean isBrokenRelationship = !association.isManyToMany() && this.getJoinedProperties(association).notEmpty();
-		if (!isBrokenRelationship)
+		boolean isJoinedByRelationship =
+			!association.isManyToMany() &&
+			association.getRelationship() != null &&
+			!association.getRelationship().getCriteria().isMissingJoin();
+		if (!isJoinedByRelationship)
 		{
 			Optional<ImmutableList<StoredJoin>> joins = association.isManyToMany() ?
 				this.inferLinkTable(association) :
 				association.getInferredForeignKeyEnd().flatMap(this::inferReference);
-			joins.ifPresent((storedJoins) -> this.joinsByAssociation.put(association, storedJoins));
+			joins.ifPresent((storedJoins) -> this.putJoins(association, storedJoins));
 		}
 		this.associationsInProgress.remove(association);
 	}
@@ -797,13 +864,12 @@ public class StorageResolver
 		StoredTable referenced = this.storedClasses.get(referenceEnd.getType()).table();
 		this.resolveKey(referenceEnd.getType());
 
-		ImmutableList<Pair<StoredColumn, StoredColumn>> columnPairs = referenced
-			.getKeyColumns()
-			.collect((keyColumn) ->
+		ImmutableList<Pair<StoredColumn, StoredColumn>> columnPairs = this.getOrderedKeyColumns(referenced).collect(
+			(keyColumn) ->
 				Tuples.pair(
 					this.getOrAddColumn(
 						holder,
-						StorageResolver.toStorageName(referenceEnd.getName()) + "_" + keyColumn.getName(),
+						StorageResolver.getReferenceColumnName(referenceEnd, keyColumn),
 						keyColumn,
 						!referenceEnd.isToOneRequired(),
 						false,
@@ -812,7 +878,7 @@ public class StorageResolver
 					),
 					keyColumn
 				)
-			);
+		);
 		if (columnPairs.isEmpty())
 		{
 			return Optional.empty();
@@ -824,6 +890,49 @@ public class StorageResolver
 					new StoredJoin(referenced, holder, columnPairs.collect(Pair::swap), false)
 			)
 		);
+	}
+
+	private static String getReferenceColumnName(AntlrAssociationEnd referenceEnd, StoredColumn keyColumn)
+	{
+		return referenceEnd.isVersioned() ?
+			keyColumn.getName() :
+			StorageResolver.toStorageName(referenceEnd.getName()) + "_" + keyColumn.getName();
+	}
+
+	private void completeVersionJoin(AntlrAssociation association)
+	{
+		ImmutableList<StoredJoin> joins = this.joinsByAssociation.get(association);
+		if (joins == null || !association.getTargetEnd().isVersion())
+		{
+			return;
+		}
+		StoredJoin join = joins.getOnly();
+		ImmutableList<Pair<StoredColumn, StoredColumn>> missingPairs = this.getOrderedKeyColumns(join.source())
+			.reject((keyColumn) -> join.columnPairs().anySatisfy((pair) -> pair.getOne() == keyColumn))
+			.collect((keyColumn) ->
+				Tuples.pair(
+					keyColumn,
+					this.getOrAddColumn(
+						join.target(),
+						keyColumn.getName(),
+						keyColumn,
+						false,
+						true,
+						"association end '%s'".formatted(association.getSourceEnd()),
+						association.getSourceEnd().getQualifiedNameElements()
+					)
+				)
+			);
+		if (missingPairs.notEmpty())
+		{
+			var completeJoin = new StoredJoin(
+				join.source(),
+				join.target(),
+				join.columnPairs().newWithAll(missingPairs),
+				join.isReferenceHeldBySource()
+			);
+			this.putJoins(association, Lists.immutable.with(completeJoin));
+		}
 	}
 
 	private Optional<ImmutableList<StoredJoin>> inferLinkTable(AntlrAssociation association)
@@ -862,6 +971,21 @@ public class StorageResolver
 			targetEnd,
 			target
 		);
+		if (linkTable.isSystemTemporal())
+		{
+			this.reportSystemColumnConflict(association, sourceEnd, sourcePairs);
+			this.reportSystemColumnConflict(association, targetEnd, targetPairs);
+		}
+		if (
+			this.reportSharedLinkColumns(
+				association,
+				sourcePairs.collect(Pair::getOne),
+				targetPairs.collect(Pair::getOne)
+			)
+		)
+		{
+			return Optional.empty();
+		}
 		this.inferSystemColumns(linkTable);
 		return Optional.of(
 			Lists.immutable.with(
@@ -871,29 +995,84 @@ public class StorageResolver
 		);
 	}
 
+	private boolean reportSharedLinkColumns(
+		AntlrAssociation association,
+		ImmutableList<StoredColumn> sourceColumns,
+		ImmutableList<StoredColumn> targetColumns
+	)
+	{
+		ImmutableList<StoredColumn> sharedColumns = sourceColumns.select(targetColumns::contains);
+		if (sharedColumns.isEmpty())
+		{
+			return false;
+		}
+		this.compilerAnnotationHolder.add(
+			"ERR_MTM_COL",
+			"Ends '%s' and '%s' of many-to-many association '%s' both store a value in %s.".formatted(
+				association.getSourceEnd().getName(),
+				association.getTargetEnd().getName(),
+				association,
+				sharedColumns.collect((column) -> "'%s'".formatted(column.getName())).makeString()
+			),
+			Lists.immutable.with(association.getSourceEnd(), association.getTargetEnd()),
+			Lists.immutable
+				.<IAntlrElement>with(association)
+				.newWithAll(sharedColumns.flatCollect((column) -> column.getDeclaration().stream().toList()))
+		);
+		return true;
+	}
+
 	private ImmutableList<Pair<StoredColumn, StoredColumn>> inferLinkColumns(
 		StoredTable linkTable,
 		AntlrAssociationEnd associationEnd,
 		StoredTable table
 	)
 	{
-		String prefix = StorageResolver.toStorageName(StorageResolver.getSingularName(associationEnd));
-		return table
-			.getKeyColumns()
-			.collect((keyColumn) ->
-				Tuples.pair(
-					this.getOrAddColumn(
-						linkTable,
-						prefix + "_" + keyColumn.getName(),
-						keyColumn,
-						false,
-						true,
-						"association end '%s'".formatted(associationEnd),
-						associationEnd.getQualifiedNameElements()
-					),
-					keyColumn
-				)
-			);
+		String prefix = StorageResolver.toStorageName(
+			AssociationEndSingularizer.singularize(associationEnd.getName(), associationEnd.getType().getName())
+		);
+		return this.getOrderedKeyColumns(table).collect((keyColumn) ->
+			Tuples.pair(
+				this.getOrAddColumn(
+					linkTable,
+					prefix + "_" + keyColumn.getName(),
+					keyColumn,
+					false,
+					true,
+					"association end '%s'".formatted(associationEnd),
+					associationEnd.getQualifiedNameElements()
+				),
+				keyColumn
+			)
+		);
+	}
+
+	private void reportSystemColumnConflict(
+		AntlrAssociation association,
+		AntlrAssociationEnd associationEnd,
+		ImmutableList<Pair<StoredColumn, StoredColumn>> columnPairs
+	)
+	{
+		ImmutableList<StoredColumn> systemColumns = columnPairs
+			.collect(Pair::getOne)
+			.select((column) -> SYSTEM_COLUMN_NAMES.contains(column.getName()));
+		if (systemColumns.isEmpty())
+		{
+			return;
+		}
+		this.compilerAnnotationHolder.add(
+			"ERR_MTM_COL",
+			"End '%s' of many-to-many association '%s' stores a value in %s, which holds the system time range.".formatted(
+				associationEnd,
+				association,
+				systemColumns.collect((column) -> "'%s'".formatted(column.getName())).makeString()
+			),
+			Lists.immutable.with(associationEnd),
+			associationEnd
+				.getOwnerReferences()
+				.newWith(association)
+				.newWithAll(systemColumns.flatCollect((column) -> column.getDeclaration().stream().toList()))
+		);
 	}
 
 	// Links are versioned whenever one of the classes they connect is, or their history would be lost
@@ -911,10 +1090,12 @@ public class StorageResolver
 		{
 			return;
 		}
-		for (String name : Lists.immutable.with("SYSTEM_FROM", "SYSTEM_TO"))
+		for (String name : SYSTEM_COLUMN_NAMES)
 		{
-			if (linkTable.findColumn(name).isPresent())
+			Optional<StoredColumn> existingColumn = linkTable.findColumn(name);
+			if (existingColumn.isPresent())
 			{
+				existingColumn.orElseThrow().setTemporalTo("SYSTEM_TO".equals(name));
 				continue;
 			}
 			if (linkTable.isExternal())
@@ -951,27 +1132,45 @@ public class StorageResolver
 	)
 	{
 		Optional<StoredColumn> existingColumn = table.findColumn(name);
-		if (existingColumn.isPresent())
-		{
-			StoredColumn column = existingColumn.get();
-			// A property of the wrong type reports its own errors
-			if (column.isDeclared() && column.getType() != keyColumn.getType() && !column.getType().isError())
-			{
-				this.compilerAnnotationHolder.add(
-					"ERR_MAP_TYP",
-					"Column '%s' has type '%s' but holds %s, whose key '%s' has type '%s'.".formatted(
-						column,
-						column.getType().getName(),
-						purpose,
-						keyColumn,
-						keyColumn.getType().getName()
-					),
-					this.getTypeElements(column).newWithAll(this.getTypeElements(keyColumn)),
-					this.getNameElements(column).newWithAll(this.getNameElements(keyColumn)).newWithAll(purposeElements)
-				);
-			}
-			return column;
-		}
+		existingColumn
+			.filter((column) -> column.getType() != keyColumn.getType() && !column.getType().isError())
+			.ifPresent((column) -> this.reportReferenceTypeMismatch(column, keyColumn, purpose, purposeElements));
+		return existingColumn.orElseGet(() ->
+			this.addColumn(table, name, keyColumn, isOptional, isKey, purpose, purposeElements)
+		);
+	}
+
+	private void reportReferenceTypeMismatch(
+		StoredColumn column,
+		StoredColumn keyColumn,
+		String purpose,
+		ImmutableList<IAntlrElement> purposeElements
+	)
+	{
+		this.compilerAnnotationHolder.add(
+			"ERR_MAP_TYP",
+			"Column '%s' has type '%s' but holds %s, whose key '%s' has type '%s'.".formatted(
+				column,
+				column.getType().getName(),
+				purpose,
+				keyColumn,
+				keyColumn.getType().getName()
+			),
+			this.getTypeElements(column).newWithAll(this.getTypeElements(keyColumn)),
+			this.getNameElements(column).newWithAll(this.getNameElements(keyColumn)).newWithAll(purposeElements)
+		);
+	}
+
+	private StoredColumn addColumn(
+		StoredTable table,
+		String name,
+		StoredColumn keyColumn,
+		boolean isOptional,
+		boolean isKey,
+		String purpose,
+		ImmutableList<IAntlrElement> purposeElements
+	)
+	{
 		if (table.isExternal())
 		{
 			this.reportExternal(table, name, purpose, purposeElements);
@@ -1031,7 +1230,7 @@ public class StorageResolver
 
 		StoredTable source = this.storedClasses.get(association.getSourceEnd().getType()).table();
 		StoredTable target = this.storedClasses.get(association.getTargetEnd().getType()).table();
-		StoredTable middle = association.isManyToMany() ? joins.getFirst().target() : target;
+		StoredTable middle = association.isManyToMany() ? StorageResolver.getLinkTable(joins, source, target) : target;
 		for (var index = 0; index < joins.size(); index++)
 		{
 			StoredJoin join = joins.get(index);
@@ -1046,6 +1245,7 @@ public class StorageResolver
 					expectedTarget,
 					join
 				);
+				middle.setUsed();
 				return Optional.empty();
 			}
 		}
@@ -1060,7 +1260,7 @@ public class StorageResolver
 			return Optional.of(Lists.immutable.with(directed));
 		}
 
-		if (this.classesByTable.containsKey(middle))
+		if (this.classesByTable.containsKey(middle) || middle.isUsed())
 		{
 			this.reportSharedLinkTable(
 				association,
@@ -1070,6 +1270,16 @@ public class StorageResolver
 			return Optional.empty();
 		}
 		middle.setUsed();
+		if (
+			this.reportSharedLinkColumns(
+				association,
+				joins.getFirst().columnPairs().collect(Pair::getTwo),
+				joins.getLast().columnPairs().collect(Pair::getOne)
+			)
+		)
+		{
+			return Optional.empty();
+		}
 		this.inferLinkTemporality(middle, source, target);
 		this.inferSystemColumns(middle);
 		if (!middle.hasDeclaredKey())
@@ -1089,6 +1299,13 @@ public class StorageResolver
 				new StoredJoin(middle, target, joins.getLast().columnPairs(), true)
 			)
 		);
+	}
+
+	private static StoredTable getLinkTable(ImmutableList<StoredJoin> joins, StoredTable source, StoredTable target)
+	{
+		return joins
+			.flatCollect((join) -> Lists.immutable.with(join.target(), join.source()))
+			.detectIfNone((table) -> table != source && table != target, joins.getFirst()::target);
 	}
 
 	private boolean isDeclaredReferenceHeldBySource(AntlrAssociation association, StoredJoin join)
@@ -1382,6 +1599,27 @@ public class StorageResolver
 		);
 	}
 
+	private void reportPropertyNotStored(
+		AntlrAssociation association,
+		AntlrClass klass,
+		AntlrDataTypeProperty<?> property
+	)
+	{
+		if (property.isError() || !this.storedClasses.containsKey(klass))
+		{
+			return;
+		}
+		this.compilerAnnotationHolder.add(
+			"ERR_MAP_PRP",
+			"Relationship in association '%s' joins on property '%s', which is not stored.".formatted(
+				association,
+				property
+			),
+			Lists.immutable.with(property),
+			Lists.immutable.with(association, property.getOwningClassifier())
+		);
+	}
+
 	private void reportUnusedTables()
 	{
 		this.tablesByName
@@ -1449,11 +1687,17 @@ public class StorageResolver
 	@Nonnull
 	public StorageBuilder build()
 	{
-		ImmutableList<TableDefinition> tableDefinitions = this.tablesByName
+		ImmutableList<StoredTable> classTables = this.storedClasses
 			.valuesView()
-			.select(StoredTable::isUsed)
-			.collect(StorageResolver::buildTable)
+			.collect(StoredClass::table)
 			.toImmutableList();
+		ImmutableList<StoredTable> linkTables = this.domainModel
+			.getAssociations()
+			.select(AntlrAssociation::isManyToMany)
+			.collect((association) -> association.getJoins().getFirst().target())
+			.distinct()
+			.toImmutable();
+		ImmutableList<TableDefinition> tableDefinitions = classTables.newWithAll(linkTables).collect(this::buildTable);
 		ImmutableList<ClassMappingDefinition> classMappingDefinitions = this.storedClasses
 			.valuesView()
 			.collect(StoredClass::build)
@@ -1463,7 +1707,7 @@ public class StorageResolver
 			.collect((association) ->
 				new AssociationMappingDefinition(
 					association.getElementBuilder(),
-					this.joinsByAssociation.get(association).collect(StorageResolver::buildJoin)
+					association.getJoins().collect(StorageResolver::buildJoin)
 				)
 			)
 			.toImmutable();
@@ -1484,7 +1728,42 @@ public class StorageResolver
 			);
 	}
 
-	private static TableDefinition buildTable(StoredTable table)
+	@Nonnull
+	ImmutableList<StoredReference> getReferences(@Nonnull StoredColumn column)
+	{
+		return this.domainModel
+			.getAssociations()
+			.flatCollect(StorageResolver::getReferences)
+			.select((reference) -> reference.join().getReferenceColumns().contains(column))
+			.toImmutable()
+			.newWithAll(this.getInheritedReferences(column));
+	}
+
+	private static ImmutableList<StoredReference> getReferences(AntlrAssociation association)
+	{
+		ImmutableList<StoredJoin> joins = association.getJoins();
+		return joins.collect((join) ->
+		{
+			boolean leadsToTarget = joins.size() == 1 ? join.isReferenceHeldBySource() : join != joins.getFirst();
+			return new StoredReference(leadsToTarget ? association.getTargetEnd() : association.getSourceEnd(), join);
+		});
+	}
+
+	private ImmutableList<StoredReference> getInheritedReferences(StoredColumn column)
+	{
+		return this.findProperty(column)
+			.flatMap((property) ->
+				this.classesByTable
+					.get(column.getTable())
+					.getSuperClass()
+					.map(this.storedClasses::get)
+					.map((superClass) -> superClass.columnsByProperty().get(property))
+			)
+			.map(this::getReferences)
+			.orElseGet(Lists.immutable::empty);
+	}
+
+	private TableDefinition buildTable(StoredTable table)
 	{
 		return new TableDefinition(
 			table.getName(),
@@ -1493,6 +1772,8 @@ public class StorageResolver
 			table.isExternal(),
 			table
 				.getColumns()
+				.toSortedList(ColumnOrder.comparator(this))
+				.toImmutable()
 				.collect((column) ->
 					new ColumnDefinition(
 						column.getName(),
@@ -1526,16 +1807,6 @@ public class StorageResolver
 	private static boolean isDefault(AntlrDataTypeProperty<?> property, String columnName)
 	{
 		return columnName.equals(StorageResolver.toStorageName(property.getName()));
-	}
-
-	private static String getSingularName(AntlrAssociationEnd associationEnd)
-	{
-		String name = associationEnd.getName();
-		if (name.endsWith("ies"))
-		{
-			return name.substring(0, name.length() - 3) + "y";
-		}
-		return name.endsWith("s") && !name.endsWith("ss") ? name.substring(0, name.length() - 1) : name;
 	}
 
 	private record StoredClass(
