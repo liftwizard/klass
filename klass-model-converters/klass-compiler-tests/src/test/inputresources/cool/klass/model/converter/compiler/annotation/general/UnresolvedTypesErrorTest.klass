@@ -291,3 +291,8 @@ service UnresolvedClassThroughEndResource on UnresolvedClass
             projection  : ParentKeyProjection;
         }
 }
+
+interface InterfaceWithUnresolvedAssociationEndSignature
+{
+    unresolvedAssociationEndSignature: UnresolvedClass[0..*];
+}
