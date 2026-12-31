@@ -174,6 +174,11 @@ public class AntlrService
 		}
 	}
 
+	public Optional<AntlrServiceProjectionDispatch> getServiceProjectionDispatch()
+	{
+		return this.serviceProjectionDispatch;
+	}
+
 	public void enterServiceProjectionDispatch(@Nonnull AntlrServiceProjectionDispatch projectionDispatch)
 	{
 		this.serviceProjectionDispatch = Optional.of(projectionDispatch);

@@ -22,8 +22,6 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
-import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
-import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.converter.compiler.state.service.AntlrArgumentList;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
@@ -33,7 +31,6 @@ import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.grammar.KlassParser.ArgumentListContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
@@ -123,15 +120,8 @@ public class ServicePhase
 	public void enterServiceProjectionDispatch(@Nonnull ServiceProjectionDispatchContext ctx)
 	{
 		super.enterServiceProjectionDispatch(ctx);
-		ProjectionReferenceContext projectionReferenceContext = ctx.projectionReference();
-
-		String projectionName = projectionReferenceContext.identifier().getText();
-		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
 
 		this.projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service);
-		this.projectionDispatch.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, this.projectionDispatch, projection)
-		);
 
 		this.service.enterServiceProjectionDispatch(this.projectionDispatch);
 	}

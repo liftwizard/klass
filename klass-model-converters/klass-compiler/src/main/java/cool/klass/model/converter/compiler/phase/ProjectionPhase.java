@@ -23,14 +23,12 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
-import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionBlock;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionDataTypeProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionHeader;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParameterizedProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParent;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionProjectionReference;
-import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
@@ -41,7 +39,6 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
 
 public class ProjectionPhase
@@ -131,8 +128,6 @@ public class ProjectionPhase
 
 		IdentifierContext nameContext = ctx.referencePropertyReference().identifier();
 		String name = nameContext.getText();
-		ProjectionReferenceContext projectionReferenceContext = ctx.projectionReference();
-		String projectionName = projectionReferenceContext.identifier().getText();
 
 		ClassifierReferenceContext classifierReferenceContext = ctx.classifierReference();
 		AntlrClassifier classifier =
@@ -140,8 +135,6 @@ public class ProjectionPhase
 				projectionParent.getClassifier() :
 				this.compilerState.getDomainModel().getClassifierByName(classifierReferenceContext.getText());
 		AntlrReferenceProperty<?> referenceProperty = classifier.getReferencePropertyByName(name);
-
-		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
 
 		var projectionProjectionReference = new AntlrProjectionProjectionReference(
 			ctx,
@@ -152,10 +145,6 @@ public class ProjectionPhase
 			classifier,
 			referenceProperty
 		);
-		projectionProjectionReference.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference, projection)
-		);
-
 		projectionParent.enterAntlrProjectionMember(projectionProjectionReference);
 	}
 

@@ -49,6 +49,7 @@ import cool.klass.model.converter.compiler.phase.ParameterPhase;
 import cool.klass.model.converter.compiler.phase.ParameterizedPropertyPhase;
 import cool.klass.model.converter.compiler.phase.ProjectionDeclarationPhase;
 import cool.klass.model.converter.compiler.phase.ProjectionPhase;
+import cool.klass.model.converter.compiler.phase.ProjectionReferencePhase;
 import cool.klass.model.converter.compiler.phase.PropertyPhase;
 import cool.klass.model.converter.compiler.phase.RelationshipInferencePhase;
 import cool.klass.model.converter.compiler.phase.RelationshipPhase;
@@ -96,6 +97,7 @@ public class KlassCompiler
 			ProjectionDeclarationPhase::new,
 			ProjectionPhase::new,
 			ServicePhase::new,
+			ProjectionReferencePhase::new,
 			ServiceMultiplicityPhase::new,
 			ServiceMultiplicityInferencePhase::new,
 			ParameterPhase::new,
