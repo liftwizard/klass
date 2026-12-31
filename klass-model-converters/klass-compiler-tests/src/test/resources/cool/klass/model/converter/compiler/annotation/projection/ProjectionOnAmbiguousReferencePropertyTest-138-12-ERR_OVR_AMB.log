@@ -10,6 +10,7 @@ At (ProjectionOnAmbiguousReferencePropertyTest.klass:138:13)
 [39m   ║ [31m    ^^^^^
 [39m 76║ [36m}
 [39m 78║ [35minterface [39mSecondInterfaceWithItems
+[39m   ║ [31m          [38;5;8m------------------------
 [39m 79║ [36m{
 [39m 80║     [39mitems[36m: [39mItem[36m[[34m0[36m..[34m*[36m][36m;
 [39m   ║ [31m    ^^^^^
