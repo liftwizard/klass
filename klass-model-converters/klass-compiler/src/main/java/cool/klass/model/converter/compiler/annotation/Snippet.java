@@ -66,14 +66,14 @@ record Snippet(
 	Optional<Snippet> getMacroCause()
 	{
 		return this.getCompilationUnit()
-			.getMacroElement()
-			.map((macroElement) ->
+			.getSpliceLocationElement()
+			.map((spliceLocationElement) ->
 				new Snippet(
-					new SnippetSource(macroElement.getCompilationUnit().get()),
-					macroElement.getElementContext(),
-					Lists.immutable.with(macroElement.getElementContext()),
+					new SnippetSource(spliceLocationElement.getCompilationUnit().get()),
+					spliceLocationElement.getElementContext(),
+					Lists.immutable.with(spliceLocationElement.getElementContext()),
 					Lists.immutable.empty(),
-					macroElement.getSurroundingElements()
+					spliceLocationElement.getSurroundingElements()
 				)
 			);
 	}

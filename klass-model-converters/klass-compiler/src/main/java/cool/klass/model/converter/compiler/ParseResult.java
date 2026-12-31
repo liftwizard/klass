@@ -109,6 +109,7 @@ public record ParseResult(ImmutableList<CompilationUnit> compilationUnits, Immut
 		var syntaxErrorListener = new SyntaxErrorListener();
 		CompilationUnit compilationUnit = CompilationUnit.parse(
 			ordinal,
+			Lists.immutable.fromStream(macroElement.stream()),
 			macroElement,
 			sourceName,
 			sourceCodeText,

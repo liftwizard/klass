@@ -165,7 +165,7 @@ public abstract class AntlrElement
 	@Nonnull
 	public Optional<AntlrElement> getMacroElement()
 	{
-		return this.compilationUnit.flatMap(CompilationUnit::getMacroElement);
+		return this.compilationUnit.flatMap(CompilationUnit::getSpliceLocationElement);
 	}
 
 	public boolean hasMacro()

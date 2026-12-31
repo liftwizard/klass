@@ -60,6 +60,7 @@ public class KeyAssociationEndModifierInferencePhase
 		}
 
 		this.compilerState.runInPlaceCompilerMacro(
+			associationEnd.getForeignKeyModifiers(),
 			associationEnd.getMultiplicity(),
 			this,
 			"final",

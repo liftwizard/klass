@@ -694,6 +694,17 @@ public class AntlrAssociationEnd
 		return this.hasForeignKeys() && this.foreignKeys.keysView().allSatisfy(AntlrDataTypeProperty::isKey);
 	}
 
+	@Nonnull
+	public ImmutableList<AntlrElement> getForeignKeyModifiers()
+	{
+		return this.foreignKeys
+			.keysView()
+			.flatCollect(AntlrDataTypeProperty::getModifiers)
+			.select(AntlrModifier::isKey)
+			.collect((modifier) -> modifier.getMacroElement().orElse(modifier))
+			.toImmutableList();
+	}
+
 	public MutableOrderedMap<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>> getForeignKeys()
 	{
 		return this.foreignKeys;

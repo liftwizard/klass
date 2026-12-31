@@ -63,11 +63,33 @@ public class CompilerState
 		ParseTreeListener... listeners
 	)
 	{
-		Objects.requireNonNull(macroElement);
+		this.runInPlaceCompilerMacro(
+			Lists.immutable.with(macroElement),
+			macroElement,
+			macroExpansionCompilerPhase,
+			sourceCodeText,
+			parserRule,
+			inPlaceContext,
+			listeners
+		);
+	}
+
+	public void runInPlaceCompilerMacro(
+		@Nonnull ImmutableList<AntlrElement> macroElements,
+		@Nonnull AntlrElement spliceLocationElement,
+		@Nonnull AbstractCompilerPhase macroExpansionCompilerPhase,
+		@Nonnull String sourceCodeText,
+		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule,
+		ParserRuleContext inPlaceContext,
+		ParseTreeListener... listeners
+	)
+	{
+		Objects.requireNonNull(spliceLocationElement);
 
 		CompilationUnit compilationUnit = CompilationUnit.getMacroCompilationUnit(
 			this.compilerInput.getCompilationUnits().size(),
-			macroElement,
+			macroElements,
+			spliceLocationElement,
 			macroExpansionCompilerPhase,
 			sourceCodeText,
 			parserRule
@@ -90,6 +112,7 @@ public class CompilerState
 	{
 		CompilationUnit compilationUnit = CompilationUnit.getMacroCompilationUnit(
 			this.compilerInput.getCompilationUnits().size(),
+			Lists.immutable.with(macroElement),
 			macroElement,
 			macroExpansionCompilerPhase,
 			sourceCodeText,

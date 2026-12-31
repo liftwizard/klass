@@ -39,6 +39,7 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.block.function.Function;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,7 +50,10 @@ public final class CompilationUnit
 	private final int ordinal;
 
 	@Nonnull
-	private final Optional<AntlrElement> macroElement;
+	private final ImmutableList<AntlrElement> macroElements;
+
+	@Nonnull
+	private final Optional<AntlrElement> spliceLocationElement;
 
 	@Nonnull
 	private final String sourceName;
@@ -67,7 +71,8 @@ public final class CompilationUnit
 
 	private CompilationUnit(
 		int ordinal,
-		@Nonnull Optional<AntlrElement> macroElement,
+		@Nonnull ImmutableList<AntlrElement> macroElements,
+		@Nonnull Optional<AntlrElement> spliceLocationElement,
 		@Nonnull String sourceName,
 		@Nonnull String sourceCodeText,
 		@Nonnull BufferedTokenStream tokenStream,
@@ -75,13 +80,14 @@ public final class CompilationUnit
 	)
 	{
 		this.ordinal = ordinal;
-		this.macroElement = Objects.requireNonNull(macroElement);
+		this.macroElements = Objects.requireNonNull(macroElements);
+		this.spliceLocationElement = Objects.requireNonNull(spliceLocationElement);
 		this.sourceName = Objects.requireNonNull(sourceName);
 		this.sourceCodeText = Objects.requireNonNull(sourceCodeText);
 		this.tokenStream = Objects.requireNonNull(tokenStream);
 		this.parserContext = Objects.requireNonNull(parserRuleContext);
 
-		if (macroElement.isPresent() && !sourceName.contains("macro"))
+		if (macroElements.notEmpty() && !sourceName.contains("macro"))
 		{
 			throw new AssertionError(sourceName);
 		}
@@ -93,9 +99,15 @@ public final class CompilationUnit
 	}
 
 	@Nonnull
-	public Optional<AntlrElement> getMacroElement()
+	public ImmutableList<AntlrElement> getMacroElements()
 	{
-		return this.macroElement;
+		return this.macroElements;
+	}
+
+	@Nonnull
+	public Optional<AntlrElement> getSpliceLocationElement()
+	{
+		return this.spliceLocationElement;
 	}
 
 	@Nonnull
@@ -130,7 +142,7 @@ public final class CompilationUnit
 	@Nonnull
 	public String getFilenameWithoutDirectory()
 	{
-		if (this.macroElement.isPresent())
+		if (this.macroElements.notEmpty())
 		{
 			return this.sourceName;
 		}
@@ -140,18 +152,18 @@ public final class CompilationUnit
 	@Nonnull
 	public String getFullPathSourceName()
 	{
-		if (this.macroElement.isEmpty())
+		if (this.macroElements.isEmpty())
 		{
 			List<String> split = Splitter.on('/').splitToList(this.sourceName);
 			return split.getLast();
 		}
 
-		String fullPathSourceName = this.macroElement
+		String fullPathSourceName = this.spliceLocationElement
 			.flatMap(AntlrElement::getCompilationUnit)
 			.map(CompilationUnit::getFullPathSourceName)
 			.orElseThrow();
 
-		var abstractElement = this.macroElement.orElseThrow();
+		var abstractElement = this.spliceLocationElement.orElseThrow();
 		Token startToken = abstractElement.getElementContext().getStart();
 
 		return "%s:%d:%d --> %s".formatted(
@@ -177,7 +189,8 @@ public final class CompilationUnit
 	@Nonnull
 	static CompilationUnit parse(
 		int ordinal,
-		@Nonnull Optional<AntlrElement> macroElement,
+		@Nonnull ImmutableList<AntlrElement> macroElements,
+		@Nonnull Optional<AntlrElement> spliceLocationElement,
 		@Nonnull String sourceName,
 		@Nonnull String sourceCodeText,
 		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule,
@@ -194,7 +207,8 @@ public final class CompilationUnit
 		ParserRuleContext parserRuleContext = parserRule.apply(parser);
 		lexer.compilationUnit = new CompilationUnit(
 			ordinal,
-			macroElement,
+			macroElements,
+			spliceLocationElement,
 			sourceName,
 			sourceCodeText,
 			tokenStream,
@@ -214,7 +228,8 @@ public final class CompilationUnit
 	@Nonnull
 	public static CompilationUnit getMacroCompilationUnit(
 		int ordinal,
-		@Nonnull AntlrElement macroElement,
+		@Nonnull ImmutableList<AntlrElement> macroElements,
+		@Nonnull AntlrElement spliceLocationElement,
 		@Nonnull AbstractCompilerPhase macroExpansionCompilerPhase,
 		@Nonnull String sourceCodeText,
 		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule
@@ -224,7 +239,8 @@ public final class CompilationUnit
 		var syntaxErrorListener = new SyntaxErrorListener();
 		CompilationUnit result = CompilationUnit.parse(
 			ordinal,
-			Optional.of(macroElement),
+			macroElements,
+			Optional.of(spliceLocationElement),
 			sourceName,
 			sourceCodeText,
 			parserRule,
@@ -248,7 +264,7 @@ public final class CompilationUnit
 	{
 		if (this.sourceCodeBuilder == null)
 		{
-			Optional<SourceCodeBuilderImpl> macroSourceCodeBuilder = this.macroElement
+			Optional<SourceCodeBuilderImpl> macroSourceCodeBuilder = this.spliceLocationElement
 				.flatMap(AntlrElement::getCompilationUnit)
 				.map(CompilationUnit::build);
 
@@ -259,7 +275,9 @@ public final class CompilationUnit
 
 	public void build2()
 	{
-		Optional<ElementBuilder<?>> macroElementBuilder = this.macroElement.map(AntlrElement::getElementBuilder);
+		Optional<ElementBuilder<?>> macroElementBuilder = this.spliceLocationElement.map(
+			AntlrElement::getElementBuilder
+		);
 		this.sourceCodeBuilder.setMacroElement(macroElementBuilder);
 	}
 
