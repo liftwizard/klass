@@ -296,3 +296,8 @@ interface InterfaceWithUnresolvedAssociationEndSignature
 {
     unresolvedAssociationEndSignature: UnresolvedClass[0..*];
 }
+
+interface InterfaceWithUnresolvedParameterizedPropertySignature
+{
+    unresolvedParameterizedPropertySignature(): UnresolvedClass[0..*];
+}
