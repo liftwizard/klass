@@ -459,7 +459,7 @@ public class AntlrAssociationEnd
 			"ERR_ASO_ORD",
 			message,
 			Lists.immutable.with(this.classReference),
-			this.getOwnerReferences()
+			Lists.immutable.with(this.getType())
 		);
 	}
 
