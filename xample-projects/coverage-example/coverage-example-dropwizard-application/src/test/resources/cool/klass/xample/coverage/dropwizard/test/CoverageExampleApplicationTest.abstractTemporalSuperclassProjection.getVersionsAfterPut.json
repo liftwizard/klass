@@ -1,12 +1,20 @@
-[
+{
+	"_metadata":
 	{
-		"__typename": "cool.klass.xample.coverage.TemporalSuperclassProjectionSecondSubclass",
-		"key": "AbstractTemporalSuperclassProjection key 3 ☝",
-		"value": "AbstractTemporalSuperclassProjection value 3 ☝"
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.AbstractTemporalSuperclassProjectionProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"__typename": "cool.klass.xample.coverage.TemporalSuperclassProjectionSecondSubclass",
-		"key": "AbstractTemporalSuperclassProjection key 3 ☝",
-		"value": "put value"
-	}
-]
+	"_data": [
+		{
+			"__typename": "cool.klass.xample.coverage.TemporalSuperclassProjectionSecondSubclass",
+			"key": "AbstractTemporalSuperclassProjection key 3 ☝",
+			"value": "AbstractTemporalSuperclassProjection value 3 ☝"
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.TemporalSuperclassProjectionSecondSubclass",
+			"key": "AbstractTemporalSuperclassProjection key 3 ☝",
+			"value": "put value"
+		}
+	]
+}

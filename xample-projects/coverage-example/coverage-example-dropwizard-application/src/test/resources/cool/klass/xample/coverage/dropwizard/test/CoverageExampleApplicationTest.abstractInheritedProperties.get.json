@@ -1,26 +1,34 @@
-[
+{
+	"_metadata":
 	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
-		"key": "AbstractInheritedProperties key 1 ☝",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 1 ☝",
-		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 1 ☝"
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.AbstractInheritedPropertiesProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
-		"key": "AbstractInheritedProperties key 2 ✌",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
-		"inheritedOptionalString": null
-	},
-	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
-		"key": "AbstractInheritedProperties key 3 ☝",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝",
-		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 3 ☝"
-	},
-	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
-		"key": "AbstractInheritedProperties key 4 ✌",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
-		"inheritedOptionalString": null
-	}
-]
+	"_data": [
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
+			"key": "AbstractInheritedProperties key 1 ☝",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 1 ☝",
+			"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 1 ☝"
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
+			"key": "AbstractInheritedProperties key 2 ✌",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
+			"inheritedOptionalString": null
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
+			"key": "AbstractInheritedProperties key 3 ☝",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝",
+			"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 3 ☝"
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
+			"key": "AbstractInheritedProperties key 4 ✌",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
+			"inheritedOptionalString": null
+		}
+	]
+}

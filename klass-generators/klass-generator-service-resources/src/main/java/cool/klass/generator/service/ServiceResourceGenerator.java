@@ -153,11 +153,20 @@ public class ServiceResourceGenerator
 			"import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;\n" :
 			"";
 
-		String projectionImports = hasWriteWithProjection ?
-			"""
-				import cool.klass.model.meta.domain.api.projection.Projection;
-				import cool.klass.serialization.jackson.response.KlassResponseBuilder;
-				""" :
+		boolean hasGetMany = allServices.anySatisfy(
+			(service) -> service.getVerb() == Verb.GET && service.getServiceMultiplicity() == ServiceMultiplicity.MANY
+		);
+
+		String projectionImports =
+			hasWriteWithProjection || hasGetMany ?
+				"""
+					import cool.klass.model.meta.domain.api.projection.Projection;
+					import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+					""" :
+				"";
+
+		String infinityImport = hasGetMany ?
+			"import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;\n" :
 			"";
 
 		String objectMapperImports = hasWriteWithProjection ?
@@ -212,6 +221,7 @@ public class ServiceResourceGenerator
 				+ deepFetcherImport
 				+ arrayNodeImport
 				+ projectionImports
+				+ infinityImport
 				+ objectMapperImports
 				+ "\n"
 				+ "import org.eclipse.collections.api.factory.Maps;\n"
@@ -388,11 +398,12 @@ public class ServiceResourceGenerator
 		Classifier projectionClassifier = projection.getClassifier();
 		String superClassGetters = getSuperClassGetters(klass, projectionClassifier);
 		String returnKlassName = superClassGetters.isEmpty() ? klassName : projectionClassifier.getFullyQualifiedName();
-		String returnType =
-			service.getServiceMultiplicity() == ServiceMultiplicity.ONE ?
-				returnKlassName :
-				"List<" + returnKlassName + ">";
-		String returnStatement = this.getReturnStatement(service.getServiceMultiplicity(), superClassGetters);
+		boolean isMany = service.getServiceMultiplicity() == ServiceMultiplicity.MANY;
+		String returnType = isMany ? "Response" : returnKlassName;
+		String jsonViewSourceCode = isMany ? "" : "    @JsonView(" + projection.getName() + "_JsonView.class)\n";
+		String returnStatement = isMany ?
+			ServiceResourceGenerator.getManyReturnStatement(klass, projection, superClassGetters) :
+			this.getReturnStatement(superClassGetters);
 
 		ReladomoProjectionConverter reladomoProjectionConverter = ReladomoProjectionConverter.withTypeNames();
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
@@ -411,7 +422,7 @@ public class ServiceResourceGenerator
 				+ "    @" + service.getVerb().name() + "\n"
 				+ "    @Path(\"" + url.getUrlString() + "\")" + queryParametersString + "\n"
 				+ "    @Produces(MediaType.APPLICATION_JSON)\n"
-				+ "    @JsonView(" + projection.getName() + "_JsonView.class)\n"
+				+ jsonViewSourceCode
 				+ "    public " + returnType + " method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
 				+ "    {\n"
 				+ "        // " + klassName + "\n"
@@ -1381,16 +1392,35 @@ public class ServiceResourceGenerator
 			.makeString("");
 	}
 
-	@Nonnull
-	private String getReturnStatement(ServiceMultiplicity serviceMultiplicity, String superClassGetters)
+	private static String getManyReturnStatement(
+		@Nonnull Klass klass,
+		@Nonnull Projection projection,
+		String superClassGetters
+	)
 	{
-		if (serviceMultiplicity == ServiceMultiplicity.MANY)
-		{
-			return superClassGetters.isEmpty() ?
-				"        return result;\n" :
-				"        return result.asEcList().collect((each) -> each" + superClassGetters + ");\n";
-		}
+		String dataKlassName = superClassGetters.isEmpty() ? klass.getName() : projection.getClassifier().getName();
+		String dataSourceCode = superClassGetters.isEmpty() ?
+			"result" :
+			"result.asEcList().collect((each) -> each" + superClassGetters + ")";
 
+		// @formatter:off
+		return ""
+				+ "        Klass klass = this.domainModel.getClassByName(\"" + dataKlassName + "\");\n"
+				+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
+				+ "\n"
+				+ "        var responseBuilder = new KlassResponseBuilder(\n"
+				+ "                " + dataSourceCode + ",\n"
+				+ "                klass,\n"
+				+ "                projection,\n"
+				+ "                Multiplicity.ZERO_TO_MANY,\n"
+				+ "                UtcInfinityTimestamp.getDefaultInfinityInstant());\n"
+				+ "        return Response.ok(responseBuilder.build()).build();\n";
+		// @formatter:on
+	}
+
+	@Nonnull
+	private String getReturnStatement(String superClassGetters)
+	{
 		// TODO: throw a better error than 500 for getOnly
 
 		// @formatter:off

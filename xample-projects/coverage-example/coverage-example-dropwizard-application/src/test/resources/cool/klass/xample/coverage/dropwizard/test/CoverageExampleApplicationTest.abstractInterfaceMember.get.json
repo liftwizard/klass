@@ -1,24 +1,32 @@
-[
+{
+	"_metadata":
 	{
-		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
-		"key": "AbstractInterfaceMember key 1 ☝",
-		"value": "AbstractInterfaceMember value 1 ☝",
-		"interfaceValue": "InterfaceMemberInterface interfaceValue 1 ☝"
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.AbstractInterfaceMemberProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
-		"key": "AbstractInterfaceMember key 2 ✌",
-		"value": "AbstractInterfaceMember value 2 ✌",
-		"interfaceValue": "InterfaceMemberInterface interfaceValue 2 ✌"
-	},
-	{
-		"__typename": "cool.klass.xample.coverage.InterfaceMemberOtherSubclass",
-		"key": "AbstractInterfaceMember key 3 ☝",
-		"value": "AbstractInterfaceMember value 3 ☝"
-	},
-	{
-		"__typename": "cool.klass.xample.coverage.InterfaceMemberOtherSubclass",
-		"key": "AbstractInterfaceMember key 4 ✌",
-		"value": "AbstractInterfaceMember value 4 ✌"
-	}
-]
+	"_data": [
+		{
+			"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
+			"key": "AbstractInterfaceMember key 1 ☝",
+			"value": "AbstractInterfaceMember value 1 ☝",
+			"interfaceValue": "InterfaceMemberInterface interfaceValue 1 ☝"
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InterfaceMemberImplementingSubclass",
+			"key": "AbstractInterfaceMember key 2 ✌",
+			"value": "AbstractInterfaceMember value 2 ✌",
+			"interfaceValue": "InterfaceMemberInterface interfaceValue 2 ✌"
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InterfaceMemberOtherSubclass",
+			"key": "AbstractInterfaceMember key 3 ☝",
+			"value": "AbstractInterfaceMember value 3 ☝"
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InterfaceMemberOtherSubclass",
+			"key": "AbstractInterfaceMember key 4 ✌",
+			"value": "AbstractInterfaceMember value 4 ✌"
+		}
+	]
+}

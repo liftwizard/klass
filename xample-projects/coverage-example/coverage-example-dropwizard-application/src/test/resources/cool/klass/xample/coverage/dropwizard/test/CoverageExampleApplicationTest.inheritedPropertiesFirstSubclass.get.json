@@ -1,16 +1,24 @@
-[
+{
+	"_metadata":
 	{
-		"key": "AbstractInheritedProperties key 1 ☝",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 1 ☝",
-		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 1 ☝",
-		"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 1 ☝",
-		"firstOptionalString": "InheritedPropertiesFirstSubclass firstOptionalString 1 ☝"
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclassProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "AbstractInheritedProperties key 2 ✌",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
-		"inheritedOptionalString": null,
-		"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 2 ✌",
-		"firstOptionalString": null
-	}
-]
+	"_data": [
+		{
+			"key": "AbstractInheritedProperties key 1 ☝",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 1 ☝",
+			"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 1 ☝",
+			"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 1 ☝",
+			"firstOptionalString": "InheritedPropertiesFirstSubclass firstOptionalString 1 ☝"
+		},
+		{
+			"key": "AbstractInheritedProperties key 2 ✌",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
+			"inheritedOptionalString": null,
+			"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 2 ✌",
+			"firstOptionalString": null
+		}
+	]
+}

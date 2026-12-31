@@ -33,6 +33,7 @@ import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -289,8 +290,7 @@ public class QuestionVoteResource
     @GET
     @Path("/question/{questionId}/upVotes")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(QuestionVoteProjection_JsonView.class)
-    public List<QuestionVote> method3(@PathParam("questionId") Long questionId)
+    public Response method3(@PathParam("questionId") Long questionId)
     {
         // QuestionVote
 
@@ -303,7 +303,16 @@ public class QuestionVoteResource
 
         result.setOrderBy(QuestionVoteFinder.questionId().ascendingOrderBy().and(QuestionVoteFinder.createdById().ascendingOrderBy()));
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("QuestionVote");
+        Projection projection = this.domainModel.getProjectionByName("QuestionVoteProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -311,8 +320,7 @@ public class QuestionVoteResource
     @GET
     @Path("/question/{questionId}/downVotes")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(QuestionVoteProjection_JsonView.class)
-    public List<QuestionVote> method4(@PathParam("questionId") Long questionId)
+    public Response method4(@PathParam("questionId") Long questionId)
     {
         // QuestionVote
 
@@ -325,7 +333,16 @@ public class QuestionVoteResource
 
         result.setOrderBy(QuestionVoteFinder.questionId().ascendingOrderBy().and(QuestionVoteFinder.createdById().ascendingOrderBy()));
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("QuestionVote");
+        Projection projection = this.domainModel.getProjectionByName("QuestionVoteProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -333,8 +350,7 @@ public class QuestionVoteResource
     @GET
     @Path("/question/{questionId}/upOrDownVotes")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(QuestionVoteProjection_JsonView.class)
-    public List<QuestionVote> method5(@PathParam("questionId") Long questionId)
+    public Response method5(@PathParam("questionId") Long questionId)
     {
         // QuestionVote
 
@@ -347,6 +363,15 @@ public class QuestionVoteResource
 
         result.setOrderBy(QuestionVoteFinder.questionId().ascendingOrderBy().and(QuestionVoteFinder.createdById().ascendingOrderBy()));
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("QuestionVote");
+        Projection projection = this.domainModel.getProjectionByName("QuestionVoteProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 }

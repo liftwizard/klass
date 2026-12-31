@@ -31,6 +31,9 @@ import cool.klass.deserializer.json.*;
 import cool.klass.deserializer.json.type.*;
 import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
+import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -234,8 +237,7 @@ public class AnswerResource
     @GET
     @Path("/question/{questionId}/answers")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(AnswerProjection_JsonView.class)
-    public List<Answer> method3(@PathParam("questionId") Long questionId)
+    public Response method3(@PathParam("questionId") Long questionId)
     {
         // Answer
 
@@ -249,7 +251,16 @@ public class AnswerResource
 
         result.setOrderBy(AnswerFinder.id().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("Answer");
+        Projection projection = this.domainModel.getProjectionByName("AnswerProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed

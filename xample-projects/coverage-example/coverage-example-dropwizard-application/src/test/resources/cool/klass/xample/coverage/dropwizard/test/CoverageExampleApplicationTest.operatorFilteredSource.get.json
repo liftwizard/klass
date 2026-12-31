@@ -1,31 +1,39 @@
-[
+{
+	"_metadata":
 	{
-		"key": "OperatorFilteredSource key 1 ☝",
-		"value": "OperatorFilteredSource value 1 ☝",
-		"notEqualFilteredTargets": [],
-		"rangeFilteredTargets": [],
-		"notNullFilteredTargets": [
-			{
-				"key": "NotNullFilteredTarget key 1 ☝",
-				"optionalRank": 1
-			}
-		]
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.OperatorFilteredSourceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "OperatorFilteredSource key 2 ✌",
-		"value": "OperatorFilteredSource value 2 ✌",
-		"notEqualFilteredTargets": [
-			{
-				"key": "NotEqualFilteredTarget key 2 ✌",
-				"rank": 2
-			}
-		],
-		"rangeFilteredTargets": [
-			{
-				"key": "RangeFilteredTarget key 2 ✌",
-				"rank": 2
-			}
-		],
-		"notNullFilteredTargets": []
-	}
-]
+	"_data": [
+		{
+			"key": "OperatorFilteredSource key 1 ☝",
+			"value": "OperatorFilteredSource value 1 ☝",
+			"notEqualFilteredTargets": [],
+			"rangeFilteredTargets": [],
+			"notNullFilteredTargets": [
+				{
+					"key": "NotNullFilteredTarget key 1 ☝",
+					"optionalRank": 1
+				}
+			]
+		},
+		{
+			"key": "OperatorFilteredSource key 2 ✌",
+			"value": "OperatorFilteredSource value 2 ✌",
+			"notEqualFilteredTargets": [
+				{
+					"key": "NotEqualFilteredTarget key 2 ✌",
+					"rank": 2
+				}
+			],
+			"rangeFilteredTargets": [
+				{
+					"key": "RangeFilteredTarget key 2 ✌",
+					"rank": 2
+				}
+			],
+			"notNullFilteredTargets": []
+		}
+	]
+}

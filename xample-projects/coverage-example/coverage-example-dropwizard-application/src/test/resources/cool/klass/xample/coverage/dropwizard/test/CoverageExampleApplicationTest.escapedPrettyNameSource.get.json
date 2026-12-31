@@ -1,17 +1,25 @@
-[
+{
+	"_metadata":
 	{
-		"key": "EscapedPrettyNameSource key 1 ☝",
-		"value": "EscapedPrettyNameSource value 1 ☝",
-		"quoteAndBackslashTargets": [
-			{
-				"key": "EscapedPrettyNameTarget key 1 ☝",
-				"escapedPrettyName": "quote \" backslash \\"
-			}
-		]
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.EscapedPrettyNameSourceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "EscapedPrettyNameSource key 2 ✌",
-		"value": "EscapedPrettyNameSource value 2 ✌",
-		"quoteAndBackslashTargets": []
-	}
-]
+	"_data": [
+		{
+			"key": "EscapedPrettyNameSource key 1 ☝",
+			"value": "EscapedPrettyNameSource value 1 ☝",
+			"quoteAndBackslashTargets": [
+				{
+					"key": "EscapedPrettyNameTarget key 1 ☝",
+					"escapedPrettyName": "quote \" backslash \\"
+				}
+			]
+		},
+		{
+			"key": "EscapedPrettyNameSource key 2 ✌",
+			"value": "EscapedPrettyNameSource value 2 ✌",
+			"quoteAndBackslashTargets": []
+		}
+	]
+}

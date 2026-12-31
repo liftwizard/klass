@@ -1,38 +1,46 @@
-[
+{
+	"_metadata":
 	{
-		"key": "PolymorphicOwner key 1 ☝",
-		"value": "put missing type value",
-		"children": [
-			{
-				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
-				"key": "AbstractPolymorphicChild key 1 ☝",
-				"value": "put missing type root value",
-				"firstValue": "patched missing type first value"
-			},
-			{
-				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
-				"key": "put second child key",
-				"value": "put missing type second child value",
-				"secondValue": "put missing type second value"
-			}
-		]
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.PolymorphicOwnerProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "posted key",
-		"value": "posted value",
-		"children": [
-			{
-				"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
-				"key": "posted first child key",
-				"value": "posted first child value",
-				"firstValue": "posted first value"
-			},
-			{
-				"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
-				"key": "posted second child key",
-				"value": "posted second child value",
-				"secondValue": "posted second value"
-			}
-		]
-	}
-]
+	"_data": [
+		{
+			"key": "PolymorphicOwner key 1 ☝",
+			"value": "put missing type value",
+			"children": [
+				{
+					"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+					"key": "AbstractPolymorphicChild key 1 ☝",
+					"value": "put missing type root value",
+					"firstValue": "patched missing type first value"
+				},
+				{
+					"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+					"key": "put second child key",
+					"value": "put missing type second child value",
+					"secondValue": "put missing type second value"
+				}
+			]
+		},
+		{
+			"key": "posted key",
+			"value": "posted value",
+			"children": [
+				{
+					"__typename": "cool.klass.xample.coverage.PolymorphicFirstChild",
+					"key": "posted first child key",
+					"value": "posted first child value",
+					"firstValue": "posted first value"
+				},
+				{
+					"__typename": "cool.klass.xample.coverage.PolymorphicSecondChild",
+					"key": "posted second child key",
+					"value": "posted second child value",
+					"secondValue": "posted second value"
+				}
+			]
+		}
+	]
+}

@@ -31,6 +31,9 @@ import cool.klass.deserializer.json.*;
 import cool.klass.deserializer.json.type.*;
 import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
+import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -127,8 +130,7 @@ public class TagResource
     @GET
     @Path("/tag")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(TagProjection_JsonView.class)
-    public List<Tag> method2()
+    public Response method2()
     {
         // Tag
 
@@ -139,7 +141,16 @@ public class TagResource
 
         result.setOrderBy(TagFinder.name().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("Tag");
+        Projection projection = this.domainModel.getProjectionByName("TagProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed

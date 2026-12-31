@@ -24,6 +24,9 @@ import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -62,8 +65,7 @@ public class ConcreteSubclassResource
     @GET
     @Path("/concreteSubclass")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(AbstractSuperclassProjection_JsonView.class)
-    public List<cool.klass.generator.service.test.superclass.AbstractSuperclass> method0()
+    public Response method0()
     {
         // ConcreteSubclass
 
@@ -76,7 +78,16 @@ public class ConcreteSubclassResource
 
         result.setOrderBy(ConcreteSubclassFinder.key().ascendingOrderBy());
 
-        return result.asEcList().collect((each) -> each.getAbstractSuperclassSuperClass());
+        Klass klass = this.domainModel.getClassByName("AbstractSuperclass");
+        Projection projection = this.domainModel.getProjectionByName("AbstractSuperclassProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result.asEcList().collect((each) -> each.getAbstractSuperclassSuperClass()),
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed

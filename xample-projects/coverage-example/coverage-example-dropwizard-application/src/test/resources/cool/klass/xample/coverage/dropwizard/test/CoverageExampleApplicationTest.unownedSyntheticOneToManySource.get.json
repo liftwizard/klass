@@ -1,20 +1,28 @@
-[
+{
+	"_metadata":
 	{
-		"id": 1,
-		"value": "UnownedSyntheticOneToManySource value 1 ☝",
-		"targets": [
-			{
-				"id": 1
-			}
-		]
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.UnownedSyntheticOneToManySourceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"id": 2,
-		"value": "UnownedSyntheticOneToManySource value 2 ✌",
-		"targets": [
-			{
-				"id": 2
-			}
-		]
-	}
-]
+	"_data": [
+		{
+			"id": 1,
+			"value": "UnownedSyntheticOneToManySource value 1 ☝",
+			"targets": [
+				{
+					"id": 1
+				}
+			]
+		},
+		{
+			"id": 2,
+			"value": "UnownedSyntheticOneToManySource value 2 ✌",
+			"targets": [
+				{
+					"id": 2
+				}
+			]
+		}
+	]
+}

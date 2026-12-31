@@ -1,23 +1,31 @@
-[
+{
+	"_metadata":
 	{
-		"key": "OwnedNaturalSelfOneToManyNode key 1 ☝",
-		"value": "OwnedNaturalSelfOneToManyNode value 1 ☝",
-		"targets": [
-			{
-				"key": "OwnedNaturalSelfOneToManyNode key 2 ✌",
-				"value": "OwnedNaturalSelfOneToManyNode value 2 ✌",
-				"targets": []
-			}
-		],
-		"source": null
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.OwnedNaturalSelfOneToManyNodeProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "OwnedNaturalSelfOneToManyNode key 2 ✌",
-		"value": "OwnedNaturalSelfOneToManyNode value 2 ✌",
-		"targets": [],
-		"source":
+	"_data": [
 		{
-			"key": "OwnedNaturalSelfOneToManyNode key 1 ☝"
+			"key": "OwnedNaturalSelfOneToManyNode key 1 ☝",
+			"value": "OwnedNaturalSelfOneToManyNode value 1 ☝",
+			"targets": [
+				{
+					"key": "OwnedNaturalSelfOneToManyNode key 2 ✌",
+					"value": "OwnedNaturalSelfOneToManyNode value 2 ✌",
+					"targets": []
+				}
+			],
+			"source": null
+		},
+		{
+			"key": "OwnedNaturalSelfOneToManyNode key 2 ✌",
+			"value": "OwnedNaturalSelfOneToManyNode value 2 ✌",
+			"targets": [],
+			"source":
+			{
+				"key": "OwnedNaturalSelfOneToManyNode key 1 ☝"
+			}
 		}
-	}
-]
+	]
+}

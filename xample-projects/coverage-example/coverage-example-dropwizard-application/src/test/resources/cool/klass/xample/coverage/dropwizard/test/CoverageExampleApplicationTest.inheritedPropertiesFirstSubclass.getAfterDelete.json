@@ -1,16 +1,24 @@
-[
+{
+	"_metadata":
 	{
-		"key": "AbstractInheritedProperties key 2 ✌",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
-		"inheritedOptionalString": null,
-		"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 2 ✌",
-		"firstOptionalString": null
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclassProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "posted key",
-		"inheritedRequiredString": "posted inherited required",
-		"inheritedOptionalString": "posted inherited optional",
-		"firstRequiredString": "posted first required",
-		"firstOptionalString": "posted first optional"
-	}
-]
+	"_data": [
+		{
+			"key": "AbstractInheritedProperties key 2 ✌",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
+			"inheritedOptionalString": null,
+			"firstRequiredString": "InheritedPropertiesFirstSubclass firstRequiredString 2 ✌",
+			"firstOptionalString": null
+		},
+		{
+			"key": "posted key",
+			"inheritedRequiredString": "posted inherited required",
+			"inheritedOptionalString": "posted inherited optional",
+			"firstRequiredString": "posted first required",
+			"firstOptionalString": "posted first optional"
+		}
+	]
+}
