@@ -257,3 +257,37 @@ service ListedVoteResource on ListedVote
             projection  : ListedVoteProjection;
         }
 }
+
+projection ParentKeyProjection on Parent
+{
+    key: "Parent key",
+}
+
+service ParentResource on Parent
+{
+    /parentsThroughUnresolvedClass
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.unresolvedClasses.irrelevantProperty == "irrelevant";
+            projection  : ParentKeyProjection;
+        }
+    /parentsThroughUnresolvedClassTwice
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.unresolvedClasses.irrelevantEnd.irrelevantProperty == "irrelevant";
+            projection  : ParentKeyProjection;
+        }
+}
+
+service UnresolvedClassThroughEndResource on UnresolvedClass
+{
+    /unresolvedClassThroughEnd
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.irrelevantEnd.irrelevantProperty == "irrelevant";
+            projection  : ParentKeyProjection;
+        }
+}
