@@ -22,9 +22,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.OperationMode;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.map.MapIterable;
 
 public class PersistentReplacer
@@ -125,7 +125,7 @@ public class PersistentReplacer
 		);
 		if (childPersistentInstanceWithKey == null)
 		{
-			MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+			MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
 				incomingChildInstance,
 				associationEnd,
 				persistentParentInstance,

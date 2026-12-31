@@ -26,6 +26,7 @@ import cool.klass.generator.perpackage.AbstractPerPackageGenerator;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Enumeration;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.Type;
@@ -69,7 +70,7 @@ public class GraphQLSchemaQueryGenerator
 
 		String byKeySourceCode = classes
 			// TODO: Here we're skipping classifiers that have no key properties. This will still allow through Interfaces that do include key properties. Will those work?
-			.reject((each) -> each.getKeyProperties().isEmpty())
+			.reject((classifier) -> GraphQLSchemaQueryGenerator.getKey(classifier).isEmpty())
 			.collect(this::getByKeySourceCode)
 			.makeString("");
 
@@ -134,7 +135,9 @@ public class GraphQLSchemaQueryGenerator
 		String classifierName = classifier.getName();
 		String lowerCaseName = CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_CAMEL, classifierName);
 
-		String parameters = classifier.getKeyProperties().collect(this::getParameterSourceCode).makeString();
+		String parameters = GraphQLSchemaQueryGenerator.getKey(classifier)
+			.collect(this::getParameterSourceCode)
+			.makeString();
 		return "    " + lowerCaseName + "(" + parameters + "): " + classifierName + "\n";
 	}
 
@@ -161,9 +164,15 @@ public class GraphQLSchemaQueryGenerator
 		);
 	}
 
-	private String getParameterSourceCode(DataTypeProperty dataTypeProperty)
+	private static ImmutableList<KeyPart> getKey(Classifier classifier)
 	{
-		String propertyName = dataTypeProperty.getName();
+		return classifier instanceof Klass klass ? klass.getKey() : classifier.getKeyProperties().collect(KeyPart::of);
+	}
+
+	private String getParameterSourceCode(KeyPart keyPart)
+	{
+		DataTypeProperty dataTypeProperty = keyPart.property();
+		String propertyName = keyPart.getName();
 		String scalarType = GraphQLSchemaQueryGenerator.convertType(dataTypeProperty.getType());
 		String multiplicity = dataTypeProperty.isRequired() ? "!" : "";
 		return String.format("%s: %s%s", propertyName, scalarType, multiplicity);

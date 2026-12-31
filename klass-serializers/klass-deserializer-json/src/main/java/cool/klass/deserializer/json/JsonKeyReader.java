@@ -25,6 +25,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.JsonTypeCheckingPropertyVisitor;
+import cool.klass.model.meta.domain.api.KeyPart;
+import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.factory.Lists;
@@ -42,6 +44,18 @@ public final class JsonKeyReader
 	private JsonKeyReader()
 	{
 		throw new AssertionError("Suppress default constructor for noninstantiability");
+	}
+
+	@Nonnull
+	public static Optional<Object> readKey(@Nonnull KeyPart keyPart, @Nonnull JsonNode jsonNode)
+	{
+		return JsonKeyReader.readKey(keyPart.property(), JsonKeyReader.getReferenced(keyPart, jsonNode));
+	}
+
+	@Nonnull
+	private static JsonNode getReferenced(@Nonnull KeyPart keyPart, @Nonnull JsonNode jsonNode)
+	{
+		return keyPart.associationEnds().collect(NamedElement::getName).<JsonNode>injectInto(jsonNode, JsonNode::path);
 	}
 
 	@Nonnull
@@ -121,9 +135,12 @@ public final class JsonKeyReader
 	}
 
 	@Nonnull
-	static Optional<Object> readTypeCheckedKey(@Nonnull DataTypeProperty keyProperty, @Nonnull JsonNode jsonNode)
+	static Optional<Object> readTypeCheckedKey(@Nonnull KeyPart keyPart, @Nonnull JsonNode jsonNode)
 	{
-		ImmutableList<Object> keys = JsonKeyReader.readTypeCheckedKeys(keyProperty, jsonNode);
+		ImmutableList<Object> keys = JsonKeyReader.readTypeCheckedKeys(
+			keyPart.property(),
+			JsonKeyReader.getReferenced(keyPart, jsonNode)
+		);
 		return keys.size() == 1 ? keys.getFirstOptional() : Optional.empty();
 	}
 

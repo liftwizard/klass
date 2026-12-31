@@ -21,8 +21,8 @@ import java.util.Objects;
 
 import com.gs.fw.finder.DomainList;
 import cool.klass.data.store.reladomo.ReladomoDataStore;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.reladomo.tree.RootReladomoTreeNode;
 import cool.klass.model.reladomo.tree.converter.graphql.ReladomoTreeGraphqlConverter;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
@@ -55,10 +55,10 @@ public class ByKeyDataFetcher
 	public Object get(DataFetchingEnvironment environment)
 		throws Exception
 	{
-		MutableMap<DataTypeProperty, Object> keys = this.klass
-			.getKeyProperties()
-			.tap((keyProperty) -> this.assertEnvironmentContains(environment, keyProperty))
-			.toMap((each) -> each, (keyProperty) -> environment.getArgument(keyProperty.getName()));
+		MutableMap<KeyPart, Object> keys = this.klass
+			.getKey()
+			.tap((keyPart) -> this.assertEnvironmentContains(environment, keyPart))
+			.toMap((keyPart) -> keyPart, (keyPart) -> environment.getArgument(keyPart.getName()));
 
 		List<Object> result = this.dataStore.findByKeyReturningList(this.klass, keys);
 
@@ -91,14 +91,14 @@ public class ByKeyDataFetcher
 		return resultList.getOnly();
 	}
 
-	private void assertEnvironmentContains(DataFetchingEnvironment environment, DataTypeProperty keyProperty)
+	private void assertEnvironmentContains(DataFetchingEnvironment environment, KeyPart keyPart)
 	{
-		if (environment.containsArgument(keyProperty.getName()))
+		if (environment.containsArgument(keyPart.getName()))
 		{
 			return;
 		}
 
-		String detailMessage = "Argument " + keyProperty.getName() + " is required for " + this.klass.getName();
+		String detailMessage = "Argument " + keyPart.getName() + " is required for " + this.klass.getName();
 		throw new IllegalArgumentException(detailMessage);
 	}
 }

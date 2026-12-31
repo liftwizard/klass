@@ -30,6 +30,7 @@ import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.IncomingTypeResolver;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -232,8 +233,8 @@ public abstract class AbstractIncomingDataModelValidator
 
 		try
 		{
-			DataTypeProperty userIdProperty = userClass.getKeyProperties().getOnly();
-			ImmutableMap<DataTypeProperty, Object> userKeys = Maps.immutable.with(userIdProperty, userId);
+			KeyPart userIdProperty = userClass.getKey().getOnly();
+			ImmutableMap<KeyPart, Object> userKeys = Maps.immutable.with(userIdProperty, userId);
 			Object userPersistentInstance = this.dataStore.findByKey(userClass, userKeys);
 
 			if (userPersistentInstance == null)
