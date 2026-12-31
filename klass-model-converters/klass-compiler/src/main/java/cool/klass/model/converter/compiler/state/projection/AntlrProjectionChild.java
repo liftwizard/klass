@@ -16,22 +16,24 @@
 
 package cool.klass.model.converter.compiler.state.projection;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public interface AntlrProjectionChild
-	extends AntlrProjectionElement, AntlrReference<AntlrProperty>
+	extends AntlrProjectionElement, AntlrClassifierReferenceOwner, AntlrReference<AntlrProperty>
 {
 	@Nonnull
 	@Override
@@ -40,24 +42,23 @@ public interface AntlrProjectionChild
 	@Nonnull
 	AntlrClassifier getDeclaringClassifier();
 
-	@Nullable
-	ClassifierReferenceContext getClassifierReferenceContext();
+	@Nonnull
+	Optional<AntlrClassifierReference> getClassifierReference();
 
 	default boolean isClassifierQualifierNotFound()
 	{
-		AntlrClassifier declaringClassifier = this.getDeclaringClassifier();
-		return this.getClassifierReferenceContext() != null && declaringClassifier.isNotFound();
+		return this.getClassifierReference().isPresent() && this.getDeclaringClassifier().isNotFound();
 	}
 
 	default void reportClassifierQualifierNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ClassifierReferenceContext classifierReferenceContext = this.getClassifierReferenceContext();
+		AntlrClassifierReference classifierReference = this.getClassifierReference().orElseThrow();
 		String message = String.format(
 			"Cannot find classifier '%s' that qualifies projection member '%s'.",
-			classifierReferenceContext.getText(),
+			classifierReference,
 			this.getName()
 		);
-		compilerAnnotationHolder.add("ERR_PRJ_QNF", message, this, classifierReferenceContext);
+		compilerAnnotationHolder.add("ERR_PRJ_QNF", message, classifierReference);
 	}
 
 	default ImmutableList<AntlrParameterizedProperty> getParameterizedProperties()
@@ -109,20 +110,19 @@ public interface AntlrProjectionChild
 
 	default void reportRedundantClassifierQualifier(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nullable ClassifierReferenceContext classifierReferenceContext,
 		boolean canResolveWithoutQualifier
 	)
 	{
-		if (classifierReferenceContext == null || !canResolveWithoutQualifier)
-		{
-			return;
-		}
-
-		String message = String.format(
-			"Redundant classifier qualifier '%s' on projection member '%s'. The property can be resolved without the qualifier.",
-			classifierReferenceContext.getText(),
-			this.getName()
-		);
-		compilerAnnotationHolder.add("ERR_PRJ_CRF", message, this, classifierReferenceContext);
+		this.getClassifierReference()
+			.filter((ignored) -> canResolveWithoutQualifier)
+			.ifPresent((classifierReference) ->
+			{
+				String message = String.format(
+					"Redundant classifier qualifier '%s' on projection member '%s'. The property can be resolved without the qualifier.",
+					classifierReference,
+					this.getName()
+				);
+				compilerAnnotationHolder.add("ERR_PRJ_CRF", message, classifierReference);
+			});
 	}
 }

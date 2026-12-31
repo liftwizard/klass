@@ -138,7 +138,7 @@ public record ParseResult(ImmutableList<CompilationUnit> compilationUnits, Immut
 
 	private CompilationResult getSyntaxErrorResult()
 	{
-		var compilerAnnotationHolder = new CompilerAnnotationHolder(Lists.immutable.empty());
+		var compilerAnnotationHolder = new CompilerAnnotationHolder();
 		var parserBasedTokenCategorizer = new ParserBasedTokenCategorizer(true);
 		var parseTreeWalker = new RecoveredParseTreeWalker();
 		for (SyntaxError syntaxError : this.syntaxErrors)

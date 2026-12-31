@@ -25,7 +25,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrEnumerationLiteral
 	extends AntlrIdentifierElement
@@ -34,7 +33,6 @@ public class AntlrEnumerationLiteral
 		new EnumerationLiteralContext(AMBIGUOUS_PARENT, -1),
 		-1,
 		AMBIGUOUS_IDENTIFIER_CONTEXT,
-		Optional.empty(),
 		AntlrEnumeration.AMBIGUOUS
 	);
 
@@ -42,15 +40,14 @@ public class AntlrEnumerationLiteral
 		new EnumerationLiteralContext(NOT_FOUND_PARENT, -1),
 		-1,
 		NOT_FOUND_IDENTIFIER_CONTEXT,
-		Optional.empty(),
 		AntlrEnumeration.NOT_FOUND
 	);
 
 	@Nonnull
-	private final Optional<String> prettyName;
+	private final AntlrEnumeration owningEnumeration;
 
 	@Nonnull
-	private final AntlrEnumeration owningEnumeration;
+	private Optional<AntlrEnumerationPrettyName> prettyName = Optional.empty();
 
 	private EnumerationLiteralBuilder elementBuilder;
 
@@ -58,12 +55,10 @@ public class AntlrEnumerationLiteral
 		@Nonnull EnumerationLiteralContext elementContext,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
-		@Nonnull Optional<String> prettyName,
 		@Nonnull AntlrEnumeration owningEnumeration
 	)
 	{
 		super(elementContext, ordinal, nameContext);
-		this.prettyName = prettyName;
 		this.owningEnumeration = Objects.requireNonNull(owningEnumeration);
 	}
 
@@ -87,8 +82,13 @@ public class AntlrEnumerationLiteral
 		return this.getEntireContext();
 	}
 
+	public void enterPrettyName(@Nonnull AntlrEnumerationPrettyName prettyName)
+	{
+		this.prettyName = Optional.of(prettyName);
+	}
+
 	@Nonnull
-	public Optional<String> getPrettyName()
+	public Optional<AntlrEnumerationPrettyName> getPrettyName()
 	{
 		return this.prettyName;
 	}
@@ -99,13 +99,13 @@ public class AntlrEnumerationLiteral
 	@Nonnull
 	public String getStoredValue()
 	{
-		return this.prettyName.orElseGet(this::getName);
+		return this.prettyName.map(AntlrEnumerationPrettyName::getValue).orElseGet(this::getName);
 	}
 
 	@Nonnull
-	public ParserRuleContext getStoredValueContext()
+	public IAntlrElement getStoredValueElement()
 	{
-		return this.prettyName.isPresent() ? this.getElementContext().enumerationPrettyName() : this.getNameContext();
+		return this.prettyName.map(IAntlrElement.class::cast).orElse(this);
 	}
 
 	@Nonnull
@@ -128,7 +128,7 @@ public class AntlrEnumerationLiteral
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),
-			this.prettyName,
+			this.prettyName.map(AntlrEnumerationPrettyName::getValue),
 			this.owningEnumeration.getElementBuilder()
 		);
 		return this.elementBuilder;

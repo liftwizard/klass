@@ -30,7 +30,6 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
-import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
@@ -614,7 +613,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			String message = String.format(
 				"Aggregate property '%s' may not have validation '%s'. The database computes its value, so there is no input to validate.",
 				this.getName(),
-				validation.getKeywordToken().getText()
+				validation.getKeyword()
 			);
 			compilerAnnotationHolder.add("ERR_AGG_VLD", message, Lists.immutable.with(validation, aggregation));
 		}
@@ -627,13 +626,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				owningInterface.getName(),
 				this.getName()
 			);
-			this.addAggregationError(
-				compilerAnnotationHolder,
+			compilerAnnotationHolder.add(
 				"ERR_AGG_INT",
 				message,
-				aggregation.getElementContext(),
-				owningInterface,
-				owningInterface.getElementContext().interfaceHeader().interfaceKeyword()
+				Lists.immutable.with(aggregation, owningInterface.getInterfaceKeyword())
 			);
 			return;
 		}
@@ -657,64 +653,14 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				owningClass.getName(),
 				this.getName()
 			);
-			this.addAggregationError(
-				compilerAnnotationHolder,
+			compilerAnnotationHolder.add(
 				"ERR_AGG_ABS",
 				message,
-				aggregation.getElementContext(),
-				owningClass,
-				owningClass.getElementContext().classHeader().abstractDeclaration()
+				Lists.immutable.with(aggregation, owningClass.getAbstractDeclaration())
 			);
 		}
 
 		aggregation.reportErrors(compilerAnnotationHolder);
-	}
-
-	void addAggregationError(
-		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull ParserRuleContext reference,
-		@Nonnull IAntlrElement referencedElement,
-		@Nonnull ParserRuleContext referencedContext
-	)
-	{
-		this.addAggregationError(
-			compilerAnnotationHolder,
-			annotationCode,
-			message,
-			reference,
-			referencedElement,
-			Lists.immutable.with(referencedContext)
-		);
-	}
-
-	void addAggregationError(
-		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull ParserRuleContext reference,
-		@Nonnull IAntlrElement referencedElement,
-		@Nonnull ImmutableList<ParserRuleContext> referencedContexts
-	)
-	{
-		// TODO: Show the referenced element when it is declared in another file
-		if (!referencedElement.getCompilationUnit().equals(this.getCompilationUnit()))
-		{
-			compilerAnnotationHolder.add(annotationCode, message, this, reference);
-			return;
-		}
-
-		compilerAnnotationHolder.add(
-			annotationCode,
-			message,
-			this,
-			this.getSurroundingElements()
-				.newWith(referencedElement)
-				.newWithAll(referencedElement.getSurroundingElements())
-				.distinct(),
-			Lists.immutable.with(reference).newWithAll(referencedContexts)
-		);
 	}
 
 	private void reportObjectStorages(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -746,12 +692,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	)
 	{
 		String message = String.format("'objectStorage' property '%s' may not be declared on an interface.", this);
-		ImmutableList<ParserRuleContext> offendingContexts = keywords.collect(AntlrElement::getElementContext);
 		compilerAnnotationHolder.add(
 			"ERR_OBS_INT",
 			message,
-			this,
-			offendingContexts.newWith(owningInterface.getElementContext().interfaceHeader().interfaceKeyword())
+			Lists.immutable.<IAntlrElement>withAll(keywords).newWith(owningInterface.getInterfaceKeyword())
 		);
 	}
 
@@ -781,10 +725,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 		AbstractAntlrPropertyValidation firstValidation = validations.getFirst();
 		String message = String.format("Duplicate validation '%s'.", firstValidation.getElementContext().getText());
-		ImmutableList<ParserRuleContext> keywordTokens = validations
-			.<ParserRuleContext>collect(AbstractAntlrPropertyValidation::getKeywordToken)
-			.toImmutable();
-		compilerAnnotationHolder.add("ERR_DUP_VAL", message, firstValidation, keywordTokens);
+		compilerAnnotationHolder.add(
+			"ERR_DUP_VAL",
+			message,
+			validations.collect(AbstractAntlrPropertyValidation::getKeyword)
+		);
 	}
 
 	protected abstract void reportInvalidIdProperties(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder);

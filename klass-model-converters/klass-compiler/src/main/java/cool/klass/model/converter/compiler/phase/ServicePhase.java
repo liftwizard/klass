@@ -24,6 +24,7 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
+import cool.klass.model.converter.compiler.state.service.AntlrArgumentList;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceProjectionDispatch;
@@ -102,9 +103,9 @@ public class ServicePhase
 	{
 		super.enterServiceDeclaration(ctx);
 		VerbContext verb = ctx.verb();
-		var antlrVerb = new AntlrVerb(verb, Verb.valueOf(verb.getText()));
 
-		this.service = new AntlrService(ctx, this.url, antlrVerb);
+		this.service = new AntlrService(ctx, this.url);
+		this.service.enterVerb(new AntlrVerb(verb, this.service, Verb.valueOf(verb.getText())));
 	}
 
 	@Override
@@ -128,6 +129,11 @@ public class ServicePhase
 		projectionDispatch.enterProjectionReference(
 			new AntlrProjectionReference(projectionReferenceContext, projectionDispatch, projection)
 		);
+
+		if (ctx.argumentList() != null)
+		{
+			projectionDispatch.enterArgumentList(new AntlrArgumentList(ctx.argumentList(), projectionDispatch));
+		}
 
 		this.service.enterServiceProjectionDispatch(projectionDispatch);
 	}

@@ -19,12 +19,15 @@ package cool.klass.model.converter.compiler.phase;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionBlock;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionChild;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionDataTypeProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionHeader;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParameterizedProperty;
@@ -106,6 +109,7 @@ public class ProjectionPhase
 			classifier,
 			dataTypePropertyState
 		);
+		this.enterClassifierReference(ctx.classifierReference(), projectionPrimitiveMemberState, classifier);
 		projectionPrimitiveMemberState.enterHeader(new AntlrProjectionHeader(header, projectionPrimitiveMemberState));
 
 		projectionParent.enterAntlrProjectionMember(projectionPrimitiveMemberState);
@@ -137,6 +141,7 @@ public class ProjectionPhase
 			classifier,
 			referenceProperty
 		);
+		this.enterClassifierReference(ctx.classifierReference(), projectionReferenceProperty, classifier);
 		projectionReferenceProperty.enterBlock(
 			new AntlrProjectionBlock(ctx.projectionBlock(), projectionReferenceProperty)
 		);
@@ -183,6 +188,7 @@ public class ProjectionPhase
 			classifier,
 			referenceProperty
 		);
+		this.enterClassifierReference(ctx.classifierReference(), projectionProjectionReference, classifier);
 		projectionProjectionReference.enterProjectionReference(
 			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference, projection)
 		);
@@ -220,6 +226,8 @@ public class ProjectionPhase
 				AntlrParameterizedProperty.NOT_FOUND
 		);
 
+		this.enterClassifierReference(ctx.classifierReference(), projectionParameterizedProperty, classifier);
+
 		projectionParent.enterAntlrProjectionMember(projectionParameterizedProperty);
 
 		this.elementStack.push(projectionParameterizedProperty);
@@ -230,5 +238,17 @@ public class ProjectionPhase
 	{
 		this.elementStack.pop();
 		super.exitProjectionParameterizedProperty(ctx);
+	}
+
+	private void enterClassifierReference(
+		@Nullable ClassifierReferenceContext ctx,
+		@Nonnull AntlrProjectionChild projectionChild,
+		@Nonnull AntlrClassifier classifier
+	)
+	{
+		if (ctx != null)
+		{
+			projectionChild.enterClassifierReference(new AntlrClassifierReference(ctx, projectionChild, classifier));
+		}
 	}
 }

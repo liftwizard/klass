@@ -40,6 +40,7 @@ import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxLen
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMaxPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinLengthPropertyValidation;
 import cool.klass.model.converter.compiler.state.property.validation.AntlrMinPropertyValidation;
+import cool.klass.model.converter.compiler.state.property.validation.AntlrPropertyValidationKeyword;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
@@ -162,6 +163,9 @@ public class PropertyPhase
 		int length = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var minLengthValidation = new AntlrMinLengthPropertyValidation(ctx, dataTypeProperty, length);
+		minLengthValidation.enterKeyword(
+			new AntlrPropertyValidationKeyword(ctx.minLengthValidationKeyword(), minLengthValidation)
+		);
 		dataTypeProperty.addMinLengthValidation(minLengthValidation);
 	}
 
@@ -174,6 +178,9 @@ public class PropertyPhase
 		int length = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var maxLengthValidation = new AntlrMaxLengthPropertyValidation(ctx, dataTypeProperty, length);
+		maxLengthValidation.enterKeyword(
+			new AntlrPropertyValidationKeyword(ctx.maxLengthValidationKeyword(), maxLengthValidation)
+		);
 		dataTypeProperty.addMaxLengthValidation(maxLengthValidation);
 	}
 
@@ -186,6 +193,7 @@ public class PropertyPhase
 		int minimum = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var minValidation = new AntlrMinPropertyValidation(ctx, dataTypeProperty, minimum);
+		minValidation.enterKeyword(new AntlrPropertyValidationKeyword(ctx.minValidationKeyword(), minValidation));
 		dataTypeProperty.addMinValidation(minValidation);
 	}
 
@@ -198,6 +206,7 @@ public class PropertyPhase
 		int maximum = this.getIntegerFromLiteral(integerLiteralContext);
 		AntlrDataTypeProperty<?> dataTypeProperty = this.compilerState.getCompilerWalk().getDataTypeProperty();
 		var maxValidation = new AntlrMaxPropertyValidation(ctx, dataTypeProperty, maximum);
+		maxValidation.enterKeyword(new AntlrPropertyValidationKeyword(ctx.maxValidationKeyword(), maxValidation));
 		dataTypeProperty.addMaxValidation(maxValidation);
 	}
 

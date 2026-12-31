@@ -45,6 +45,9 @@ public class AntlrServiceProjectionDispatch
 
 	private AntlrProjectionReference projectionReference;
 
+	@Nonnull
+	private Optional<AntlrArgumentList> argumentList = Optional.empty();
+
 	private ServiceProjectionDispatchBuilder elementBuilder;
 
 	public AntlrServiceProjectionDispatch(
@@ -90,6 +93,11 @@ public class AntlrServiceProjectionDispatch
 			throw new AssertionError();
 		}
 		this.projectionReference = Objects.requireNonNull(projectionReference);
+	}
+
+	public void enterArgumentList(@Nonnull AntlrArgumentList argumentList)
+	{
+		this.argumentList = Optional.of(argumentList);
 	}
 
 	// <editor-fold desc="Report Compiler Errors">
@@ -171,7 +179,7 @@ public class AntlrServiceProjectionDispatch
 				"Service passes arguments to projection '%s'. Projections with parameters are not supported yet.",
 				this.projection.getName()
 			);
-			compilerAnnotationHolder.add("ERR_SRV_ARG", message, this, this.getElementContext().argumentList());
+			compilerAnnotationHolder.add("ERR_SRV_ARG", message, this.argumentList.orElseThrow());
 		}
 	}
 

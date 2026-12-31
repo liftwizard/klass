@@ -20,9 +20,11 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.state.AntlrAbstractDeclaration;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
+import cool.klass.model.converter.compiler.state.AntlrInterfaceKeyword;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.grammar.KlassParser.AbstractDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
@@ -58,6 +60,9 @@ public class ClassifierPhase
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
 			this.compilerState.getOrdinal(ctx),
 			identifier
+		);
+		this.iface.enterInterfaceKeyword(
+			new AntlrInterfaceKeyword(ctx.interfaceHeader().interfaceKeyword(), this.iface)
 		);
 		this.classifier = this.iface;
 	}
@@ -101,7 +106,7 @@ public class ClassifierPhase
 	public void enterAbstractDeclaration(@Nonnull AbstractDeclarationContext ctx)
 	{
 		super.enterAbstractDeclaration(ctx);
-		this.klass.setAbstract(true);
+		this.klass.enterAbstractDeclaration(new AntlrAbstractDeclaration(ctx, this.klass));
 	}
 
 	@Override

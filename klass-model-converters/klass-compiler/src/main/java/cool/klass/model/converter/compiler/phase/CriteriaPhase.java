@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -55,6 +56,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferenceP
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.literal.AbstractAntlrLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrBooleanLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrEnumerationLiteralReference;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrEnumerationLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrFloatingPointLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrIntegerLiteralValue;
@@ -414,14 +416,23 @@ public class CriteriaPhase
 		if (this.getOwner() instanceof AntlrLiteralListValue || domainModel.isEnumerationLiteral(ctx))
 		{
 			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
-			this.enterExpressionValue(
-				new AntlrEnumerationLiteralValue(
-					ctx,
-					enumeration,
-					enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
-					this.getOwner()
+			var enumerationLiteralValue = new AntlrEnumerationLiteralValue(ctx, this.getOwner());
+			enumerationLiteralValue.enterEnumerationReference(
+				new AntlrDataTypeReference<>(ctx.classReference(), enumerationLiteralValue, enumeration)
+			);
+			ctx.associationEndReference().forEach((each) ->
+				enumerationLiteralValue.enterAssociationEndReference(
+					new AntlrAssociationEndReference(each, enumerationLiteralValue, AntlrAssociationEnd.NOT_FOUND)
 				)
 			);
+			enumerationLiteralValue.enterEnumerationLiteralReference(
+				new AntlrEnumerationLiteralReference(
+					ctx.dataTypePropertyReference(),
+					enumerationLiteralValue,
+					enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText())
+				)
+			);
+			this.enterExpressionValue(enumerationLiteralValue);
 			return;
 		}
 

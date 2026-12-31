@@ -17,14 +17,15 @@
 package cool.klass.model.converter.compiler.state.projection;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -32,7 +33,6 @@ import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.projection.ProjectionDataTypePropertyImpl.ProjectionDataTypePropertyBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -52,6 +52,9 @@ public class AntlrProjectionDataTypeProperty
 
 	@Nonnull
 	private final AntlrDataTypeProperty<?> dataTypeProperty;
+
+	@Nonnull
+	private Optional<AntlrClassifierReference> classifierReference = Optional.empty();
 
 	private AntlrProjectionHeader header;
 
@@ -133,11 +136,17 @@ public class AntlrProjectionDataTypeProperty
 		return (ProjectionPrimitiveMemberContext) this.elementContext;
 	}
 
-	@Nullable
 	@Override
-	public ClassifierReferenceContext getClassifierReferenceContext()
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
 	{
-		return this.getElementContext().classifierReference();
+		this.classifierReference = Optional.of(classifierReference);
+	}
+
+	@Nonnull
+	@Override
+	public Optional<AntlrClassifierReference> getClassifierReference()
+	{
+		return this.classifierReference;
 	}
 
 	@Override
@@ -231,7 +240,6 @@ public class AntlrProjectionDataTypeProperty
 		AntlrDataTypeProperty<?> parentResolvedProperty = parentClassifier.getDataTypePropertyByName(this.getName());
 		this.reportRedundantClassifierQualifier(
 			compilerAnnotationHolder,
-			this.getElementContext().classifierReference(),
 			parentResolvedProperty == this.dataTypeProperty
 		);
 	}

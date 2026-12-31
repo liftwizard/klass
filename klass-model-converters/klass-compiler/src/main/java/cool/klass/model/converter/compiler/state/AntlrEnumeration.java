@@ -201,9 +201,7 @@ public class AntlrEnumeration
 				compilerAnnotationHolder.add(
 					"ERR_DUP_LIT",
 					message.formatted(storedValue),
-					duplicates.getFirst(),
-					duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-					duplicates.collect(AntlrEnumerationLiteral::getStoredValueContext)
+					duplicates.collect(AntlrEnumerationLiteral::getStoredValueElement)
 				);
 			});
 	}

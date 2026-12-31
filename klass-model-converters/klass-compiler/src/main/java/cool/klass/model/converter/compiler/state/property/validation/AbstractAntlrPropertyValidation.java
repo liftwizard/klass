@@ -36,6 +36,8 @@ public abstract class AbstractAntlrPropertyValidation
 	@Nonnull
 	protected final AntlrDataTypeProperty<?> owningProperty;
 
+	private AntlrPropertyValidationKeyword keyword;
+
 	protected AbstractAntlrPropertyValidation(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty
@@ -52,6 +54,21 @@ public abstract class AbstractAntlrPropertyValidation
 		return Optional.of(this.owningProperty);
 	}
 
+	public void enterKeyword(@Nonnull AntlrPropertyValidationKeyword keyword)
+	{
+		if (this.keyword != null)
+		{
+			throw new AssertionError();
+		}
+		this.keyword = Objects.requireNonNull(keyword);
+	}
+
+	@Nonnull
+	public AntlrPropertyValidationKeyword getKeyword()
+	{
+		return Objects.requireNonNull(this.keyword);
+	}
+
 	public abstract PropertyValidationBuilder<?> build();
 
 	@Override
@@ -63,14 +80,11 @@ public abstract class AbstractAntlrPropertyValidation
 		@Nonnull PrimitiveType primitiveType
 	)
 	{
-		ParserRuleContext offendingToken = this.getKeywordToken();
 		String message = String.format(
 			"Invalid validation '%s' for type %s.",
-			offendingToken.getText(),
+			this.keyword,
 			primitiveType.getPrettyName()
 		);
-		compilerAnnotationHolder.add("ERR_VLD_TYP", message, this, offendingToken);
+		compilerAnnotationHolder.add("ERR_VLD_TYP", message, this.keyword);
 	}
-
-	public abstract ParserRuleContext getKeywordToken();
 }

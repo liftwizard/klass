@@ -223,9 +223,7 @@ public class AntlrUrl
 					compilerAnnotationHolder.add(
 						"ERR_DUP_VRB",
 						"Duplicate verb: '%s'.".formatted(verb),
-						duplicates.getFirst(),
-						duplicates.flatCollect(IAntlrElement::getSurroundingElements).distinct(),
-						duplicates.collect((service) -> service.getVerb().getElementContext())
+						duplicates.collect(AntlrService::getVerb)
 					);
 				}
 			});

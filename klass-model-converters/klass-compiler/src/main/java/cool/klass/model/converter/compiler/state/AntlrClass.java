@@ -156,7 +156,7 @@ public class AntlrClass
 
 	private final boolean isUser;
 
-	private boolean isAbstract;
+	private AntlrAbstractDeclaration abstractDeclaration;
 
 	private KlassBuilder klassBuilder;
 
@@ -335,12 +335,22 @@ public class AntlrClass
 
 	public boolean isAbstract()
 	{
-		return this.isAbstract;
+		return this.abstractDeclaration != null;
 	}
 
-	public void setAbstract(boolean isAbstract)
+	public void enterAbstractDeclaration(@Nonnull AntlrAbstractDeclaration abstractDeclaration)
 	{
-		this.isAbstract = isAbstract;
+		if (this.abstractDeclaration != null)
+		{
+			throw new AssertionError();
+		}
+		this.abstractDeclaration = Objects.requireNonNull(abstractDeclaration);
+	}
+
+	@Nonnull
+	public AntlrAbstractDeclaration getAbstractDeclaration()
+	{
+		return Objects.requireNonNull(this.abstractDeclaration);
 	}
 
 	@Override
@@ -388,7 +398,7 @@ public class AntlrClass
 			this.ordinal,
 			this.getNameContext(),
 			this.getPackageName(),
-			this.isAbstract,
+			this.isAbstract(),
 			this.isUser,
 			this.isTransient()
 		);
@@ -588,7 +598,7 @@ public class AntlrClass
 			return;
 		}
 
-		if (!this.getSuperClass().get().isAbstract)
+		if (!this.getSuperClass().get().isAbstract())
 		{
 			String message = String.format("Superclass must be abstract '%s'.", this.superClassReference);
 			compilerAnnotationHolder.add("ERR_EXT_CCT", message, this.superClassReference);

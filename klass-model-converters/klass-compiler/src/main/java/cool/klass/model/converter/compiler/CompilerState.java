@@ -51,7 +51,7 @@ public class CompilerState
 	public CompilerState(@Nonnull ImmutableList<CompilationUnit> compilationUnits)
 	{
 		this.compilerInput = new CompilerInputState(compilationUnits);
-		this.compilerAnnotationHolder = new CompilerAnnotationHolder(this.compilerInput.getInPlaceCompilationUnits());
+		this.compilerAnnotationHolder = new CompilerAnnotationHolder();
 	}
 
 	public void runInPlaceCompilerMacro(

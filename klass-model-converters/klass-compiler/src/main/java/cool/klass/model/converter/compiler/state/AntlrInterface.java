@@ -91,6 +91,8 @@ public class AntlrInterface
             OrderedMapAdapter.adapt(new LinkedHashMap<>());
     */
 
+	private AntlrInterfaceKeyword interfaceKeyword;
+
 	private InterfaceBuilder interfaceBuilder;
 
 	public AntlrInterface(
@@ -101,6 +103,21 @@ public class AntlrInterface
 	)
 	{
 		super(elementContext, compilationUnitState, ordinal, nameContext);
+	}
+
+	public void enterInterfaceKeyword(@Nonnull AntlrInterfaceKeyword interfaceKeyword)
+	{
+		if (this.interfaceKeyword != null)
+		{
+			throw new AssertionError();
+		}
+		this.interfaceKeyword = Objects.requireNonNull(interfaceKeyword);
+	}
+
+	@Nonnull
+	public AntlrInterfaceKeyword getInterfaceKeyword()
+	{
+		return Objects.requireNonNull(this.interfaceKeyword);
 	}
 
 	public InterfaceBuilder build1()
