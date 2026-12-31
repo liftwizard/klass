@@ -18,11 +18,9 @@ package cool.klass.generator.relational.schema;
 
 import java.util.Optional;
 
-import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
+import cool.klass.model.meta.domain.api.store.ForeignKey;
+import cool.klass.model.meta.domain.api.store.Join;
+import cool.klass.model.meta.domain.api.store.Table;
 
 public final class FkGenerator
 {
@@ -31,51 +29,19 @@ public final class FkGenerator
 		throw new AssertionError("Suppress default constructor for noninstantiability");
 	}
 
-	public static Optional<String> getFk(Klass klass)
+	public static Optional<String> getFk(Table table)
 	{
-		MutableOrderedMap<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>> foreignKeys =
-			klass.getForeignKeys();
-		if (foreignKeys.isEmpty())
+		if (table.getForeignKeys().isEmpty() || table.isTemporal())
 		{
 			return Optional.empty();
 		}
-
-		if (klass.isTemporal())
-		{
-			return Optional.empty();
-		}
-
-		// Association ends that match the same foreign key to the same key share one constraint.
-		String result = klass
-			.getForeignKeysDistinctBy(Pair::getTwo)
-			.collect((keyValuePair) -> getFk(klass, keyValuePair.getOne(), keyValuePair.getTwo()))
-			.makeString("\n");
-		return Optional.of(result);
+		return Optional.of(table.getForeignKeys().collect(FkGenerator::getForeignKey).makeString("\n"));
 	}
 
-	private static String getFk(
-		Klass klass,
-		AssociationEnd associationEnd,
-		MutableOrderedMap<DataTypeProperty, DataTypeProperty> dataTypeProperties
-	)
+	private static String getForeignKey(ForeignKey foreignKey)
 	{
-		String tableName = DdlGenerator.getTableName(klass);
-		String constraintName =
-			tableName + "_FK_" + DdlGenerator.TABLE_NAME_CONVERTER.convert(associationEnd.getName());
-
-		String foreignKeyColumnNames = dataTypeProperties
-			.keysView()
-			.collect(DataTypeProperty::getName)
-			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
-
-		String referencedTableName = DdlGenerator.getTableName(associationEnd.getType());
-
-		String referencedKeyColumnNames = dataTypeProperties
-			.valuesView()
-			.collect(DataTypeProperty::getName)
-			.collect(DdlGenerator.COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
+		Join join = foreignKey.getJoin();
+		String tableName = join.getSource().getName();
 
 		// language=SQL
 		var format = """
@@ -89,10 +55,10 @@ public final class FkGenerator
 
 		return format.formatted(
 			tableName,
-			constraintName,
-			foreignKeyColumnNames,
-			referencedTableName,
-			referencedKeyColumnNames
+			tableName + "_FK_" + foreignKey.getName(),
+			DdlGenerator.getColumnNames(join.getSourceColumns()),
+			join.getTarget().getName(),
+			DdlGenerator.getColumnNames(join.getTargetColumns())
 		);
 	}
 }

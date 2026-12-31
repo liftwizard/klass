@@ -17,37 +17,26 @@
 package cool.klass.generator.relational.schema;
 
 import java.text.MessageFormat;
+import java.util.Locale;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
-import com.google.common.base.CaseFormat;
-import com.google.common.base.Converter;
-import cool.klass.generator.relational.mapping.RelationalSchemaGeneratorDataTypePropertyVisitor;
-import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.generator.relational.mapping.RelationalDataType;
+import cool.klass.model.meta.domain.api.store.Column;
+import cool.klass.model.meta.domain.api.store.Table;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public final class DdlGenerator
 {
-	public static final Converter<String, String> TABLE_NAME_CONVERTER = CaseFormat.UPPER_CAMEL.converterTo(
-		CaseFormat.UPPER_UNDERSCORE
-	);
-
-	public static final Converter<String, String> COLUMN_NAME_CONVERTER = CaseFormat.LOWER_CAMEL.converterTo(
-		CaseFormat.LOWER_UNDERSCORE
-	);
-
 	private DdlGenerator()
 	{
 		throw new AssertionError("Suppress default constructor for noninstantiability");
 	}
 
-	public static String getDdl(@Nonnull Klass klass)
+	public static String getDdl(@Nonnull Table table)
 	{
-		Objects.requireNonNull(klass);
-
-		String tableName = getTableName(klass);
-		String propertiesSourceCode = getPropertiesSourceCode(klass);
+		Objects.requireNonNull(table);
 
 		var format = """
 			drop table if exists {0};
@@ -57,38 +46,30 @@ public final class DdlGenerator
 			{1}
 			);
 			""";
-		return MessageFormat.format(format, tableName, propertiesSourceCode);
+		return MessageFormat.format(
+			format,
+			table.getName(),
+			table.getColumns().collect(DdlGenerator::getColumnSourceCode).makeString(",\n")
+		);
 	}
 
 	@Nonnull
-	public static String getTableName(@Nonnull Klass klass)
+	static String getColumnNames(@Nonnull ImmutableList<Column> columns)
 	{
-		return TABLE_NAME_CONVERTER.convert(klass.getName());
+		return columns.collect(DdlGenerator::getColumnName).makeString(", ");
 	}
 
-	@Nonnull
-	private static String getPropertiesSourceCode(@Nonnull Klass klass)
+	private static String getColumnName(Column column)
 	{
-		return klass.getStoredDataTypeProperties().collect(DdlGenerator::getPropertySourceCode).makeString(",\n");
+		return column.getName().toLowerCase(Locale.ROOT);
 	}
 
-	private static String getPropertySourceCode(DataTypeProperty dataTypeProperty)
+	private static String getColumnSourceCode(Column column)
 	{
-		String name = COLUMN_NAME_CONVERTER.convert(dataTypeProperty.getName());
-		String dataType = getDataType(dataTypeProperty);
-		String nullability = getNullability(dataTypeProperty);
-		return "    %s %s%s".formatted(name, dataType, nullability);
-	}
-
-	private static String getDataType(DataTypeProperty dataTypeProperty)
-	{
-		var visitor = new RelationalSchemaGeneratorDataTypePropertyVisitor();
-		dataTypeProperty.visit(visitor);
-		return visitor.getDataTypeSourceCode();
-	}
-
-	private static String getNullability(DataTypeProperty dataTypeProperty)
-	{
-		return dataTypeProperty.isTemporalInstant() || dataTypeProperty.isRequired() ? " not null" : "";
+		return "    %s %s%s".formatted(
+			DdlGenerator.getColumnName(column),
+			RelationalDataType.getSourceCode(column),
+			column.isOptional() ? "" : " not null"
+		);
 	}
 }

@@ -18,11 +18,9 @@ package cool.klass.generator.relational.schema;
 
 import java.util.Optional;
 
-import com.google.common.base.CaseFormat;
-import com.google.common.base.Converter;
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
-import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
+import cool.klass.model.meta.domain.api.store.Table;
 import cool.klass.model.meta.loader.compiler.DomainModelCompilerLoader;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.file.FileMatchExtension;
@@ -36,10 +34,6 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 public class RelationalSchemaGeneratorTest
 {
 	public static final String FULLY_QUALIFIED_PACKAGE = "cool.klass.generator.relational.schema";
-
-	private static final Converter<String, String> CONVERTER = CaseFormat.UPPER_CAMEL.converterTo(
-		CaseFormat.UPPER_UNDERSCORE
-	);
 
 	@RegisterExtension
 	final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
@@ -58,17 +52,17 @@ public class RelationalSchemaGeneratorTest
 
 		DomainModelWithSourceCode domainModel = domainModelCompilerLoader.load();
 
-		for (Klass klass : domainModel.getClasses())
+		for (Table table : domainModel.getTables().reject(Table::isExternal))
 		{
-			String tableName = CONVERTER.convert(klass.getName());
+			String tableName = table.getName();
 
-			String ddlSourceCode = DdlGenerator.getDdl(klass);
+			String ddlSourceCode = DdlGenerator.getDdl(table);
 			this.fileMatchExtension.assertFileContents(tableName + ".ddl", ddlSourceCode);
 
-			String idxSourceCode = IdxGenerator.getIdx(klass);
+			String idxSourceCode = IdxGenerator.getIdx(table);
 			this.fileMatchExtension.assertFileContents(tableName + ".idx", idxSourceCode);
 
-			Optional<String> maybeFkSourceCode = FkGenerator.getFk(klass);
+			Optional<String> maybeFkSourceCode = FkGenerator.getFk(table);
 			maybeFkSourceCode.ifPresent((fkSourceCode) ->
 				this.fileMatchExtension.assertFileContents(tableName + ".fk", fkSourceCode)
 			);
