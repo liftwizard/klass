@@ -221,9 +221,7 @@ public class StorageResolver
 			)
 		);
 		associationMaps.each((associationMap) ->
-		{
-			this.associationMapsByName.putIfAbsent(associationMap.getName(), associationMap);
-		});
+			this.associationMapsByName.putIfAbsent(associationMap.getName(), associationMap));
 	}
 
 	private static <ElementType extends AntlrNamedElement> ImmutableList<ImmutableList<ElementType>> getDuplicates(
@@ -1433,8 +1431,8 @@ public class StorageResolver
 	// A column that only holds a reference and is not declared has nothing to underline
 	private ImmutableList<IAntlrElement> getColumnElements(
 		StoredColumn column,
-		Function<AntlrColumn, IAntlrElement> fromDeclaration,
-		Function<AntlrDataTypeProperty<?>, IAntlrElement> fromProperty
+		Function<? super AntlrColumn, ? extends IAntlrElement> fromDeclaration,
+		Function<? super AntlrDataTypeProperty<?>, ? extends IAntlrElement> fromProperty
 	)
 	{
 		return column
