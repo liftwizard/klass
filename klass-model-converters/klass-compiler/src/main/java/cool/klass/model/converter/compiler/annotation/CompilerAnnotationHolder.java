@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -313,6 +314,11 @@ public class CompilerAnnotationHolder
 			surroundingElements
 				.newWithAll(
 					relationships.flatCollect((relationship) -> relationship.getAssociation().getAssociationEnds())
+				)
+				.newWithAll(
+					surroundingElements
+						.selectInstancesOf(AntlrAssociationEnd.class)
+						.flatCollect((associationEnd) -> associationEnd.getOwningAssociation().getAssociationEnds())
 				)
 				.distinct()
 		);
