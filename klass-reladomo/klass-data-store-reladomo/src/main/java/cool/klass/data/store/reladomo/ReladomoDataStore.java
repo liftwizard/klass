@@ -54,6 +54,7 @@ import com.gs.fw.finder.TransactionalDomainList;
 import cool.klass.data.store.DataStore;
 import cool.klass.data.store.Transaction;
 import cool.klass.data.store.TransactionalCommand;
+import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.Enumeration;
@@ -71,6 +72,7 @@ import cool.klass.model.meta.domain.api.property.ReferenceProperty;
 import cool.klass.model.meta.domain.api.store.Column;
 import cool.klass.model.meta.domain.api.store.ColumnPair;
 import cool.klass.model.meta.domain.api.store.Join;
+import cool.klass.model.meta.domain.api.store.Table;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.visitor.AssertObjectMatchesDataTypePropertyVisitor;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
@@ -78,6 +80,7 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ConcurrentMutableMap;
+import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.mutable.ConcurrentHashMap;
@@ -1079,6 +1082,142 @@ public class ReladomoDataStore
 	}
 
 	@Override
+	public void link(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentTargetInstance
+	)
+	{
+		Table linkTable = ReladomoDataStore.getLinkTable(associationEnd);
+		Object link = ReladomoDataStore.instantiateLink(linkTable, associationEnd.getOwningAssociation());
+		RelatedFinder<?> finder = this.getRelatedFinder(associationEnd.getOwningAssociation());
+		ImmutableMap<Column, Object> targetValues = this.getLinkValues(
+			persistentTargetInstance,
+			associationEnd.getType(),
+			associationEnd.getOpposite()
+		);
+		this.getLinkValues(persistentSourceInstance, klass, associationEnd)
+			.newWithAllKeyValues(targetValues.keyValuesView())
+			.forEachKeyValue((column, value) -> this.setStoreOnlyColumn(link, finder, column, value));
+
+		// Reladomo batches inserts by class and does not know that a link depends on the rows it references, so write those rows first
+		ReladomoDataStore.executeBufferedOperations();
+		((MithraTransactionalObject) link).insert();
+	}
+
+	@Override
+	public void unlink(
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentTargetInstance
+	)
+	{
+		ImmutableMap<Column, Object> targetValues = this.getLinkValues(
+			persistentTargetInstance,
+			associationEnd.getType(),
+			associationEnd.getOpposite()
+		);
+		ImmutableMap<Column, Object> linkValues = this.getLinkValues(
+			persistentSourceInstance,
+			klass,
+			associationEnd
+		).newWithAllKeyValues(targetValues.keyValuesView());
+		MithraList<?> links = this.findLinks(associationEnd, linkValues);
+		if (links.size() != 1)
+		{
+			String error = String.format(
+				"Expected one link of %s with %s but got %d.",
+				associationEnd,
+				linkValues,
+				links.size()
+			);
+			throw new AssertionError(error);
+		}
+		this.deleteOrTerminateLinks(links);
+	}
+
+	private void unlinkAll(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd
+	)
+	{
+		this.deleteOrTerminateLinks(
+			this.findLinks(associationEnd, this.getLinkValues(persistentInstance, klass, associationEnd))
+		);
+	}
+
+	private void deleteOrTerminateLinks(@Nonnull MithraList<?> links)
+	{
+		if (links.isEmpty())
+		{
+			return;
+		}
+		Lists.immutable.withAll(links).each(this::deleteOrTerminateHierarchy);
+
+		// Reladomo batches deletes by class and does not know that a link depends on the rows it references, so delete the links first
+		ReladomoDataStore.executeBufferedOperations();
+	}
+
+	private static void executeBufferedOperations()
+	{
+		MithraManagerProvider.getMithraManager().getCurrentTransaction().executeBufferedOperations();
+	}
+
+	@Nonnull
+	private MithraList<?> findLinks(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull ImmutableMap<Column, Object> linkValues
+	)
+	{
+		RelatedFinder<?> finder = this.getRelatedFinder(associationEnd.getOwningAssociation());
+		Operation operation = linkValues
+			.keyValuesView()
+			.collect((pair) -> this.getOperation(finder, pair.getOne(), pair.getTwo()))
+			.toList()
+			.reduce(Operation::and)
+			.orElseThrow();
+		return finder.findMany(operation);
+	}
+
+	@Nonnull
+	private ImmutableMap<Column, Object> getLinkValues(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd
+	)
+	{
+		return associationEnd
+			.getMapping()
+			.getJoins()
+			.getFirst()
+			.getColumnPairs()
+			.toImmutableMap(ColumnPair::target, (columnPair) ->
+				this.getColumn(persistentInstance, klass, columnPair.source())
+			);
+	}
+
+	@Nonnull
+	private static Table getLinkTable(@Nonnull AssociationEnd associationEnd)
+	{
+		return associationEnd
+			.getMapping()
+			.getAssociationMapping()
+			.getLinkTable()
+			.orElseThrow(() ->
+				new AssertionError("Expected an end of a many-to-many association but got " + associationEnd)
+			);
+	}
+
+	@Nonnull
+	private static Object instantiateLink(@Nonnull Table linkTable, @Nonnull Association association)
+	{
+		return ReladomoDataStore.instantiate(association.getFullyQualifiedName(), linkTable.isSystemTemporal());
+	}
+
+	@Override
 	public void insert(Object persistentInstance, @Nonnull Klass klass)
 	{
 		if (!(persistentInstance instanceof MithraTransactionalObject))
@@ -1102,7 +1241,7 @@ public class ReladomoDataStore
 	public void deleteOrTerminate(@Nonnull Object persistentInstance, @Nonnull Klass klass)
 	{
 		MutableList<Object> ownedRootInstances = Lists.mutable.empty();
-		this.addOwnedRootInstances(
+		this.unlinkAndAddOwnedRootInstances(
 			this.getRootInstance(persistentInstance, klass),
 			klass.getSuperClassChainWithThis().getLast(),
 			ownedRootInstances
@@ -1133,12 +1272,17 @@ public class ReladomoDataStore
 		}
 	}
 
-	private void addOwnedRootInstances(
+	private void unlinkAndAddOwnedRootInstances(
 		@Nonnull Object persistentInstance,
 		@Nonnull Klass klass,
 		@Nonnull MutableList<Object> result
 	)
 	{
+		klass
+			.getDeclaredAssociationEnds()
+			.select(AssociationEnd::isManyToMany)
+			.each((associationEnd) -> this.unlinkAll(persistentInstance, klass, associationEnd));
+
 		for (AssociationEnd associationEnd : klass.getDeclaredAssociationEnds().select(AssociationEnd::isOwned))
 		{
 			Klass type = associationEnd.getType();
@@ -1148,7 +1292,7 @@ public class ReladomoDataStore
 			for (Object child : children)
 			{
 				Object rootInstance = this.getRootInstance(child, type);
-				this.addOwnedRootInstances(rootInstance, type.getSuperClassChainWithThis().getLast(), result);
+				this.unlinkAndAddOwnedRootInstances(rootInstance, type.getSuperClassChainWithThis().getLast(), result);
 				if (type.getSuperClass().isPresent())
 				{
 					result.add(rootInstance);
@@ -1161,7 +1305,7 @@ public class ReladomoDataStore
 			Object subClassInstance = this.getSubClass(persistentInstance, klass, subClass);
 			if (subClassInstance != null)
 			{
-				this.addOwnedRootInstances(subClassInstance, subClass, result);
+				this.unlinkAndAddOwnedRootInstances(subClassInstance, subClass, result);
 			}
 		}
 	}

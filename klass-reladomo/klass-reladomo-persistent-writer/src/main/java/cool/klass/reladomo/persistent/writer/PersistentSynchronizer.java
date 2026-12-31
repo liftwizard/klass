@@ -49,6 +49,7 @@ import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.partition.list.PartitionImmutableList;
 import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 import org.eclipse.collections.impl.utility.ListIterate;
@@ -128,6 +129,7 @@ public abstract class PersistentSynchronizer
 			.reject((associationEnd) -> pathHere.equals(Optional.of(associationEnd.getOpposite())))
 			.reject(AssociationEnd::isVersion)
 			.reject(AssociationEnd::isAudit)
+			.reject((associationEnd) -> associationEnd.isManyToMany() && !associationEnd.ownsLinks())
 			.reject((associationEnd) -> associationEnd.getUnfilteredEndWithSameForeignKey().isPresent())
 			.partition(AssociationEnd::holdsForeignKey);
 
@@ -287,11 +289,17 @@ public abstract class PersistentSynchronizer
 		@Nonnull ObjectNode incomingObjectNode
 	)
 	{
-		PartitionImmutableList<AssociationEnd> forwardOwnedAssociationEnds = associationEnds.partition(
-			AssociationEnd::isOwned
-		);
+		PartitionImmutableList<AssociationEnd> forwardOwnedAssociationEnds = associationEnds
+			.reject(AssociationEnd::isManyToMany)
+			.partition(AssociationEnd::isOwned);
 
 		var mutationOccurred = false;
+		for (AssociationEnd associationEnd : associationEnds.select(AssociationEnd::ownsLinks))
+		{
+			JsonNode incomingLinks = incomingObjectNode.path(associationEnd.getName());
+			mutationOccurred |= this.handleLinks(associationEnd, persistentInstance, klass, incomingLinks);
+		}
+
 		for (AssociationEnd associationEnd : forwardOwnedAssociationEnds.getSelected())
 		{
 			Multiplicity multiplicity = associationEnd.getMultiplicity();
@@ -333,6 +341,55 @@ public abstract class PersistentSynchronizer
 				);
 			}
 		}
+		return mutationOccurred;
+	}
+
+	private boolean handleLinks(
+		@Nonnull AssociationEnd associationEnd,
+		@Nonnull Object persistentSourceInstance,
+		@Nonnull Klass klass,
+		@Nonnull JsonNode incomingLinks
+	)
+	{
+		if (incomingLinks.isMissingNode())
+		{
+			return false;
+		}
+
+		Klass targetType = associationEnd.getType();
+		MapIterable<MapIterable<KeyPart, Object>, Object> linkedInstancesByKey = this.indexPersistentInstances(
+			this.dataStore.getToMany(persistentSourceInstance, klass, associationEnd),
+			targetType
+		);
+		ImmutableList<MapIterable<KeyPart, Object>> incomingKeys = Lists.immutable
+			.withAll(incomingLinks)
+			.collect((incomingLink) -> LinkKeyReader.readKeys(associationEnd, incomingLink));
+
+		var mutationOccurred = false;
+		for (Pair<MapIterable<KeyPart, Object>, Object> linked : linkedInstancesByKey.keyValuesView())
+		{
+			if (!incomingKeys.contains(linked.getOne()))
+			{
+				this.dataStore.unlink(persistentSourceInstance, klass, associationEnd, linked.getTwo());
+				mutationOccurred = true;
+			}
+		}
+
+		for (MapIterable<KeyPart, Object> keys : incomingKeys)
+		{
+			if (!linkedInstancesByKey.containsKey(keys))
+			{
+				Object targetInstance = Objects.requireNonNull(this.dataStore.findByKey(targetType, keys), () ->
+					"Expected an existing instance for association end '%s' with key %s.".formatted(
+						associationEnd,
+						keys
+					)
+				);
+				this.dataStore.link(persistentSourceInstance, klass, associationEnd, targetInstance);
+				mutationOccurred = true;
+			}
+		}
+
 		return mutationOccurred;
 	}
 
