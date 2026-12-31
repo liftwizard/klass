@@ -104,7 +104,11 @@ public class AntlrParameterReference
 	@Override
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
-		AntlrType type = this.antlrParameter.getType();
+		if (this.antlrParameter.isError())
+		{
+			return Lists.immutable.empty();
+		}
+		AntlrType type = this.antlrParameter.getDataTypeReference().getReferencedDeclaration();
 		return type.isError() ? Lists.immutable.empty() : type.getPotentialWiderTypes();
 	}
 

@@ -96,7 +96,9 @@ public class AntlrObjectStorage
 		this.algorithm.reportErrors(compilerAnnotationHolder);
 		this.reportNonStringContent(compilerAnnotationHolder);
 
-		AntlrDataTypeProperty<?> digest = this.thisMemberReferencePath.getDataTypeProperty();
+		AntlrDataTypeProperty<?> digest = this.thisMemberReferencePath
+			.getDataTypePropertyReference()
+			.getReferencedDeclaration();
 		if (digest.isNotFound())
 		{
 			return;

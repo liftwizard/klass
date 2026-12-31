@@ -237,8 +237,12 @@ public class OperatorAntlrCriteria
 		AntlrThisMemberReferencePath thisMemberReferencePath = this.getThisMemberReferencePath();
 		AntlrTypeMemberReferencePath typeMemberReferencePath = this.getTypeMemberReferencePath();
 
-		AntlrDataTypeProperty<?> thisDataTypeProperty = thisMemberReferencePath.getDataTypeProperty();
-		AntlrDataTypeProperty<?> typeDataTypeProperty = typeMemberReferencePath.getDataTypeProperty();
+		AntlrDataTypeProperty<?> thisDataTypeProperty = thisMemberReferencePath
+			.getDataTypePropertyReference()
+			.getReferencedDeclaration();
+		AntlrDataTypeProperty<?> typeDataTypeProperty = typeMemberReferencePath
+			.getDataTypePropertyReference()
+			.getReferencedDeclaration();
 
 		if (sourceEnd.isToMany() && targetEnd.isToMany())
 		{

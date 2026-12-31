@@ -960,7 +960,7 @@ public abstract class AntlrClassifier
 			message,
 			associationEnds
 				.collect(AntlrAssociationEnd::getOwningAssociation)
-				.flatCollect(AntlrAssociation::getFilterCriteria)
+				.flatCollect((association) -> association.getRelationship().getCriteria().getFilterCriteria())
 		);
 	}
 

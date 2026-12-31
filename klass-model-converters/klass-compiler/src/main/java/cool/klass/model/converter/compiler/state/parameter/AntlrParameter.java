@@ -25,11 +25,9 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
-import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
-import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
@@ -55,13 +53,6 @@ public class AntlrParameter
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
 	{
-		@Nonnull
-		@Override
-		public AntlrType getType()
-		{
-			return AntlrEnumeration.AMBIGUOUS;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -76,13 +67,6 @@ public class AntlrParameter
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
 	{
-		@Nonnull
-		@Override
-		public AntlrType getType()
-		{
-			return AntlrEnumeration.NOT_FOUND;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -163,7 +147,7 @@ public class AntlrParameter
 
 	private void reportTypeErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.getType().isNotFound())
+		if (!this.dataTypeReference.getReferencedDeclaration().isNotFound())
 		{
 			return;
 		}
@@ -192,12 +176,6 @@ public class AntlrParameter
 	}
 
 	@Nonnull
-	public AntlrType getType()
-	{
-		return this.dataTypeReference.getReferencedDeclaration();
-	}
-
-	@Nonnull
 	public ParameterBuilder build()
 	{
 		if (this.elementBuilder != null)
@@ -211,7 +189,7 @@ public class AntlrParameter
 			this.ordinal,
 			this.getNameContext(),
 			// TODO: Fuller interface hierarchy with AntlrType, AntlrDataType, etc.
-			(DataTypeGetter) this.getType().getElementBuilder(),
+			(DataTypeGetter) this.dataTypeReference.getReferencedDeclaration().getElementBuilder(),
 			this.multiplicity.getMultiplicity()
 		);
 		return this.elementBuilder;

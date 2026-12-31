@@ -75,7 +75,7 @@ public class AntlrThisMemberReferencePath
 			this.getSourceCodeBuilder(),
 			this.klass.getElementBuilder(),
 			associationEndBuilders,
-			this.getDataTypeProperty().getElementBuilder()
+			this.getDataTypePropertyReference().getReferencedDeclaration().getElementBuilder()
 		);
 		return this.elementBuilder;
 	}
@@ -105,7 +105,7 @@ public class AntlrThisMemberReferencePath
 			return;
 		}
 
-		if (this.getDataTypeProperty().isNotFound())
+		if (this.getDataTypePropertyReference().getReferencedDeclaration().isNotFound())
 		{
 			currentClass.reportMemberNotFound(
 				compilerAnnotationHolder,
@@ -120,7 +120,7 @@ public class AntlrThisMemberReferencePath
 	@Override
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
-		AntlrType type = this.getDataTypeProperty().getType();
+		AntlrType type = this.getDataTypePropertyReference().getReferencedDeclaration().getType();
 		return type.isError() ? Lists.immutable.empty() : Lists.immutable.with(type);
 	}
 
