@@ -954,14 +954,7 @@ public abstract class AntlrClassifier
 			message,
 			associationEnds
 				.collect(AntlrAssociationEnd::getOwningAssociation)
-				.flatCollect(AntlrAssociation::getFilterCriteria),
-			Lists.mutable
-				.<IAntlrElement>withAll(foreignKeys)
-				.withAll(
-					foreignKeys.flatCollect((foreignKey) ->
-						associationEnds.flatCollectWith(AntlrAssociationEnd::getForeignKeyReferences, foreignKey)
-					)
-				)
+				.flatCollect(AntlrAssociation::getFilterCriteria)
 		);
 	}
 
