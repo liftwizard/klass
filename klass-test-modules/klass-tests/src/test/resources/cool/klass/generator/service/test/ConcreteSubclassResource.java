@@ -75,11 +75,11 @@ public class ConcreteSubclassResource
 
         result.setOrderBy(ConcreteSubclassFinder.key().ascendingOrderBy());
 
-        Klass klass = this.domainModel.getClassByName("AbstractSuperclass");
+        Klass klass = this.domainModel.getClassByName("ConcreteSubclass");
         Projection projection = this.domainModel.getProjectionByName("AbstractSuperclassProjection");
 
         var responseBuilder = new KlassResponseBuilder(
-                result.asEcList().collect((each) -> each.getAbstractSuperclassSuperClass()),
+                result,
                 klass,
                 projection,
                 Multiplicity.ZERO_TO_MANY);
@@ -106,11 +106,11 @@ public class ConcreteSubclassResource
         {
             throw new ClientErrorException("Url valid, data not found.", Status.GONE);
         }
-        Klass klass = this.domainModel.getClassByName("AbstractSuperclass");
+        Klass klass = this.domainModel.getClassByName("ConcreteSubclass");
         Projection projection = this.domainModel.getProjectionByName("AbstractSuperclassProjection");
 
         var responseBuilder = new KlassResponseBuilder(
-                Iterate.getOnly(result).getAbstractSuperclassSuperClass(),
+                Iterate.getOnly(result),
                 klass,
                 projection,
                 Multiplicity.ONE_TO_ONE);

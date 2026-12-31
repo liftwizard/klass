@@ -7,12 +7,10 @@
 	},
 	"_data": [
 		{
-			"__typename": "cool.klass.xample.coverage.TemporalSuperclassProjectionSecondSubclass",
 			"key": "AbstractTemporalSuperclassProjection key 3 ☝",
 			"value": "AbstractTemporalSuperclassProjection value 3 ☝"
 		},
 		{
-			"__typename": "cool.klass.xample.coverage.TemporalSuperclassProjectionSecondSubclass",
 			"key": "AbstractTemporalSuperclassProjection key 4 ✌",
 			"value": "AbstractTemporalSuperclassProjection value 4 ✌"
 		}
