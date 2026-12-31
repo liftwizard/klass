@@ -66,8 +66,9 @@ class SyntaxErrorTest
 			CompilerAnnotation compilerAnnotation = compilationResult.compilerAnnotations().getOnly();
 			var renderer = new CompilerAnnotationRenderer(colorScheme);
 
-			String expectedFileName = sourceName.replace(".klass", ".log");
-			this.fileMatchExtension.assertFileContents(expectedFileName, renderer.render(compilerAnnotation));
+			String expectedFileName = sourceName.replace(".klass", ".md");
+			String expectedContents = "```ansi\n" + renderer.render(compilerAnnotation) + "```\n";
+			this.fileMatchExtension.assertFileContents(expectedFileName, expectedContents);
 		}
 	}
 
