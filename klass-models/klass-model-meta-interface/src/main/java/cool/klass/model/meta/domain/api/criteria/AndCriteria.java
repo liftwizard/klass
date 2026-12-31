@@ -32,4 +32,10 @@ public interface AndCriteria
 	{
 		return this.getLeft().filtersRows() || this.getRight().filtersRows();
 	}
+
+	@Override
+	default boolean joinsRows()
+	{
+		return this.getLeft().joinsRows() || this.getRight().joinsRows();
+	}
 }

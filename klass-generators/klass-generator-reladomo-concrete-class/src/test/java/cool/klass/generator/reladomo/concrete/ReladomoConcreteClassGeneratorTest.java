@@ -17,6 +17,7 @@
 package cool.klass.generator.reladomo.concrete;
 
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
+import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.loader.compiler.DomainModelCompilerLoader;
@@ -61,6 +62,12 @@ public class ReladomoConcreteClassGeneratorTest
 		this.fileMatchExtension.assertFileContents(
 			this.getClass().getSimpleName() + ".smokeTest.ClassWithAggregateProperty.java",
 			generator.getSourceCode(aggregateKlass)
+		);
+
+		Association association = domainModel.getAssociationByName("LinkedSourceHasTargets");
+		this.fileMatchExtension.assertFileContents(
+			this.getClass().getSimpleName() + ".smokeTest.LinkedSourceHasTargets.java",
+			generator.getLinkSourceCode(association)
 		);
 	}
 }

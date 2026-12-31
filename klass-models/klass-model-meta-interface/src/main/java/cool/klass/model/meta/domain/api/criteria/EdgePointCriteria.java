@@ -37,4 +37,10 @@ public interface EdgePointCriteria
 	{
 		return false;
 	}
+
+	@Override
+	default boolean joinsRows()
+	{
+		return false;
+	}
 }
