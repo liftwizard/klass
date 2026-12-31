@@ -179,10 +179,7 @@ public class OperatorAntlrCriteria
 		if (this.isJoin() && this.isInsideOr())
 		{
 			return this.getRelationshipProblem(
-				"compares '%s' with '%s' inside '||', which can only combine filters that compare a property with a literal or null".formatted(
-					this.sourceValue.getElementContext().getText(),
-					this.targetValue.getElementContext().getText()
-				)
+				"has a join inside '||', which can only combine filters that compare a property with a literal or null"
 			);
 		}
 

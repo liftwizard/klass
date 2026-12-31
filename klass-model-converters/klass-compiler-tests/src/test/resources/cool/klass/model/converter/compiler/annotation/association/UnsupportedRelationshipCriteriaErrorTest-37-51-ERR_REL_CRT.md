@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_REL_CRT[m ════════════════════════════════════════
-[31mError: Relationship in association 'SourceHasOrTargets' compares 'this.key' with 'OrTarget.otherSourceKey' inside '||', which can only combine filters that compare a property with a literal or null.[m
+[31mError: Relationship in association 'SourceHasOrTargets' has a join inside '||', which can only combine filters that compare a property with a literal or null.[m
 
 At (UnsupportedRelationshipCriteriaErrorTest.klass:37:52)
 
