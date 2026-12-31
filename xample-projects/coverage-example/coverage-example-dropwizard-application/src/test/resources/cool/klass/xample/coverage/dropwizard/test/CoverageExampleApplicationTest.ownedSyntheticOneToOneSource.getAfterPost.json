@@ -1,9 +1,18 @@
 {
-	"id": 3,
-	"value": "source value 1",
-	"target":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.OwnedSyntheticOneToOneSourceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
 	{
 		"id": 3,
-		"value": "target value 1"
+		"value": "source value 1",
+		"target":
+		{
+			"id": 3,
+			"value": "target value 1"
+		}
 	}
 }

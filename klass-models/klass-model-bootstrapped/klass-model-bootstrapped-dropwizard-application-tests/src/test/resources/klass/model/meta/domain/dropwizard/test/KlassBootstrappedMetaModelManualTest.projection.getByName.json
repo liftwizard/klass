@@ -1,191 +1,200 @@
 {
-	"name": "KlassProjection",
-	"packageName": "klass.model.meta.domain",
-	"rootProjection":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.NamedProjectionProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
 	{
 		"name": "KlassProjection",
-		"children": [
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "name",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "NamedElement name",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "packageName",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "PackageableElement packageName",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "PackageableElement"
-					},
-					"name": "packageName"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "abstractClass",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "Klass abstractClass",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Klass"
-					},
-					"name": "abstractClass"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "superInterfaces",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Classifier"
-					},
-					"name": "superInterfaces"
-				},
-				"projection":
-				{
-					"name": "ClassifierInterfaceMappingProjection"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "classifierModifiers",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Classifier"
-					},
-					"name": "classifierModifiers"
-				},
-				"projection":
-				{
-					"name": "ClassifierModifierProjection"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "dataTypeProperties",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Classifier"
-					},
-					"name": "dataTypeProperties"
-				},
-				"projection":
-				{
-					"name": "DataTypePropertyProjection"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-				"name": "superClass",
-				"children": [
-					{
-						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-						"name": "name",
-						"children": [],
-						"qualifyingClassifier": null,
-						"headerText": "NamedElement name",
-						"dataTypeProperty":
-						{
-							"owningClassifier":
-							{
-								"name": "NamedElement"
-							},
-							"name": "name"
-						}
-					}
-				],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Klass"
-					},
-					"name": "superClass"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-				"name": "associationEnds",
-				"children": [
-					{
-						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-						"name": "name",
-						"children": [],
-						"qualifyingClassifier": null,
-						"headerText": "NamedElement name",
-						"dataTypeProperty":
-						{
-							"owningClassifier":
-							{
-								"name": "NamedElement"
-							},
-							"name": "name"
-						}
-					}
-				],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Klass"
-					},
-					"name": "associationEnds"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "parameterizedProperties",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Klass"
-					},
-					"name": "parameterizedProperties"
-				},
-				"projection":
-				{
-					"name": "ParameterizedPropertyProjection"
-				}
-			}
-		],
-		"classifier":
+		"packageName": "klass.model.meta.domain",
+		"rootProjection":
 		{
-			"name": "Klass"
+			"name": "KlassProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "name",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "NamedElement name",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NamedElement"
+						},
+						"name": "name"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "packageName",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "PackageableElement packageName",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "PackageableElement"
+						},
+						"name": "packageName"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "abstractClass",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "Klass abstractClass",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Klass"
+						},
+						"name": "abstractClass"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "superInterfaces",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Classifier"
+						},
+						"name": "superInterfaces"
+					},
+					"projection":
+					{
+						"name": "ClassifierInterfaceMappingProjection"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "classifierModifiers",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Classifier"
+						},
+						"name": "classifierModifiers"
+					},
+					"projection":
+					{
+						"name": "ClassifierModifierProjection"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "dataTypeProperties",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Classifier"
+						},
+						"name": "dataTypeProperties"
+					},
+					"projection":
+					{
+						"name": "DataTypePropertyProjection"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "superClass",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "name",
+							"children": [],
+							"qualifyingClassifier": null,
+							"headerText": "NamedElement name",
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
+								"name": "name"
+							}
+						}
+					],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Klass"
+						},
+						"name": "superClass"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "associationEnds",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "name",
+							"children": [],
+							"qualifyingClassifier": null,
+							"headerText": "NamedElement name",
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "NamedElement"
+								},
+								"name": "name"
+							}
+						}
+					],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Klass"
+						},
+						"name": "associationEnds"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "parameterizedProperties",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Klass"
+						},
+						"name": "parameterizedProperties"
+					},
+					"projection":
+					{
+						"name": "ParameterizedPropertyProjection"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "Klass"
+			}
 		}
 	}
 }

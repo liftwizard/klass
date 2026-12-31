@@ -1,96 +1,105 @@
 {
-	"name": "UserResource",
-	"packageName": "cool.klass.xample.coverage",
-	"owningClass":
+	"_metadata":
 	{
-		"name": "User"
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.ServiceGroupProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	"urls": [
+	"_data":
+	{
+		"name": "UserResource",
+		"packageName": "cool.klass.xample.coverage",
+		"owningClass":
 		{
-			"url": "/user/{userId}",
-			"ordinal": 0,
-			"parameters": [
-				{
-					"type": "path",
-					"ordinal": 0,
-					"parameter":
+			"name": "User"
+		},
+		"urls": [
+			{
+				"url": "/user/{userId}",
+				"ordinal": 0,
+				"parameters": [
 					{
-						"__typename": "klass.model.meta.domain.PrimitiveParameter",
-						"name": "userId",
-						"multiplicity": "1..1",
-						"primitiveType": "String"
-					}
-				}
-			],
-			"services": [
-				{
-					"verb": "GET",
-					"ordinal": 0,
-					"serviceMultiplicity": "one",
-					"projection":
-					{
-						"name": "UserReadProjection"
-					},
-					"queryCriteria":
-					{
-						"__typename": "klass.model.meta.domain.OperatorCriteria",
-						"operator": "==",
-						"sourceExpressionValue":
+						"type": "path",
+						"ordinal": 0,
+						"parameter":
 						{
-							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"klass":
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"name": "userId",
+							"multiplicity": "1..1",
+							"primitiveType": "String"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"ordinal": 0,
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "UserReadProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
 							{
-								"name": "User"
-							},
-							"associationEnds": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
 								{
 									"name": "User"
 								},
-								"name": "userId"
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "User"
+									},
+									"name": "userId"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "userId"
+								}
 							}
 						},
-						"targetExpressionValue":
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/user",
+				"ordinal": 1,
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"ordinal": 0,
+						"serviceMultiplicity": "many",
+						"projection":
 						{
-							"__typename": "klass.model.meta.domain.ParameterReference",
-							"parameter":
-							{
-								"name": "userId"
-							}
-						}
-					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": []
-				}
-			]
-		},
-		{
-			"url": "/user",
-			"ordinal": 1,
-			"parameters": [],
-			"services": [
-				{
-					"verb": "GET",
-					"ordinal": 0,
-					"serviceMultiplicity": "many",
-					"projection":
-					{
-						"name": "UserReadProjection"
-					},
-					"queryCriteria":
-					{
-						"__typename": "klass.model.meta.domain.AllCriteria"
-					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": []
-				}
-			]
-		}
-	]
+							"name": "UserReadProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	}
 }

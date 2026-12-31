@@ -1,92 +1,101 @@
 {
-	"name": "FilteredSourceHasEdgePointFilteredTargets",
-	"packageName": "cool.klass.xample.coverage",
-	"associationEnds": [
-		{
-			"name": "source",
-			"direction": "source",
-			"multiplicity": "1..1",
-			"resultType":
-			{
-				"name": "FilteredSource"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display": null
-		},
-		{
-			"name": "edgePointFilteredTargets",
-			"direction": "target",
-			"multiplicity": "0..*",
-			"resultType":
-			{
-				"name": "EdgePointFilteredTarget"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display": null
-		}
-	],
-	"criteria":
+	"_metadata":
 	{
-		"__typename": "klass.model.meta.domain.AndCriteria",
-		"left":
-		{
-			"__typename": "klass.model.meta.domain.OperatorCriteria",
-			"operator": "==",
-			"sourceExpressionValue":
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.AssociationProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"name": "FilteredSourceHasEdgePointFilteredTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
 			{
-				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"klass":
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
 				{
 					"name": "FilteredSource"
 				},
-				"associationEnds": [],
-				"dataTypeProperty":
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display": null
+			},
+			{
+				"name": "edgePointFilteredTargets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
 				{
-					"owningClassifier":
+					"name": "EdgePointFilteredTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display": null
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.AndCriteria",
+			"left":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "==",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+					"klass":
 					{
 						"name": "FilteredSource"
 					},
-					"name": "key"
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "FilteredSource"
+						},
+						"name": "key"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
+					{
+						"name": "EdgePointFilteredTarget"
+					},
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "EdgePointFilteredTarget"
+						},
+						"name": "sourceKey"
+					}
 				}
 			},
-			"targetExpressionValue":
+			"right":
 			{
-				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"klass":
+				"__typename": "klass.model.meta.domain.EdgePointCriteria",
+				"memberReferencePath":
 				{
-					"name": "EdgePointFilteredTarget"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
 					{
 						"name": "EdgePointFilteredTarget"
 					},
-					"name": "sourceKey"
-				}
-			}
-		},
-		"right":
-		{
-			"__typename": "klass.model.meta.domain.EdgePointCriteria",
-			"memberReferencePath":
-			{
-				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"klass":
-				{
-					"name": "EdgePointFilteredTarget"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
+					"associationEnds": [],
+					"dataTypeProperty":
 					{
-						"name": "EdgePointFilteredTarget"
-					},
-					"name": "system"
+						"owningClassifier":
+						{
+							"name": "EdgePointFilteredTarget"
+						},
+						"name": "system"
+					}
 				}
 			}
 		}

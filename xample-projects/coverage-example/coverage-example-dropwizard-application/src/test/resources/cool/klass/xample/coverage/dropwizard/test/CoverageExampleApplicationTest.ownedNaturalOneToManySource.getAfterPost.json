@@ -1,14 +1,23 @@
 {
-	"key": "source key 1",
-	"value": "source value 1",
-	"targets": [
-		{
-			"key": "target key 1",
-			"value": "target value 1"
-		},
-		{
-			"key": "target key 2",
-			"value": "target value 2"
-		}
-	]
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.OwnedNaturalOneToManySourceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"key": "source key 1",
+		"value": "source value 1",
+		"targets": [
+			{
+				"key": "target key 1",
+				"value": "target value 1"
+			},
+			{
+				"key": "target key 2",
+				"value": "target value 2"
+			}
+		]
+	}
 }

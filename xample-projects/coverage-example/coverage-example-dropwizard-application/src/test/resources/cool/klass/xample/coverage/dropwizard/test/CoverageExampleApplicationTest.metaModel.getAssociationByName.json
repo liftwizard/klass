@@ -1,40 +1,45 @@
 {
-	"name": "EveryTypeKeyPropertyHasEveryTypeForeignKeyProperty",
-	"packageName": "cool.klass.xample.coverage",
-	"associationEnds": [
-		{
-			"name": "everyTypeKeyProperty",
-			"direction": "source",
-			"multiplicity": "1..1",
-			"resultType":
-			{
-				"name": "EveryTypeKeyProperty"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display": null
-		},
-		{
-			"name": "everyTypeForeignKeyProperties",
-			"direction": "target",
-			"multiplicity": "0..*",
-			"resultType":
-			{
-				"name": "EveryTypeForeignKeyProperty"
-			},
-			"associationEndModifiers": [
-				{
-					"keyword": "owned"
-				}
-			],
-			"orderBys": [],
-			"display": null
-		}
-	],
-	"criteria":
+	"_metadata":
 	{
-		"__typename": "klass.model.meta.domain.AndCriteria",
-		"left":
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.AssociationProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"name": "EveryTypeKeyPropertyHasEveryTypeForeignKeyProperty",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
+			{
+				"name": "everyTypeKeyProperty",
+				"direction": "source",
+				"multiplicity": "1..1",
+				"resultType":
+				{
+					"name": "EveryTypeKeyProperty"
+				},
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display": null
+			},
+			{
+				"name": "everyTypeForeignKeyProperties",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "EveryTypeForeignKeyProperty"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": [],
+				"display": null
+			}
+		],
+		"criteria":
 		{
 			"__typename": "klass.model.meta.domain.AndCriteria",
 			"left":
@@ -54,40 +59,83 @@
 								"__typename": "klass.model.meta.domain.AndCriteria",
 								"left":
 								{
-									"__typename": "klass.model.meta.domain.OperatorCriteria",
-									"operator": "==",
-									"sourceExpressionValue":
+									"__typename": "klass.model.meta.domain.AndCriteria",
+									"left":
 									{
-										"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-										"klass":
+										"__typename": "klass.model.meta.domain.OperatorCriteria",
+										"operator": "==",
+										"sourceExpressionValue":
 										{
-											"name": "EveryTypeKeyProperty"
-										},
-										"associationEnds": [],
-										"dataTypeProperty":
-										{
-											"owningClassifier":
+											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+											"klass":
 											{
 												"name": "EveryTypeKeyProperty"
 											},
-											"name": "keyString"
-										}
-									},
-									"targetExpressionValue":
-									{
-										"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-										"klass":
-										{
-											"name": "EveryTypeForeignKeyProperty"
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"name": "keyString"
+											}
 										},
-										"associationEnds": [],
-										"dataTypeProperty":
+										"targetExpressionValue":
 										{
-											"owningClassifier":
+											"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+											"klass":
 											{
 												"name": "EveryTypeForeignKeyProperty"
 											},
-											"name": "foreignKeyString"
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeForeignKeyProperty"
+												},
+												"name": "foreignKeyString"
+											}
+										}
+									},
+									"right":
+									{
+										"__typename": "klass.model.meta.domain.OperatorCriteria",
+										"operator": "==",
+										"sourceExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+											"klass":
+											{
+												"name": "EveryTypeKeyProperty"
+											},
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeKeyProperty"
+												},
+												"name": "keyInteger"
+											}
+										},
+										"targetExpressionValue":
+										{
+											"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+											"klass":
+											{
+												"name": "EveryTypeForeignKeyProperty"
+											},
+											"associationEnds": [],
+											"dataTypeProperty":
+											{
+												"owningClassifier":
+												{
+													"name": "EveryTypeForeignKeyProperty"
+												},
+												"name": "foreignKeyInteger"
+											}
 										}
 									}
 								},
@@ -109,7 +157,7 @@
 											{
 												"name": "EveryTypeKeyProperty"
 											},
-											"name": "keyInteger"
+											"name": "keyLong"
 										}
 									},
 									"targetExpressionValue":
@@ -126,7 +174,7 @@
 											{
 												"name": "EveryTypeForeignKeyProperty"
 											},
-											"name": "foreignKeyInteger"
+											"name": "foreignKeyLong"
 										}
 									}
 								}
@@ -149,7 +197,7 @@
 										{
 											"name": "EveryTypeKeyProperty"
 										},
-										"name": "keyLong"
+										"name": "keyDouble"
 									}
 								},
 								"targetExpressionValue":
@@ -166,7 +214,7 @@
 										{
 											"name": "EveryTypeForeignKeyProperty"
 										},
-										"name": "foreignKeyLong"
+										"name": "foreignKeyDouble"
 									}
 								}
 							}
@@ -189,7 +237,7 @@
 									{
 										"name": "EveryTypeKeyProperty"
 									},
-									"name": "keyDouble"
+									"name": "keyFloat"
 								}
 							},
 							"targetExpressionValue":
@@ -206,7 +254,7 @@
 									{
 										"name": "EveryTypeForeignKeyProperty"
 									},
-									"name": "foreignKeyDouble"
+									"name": "foreignKeyFloat"
 								}
 							}
 						}
@@ -229,7 +277,7 @@
 								{
 									"name": "EveryTypeKeyProperty"
 								},
-								"name": "keyFloat"
+								"name": "keyBoolean"
 							}
 						},
 						"targetExpressionValue":
@@ -246,7 +294,7 @@
 								{
 									"name": "EveryTypeForeignKeyProperty"
 								},
-								"name": "foreignKeyFloat"
+								"name": "foreignKeyBoolean"
 							}
 						}
 					}
@@ -269,7 +317,7 @@
 							{
 								"name": "EveryTypeKeyProperty"
 							},
-							"name": "keyBoolean"
+							"name": "keyInstant"
 						}
 					},
 					"targetExpressionValue":
@@ -286,7 +334,7 @@
 							{
 								"name": "EveryTypeForeignKeyProperty"
 							},
-							"name": "foreignKeyBoolean"
+							"name": "foreignKeyInstant"
 						}
 					}
 				}
@@ -309,7 +357,7 @@
 						{
 							"name": "EveryTypeKeyProperty"
 						},
-						"name": "keyInstant"
+						"name": "keyLocalDate"
 					}
 				},
 				"targetExpressionValue":
@@ -326,47 +374,8 @@
 						{
 							"name": "EveryTypeForeignKeyProperty"
 						},
-						"name": "foreignKeyInstant"
+						"name": "foreignKeyLocalDate"
 					}
-				}
-			}
-		},
-		"right":
-		{
-			"__typename": "klass.model.meta.domain.OperatorCriteria",
-			"operator": "==",
-			"sourceExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"klass":
-				{
-					"name": "EveryTypeKeyProperty"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "EveryTypeKeyProperty"
-					},
-					"name": "keyLocalDate"
-				}
-			},
-			"targetExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"klass":
-				{
-					"name": "EveryTypeForeignKeyProperty"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "EveryTypeForeignKeyProperty"
-					},
-					"name": "foreignKeyLocalDate"
 				}
 			}
 		}

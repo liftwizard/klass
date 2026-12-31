@@ -1,77 +1,86 @@
 {
-	"name": "DisplaySourceHasTarget",
-	"packageName": "cool.klass.xample.coverage",
-	"associationEnds": [
-		{
-			"name": "target",
-			"direction": "source",
-			"multiplicity": "0..1",
-			"resultType":
-			{
-				"name": "DisplayTarget"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display":
-			{
-				"thisMemberReferencePath":
-				{
-					"dataTypeProperty":
-					{
-						"name": "label"
-					}
-				}
-			}
-		},
-		{
-			"name": "sources",
-			"direction": "target",
-			"multiplicity": "0..*",
-			"resultType":
-			{
-				"name": "DisplaySource"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display": null
-		}
-	],
-	"criteria":
+	"_metadata":
 	{
-		"__typename": "klass.model.meta.domain.OperatorCriteria",
-		"operator": "==",
-		"sourceExpressionValue":
-		{
-			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-			"klass":
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.AssociationProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"name": "DisplaySourceHasTarget",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
 			{
-				"name": "DisplayTarget"
-			},
-			"associationEnds": [],
-			"dataTypeProperty":
-			{
-				"owningClassifier":
+				"name": "target",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
 				{
 					"name": "DisplayTarget"
 				},
-				"name": "key"
-			}
-		},
-		"targetExpressionValue":
-		{
-			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-			"klass":
-			{
-				"name": "DisplaySource"
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display":
+				{
+					"thisMemberReferencePath":
+					{
+						"dataTypeProperty":
+						{
+							"name": "label"
+						}
+					}
+				}
 			},
-			"associationEnds": [],
-			"dataTypeProperty":
 			{
-				"owningClassifier":
+				"name": "sources",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
 				{
 					"name": "DisplaySource"
 				},
-				"name": "targetKey"
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display": null
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
+				{
+					"name": "DisplayTarget"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "DisplayTarget"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "DisplaySource"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "DisplaySource"
+					},
+					"name": "targetKey"
+				}
 			}
 		}
 	}

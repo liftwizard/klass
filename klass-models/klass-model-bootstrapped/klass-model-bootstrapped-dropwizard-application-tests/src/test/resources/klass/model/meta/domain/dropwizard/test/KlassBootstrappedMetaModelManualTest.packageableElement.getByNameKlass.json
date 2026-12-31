@@ -1,67 +1,76 @@
 {
-	"__typename": "klass.model.meta.domain.Klass",
-	"name": "Klass",
-	"packageName": "klass.model.meta.domain",
-	"superInterfaces": [],
-	"classifierModifiers": [],
-	"dataTypeProperties": [
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "superClassName",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation":
-			{
-				"number": 256
-			},
-			"propertyModifiers": [
-				{
-					"keyword": "private"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "abstractClass",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [],
-			"primitiveType": "Boolean",
-			"minValidation": null,
-			"maxValidation": null
-		}
-	],
-	"abstractClass": false,
-	"superClass":
+	"_metadata":
 	{
-		"name": "Classifier"
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.PackageableElementProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	"associationEnds": [
+	"_data":
+	{
+		"__typename": "klass.model.meta.domain.Klass",
+		"name": "Klass",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "superClassName",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation":
+				{
+					"number": 256
+				},
+				"propertyModifiers": [
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "abstractClass",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "Boolean",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass":
 		{
-			"name": "subClasses"
+			"name": "Classifier"
 		},
-		{
-			"name": "superClass"
-		},
-		{
-			"name": "associationEnds"
-		},
-		{
-			"name": "memberReferencePaths"
-		},
-		{
-			"name": "parameterizedProperties"
-		},
-		{
-			"name": "parameterizedPropertiesResultTypeOf"
-		},
-		{
-			"name": "serviceGroups"
-		}
-	],
-	"parameterizedProperties": []
+		"associationEnds": [
+			{
+				"name": "subClasses"
+			},
+			{
+				"name": "superClass"
+			},
+			{
+				"name": "associationEnds"
+			},
+			{
+				"name": "memberReferencePaths"
+			},
+			{
+				"name": "parameterizedProperties"
+			},
+			{
+				"name": "parameterizedPropertiesResultTypeOf"
+			},
+			{
+				"name": "serviceGroups"
+			}
+		],
+		"parameterizedProperties": []
+	}
 }

@@ -15,9 +15,7 @@ import javax.ws.rs.core.*;
 import javax.ws.rs.core.Response.Status;
 
 import cool.klass.generator.service.test.*;
-import com.stackoverflow.json.view.*;
 import com.codahale.metrics.annotation.*;
-import com.fasterxml.jackson.annotation.JsonView;
 import com.gs.fw.common.mithra.finder.*;
 import cool.klass.data.store.*;
 import cool.klass.model.meta.domain.api.DomainModel;

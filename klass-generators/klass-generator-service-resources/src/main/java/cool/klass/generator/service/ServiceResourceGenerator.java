@@ -153,19 +153,17 @@ public class ServiceResourceGenerator
 			"import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;\n" :
 			"";
 
-		boolean hasGetMany = allServices.anySatisfy(
-			(service) -> service.getVerb() == Verb.GET && service.getServiceMultiplicity() == ServiceMultiplicity.MANY
-		);
+		boolean hasGet = verbs.contains(Verb.GET);
 
 		String projectionImports =
-			hasWriteWithProjection || hasGetMany ?
+			hasWriteWithProjection || hasGet ?
 				"""
 					import cool.klass.model.meta.domain.api.projection.Projection;
 					import cool.klass.serialization.jackson.response.KlassResponseBuilder;
 					""" :
 				"";
 
-		String infinityImport = hasGetMany ?
+		String infinityImport = hasGet ?
 			"import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;\n" :
 			"";
 
@@ -220,9 +218,7 @@ public class ServiceResourceGenerator
 				+ "import javax.ws.rs.core.Response.Status;\n"
 				+ "\n"
 				+ "import " + klass.getPackageName() + ".*;\n"
-				+ "import " + this.rootPackageName + ".json.view.*;\n"
 				+ "import com.codahale.metrics.annotation.*;\n"
-				+ "import com.fasterxml.jackson.annotation.JsonView;\n"
 				+ authImport
 				+ "import com.gs.fw.common.mithra.finder.*;\n"
 				+ "import cool.klass.data.store.*;\n"
@@ -412,13 +408,10 @@ public class ServiceResourceGenerator
 		// A projection on a superclass of the service's class is serialized from the superclass's object, so each result is adapted to it
 		Classifier projectionClassifier = projection.getClassifier();
 		String superClassGetters = getSuperClassGetters(klass, projectionClassifier);
-		String returnKlassName = superClassGetters.isEmpty() ? klassName : projectionClassifier.getFullyQualifiedName();
-		boolean isMany = service.getServiceMultiplicity() == ServiceMultiplicity.MANY;
-		String returnType = isMany ? "Response" : returnKlassName;
-		String jsonViewSourceCode = isMany ? "" : "    @JsonView(" + projection.getName() + "_JsonView.class)\n";
-		String returnStatement = isMany ?
-			ServiceResourceGenerator.getManyReturnStatement(service, klass, projection, superClassGetters) :
-			this.getReturnStatement(superClassGetters);
+		String returnStatement =
+			service.getServiceMultiplicity() == ServiceMultiplicity.MANY ?
+				ServiceResourceGenerator.getManyReturnStatement(service, klass, projection, superClassGetters) :
+				ServiceResourceGenerator.getReturnStatement(klass, projection, superClassGetters);
 
 		ReladomoProjectionConverter reladomoProjectionConverter = ReladomoProjectionConverter.withTypeNames();
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
@@ -437,8 +430,7 @@ public class ServiceResourceGenerator
 				+ "    @" + service.getVerb().name() + "\n"
 				+ "    @Path(\"" + url.getUrlString() + "\")" + queryParametersString + "\n"
 				+ "    @Produces(MediaType.APPLICATION_JSON)\n"
-				+ jsonViewSourceCode
-				+ "    public " + returnType + " method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
+				+ "    public Response method" + index + "(" + parameterPrefix + parametersSourceCode + ")\n"
 				+ "    {\n"
 				+ "        // " + klassName + "\n"
 				+ "\n"
@@ -1415,7 +1407,6 @@ public class ServiceResourceGenerator
 		String superClassGetters
 	)
 	{
-		String dataKlassName = superClassGetters.isEmpty() ? klass.getName() : projection.getClassifier().getName();
 		String dataSourceCode = superClassGetters.isEmpty() ?
 			"result" :
 			"result.asEcList().collect((each) -> each" + superClassGetters + ")";
@@ -1423,6 +1414,26 @@ public class ServiceResourceGenerator
 			.getOrderBy()
 			.map(ServiceResourceGenerator::getSetOrderBySourceCode)
 			.orElse("");
+		return ServiceResourceGenerator.getResponseSourceCode(
+			klass,
+			projection,
+			superClassGetters,
+			dataSourceCode,
+			Multiplicity.ZERO_TO_MANY,
+			setOrderBySourceCode
+		);
+	}
+
+	private static String getResponseSourceCode(
+		@Nonnull Klass klass,
+		@Nonnull Projection projection,
+		String superClassGetters,
+		String dataSourceCode,
+		@Nonnull Multiplicity multiplicity,
+		String setOrderBySourceCode
+	)
+	{
+		String dataKlassName = superClassGetters.isEmpty() ? klass.getName() : projection.getClassifier().getName();
 
 		// @formatter:off
 		return ""
@@ -1433,7 +1444,7 @@ public class ServiceResourceGenerator
 				+ "                " + dataSourceCode + ",\n"
 				+ "                klass,\n"
 				+ "                projection,\n"
-				+ "                Multiplicity.ZERO_TO_MANY,\n"
+				+ "                Multiplicity." + multiplicity.name() + ",\n"
 				+ "                UtcInfinityTimestamp.getDefaultInfinityInstant());\n"
 				+ setOrderBySourceCode
 				+ "        return Response.ok(responseBuilder.build()).build();\n";
@@ -1476,7 +1487,11 @@ public class ServiceResourceGenerator
 	}
 
 	@Nonnull
-	private String getReturnStatement(String superClassGetters)
+	private static String getReturnStatement(
+		@Nonnull Klass klass,
+		@Nonnull Projection projection,
+		String superClassGetters
+	)
 	{
 		// TODO: throw a better error than 500 for getOnly
 
@@ -1486,7 +1501,13 @@ public class ServiceResourceGenerator
 				+ "        {\n"
 				+ "            throw new ClientErrorException(\"Url valid, data not found.\", Status.GONE);\n"
 				+ "        }\n"
-				+ "        return Iterate.getOnly(result)" + superClassGetters + ";\n";
+				+ ServiceResourceGenerator.getResponseSourceCode(
+					klass,
+					projection,
+					superClassGetters,
+					"Iterate.getOnly(result)" + superClassGetters,
+					Multiplicity.ONE_TO_ONE,
+					"");
 		// @formatter:on
 	}
 

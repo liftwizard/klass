@@ -1,9 +1,18 @@
 {
-	"key": "UnownedNaturalOptionalManyToOneSource key 1 ☝",
-	"value": "UnownedNaturalOptionalManyToOneSource value 1 ☝",
-	"target":
+	"_metadata":
 	{
-		"key": "UnownedNaturalOptionalManyToOneTarget key 1 ☝",
-		"value": "UnownedNaturalOptionalManyToOneTarget value 1 ☝"
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.UnownedNaturalOptionalManyToOneSourceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"key": "UnownedNaturalOptionalManyToOneSource key 1 ☝",
+		"value": "UnownedNaturalOptionalManyToOneSource value 1 ☝",
+		"target":
+		{
+			"key": "UnownedNaturalOptionalManyToOneTarget key 1 ☝",
+			"value": "UnownedNaturalOptionalManyToOneTarget value 1 ☝"
+		}
 	}
 }
