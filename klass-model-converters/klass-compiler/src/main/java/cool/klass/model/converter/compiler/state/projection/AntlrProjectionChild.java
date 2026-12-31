@@ -102,8 +102,9 @@ public interface AntlrProjectionChild
 	{
 		ImmutableList<AntlrParameterizedProperty> parameterizedProperties = this.getParameterizedProperties();
 		String message = String.format(
-			"Projection includes parameterized property '%s'. Projections with parameterized properties are not supported yet.",
-			this.getName()
+			"Projection '%s' includes parameterized property %s. Projections with parameterized properties are not supported yet.",
+			this.getEnclosingProjection(),
+			parameterizedProperties.collect((each) -> "'" + each + "'").makeString(" and ")
 		);
 		compilerAnnotationHolder.add(
 			"ERR_PRJ_PPR",
@@ -124,9 +125,9 @@ public interface AntlrProjectionChild
 		}
 
 		String message = String.format(
-			"Projection includes private property '%s.%s'.",
-			property.getOwningClassifier().getName(),
-			this.getName()
+			"Projection '%s' includes private property '%s'.",
+			this.getEnclosingProjection(),
+			property
 		);
 		compilerAnnotationHolder.add(
 			"ERR_PRJ_PRV",

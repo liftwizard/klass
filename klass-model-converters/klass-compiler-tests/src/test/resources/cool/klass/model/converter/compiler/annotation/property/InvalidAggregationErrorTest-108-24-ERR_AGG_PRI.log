@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_PRI[m ════════════════════════════════════════
-[31mError: Aggregate property 'numberOfVotes' may not have modifier 'private'.[m
+[31mError: Aggregate property 'PrivateQuestion.numberOfVotes' may not have modifier 'private'.[m
 
 At (InvalidAggregationErrorTest.klass:108:25)
 

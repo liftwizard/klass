@@ -523,14 +523,12 @@ public class AntlrDomainModel
 		{
 			this.reportCascadeOrphanForEnd(
 				compilerAnnotationHolder,
-				association,
 				association.getSourceEnd(),
 				association.getTargetEnd(),
 				classesWithDeleteService
 			);
 			this.reportCascadeOrphanForEnd(
 				compilerAnnotationHolder,
-				association,
 				association.getTargetEnd(),
 				association.getSourceEnd(),
 				classesWithDeleteService
@@ -540,7 +538,6 @@ public class AntlrDomainModel
 
 	private void reportCascadeOrphanForEnd(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		AntlrAssociation association,
 		AntlrAssociationEnd fkEnd,
 		AntlrAssociationEnd oppositeEnd,
 		MutableSet<AntlrClass> classesWithDeleteService
@@ -573,10 +570,9 @@ public class AntlrDomainModel
 			return;
 		}
 		String message = String.format(
-			"Association end '%s.%s' is not owned. " +
+			"Association end '%s' is not owned. " +
 				"'%s' rows would be orphaned when '%s' is deleted. Consider adding 'owned' to this end.",
-			association.getName(),
-			oppositeEnd.getName(),
+			oppositeEnd,
 			fkHolderClass.getName(),
 			fkTargetClass.getName()
 		);

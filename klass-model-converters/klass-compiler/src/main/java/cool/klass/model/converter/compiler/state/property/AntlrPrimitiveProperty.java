@@ -317,7 +317,7 @@ public class AntlrPrimitiveProperty
 		String suggestedName = Character.toLowerCase(thirdChar) + propertyName.substring(3);
 		String message = String.format(
 			"Boolean property '%s' should not have prefix \"is\". Consider renaming to '%s'.",
-			propertyName,
+			this,
 			suggestedName
 		);
 		compilerAnnotationHolder.add("WRN_BOL_PFX", message, Lists.immutable.with(this), AnnotationSeverity.WARNING);

@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_MOD[m ════════════════════════════════════════
-[31mError: Aggregate property 'markedDerived' may not have modifier 'derived'. The database computes its value, and 'derived' marks a property computed in application code.[m
+[31mError: Aggregate property 'Question.markedDerived' may not have modifier 'derived'. The database computes its value, and 'derived' marks a property computed in application code.[m
 
 At (InvalidAggregationErrorTest.klass:53:25)
 

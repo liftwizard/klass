@@ -398,9 +398,8 @@ public class AntlrAssociationEnd
 			)
 			{
 				String message =
-					"Expected to-many association end '%s.%s' to have a plural name, but name exactly matched type association end type '%s'.".formatted(
-						this.getOwningClassifier().getName(),
-						this.getName(),
+					"Expected to-many association end '%s' to have a plural name, but name exactly matched type association end type '%s'.".formatted(
+						this,
 						this.classReference.getElementContext().identifier().getText()
 					);
 				compilerAnnotationHolder.add(

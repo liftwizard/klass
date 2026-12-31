@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_PRR_KLS[m ════════════════════════════════════════
-[31mError: Type mismatch: 'children' has type 'Child' but 'ParentProjection' has type 'Parent'.[m
+[31mError: Type mismatch: 'Parent.children' has type 'Child' but 'ParentProjection' has type 'Parent'.[m
 
 At (ProjectionTypeTest.klass:61:5)
 

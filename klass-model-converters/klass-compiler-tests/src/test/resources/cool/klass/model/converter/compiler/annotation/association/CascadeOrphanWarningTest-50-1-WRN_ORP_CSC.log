@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mWRN_ORP_CSC[m ════════════════════════════════════════
-[33mWarning: Association end 'ParentHasChildren.children' is not owned. 'Child' rows would be orphaned when 'Parent' is deleted. Consider adding 'owned' to this end.[m
+[33mWarning: Association end 'Parent.children' is not owned. 'Child' rows would be orphaned when 'Parent' is deleted. Consider adding 'owned' to this end.[m
 
 At (CascadeOrphanWarningTest.klass:50:2)
 

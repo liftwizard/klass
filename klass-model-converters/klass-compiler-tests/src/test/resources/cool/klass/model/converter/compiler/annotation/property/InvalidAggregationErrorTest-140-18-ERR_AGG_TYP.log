@@ -1,5 +1,5 @@
 ════════════════════════════════════════ [35mERR_AGG_TYP[m ════════════════════════════════════════
-[31mError: Aggregation 'max' produces the type of the property it reads, and 'Score.points' has type Long, so property 'maxWrongType' must have type Long, but its type is Integer.[m
+[31mError: Aggregation 'max' produces the type of the property it reads, and 'Score.points' has type Long, so property 'Scoreboard.maxWrongType' must have type Long, but its type is Integer.[m
 
 At (InvalidAggregationErrorTest.klass:140:19)
 

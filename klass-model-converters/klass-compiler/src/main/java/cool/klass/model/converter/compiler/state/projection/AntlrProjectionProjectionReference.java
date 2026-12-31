@@ -270,10 +270,10 @@ public class AntlrProjectionProjectionReference
 
 		String message = String.format(
 			"Type mismatch: '%s' has type '%s' but '%s' has type '%s'.",
-			this.getName(),
-			this.classifier.getName(),
-			this.projectionReference.getReferencedDeclaration().getName(),
-			this.projectionReference.getReferencedDeclaration().getClassifier().getName()
+			this.referenceProperty,
+			this.classifier,
+			this.projectionReference.getReferencedDeclaration(),
+			this.projectionReference.getReferencedDeclaration().getClassifier()
 		);
 		compilerAnnotationHolder.add(
 			"ERR_PRR_KLS",
@@ -310,11 +310,11 @@ public class AntlrProjectionProjectionReference
 		}
 
 		String message = String.format(
-			"Projection property '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-			this.getName(),
+			"Projection '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
+			this.getEnclosingProjection(),
 			this.projectionReference.getReferencedDeclaration().getName(),
 			this.projectionReference.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get().getSourceName(),
+			this.getCompilationUnit().get(),
 			this.projectionReference.getReferencedDeclaration().getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add("ERR_FWD_REF", message, this, this.getElementContext().projectionReference());
