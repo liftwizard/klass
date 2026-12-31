@@ -558,12 +558,16 @@ public abstract class AntlrClassifier
 				)
 			)
 		);
+		ImmutableList<AntlrProperty> ambiguousProperties = ambiguous.flatCollect((inherited) -> inherited);
 		compilerAnnotationHolder.add(
 			"ERR_OVR_AMB",
 			message,
 			relatedElements.getFirst(),
-			ambiguous.flatCollect((inherited) -> inherited),
-			relatedElements,
+			ambiguousProperties,
+			ambiguousProperties
+				.collect(AntlrProperty::getOwningClassifier)
+				.flatCollect(this::getInheritancePathTo)
+				.distinct(),
 			AnnotationSeverity.ERROR
 		);
 	}
@@ -658,9 +662,11 @@ public abstract class AntlrClassifier
 				message,
 				declared.isEmpty() ? parentReferences.getFirst() : declared.getFirst(),
 				members,
-				parentReferences
+				inheritedOwners
+					.flatCollect(this::getInheritancePathTo)
 					.newWithAll(inheritedOwners)
-					.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences)),
+					.newWithAll(members.flatCollect(AntlrProperty::getOwnerReferences))
+					.distinct(),
 				AnnotationSeverity.ERROR
 			);
 		}
