@@ -16,6 +16,7 @@
 
 package cool.klass.model.converter.compiler.state.value.literal;
 
+import java.util.List;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
@@ -27,10 +28,10 @@ import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
 import cool.klass.model.meta.domain.value.literal.EnumerationLiteralValueImpl.EnumerationLiteralValueBuilder;
+import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -75,10 +76,8 @@ public final class AntlrEnumerationLiteralValue
 			return;
 		}
 
-		ImmutableList<ParserRuleContext> associationEndReferences = Lists.immutable.withAll(
-			this.getElementContext().associationEndReference()
-		);
-		if (associationEndReferences.notEmpty())
+		List<AssociationEndReferenceContext> endReferences = this.getElementContext().associationEndReference();
+		if (!endReferences.isEmpty())
 		{
 			String message = String.format(
 				"Enumeration '%s' has no association ends, so its literal must follow it directly, as in '%s.%s'.",
@@ -86,7 +85,7 @@ public final class AntlrEnumerationLiteralValue
 				this.enumeration.getName(),
 				this.getElementContext().dataTypePropertyReference().getText()
 			);
-			compilerAnnotationHolder.add("ERR_ENM_END", message, this, associationEndReferences);
+			compilerAnnotationHolder.add("ERR_ENM_END", message, this, Lists.immutable.withAll(endReferences));
 			return;
 		}
 

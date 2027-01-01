@@ -748,21 +748,21 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	private void reportObjectStorages(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ImmutableList<AntlrModifierKeyword> keywords = this.objectStorages
-			.collect(AntlrObjectStorage::getKeyword)
-			.toImmutable();
-		if (keywords.size() > 1)
+		if (this.objectStorages.size() > 1)
 		{
+			ImmutableList<AntlrModifierKeyword> keywords = this.objectStorages
+				.collect(AntlrObjectStorage::getKeyword)
+				.toImmutable();
 			AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, "objectStorage", keywords);
 		}
 
-		if (keywords.notEmpty() && this.owningClassifier instanceof AntlrInterface owningInterface)
+		if (this.objectStorages.notEmpty() && this.owningClassifier instanceof AntlrInterface owningInterface)
 		{
-			this.reportInterfaceObjectStorage(compilerAnnotationHolder, owningInterface, keywords);
+			this.reportInterfaceObjectStorage(compilerAnnotationHolder, owningInterface);
 			return;
 		}
 
-		if (keywords.size() == 1)
+		if (this.objectStorages.size() == 1)
 		{
 			this.objectStorages.getOnly().reportErrors(compilerAnnotationHolder);
 		}
@@ -770,12 +770,13 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	private void reportInterfaceObjectStorage(
 		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull AntlrInterface owningInterface,
-		@Nonnull ImmutableList<AntlrModifierKeyword> keywords
+		@Nonnull AntlrInterface owningInterface
 	)
 	{
 		String message = String.format("'objectStorage' property '%s' may not be declared on an interface.", this);
-		ImmutableList<ParserRuleContext> offendingContexts = keywords.collect(AntlrElement::getElementContext);
+		ImmutableList<ParserRuleContext> offendingContexts = this.objectStorages
+			.<ParserRuleContext>collect((objectStorage) -> objectStorage.getKeyword().getElementContext())
+			.toImmutable();
 		compilerAnnotationHolder.add(
 			"ERR_OBS_INT",
 			message,

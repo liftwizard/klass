@@ -186,16 +186,16 @@ public class AntlrEnumeration
 	{
 		this.enumerationLiterals
 			.groupBy(AntlrEnumerationLiteral::getStoredValue)
-			.forEachKeyMultiValues((storedValue, literalsWithStoredValue) ->
+			.forEachKeyMultiValues((storedValue, literalsWithValue) ->
 			{
-				ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literalsWithStoredValue);
-				int numPrettyNames = duplicates.count((each) -> each.getPrettyName().isPresent());
+				int numPrettyNames = literalsWithValue.count((each) -> each.getPrettyName().isPresent());
 				// Literals that clash only because they have the same name are reported by logDuplicateLiteralNames
-				if (numPrettyNames <= 1 && duplicates.collect(AntlrNamedElement::getName).distinct().size() == 1)
+				if (numPrettyNames <= 1 && literalsWithValue.collect(AntlrNamedElement::getName).toSet().size() == 1)
 				{
 					return;
 				}
 
+				ImmutableList<AntlrEnumerationLiteral> duplicates = Lists.immutable.withAll(literalsWithValue);
 				String message =
 					numPrettyNames == duplicates.size() ?
 						"Duplicate enumeration pretty name: '%s'." :

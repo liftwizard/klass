@@ -507,12 +507,14 @@ public class AntlrDomainModel
 
 		associationsByKey.forEachKeyMultiValues((key, associationsWithKey) ->
 		{
-			ImmutableList<AntlrAssociation> duplicateAssociations = Lists.immutable.withAll(associationsWithKey);
-			if (duplicateAssociations.size() < 2)
+			if (associationsWithKey.size() < 2)
 			{
 				return;
 			}
-			AntlrAssociation.reportDuplicateRelationships(compilerAnnotationHolder, duplicateAssociations);
+			AntlrAssociation.reportDuplicateRelationships(
+				compilerAnnotationHolder,
+				Lists.immutable.withAll(associationsWithKey)
+			);
 		});
 	}
 
@@ -637,15 +639,14 @@ public class AntlrDomainModel
 	{
 		this.topLevelElements.groupBy(AntlrTopLevelElement::getName).forEachKeyMultiValues((name, elementsWithName) ->
 		{
-			ImmutableList<AntlrTopLevelElement> duplicates = Lists.immutable.withAll(elementsWithName);
-			if (duplicates.size() < 2)
+			if (elementsWithName.size() < 2)
 			{
 				return;
 			}
 			compilerAnnotationHolder.add(
 				"ERR_DUP_TOP",
 				"Duplicate top level item name: '%s'.".formatted(name),
-				duplicates
+				Lists.immutable.withAll(elementsWithName)
 			);
 		});
 	}
