@@ -40,6 +40,7 @@ import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
+import org.eclipse.collections.api.map.MapIterable;
 
 /**
  * The walk over the json of an incoming instance that validation of a create and of an update share.
@@ -186,6 +187,15 @@ public abstract class AbstractIncomingDataModelValidator
 			return;
 		}
 
+		if (associationEnd.isManyToMany())
+		{
+			if (associationEnd.ownsLinks())
+			{
+				this.handleLinks(associationEnd);
+			}
+			return;
+		}
+
 		if (associationEnd.isVersion())
 		{
 			this.handleVersionAssociationEnd(associationEnd);
@@ -272,6 +282,58 @@ public abstract class AbstractIncomingDataModelValidator
 		{
 			this.contextStack.pop();
 		}
+	}
+
+	private void handleLinks(@Nonnull AssociationEnd associationEnd)
+	{
+		JsonNode incomingLinks = this.objectNode.path(associationEnd.getName());
+		for (var index = 0; index < incomingLinks.size(); index++)
+		{
+			this.contextStack.push(new ContextNode(associationEnd, index));
+			try
+			{
+				this.handleLink(associationEnd, incomingLinks.path(index));
+			}
+			finally
+			{
+				this.contextStack.pop();
+			}
+		}
+	}
+
+	private void handleLink(@Nonnull AssociationEnd associationEnd, @Nonnull JsonNode incomingLink)
+	{
+		if (!(incomingLink instanceof ObjectNode linkObjectNode))
+		{
+			throw new AssertionError(this.getJsonTypeError("object", incomingLink));
+		}
+
+		MapIterable<KeyPart, Object> keys = LinkKeyReader.readKeys(associationEnd, incomingLink);
+		if (this.dataStore.findByKey(associationEnd.getType(), keys) == null)
+		{
+			String error = String.format(
+				"Error at %s. Could not find existing persistent instance for association end '%s' with key %s.",
+				this.getContextString(),
+				associationEnd,
+				keys.toList()
+			);
+			this.errors.add(error);
+			return;
+		}
+
+		var validator = new IncomingCreateDataModelValidator(
+			this.dataStore,
+			this.userKlass,
+			associationEnd.getType(),
+			this.mutationContext,
+			linkObjectNode,
+			this.errors,
+			this.warnings,
+			this.contextStack,
+			Optional.of(associationEnd),
+			false
+		);
+		validator.validate();
 	}
 
 	private void handleOwnedAssociationEnd(@Nonnull AssociationEnd associationEnd)
