@@ -21,18 +21,16 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.TokenRange;
-import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrParameterizedPropertyReference;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 
 // TODO: Support parameterized properties in projections
@@ -43,32 +41,53 @@ public class AntlrProjectionParameterizedProperty
 	@Nonnull
 	private final AntlrProjectionParent antlrProjectionParent;
 
-	@Nonnull
-	private final AntlrClassifier classifierState;
+	private Optional<AntlrClassifierReference> declaringClassifierReference = Optional.empty();
 
-	@Nonnull
-	private final AntlrParameterizedProperty parameterizedProperty;
+	private AntlrParameterizedPropertyReference parameterizedPropertyReference;
 
 	public AntlrProjectionParameterizedProperty(
 		@Nonnull ProjectionParameterizedPropertyContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
-		@Nonnull AntlrProjectionParent antlrProjectionParent,
-		@Nonnull AntlrClassifier classifierState,
-		@Nonnull AntlrParameterizedProperty parameterizedProperty
+		@Nonnull AntlrProjectionParent antlrProjectionParent
 	)
 	{
-		super(elementContext, ordinal, nameContext, AntlrClassifier.AMBIGUOUS);
+		super(elementContext, ordinal, elementContext.parameterizedPropertyReference().identifier());
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
-		this.classifierState = Objects.requireNonNull(classifierState);
-		this.parameterizedProperty = Objects.requireNonNull(parameterizedProperty);
+	}
+
+	@Override
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
+	{
+		if (this.declaringClassifierReference.isPresent())
+		{
+			throw new IllegalStateException();
+		}
+		this.declaringClassifierReference = Optional.of(classifierReference);
+	}
+
+	public void enterParameterizedPropertyReference(
+		@Nonnull AntlrParameterizedPropertyReference parameterizedPropertyReference
+	)
+	{
+		if (this.parameterizedPropertyReference != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.parameterizedPropertyReference = Objects.requireNonNull(parameterizedPropertyReference);
 	}
 
 	@Nonnull
 	@Override
-	public AntlrParameterizedProperty getReferencedDeclaration()
+	public AntlrClassifier getClassifier()
 	{
-		return this.parameterizedProperty;
+		return AntlrClassifier.AMBIGUOUS;
+	}
+
+	@Nonnull
+	@Override
+	public AntlrParameterizedPropertyReference getPropertyReference()
+	{
+		return this.parameterizedPropertyReference;
 	}
 
 	@Override
@@ -113,16 +132,9 @@ public class AntlrProjectionParameterizedProperty
 
 	@Nonnull
 	@Override
-	public AntlrClassifier getDeclaringClassifier()
+	public Optional<AntlrClassifierReference> getDeclaringClassifierReference()
 	{
-		return this.classifierState;
-	}
-
-	@Nullable
-	@Override
-	public ClassifierReferenceContext getClassifierReferenceContext()
-	{
-		return this.getElementContext().classifierReference();
+		return this.declaringClassifierReference;
 	}
 
 	@Nonnull

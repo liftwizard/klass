@@ -319,6 +319,7 @@ public class AntlrClass
         */
 	}
 
+	@Override
 	public AntlrParameterizedProperty getParameterizedPropertyByName(@Nonnull String name)
 	{
 		AntlrParameterizedProperty declaredProperty = this.declaredParameterizedPropertiesByName.get(name);
