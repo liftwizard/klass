@@ -23,8 +23,9 @@ import com.gs.fw.common.mithra.generator.metamodel.PrimaryKeyGeneratorStrategyTy
 import com.gs.fw.common.mithra.generator.metamodel.SimulatedSequenceType;
 import com.gs.fw.common.mithra.generator.metamodel.TimezoneConversionType;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
-import cool.klass.model.meta.domain.api.property.validation.NumericPropertyValidation;
+import cool.klass.model.meta.domain.api.mapping.PropertyMapping;
+import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.model.meta.domain.api.store.Column;
 import cool.klass.model.meta.domain.api.visitor.PrimitiveTypeVisitor;
 import io.liftwizard.reladomo.simseq.ObjectSequenceObjectFactory;
 
@@ -32,14 +33,12 @@ import io.liftwizard.reladomo.simseq.ObjectSequenceObjectFactory;
 class AttributeTypeVisitor
 	implements PrimitiveTypeVisitor
 {
-	private final Klass owningClass;
-	private final PrimitiveProperty primitiveProperty;
+	private final Column column;
 	private final AttributePureType attributeType;
 
-	AttributeTypeVisitor(Klass owningClass, PrimitiveProperty primitiveProperty, AttributePureType attributeType)
+	AttributeTypeVisitor(Column column, AttributePureType attributeType)
 	{
-		this.owningClass = Objects.requireNonNull(owningClass);
-		this.primitiveProperty = Objects.requireNonNull(primitiveProperty);
+		this.column = Objects.requireNonNull(column);
 		this.attributeType = Objects.requireNonNull(attributeType);
 	}
 
@@ -49,10 +48,7 @@ class AttributeTypeVisitor
 		this.attributeType.setJavaType("String");
 		this.attributeType.setTrim(false);
 
-		this.primitiveProperty
-			.getMaxLengthPropertyValidation()
-			.map(NumericPropertyValidation::getNumber)
-			.ifPresent(this.attributeType::setMaxLength);
+		this.column.getMaxLength().ifPresent(this.attributeType::setMaxLength);
 	}
 
 	@Override
@@ -66,24 +62,29 @@ class AttributeTypeVisitor
 	{
 		this.attributeType.setJavaType("long");
 
-		if (
-			this.primitiveProperty.isID() &&
-			(this.owningClass == this.primitiveProperty.getOwningClassifier() ||
-				this.owningClass.getSuperClass().isEmpty())
-		)
-		{
-			var primaryKeyGeneratorStrategyType = new PrimaryKeyGeneratorStrategyType();
-			primaryKeyGeneratorStrategyType.with("SimulatedSequence", this.attributeType);
-			this.attributeType.setPrimaryKeyGeneratorStrategy(primaryKeyGeneratorStrategyType);
-			var simulatedSequence = new SimulatedSequenceType();
-			simulatedSequence.setSequenceName(this.owningClass.getName());
-			simulatedSequence.setSequenceObjectFactoryName(ObjectSequenceObjectFactory.class.getCanonicalName());
-			simulatedSequence.setHasSourceAttribute(false);
-			simulatedSequence.setBatchSize(10);
-			simulatedSequence.setInitialValue(1);
-			simulatedSequence.setIncrementSize(1);
-			this.attributeType.setSimulatedSequence(simulatedSequence);
-		}
+		this.column.getPropertyMapping().filter(this::generatesId).ifPresent(this::setSimulatedSequence);
+	}
+
+	private boolean generatesId(PropertyMapping propertyMapping)
+	{
+		Klass klass = propertyMapping.getClassMapping().getKlass();
+		DataTypeProperty property = propertyMapping.getProperty();
+		return property.isID() && (klass == property.getOwningClassifier() || klass.getSuperClass().isEmpty());
+	}
+
+	private void setSimulatedSequence(PropertyMapping propertyMapping)
+	{
+		var primaryKeyGeneratorStrategyType = new PrimaryKeyGeneratorStrategyType();
+		primaryKeyGeneratorStrategyType.with("SimulatedSequence", this.attributeType);
+		this.attributeType.setPrimaryKeyGeneratorStrategy(primaryKeyGeneratorStrategyType);
+		var simulatedSequence = new SimulatedSequenceType();
+		simulatedSequence.setSequenceName(propertyMapping.getClassMapping().getKlass().getName());
+		simulatedSequence.setSequenceObjectFactoryName(ObjectSequenceObjectFactory.class.getCanonicalName());
+		simulatedSequence.setHasSourceAttribute(false);
+		simulatedSequence.setBatchSize(10);
+		simulatedSequence.setInitialValue(1);
+		simulatedSequence.setIncrementSize(1);
+		this.attributeType.setSimulatedSequence(simulatedSequence);
 	}
 
 	@Override

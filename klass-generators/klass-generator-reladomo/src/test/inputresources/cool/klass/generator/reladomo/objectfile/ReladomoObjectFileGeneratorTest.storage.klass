@@ -1,0 +1,79 @@
+package cool.klass.generator.reladomo.objectfile
+
+class MappedTarget
+    systemTemporal
+{
+    code: String key maximumLength(64);
+    name: String?;
+}
+
+class MappedSource
+    systemTemporal
+    versioned
+{
+    id: Long id key;
+}
+
+class MappedVote
+    systemTemporal
+{
+    isUp: Boolean;
+}
+
+association MappedSourceHasTargets
+{
+    sources: MappedSource[0..*];
+    targets: MappedTarget[0..*] owned;
+}
+
+association MappedSourceHasMainTarget
+{
+    mainSources: MappedSource[0..*];
+    mainTarget: MappedTarget[0..1];
+}
+
+association MappedSourceHasVotes
+{
+    source: MappedSource[1..1];
+    votes: MappedVote[0..*] owned;
+}
+
+association MappedTargetHasVotes
+{
+    target: MappedTarget[1..1];
+    votes: MappedVote[0..*];
+}
+
+association MappedSourceHasUpVotes
+{
+    upVotedSource: MappedSource[0..1];
+    upVotes: MappedVote[0..*];
+
+    relationship MappedVote.isUp == true
+}
+
+table RENAMED_TARGET
+{
+    TARGET_CODE: String key maxLength(64);
+}
+
+table MAPPED_VOTE
+{
+    SOURCE_ID: Long;
+    TARGET: String maxLength(64);
+}
+
+map class MappedTarget to RENAMED_TARGET
+{
+    code: TARGET_CODE;
+}
+
+map association MappedTargetHasVotes
+{
+    join RENAMED_TARGET.TARGET_CODE == MAPPED_VOTE.TARGET;
+}
+
+map association MappedSourceHasUpVotes
+{
+    join MAPPED_SOURCE.ID == MAPPED_VOTE.SOURCE_ID;
+}

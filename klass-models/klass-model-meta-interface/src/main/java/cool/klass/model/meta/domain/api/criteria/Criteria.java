@@ -24,4 +24,6 @@ public interface Criteria
 	void visit(CriteriaVisitor visitor);
 
 	boolean filtersRows();
+
+	boolean joinsRows();
 }

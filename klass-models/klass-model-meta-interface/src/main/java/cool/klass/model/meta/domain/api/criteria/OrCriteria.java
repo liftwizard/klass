@@ -32,4 +32,10 @@ public interface OrCriteria
 	{
 		return true;
 	}
+
+	@Override
+	default boolean joinsRows()
+	{
+		return this.getLeft().joinsRows() || this.getRight().joinsRows();
+	}
 }

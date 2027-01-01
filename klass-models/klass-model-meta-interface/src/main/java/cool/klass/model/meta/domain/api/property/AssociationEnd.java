@@ -100,12 +100,12 @@ public interface AssociationEnd
 	@Override
 	default boolean isOwned()
 	{
-		return !this.getOwningAssociation().isManyToMany() && ReferenceProperty.super.isOwned();
+		return !this.isManyToMany() && ReferenceProperty.super.isOwned();
 	}
 
 	default boolean ownsLinks()
 	{
-		return this.getOwningAssociation().isManyToMany() && ReferenceProperty.super.isOwned();
+		return this.isManyToMany() && ReferenceProperty.super.isOwned();
 	}
 
 	default boolean isVersioned()
@@ -172,5 +172,10 @@ public interface AssociationEnd
 						.getSourceColumns()
 						.containsAllIterable(foreignKeyColumns)
 			);
+	}
+
+	default boolean isManyToMany()
+	{
+		return this.getOwningAssociation().isManyToMany();
 	}
 }

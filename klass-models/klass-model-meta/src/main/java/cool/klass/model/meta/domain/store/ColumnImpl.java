@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import cool.klass.model.meta.domain.api.DataType;
+import cool.klass.model.meta.domain.api.mapping.ClassMapping;
 import cool.klass.model.meta.domain.api.mapping.PropertyMapping;
 import cool.klass.model.meta.domain.api.store.Column;
 import cool.klass.model.meta.domain.api.store.ForeignKey;
@@ -133,7 +134,18 @@ final class ColumnImpl
 	{
 		return this.propertyMapping
 			.map((mapping) -> mapping.getProperty().getName())
-			.orElseGet(() -> CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, this.name));
+			.orElseGet(this::getStoreOnlyAttributeName);
+	}
+
+	private String getStoreOnlyAttributeName()
+	{
+		String attributeName = CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, this.name);
+		boolean isTaken = this.table
+			.getClassMapping()
+			.map(ClassMapping::getKlass)
+			.flatMap((klass) -> klass.findPropertyByName(attributeName))
+			.isPresent();
+		return isTaken ? attributeName + "Column" : attributeName;
 	}
 
 	@Nonnull
