@@ -16,14 +16,10 @@
 
 package cool.klass.generator.liquibase.schema;
 
-import java.util.Optional;
-
-import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.MutableOrderedMap;
-import org.eclipse.collections.api.tuple.Pair;
+import cool.klass.model.meta.domain.api.store.Column;
+import cool.klass.model.meta.domain.api.store.ForeignKey;
+import cool.klass.model.meta.domain.api.store.Table;
 
 public final class ForeignKeyGenerator
 {
@@ -32,61 +28,32 @@ public final class ForeignKeyGenerator
 		throw new AssertionError("Suppress default constructor for noninstantiability");
 	}
 
-	public static Optional<String> getForeignKeys(Klass klass, int ordinal)
+	public static String getForeignKeys(Table table, int ordinal)
 	{
-		MutableOrderedMap<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>> foreignKeys = klass
-			.getForeignKeys()
-			.reject((key, value) -> key.getOwningClassifier().isTemporal() || key.getType().isTemporal());
-		if (foreignKeys.isEmpty())
-		{
-			return Optional.empty();
-		}
-
-		// Association ends that match the same foreign key to the same key share one constraint.
-		ImmutableList<String> foreignKeyStrings = klass
-			.getForeignKeysDistinctBy((foreignKey) -> !isSelfToOneOptional(foreignKey), Pair::getTwo)
-			.collect((keyValuePair) -> getForeignKey(keyValuePair.getOne(), keyValuePair.getTwo(), ordinal))
-			.toImmutableList();
-		String result = foreignKeyStrings.makeString("");
-		return Optional.of(result);
+		return table
+			.getConstrainedForeignKeys()
+			.reject(ForeignKeyGenerator::isSelfToOneOptional)
+			.collectWith(ForeignKeyGenerator::getForeignKey, ordinal)
+			.makeString("");
 	}
 
-	private static boolean isSelfToOneOptional(
-		Pair<AssociationEnd, MutableOrderedMap<DataTypeProperty, DataTypeProperty>> pair
-	)
+	private static boolean isSelfToOneOptional(ForeignKey foreignKey)
 	{
-		AssociationEnd associationEnd = pair.getOne();
-		boolean result =
-			associationEnd.isToSelf() &&
-			associationEnd.getMultiplicity().isToOne() &&
-			!associationEnd.getMultiplicity().isRequired();
-		return result;
+		return (
+			foreignKey.getAssociationEnds().notEmpty() &&
+			foreignKey.getAssociationEnds().allSatisfy(ForeignKeyGenerator::isSelfToOneOptional)
+		);
 	}
 
-	private static String getForeignKey(
-		AssociationEnd associationEnd,
-		MutableOrderedMap<DataTypeProperty, DataTypeProperty> dataTypeProperties,
-		int ordinal
-	)
+	private static boolean isSelfToOneOptional(AssociationEnd associationEnd)
 	{
-		String tableName = TableGenerator.TABLE_NAME_CONVERTER.convert(associationEnd.getOwningClassifier().getName());
-		String constraintName =
-			tableName + "_FK_" + TableGenerator.COLUMN_NAME_CONVERTER.convert(associationEnd.getName());
+		return associationEnd.isToSelf() && !associationEnd.getMultiplicity().isRequired();
+	}
 
-		String foreignKeyColumnNames = dataTypeProperties
-			.keysView()
-			.collect(DataTypeProperty::getName)
-			.collect(TableGenerator.COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
-
-		String name = associationEnd.getType().getName();
-		String referencedTableName = TableGenerator.TABLE_NAME_CONVERTER.convert(name);
-
-		String referencedKeyColumnNames = dataTypeProperties
-			.valuesView()
-			.collect(DataTypeProperty::getName)
-			.collect(TableGenerator.COLUMN_NAME_CONVERTER::convert)
-			.makeString(", ");
+	private static String getForeignKey(ForeignKey foreignKey, int ordinal)
+	{
+		String tableName = foreignKey.getJoin().getSource().getName();
+		String constraintName = tableName + "_FK_" + foreignKey.getName();
 
 		// language=XML
 		var format = """
@@ -107,9 +74,9 @@ public final class ForeignKeyGenerator
 			constraintName,
 			constraintName,
 			tableName,
-			foreignKeyColumnNames,
-			referencedTableName,
-			referencedKeyColumnNames
+			foreignKey.getJoin().getSourceColumns().collect(Column::getName).makeString(", "),
+			foreignKey.getJoin().getTarget().getName(),
+			foreignKey.getJoin().getTargetColumns().collect(Column::getName).makeString(", ")
 		);
 	}
 }
