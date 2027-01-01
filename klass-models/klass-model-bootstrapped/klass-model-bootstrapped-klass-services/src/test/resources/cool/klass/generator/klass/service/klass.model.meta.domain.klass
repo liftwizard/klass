@@ -456,11 +456,11 @@ service AssociationResource on Association
 
 service AssociationEndResource on AssociationEnd
 {
-    /associationEnd/{owningClassifierName: String[1..1]}/{name: String[1..1]}
+    /associationEnd/{name: String[1..1]}/{owningClassName: String[1..1]}
         GET
         {
             multiplicity: one;
-            criteria    : this.owningClassifierName == owningClassifierName && this.name == name;
+            criteria    : this.name == name && this.owningClass.name == owningClassName;
             projection  : AssociationEndProjection;
         }
     /associationEnd

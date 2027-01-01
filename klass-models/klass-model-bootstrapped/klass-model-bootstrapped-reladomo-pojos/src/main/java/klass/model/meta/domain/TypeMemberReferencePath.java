@@ -37,6 +37,10 @@ public class TypeMemberReferencePath
 				.collect(MemberReferencePathAssociationEndMappingAbstract::getAssociationEndName)
 				.makeString(".", ".", ".");
 
-		return memberReferencePath.getKlass().getName() + associationEndsString + memberReferencePath.getPropertyName();
+		return (
+			memberReferencePath.getKlass().getName() +
+			associationEndsString +
+			memberReferencePath.getDataTypePropertyName()
+		);
 	}
 }

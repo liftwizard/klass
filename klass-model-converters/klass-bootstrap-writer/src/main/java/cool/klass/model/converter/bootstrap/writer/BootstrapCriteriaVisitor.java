@@ -121,8 +121,8 @@ public class BootstrapCriteriaVisitor
 		bootstrappedOperatorCriteria.setOperator(operatorCriteria.getOperator().getOperatorText());
 		long sourceValueId = bootstrappedSourceValue.getId();
 		long targetValueId = bootstrappedTargetValue.getId();
-		bootstrappedOperatorCriteria.setSourceExpressionId(sourceValueId);
-		bootstrappedOperatorCriteria.setTargetExpressionId(targetValueId);
+		bootstrappedOperatorCriteria.setSourceExpressionValueId(sourceValueId);
+		bootstrappedOperatorCriteria.setTargetExpressionValueId(targetValueId);
 		this.operatorCriteria.add(bootstrappedOperatorCriteria);
 	}
 

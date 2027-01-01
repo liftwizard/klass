@@ -353,13 +353,19 @@ public class KlassBootstrapWriter
 		}
 		projectionElementList.insertAll();
 
-		this.domainModel.getProjections().collect(this::handleNamedProjection, new NamedProjectionList()).insertAll();
-
 		this.domainModel
 			.getProjections()
 			.collect(
 				(each) -> this.handleRootProjection(each, rootProjectionByProjection.get(each)),
 				new RootProjectionList()
+			)
+			.insertAll();
+
+		this.domainModel
+			.getProjections()
+			.collect(
+				(projection) -> this.handleNamedProjection(projection, rootProjectionByProjection.get(projection)),
+				new NamedProjectionList()
 			)
 			.insertAll();
 
@@ -514,8 +520,8 @@ public class KlassBootstrapWriter
 	)
 	{
 		var classifierInterfaceMapping = new ClassifierInterfaceMapping();
-		classifierInterfaceMapping.setClassifierName(classifier.getName());
-		classifierInterfaceMapping.setInterfaceName(superInterface.getName());
+		classifierInterfaceMapping.setSubClassifierName(classifier.getName());
+		classifierInterfaceMapping.setSuperInterfaceName(superInterface.getName());
 		classifierInterfaceMapping.setOrdinal(ordinal);
 		return classifierInterfaceMapping;
 	}
@@ -532,7 +538,7 @@ public class KlassBootstrapWriter
 		var bootstrappedClassifierModifier = new ClassifierModifier();
 		bootstrappedClassifierModifier.setKeyword(modifier.getKeyword());
 		bootstrappedClassifierModifier.setOrdinal(modifier.getOrdinal());
-		bootstrappedClassifierModifier.setClassifierName(classifier.getName());
+		bootstrappedClassifierModifier.setOwningClassifierName(classifier.getName());
 		return bootstrappedClassifierModifier;
 	}
 
@@ -550,7 +556,7 @@ public class KlassBootstrapWriter
 		var bootstrappedDataTypeProperty = new klass.model.meta.domain.DataTypeProperty();
 		bootstrappedDataTypeProperty.setName(dataTypeProperty.getName());
 		bootstrappedDataTypeProperty.setOrdinal(dataTypeProperty.getOrdinal());
-		bootstrappedDataTypeProperty.setClassifierName(classifier.getName());
+		bootstrappedDataTypeProperty.setOwningClassifierName(classifier.getName());
 		bootstrappedDataTypeProperty.setOptional(dataTypeProperty.isOptional());
 		return bootstrappedDataTypeProperty;
 	}
@@ -567,8 +573,10 @@ public class KlassBootstrapWriter
 		var bootstrappedPropertyModifier = new PropertyModifier();
 		bootstrappedPropertyModifier.setKeyword(modifier.getKeyword());
 		bootstrappedPropertyModifier.setOrdinal(modifier.getOrdinal());
-		bootstrappedPropertyModifier.setClassifierName(dataTypeProperty.getOwningClassifier().getName());
-		bootstrappedPropertyModifier.setPropertyName(dataTypeProperty.getName());
+		bootstrappedPropertyModifier.setDataTypePropertyOwningClassifierName(
+			dataTypeProperty.getOwningClassifier().getName()
+		);
+		bootstrappedPropertyModifier.setDataTypePropertyName(dataTypeProperty.getName());
 		return bootstrappedPropertyModifier;
 	}
 
@@ -579,8 +587,8 @@ public class KlassBootstrapWriter
 			Classifier classifier = dataTypeProperty.getOwningClassifier();
 
 			var bootstrappedMinLengthPropertyValidation = new MinLengthPropertyValidation();
-			bootstrappedMinLengthPropertyValidation.setClassifierName(classifier.getName());
-			bootstrappedMinLengthPropertyValidation.setPropertyName(dataTypeProperty.getName());
+			bootstrappedMinLengthPropertyValidation.setDataTypePropertyOwningClassifierName(classifier.getName());
+			bootstrappedMinLengthPropertyValidation.setDataTypePropertyName(dataTypeProperty.getName());
 			bootstrappedMinLengthPropertyValidation.setNumber(validation.getNumber());
 
 			return bootstrappedMinLengthPropertyValidation;
@@ -594,8 +602,8 @@ public class KlassBootstrapWriter
 			Classifier classifier = dataTypeProperty.getOwningClassifier();
 
 			var bootstrappedMaxLengthPropertyValidation = new MaxLengthPropertyValidation();
-			bootstrappedMaxLengthPropertyValidation.setClassifierName(classifier.getName());
-			bootstrappedMaxLengthPropertyValidation.setPropertyName(dataTypeProperty.getName());
+			bootstrappedMaxLengthPropertyValidation.setDataTypePropertyOwningClassifierName(classifier.getName());
+			bootstrappedMaxLengthPropertyValidation.setDataTypePropertyName(dataTypeProperty.getName());
 			bootstrappedMaxLengthPropertyValidation.setNumber(validation.getNumber());
 
 			return bootstrappedMaxLengthPropertyValidation;
@@ -609,8 +617,8 @@ public class KlassBootstrapWriter
 			Classifier classifier = dataTypeProperty.getOwningClassifier();
 
 			var bootstrappedMinPropertyValidation = new MinPropertyValidation();
-			bootstrappedMinPropertyValidation.setClassifierName(classifier.getName());
-			bootstrappedMinPropertyValidation.setPropertyName(dataTypeProperty.getName());
+			bootstrappedMinPropertyValidation.setPrimitivePropertyOwningClassifierName(classifier.getName());
+			bootstrappedMinPropertyValidation.setPrimitivePropertyName(dataTypeProperty.getName());
 			bootstrappedMinPropertyValidation.setNumber(validation.getNumber());
 
 			return bootstrappedMinPropertyValidation;
@@ -624,8 +632,8 @@ public class KlassBootstrapWriter
 			Classifier classifier = dataTypeProperty.getOwningClassifier();
 
 			var bootstrappedMaxPropertyValidation = new MaxPropertyValidation();
-			bootstrappedMaxPropertyValidation.setClassifierName(classifier.getName());
-			bootstrappedMaxPropertyValidation.setPropertyName(dataTypeProperty.getName());
+			bootstrappedMaxPropertyValidation.setPrimitivePropertyOwningClassifierName(classifier.getName());
+			bootstrappedMaxPropertyValidation.setPrimitivePropertyName(dataTypeProperty.getName());
 			bootstrappedMaxPropertyValidation.setNumber(validation.getNumber());
 
 			return bootstrappedMaxPropertyValidation;
@@ -637,7 +645,7 @@ public class KlassBootstrapWriter
 		Classifier classifier = primitiveProperty.getOwningClassifier();
 
 		var bootstrappedPrimitiveProperty = new klass.model.meta.domain.PrimitiveProperty();
-		bootstrappedPrimitiveProperty.setClassifierName(classifier.getName());
+		bootstrappedPrimitiveProperty.setOwningClassifierName(classifier.getName());
 		bootstrappedPrimitiveProperty.setName(primitiveProperty.getName());
 		bootstrappedPrimitiveProperty.setPrimitiveType(primitiveProperty.getType().getPrettyName());
 
@@ -651,7 +659,7 @@ public class KlassBootstrapWriter
 		Classifier classifier = enumerationProperty.getOwningClassifier();
 
 		var bootstrappedEnumerationProperty = new klass.model.meta.domain.EnumerationProperty();
-		bootstrappedEnumerationProperty.setClassifierName(classifier.getName());
+		bootstrappedEnumerationProperty.setOwningClassifierName(classifier.getName());
 		bootstrappedEnumerationProperty.setName(enumerationProperty.getName());
 		bootstrappedEnumerationProperty.setEnumerationName(enumerationProperty.getType().getName());
 
@@ -717,7 +725,7 @@ public class KlassBootstrapWriter
 		var bootstrappedAssociationEnd = new klass.model.meta.domain.AssociationEnd();
 		bootstrappedAssociationEnd.setName(associationEnd.getName());
 		bootstrappedAssociationEnd.setOwningClassifierName(associationEnd.getOwningClassifier().getName());
-		bootstrappedAssociationEnd.setAssociationName(associationEnd.getOwningAssociation().getName());
+		bootstrappedAssociationEnd.setOwningAssociationName(associationEnd.getOwningAssociation().getName());
 		bootstrappedAssociationEnd.setDirection(direction);
 		return bootstrappedAssociationEnd;
 	}
@@ -728,7 +736,9 @@ public class KlassBootstrapWriter
 	)
 	{
 		var bootstrappedAssociationEndModifier = new AssociationEndModifier();
-		bootstrappedAssociationEndModifier.setOwningClassName(associationEnd.getOwningClassifier().getName());
+		bootstrappedAssociationEndModifier.setAssociationEndOwningClassifierName(
+			associationEnd.getOwningClassifier().getName()
+		);
 		bootstrappedAssociationEndModifier.setAssociationEndName(associationEnd.getName());
 		bootstrappedAssociationEndModifier.setKeyword(modifier.getKeyword());
 		bootstrappedAssociationEndModifier.setOrdinal(modifier.getOrdinal());
@@ -751,7 +761,7 @@ public class KlassBootstrapWriter
 		var expressionValue = expressionValuesByExpressionValue.get(thisMemberReferencePath);
 
 		var associationEndOrderBy = new AssociationEndOrderBy();
-		associationEndOrderBy.setAssociationEndClassName(associationEnd.getOwningClassifier().getName());
+		associationEndOrderBy.setAssociationEndOwningClassifierName(associationEnd.getOwningClassifier().getName());
 		associationEndOrderBy.setAssociationEndName(associationEnd.getName());
 		associationEndOrderBy.setThisMemberReferencePathId(expressionValue.getId());
 		associationEndOrderBy.setOrdinal(ordinal);
@@ -773,7 +783,7 @@ public class KlassBootstrapWriter
 		ThisMemberReferencePath thisMemberReferencePath = associationEnd.getDisplay().get();
 
 		var associationEndDisplay = new AssociationEndDisplay();
-		associationEndDisplay.setAssociationEndClassName(associationEnd.getOwningClassifier().getName());
+		associationEndDisplay.setAssociationEndOwningClassifierName(associationEnd.getOwningClassifier().getName());
 		associationEndDisplay.setAssociationEndName(associationEnd.getName());
 		associationEndDisplay.setThisMemberReferencePathId(
 			expressionValuesByExpressionValue.get(thisMemberReferencePath).getId()
@@ -811,7 +821,6 @@ public class KlassBootstrapWriter
 		var bootstrappedRootProjection = new RootProjection();
 		bootstrappedRootProjection.setId(projectionElement.getId());
 		bootstrappedRootProjection.setClassifierName(projection.getClassifier().getName());
-		bootstrappedRootProjection.setNamedProjectionName(projection.getName());
 		return bootstrappedRootProjection;
 	}
 
@@ -898,10 +907,10 @@ public class KlassBootstrapWriter
 					var bootstrappedProjectionDataTypeProperty =
 						new klass.model.meta.domain.ProjectionDataTypeProperty();
 					bootstrappedProjectionDataTypeProperty.setId(bootstrappedProjectionElement.getId());
-					bootstrappedProjectionDataTypeProperty.setPropertyClassifierName(
+					bootstrappedProjectionDataTypeProperty.setDataTypePropertyOwningClassifierName(
 						projectionDataTypeProperty.getProperty().getOwningClassifier().getName()
 					);
-					bootstrappedProjectionDataTypeProperty.setPropertyName(
+					bootstrappedProjectionDataTypeProperty.setDataTypePropertyName(
 						projectionDataTypeProperty.getProperty().getName()
 					);
 					bootstrappedProjectionDataTypeProperty.setHeaderText(projectionDataTypeProperty.getHeaderText());
@@ -941,7 +950,7 @@ public class KlassBootstrapWriter
 	{
 		var bootstrappedProjectionWithReferenceProperty = new klass.model.meta.domain.ProjectionWithReferenceProperty();
 		bootstrappedProjectionWithReferenceProperty.setId(bootstrappedProjectionElement.getId());
-		bootstrappedProjectionWithReferenceProperty.setReferencePropertyClassifierName(
+		bootstrappedProjectionWithReferenceProperty.setReferencePropertyOwningClassifierName(
 			projectionWithReferenceProperty.getProperty().getOwningClassifier().getName()
 		);
 		bootstrappedProjectionWithReferenceProperty.setReferencePropertyName(
@@ -950,10 +959,14 @@ public class KlassBootstrapWriter
 		bootstrappedProjectionWithReferenceProperty.insert();
 	}
 
-	private NamedProjection handleNamedProjection(@Nonnull Projection projection)
+	private NamedProjection handleNamedProjection(
+		@Nonnull Projection projection,
+		@Nonnull klass.model.meta.domain.ProjectionElement projectionElement
+	)
 	{
 		var bootstrappedProjection = new NamedProjection();
 		bootstrappedProjection.setName(projection.getName());
+		bootstrappedProjection.setRootProjectionId(projectionElement.getId());
 		return bootstrappedProjection;
 	}
 
@@ -961,7 +974,7 @@ public class KlassBootstrapWriter
 	{
 		var bootstrappedServiceGroup = new klass.model.meta.domain.ServiceGroup();
 		bootstrappedServiceGroup.setName(serviceGroup.getName());
-		bootstrappedServiceGroup.setClassName(serviceGroup.getKlass().getName());
+		bootstrappedServiceGroup.setOwningClassName(serviceGroup.getKlass().getName());
 		return bootstrappedServiceGroup;
 	}
 
@@ -999,8 +1012,8 @@ public class KlassBootstrapWriter
 
 		var bootstrappedUrlParameter = new UrlParameter();
 		bootstrappedUrlParameter.setParameter(bootstrappedParameter);
-		bootstrappedUrlParameter.setServiceGroupName(url.getServiceGroup().getName());
-		bootstrappedUrlParameter.setUrlString(url.getUrlString());
+		bootstrappedUrlParameter.setUrlServiceGroupName(url.getServiceGroup().getName());
+		bootstrappedUrlParameter.setUrlUrl(url.getUrlString());
 		bootstrappedUrlParameter.setType(urlParameterType);
 		bootstrappedUrlParameter.setOrdinal(url.getParameters().indexOf(parameter));
 
@@ -1046,8 +1059,8 @@ public class KlassBootstrapWriter
 		ServiceGroup serviceGroup = url.getServiceGroup();
 
 		var bootstrappedService = new klass.model.meta.domain.Service();
-		bootstrappedService.setServiceGroupName(serviceGroup.getName());
-		bootstrappedService.setUrlString(url.getUrlString());
+		bootstrappedService.setUrlServiceGroupName(serviceGroup.getName());
+		bootstrappedService.setUrlUrl(url.getUrlString());
 		bootstrappedService.setVerb(service.getVerb().name());
 		bootstrappedService.setOrdinal(url.getServices().indexOf(service));
 		bootstrappedService.setServiceMultiplicity(service.getServiceMultiplicity().getPrettyName());
@@ -1093,8 +1106,8 @@ public class KlassBootstrapWriter
 		Url url = service.getUrl();
 
 		var serviceOrderBy = new ServiceOrderBy();
-		serviceOrderBy.setServiceGroupName(url.getServiceGroup().getName());
-		serviceOrderBy.setServiceUrlString(url.getUrlString());
+		serviceOrderBy.setServiceUrlServiceGroupName(url.getServiceGroup().getName());
+		serviceOrderBy.setServiceUrlUrl(url.getUrlString());
 		serviceOrderBy.setServiceVerb(service.getVerb().name());
 		serviceOrderBy.setThisMemberReferencePathId(expressionValue.getId());
 		serviceOrderBy.setOrderByDirection(

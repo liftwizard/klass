@@ -181,16 +181,18 @@ public class BootstrapExpressionValueVisitor
 		var bootstrappedMemberReferencePath = new MemberReferencePath();
 		this.bootstrappedMemberReferencePaths.add(bootstrappedMemberReferencePath);
 		bootstrappedMemberReferencePath.setId(bootstrappedExpressionValue.getId());
-		bootstrappedMemberReferencePath.setClassName(klass.getName());
-		bootstrappedMemberReferencePath.setPropertyClassName(property.getOwningClassifier().getName());
-		bootstrappedMemberReferencePath.setPropertyName(property.getName());
+		bootstrappedMemberReferencePath.setKlassName(klass.getName());
+		bootstrappedMemberReferencePath.setDataTypePropertyOwningClassifierName(
+			property.getOwningClassifier().getName()
+		);
+		bootstrappedMemberReferencePath.setDataTypePropertyName(property.getName());
 
 		memberReferencePath.getAssociationEnds().forEachWithIndex((associationEnd, index) ->
 		{
 			var bootstrappedMapping = new MemberReferencePathAssociationEndMapping();
 			this.bootstrappedMemberReferencePathAssociationEndMappings.add(bootstrappedMapping);
 			bootstrappedMapping.setMemberReferencePathId(bootstrappedExpressionValue.getId());
-			bootstrappedMapping.setAssociationOwningClassName(associationEnd.getOwningClassifier().getName());
+			bootstrappedMapping.setAssociationEndOwningClassifierName(associationEnd.getOwningClassifier().getName());
 			bootstrappedMapping.setAssociationEndName(associationEnd.getName());
 			bootstrappedMapping.setOrdinal(index);
 		});
@@ -263,7 +265,9 @@ public class BootstrapExpressionValueVisitor
 		this.bootstrappedEnumerationLiteralValues.add(bootstrappedEnumerationLiteralValue);
 		bootstrappedEnumerationLiteralValue.setId(bootstrappedExpressionValue.getId());
 		EnumerationLiteral enumerationLiteral = enumerationLiteralValue.getEnumerationLiteral();
-		bootstrappedEnumerationLiteralValue.setEnumerationName(enumerationLiteral.getType().getName());
+		bootstrappedEnumerationLiteralValue.setEnumerationLiteralEnumerationName(
+			enumerationLiteral.getType().getName()
+		);
 		bootstrappedEnumerationLiteralValue.setEnumerationLiteralName(enumerationLiteral.getName());
 	}
 

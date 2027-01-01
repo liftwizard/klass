@@ -29,44 +29,7 @@
 					"orderBys": []
 				}
 			],
-			"criteria":
-			{
-				"__typename": "OperatorCriteria",
-				"_klassTypeName": "klass.model.meta.domain.OperatorCriteria",
-				"operator": "EQUALS",
-				"sourceExpressionValue":
-				{
-					"__typename": "ThisMemberReferencePath",
-					"_klassTypeName": "klass.model.meta.domain.ThisMemberReferencePath",
-					"klass":
-					{
-						"name": "Klass"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
-						"name": "superClassName"
-					}
-				},
-				"targetExpressionValue":
-				{
-					"__typename": "TypeMemberReferencePath",
-					"_klassTypeName": "klass.model.meta.domain.TypeMemberReferencePath",
-					"klass":
-					{
-						"name": "Klass"
-					},
-					"associationEnds": [],
-					"dataTypeProperty":
-					{
-						"__typename": "PrimitiveProperty",
-						"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
-						"name": "name"
-					}
-				}
-			}
+			"criteria": null
 		}
 	}
 }

@@ -2,10 +2,13 @@ query
 {
 	serviceByFinder(
 		operation: {projection: {name: {eq: "KlassProjection"}}}
-		orderBy: [{attribute: {urlString: {}}, direction: DESCENDING}]
+		orderBy: [{attribute: {url: {url: {}}}, direction: DESCENDING}]
 	)
 	{
-		urlString
+		url
+		{
+			url
+		}
 		verb
 	}
 }

@@ -517,9 +517,6 @@ projection AssociationEndModifierProjection on AssociationEndModifier
     keyword: "AssociationEndModifier keyword",
     associationEnd: {
         name: "NamedElement name",
-        owningClassifier: {
-            name: "NamedElement name",
-        },
         owningClass: {
             name: "NamedElement name",
         },
@@ -531,9 +528,6 @@ projection MemberReferencePathAssociationEndMappingProjection on MemberReference
     id: "MemberReferencePathAssociationEndMapping id",
     associationEnd: {
         name: "NamedElement name",
-        owningClassifier: {
-            name: "NamedElement name",
-        },
         owningClass: {
             name: "NamedElement name",
         },
@@ -591,9 +585,6 @@ projection AssociationEndOrderByProjection on AssociationEndOrderBy
     ordinal: "AssociationEndOrderBy ordinal",
     associationEnd: {
         name: "NamedElement name",
-        owningClassifier: {
-            name: "NamedElement name",
-        },
         owningClass: {
             name: "NamedElement name",
         },
@@ -607,9 +598,6 @@ projection AssociationEndDisplayProjection on AssociationEndDisplay
 {
     associationEnd: {
         name: "NamedElement name",
-        owningClassifier: {
-            name: "NamedElement name",
-        },
         owningClass: {
             name: "NamedElement name",
         },
@@ -658,9 +646,6 @@ projection ProjectionElementProjection on ProjectionElement
         ReferenceProperty.owningClassifier: {
             NamedElement.name: "NamedElement name",
         },
-        AssociationEnd.owningClass: {
-            NamedElement.name: "NamedElement name",
-        },
     },
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
@@ -707,9 +692,6 @@ projection ProjectionChildProjection on ProjectionChild
         ReferenceProperty.owningClassifier: {
             NamedElement.name: "NamedElement name",
         },
-        AssociationEnd.owningClass: {
-            NamedElement.name: "NamedElement name",
-        },
     },
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
@@ -737,9 +719,6 @@ projection ProjectionWithReferencePropertyProjection on ProjectionWithReferenceP
         owningClassifier: {
             name: "NamedElement name",
         },
-        owningClass: {
-            name: "NamedElement name",
-        },
     },
     ProjectionProjectionReference.projection: {
         NamedElement.name: "NamedElement name",
@@ -760,9 +739,6 @@ projection ProjectionReferencePropertyProjection on ProjectionReferenceProperty
         owningClassifier: {
             name: "NamedElement name",
         },
-        owningClass: {
-            name: "NamedElement name",
-        },
     },
 }
 
@@ -778,9 +754,6 @@ projection ProjectionProjectionReferenceProjection on ProjectionProjectionRefere
     referenceProperty: {
         name: "NamedElement name",
         owningClassifier: {
-            name: "NamedElement name",
-        },
-        owningClass: {
             name: "NamedElement name",
         },
     },
