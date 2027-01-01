@@ -19,6 +19,7 @@ package cool.klass.model.converter.compiler.phase;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
@@ -35,7 +36,9 @@ import cool.klass.model.converter.compiler.state.projection.AntlrProjectionRefer
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
@@ -51,6 +54,9 @@ public class ProjectionPhase
 	extends AbstractCompilerPhase
 {
 	private final MutableStack<AntlrProjectionParent> elementStack = Stacks.mutable.empty();
+
+	@Nullable
+	private AntlrProjectionDataTypeProperty projectionDataTypeProperty;
 
 	public ProjectionPhase(@Nonnull CompilerState compilerState)
 	{
@@ -83,7 +89,6 @@ public class ProjectionPhase
 		Objects.requireNonNull(projectionParent);
 
 		IdentifierContext nameContext = ctx.dataTypePropertyReference().identifier();
-		String name = nameContext.getText();
 		HeaderContext header = ctx.header();
 		String headerQuotedText = header.StringLiteral().getText();
 		// TODO: ❓ Unescaping header text?
@@ -95,20 +100,39 @@ public class ProjectionPhase
 				projectionParent.getClassifier() :
 				this.compilerState.getDomainModel().getClassifierByName(classifierReferenceContext.getText());
 
-		AntlrDataTypeProperty<?> dataTypePropertyState = classifier.getDataTypePropertyByName(name);
-
-		var projectionPrimitiveMemberState = new AntlrProjectionDataTypeProperty(
+		this.projectionDataTypeProperty = new AntlrProjectionDataTypeProperty(
 			ctx,
 			projectionParent.getNumChildren() + 1,
 			nameContext,
 			headerText,
 			projectionParent,
-			classifier,
-			dataTypePropertyState
+			classifier
 		);
-		projectionPrimitiveMemberState.enterHeader(new AntlrProjectionHeader(header, projectionPrimitiveMemberState));
+		this.projectionDataTypeProperty.enterHeader(new AntlrProjectionHeader(header, this.projectionDataTypeProperty));
 
-		projectionParent.enterAntlrProjectionMember(projectionPrimitiveMemberState);
+		projectionParent.enterAntlrProjectionMember(this.projectionDataTypeProperty);
+	}
+
+	@Override
+	public void exitProjectionPrimitiveMember(@Nonnull ProjectionPrimitiveMemberContext ctx)
+	{
+		this.projectionDataTypeProperty = null;
+		super.exitProjectionPrimitiveMember(ctx);
+	}
+
+	@Override
+	public void enterDataTypePropertyReference(@Nonnull DataTypePropertyReferenceContext ctx)
+	{
+		super.enterDataTypePropertyReference(ctx);
+		if (this.projectionDataTypeProperty != null)
+		{
+			AntlrDataTypeProperty<?> dataTypeProperty = this.projectionDataTypeProperty
+				.getDeclaringClassifier()
+				.getDataTypePropertyByName(ctx.identifier().getText());
+			this.projectionDataTypeProperty.enterDataTypePropertyReference(
+				new AntlrDataTypePropertyReference(ctx, this.projectionDataTypeProperty, dataTypeProperty)
+			);
+		}
 	}
 
 	@Override
