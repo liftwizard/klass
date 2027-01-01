@@ -5,8 +5,6 @@ class QuestionVersion systemTemporal audited
     system: TemporalRange? system;
     systemFrom: TemporalInstant? system from;
     systemTo: TemporalInstant? system to;
-    createdById: String createdBy userId final private;
     createdOn: Instant createdOn final;
-    lastUpdatedById: String lastUpdatedBy userId private;
     number: Integer version;
 }

@@ -60,11 +60,11 @@ service AnswerResource on Answer
 
 service QuestionVoteResource on QuestionVote
 {
-    /questionVote/{questionId: Long[1..1]}/{createdById: String[1..1]}
+    /questionVote/{questionId: Long[1..1]}/{createdByUserId: String[1..1]}
         GET
         {
             multiplicity: one;
-            criteria    : this.questionId == questionId && this.createdById == createdById;
+            criteria    : this.question.id == questionId && this.createdBy.userId == createdByUserId;
             projection  : QuestionVoteProjection;
         }
     /questionVote
