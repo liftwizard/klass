@@ -42,10 +42,16 @@ public class AntlrAssociationEndSignature
 	public static final AntlrAssociationEndSignature AMBIGUOUS = new AntlrAssociationEndSignature(
 		new AssociationEndSignatureContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrClassifier.AMBIGUOUS
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Nonnull
 		@Override
 		public AntlrClassifier getType()
@@ -64,11 +70,10 @@ public class AntlrAssociationEndSignature
 	public AntlrAssociationEndSignature(
 		@Nonnull AssociationEndSignatureContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.owningClassifier = Objects.requireNonNull(owningClassifier);
 	}
 
@@ -170,6 +175,13 @@ public class AntlrAssociationEndSignature
 	public AntlrClassifierReference getTypeReference()
 	{
 		return this.classifierReference;
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

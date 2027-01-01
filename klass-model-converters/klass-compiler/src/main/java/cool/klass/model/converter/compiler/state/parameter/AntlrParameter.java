@@ -40,17 +40,23 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
 
 // TODO: Specific subclasses for the specific antlr context types
-public class AntlrParameter
+public abstract class AntlrParameter
 	extends AntlrIdentifierElement
 	implements AntlrMultiplicityOwner
 {
 	public static final AntlrParameter AMBIGUOUS = new AntlrParameter(
 		new ParserRuleContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -61,10 +67,16 @@ public class AntlrParameter
 	public static final AntlrParameter NOT_FOUND = new AntlrParameter(
 		new ParserRuleContext(NOT_FOUND_PARENT, -1),
 		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -86,14 +98,13 @@ public class AntlrParameter
 	@Nullable
 	private ParameterBuilder elementBuilder;
 
-	public AntlrParameter(
+	protected AntlrParameter(
 		@Nonnull ParserRuleContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrParameterOwner parameterOwner
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.parameterOwner = Objects.requireNonNull(parameterOwner);
 	}
 

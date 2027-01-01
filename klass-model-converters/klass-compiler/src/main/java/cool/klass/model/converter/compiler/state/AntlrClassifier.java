@@ -74,10 +74,16 @@ public abstract class AntlrClassifier
 	public static final AntlrClassifier AMBIGUOUS = new AntlrClassifier(
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
-		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public AntlrReferenceProperty<?> getReferencePropertyByName(@Nonnull String name)
 		{
@@ -102,10 +108,16 @@ public abstract class AntlrClassifier
 	public static final AntlrClassifier NOT_FOUND = new AntlrClassifier(
 		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
-		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public AntlrReferenceProperty<?> getReferencePropertyByName(@Nonnull String name)
 		{
@@ -168,11 +180,10 @@ public abstract class AntlrClassifier
 	protected AntlrClassifier(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
+		int ordinal
 	)
 	{
-		super(elementContext, compilationUnitState, ordinal, nameContext);
+		super(elementContext, compilationUnitState, ordinal);
 	}
 
 	public abstract AntlrReferenceProperty<?> getReferencePropertyByName(@Nonnull String name);

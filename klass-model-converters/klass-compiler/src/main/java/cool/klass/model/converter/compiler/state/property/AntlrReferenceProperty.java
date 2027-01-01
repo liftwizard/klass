@@ -48,10 +48,16 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrReferenceProperty AMBIGUOUS = new AntlrReferenceProperty(
 		new ParserRuleContext(AMBIGUOUS_PARENT, -1),
-		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Nonnull
 		@Override
 		public AntlrClassifier getType()
@@ -120,10 +126,16 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrReferenceProperty NOT_FOUND = new AntlrReferenceProperty(
 		new ParserRuleContext(NOT_FOUND_PARENT, -1),
-		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Nonnull
 		@Override
 		public AntlrClassifier getType()
@@ -198,13 +210,9 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 
 	protected AntlrMultiplicity multiplicity;
 
-	protected AntlrReferenceProperty(
-		@Nonnull ParserRuleContext elementContext,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
-	)
+	protected AntlrReferenceProperty(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 	}
 
 	@Override

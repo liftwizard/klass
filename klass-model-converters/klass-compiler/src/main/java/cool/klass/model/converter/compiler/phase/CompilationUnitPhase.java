@@ -55,7 +55,7 @@ public class CompilationUnitPhase
 	{
 		super.enterPackageDeclaration(ctx);
 
-		var pkg = new AntlrPackage(ctx, -1, ctx.packageName(), this.compilationUnitState);
+		var pkg = new AntlrPackage(ctx, -1, this.compilationUnitState);
 
 		this.compilationUnitState.enterPackageDeclaration(pkg);
 	}

@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.AntlrClassReferenceOwner;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public abstract class AntlrClassReferenceProperty
@@ -32,13 +31,9 @@ public abstract class AntlrClassReferenceProperty
 {
 	protected AntlrClassReference classReference;
 
-	protected AntlrClassReferenceProperty(
-		@Nonnull ParserRuleContext elementContext,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
-	)
+	protected AntlrClassReferenceProperty(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 	}
 
 	@Override

@@ -52,13 +52,12 @@ public class AntlrProjectionParameterizedProperty
 	public AntlrProjectionParameterizedProperty(
 		@Nonnull ProjectionParameterizedPropertyContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
 		@Nonnull AntlrClassifier classifierState,
 		@Nonnull AntlrParameterizedProperty parameterizedProperty
 	)
 	{
-		super(elementContext, ordinal, nameContext, AntlrClassifier.AMBIGUOUS);
+		super(elementContext, ordinal, AntlrClassifier.AMBIGUOUS);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
 		this.parameterizedProperty = Objects.requireNonNull(parameterizedProperty);
@@ -95,6 +94,13 @@ public class AntlrProjectionParameterizedProperty
 				this.getElementContext().PUNCTUATION_COMMA().getSymbol()
 			)
 		);
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().parameterizedPropertyReference().identifier();
 	}
 
 	@Nonnull

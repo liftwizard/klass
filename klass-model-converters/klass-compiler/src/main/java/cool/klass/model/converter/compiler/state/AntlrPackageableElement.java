@@ -24,7 +24,6 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.meta.domain.AbstractPackageableElement.PackageableElementBuilder;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 
 public abstract class AntlrPackageableElement
@@ -36,11 +35,10 @@ public abstract class AntlrPackageableElement
 	protected AntlrPackageableElement(
 		@Nonnull ParserRuleContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
+		int ordinal
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 	}
 
