@@ -16,8 +16,6 @@
 
 package cool.klass.generator.klass.macro;
 
-import java.util.Optional;
-
 import cool.klass.model.converter.compiler.syntax.highlighter.ansi.scheme.ColorSchemeProvider;
 import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -56,7 +54,7 @@ public class KlassMacroGeneratorTest
 		DomainModelWithSourceCode domainModel = domainModelCompilerLoader.load();
 		ImmutableList<SourceCode> sourceCodesFromMacros = domainModel
 			.getSourceCodes()
-			.select((each) -> each.getMacroSourceCode().isPresent());
+			.select((each) -> each.getMacroSourceCodes().notEmpty());
 		ImmutableListMultimap<String, SourceCode> sourceCodesByFullPath = sourceCodesFromMacros.groupBy(
 			SourceCode::getFullPathSourceName
 		);
@@ -70,8 +68,7 @@ public class KlassMacroGeneratorTest
 
 		for (SourceCode sourceCode : domainModel.getSourceCodes())
 		{
-			Optional<SourceCode> macroSourceCode = sourceCode.getMacroSourceCode();
-			if (macroSourceCode.isPresent())
+			if (sourceCode.getMacroSourceCodes().notEmpty())
 			{
 				String fullPathSourceName = sourceCode.getFullPathSourceName();
 				String sourceCodeText = sourceCode.getSourceCodeText();

@@ -225,7 +225,7 @@ public class KlassSourceCodeHtmlGenerator
 		this.domainModelWithSourceCode
 			.getSourceCodes()
 			// TODO: Graft in macros
-			.select((sourceCode) -> sourceCode.getMacroSourceCode().isEmpty())
+			.select((sourceCode) -> sourceCode.getMacroSourceCodes().isEmpty())
 			.forEachWith(this::writeHtmlFile, outputPath);
 	}
 

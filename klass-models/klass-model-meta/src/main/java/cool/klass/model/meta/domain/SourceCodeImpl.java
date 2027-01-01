@@ -18,8 +18,6 @@ package cool.klass.model.meta.domain;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
-import java.util.function.Function;
 
 import javax.annotation.Nonnull;
 
@@ -30,6 +28,7 @@ import cool.klass.model.meta.domain.api.source.SourceCode;
 import org.antlr.v4.runtime.BufferedTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public final class SourceCodeImpl
 	implements SourceCode
@@ -47,23 +46,23 @@ public final class SourceCodeImpl
 	private final ParserRuleContext parserContext;
 
 	@Nonnull
-	private final Optional<SourceCodeImpl> macroSourceCode;
+	private final ImmutableList<SourceCode> macroSourceCodes;
 
-	private Optional<Element> macroElement;
+	private ImmutableList<Element> macroElements;
 
 	public SourceCodeImpl(
 		@Nonnull String sourceName,
 		@Nonnull String sourceCodeText,
 		@Nonnull BufferedTokenStream tokenStream,
 		@Nonnull ParserRuleContext parserContext,
-		@Nonnull Optional<SourceCodeImpl> macroSourceCode
+		@Nonnull ImmutableList<SourceCode> macroSourceCodes
 	)
 	{
 		this.sourceName = Objects.requireNonNull(sourceName);
 		this.sourceCodeText = Objects.requireNonNull(sourceCodeText);
 		this.tokenStream = Objects.requireNonNull(tokenStream);
 		this.parserContext = Objects.requireNonNull(parserContext);
-		this.macroSourceCode = Objects.requireNonNull(macroSourceCode);
+		this.macroSourceCodes = Objects.requireNonNull(macroSourceCodes);
 	}
 
 	@Override
@@ -77,22 +76,28 @@ public final class SourceCodeImpl
 	@Override
 	public String getFullPathSourceName()
 	{
-		if (this.macroElement.isEmpty())
+		if (this.macroElements.isEmpty())
 		{
 			List<String> split = Splitter.on('/').splitToList(this.sourceName);
 			return split.getLast();
 		}
 
-		String fullPathSourceName = this.macroSourceCode.map(SourceCode::getFullPathSourceName).orElseThrow();
+		String macroElementPositions = this.macroElements
+			.distinct()
+			.collect(SourceCodeImpl::getFullPathPosition)
+			.makeString(", ");
+		return "%s --> %s".formatted(macroElementPositions, this.sourceName);
+	}
 
-		var abstractElement = (AbstractElement) this.macroElement.orElseThrow();
+	@Nonnull
+	private static String getFullPathPosition(@Nonnull Element macroElement)
+	{
+		var abstractElement = (AbstractElement) macroElement;
 		Token startToken = abstractElement.getElementContext().getStart();
-
-		return "%s:%d:%d --> %s".formatted(
-			fullPathSourceName,
+		return "%s:%d:%d".formatted(
+			abstractElement.getSourceCodeObject().getFullPathSourceName(),
 			startToken.getLine(),
-			startToken.getCharPositionInLine(),
-			this.sourceName
+			startToken.getCharPositionInLine()
 		);
 	}
 
@@ -119,9 +124,9 @@ public final class SourceCodeImpl
 
 	@Nonnull
 	@Override
-	public Optional<SourceCode> getMacroSourceCode()
+	public ImmutableList<SourceCode> getMacroSourceCodes()
 	{
-		return this.macroSourceCode.map(Function.identity());
+		return this.macroSourceCodes;
 	}
 
 	@Override
@@ -130,13 +135,13 @@ public final class SourceCodeImpl
 		return this.sourceName;
 	}
 
-	public void setMacroElement(Optional<Element> macroElement)
+	public void setMacroElements(ImmutableList<Element> macroElements)
 	{
-		if (this.macroElement != null)
+		if (this.macroElements != null)
 		{
 			throw new IllegalStateException();
 		}
-		this.macroElement = macroElement;
+		this.macroElements = macroElements;
 	}
 
 	public static final class SourceCodeBuilderImpl
@@ -155,24 +160,24 @@ public final class SourceCodeImpl
 		private final ParserRuleContext parserContext;
 
 		@Nonnull
-		private final Optional<SourceCodeBuilderImpl> macroSourceCodeBuilder;
+		private final ImmutableList<SourceCodeBuilderImpl> macroSourceCodeBuilders;
 
 		private SourceCodeImpl sourceCode;
-		private Optional<ElementBuilder<?>> macroElement;
+		private ImmutableList<ElementBuilder<?>> macroElements;
 
 		public SourceCodeBuilderImpl(
 			@Nonnull String sourceName,
 			@Nonnull String sourceCodeText,
 			@Nonnull BufferedTokenStream tokenStream,
 			@Nonnull ParserRuleContext parserContext,
-			@Nonnull Optional<SourceCodeBuilderImpl> macroSourceCodeBuilder
+			@Nonnull ImmutableList<SourceCodeBuilderImpl> macroSourceCodeBuilders
 		)
 		{
 			this.sourceName = Objects.requireNonNull(sourceName);
 			this.sourceCodeText = Objects.requireNonNull(sourceCodeText);
 			this.tokenStream = Objects.requireNonNull(tokenStream);
 			this.parserContext = Objects.requireNonNull(parserContext);
-			this.macroSourceCodeBuilder = Objects.requireNonNull(macroSourceCodeBuilder);
+			this.macroSourceCodeBuilders = Objects.requireNonNull(macroSourceCodeBuilders);
 		}
 
 		@Override
@@ -185,30 +190,24 @@ public final class SourceCodeImpl
 					this.sourceCodeText,
 					this.tokenStream,
 					this.parserContext,
-					this.macroSourceCodeBuilder.map(SourceCodeBuilderImpl::build)
+					this.macroSourceCodeBuilders.collect(SourceCodeBuilderImpl::build)
 				);
 			}
 			return this.sourceCode;
 		}
 
-		public Optional<ElementBuilder<?>> getMacroElement()
+		public void setMacroElements(ImmutableList<ElementBuilder<?>> macroElements)
 		{
-			return Objects.requireNonNull(this.macroElement);
-		}
-
-		public void setMacroElement(Optional<ElementBuilder<?>> macroElement)
-		{
-			if (this.macroElement != null)
+			if (this.macroElements != null)
 			{
 				throw new IllegalStateException();
 			}
-			this.macroElement = macroElement;
+			this.macroElements = macroElements;
 		}
 
 		public void build2()
 		{
-			Optional<Element> element = this.macroElement.map(ElementBuilder::getElement);
-			this.sourceCode.setMacroElement(element);
+			this.sourceCode.setMacroElements(this.macroElements.collect(ElementBuilder::getElement));
 		}
 	}
 }

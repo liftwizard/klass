@@ -110,7 +110,7 @@ public record ParseResult(ImmutableList<CompilationUnit> compilationUnits, Immut
 		CompilationUnit compilationUnit = CompilationUnit.parse(
 			ordinal,
 			Lists.immutable.fromStream(macroElement.stream()),
-			macroElement,
+			Optional.empty(),
 			sourceName,
 			sourceCodeText,
 			KlassParser::compilationUnit,

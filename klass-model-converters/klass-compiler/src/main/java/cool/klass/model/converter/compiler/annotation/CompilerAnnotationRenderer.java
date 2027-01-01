@@ -61,17 +61,20 @@ public final class CompilerAnnotationRenderer
 		Snippet snippet = annotation.getSnippet();
 		Consumer<Ansi> caretColor = this.getCaretColor(annotation.getSeverity());
 		String contextString = this.getContextString(snippet, caretColor);
-		// Code grafted by an in-place macro is shown spliced into the surrounding lines, so it is located at the macro element that inferred it.
-		Snippet locationSnippet =
+		// Code grafted by an in-place macro is shown spliced into the surrounding lines, so it is located at the macro elements that inferred it.
+		ImmutableList<Snippet> locationSnippets =
 			snippet.snippetSource().annotatedCompilationUnit() == snippet.snippetSource().rootCompilationUnit() ?
-				snippet :
-				snippet.getMacroCause().orElseThrow();
-		String causeString = this.getCauseString(locationSnippet);
+				Lists.immutable.with(snippet) :
+				snippet.getMacroCauses();
+		String causeString = locationSnippets.collect(this::getCauseString).makeString("");
 		String otherSnippetsString = annotation
 			.getOtherSnippets()
 			.collect((otherSnippet) -> this.renderOtherSnippet(otherSnippet, caretColor))
 			.makeString("");
-		String locationMessage = this.getLocationMessage(CompilerAnnotationRenderer.getRootCause(locationSnippet));
+		String locationMessage = locationSnippets
+			.flatCollect(CompilerAnnotationRenderer::getRootCauses)
+			.collect(this::getLocationMessage)
+			.makeString("\n");
 		String severityName = annotation.isError() ? "Error" : "Warning";
 
 		// Avoid Ansi.render(): Maven 3.10's org.fusesource.jansi compatibility shim ignores Ansi.isEnabled() there
@@ -99,7 +102,7 @@ public final class CompilerAnnotationRenderer
 			format,
 			annotationCodeString,
 			headlineString,
-			CompilerAnnotationRenderer.getShortLocationString(locationSnippet),
+			locationSnippets.collect(CompilerAnnotationRenderer::getShortLocationString).makeString(", "),
 			contextString,
 			causeString,
 			otherSnippetsString,
@@ -149,12 +152,15 @@ public final class CompilerAnnotationRenderer
 	@Nonnull
 	private String getCauseString(@Nonnull Snippet snippet)
 	{
-		return snippet.getMacroCause().map(this::renderCause).orElse("");
+		return snippet.getMacroCauses().collect(this::renderCause).makeString("");
 	}
 
-	private static Snippet getRootCause(@Nonnull Snippet snippet)
+	private static ImmutableList<Snippet> getRootCauses(@Nonnull Snippet snippet)
 	{
-		return snippet.getMacroCause().map(CompilerAnnotationRenderer::getRootCause).orElse(snippet);
+		ImmutableList<Snippet> macroCauses = snippet.getMacroCauses();
+		return macroCauses.isEmpty() ?
+			Lists.immutable.with(snippet) :
+			macroCauses.flatCollect(CompilerAnnotationRenderer::getRootCauses);
 	}
 
 	private String getContextString(@Nonnull Snippet snippet, @Nonnull Consumer<Ansi> caretColor)
@@ -386,7 +392,7 @@ public final class CompilerAnnotationRenderer
 
 	private static String getShortLocationString(@Nonnull Snippet snippet)
 	{
-		if (snippet.getMacroCause().isPresent())
+		if (snippet.getMacroCauses().notEmpty())
 		{
 			return String.format("(%s)", snippet.getCompilationUnit());
 		}
