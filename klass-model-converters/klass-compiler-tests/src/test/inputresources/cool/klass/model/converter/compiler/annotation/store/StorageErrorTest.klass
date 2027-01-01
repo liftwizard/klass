@@ -190,3 +190,161 @@ map association MismatchedJoinTypes
 {
     join JOIN_SOURCE.ID == JOINED_CLASS.TEXT_ID;
 }
+
+class ReusedColumnParent
+{
+    id: Long key;
+}
+
+class ReusedColumnChild
+{
+    id: Long key;
+    parentId: String;
+}
+
+association ReusedColumn
+{
+    parent: ReusedColumnParent[0..1];
+    reusedColumnChildren: ReusedColumnChild[0..*];
+}
+
+class MismatchedColumns
+{
+    first: String key;
+    second: String key;
+    required: String;
+}
+
+table MISMATCHED_COLUMNS
+{
+    FIRST: String key;
+    SECOND: String;
+    REQUIRED: String?;
+    OPTIONAL_KEY: Long? key;
+    REPEATED_KEY: Long key key;
+    RANGE: TemporalRange?;
+}
+
+class NotTemporal
+{
+    id: Long key;
+}
+
+table NOT_TEMPORAL systemTemporal systemTemporal
+{
+}
+
+class OnlyReferenceIsKey
+{
+    value: String;
+}
+
+association ParentHasManyWithoutKey
+{
+    onlyReferenceParent: ReusedColumnParent[1..1];
+    onlyReferences: OnlyReferenceIsKey[0..*];
+}
+
+class KeyedSuperClass
+    abstract
+{
+    id: Long key;
+    code: Long?;
+}
+
+class WronglyJoinedSubClass
+    extends KeyedSuperClass
+{
+}
+
+table WRONGLY_JOINED_SUB_CLASS
+{
+    ID: Long key;
+}
+
+map class WronglyJoinedSubClass to WRONGLY_JOINED_SUB_CLASS
+{
+    join WRONGLY_JOINED_SUB_CLASS.ID == KEYED_SUPER_CLASS.CODE;
+}
+
+association FirstLinks
+{
+    firstLinkSources: JoinSource[0..*];
+    firstLinkTargets: JoinTarget[0..*] owned;
+}
+
+association SecondLinks
+{
+    secondLinkSources: JoinSource[0..*];
+    secondLinkTargets: JoinTarget[0..*] owned;
+}
+
+table SHARED_LINK
+{
+    SOURCE_ID: Long key;
+    TARGET_ID: Long key;
+}
+
+map association FirstLinks
+{
+    join JOIN_SOURCE.ID == SHARED_LINK.SOURCE_ID;
+    join SHARED_LINK.TARGET_ID == JOIN_TARGET.ID;
+}
+
+map association SecondLinks
+{
+    join JOIN_SOURCE.ID == SHARED_LINK.SOURCE_ID;
+    join SHARED_LINK.TARGET_ID == JOIN_TARGET.ID;
+}
+
+class DerivedJoinTarget
+{
+    id: Long key;
+    derivedSourceId: Long derived;
+}
+
+association JoinedOnDerived
+{
+    derivedJoinSource: JoinSource[1..1];
+    derivedJoinTargets: DerivedJoinTarget[0..*];
+
+    relationship this.id == DerivedJoinTarget.derivedSourceId
+}
+
+class HeldNote
+    extends KeyedSuperClass
+{
+    code2: Long?;
+}
+
+association SuperClassHasHolder
+{
+    holder: JoinSource[0..1];
+    heldNotes: KeyedSuperClass[0..*];
+}
+
+class TwoPartKey
+{
+    first: Long key;
+    second: Long key;
+}
+
+association JoinedOnSeveralTables
+{
+    twoPartKey: TwoPartKey[0..1];
+    splitNotes: HeldNote[0..*];
+
+    relationship this.first == HeldNote.code
+            && this.second == HeldNote.code2
+}
+
+class DerivedColumn
+{
+    id: Long key;
+    derivedValue: Long derived;
+}
+
+map class DerivedColumn to DERIVED_COLUMN
+{
+    derivedValue: ID;
+}

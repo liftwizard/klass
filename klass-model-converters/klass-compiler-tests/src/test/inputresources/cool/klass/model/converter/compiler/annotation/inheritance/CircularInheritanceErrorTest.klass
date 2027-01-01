@@ -79,3 +79,25 @@ interface InterfaceInCycle3
 {
     key: Long key;
 }
+
+
+class CircularParent
+    extends ConcreteClass1
+{
+    key: Long key;
+    derivedKey: Long derived;
+}
+
+class CircularChild
+{
+    id: Long key;
+    parentId: Long private;
+}
+
+association CircularParentHasChildren
+{
+    circularParent: CircularParent[1..1];
+    circularChildren: CircularChild[0..*];
+
+    relationship this.derivedKey == CircularChild.parentId
+}
