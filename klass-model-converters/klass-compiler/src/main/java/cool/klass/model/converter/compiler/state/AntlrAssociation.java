@@ -25,6 +25,7 @@ import javax.annotation.Nullable;
 
 import com.google.common.base.CaseFormat;
 import com.google.common.base.Converter;
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.CriteriaEquivalenceKey;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -56,18 +57,11 @@ public class AntlrAssociation
 
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrAssociation AMBIGUOUS = new AntlrAssociation(
-		new AssociationDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.associationDeclaration(),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public void enterAssociationEnd(@Nonnull AntlrAssociationEnd associationEnd)
 		{
@@ -80,18 +74,11 @@ public class AntlrAssociation
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrAssociation NOT_FOUND = new AntlrAssociation(
-		new AssociationDeclarationContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.associationDeclaration(),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public void enterAssociationEnd(@Nonnull AntlrAssociationEnd associationEnd)
 		{

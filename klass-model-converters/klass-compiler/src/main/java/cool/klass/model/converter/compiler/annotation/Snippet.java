@@ -22,6 +22,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -53,7 +54,10 @@ record Snippet(
 		{
 			throw new AssertionError();
 		}
-		if (underlinedContexts.anySatisfy((underlinedContext) -> underlinedContext.getStart() == null))
+		if (
+			underlinedContexts.anySatisfy(SentinelContexts.AMBIGUOUS::contains) ||
+			underlinedContexts.anySatisfy(SentinelContexts.NOT_FOUND::contains)
+		)
 		{
 			throw new AssertionError();
 		}

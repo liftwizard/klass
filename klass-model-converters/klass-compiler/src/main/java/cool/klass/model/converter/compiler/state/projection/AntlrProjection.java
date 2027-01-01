@@ -22,6 +22,7 @@ import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
@@ -44,19 +45,12 @@ public class AntlrProjection
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrProjection AMBIGUOUS = new AntlrProjection(
-		new ProjectionDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.projectionDeclaration(),
 		-1,
 		AntlrCompilationUnit.AMBIGUOUS,
 		"ambiguous"
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -74,19 +68,12 @@ public class AntlrProjection
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrProjection NOT_FOUND = new AntlrProjection(
-		new ProjectionDeclarationContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.projectionDeclaration(),
 		-1,
 		AntlrCompilationUnit.NOT_FOUND,
 		"not found"
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{

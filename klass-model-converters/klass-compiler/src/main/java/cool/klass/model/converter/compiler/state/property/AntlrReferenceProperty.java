@@ -22,6 +22,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
@@ -46,7 +47,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrReferenceProperty AMBIGUOUS = new AntlrReferenceProperty(
-		new ParserRuleContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.referenceProperty(),
 		-1
 	)
 	{
@@ -54,7 +55,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+			return SentinelContexts.AMBIGUOUS.referenceProperty().identifier();
 		}
 
 		@Nonnull
@@ -124,7 +125,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrReferenceProperty NOT_FOUND = new AntlrReferenceProperty(
-		new ParserRuleContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.referenceProperty(),
 		-1
 	)
 	{
@@ -132,7 +133,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
+			return SentinelContexts.NOT_FOUND.referenceProperty().identifier();
 		}
 
 		@Nonnull

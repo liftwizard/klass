@@ -22,6 +22,7 @@ import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -31,34 +32,18 @@ public class AntlrEnumerationLiteral
 	extends AntlrIdentifierElement
 {
 	public static final AntlrEnumerationLiteral AMBIGUOUS = new AntlrEnumerationLiteral(
-		new EnumerationLiteralContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.enumerationLiteral(),
 		-1,
 		Optional.empty(),
 		AntlrEnumeration.AMBIGUOUS
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	public static final AntlrEnumerationLiteral NOT_FOUND = new AntlrEnumerationLiteral(
-		new EnumerationLiteralContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.enumerationLiteral(),
 		-1,
 		Optional.empty(),
 		AntlrEnumeration.NOT_FOUND
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	@Nonnull
 	private final Optional<String> prettyName;

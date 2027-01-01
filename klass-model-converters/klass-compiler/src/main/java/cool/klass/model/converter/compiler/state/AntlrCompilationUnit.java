@@ -21,6 +21,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
 import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
@@ -29,11 +30,11 @@ public class AntlrCompilationUnit
 	extends AntlrElement
 {
 	public static final AntlrCompilationUnit AMBIGUOUS = new AntlrCompilationUnit(
-		new CompilationUnitContext(AMBIGUOUS_PARENT, -1)
+		SentinelContexts.AMBIGUOUS.compilationUnit()
 	);
 
 	public static final AntlrCompilationUnit NOT_FOUND = new AntlrCompilationUnit(
-		new CompilationUnitContext(NOT_FOUND_PARENT, -1)
+		SentinelContexts.NOT_FOUND.compilationUnit()
 	);
 
 	private AntlrPackage pkg;

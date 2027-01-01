@@ -23,6 +23,7 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
@@ -47,7 +48,7 @@ public abstract class AntlrParameter
 	implements AntlrMultiplicityOwner
 {
 	public static final AntlrParameter AMBIGUOUS = new AntlrParameter(
-		new ParserRuleContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.parameterDeclaration(),
 		-1,
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
@@ -56,7 +57,7 @@ public abstract class AntlrParameter
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+			return SentinelContexts.AMBIGUOUS.parameterDeclaration().identifier();
 		}
 
 		@Override
@@ -67,7 +68,7 @@ public abstract class AntlrParameter
 	};
 
 	public static final AntlrParameter NOT_FOUND = new AntlrParameter(
-		new ParserRuleContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.parameterDeclaration(),
 		-1,
 		AntlrParameterizedProperty.AMBIGUOUS
 	)
@@ -76,7 +77,7 @@ public abstract class AntlrParameter
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
+			return SentinelContexts.NOT_FOUND.parameterDeclaration().identifier();
 		}
 
 		@Override

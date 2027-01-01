@@ -1,0 +1,44 @@
+package cool.klass.sentinel.notFound
+
+enumeration NotFoundEnumeration
+{
+    NOT_FOUND_ENUMERATION_LITERAL,
+}
+
+interface NotFoundInterface
+{
+    notFoundAssociationEndSignature: NotFoundClass[1..1];
+}
+
+class NotFoundClass
+    systemTemporal
+{
+    notFoundPrimitiveProperty: String;
+    notFoundEnumerationProperty: NotFoundEnumeration;
+    notFoundParameterizedProperty(notFoundParameter: String[1..1]): NotFoundClass[1..1]
+    {
+        this.notFoundPrimitiveProperty == notFoundParameter
+    }
+}
+
+class NotFoundClassifier
+{
+}
+
+association NotFoundAssociation
+{
+    notFoundAssociationEnd: NotFoundClass[1..1];
+    notFoundReferenceProperty: NotFoundClassifier[0..*];
+}
+
+projection NotFoundProjection on NotFoundClass
+{
+}
+
+service NotFoundServiceGroup on NotFoundClass
+{
+    /notFound
+        GET
+        {
+        }
+}

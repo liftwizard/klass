@@ -22,6 +22,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -40,32 +41,16 @@ public class AntlrParameterizedProperty
 	implements AntlrParameterOwner, AntlrCriteriaOwner
 {
 	public static final AntlrParameterizedProperty AMBIGUOUS = new AntlrParameterizedProperty(
-		new ParameterizedPropertyContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.parameterizedProperty(),
 		-1,
 		AntlrClass.AMBIGUOUS
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	public static final AntlrParameterizedProperty NOT_FOUND = new AntlrParameterizedProperty(
-		new ParameterizedPropertyContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.parameterizedProperty(),
 		-1,
 		AntlrClass.NOT_FOUND
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	// @Nonnull
 	// private final ImmutableList<AntlrParameterizedPropertyModifier> parameterizedPropertyModifiers;

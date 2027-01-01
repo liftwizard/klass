@@ -21,6 +21,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -43,18 +44,11 @@ public class AntlrInterface
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrInterface AMBIGUOUS = new AntlrInterface(
-		new InterfaceDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.interfaceDeclaration(),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 		{
@@ -67,18 +61,11 @@ public class AntlrInterface
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrInterface NOT_FOUND = new AntlrInterface(
-		new InterfaceDeclarationContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.interfaceDeclaration(),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 		{

@@ -21,6 +21,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.api.service.Verb;
@@ -29,7 +30,7 @@ import cool.klass.model.meta.grammar.KlassParser.VerbContext;
 public class AntlrVerb
 	extends AntlrElement
 {
-	public static final AntlrVerb AMBIGUOUS = new AntlrVerb(new VerbContext(AMBIGUOUS_PARENT, -1), Verb.GET);
+	public static final AntlrVerb AMBIGUOUS = new AntlrVerb(SentinelContexts.AMBIGUOUS.verb(), Verb.GET);
 
 	@Nonnull
 	private final Verb verb;

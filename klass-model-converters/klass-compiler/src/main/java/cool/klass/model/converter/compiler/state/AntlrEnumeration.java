@@ -21,6 +21,7 @@ import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.meta.domain.EnumerationImpl.EnumerationBuilder;
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
@@ -39,18 +40,11 @@ public class AntlrEnumeration
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrEnumeration AMBIGUOUS = new AntlrEnumeration(
-		new EnumerationDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.enumerationDeclaration(),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -61,18 +55,11 @@ public class AntlrEnumeration
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrEnumeration NOT_FOUND = new AntlrEnumeration(
-		new EnumerationDeclarationContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.enumerationDeclaration(),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{

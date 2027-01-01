@@ -24,9 +24,6 @@ import org.antlr.v4.runtime.ParserRuleContext;
 public abstract class AntlrIdentifierElement
 	extends AntlrNamedElement
 {
-	protected static final IdentifierContext AMBIGUOUS_IDENTIFIER_CONTEXT = new IdentifierContext(AMBIGUOUS_PARENT, -1);
-	protected static final IdentifierContext NOT_FOUND_IDENTIFIER_CONTEXT = new IdentifierContext(NOT_FOUND_PARENT, -1);
-
 	protected AntlrIdentifierElement(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
 		super(elementContext, ordinal);

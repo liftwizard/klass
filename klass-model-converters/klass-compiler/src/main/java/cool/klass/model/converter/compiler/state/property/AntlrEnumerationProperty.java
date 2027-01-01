@@ -20,6 +20,7 @@ import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
@@ -40,19 +41,12 @@ public class AntlrEnumerationProperty
 {
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrEnumerationProperty NOT_FOUND = new AntlrEnumerationProperty(
-		new EnumerationPropertyContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.enumerationProperty(),
 		-1,
 		AntlrClassifier.NOT_FOUND,
 		false
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Nonnull
 		@Override
 		public AntlrEnumeration getType()

@@ -21,6 +21,7 @@ import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
@@ -50,18 +51,10 @@ public class AntlrServiceGroup
 	implements AntlrTopLevelElement, AntlrClassReferenceOwner
 {
 	public static final AntlrServiceGroup AMBIGUOUS = new AntlrServiceGroup(
-		new ServiceGroupDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.serviceGroupDeclaration(),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	// TODO: Should this be a classifier reference rather than a class reference?
 	// TODO: If so, there should also be an error for PUT/POST on an interface

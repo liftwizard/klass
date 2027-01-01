@@ -22,6 +22,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
@@ -51,7 +52,7 @@ public class AntlrUrl
 	implements AntlrParameterOwner
 {
 	public static final AntlrUrl AMBIGUOUS = new AntlrUrl(
-		new UrlDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.urlDeclaration(),
 		AntlrServiceGroup.AMBIGUOUS
 	);
 

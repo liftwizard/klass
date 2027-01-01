@@ -22,6 +22,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -59,19 +60,12 @@ public class AntlrClass
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrClass AMBIGUOUS = new AntlrClass(
-		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.classDeclaration(),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1,
 		false
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -106,19 +100,12 @@ public class AntlrClass
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrClass NOT_FOUND = new AntlrClass(
-		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.classDeclaration(),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1,
 		false
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{

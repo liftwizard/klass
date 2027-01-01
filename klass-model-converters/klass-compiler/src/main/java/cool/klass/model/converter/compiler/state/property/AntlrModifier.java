@@ -21,12 +21,12 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
 import cool.klass.model.converter.compiler.state.AntlrOrdinalElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -36,13 +36,13 @@ public class AntlrModifier
 	extends AntlrOrdinalElement
 {
 	public static final AntlrModifier AMBIGUOUS = new AntlrModifier(
-		new ClassifierModifierContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.classifierModifier(),
 		-1,
 		AntlrClassifier.AMBIGUOUS
 	);
 
 	public static final AntlrModifier NOT_FOUND = new AntlrModifier(
-		new ClassifierModifierContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.classifierModifier(),
 		-1,
 		AntlrClassifier.NOT_FOUND
 	);

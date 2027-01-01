@@ -23,6 +23,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.AntlrUtils;
@@ -36,7 +37,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
-import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.LazyIterable;
@@ -72,7 +72,7 @@ public abstract class AntlrClassifier
 
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrClassifier AMBIGUOUS = new AntlrClassifier(
-		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.classifierDeclaration(),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
 	)
@@ -81,7 +81,7 @@ public abstract class AntlrClassifier
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+			return SentinelContexts.AMBIGUOUS.classifierDeclaration().classHeader().identifier();
 		}
 
 		@Override
@@ -106,7 +106,7 @@ public abstract class AntlrClassifier
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrClassifier NOT_FOUND = new AntlrClassifier(
-		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.classifierDeclaration(),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
 	)
@@ -115,7 +115,7 @@ public abstract class AntlrClassifier
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
+			return SentinelContexts.NOT_FOUND.classifierDeclaration().classHeader().identifier();
 		}
 
 		@Override

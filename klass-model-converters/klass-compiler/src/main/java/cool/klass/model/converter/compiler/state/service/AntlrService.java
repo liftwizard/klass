@@ -23,6 +23,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -56,7 +57,7 @@ public class AntlrService
 	implements AntlrOrderByOwner
 {
 	public static final AntlrService AMBIGUOUS = new AntlrService(
-		new ServiceDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.serviceDeclaration(),
 		AntlrUrl.AMBIGUOUS,
 		AntlrVerb.AMBIGUOUS
 	);

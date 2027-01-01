@@ -21,6 +21,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
@@ -40,18 +41,11 @@ public class AntlrAssociationEndSignature
 	implements AntlrClassifierReferenceOwner
 {
 	public static final AntlrAssociationEndSignature AMBIGUOUS = new AntlrAssociationEndSignature(
-		new AssociationEndSignatureContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.associationEndSignature(),
 		-1,
 		AntlrClassifier.AMBIGUOUS
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Nonnull
 		@Override
 		public AntlrClassifier getType()

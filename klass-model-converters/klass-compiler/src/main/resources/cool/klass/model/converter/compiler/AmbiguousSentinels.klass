@@ -1,0 +1,44 @@
+package cool.klass.sentinel.ambiguous
+
+enumeration AmbiguousEnumeration
+{
+    AMBIGUOUS_ENUMERATION_LITERAL,
+}
+
+interface AmbiguousInterface
+{
+    ambiguousAssociationEndSignature: AmbiguousClass[1..1];
+}
+
+class AmbiguousClass
+    systemTemporal
+{
+    ambiguousPrimitiveProperty: String;
+    ambiguousEnumerationProperty: AmbiguousEnumeration;
+    ambiguousParameterizedProperty(ambiguousParameter: String[1..1]): AmbiguousClass[1..1]
+    {
+        this.ambiguousPrimitiveProperty == ambiguousParameter
+    }
+}
+
+class AmbiguousClassifier
+{
+}
+
+association AmbiguousAssociation
+{
+    ambiguousAssociationEnd: AmbiguousClass[1..1];
+    ambiguousReferenceProperty: AmbiguousClassifier[0..*];
+}
+
+projection AmbiguousProjection on AmbiguousClass
+{
+}
+
+service AmbiguousServiceGroup on AmbiguousClass
+{
+    /ambiguous
+        GET
+        {
+        }
+}

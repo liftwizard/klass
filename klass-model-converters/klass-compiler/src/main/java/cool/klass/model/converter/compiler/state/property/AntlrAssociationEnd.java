@@ -23,6 +23,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
@@ -62,18 +63,11 @@ public class AntlrAssociationEnd
 
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrAssociationEnd AMBIGUOUS = new AntlrAssociationEnd(
-		new AssociationEndContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.associationEnd(),
 		-1,
 		AntlrAssociation.AMBIGUOUS
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Nonnull
 		@Override
 		public AntlrClass getType()
@@ -91,18 +85,11 @@ public class AntlrAssociationEnd
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrAssociationEnd NOT_FOUND = new AntlrAssociationEnd(
-		new AssociationEndContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.associationEnd(),
 		-1,
 		AntlrAssociation.NOT_FOUND
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Nonnull
 		@Override
 		public AntlrClass getType()

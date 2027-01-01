@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
@@ -52,7 +53,6 @@ import cool.klass.model.meta.domain.property.validation.MaxLengthPropertyValidat
 import cool.klass.model.meta.domain.property.validation.MaxPropertyValidationImpl.MaxPropertyValidationBuilder;
 import cool.klass.model.meta.domain.property.validation.MinLengthPropertyValidationImpl.MinLengthPropertyValidationBuilder;
 import cool.klass.model.meta.domain.property.validation.MinPropertyValidationImpl.MinPropertyValidationBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
@@ -82,7 +82,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrDataTypeProperty AMBIGUOUS = new AntlrDataTypeProperty(
-		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
+		SentinelContexts.AMBIGUOUS.primitiveProperty(),
 		-1,
 		AntlrClassifier.AMBIGUOUS,
 		false
@@ -92,7 +92,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+			return SentinelContexts.AMBIGUOUS.primitiveProperty().identifier();
 		}
 
 		@Override
@@ -154,7 +154,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrDataTypeProperty NOT_FOUND = new AntlrDataTypeProperty(
-		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
+		SentinelContexts.NOT_FOUND.primitiveProperty(),
 		-1,
 		AntlrClassifier.NOT_FOUND,
 		false
@@ -164,7 +164,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		@Override
 		public IdentifierContext getNameContext()
 		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
+			return SentinelContexts.NOT_FOUND.primitiveProperty().identifier();
 		}
 
 		@Override

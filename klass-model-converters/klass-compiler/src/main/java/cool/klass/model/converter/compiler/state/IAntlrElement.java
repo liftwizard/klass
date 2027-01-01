@@ -21,6 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.SentinelContexts;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -59,7 +60,7 @@ public interface IAntlrElement
 	 */
 	default boolean isAmbiguous()
 	{
-		return this.getElementContext().getParent() == AntlrElement.AMBIGUOUS_PARENT;
+		return SentinelContexts.AMBIGUOUS.contains(this.getElementContext());
 	}
 
 	/**
@@ -68,7 +69,7 @@ public interface IAntlrElement
 	 */
 	default boolean isNotFound()
 	{
-		return this.getElementContext().getParent() == AntlrElement.NOT_FOUND_PARENT;
+		return SentinelContexts.NOT_FOUND.contains(this.getElementContext());
 	}
 
 	default boolean isError()
