@@ -52,4 +52,10 @@ public interface OperatorCriteria
 			this.getTargetValue() instanceof TypeMemberReferencePath;
 		return !hasThisReference || !hasTypeReference;
 	}
+
+	@Override
+	default boolean joinsRows()
+	{
+		return !this.filtersRows();
+	}
 }

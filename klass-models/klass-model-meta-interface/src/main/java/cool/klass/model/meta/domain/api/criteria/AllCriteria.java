@@ -32,4 +32,10 @@ public interface AllCriteria
 	{
 		return false;
 	}
+
+	@Override
+	default boolean joinsRows()
+	{
+		return false;
+	}
 }

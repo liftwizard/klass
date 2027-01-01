@@ -62,3 +62,21 @@ association ClassWithAggregatePropertyHasItems
     classWithAggregateProperty: ClassWithAggregateProperty[1..1];
     items: Item[0..*];
 }
+
+class LinkedSource
+    systemTemporal
+{
+    key: String key;
+}
+
+class LinkedTarget
+    systemTemporal
+{
+    key: String key;
+}
+
+association LinkedSourceHasTargets
+{
+    sources: LinkedSource[0..*];
+    targets: LinkedTarget[0..*] owned;
+}
