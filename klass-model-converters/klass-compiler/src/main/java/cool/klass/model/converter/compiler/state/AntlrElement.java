@@ -29,6 +29,8 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.RuleContext;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.misc.Interval;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public abstract class AntlrElement
 	implements IAntlrElement
@@ -161,22 +163,24 @@ public abstract class AntlrElement
 		);
 	}
 
-	@Override
 	@Nonnull
-	public Optional<AntlrElement> getMacroElement()
+	public ImmutableList<AntlrElement> getMacroElements()
 	{
-		return this.compilationUnit.flatMap(CompilationUnit::getSpliceLocationElement);
+		return this.compilationUnit.map(CompilationUnit::getMacroElements).orElseGet(Lists.immutable::empty);
 	}
 
 	public boolean hasMacro()
 	{
-		return this.getMacroElement().isPresent();
+		return this.getMacroElements().notEmpty();
 	}
 
+	// TODO: Build the model's macro element from the macro elements. It is a single element, so it is still the splice location.
 	@Nonnull
 	protected Optional<ElementBuilder<?>> getMacroElementBuilder()
 	{
-		return this.getMacroElement().map((antlrElement) -> Objects.requireNonNull(antlrElement.getElementBuilder()));
+		return this.compilationUnit
+			.flatMap(CompilationUnit::getSpliceLocationElement)
+			.map((antlrElement) -> Objects.requireNonNull(antlrElement.getElementBuilder()));
 	}
 
 	protected SourceCodeBuilder getSourceCodeBuilder()

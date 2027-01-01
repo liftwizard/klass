@@ -694,7 +694,9 @@ public class AntlrAssociationEnd
 			.keysView()
 			.flatCollect(AntlrDataTypeProperty::getModifiers)
 			.select(AntlrModifier::isKey)
-			.collect((modifier) -> modifier.getMacroElement().orElse(modifier))
+			.flatCollect((modifier) ->
+				modifier.hasMacro() ? modifier.getMacroElements() : Lists.immutable.<AntlrElement>with(modifier)
+			)
 			.toImmutableList();
 	}
 
