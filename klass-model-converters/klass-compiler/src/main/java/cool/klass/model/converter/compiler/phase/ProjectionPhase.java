@@ -45,6 +45,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.ProjectionBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
@@ -67,6 +68,9 @@ public class ProjectionPhase
 	private AntlrProjectionDataTypeProperty projectionDataTypeProperty;
 
 	private AntlrReferencePropertyReferenceOwner referencePropertyReferenceOwner;
+
+	@Nullable
+	private AntlrProjectionProjectionReference projectionProjectionReference;
 
 	private AntlrProjectionParameterizedProperty projectionParameterizedProperty;
 
@@ -100,18 +104,11 @@ public class ProjectionPhase
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 		Objects.requireNonNull(projectionParent);
 
-		HeaderContext header = ctx.header();
-		String headerQuotedText = header.StringLiteral().getText();
-		// TODO: ❓ Unescaping header text?
-		String headerText = headerQuotedText.substring(1, headerQuotedText.length() - 1);
-
 		this.projectionDataTypeProperty = new AntlrProjectionDataTypeProperty(
 			ctx,
 			projectionParent.getNumChildren() + 1,
-			headerText,
 			projectionParent
 		);
-		this.projectionDataTypeProperty.enterHeader(new AntlrProjectionHeader(header, this.projectionDataTypeProperty));
 
 		projectionParent.enterAntlrProjectionMember(this.projectionDataTypeProperty);
 		this.classifierReferenceOwner = this.projectionDataTypeProperty;
@@ -123,6 +120,13 @@ public class ProjectionPhase
 		this.projectionDataTypeProperty = null;
 		this.classifierReferenceOwner = null;
 		super.exitProjectionPrimitiveMember(ctx);
+	}
+
+	@Override
+	public void enterHeader(@Nonnull HeaderContext ctx)
+	{
+		super.enterHeader(ctx);
+		this.projectionDataTypeProperty.enterHeader(new AntlrProjectionHeader(ctx, this.projectionDataTypeProperty));
 	}
 
 	@Override
@@ -169,9 +173,6 @@ public class ProjectionPhase
 			projectionParent.getNumChildren() + 1,
 			projectionParent
 		);
-		projectionReferenceProperty.enterBlock(
-			new AntlrProjectionBlock(ctx.projectionBlock(), projectionReferenceProperty)
-		);
 
 		projectionParent.enterAntlrProjectionMember(projectionReferenceProperty);
 
@@ -189,36 +190,51 @@ public class ProjectionPhase
 	}
 
 	@Override
+	public void enterProjectionBlock(@Nonnull ProjectionBlockContext ctx)
+	{
+		super.enterProjectionBlock(ctx);
+		AntlrProjectionParent projectionParent = this.elementStack.peek();
+		projectionParent.enterBlock(new AntlrProjectionBlock(ctx, projectionParent));
+	}
+
+	@Override
 	public void enterProjectionProjectionReference(@Nonnull ProjectionProjectionReferenceContext ctx)
 	{
 		super.enterProjectionProjectionReference(ctx);
 
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 
-		ProjectionReferenceContext projectionReferenceContext = ctx.projectionReference();
-		String projectionName = projectionReferenceContext.identifier().getText();
-
-		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
-
-		var projectionProjectionReference = new AntlrProjectionProjectionReference(
+		this.projectionProjectionReference = new AntlrProjectionProjectionReference(
 			ctx,
 			projectionParent.getNumChildren() + 1,
 			projectionParent
 		);
-		projectionProjectionReference.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, projectionProjectionReference, projection)
-		);
-
-		projectionParent.enterAntlrProjectionMember(projectionProjectionReference);
-		this.classifierReferenceOwner = projectionProjectionReference;
-		this.referencePropertyReferenceOwner = projectionProjectionReference;
+		projectionParent.enterAntlrProjectionMember(this.projectionProjectionReference);
+		this.classifierReferenceOwner = this.projectionProjectionReference;
+		this.referencePropertyReferenceOwner = this.projectionProjectionReference;
 	}
 
 	@Override
 	public void exitProjectionProjectionReference(@Nonnull ProjectionProjectionReferenceContext ctx)
 	{
+		this.projectionProjectionReference = null;
 		this.classifierReferenceOwner = null;
 		super.exitProjectionProjectionReference(ctx);
+	}
+
+	@Override
+	public void enterProjectionReference(@Nonnull ProjectionReferenceContext ctx)
+	{
+		super.enterProjectionReference(ctx);
+		if (this.projectionProjectionReference != null)
+		{
+			AntlrProjection projection = this.compilerState
+				.getDomainModel()
+				.getProjectionByName(ctx.identifier().getText());
+			this.projectionProjectionReference.enterProjectionReference(
+				new AntlrProjectionReference(ctx, this.projectionProjectionReference, projection)
+			);
+		}
 	}
 
 	@Override

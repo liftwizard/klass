@@ -29,21 +29,21 @@ public class AntlrProjectionBlock
 	extends AntlrElement
 {
 	@Nonnull
-	private final AntlrProjectionReferenceProperty projectionReferenceProperty;
+	private final AntlrProjectionParent projectionParent;
 
 	public AntlrProjectionBlock(
 		@Nonnull ProjectionBlockContext elementContext,
-		@Nonnull AntlrProjectionReferenceProperty projectionReferenceProperty
+		@Nonnull AntlrProjectionParent projectionParent
 	)
 	{
 		super(elementContext);
-		this.projectionReferenceProperty = Objects.requireNonNull(projectionReferenceProperty);
+		this.projectionParent = Objects.requireNonNull(projectionParent);
 	}
 
 	@Nonnull
 	@Override
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
-		return Optional.of(this.projectionReferenceProperty);
+		return Optional.of(this.projectionParent);
 	}
 }

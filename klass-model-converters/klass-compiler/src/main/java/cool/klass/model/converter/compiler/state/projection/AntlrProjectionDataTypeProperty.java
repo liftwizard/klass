@@ -42,9 +42,6 @@ public class AntlrProjectionDataTypeProperty
 	implements AntlrProjectionChild
 {
 	@Nonnull
-	private final String headerText;
-
-	@Nonnull
 	private final AntlrProjectionParent antlrProjectionParent;
 
 	private Optional<AntlrClassifierReference> declaringClassifierReference = Optional.empty();
@@ -58,13 +55,11 @@ public class AntlrProjectionDataTypeProperty
 	public AntlrProjectionDataTypeProperty(
 		@Nonnull ProjectionPrimitiveMemberContext elementContext,
 		int ordinal,
-		@Nonnull String headerText,
 		@Nonnull AntlrProjectionParent antlrProjectionParent
 	)
 	{
 		super(elementContext, ordinal, elementContext.dataTypePropertyReference().identifier());
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
-		this.headerText = Objects.requireNonNull(headerText);
 	}
 
 	@Override
@@ -124,7 +119,7 @@ public class AntlrProjectionDataTypeProperty
 			this.ordinal,
 			this.getNameContext(),
 			this.header.getElementContext(),
-			this.headerText,
+			this.header.getText(),
 			this.antlrProjectionParent.getElementBuilder(),
 			this.getDeclaringClassifier().getElementBuilder(),
 			this.dataTypePropertyReference.getReferencedDeclaration().getElementBuilder()
@@ -175,7 +170,7 @@ public class AntlrProjectionDataTypeProperty
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.headerText.trim().isEmpty())
+		if (this.header.getText().trim().isEmpty())
 		{
 			compilerAnnotationHolder.add("ERR_PRJ_HDR", "Empty header string.", this, this.header.getElementContext());
 		}

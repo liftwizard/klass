@@ -16,6 +16,8 @@
 
 package cool.klass.model.converter.compiler.state.projection;
 
+import java.util.Objects;
+
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
@@ -41,6 +43,8 @@ public abstract class AntlrProjectionParent
 {
 	protected final MutableList<AntlrProjectionChild> children = Lists.mutable.empty();
 
+	protected AntlrProjectionBlock block;
+
 	protected AntlrProjectionParent(
 		@Nonnull ParserRuleContext elementContext,
 		int ordinal,
@@ -48,6 +52,15 @@ public abstract class AntlrProjectionParent
 	)
 	{
 		super(elementContext, ordinal, nameContext);
+	}
+
+	public void enterBlock(@Nonnull AntlrProjectionBlock block)
+	{
+		if (this.block != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.block = Objects.requireNonNull(block);
 	}
 
 	@Override

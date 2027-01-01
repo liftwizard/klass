@@ -51,8 +51,6 @@ public class AntlrProjectionReferenceProperty
 
 	private AntlrReferencePropertyReference referencePropertyReference;
 
-	private AntlrProjectionBlock block;
-
 	private ProjectionReferencePropertyBuilder projectionReferencePropertyBuilder;
 
 	public AntlrProjectionReferenceProperty(
@@ -83,15 +81,6 @@ public class AntlrProjectionReferenceProperty
 			throw new IllegalStateException();
 		}
 		this.referencePropertyReference = Objects.requireNonNull(referencePropertyReference);
-	}
-
-	public void enterBlock(@Nonnull AntlrProjectionBlock block)
-	{
-		if (this.block != null)
-		{
-			throw new IllegalStateException();
-		}
-		this.block = Objects.requireNonNull(block);
 	}
 
 	@Nonnull
