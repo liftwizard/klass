@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state;
 
-import java.util.Objects;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
@@ -95,28 +94,17 @@ public abstract class AntlrNamedElement
 
 	protected static final ImmutableList<String> RELADOMO_TYPES = Lists.immutable.with("OrderBy");
 
-	@Nonnull
-	protected final ParserRuleContext nameContext;
-
 	// Cached because ParserRuleContext.getText() rebuilds the string from the tokens on every call
 	@Nullable
 	private String name;
 
-	protected AntlrNamedElement(
-		@Nonnull ParserRuleContext elementContext,
-		int ordinal,
-		@Nonnull ParserRuleContext nameContext
-	)
+	protected AntlrNamedElement(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
 		super(elementContext, ordinal);
-		this.nameContext = Objects.requireNonNull(nameContext);
 	}
 
 	@Nonnull
-	public ParserRuleContext getNameContext()
-	{
-		return this.nameContext;
-	}
+	public abstract ParserRuleContext getNameContext();
 
 	@Nonnull
 	@Override
@@ -130,7 +118,7 @@ public abstract class AntlrNamedElement
 	{
 		if (this.name == null)
 		{
-			this.name = this.nameContext.getText();
+			this.name = this.getNameContext().getText();
 		}
 		return this.name;
 	}

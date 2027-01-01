@@ -28,7 +28,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.grammar.KlassParser.AbstractKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceKeywordContext;
 
@@ -54,12 +53,10 @@ public class ClassifierPhase
 	{
 		super.enterInterfaceDeclaration(ctx);
 
-		IdentifierContext identifier = ctx.interfaceHeader().identifier();
 		this.iface = new AntlrInterface(
 			ctx,
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
-			this.compilerState.getOrdinal(ctx),
-			identifier
+			this.compilerState.getOrdinal(ctx)
 		);
 		this.classifier = this.iface;
 	}
@@ -91,7 +88,6 @@ public class ClassifierPhase
 			ctx,
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
 			this.compilerState.getOrdinal(ctx),
-			ctx.classHeader().identifier(),
 			classOrUserKeyword.equals("user")
 		);
 		this.classifier = this.klass;

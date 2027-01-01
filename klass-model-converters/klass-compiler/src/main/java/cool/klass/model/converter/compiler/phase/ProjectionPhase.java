@@ -37,7 +37,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProp
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
@@ -82,8 +81,7 @@ public class ProjectionPhase
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 		Objects.requireNonNull(projectionParent);
 
-		IdentifierContext nameContext = ctx.dataTypePropertyReference().identifier();
-		String name = nameContext.getText();
+		String name = ctx.dataTypePropertyReference().identifier().getText();
 		HeaderContext header = ctx.header();
 		String headerQuotedText = header.StringLiteral().getText();
 		// TODO: ❓ Unescaping header text?
@@ -100,7 +98,6 @@ public class ProjectionPhase
 		var projectionPrimitiveMemberState = new AntlrProjectionDataTypeProperty(
 			ctx,
 			projectionParent.getNumChildren() + 1,
-			nameContext,
 			headerText,
 			projectionParent,
 			classifier,
@@ -118,8 +115,7 @@ public class ProjectionPhase
 
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 
-		IdentifierContext nameContext = ctx.referencePropertyReference().identifier();
-		String name = nameContext.getText();
+		String name = ctx.referencePropertyReference().identifier().getText();
 
 		ClassifierReferenceContext classifierReferenceContext = ctx.classifierReference();
 		AntlrClassifier classifier =
@@ -131,7 +127,6 @@ public class ProjectionPhase
 		var projectionReferenceProperty = new AntlrProjectionReferenceProperty(
 			ctx,
 			projectionParent.getNumChildren() + 1,
-			nameContext,
 			referenceProperty.getType(),
 			projectionParent,
 			classifier,
@@ -160,8 +155,7 @@ public class ProjectionPhase
 
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 
-		IdentifierContext nameContext = ctx.referencePropertyReference().identifier();
-		String name = nameContext.getText();
+		String name = ctx.referencePropertyReference().identifier().getText();
 		ProjectionReferenceContext projectionReferenceContext = ctx.projectionReference();
 		String projectionName = projectionReferenceContext.identifier().getText();
 
@@ -177,7 +171,6 @@ public class ProjectionPhase
 		var projectionProjectionReference = new AntlrProjectionProjectionReference(
 			ctx,
 			projectionParent.getNumChildren() + 1,
-			nameContext,
 			referenceProperty.getType(),
 			projectionParent,
 			classifier,
@@ -212,7 +205,6 @@ public class ProjectionPhase
 		var projectionParameterizedProperty = new AntlrProjectionParameterizedProperty(
 			ctx,
 			projectionParent.getNumChildren() + 1,
-			ctx.parameterizedPropertyReference().identifier(),
 			projectionParent,
 			classifier,
 			classifier instanceof AntlrClass klass ?

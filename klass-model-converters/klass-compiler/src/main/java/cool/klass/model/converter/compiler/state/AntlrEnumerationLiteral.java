@@ -33,16 +33,30 @@ public class AntlrEnumerationLiteral
 	public static final AntlrEnumerationLiteral AMBIGUOUS = new AntlrEnumerationLiteral(
 		new EnumerationLiteralContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrEnumeration.AMBIGUOUS
-	);
+	)
+	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+	};
 
 	public static final AntlrEnumerationLiteral NOT_FOUND = new AntlrEnumerationLiteral(
 		new EnumerationLiteralContext(NOT_FOUND_PARENT, -1),
 		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrEnumeration.NOT_FOUND
-	);
+	)
+	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+	};
 
 	@Nonnull
 	private final AntlrEnumeration owningEnumeration;
@@ -55,12 +69,18 @@ public class AntlrEnumerationLiteral
 	public AntlrEnumerationLiteral(
 		@Nonnull EnumerationLiteralContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrEnumeration owningEnumeration
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.owningEnumeration = Objects.requireNonNull(owningEnumeration);
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

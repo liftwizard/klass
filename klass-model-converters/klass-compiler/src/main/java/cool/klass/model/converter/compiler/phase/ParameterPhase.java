@@ -25,14 +25,15 @@ import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
+import cool.klass.model.converter.compiler.state.parameter.AntlrEnumerationParameter;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
+import cool.klass.model.converter.compiler.state.parameter.AntlrPrimitiveParameter;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrlConstant;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationParameterDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.MultiplicityContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
@@ -74,11 +75,18 @@ public class ParameterPhase
 	{
 		super.enterPrimitiveParameterDeclaration(ctx);
 
+		AntlrParameterOwner parameterOwner = this.compilerState.getCompilerWalk().getParameterOwner();
+		if (parameterOwner == null)
+		{
+			return;
+		}
+
 		String primitiveTypeName = ctx.primitiveType().getText();
 		PrimitiveType primitiveType = PrimitiveType.byPrettyName(primitiveTypeName);
 		AntlrPrimitiveType primitiveTypeState = AntlrPrimitiveType.valueOf(primitiveType);
 
-		this.enterParameterDeclaration(ctx, primitiveTypeState, ctx.primitiveType(), ctx.identifier());
+		var parameter = new AntlrPrimitiveParameter(ctx, parameterOwner.getNextParameterOrdinal(), parameterOwner);
+		this.enterParameterDeclaration(parameterOwner, parameter, primitiveTypeState, ctx.primitiveType());
 	}
 
 	@Override
@@ -86,10 +94,17 @@ public class ParameterPhase
 	{
 		super.enterEnumerationParameterDeclaration(ctx);
 
+		AntlrParameterOwner parameterOwner = this.compilerState.getCompilerWalk().getParameterOwner();
+		if (parameterOwner == null)
+		{
+			return;
+		}
+
 		String enumerationName = ctx.enumerationReference().getText();
 		AntlrEnumeration enumeration = this.compilerState.getDomainModel().getEnumerationByName(enumerationName);
 
-		this.enterParameterDeclaration(ctx, enumeration, ctx.enumerationReference(), ctx.identifier());
+		var parameter = new AntlrEnumerationParameter(ctx, parameterOwner.getNextParameterOrdinal(), parameterOwner);
+		this.enterParameterDeclaration(parameterOwner, parameter, enumeration, ctx.enumerationReference());
 	}
 
 	@Override
@@ -111,24 +126,13 @@ public class ParameterPhase
 	}
 
 	private void enterParameterDeclaration(
-		@Nonnull ParserRuleContext ctx,
+		@Nonnull AntlrParameterOwner parameterOwner,
+		@Nonnull AntlrParameter parameter,
 		@Nonnull AntlrType type,
-		@Nonnull ParserRuleContext typeContext,
-		@Nonnull IdentifierContext identifierContext
+		@Nonnull ParserRuleContext typeContext
 	)
 	{
-		AntlrParameterOwner parameterOwner = this.compilerState.getCompilerWalk().getParameterOwner();
-		if (parameterOwner == null)
-		{
-			return;
-		}
-
-		this.parameter = new AntlrParameter(
-			ctx,
-			parameterOwner.getNextParameterOrdinal(),
-			identifierContext,
-			parameterOwner
-		);
+		this.parameter = parameter;
 		this.parameter.enterDataTypeReference(new AntlrDataTypeReference<>(typeContext, this.parameter, type));
 		parameterOwner.enterParameterDeclaration(this.parameter);
 	}

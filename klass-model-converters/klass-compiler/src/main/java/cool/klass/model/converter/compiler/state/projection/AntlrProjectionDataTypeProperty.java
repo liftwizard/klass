@@ -60,14 +60,13 @@ public class AntlrProjectionDataTypeProperty
 	public AntlrProjectionDataTypeProperty(
 		@Nonnull ProjectionPrimitiveMemberContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull String headerText,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
 		@Nonnull AntlrClassifier classifier,
 		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.headerText = Objects.requireNonNull(headerText);
 		this.classifier = Objects.requireNonNull(classifier);
@@ -123,6 +122,13 @@ public class AntlrProjectionDataTypeProperty
 	public void build2()
 	{
 		// Deliberately empty
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().dataTypePropertyReference().identifier();
 	}
 
 	@Override

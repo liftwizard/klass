@@ -83,11 +83,17 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	public static final AntlrDataTypeProperty AMBIGUOUS = new AntlrDataTypeProperty(
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrClassifier.AMBIGUOUS,
 		false
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public AntlrDataTypeReference<?> getDataTypeReference()
 		{
@@ -141,11 +147,17 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	public static final AntlrDataTypeProperty NOT_FOUND = new AntlrDataTypeProperty(
 		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
 		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrClassifier.NOT_FOUND,
 		false
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public AntlrDataTypeReference<?> getDataTypeReference()
 		{
@@ -231,12 +243,11 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	protected AntlrDataTypeProperty(
 		@Nonnull ParserRuleContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
 		boolean isOptional
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.isOptional = isOptional;
 		this.owningClassifier = Objects.requireNonNull(owningClassifier);
 	}

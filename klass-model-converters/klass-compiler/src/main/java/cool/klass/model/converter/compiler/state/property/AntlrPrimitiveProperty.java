@@ -47,12 +47,11 @@ public class AntlrPrimitiveProperty
 	public AntlrPrimitiveProperty(
 		@Nonnull PrimitivePropertyContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
 		boolean isOptional
 	)
 	{
-		super(elementContext, ordinal, nameContext, owningClassifier, isOptional);
+		super(elementContext, ordinal, owningClassifier, isOptional);
 	}
 
 	@Nonnull
@@ -103,6 +102,13 @@ public class AntlrPrimitiveProperty
 		this.buildValidations();
 
 		return this.elementBuilder;
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

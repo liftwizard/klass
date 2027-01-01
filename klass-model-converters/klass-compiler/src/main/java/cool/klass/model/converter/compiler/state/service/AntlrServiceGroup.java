@@ -49,9 +49,16 @@ public class AntlrServiceGroup
 	public static final AntlrServiceGroup AMBIGUOUS = new AntlrServiceGroup(
 		new ServiceGroupDeclarationContext(AMBIGUOUS_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
-		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT
-	);
+		-1
+	)
+	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+	};
 
 	// TODO: Should this be a classifier reference rather than a class reference?
 	// TODO: If so, there should also be an error for PUT/POST on an interface
@@ -67,11 +74,10 @@ public class AntlrServiceGroup
 	public AntlrServiceGroup(
 		@Nonnull ServiceGroupDeclarationContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
+		int ordinal
 	)
 	{
-		super(elementContext, compilationUnitState, ordinal, nameContext);
+		super(elementContext, compilationUnitState, ordinal);
 	}
 
 	@Nonnull
@@ -109,6 +115,13 @@ public class AntlrServiceGroup
 	public ListIterable<AntlrUrl> getUrls()
 	{
 		return this.urls.asUnmodifiable();
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

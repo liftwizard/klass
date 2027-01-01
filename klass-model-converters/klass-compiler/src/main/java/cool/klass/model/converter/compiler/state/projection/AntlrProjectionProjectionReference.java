@@ -61,14 +61,13 @@ public class AntlrProjectionProjectionReference
 	public AntlrProjectionProjectionReference(
 		@Nonnull ProjectionProjectionReferenceContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier classifier,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
 		@Nonnull AntlrClassifier classifierState,
 		@Nonnull AntlrReferenceProperty<?> referenceProperty
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.classifier = Objects.requireNonNull(classifier);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
@@ -96,6 +95,13 @@ public class AntlrProjectionProjectionReference
 	public AntlrReferenceProperty<?> getReferencedDeclaration()
 	{
 		return this.referenceProperty;
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().referencePropertyReference().identifier();
 	}
 
 	@Nonnull

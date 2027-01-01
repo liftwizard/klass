@@ -64,7 +64,6 @@ public class ParameterizedPropertyPhase
 		this.parameterizedProperty = new AntlrParameterizedProperty(
 			ctx,
 			compilerWalk.getNumClassifierMembers(),
-			ctx.identifier(),
 			thisReference
 		);
 

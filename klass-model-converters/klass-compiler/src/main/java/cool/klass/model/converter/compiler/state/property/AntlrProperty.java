@@ -32,7 +32,6 @@ import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.property.AbstractProperty.PropertyBuilder;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.factory.Lists;
@@ -55,13 +54,9 @@ public abstract class AntlrProperty
 		new LinkedHashMap<>()
 	);
 
-	protected AntlrProperty(
-		@Nonnull ParserRuleContext elementContext,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
-	)
+	protected AntlrProperty(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 	}
 
 	@Override
