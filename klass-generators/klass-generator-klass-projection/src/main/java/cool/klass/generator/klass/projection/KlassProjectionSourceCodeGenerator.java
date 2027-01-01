@@ -185,6 +185,7 @@ public final class KlassProjectionSourceCodeGenerator
 			keyPropertiesSourceCode +
 			referenceProperty
 				.getKeyReferencesOfType()
+				.reject(ReferenceProperty::isPrivate)
 				.collect((associationEnd) ->
 					KlassProjectionSourceCodeGenerator.getKeysSourceCode(
 						associationEnd,

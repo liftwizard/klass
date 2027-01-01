@@ -154,7 +154,10 @@ public interface Classifier
 	{
 		return (
 			this.getKeyProperties().anySatisfy(DataTypeProperty::isIncludedInDefaultProjection) ||
-			this.getKeyReferences().collect(AssociationEnd::getType).anySatisfy(Classifier::hasKeysInDefaultProjection)
+			this.getKeyReferences()
+				.reject(ReferenceProperty::isPrivate)
+				.collect(AssociationEnd::getType)
+				.anySatisfy(Classifier::hasKeysInDefaultProjection)
 		);
 	}
 

@@ -56,6 +56,18 @@ public record KeyPart(@Nonnull ImmutableList<AssociationEnd> associationEnds, @N
 	}
 
 	@Nonnull
+	public ImmutableList<AssociationEnd> getReferences()
+	{
+		if (this.associationEnds.notEmpty())
+		{
+			return this.associationEnds.take(1);
+		}
+		return this.property.isForeignKeyToAnotherClass() ?
+			this.property.getKeysMatchingThisForeignKey().keysView().toImmutableList() :
+			Lists.immutable.empty();
+	}
+
+	@Nonnull
 	public KeyPart getReferencedPart()
 	{
 		if (this.associationEnds.isEmpty())

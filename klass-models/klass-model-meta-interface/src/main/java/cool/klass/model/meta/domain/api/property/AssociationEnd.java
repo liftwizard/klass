@@ -92,14 +92,13 @@ public interface AssociationEnd
 	@Override
 	default ImmutableList<AssociationEnd> getKeyReferencesOfType()
 	{
-		ImmutableList<DataTypeProperty> realKeys = this.getType().getKeyProperties().reject(this::hasForeignKey);
+		ImmutableList<KeyPart> realKeys = this.getType().getKey().reject(this::holdsParentKey);
 		if (realKeys.isEmpty())
 		{
 			return Lists.immutable.with(this.getOpposite());
 		}
-		return ReferenceProperty.super.getKeyReferencesOfType().selectWith(
-			(keyReference, keys) -> keys.anySatisfyWith(DataTypeProperty::isForeignKeyOf, keyReference),
-			realKeys
+		return ReferenceProperty.super.getKeyReferencesOfType().select((keyReference) ->
+			realKeys.anySatisfy((keyPart) -> keyPart.getReferences().contains(keyReference))
 		);
 	}
 
