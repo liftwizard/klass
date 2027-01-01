@@ -1,0 +1,13 @@
+[
+	{
+		"value": "StoreOnlyReferenceChild value 2 ✌",
+		"parent":
+		{
+			"key": "StoreOnlyReferenceParent key 2 ✌"
+		},
+		"target":
+		{
+			"key": "StoreOnlyReferenceTarget key 2 ✌"
+		}
+	}
+]

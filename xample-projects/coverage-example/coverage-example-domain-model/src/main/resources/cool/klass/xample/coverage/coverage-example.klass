@@ -3985,6 +3985,20 @@ association StoreOnlyReferenceChildHasOptionalTarget
 table STORE_ONLY_REFERENCE_CHILD
 {
     HAND_WRITTEN_TARGET: String?;
+    PARENT_KEY: String;
+}
+
+association StoreOnlyReferenceParentHasChildrenWithoutOptional
+{
+    parentOfChildWithoutOptional: StoreOnlyReferenceParent[0..1];
+    childrenWithoutOptional: StoreOnlyReferenceChild[0..*];
+
+    relationship StoreOnlyReferenceChild.optionalTarget == null
+}
+
+map association StoreOnlyReferenceParentHasChildrenWithoutOptional
+{
+    join STORE_ONLY_REFERENCE_PARENT.KEY == STORE_ONLY_REFERENCE_CHILD.PARENT_KEY;
 }
 
 map association StoreOnlyReferenceChildHasOptionalTarget
@@ -4017,6 +4031,48 @@ projection StoreOnlyReferenceParentProjection on StoreOnlyReferenceParent
             key: "StoreOnlyReferenceTarget key",
         },
     },
+    childrenWithoutOptional:
+    {
+        value: "StoreOnlyReferenceChild value",
+    },
+}
+
+projection StoreOnlyReferenceChildProjection on StoreOnlyReferenceChild
+{
+    value         : "StoreOnlyReferenceChild value",
+    parent        :
+    {
+        key: "StoreOnlyReferenceParent key",
+    },
+    target        :
+    {
+        key: "StoreOnlyReferenceTarget key",
+    },
+}
+
+service StoreOnlyReferenceChildResource on StoreOnlyReferenceChild
+{
+    /storeOnlyReferenceChild/parent/{parentKey: String[1..1]}
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.parent.key == parentKey;
+            projection  : StoreOnlyReferenceChildProjection;
+        }
+    /storeOnlyReferenceChild/withoutOptional
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.optionalTarget == null;
+            projection  : StoreOnlyReferenceChildProjection;
+        }
+    /storeOnlyReferenceChild/withOptional
+        GET
+        {
+            multiplicity: many;
+            criteria    : this.optionalTarget != null;
+            projection  : StoreOnlyReferenceChildProjection;
+        }
 }
 
 service StoreOnlyReferenceParentResource on StoreOnlyReferenceParent

@@ -35,5 +35,10 @@
 			},
 			"optionalTarget": null
 		}
+	],
+	"childrenWithoutOptional": [
+		{
+			"value": "child value 2"
+		}
 	]
 }

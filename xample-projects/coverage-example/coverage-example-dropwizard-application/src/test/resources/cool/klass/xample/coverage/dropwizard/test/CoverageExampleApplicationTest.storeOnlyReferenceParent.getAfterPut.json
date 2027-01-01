@@ -19,5 +19,10 @@
 			},
 			"optionalTarget": null
 		}
+	],
+	"childrenWithoutOptional": [
+		{
+			"value": "child value 1 put"
+		}
 	]
 }

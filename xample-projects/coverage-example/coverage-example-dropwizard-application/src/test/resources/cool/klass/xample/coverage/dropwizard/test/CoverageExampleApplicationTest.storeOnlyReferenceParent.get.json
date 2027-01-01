@@ -23,7 +23,8 @@
 					"key": "StoreOnlyReferenceTarget key 1 ☝"
 				}
 			}
-		]
+		],
+		"childrenWithoutOptional": []
 	},
 	{
 		"key": "StoreOnlyReferenceParent key 2 ✌",
@@ -45,6 +46,11 @@
 					"value": "StoreOnlyReferenceTarget value 2 ✌"
 				},
 				"optionalTarget": null
+			}
+		],
+		"childrenWithoutOptional": [
+			{
+				"value": "StoreOnlyReferenceChild value 2 ✌"
 			}
 		]
 	}
