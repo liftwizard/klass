@@ -217,6 +217,12 @@ public interface Klass
 		return properties.newWithAll(references);
 	}
 
+	@Override
+	default ImmutableList<AssociationEnd> getKeyReferences()
+	{
+		return this.getKey().flatCollect(KeyPart::getReferences).distinct();
+	}
+
 	private KeyPart getReferenceKeyPart(@Nonnull Column column)
 	{
 		return this.getDeclaredAssociationEnds()

@@ -148,6 +148,11 @@ public final class GraphQLFragmentSourceCodeGenerator
 	private static String getReferencePropertySourceCode(ReferenceProperty referenceProperty, boolean subClassMode)
 	{
 		String indentation = subClassMode ? "\t" : "";
+		String body = GraphQLFragmentSourceCodeGenerator.getReferencePropertyBody(referenceProperty, subClassMode);
+		if (body.isEmpty())
+		{
+			return "";
+		}
 		return (
 			indentation +
 			"\t" +
@@ -155,7 +160,7 @@ public final class GraphQLFragmentSourceCodeGenerator
 			"\n" +
 			indentation +
 			"\t{\n" +
-			GraphQLFragmentSourceCodeGenerator.getReferencePropertyBody(referenceProperty, subClassMode) +
+			body +
 			indentation +
 			"\t}\n"
 		);
@@ -186,25 +191,38 @@ public final class GraphQLFragmentSourceCodeGenerator
 		String keyPropertiesSourceCode = referenceProperty
 			.getType()
 			.getKeyProperties()
-			.reject(DataTypeProperty::isForeignKeyToAnotherClass)
+			.select(DataTypeProperty::isIncludedInDefaultProjection)
 			.collect((dataTypeProperty) -> String.format("%s%s%n", indentation, dataTypeProperty.getName()))
 			.makeString("");
 
 		String keyReferencesSourceCode = referenceProperty
 			.getKeyReferencesOfType()
-			.collect(
-				(associationEnd) ->
-					indentation +
-					associationEnd.getName() +
-					"\n" +
-					indentation +
-					"{\n" +
-					getKeysSourceCode(associationEnd, indentation + "\t") +
-					indentation +
-					"}\n"
-			)
+			.reject(ReferenceProperty::isPrivate)
+			.collectWith(GraphQLFragmentSourceCodeGenerator::getKeyReferenceSourceCode, indentation)
 			.makeString("");
 
 		return keyPropertiesSourceCode + keyReferencesSourceCode;
+	}
+
+	private static String getKeyReferenceSourceCode(ReferenceProperty referenceProperty, String indentation)
+	{
+		String keysSourceCode = GraphQLFragmentSourceCodeGenerator.getKeysSourceCode(
+			referenceProperty,
+			indentation + "\t"
+		);
+		if (keysSourceCode.isEmpty())
+		{
+			return "";
+		}
+		return (
+			indentation +
+			referenceProperty.getName() +
+			"\n" +
+			indentation +
+			"{\n" +
+			keysSourceCode +
+			indentation +
+			"}\n"
+		);
 	}
 }
