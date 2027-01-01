@@ -46,7 +46,6 @@ class Book
 class AbstractChapter
     abstract
 {
-    bookTitle              : String key;
     chapterNumber          : Integer key;
     text                   : String;
 }
