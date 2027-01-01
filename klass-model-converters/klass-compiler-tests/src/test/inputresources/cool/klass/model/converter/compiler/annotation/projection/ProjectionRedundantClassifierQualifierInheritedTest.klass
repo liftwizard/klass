@@ -117,3 +117,14 @@ projection ClassWithoutSuperClassProjection on ClassWithoutSuperClass
         id: "Target ID",
     },
 }
+
+projection TargetProjection on Target
+{
+    id: "Target ID",
+}
+
+projection InterfaceQualifiedProjection on ClassWithoutSuperClass
+{
+    id: "ID",
+    InterfaceWithSignature.signatureTarget: TargetProjection,
+}
