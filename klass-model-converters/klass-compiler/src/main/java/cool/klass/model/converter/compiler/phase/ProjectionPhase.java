@@ -156,7 +156,6 @@ public class ProjectionPhase
 			ctx,
 			projectionParent.getNumChildren() + 1,
 			nameContext,
-			referenceProperty.getType(),
 			projectionParent,
 			classifier,
 			referenceProperty

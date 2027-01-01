@@ -82,6 +82,9 @@ public class AntlrProjection
 	@Nonnull
 	private final AntlrCompilationUnit compilationUnitState;
 
+	@Nonnull
+	private final AntlrClassifier classifier;
+
 	private final String packageName;
 
 	private AntlrClassifierReference classifierReference;
@@ -97,8 +100,9 @@ public class AntlrProjection
 		String packageName
 	)
 	{
-		super(elementContext, ordinal, nameContext, classifier);
+		super(elementContext, ordinal, nameContext);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
+		this.classifier = Objects.requireNonNull(classifier);
 		this.packageName = Objects.requireNonNull(packageName);
 	}
 
@@ -110,6 +114,13 @@ public class AntlrProjection
 			throw new IllegalStateException();
 		}
 		this.classifierReference = Objects.requireNonNull(classifierReference);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrClassifier getClassifier()
+	{
+		return this.classifier;
 	}
 
 	@Nonnull

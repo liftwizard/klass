@@ -58,10 +58,17 @@ public class AntlrProjectionParameterizedProperty
 		@Nonnull AntlrParameterizedProperty parameterizedProperty
 	)
 	{
-		super(elementContext, ordinal, nameContext, AntlrClassifier.AMBIGUOUS);
+		super(elementContext, ordinal, nameContext);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
 		this.parameterizedProperty = Objects.requireNonNull(parameterizedProperty);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrClassifier getClassifier()
+	{
+		return AntlrClassifier.AMBIGUOUS;
 	}
 
 	@Nonnull

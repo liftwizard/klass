@@ -62,13 +62,12 @@ public class AntlrProjectionReferenceProperty
 		@Nonnull ProjectionReferencePropertyContext elementContext,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
-		@Nonnull AntlrClassifier classifier,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
 		@Nonnull AntlrClassifier classifierState,
 		@Nonnull AntlrReferenceProperty<?> referenceProperty
 	)
 	{
-		super(elementContext, ordinal, nameContext, classifier);
+		super(elementContext, ordinal, nameContext);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
 		this.referenceProperty = Objects.requireNonNull(referenceProperty);
@@ -81,6 +80,13 @@ public class AntlrProjectionReferenceProperty
 			throw new IllegalStateException();
 		}
 		this.block = Objects.requireNonNull(block);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrClassifier getClassifier()
+	{
+		return this.referenceProperty.getType();
 	}
 
 	@Nonnull

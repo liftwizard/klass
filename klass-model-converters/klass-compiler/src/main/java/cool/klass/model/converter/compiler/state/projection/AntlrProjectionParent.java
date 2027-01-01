@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.state.projection;
 
-import java.util.Objects;
-
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
@@ -41,20 +39,15 @@ import org.eclipse.collections.api.set.MutableSet;
 public abstract class AntlrProjectionParent
 	extends AntlrIdentifierElement
 {
-	@Nonnull
-	protected final AntlrClassifier classifier;
-
 	protected final MutableList<AntlrProjectionChild> children = Lists.mutable.empty();
 
 	protected AntlrProjectionParent(
 		@Nonnull ParserRuleContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
-		@Nonnull AntlrClassifier classifier
+		@Nonnull IdentifierContext nameContext
 	)
 	{
 		super(elementContext, ordinal, nameContext);
-		this.classifier = Objects.requireNonNull(classifier);
 	}
 
 	@Override
@@ -67,10 +60,7 @@ public abstract class AntlrProjectionParent
 	}
 
 	@Nonnull
-	public AntlrClassifier getClassifier()
-	{
-		return this.classifier;
-	}
+	public abstract AntlrClassifier getClassifier();
 
 	@Nonnull
 	public abstract AntlrProjection getEnclosingProjection();
