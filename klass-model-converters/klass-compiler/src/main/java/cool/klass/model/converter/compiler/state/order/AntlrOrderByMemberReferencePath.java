@@ -98,7 +98,6 @@ public class AntlrOrderByMemberReferencePath
 
 		this.elementBuilder = new OrderByMemberReferencePathBuilder(
 			(OrderByMemberReferencePathContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.orderBy.getElementBuilder(),
 			this.ordinal,

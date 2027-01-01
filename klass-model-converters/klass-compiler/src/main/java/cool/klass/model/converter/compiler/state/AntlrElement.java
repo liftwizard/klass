@@ -174,15 +174,6 @@ public abstract class AntlrElement
 		return this.getMacroElements().notEmpty();
 	}
 
-	// TODO: Build the model's macro element from the macro elements. It is a single element, so it is still the splice location.
-	@Nonnull
-	protected Optional<ElementBuilder<?>> getMacroElementBuilder()
-	{
-		return this.compilationUnit
-			.flatMap(CompilationUnit::getSpliceLocationElement)
-			.map((antlrElement) -> Objects.requireNonNull(antlrElement.getElementBuilder()));
-	}
-
 	protected SourceCodeBuilder getSourceCodeBuilder()
 	{
 		return this.compilationUnit.map(CompilationUnit::build).orElseThrow();

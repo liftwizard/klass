@@ -193,7 +193,6 @@ public class AntlrAssociation
 
 		this.associationBuilder = new AssociationBuilder(
 			(AssociationDeclarationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

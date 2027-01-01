@@ -19,7 +19,6 @@ package cool.klass.model.meta.domain.api;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -344,12 +343,6 @@ public enum PrimitiveType
 	public PrimitiveType getType()
 	{
 		return this;
-	}
-
-	@Override
-	public Optional<Element> getMacroElement()
-	{
-		return Optional.empty();
 	}
 
 	@Override

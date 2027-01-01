@@ -55,7 +55,6 @@ public class AntlrStringOperator
 		}
 		this.elementBuilder = new StringOperatorBuilder(
 			(StringOperatorContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.operatorText
 		);

@@ -26,7 +26,6 @@ import cool.klass.model.meta.domain.AssociationImpl;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
 import cool.klass.model.meta.domain.KlassImpl;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -52,7 +51,6 @@ public final class AssociationEndImpl
 
 	private AssociationEndImpl(
 		@Nonnull AssociationEndContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -63,7 +61,7 @@ public final class AssociationEndImpl
 		boolean holdsForeignKey
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, type, owningClass, multiplicity);
+		super(elementContext, sourceCode, ordinal, nameContext, type, owningClass, multiplicity);
 		this.owningAssociation = Objects.requireNonNull(owningAssociation);
 		this.holdsForeignKey = holdsForeignKey;
 	}
@@ -132,7 +130,6 @@ public final class AssociationEndImpl
 
 		public AssociationEndBuilder(
 			@Nonnull AssociationEndContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -143,16 +140,7 @@ public final class AssociationEndImpl
 			boolean holdsForeignKey
 		)
 		{
-			super(
-				elementContext,
-				macroElement,
-				sourceCode,
-				ordinal,
-				nameContext,
-				type,
-				owningClassBuilder,
-				multiplicity
-			);
+			super(elementContext, sourceCode, ordinal, nameContext, type, owningClassBuilder, multiplicity);
 			this.owningAssociation = Objects.requireNonNull(owningAssociation);
 			this.holdsForeignKey = holdsForeignKey;
 		}
@@ -175,7 +163,6 @@ public final class AssociationEndImpl
 		{
 			return new AssociationEndImpl(
 				(AssociationEndContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

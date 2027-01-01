@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain.value;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
 import cool.klass.model.meta.domain.api.value.ParameterReference;
@@ -39,12 +37,11 @@ public final class ParameterReferenceImpl
 
 	private ParameterReferenceImpl(
 		@Nonnull ParameterReferenceContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull ParameterImpl parameter
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.parameter = Objects.requireNonNull(parameter);
 	}
 
@@ -70,12 +67,11 @@ public final class ParameterReferenceImpl
 
 		public ParameterReferenceBuilder(
 			@Nonnull ParameterReferenceContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull ParameterBuilder parameterBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.parameterBuilder = Objects.requireNonNull(parameterBuilder);
 		}
 
@@ -85,7 +81,6 @@ public final class ParameterReferenceImpl
 		{
 			return new ParameterReferenceImpl(
 				(ParameterReferenceContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.parameterBuilder.getElement()
 			);

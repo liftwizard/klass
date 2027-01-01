@@ -107,7 +107,6 @@ public class AntlrProjectionDataTypeProperty
 		}
 		this.projectionDataTypePropertyBuilder = new ProjectionDataTypePropertyBuilder(
 			(ProjectionPrimitiveMemberContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

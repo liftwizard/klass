@@ -152,7 +152,6 @@ public class AntlrOrderBy
 		}
 		this.elementBuilder = new OrderByBuilder(
 			this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.thisContext.getElementBuilder()
 		);

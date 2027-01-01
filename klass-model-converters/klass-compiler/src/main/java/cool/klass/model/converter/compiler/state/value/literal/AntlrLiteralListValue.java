@@ -66,7 +66,6 @@ public class AntlrLiteralListValue
 		}
 		this.elementBuilder = new LiteralListValueBuilder(
 			(LiteralListContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.getInferredType().getTypeGetter()
 		);

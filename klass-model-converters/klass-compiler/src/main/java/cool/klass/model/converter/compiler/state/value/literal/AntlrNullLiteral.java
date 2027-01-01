@@ -55,7 +55,6 @@ public class AntlrNullLiteral
 		}
 		this.elementBuilder = new NullLiteralBuilder(
 			(NullLiteralContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder()
 		);
 		return this.elementBuilder;

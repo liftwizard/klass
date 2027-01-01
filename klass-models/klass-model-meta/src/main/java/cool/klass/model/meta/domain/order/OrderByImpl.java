@@ -17,7 +17,6 @@
 package cool.klass.model.meta.domain.order;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -25,7 +24,6 @@ import javax.annotation.Nullable;
 import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AbstractElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.order.OrderBy;
 import cool.klass.model.meta.domain.api.order.OrderByMemberReferencePath;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -45,12 +43,11 @@ public final class OrderByImpl
 
 	private OrderByImpl(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractClassifier thisContext
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.thisContext = Objects.requireNonNull(thisContext);
 	}
 
@@ -75,12 +72,11 @@ public final class OrderByImpl
 
 		public OrderByBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull ClassifierBuilder<?> thisContextBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.thisContextBuilder = Objects.requireNonNull(thisContextBuilder);
 		}
 
@@ -95,12 +91,7 @@ public final class OrderByImpl
 		@Nonnull
 		protected OrderByImpl buildUnsafe()
 		{
-			return new OrderByImpl(
-				this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
-				this.sourceCode.build(),
-				this.thisContextBuilder.getElement()
-			);
+			return new OrderByImpl(this.elementContext, this.sourceCode.build(), this.thisContextBuilder.getElement());
 		}
 
 		@Override

@@ -61,7 +61,6 @@ public final class AntlrIntegerLiteralValue
 		}
 		this.elementBuilder = new IntegerLiteralValueBuilder(
 			(IntegerLiteralContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.value
 		);

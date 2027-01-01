@@ -16,12 +16,9 @@
 
 package cool.klass.model.meta.domain.value.literal;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
 import cool.klass.model.meta.domain.api.value.literal.FloatingPointLiteralValue;
@@ -35,12 +32,11 @@ public final class FloatingPointLiteralValueImpl
 
 	private FloatingPointLiteralValueImpl(
 		@Nonnull FloatingPointLiteralContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		double value
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.value = value;
 	}
 
@@ -64,12 +60,11 @@ public final class FloatingPointLiteralValueImpl
 
 		public FloatingPointLiteralValueBuilder(
 			@Nonnull FloatingPointLiteralContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			double value
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.value = value;
 		}
 
@@ -79,7 +74,6 @@ public final class FloatingPointLiteralValueImpl
 		{
 			return new FloatingPointLiteralValueImpl(
 				(FloatingPointLiteralContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.value
 			);

@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.TopLevelElement;
 import cool.klass.model.meta.domain.api.source.PackageableElementWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -39,14 +37,13 @@ public abstract class AbstractPackageableElement
 
 	protected AbstractPackageableElement(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull String packageName
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+		super(elementContext, sourceCode, ordinal, nameContext);
 		this.packageName = Objects.requireNonNull(packageName);
 	}
 
@@ -73,14 +70,13 @@ public abstract class AbstractPackageableElement
 
 		protected PackageableElementBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
 			@Nonnull String packageName
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+			super(elementContext, sourceCode, ordinal, nameContext);
 			this.packageName = Objects.requireNonNull(packageName);
 		}
 	}

@@ -46,7 +46,6 @@ public class AntlrMaxPropertyValidation
 		}
 		this.elementBuilder = new MaxPropertyValidationBuilder(
 			(MaxValidationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.owningProperty.getElementBuilder(),
 			this.number

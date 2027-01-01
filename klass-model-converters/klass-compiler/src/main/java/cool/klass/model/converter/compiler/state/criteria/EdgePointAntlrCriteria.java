@@ -93,7 +93,6 @@ public class EdgePointAntlrCriteria
 		}
 		this.elementBuilder = new EdgePointCriteriaBuilder(
 			(CriteriaEdgePointContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.memberExpressionValue.build()
 		);

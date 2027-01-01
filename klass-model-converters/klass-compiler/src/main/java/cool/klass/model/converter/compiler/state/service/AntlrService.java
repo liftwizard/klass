@@ -335,7 +335,6 @@ public class AntlrService
 		ServiceMultiplicity serviceMultiplicity = this.serviceMultiplicity.getServiceMultiplicity();
 		this.elementBuilder = new ServiceBuilder(
 			(ServiceDeclarationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			urlBuilder,
 			verb,

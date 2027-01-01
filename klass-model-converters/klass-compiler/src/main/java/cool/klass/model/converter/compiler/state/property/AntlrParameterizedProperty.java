@@ -134,7 +134,6 @@ public class AntlrParameterizedProperty
 
 		this.parameterizedPropertyBuilder = new ParameterizedPropertyBuilder(
 			(ParameterizedPropertyContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

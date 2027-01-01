@@ -24,7 +24,6 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.InterfaceImpl.InterfaceBuilder;
 import cool.klass.model.meta.domain.api.Classifier;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Interface;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
@@ -73,14 +72,13 @@ public abstract class AbstractClassifier
 
 	protected AbstractClassifier(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull String packageName
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+		super(elementContext, sourceCode, ordinal, nameContext, packageName);
 	}
 
 	@Override
@@ -381,14 +379,13 @@ public abstract class AbstractClassifier
 
 		protected ClassifierBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
 			@Nonnull String packageName
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+			super(elementContext, sourceCode, ordinal, nameContext, packageName);
 		}
 
 		public void setDeclaredDataTypeProperties(

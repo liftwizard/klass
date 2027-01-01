@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.EnumerationImpl.EnumerationBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.EnumerationLiteralWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -39,7 +38,6 @@ public final class EnumerationLiteralImpl
 
 	private EnumerationLiteralImpl(
 		@Nonnull EnumerationLiteralContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -47,7 +45,7 @@ public final class EnumerationLiteralImpl
 		@Nonnull Optional<String> prettyName
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, enumeration);
+		super(elementContext, sourceCode, ordinal, nameContext, enumeration);
 		this.prettyName = Objects.requireNonNull(prettyName);
 	}
 
@@ -76,7 +74,6 @@ public final class EnumerationLiteralImpl
 
 		public EnumerationLiteralBuilder(
 			@Nonnull EnumerationLiteralContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -84,7 +81,7 @@ public final class EnumerationLiteralImpl
 			@Nonnull EnumerationBuilder enumerationBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+			super(elementContext, sourceCode, ordinal, nameContext);
 			this.prettyName = Objects.requireNonNull(prettyName);
 			this.enumerationBuilder = Objects.requireNonNull(enumerationBuilder);
 		}
@@ -95,7 +92,6 @@ public final class EnumerationLiteralImpl
 		{
 			return new EnumerationLiteralImpl(
 				(EnumerationLiteralContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

@@ -80,7 +80,6 @@ public class AntlrUserLiteral
 
 		this.elementBuilder = new UserLiteralBuilder(
 			(NativeLiteralContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			userElementBuilder.get()
 		);

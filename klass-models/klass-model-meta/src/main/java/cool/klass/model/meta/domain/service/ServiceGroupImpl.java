@@ -17,7 +17,6 @@
 package cool.klass.model.meta.domain.service;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -25,7 +24,6 @@ import javax.annotation.Nullable;
 import cool.klass.model.meta.domain.AbstractPackageableElement;
 import cool.klass.model.meta.domain.KlassImpl;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.service.url.Url;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -46,7 +44,6 @@ public final class ServiceGroupImpl
 
 	private ServiceGroupImpl(
 		@Nonnull ServiceGroupDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -54,7 +51,7 @@ public final class ServiceGroupImpl
 		@Nonnull KlassImpl klass
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+		super(elementContext, sourceCode, ordinal, nameContext, packageName);
 		this.klass = Objects.requireNonNull(klass);
 	}
 
@@ -99,7 +96,6 @@ public final class ServiceGroupImpl
 
 		public ServiceGroupBuilder(
 			@Nonnull ServiceGroupDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -107,7 +103,7 @@ public final class ServiceGroupImpl
 			@Nonnull KlassBuilder klassBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+			super(elementContext, sourceCode, ordinal, nameContext, packageName);
 			this.klassBuilder = Objects.requireNonNull(klassBuilder);
 		}
 
@@ -122,7 +118,6 @@ public final class ServiceGroupImpl
 		{
 			return new ServiceGroupImpl(
 				(ServiceGroupDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

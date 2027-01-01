@@ -61,7 +61,6 @@ public final class AntlrBooleanLiteralValue
 		}
 		this.elementBuilder = new BooleanLiteralValueBuilder(
 			(BooleanLiteralContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.value
 		);

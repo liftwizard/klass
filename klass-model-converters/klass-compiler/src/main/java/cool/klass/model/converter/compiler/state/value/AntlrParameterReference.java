@@ -71,7 +71,6 @@ public class AntlrParameterReference
 		}
 		this.elementBuilder = new ParameterReferenceBuilder(
 			(ParameterReferenceContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.antlrParameter.getElementBuilder()
 		);

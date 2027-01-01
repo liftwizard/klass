@@ -118,7 +118,6 @@ public class AntlrEnumerationProperty
 
 		this.elementBuilder = new EnumerationPropertyBuilder(
 			(EnumerationPropertyContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

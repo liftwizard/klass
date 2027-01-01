@@ -96,7 +96,6 @@ public class AntlrPrimitiveProperty
 
 		this.elementBuilder = new PrimitivePropertyBuilder(
 			(PrimitivePropertyContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

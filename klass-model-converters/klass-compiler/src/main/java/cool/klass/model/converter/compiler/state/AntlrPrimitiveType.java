@@ -112,7 +112,7 @@ public final class AntlrPrimitiveType
 	@Override
 	public PrimitiveTypeBuilder getElementBuilder()
 	{
-		return new PrimitiveTypeBuilder(this.getElementContext(), this.getMacroElementBuilder(), this.primitiveType);
+		return new PrimitiveTypeBuilder(this.getElementContext(), this.primitiveType);
 	}
 
 	@Override

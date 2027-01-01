@@ -384,7 +384,6 @@ public class AntlrClass
 
 		this.klassBuilder = new KlassBuilder(
 			(ClassDeclarationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

@@ -53,7 +53,6 @@ public class AntlrAndCriteria
 		}
 		this.elementBuilder = new AndCriteriaBuilder(
 			(CriteriaExpressionAndContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.left.build(),
 			this.right.build()

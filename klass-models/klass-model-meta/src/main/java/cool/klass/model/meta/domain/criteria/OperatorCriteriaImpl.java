@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain.criteria;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.criteria.OperatorCriteria;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -47,14 +45,13 @@ public final class OperatorCriteriaImpl
 
 	private OperatorCriteriaImpl(
 		@Nonnull CriteriaOperatorContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractOperator operator,
 		@Nonnull AbstractExpressionValue sourceValue,
 		@Nonnull AbstractExpressionValue targetValue
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.operator = Objects.requireNonNull(operator);
 		this.sourceValue = Objects.requireNonNull(sourceValue);
 		this.targetValue = Objects.requireNonNull(targetValue);
@@ -102,14 +99,13 @@ public final class OperatorCriteriaImpl
 
 		public OperatorCriteriaBuilder(
 			@Nonnull CriteriaOperatorContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull AbstractOperatorBuilder<?> operator,
 			@Nonnull AbstractExpressionValueBuilder<?> sourceValue,
 			@Nonnull AbstractExpressionValueBuilder<?> targetValue
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.operator = Objects.requireNonNull(operator);
 			this.sourceValue = Objects.requireNonNull(sourceValue);
 			this.targetValue = Objects.requireNonNull(targetValue);
@@ -121,7 +117,6 @@ public final class OperatorCriteriaImpl
 		{
 			return new OperatorCriteriaImpl(
 				(CriteriaOperatorContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.operator.build(),
 				this.sourceValue.build(),

@@ -135,7 +135,6 @@ public class AntlrProjectionProjectionReference
 
 		this.projectionProjectionReferenceBuilder = new ProjectionProjectionReferenceBuilder(
 			(ProjectionProjectionReferenceContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

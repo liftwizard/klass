@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.NamedElementWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -42,13 +40,12 @@ public abstract class AbstractNamedElement
 
 	protected AbstractNamedElement(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull ParserRuleContext nameContext
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal);
+		super(elementContext, sourceCode, ordinal);
 		this.nameContext = Objects.requireNonNull(nameContext);
 		this.name = nameContext.getText();
 	}
@@ -87,13 +84,12 @@ public abstract class AbstractNamedElement
 
 		protected NamedElementBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull ParserRuleContext nameContext
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal);
+			super(elementContext, sourceCode, ordinal);
 			this.nameContext = Objects.requireNonNull(nameContext);
 		}
 

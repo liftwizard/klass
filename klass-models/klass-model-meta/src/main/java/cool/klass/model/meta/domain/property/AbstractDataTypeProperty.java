@@ -26,7 +26,6 @@ import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.DataType.DataTypeGetter;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
 import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.domain.api.property.Aggregation;
@@ -89,7 +88,6 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 
 	protected AbstractDataTypeProperty(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -98,7 +96,7 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 		boolean isOptional
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, dataType, owningClassifier);
+		super(elementContext, sourceCode, ordinal, nameContext, dataType, owningClassifier);
 		this.optional = isOptional;
 	}
 
@@ -332,7 +330,6 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 
 		protected DataTypePropertyBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -341,7 +338,7 @@ public abstract class AbstractDataTypeProperty<T extends DataType>
 			boolean isOptional
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, typeBuilder, owningClassifierBuilder);
+			super(elementContext, sourceCode, ordinal, nameContext, typeBuilder, owningClassifierBuilder);
 			this.isOptional = isOptional;
 		}
 

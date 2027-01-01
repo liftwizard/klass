@@ -196,7 +196,6 @@ public class AntlrServiceProjectionDispatch
 		}
 		this.elementBuilder = new ServiceProjectionDispatchBuilder(
 			(ServiceProjectionDispatchContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.projectionReference.getReferencedDeclaration().getElementBuilder()
 		);

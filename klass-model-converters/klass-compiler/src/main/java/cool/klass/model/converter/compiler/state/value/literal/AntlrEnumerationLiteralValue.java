@@ -111,7 +111,6 @@ public final class AntlrEnumerationLiteralValue
 		}
 		this.elementBuilder = new EnumerationLiteralValueBuilder(
 			this.getElementContext(),
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.enumerationLiteral.getElementBuilder()
 		);

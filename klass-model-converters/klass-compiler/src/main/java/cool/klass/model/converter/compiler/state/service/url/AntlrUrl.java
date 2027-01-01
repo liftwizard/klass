@@ -282,7 +282,6 @@ public class AntlrUrl
 
 		this.elementBuilder = new UrlBuilder(
 			(UrlDeclarationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.serviceGroup.getElementBuilder()
 		);

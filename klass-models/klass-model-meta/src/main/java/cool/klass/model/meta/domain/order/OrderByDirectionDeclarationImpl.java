@@ -17,13 +17,11 @@
 package cool.klass.model.meta.domain.order;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.order.OrderByDirection;
 import cool.klass.model.meta.domain.api.order.OrderByDirectionDeclaration;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -39,12 +37,11 @@ public final class OrderByDirectionDeclarationImpl
 
 	private OrderByDirectionDeclarationImpl(
 		@Nonnull OrderByDirectionContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull OrderByDirection orderByDirection
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.orderByDirection = Objects.requireNonNull(orderByDirection);
 	}
 
@@ -70,12 +67,11 @@ public final class OrderByDirectionDeclarationImpl
 
 		public OrderByDirectionDeclarationBuilder(
 			@Nonnull OrderByDirectionContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull OrderByDirection orderByDirection
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.orderByDirection = Objects.requireNonNull(orderByDirection);
 		}
 
@@ -85,7 +81,6 @@ public final class OrderByDirectionDeclarationImpl
 		{
 			return new OrderByDirectionDeclarationImpl(
 				(OrderByDirectionContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.orderByDirection
 			);

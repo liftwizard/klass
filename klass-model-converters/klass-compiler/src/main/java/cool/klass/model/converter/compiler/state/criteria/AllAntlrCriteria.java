@@ -55,7 +55,6 @@ public class AllAntlrCriteria
 		}
 		this.elementBuilder = new AllCriteriaBuilder(
 			(CriteriaAllContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder()
 		);
 		return this.elementBuilder;

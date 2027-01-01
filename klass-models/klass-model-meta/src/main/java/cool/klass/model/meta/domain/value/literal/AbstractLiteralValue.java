@@ -16,12 +16,9 @@
 
 package cool.klass.model.meta.domain.value.literal;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
 import cool.klass.model.meta.domain.api.value.literal.LiteralValue;
@@ -32,13 +29,9 @@ public abstract class AbstractLiteralValue
 	extends AbstractExpressionValue
 	implements LiteralValue
 {
-	protected AbstractLiteralValue(
-		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
-		@Nullable SourceCode sourceCode
-	)
+	protected AbstractLiteralValue(@Nonnull ParserRuleContext elementContext, @Nullable SourceCode sourceCode)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 	}
 
 	public abstract static class AbstractLiteralValueBuilder<BuiltElement extends AbstractLiteralValue>
@@ -46,11 +39,10 @@ public abstract class AbstractLiteralValue
 	{
 		protected AbstractLiteralValueBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 		}
 	}
 }

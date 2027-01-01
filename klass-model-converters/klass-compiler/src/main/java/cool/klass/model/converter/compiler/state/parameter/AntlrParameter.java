@@ -184,7 +184,6 @@ public class AntlrParameter
 		}
 		this.elementBuilder = new ParameterBuilder(
 			this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

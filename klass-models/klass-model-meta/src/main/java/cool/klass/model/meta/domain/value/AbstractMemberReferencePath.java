@@ -17,14 +17,12 @@
 package cool.klass.model.meta.domain.value;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.KlassImpl;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -50,14 +48,13 @@ public abstract class AbstractMemberReferencePath
 
 	protected AbstractMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull KlassImpl klass,
 		@Nonnull ImmutableList<AssociationEnd> associationEnds,
 		@Nonnull AbstractDataTypeProperty<?> property
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.klass = Objects.requireNonNull(klass);
 		this.associationEnds = Objects.requireNonNull(associationEnds);
 		this.property = Objects.requireNonNull(property);
@@ -98,14 +95,13 @@ public abstract class AbstractMemberReferencePath
 
 		protected AbstractMemberReferencePathBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull KlassBuilder klassBuilder,
 			@Nonnull ImmutableList<AssociationEndBuilder> associationEndBuilders,
 			@Nonnull DataTypePropertyBuilder<?, ?, ?> propertyBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.klassBuilder = Objects.requireNonNull(klassBuilder);
 			this.associationEndBuilders = Objects.requireNonNull(associationEndBuilders);
 			this.propertyBuilder = Objects.requireNonNull(propertyBuilder);

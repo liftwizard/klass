@@ -48,7 +48,6 @@ public class AntlrMaxLengthPropertyValidation
 		}
 		this.elementBuilder = new MaxLengthPropertyValidationBuilder(
 			(MaxLengthValidationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.owningProperty.getElementBuilder(),
 			this.number

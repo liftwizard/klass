@@ -16,14 +16,11 @@
 
 package cool.klass.model.meta.domain.property;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -38,7 +35,6 @@ public final class AssociationEndSignatureImpl
 {
 	private AssociationEndSignatureImpl(
 		@Nonnull AssociationEndSignatureContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -47,7 +43,7 @@ public final class AssociationEndSignatureImpl
 		@Nonnull Multiplicity multiplicity
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, type, owningClassifier, multiplicity);
+		super(elementContext, sourceCode, ordinal, nameContext, type, owningClassifier, multiplicity);
 	}
 
 	@Nonnull
@@ -74,7 +70,6 @@ public final class AssociationEndSignatureImpl
 	{
 		public AssociationEndSignatureBuilder(
 			@Nonnull AssociationEndSignatureContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -83,16 +78,7 @@ public final class AssociationEndSignatureImpl
 			@Nonnull Multiplicity multiplicity
 		)
 		{
-			super(
-				elementContext,
-				macroElement,
-				sourceCode,
-				ordinal,
-				nameContext,
-				type,
-				owningClassifierBuilder,
-				multiplicity
-			);
+			super(elementContext, sourceCode, ordinal, nameContext, type, owningClassifierBuilder, multiplicity);
 		}
 
 		@Override
@@ -101,7 +87,6 @@ public final class AssociationEndSignatureImpl
 		{
 			return new AssociationEndSignatureImpl(
 				(AssociationEndSignatureContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

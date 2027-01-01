@@ -228,7 +228,6 @@ public class AntlrServiceGroup
 
 		this.serviceGroupBuilder = new ServiceGroupBuilder(
 			(ServiceGroupDeclarationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

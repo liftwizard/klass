@@ -103,7 +103,6 @@ public class AntlrTypeMemberReferencePath
 
 		this.elementBuilder = new TypeMemberReferencePathBuilder(
 			(TypeMemberReferencePathContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.getKlass().getElementBuilder(),
 			associationEndBuilders,

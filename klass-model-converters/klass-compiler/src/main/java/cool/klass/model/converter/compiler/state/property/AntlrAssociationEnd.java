@@ -162,7 +162,6 @@ public class AntlrAssociationEnd
 		// TODO: 🔗 Set association end's opposite
 		this.associationEnd = new AssociationEndBuilder(
 			this.getElementContext(),
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

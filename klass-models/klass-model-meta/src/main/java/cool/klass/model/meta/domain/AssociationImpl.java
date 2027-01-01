@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.source.AssociationWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -45,14 +43,13 @@ public final class AssociationImpl
 
 	private AssociationImpl(
 		@Nonnull AssociationDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull String packageName
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+		super(elementContext, sourceCode, ordinal, nameContext, packageName);
 	}
 
 	@Nonnull
@@ -114,14 +111,13 @@ public final class AssociationImpl
 
 		public AssociationBuilder(
 			@Nonnull AssociationDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
 			@Nonnull String packageName
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+			super(elementContext, sourceCode, ordinal, nameContext, packageName);
 		}
 
 		public void setAssociationEndBuilders(@Nonnull ImmutableList<AssociationEndBuilder> associationEndBuilders)
@@ -140,7 +136,6 @@ public final class AssociationImpl
 		{
 			return new AssociationImpl(
 				(AssociationDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

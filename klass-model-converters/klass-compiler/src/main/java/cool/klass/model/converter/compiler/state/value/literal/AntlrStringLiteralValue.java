@@ -82,7 +82,6 @@ public final class AntlrStringLiteralValue
 		}
 		this.elementBuilder = new StringLiteralValueBuilder(
 			(StringLiteralContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.value
 		);

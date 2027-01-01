@@ -164,7 +164,6 @@ public class AntlrProjection
 
 		this.projectionBuilder = new ProjectionBuilder(
 			(ProjectionDeclarationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

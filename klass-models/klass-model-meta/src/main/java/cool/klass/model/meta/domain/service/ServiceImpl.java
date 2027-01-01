@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.order.OrderBy;
 import cool.klass.model.meta.domain.api.service.Service;
@@ -64,14 +63,13 @@ public final class ServiceImpl
 
 	private ServiceImpl(
 		@Nonnull ServiceDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull UrlImpl url,
 		@Nonnull Verb verb,
 		@Nonnull ServiceMultiplicity serviceMultiplicity
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.url = Objects.requireNonNull(url);
 		this.verb = Objects.requireNonNull(verb);
 		this.serviceMultiplicity = Objects.requireNonNull(serviceMultiplicity);
@@ -220,14 +218,13 @@ public final class ServiceImpl
 
 		public ServiceBuilder(
 			@Nonnull ServiceDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull UrlBuilder urlBuilder,
 			@Nonnull Verb verb,
 			@Nonnull ServiceMultiplicity serviceMultiplicity
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.urlBuilder = Objects.requireNonNull(urlBuilder);
 			this.verb = Objects.requireNonNull(verb);
 			this.serviceMultiplicity = Objects.requireNonNull(serviceMultiplicity);
@@ -304,7 +301,6 @@ public final class ServiceImpl
 		{
 			var service = new ServiceImpl(
 				(ServiceDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.urlBuilder.getElement(),
 				this.verb,

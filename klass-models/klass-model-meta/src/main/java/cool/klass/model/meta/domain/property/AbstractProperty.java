@@ -17,7 +17,6 @@
 package cool.klass.model.meta.domain.property;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -26,7 +25,6 @@ import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AbstractTypedElement;
 import cool.klass.model.meta.domain.api.Classifier;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Type;
 import cool.klass.model.meta.domain.api.Type.TypeGetter;
 import cool.klass.model.meta.domain.api.property.Property;
@@ -44,7 +42,6 @@ public abstract class AbstractProperty<T extends Type>
 
 	protected AbstractProperty(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -52,7 +49,7 @@ public abstract class AbstractProperty<T extends Type>
 		@Nonnull AbstractClassifier owningClassifier
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, type);
+		super(elementContext, sourceCode, ordinal, nameContext, type);
 		this.owningClassifier = Objects.requireNonNull(owningClassifier);
 	}
 
@@ -75,7 +72,6 @@ public abstract class AbstractProperty<T extends Type>
 
 		protected PropertyBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -83,7 +79,7 @@ public abstract class AbstractProperty<T extends Type>
 			@Nonnull ClassifierBuilder<?> owningClassifierBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, typeBuilder);
+			super(elementContext, sourceCode, ordinal, nameContext, typeBuilder);
 			this.owningClassifierBuilder = Objects.requireNonNull(owningClassifierBuilder);
 		}
 	}

@@ -227,7 +227,6 @@ public class AntlrModifier
 		}
 		this.elementBuilder = new ModifierBuilder(
 			this.getElementContext(),
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.surroundingElement.getElementBuilder()

@@ -16,14 +16,11 @@
 
 package cool.klass.model.meta.domain.property;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.KlassImpl;
 import cool.klass.model.meta.domain.KlassImpl.KlassBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -42,7 +39,6 @@ public final class ParameterizedPropertyImpl
 
 	private ParameterizedPropertyImpl(
 		@Nonnull ParameterizedPropertyContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -51,7 +47,7 @@ public final class ParameterizedPropertyImpl
 		@Nonnull Multiplicity multiplicity
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, type, owningClass, multiplicity);
+		super(elementContext, sourceCode, ordinal, nameContext, type, owningClass, multiplicity);
 	}
 
 	@Nonnull
@@ -73,7 +69,6 @@ public final class ParameterizedPropertyImpl
 	{
 		public ParameterizedPropertyBuilder(
 			@Nonnull ParameterizedPropertyContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -82,16 +77,7 @@ public final class ParameterizedPropertyImpl
 			@Nonnull Multiplicity multiplicity
 		)
 		{
-			super(
-				elementContext,
-				macroElement,
-				sourceCode,
-				ordinal,
-				nameContext,
-				type,
-				owningClassBuilder,
-				multiplicity
-			);
+			super(elementContext, sourceCode, ordinal, nameContext, type, owningClassBuilder, multiplicity);
 		}
 
 		@Override
@@ -100,7 +86,6 @@ public final class ParameterizedPropertyImpl
 		{
 			return new ParameterizedPropertyImpl(
 				(ParameterizedPropertyContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

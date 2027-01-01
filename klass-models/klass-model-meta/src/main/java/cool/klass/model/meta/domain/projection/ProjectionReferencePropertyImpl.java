@@ -24,7 +24,6 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.api.Classifier;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.source.ClassifierWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -50,7 +49,6 @@ public final class ProjectionReferencePropertyImpl
 
 	private ProjectionReferencePropertyImpl(
 		@Nonnull ProjectionReferencePropertyContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -59,7 +57,7 @@ public final class ProjectionReferencePropertyImpl
 		@Nonnull ReferencePropertyWithSourceCode referenceProperty
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+		super(elementContext, sourceCode, ordinal, nameContext);
 		this.parent = Objects.requireNonNull(parent);
 		this.classifier = Objects.requireNonNull(classifier);
 		this.referenceProperty = Objects.requireNonNull(referenceProperty);
@@ -108,7 +106,6 @@ public final class ProjectionReferencePropertyImpl
 
 		public ProjectionReferencePropertyBuilder(
 			@Nonnull ProjectionReferencePropertyContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -117,7 +114,7 @@ public final class ProjectionReferencePropertyImpl
 			@Nonnull ReferencePropertyBuilder<?, ?, ?> referencePropertyBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+			super(elementContext, sourceCode, ordinal, nameContext);
 			this.parentBuilder = Objects.requireNonNull(parentBuilder);
 			this.classifierBuilder = Objects.requireNonNull(classifierBuilder);
 			this.referencePropertyBuilder = Objects.requireNonNull(referencePropertyBuilder);
@@ -129,7 +126,6 @@ public final class ProjectionReferencePropertyImpl
 		{
 			return new ProjectionReferencePropertyImpl(
 				(ProjectionReferencePropertyContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

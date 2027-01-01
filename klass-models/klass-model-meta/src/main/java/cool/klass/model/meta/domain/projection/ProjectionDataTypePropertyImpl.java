@@ -26,7 +26,6 @@ import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AbstractIdentifierElement;
 import cool.klass.model.meta.domain.api.Classifier;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -59,7 +58,6 @@ public final class ProjectionDataTypePropertyImpl
 
 	private ProjectionDataTypePropertyImpl(
 		@Nonnull ProjectionPrimitiveMemberContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -70,7 +68,7 @@ public final class ProjectionDataTypePropertyImpl
 		@Nonnull AbstractDataTypeProperty<?> property
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+		super(elementContext, sourceCode, ordinal, nameContext);
 		this.headerContext = Objects.requireNonNull(headerContext);
 		this.headerText = Objects.requireNonNull(headerText);
 		this.parent = Objects.requireNonNull(parent);
@@ -134,7 +132,6 @@ public final class ProjectionDataTypePropertyImpl
 
 		public ProjectionDataTypePropertyBuilder(
 			@Nonnull ProjectionPrimitiveMemberContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -145,7 +142,7 @@ public final class ProjectionDataTypePropertyImpl
 			@Nonnull DataTypePropertyBuilder<?, ?, ?> propertyBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+			super(elementContext, sourceCode, ordinal, nameContext);
 			this.headerContext = Objects.requireNonNull(headerContext);
 			this.headerText = Objects.requireNonNull(headerText);
 			this.parentBuilder = Objects.requireNonNull(parentBuilder);
@@ -159,7 +156,6 @@ public final class ProjectionDataTypePropertyImpl
 		{
 			return new ProjectionDataTypePropertyImpl(
 				(ProjectionPrimitiveMemberContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),
