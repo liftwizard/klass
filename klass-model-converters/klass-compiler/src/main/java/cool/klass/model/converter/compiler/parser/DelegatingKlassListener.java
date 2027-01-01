@@ -118,6 +118,7 @@ import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertySignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
@@ -132,6 +133,7 @@ import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceCo
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.QueryParameterListContext;
+import cool.klass.model.meta.grammar.KlassParser.ReferencePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceBodyContext;
@@ -1948,6 +1950,34 @@ public class DelegatingKlassListener
 	public void exitAssociationEndReference(AssociationEndReferenceContext ctx)
 	{
 		this.getDelegate().exitAssociationEndReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterReferencePropertyReference(ReferencePropertyReferenceContext ctx)
+	{
+		this.getDelegate().enterReferencePropertyReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitReferencePropertyReference(ReferencePropertyReferenceContext ctx)
+	{
+		this.getDelegate().exitReferencePropertyReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterParameterizedPropertyReference(ParameterizedPropertyReferenceContext ctx)
+	{
+		this.getDelegate().enterParameterizedPropertyReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitParameterizedPropertyReference(ParameterizedPropertyReferenceContext ctx)
+	{
+		this.getDelegate().exitParameterizedPropertyReference(ctx);
 	}
 
 	@Override

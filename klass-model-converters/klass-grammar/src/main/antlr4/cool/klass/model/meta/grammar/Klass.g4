@@ -66,10 +66,10 @@ projectionBlock: '{' projectionBody '}';
 projectionBody: projectionMember*;
 projectionMember: projectionPrimitiveMember | projectionReferenceProperty | projectionParameterizedProperty | projectionProjectionReference;
 // TODO: Rename projectionPrimitiveMember --> projectionDataTypeMember
-projectionPrimitiveMember: (classifierReference '.')? identifier ':' header ',';
-projectionReferenceProperty: (classifierReference '.')? identifier ':' projectionBlock ',';
-projectionProjectionReference: (classifierReference '.')? identifier ':' projectionReference ',';
-projectionParameterizedProperty: (classifierReference '.')? identifier argumentList ':' projectionBlock ',';
+projectionPrimitiveMember: (classifierReference '.')? dataTypePropertyReference ':' header ',';
+projectionReferenceProperty: (classifierReference '.')? referencePropertyReference ':' projectionBlock ',';
+projectionProjectionReference: (classifierReference '.')? referencePropertyReference ':' projectionReference ',';
+projectionParameterizedProperty: (classifierReference '.')? parameterizedPropertyReference argumentList ':' projectionBlock ',';
 header: StringLiteral;
 
 // service
@@ -296,6 +296,8 @@ enumerationReference: identifier;
 projectionReference: identifier;
 dataTypePropertyReference: identifier;
 associationEndReference: identifier;
+referencePropertyReference: identifier;
+parameterizedPropertyReference: identifier;
 parameterReference: identifier;
 
 thisMemberReferencePath: 'this' ('.' associationEndReference)* '.' dataTypePropertyReference;

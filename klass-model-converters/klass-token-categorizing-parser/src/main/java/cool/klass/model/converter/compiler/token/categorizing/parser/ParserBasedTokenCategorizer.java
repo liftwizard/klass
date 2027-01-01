@@ -64,15 +64,14 @@ import cool.klass.model.meta.grammar.KlassParser.ParameterModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertySignatureContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitiveParameterDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
-import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
-import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.ReferencePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCategoryModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaKeywordContext;
@@ -231,7 +230,13 @@ public class ParserBasedTokenCategorizer
 	public void enterDataTypePropertyReference(DataTypePropertyReferenceContext ctx)
 	{
 		// TODO: This could factor in what kind of property is referenced
-		this.put(ctx.identifier().getStart(), TokenCategory.PROPERTY_REFERENCE);
+		// TODO: Rename Primitive to Data
+		this.put(
+			ctx.identifier().getStart(),
+			ctx.getParent() instanceof ProjectionPrimitiveMemberContext ?
+				TokenCategory.DATA_TYPE_PROPERTY_REFERENCE :
+				TokenCategory.PROPERTY_REFERENCE
+		);
 	}
 
 	@Override
@@ -347,27 +352,14 @@ public class ParserBasedTokenCategorizer
 		this.put(ctx.KEYWORD_ON().getSymbol(), TokenCategory.KEYWORD_ON);
 	}
 
-	// TODO: Rename Primitive to Data
 	@Override
-	public void enterProjectionPrimitiveMember(ProjectionPrimitiveMemberContext ctx)
-	{
-		this.put(ctx.identifier().getStart(), TokenCategory.DATA_TYPE_PROPERTY_REFERENCE);
-	}
-
-	@Override
-	public void enterProjectionReferenceProperty(ProjectionReferencePropertyContext ctx)
+	public void enterReferencePropertyReference(ReferencePropertyReferenceContext ctx)
 	{
 		this.put(ctx.identifier().getStart(), TokenCategory.ASSOCIATION_END_REFERENCE);
 	}
 
 	@Override
-	public void enterProjectionProjectionReference(ProjectionProjectionReferenceContext ctx)
-	{
-		this.put(ctx.identifier().getStart(), TokenCategory.ASSOCIATION_END_REFERENCE);
-	}
-
-	@Override
-	public void enterProjectionParameterizedProperty(ProjectionParameterizedPropertyContext ctx)
+	public void enterParameterizedPropertyReference(ParameterizedPropertyReferenceContext ctx)
 	{
 		this.put(ctx.identifier().getStart(), TokenCategory.PARAMETERIZED_PROPERTY_REFERENCE);
 	}
