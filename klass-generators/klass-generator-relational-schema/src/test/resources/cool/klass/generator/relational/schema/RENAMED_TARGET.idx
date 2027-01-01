@@ -1,0 +1,1 @@
+alter table RENAMED_TARGET add constraint RENAMED_TARGET_PK primary key (target_code);

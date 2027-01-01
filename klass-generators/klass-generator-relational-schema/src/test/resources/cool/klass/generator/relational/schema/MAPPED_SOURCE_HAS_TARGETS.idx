@@ -1,0 +1,2 @@
+alter table MAPPED_SOURCE_HAS_TARGETS add constraint MAPPED_SOURCE_HAS_TARGETS_PK primary key (source_id, target_target_code);
+create index MAPPED_SOURCE_HAS_TARGETS_IDX_TARGETS on MAPPED_SOURCE_HAS_TARGETS(target_target_code);

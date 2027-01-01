@@ -104,3 +104,52 @@ class InheritedColumnRedeclaringSubClass
 {
     inheritedValue: String;
 }
+
+class ExternalTarget
+{
+    id: Long key;
+}
+
+class MappedSource
+{
+    id: Long key;
+}
+
+class MappedTarget
+{
+    code: String key maximumLength(64);
+    name: String?;
+}
+
+association MappedSourceHasTargets
+{
+    sources: MappedSource[0..*];
+    targets: MappedTarget[0..*] owned;
+}
+
+association MappedSourceHasMainTarget
+{
+    mainSources: MappedSource[0..*];
+    mainTarget: MappedTarget[0..1];
+}
+
+association MappedSourceHasExternalTarget
+{
+    externalSources: MappedSource[0..*];
+    externalTarget: ExternalTarget[1..1];
+}
+
+table RENAMED_TARGET
+{
+    TARGET_CODE: String key maxLength(64);
+}
+
+table EXTERNAL_TARGET external
+{
+    ID: Long key;
+}
+
+map class MappedTarget to RENAMED_TARGET
+{
+    code: TARGET_CODE;
+}
