@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
+import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.criteria.AbstractBinaryCriteria.AbstractBinaryCriteriaBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -77,9 +78,9 @@ public abstract class AntlrBinaryCriteria
 
 	@Nonnull
 	@Override
-	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	public ImmutableList<AntlrMemberReferencePath> getMemberReferencePaths()
 	{
-		return this.left.getReferencedDeclarations().newWithAll(this.right.getReferencedDeclarations());
+		return this.left.getMemberReferencePaths().newWithAll(this.right.getMemberReferencePaths());
 	}
 
 	@Override

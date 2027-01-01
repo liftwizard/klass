@@ -25,6 +25,7 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
+import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -96,7 +97,7 @@ public abstract class AntlrCriteria
 	}
 
 	@Nonnull
-	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	public ImmutableList<AntlrMemberReferencePath> getMemberReferencePaths()
 	{
 		return Lists.immutable.empty();
 	}

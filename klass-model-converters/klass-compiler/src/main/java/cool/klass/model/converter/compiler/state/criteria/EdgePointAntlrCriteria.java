@@ -31,6 +31,8 @@ import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.criteria.EdgePointCriteriaImpl.EdgePointCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.map.OrderedMap;
 
@@ -62,6 +64,13 @@ public class EdgePointAntlrCriteria
 	public AntlrMemberReferencePath getMemberExpressionValue()
 	{
 		return Objects.requireNonNull(this.memberExpressionValue);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<AntlrMemberReferencePath> getMemberReferencePaths()
+	{
+		return Lists.immutable.with(this.memberExpressionValue);
 	}
 
 	@Override
