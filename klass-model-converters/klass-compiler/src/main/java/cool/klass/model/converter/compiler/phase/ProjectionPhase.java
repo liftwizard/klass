@@ -22,7 +22,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
-import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionBlock;
@@ -35,7 +34,6 @@ import cool.klass.model.converter.compiler.state.projection.AntlrProjectionRefer
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrReferencePropertyReferenceOwner;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
-import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.converter.compiler.state.value.AntlrReferencePropertyReference;
@@ -250,9 +248,7 @@ public class ProjectionPhase
 			ctx.parameterizedPropertyReference().identifier(),
 			projectionParent,
 			classifier,
-			classifier instanceof AntlrClass klass ?
-				klass.getParameterizedPropertyByName(ctx.parameterizedPropertyReference().identifier().getText()) :
-				AntlrParameterizedProperty.NOT_FOUND
+			classifier.getParameterizedPropertyByName(ctx.parameterizedPropertyReference().identifier().getText())
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionParameterizedProperty);
