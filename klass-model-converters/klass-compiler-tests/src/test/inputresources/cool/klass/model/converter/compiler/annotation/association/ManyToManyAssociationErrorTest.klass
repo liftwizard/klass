@@ -1,0 +1,17 @@
+package dummy
+
+class ManyToManySource
+{
+    id: Long id;
+}
+
+class ManyToManyTarget
+{
+    id: Long id;
+}
+
+association ManyToMany
+{
+    sources: ManyToManySource[0..*];
+    targets: ManyToManyTarget[0..*] owned;
+}
