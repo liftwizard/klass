@@ -27,7 +27,6 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.TokenRange;
-import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrParameterizedPropertyReference;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
@@ -82,9 +81,9 @@ public class AntlrProjectionParameterizedProperty
 
 	@Nonnull
 	@Override
-	public AntlrParameterizedProperty getReferencedDeclaration()
+	public AntlrParameterizedPropertyReference getPropertyReference()
 	{
-		return this.parameterizedPropertyReference.getReferencedDeclaration();
+		return this.parameterizedPropertyReference;
 	}
 
 	@Override

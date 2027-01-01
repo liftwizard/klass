@@ -99,9 +99,9 @@ public class AntlrProjectionReferenceProperty
 
 	@Nonnull
 	@Override
-	public AntlrReferenceProperty<?> getReferencedDeclaration()
+	public AntlrReferencePropertyReference getPropertyReference()
 	{
-		return this.referencePropertyReference.getReferencedDeclaration();
+		return this.referencePropertyReference;
 	}
 
 	@Nonnull
@@ -170,7 +170,7 @@ public class AntlrProjectionReferenceProperty
 	public ImmutableList<IAntlrElement> getClassifierPathElements()
 	{
 		return this.getPropertyPathElements(this.referencePropertyReference.getReferencedDeclaration())
-			.newWith(this)
+			.newWith(this.referencePropertyReference)
 			.newWith(this.getClassifierReference());
 	}
 
@@ -288,10 +288,7 @@ public class AntlrProjectionReferenceProperty
 		}
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
-		this.reportPrivateProperty(
-			compilerAnnotationHolder,
-			this.referencePropertyReference.getReferencedDeclaration()
-		);
+		this.reportPrivateProperty(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 
 		for (AntlrProjectionChild child : this.children)
@@ -329,7 +326,7 @@ public class AntlrProjectionReferenceProperty
 		compilerAnnotationHolder.add(
 			"ERR_FWD_REF",
 			message,
-			Lists.immutable.with(this),
+			Lists.immutable.with(this.referencePropertyReference),
 			this.getPropertyPathElements(this.referencePropertyReference.getReferencedDeclaration())
 		);
 	}

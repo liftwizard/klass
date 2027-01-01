@@ -92,9 +92,9 @@ public class AntlrProjectionDataTypeProperty
 
 	@Nonnull
 	@Override
-	public AntlrDataTypeProperty<?> getReferencedDeclaration()
+	public AntlrDataTypePropertyReference getPropertyReference()
 	{
-		return this.dataTypePropertyReference.getReferencedDeclaration();
+		return this.dataTypePropertyReference;
 	}
 
 	@Nonnull
@@ -234,7 +234,7 @@ public class AntlrProjectionDataTypeProperty
 		}
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
-		this.reportPrivateProperty(compilerAnnotationHolder, this.dataTypePropertyReference.getReferencedDeclaration());
+		this.reportPrivateProperty(compilerAnnotationHolder);
 		this.reportTemporalRangeProperty(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 	}
@@ -263,7 +263,7 @@ public class AntlrProjectionDataTypeProperty
 				"ERR_PRJ_TMP",
 				message,
 				Lists.immutable.<IAntlrElement>with(
-					this,
+					this.dataTypePropertyReference,
 					this.dataTypePropertyReference.getReferencedDeclaration().getDataTypeReference()
 				),
 				this.getPropertyPathElements(this.dataTypePropertyReference.getReferencedDeclaration())
@@ -289,7 +289,7 @@ public class AntlrProjectionDataTypeProperty
 		compilerAnnotationHolder.add(
 			"ERR_FWD_REF",
 			message,
-			Lists.immutable.with(this),
+			Lists.immutable.with(this.dataTypePropertyReference),
 			this.getPropertyPathElements(this.dataTypePropertyReference.getReferencedDeclaration())
 		);
 	}
