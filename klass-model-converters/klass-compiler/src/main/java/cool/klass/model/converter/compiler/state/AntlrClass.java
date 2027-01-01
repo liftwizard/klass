@@ -162,7 +162,7 @@ public class AntlrClass
 	private KlassBuilder klassBuilder;
 
 	@Nonnull
-	private AntlrClassReference superClassReference;
+	private Optional<AntlrClassReference> superClassReference = Optional.empty();
 
 	@Nonnull
 	private final MutableList<AntlrClass> subClasses = Lists.mutable.empty();
@@ -347,11 +347,11 @@ public class AntlrClass
 	@Override
 	public void enterClassReference(@Nonnull AntlrClassReference classReference)
 	{
-		if (this.superClassReference != null)
+		if (this.superClassReference.isPresent())
 		{
 			throw new AssertionError();
 		}
-		this.superClassReference = Objects.requireNonNull(classReference);
+		this.superClassReference = Optional.of(classReference);
 		classReference.getReferencedDeclaration().subClasses.add(this);
 	}
 
@@ -657,29 +657,24 @@ public class AntlrClass
 	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		super.reportForwardReference(compilerAnnotationHolder);
-		if (this.superClassReference == null)
+		this.superClassReference.filter(AntlrClassReference::isForwardReference).ifPresent((reference) ->
 		{
-			return;
-		}
-
-		AntlrClass klass = this.superClassReference.getReferencedDeclaration();
-		if (this.superClassReference.isForwardReference())
-		{
+			AntlrClass klass = reference.getReferencedDeclaration();
 			String message = String.format(
 				"Class '%s' has a forward reference to super class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 				this,
 				klass,
-				this.superClassReference.getElementContext().getStart().getLine(),
+				reference.getElementContext().getStart().getLine(),
 				this.getCompilationUnit().get(),
 				klass.getElementContext().getStart().getLine()
 			);
 			compilerAnnotationHolder.add(
 				"ERR_FWD_REF",
 				message,
-				Lists.immutable.with(this.superClassReference),
+				Lists.immutable.with(reference),
 				Lists.immutable.with(klass)
 			);
-		}
+		});
 	}
 
 	// </editor-fold>
@@ -715,13 +710,13 @@ public class AntlrClass
 	{
 		ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> interfaceReferences =
 			super.getSuperClassifierReferences();
-		if (this.superClassReference == null)
-		{
-			return interfaceReferences;
-		}
-		return Lists.immutable
-			.<AbstractAntlrClassifierReference<?, ?, ?>>with(this.superClassReference)
-			.newWithAll(interfaceReferences);
+		return this.superClassReference
+			.map((reference) ->
+				Lists.immutable
+					.<AbstractAntlrClassifierReference<?, ?, ?>>with(reference)
+					.newWithAll(interfaceReferences)
+			)
+			.orElse(interfaceReferences);
 	}
 
 	public boolean isSubClassOf(AntlrClass klass)
@@ -758,7 +753,7 @@ public class AntlrClass
 	@Override
 	public Optional<AntlrClass> getSuperClass()
 	{
-		return Optional.ofNullable(this.superClassReference).map(AntlrClassReference::getReferencedDeclaration);
+		return this.superClassReference.map(AntlrClassReference::getReferencedDeclaration);
 	}
 
 	@Nonnull
