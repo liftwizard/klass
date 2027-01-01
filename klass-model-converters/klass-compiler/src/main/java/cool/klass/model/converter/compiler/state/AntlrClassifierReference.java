@@ -18,6 +18,7 @@ package cool.klass.model.converter.compiler.state;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 
 public class AntlrClassifierReference
@@ -26,9 +27,23 @@ public class AntlrClassifierReference
 	public AntlrClassifierReference(
 		@Nonnull ClassifierReferenceContext classifierReferenceContext,
 		@Nonnull AntlrClassifierReferenceOwner classifierReferenceOwner,
-		@Nonnull AntlrClassifier classifier
+		@Nonnull AntlrClassifier classifier,
+		@Nonnull String notFoundAnnotationCode
 	)
 	{
-		super(classifierReferenceContext, classifierReferenceOwner, classifier);
+		super(classifierReferenceContext, classifierReferenceOwner, classifier, notFoundAnnotationCode);
+	}
+
+	@Nonnull
+	@Override
+	protected String getReferencedKind()
+	{
+		return "classifier";
+	}
+
+	@Override
+	public void reportForwardReference(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.owner.reportForwardReference(compilerAnnotationHolder, this);
 	}
 }

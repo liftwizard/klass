@@ -18,9 +18,60 @@ package cool.klass.model.converter.compiler.state;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
+
 public interface AntlrReference<T extends IAntlrElement>
 	extends IAntlrElement
 {
 	@Nonnull
 	T getReferencedDeclaration();
+
+	default void reportNotFound(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		throw new UnsupportedOperationException(
+			this.getClass().getSimpleName() + ".reportNotFound() not implemented yet"
+		);
+	}
+
+	boolean isForwardReference(IAntlrElement other);
+
+	default void reportForwardReference(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		throw new UnsupportedOperationException(
+			this.getClass().getSimpleName() + ".reportForwardReference() not implemented yet"
+		);
+	}
+
+	default void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String description
+	)
+	{
+		this.reportForwardReference(
+			compilerAnnotationHolder,
+			annotationCode,
+			description,
+			Lists.immutable.with(this.getReferencedDeclaration())
+		);
+	}
+
+	default void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull String description,
+		@Nonnull ImmutableList<IAntlrElement> relatedElements
+	)
+	{
+		String message = String.format(
+			"%s on line %d, which is declared later in the source file '%s' on line %d.",
+			description,
+			this.getElementContext().getStart().getLine(),
+			this.getCompilationUnit().get(),
+			this.getReferencedDeclaration().getElementContext().getStart().getLine()
+		);
+		compilerAnnotationHolder.add(annotationCode, message, Lists.immutable.with(this), relatedElements);
+	}
 }

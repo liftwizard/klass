@@ -53,7 +53,7 @@ public class InheritancePhase
 
 		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
 		AntlrClass klass = compilerWalk.getKlass();
-		var classReference = new AntlrClassReference(classReferenceContext, klass, superClass);
+		var classReference = new AntlrClassReference(classReferenceContext, klass, superClass, "ERR_EXT_CLS");
 		this.compilerState.getDomainModel().enterReference(classReference);
 		klass.enterClassReference(classReference);
 	}
@@ -73,7 +73,12 @@ public class InheritancePhase
 			String interfaceName = identifier.getText();
 			AntlrInterface iface = this.compilerState.getDomainModel().getInterfaceByName(interfaceName);
 
-			var interfaceReference = new AntlrInterfaceReference(interfaceReferenceContext, classifier, iface);
+			var interfaceReference = new AntlrInterfaceReference(
+				interfaceReferenceContext,
+				classifier,
+				iface,
+				"ERR_IMP_INT"
+			);
 			this.compilerState.getDomainModel().enterReference(interfaceReference);
 			classifier.enterInterfaceReference(interfaceReference);
 		}

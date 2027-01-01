@@ -35,7 +35,6 @@ import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
-import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrProjection
@@ -211,7 +210,6 @@ public class AntlrProjection
 			return;
 		}
 
-		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportParameters(compilerAnnotationHolder);
 
 		for (AntlrProjectionChild child : this.children)
@@ -220,25 +218,18 @@ public class AntlrProjection
 		}
 	}
 
-	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
+	@Override
+	public void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrClassifierReference classifierReference
+	)
 	{
-		if (this.isForwardReference(this.classifier))
-		{
-			String message = String.format(
-				"Projection '%s' has a forward reference to classifier '%s' on line %d, which is declared later in the source file '%s' on line %d.",
-				this,
-				this.classifier,
-				this.classifierReference.getElementContext().getStart().getLine(),
-				this.getCompilationUnit().get(),
-				this.classifier.getElementContext().getStart().getLine()
-			);
-			compilerAnnotationHolder.add(
-				"ERR_FWD_REF",
-				message,
-				Lists.immutable.with(this.classifierReference),
-				Lists.immutable.with(this.classifier)
-			);
-		}
+		String description = String.format(
+			"Projection '%s' has a forward reference to classifier '%s'",
+			this,
+			classifierReference
+		);
+		classifierReference.reportForwardReference(compilerAnnotationHolder, "ERR_FWD_REF", description);
 	}
 
 	// TODO: Support projections with parameters

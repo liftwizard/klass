@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
@@ -213,7 +214,6 @@ public class AntlrAssociationEnd
 		this.reportFinalWithoutForeignKeys(compilerAnnotationHolder);
 		this.reportPluralName(compilerAnnotationHolder);
 		this.reportDeclarationOrderTypes(compilerAnnotationHolder);
-		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportForeignKeyMismatches(compilerAnnotationHolder);
 		this.reportForeignKeysPartlyInKey(compilerAnnotationHolder);
 		this.reportUnownedSharedKey(compilerAnnotationHolder);
@@ -436,26 +436,18 @@ public class AntlrAssociationEnd
 		}
 	}
 
-	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
+	@Override
+	public void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrClassReference classReference
+	)
 	{
-		if (!this.owningAssociation.isForwardReference(this.getType()))
-		{
-			return;
-		}
-		String message = String.format(
-			"Association end '%s' has a forward reference to type '%s' on line %d, which is declared later in the source file '%s' on line %d.",
+		String description = String.format(
+			"Association end '%s' has a forward reference to type '%s'",
 			this,
-			this.getType(),
-			this.classReference.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get(),
-			this.getType().getElementContext().getStart().getLine()
+			classReference
 		);
-		compilerAnnotationHolder.add(
-			"ERR_ASO_ORD",
-			message,
-			Lists.immutable.with(this.classReference),
-			Lists.immutable.with(this.getType())
-		);
+		classReference.reportForwardReference(compilerAnnotationHolder, "ERR_ASO_ORD", description);
 	}
 
 	private void reportForeignKeyMismatches(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

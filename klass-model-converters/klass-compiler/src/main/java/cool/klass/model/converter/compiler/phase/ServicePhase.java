@@ -70,7 +70,9 @@ public class ServicePhase
 			this.compilerState.getOrdinal(ctx),
 			nameContext
 		);
-		this.serviceGroup.enterClassReference(new AntlrClassReference(ctx.classReference(), this.serviceGroup, klass));
+		this.serviceGroup.enterClassReference(
+			new AntlrClassReference(ctx.classReference(), this.serviceGroup, klass, "ERR_SRG_TYP")
+		);
 	}
 
 	@Override
@@ -124,9 +126,13 @@ public class ServicePhase
 		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
 
 		var projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service);
-		projectionDispatch.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, projectionDispatch, projection)
+		var projectionReference = new AntlrProjectionReference(
+			projectionReferenceContext,
+			projectionDispatch,
+			projection
 		);
+		this.compilerState.getDomainModel().enterReference(projectionReference);
+		projectionDispatch.enterProjectionReference(projectionReference);
 
 		this.service.enterServiceProjectionDispatch(projectionDispatch);
 	}

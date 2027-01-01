@@ -18,6 +18,7 @@ package cool.klass.model.converter.compiler.state;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 
 public class AntlrInterfaceReference
@@ -26,9 +27,23 @@ public class AntlrInterfaceReference
 	public AntlrInterfaceReference(
 		@Nonnull InterfaceReferenceContext interfaceReferenceContext,
 		@Nonnull AntlrInterfaceReferenceOwner interfaceReferenceOwner,
-		@Nonnull AntlrInterface iface
+		@Nonnull AntlrInterface iface,
+		@Nonnull String notFoundAnnotationCode
 	)
 	{
-		super(interfaceReferenceContext, interfaceReferenceOwner, iface);
+		super(interfaceReferenceContext, interfaceReferenceOwner, iface, notFoundAnnotationCode);
+	}
+
+	@Nonnull
+	@Override
+	protected String getReferencedKind()
+	{
+		return "interface";
+	}
+
+	@Override
+	public void reportForwardReference(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.owner.reportForwardReference(compilerAnnotationHolder, this);
 	}
 }

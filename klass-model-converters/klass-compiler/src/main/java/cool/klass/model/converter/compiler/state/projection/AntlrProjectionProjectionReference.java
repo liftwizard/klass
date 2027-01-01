@@ -40,7 +40,7 @@ import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrProjectionProjectionReference
 	extends AntlrIdentifierElement
-	implements AntlrProjectionChild
+	implements AntlrProjectionChild, AntlrProjectionReferenceOwner
 {
 	@Nonnull
 	private final AntlrClassifier classifier;
@@ -237,7 +237,6 @@ public class AntlrProjectionProjectionReference
 			this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
 			this.reportPrivateProperty(compilerAnnotationHolder, this.referenceProperty);
 			this.reportTypeMismatch(compilerAnnotationHolder);
-			this.reportForwardReference(compilerAnnotationHolder);
 		}
 	}
 
@@ -294,12 +293,13 @@ public class AntlrProjectionProjectionReference
 		);
 	}
 
-	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
+	@Override
+	public void reportForwardReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrProjectionReference projectionReference
+	)
 	{
-		if (
-			!this.referenceProperty.isToOneRequired() ||
-			!this.isForwardReference(this.projectionReference.getReferencedDeclaration())
-		)
+		if (this.referenceProperty.isError() || !this.referenceProperty.isToOneRequired())
 		{
 			return;
 		}
@@ -309,19 +309,16 @@ public class AntlrProjectionProjectionReference
 			return;
 		}
 
-		String message = String.format(
-			"Projection '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",
+		String description = String.format(
+			"Projection '%s' has a forward reference to projection '%s'",
 			this.getEnclosingProjection(),
-			this.projectionReference.getReferencedDeclaration(),
-			this.projectionReference.getElementContext().getStart().getLine(),
-			this.getCompilationUnit().get(),
-			this.projectionReference.getReferencedDeclaration().getElementContext().getStart().getLine()
+			projectionReference
 		);
-		compilerAnnotationHolder.add(
+		projectionReference.reportForwardReference(
+			compilerAnnotationHolder,
 			"ERR_FWD_REF",
-			message,
-			Lists.immutable.with(this.projectionReference),
-			Lists.immutable.with(this, this.projectionReference.getReferencedDeclaration())
+			description,
+			Lists.immutable.with(this, projectionReference.getReferencedDeclaration())
 		);
 	}
 
