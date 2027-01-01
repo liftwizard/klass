@@ -17,13 +17,15 @@
 package cool.klass.reladomo.sample.data;
 
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
 import cool.klass.data.store.DataStore;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 
 public abstract class AbstractKlassDataGenerator
@@ -55,17 +57,74 @@ public abstract class AbstractKlassDataGenerator
 			.reject(DataTypeProperty::isComputed)
 			.each((dataTypeProperty) -> this.generateIfRequired(persistentInstance, klass, dataTypeProperty));
 
+		klass
+			.getAssociationEnds()
+			.select(AbstractKlassDataGenerator::isStoredWithoutProperties)
+			.reject((associationEnd) ->
+				klass.getKey().anySatisfy((keyPart) -> keyPart.getReference().equals(Optional.of(associationEnd)))
+			)
+			.each((associationEnd) -> this.generateReference(persistentInstance, klass, associationEnd));
+
 		this.dataStore.insert(persistentInstance, klass);
+	}
+
+	private static boolean isStoredWithoutProperties(@Nonnull AssociationEnd associationEnd)
+	{
+		return (
+			associationEnd.holdsForeignKey() &&
+			!associationEnd.getOwningAssociation().filtersRows() &&
+			associationEnd
+				.getMapping()
+				.getJoins()
+				.getOnly()
+				.getSourceColumns()
+				.anySatisfy((column) -> column.getPropertyMapping().isEmpty())
+		);
+	}
+
+	private void generateReference(
+		Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull AssociationEnd associationEnd
+	)
+	{
+		if (!associationEnd.isRequired() && !associationEnd.isToSelf() && !this.generatesOptional())
+		{
+			return;
+		}
+
+		this.findReferencedInstance(associationEnd).ifPresent((referencedInstance) ->
+			this.dataStore.setToOne(persistentInstance, klass, associationEnd, referencedInstance)
+		);
+	}
+
+	protected abstract boolean generatesOptional();
+
+	@Nonnull
+	protected abstract Optional<Object> findReferencedInstance(@Nonnull AssociationEnd associationEnd);
+
+	@Nonnull
+	private Object getKeyValue(@Nonnull KeyPart keyPart)
+	{
+		if (keyPart.getReference().isEmpty())
+		{
+			return this.getNonNullValue(keyPart.property());
+		}
+
+		AssociationEnd associationEnd = keyPart.getReference().orElseThrow();
+		Object referencedInstance = this.findReferencedInstance(associationEnd).orElseThrow(() ->
+			new IllegalStateException("Expected sample data for " + associationEnd.getType())
+		);
+		return this.dataStore.getKey(referencedInstance, associationEnd.getType()).get(keyPart.getReferencedPart());
 	}
 
 	@Nonnull
 	private Object instantiate(@Nonnull Klass klass)
 	{
-		ImmutableList<DataTypeProperty> keyProperties = klass.getKeyProperties().reject(DataTypeProperty::isID);
-		ImmutableMap<DataTypeProperty, Object> keyValues = keyProperties.toImmutableMap(
-			(keyProperty) -> keyProperty,
-			this::getNonNullValue
-		);
+		ImmutableMap<KeyPart, Object> keyValues = klass
+			.getKey()
+			.reject(KeyPart::isID)
+			.toImmutableMap((keyPart) -> keyPart, this::getKeyValue);
 
 		if (klass.isValidTemporal())
 		{

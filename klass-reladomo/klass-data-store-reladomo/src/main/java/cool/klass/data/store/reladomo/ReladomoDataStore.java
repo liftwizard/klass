@@ -55,17 +55,22 @@ import cool.klass.data.store.DataStore;
 import cool.klass.data.store.Transaction;
 import cool.klass.data.store.TransactionalCommand;
 import cool.klass.model.meta.domain.api.Classifier;
+import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.Enumeration;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.PackageableElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.order.OrderByMemberReferencePath;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
-import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
+import cool.klass.model.meta.domain.api.store.Column;
+import cool.klass.model.meta.domain.api.store.ColumnPair;
+import cool.klass.model.meta.domain.api.store.Join;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.visitor.AssertObjectMatchesDataTypePropertyVisitor;
 import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
@@ -74,7 +79,6 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ConcurrentMutableMap;
 import org.eclipse.collections.api.map.MapIterable;
-import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.map.mutable.ConcurrentHashMap;
 import org.eclipse.collections.impl.tuple.Tuples;
@@ -104,7 +108,7 @@ public class ReladomoDataStore
 	private final int retryCount;
 
 	// The data store is a shared singleton, so these caches are read and written by concurrent request threads.
-	private final ConcurrentMutableMap<Classifier, AbstractRelatedFinder> memoizedRelatedFinders =
+	private final ConcurrentMutableMap<PackageableElement, AbstractRelatedFinder> memoizedRelatedFinders =
 		ConcurrentHashMap.newMap();
 	private final ConcurrentMutableMap<Pair<Class<?>, PrimitiveProperty>, Method> memoizedGenerateAndSetIdMethods =
 		ConcurrentHashMap.newMap();
@@ -153,7 +157,7 @@ public class ReladomoDataStore
 	}
 
 	/**
-	 * Returns the order of the key properties of the given class, ascending, in the order the class declares them.
+	 * Returns the order of the key of the given class, ascending, in the order the class declares them.
 	 * A list with no other order takes this one, because Reladomo otherwise returns rows in the order its cache holds them, which depends on the reads that ran earlier.
 	 */
 	@Nonnull
@@ -161,15 +165,11 @@ public class ReladomoDataStore
 	{
 		RelatedFinder<?> finder = this.getRelatedFinder(klass);
 		return klass
-			.getKeyProperties()
-			.collectWith(ReladomoDataStore::getAscendingOrderBy, finder)
+			.getKey()
+			.collectWith(KeyPart::getColumn, klass)
+			.collect((column) -> ReladomoDataStore.getAttribute(finder, column).ascendingOrderBy())
 			.reduce(OrderBy::and)
-			.orElseThrow(() -> new AssertionError("Expected at least one key property in class: " + klass));
-	}
-
-	private static OrderBy getAscendingOrderBy(DataTypeProperty keyProperty, RelatedFinder<?> finder)
-	{
-		return finder.getAttributeByName(keyProperty.getName()).ascendingOrderBy();
+			.orElseThrow(() -> new AssertionError("Expected a key in class: " + klass));
 	}
 
 	private static void logTransactionalStats(MithraTransaction reladomoTransaction)
@@ -197,7 +197,7 @@ public class ReladomoDataStore
 	}
 
 	@Override
-	public Object findByKey(@Nonnull Klass klass, @Nonnull MapIterable<DataTypeProperty, Object> keys)
+	public Object findByKey(@Nonnull Klass klass, @Nonnull MapIterable<KeyPart, Object> keys)
 	{
 		Operation operation = this.getFindByKeyOperation(klass, keys);
 		RelatedFinder<?> finder = this.getRelatedFinder(klass);
@@ -205,7 +205,7 @@ public class ReladomoDataStore
 	}
 
 	@Override
-	public List<Object> findByKeyReturningList(Klass klass, MapIterable<DataTypeProperty, Object> keys)
+	public List<Object> findByKeyReturningList(Klass klass, MapIterable<KeyPart, Object> keys)
 	{
 		Operation operation = this.getFindByKeyOperation(klass, keys);
 		RelatedFinder<?> finder = this.getRelatedFinder(klass);
@@ -213,78 +213,83 @@ public class ReladomoDataStore
 	}
 
 	@Nonnull
-	private Operation getFindByKeyOperation(@Nonnull Klass klass, @Nonnull MapIterable<DataTypeProperty, Object> keys)
+	private Operation getFindByKeyOperation(@Nonnull Klass klass, @Nonnull MapIterable<KeyPart, Object> keys)
 	{
-		ImmutableList<DataTypeProperty> keyProperties = klass.getKeyProperties();
-		keys.forEachKey((keyProperty) ->
+		ImmutableList<KeyPart> key = klass.getKey();
+		keys.forEachKey((keyPart) ->
 		{
 			// A subclass inherits its key properties, so the owner of a key property can be a superclass
-			if (!keyProperties.contains(keyProperty))
+			if (!key.contains(keyPart))
 			{
 				String message =
 					"Expected key property '%s' to be a key of the given class: '%s' but it is owned by '%s'.".formatted(
-						keyProperty,
+						keyPart,
 						klass,
-						keyProperty.getOwningClassifier()
+						keyPart.property().getOwningClassifier()
 					);
 				throw new AssertionError(message);
 			}
 		});
-		if (keyProperties.size() != keys.size())
+		if (key.size() != keys.size())
 		{
 			String error = String.format(
 				"Expected keys for properties %s but got the wrong number of keys %s",
-				keyProperties,
+				key,
 				keys
 			);
 			throw new IllegalArgumentException(error);
 		}
 
 		RelatedFinder<?> finder = this.getRelatedFinder(klass);
-		ImmutableList<Operation> operations = keyProperties.collect((keyProperty) ->
+		ImmutableList<Operation> operations = key.collect((keyPart) ->
 		{
-			Object key = keys.get(keyProperty);
-			if (!keys.containsKey(keyProperty))
+			Object value = keys.get(keyPart);
+			if (value == null)
 			{
-				String detailMessage = "Expected key for property: " + keyProperty;
+				String detailMessage = "Expected non-null key for property: " + keyPart;
 				throw new AssertionError(detailMessage);
 			}
-			if (key == null)
-			{
-				String detailMessage = "Expected non-null key for property: " + keyProperty;
-				throw new AssertionError(detailMessage);
-			}
-			return this.getOperation(finder, keyProperty, key);
+			keyPart.property().visit(new AssertObjectMatchesDataTypePropertyVisitor(value));
+			return this.getOperation(finder, keyPart.getColumn(klass), value);
 		});
 
 		Operation operation = operations.reduce(Operation::and).get();
 		return operation;
 	}
 
-	private Operation getOperation(@Nonnull RelatedFinder<?> finder, @Nonnull DataTypeProperty keyProperty, Object key)
+	@Nonnull
+	private Operation getOperation(@Nonnull RelatedFinder<?> finder, @Nonnull Column column, @Nonnull Object value)
 	{
-		this.assertObjectMatchesType(keyProperty, key);
-
-		Attribute attribute = finder.getAttributeByName(keyProperty.getName());
-		var visitor = new OperationVisitor(attribute, key);
-		keyProperty.visit(visitor);
-		return visitor.getResult();
-	}
-
-	private void assertObjectMatchesType(DataTypeProperty property, Object object)
-	{
-		property.visit(new AssertObjectMatchesDataTypePropertyVisitor(object));
+		return ReladomoDataStore.getAttribute(finder, column).nonPrimitiveEq(
+			ReladomoDataStore.toStoredValue(column.getType(), value)
+		);
 	}
 
 	@Nonnull
 	@Override
-	public Object instantiate(@Nonnull Klass klass, @Nonnull MapIterable<DataTypeProperty, Object> keys)
+	public Object instantiate(@Nonnull Klass klass, @Nonnull MapIterable<KeyPart, Object> keys)
 	{
 		keys.each(Objects::requireNonNull);
 
 		Object newInstance = this.instantiateNewInstance(klass);
 		this.setKeys(klass, newInstance, keys);
 		return newInstance;
+	}
+
+	@Nonnull
+	private static Object instantiate(@Nonnull String fullyQualifiedName, boolean isSystemTemporal)
+	{
+		try
+		{
+			Class<?> aClass = Class.forName(fullyQualifiedName);
+			return isSystemTemporal ?
+				aClass.getConstructor(Timestamp.class).newInstance(UtcInfinityTimestamp.getDefaultInfinity()) :
+				aClass.getConstructor().newInstance();
+		}
+		catch (ReflectiveOperationException e)
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	private void setSuperClass(
@@ -308,28 +313,7 @@ public class ReladomoDataStore
 	@Nonnull
 	private Object instantiateWithoutSuperClasses(@Nonnull Klass klass)
 	{
-		try
-		{
-			Class<?> aClass = Class.forName(klass.getFullyQualifiedName());
-			Class<?>[] parameterTypes = klass.isSystemTemporal() ?
-				new Class<?>[]
-				{
-					Timestamp.class,
-				} :
-				new Class<?>[] {};
-			Constructor<?> constructor = aClass.getConstructor(parameterTypes);
-			Object[] constructorArgs = klass.isSystemTemporal() ?
-				new Object[]
-				{
-					UtcInfinityTimestamp.getDefaultInfinity(),
-				} :
-				new Object[] {};
-			return constructor.newInstance(constructorArgs);
-		}
-		catch (ReflectiveOperationException e)
-		{
-			throw new RuntimeException(e);
-		}
+		return ReladomoDataStore.instantiate(klass.getFullyQualifiedName(), klass.isSystemTemporal());
 	}
 
 	/**
@@ -365,32 +349,21 @@ public class ReladomoDataStore
 		}
 	}
 
-	private void setKeys(
-		@Nonnull Klass klass,
-		@Nonnull Object newInstance,
-		@Nonnull MapIterable<DataTypeProperty, Object> keys
-	)
+	private void setKeys(@Nonnull Klass klass, @Nonnull Object newInstance, @Nonnull MapIterable<KeyPart, Object> keys)
 	{
 		this.generateAndSetId(newInstance, klass);
 
-		ImmutableList<DataTypeProperty> keyProperties = klass
-			.getKeyProperties()
-			.reject(DataTypeProperty::isID)
-			.reject(DataTypeProperty::isAudit);
-		if (keyProperties.size() != keys.size())
+		ImmutableList<KeyPart> key = klass.getKey().reject(KeyPart::isID).reject(KeyPart::isAudit);
+		if (key.size() != keys.size())
 		{
-			String error = String.format(
-				"Expected one key for each key property in %s but got %s",
-				keyProperties,
-				keys
-			);
+			String error = String.format("Expected one key for each key property in %s but got %s", key, keys);
 			throw new IllegalArgumentException(error);
 		}
-		for (DataTypeProperty keyProperty : keyProperties)
+		for (KeyPart keyPart : key)
 		{
-			Object key = keys.get(keyProperty);
-			Objects.requireNonNull(key, () -> "Expected non-null key for property: " + keyProperty);
-			this.setDataTypeProperty(newInstance, klass, keyProperty, key);
+			Object value = keys.get(keyPart);
+			Objects.requireNonNull(value, () -> "Expected non-null key for property: " + keyPart);
+			this.setColumn(newInstance, klass, keyPart.getColumn(klass), value);
 		}
 	}
 
@@ -518,16 +491,6 @@ public class ReladomoDataStore
 		@Nonnull Object result
 	)
 	{
-		if (dataTypeProperty.getType() == PrimitiveType.LOCAL_DATE)
-		{
-			return ((Date) result).toLocalDate();
-		}
-
-		if (dataTypeProperty.getType() == PrimitiveType.INSTANT)
-		{
-			return ((Timestamp) result).toInstant();
-		}
-
 		if (dataTypeProperty.isTemporalRange())
 		{
 			Timestamp infinity = ((AsOfAttribute<?>) attribute).getInfinityDate();
@@ -552,10 +515,25 @@ public class ReladomoDataStore
 			return ((Timestamp) result).toInstant();
 		}
 
-		if (dataTypeProperty instanceof EnumerationProperty enumerationProperty)
+		return ReladomoDataStore.convertStoredValue(dataTypeProperty.getType(), result);
+	}
+
+	@Nonnull
+	private static Object convertStoredValue(@Nonnull DataType type, @Nonnull Object result)
+	{
+		if (type == PrimitiveType.LOCAL_DATE)
+		{
+			return ((Date) result).toLocalDate();
+		}
+
+		if (type == PrimitiveType.INSTANT)
+		{
+			return ((Timestamp) result).toInstant();
+		}
+
+		if (type instanceof Enumeration enumeration)
 		{
 			var prettyName = (String) result;
-			Enumeration enumeration = enumerationProperty.getType();
 
 			Optional<EnumerationLiteral> enumerationLiteral = enumeration
 				.getEnumerationLiterals()
@@ -702,26 +680,40 @@ public class ReladomoDataStore
 			}
 			attribute.setValueNull(persistentInstance);
 		}
-		else if (dataTypeProperty instanceof EnumerationProperty)
-		{
-			attribute.setValue(persistentInstance, ((EnumerationLiteral) newValue).getPrettyName());
-		}
-		else if (dataTypeProperty.getType() == PrimitiveType.LOCAL_DATE)
-		{
-			Timestamp timestamp = Timestamp.valueOf(((LocalDate) newValue).atStartOfDay());
-			attribute.setValue(persistentInstance, timestamp);
-		}
-		else if (dataTypeProperty.getType() == PrimitiveType.INSTANT)
-		{
-			Timestamp timestamp = Timestamp.from((Instant) newValue);
-			attribute.setValue(persistentInstance, timestamp);
-		}
 		else
 		{
-			attribute.setValue(persistentInstance, newValue);
+			ReladomoDataStore.setAttributeValue(persistentInstance, attribute, dataTypeProperty.getType(), newValue);
 		}
 
 		return true;
+	}
+
+	private static void setAttributeValue(
+		@Nonnull Object persistentInstance,
+		@Nonnull Attribute attribute,
+		@Nonnull DataType type,
+		@Nonnull Object newValue
+	)
+	{
+		attribute.setValue(persistentInstance, ReladomoDataStore.toStoredValue(type, newValue));
+	}
+
+	@Nonnull
+	private static Object toStoredValue(@Nonnull DataType type, @Nonnull Object value)
+	{
+		if (type instanceof Enumeration)
+		{
+			return ((EnumerationLiteral) value).getPrettyName();
+		}
+		if (type == PrimitiveType.LOCAL_DATE)
+		{
+			return Timestamp.valueOf(((LocalDate) value).atStartOfDay());
+		}
+		if (type == PrimitiveType.INSTANT)
+		{
+			return Timestamp.from((Instant) value);
+		}
+		return value;
 	}
 
 	@Nonnull
@@ -889,60 +881,41 @@ public class ReladomoDataStore
 		@Nullable Object persistentTargetInstance
 	)
 	{
-		var mutationOccurred = false;
-
 		// A Reladomo bug prevents just calling a method like setQuestion here. Instead we have to call foreign key setters like setQuestionId
 
-		ImmutableList<DataTypeProperty> targetDataTypeProperties = associationEnd
-			.getOwningClassifier()
-			.getDataTypeProperties();
-		for (DataTypeProperty targetDataTypeProperty : targetDataTypeProperties)
+		ImmutableList<Join> joins = associationEnd.getMapping().getJoins();
+		if (joins.isEmpty())
 		{
-			OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
-				targetDataTypeProperty.getKeysMatchingThisForeignKey();
-
-			DataTypeProperty keyInRelatedObject = keysMatchingThisForeignKey.getIfAbsentValue(associationEnd, null);
-			if (keyInRelatedObject == null)
-			{
-				continue;
-			}
-
-			DataTypeProperty foreignKey = targetDataTypeProperty;
-
-			// A null target clears the foreign key, which setDataTypeProperty rejects for required properties.
-			Object keyValue =
-				persistentTargetInstance == null ?
-					null :
-					this.getDataTypeProperty(persistentTargetInstance, associationEnd.getType(), keyInRelatedObject);
-
-			mutationOccurred |= this.setDataTypeProperty(persistentSourceInstance, klass, foreignKey, keyValue);
+			return false;
 		}
 
-		// The foreign key may instead live on the target side, like an owned child's non-key ownerId.
-		AssociationEnd oppositeAssociationEnd = associationEnd.getOpposite();
-		ImmutableList<DataTypeProperty> targetForeignKeys = associationEnd
-			.getType()
-			.getDataTypeProperties()
-			.select(associationEnd::hasForeignKey);
-		if (targetForeignKeys.isEmpty())
+		ImmutableList<ColumnPair> columnPairs = joins.getOnly().getColumnPairs();
+		if (associationEnd.holdsForeignKey())
 		{
-			return mutationOccurred;
+			return this.setReference(
+				persistentSourceInstance,
+				klass,
+				columnPairs,
+				persistentTargetInstance,
+				associationEnd.getType()
+			);
 		}
+
+		var mutationOccurred = false;
 
 		// Read the old target before writing the new one, so a one-to-one never resolves to two targets.
+		ImmutableList<ColumnPair> targetColumnPairs = columnPairs.collect(ColumnPair::reverse);
 		Object oldPersistentTargetInstance = this.getToOne(persistentSourceInstance, klass, associationEnd);
 		if (oldPersistentTargetInstance != null && oldPersistentTargetInstance != persistentTargetInstance)
 		{
-			// Detach the old target. A required foreign key makes setDataTypeProperty reject the orphan.
-			for (DataTypeProperty foreignKey : targetForeignKeys)
-			{
-				mutationOccurred |= this.setDataTypeProperty(
-					oldPersistentTargetInstance,
-					associationEnd.getType(),
-					foreignKey,
-					null
-				);
-			}
+			// Detach the old target. A required foreign key makes setColumn reject the orphan.
+			mutationOccurred |= this.setReference(
+				oldPersistentTargetInstance,
+				associationEnd.getType(),
+				targetColumnPairs,
+				null,
+				klass
+			);
 		}
 
 		if (persistentTargetInstance == null)
@@ -950,19 +923,157 @@ public class ReladomoDataStore
 			return mutationOccurred;
 		}
 
-		for (DataTypeProperty foreignKey : targetForeignKeys)
+		mutationOccurred |= this.setReference(
+			persistentTargetInstance,
+			associationEnd.getType(),
+			targetColumnPairs,
+			persistentSourceInstance,
+			klass
+		);
+		return mutationOccurred;
+	}
+
+	private boolean setReference(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull ImmutableList<ColumnPair> columnPairs,
+		@Nullable Object referencedInstance,
+		@Nonnull Klass referencedClass
+	)
+	{
+		var mutationOccurred = false;
+		for (ColumnPair columnPair : columnPairs)
 		{
-			DataTypeProperty keyInSourceObject = foreignKey.getKeysMatchingThisForeignKey().get(oppositeAssociationEnd);
-			Object keyValue = this.getDataTypeProperty(persistentSourceInstance, klass, keyInSourceObject);
-			mutationOccurred |= this.setDataTypeProperty(
-				persistentTargetInstance,
-				associationEnd.getType(),
-				foreignKey,
-				keyValue
+			Object keyValue =
+				referencedInstance == null ?
+					null :
+					this.getColumn(referencedInstance, referencedClass, columnPair.target());
+			mutationOccurred |= this.setColumn(persistentInstance, klass, columnPair.source(), keyValue);
+		}
+		return mutationOccurred;
+	}
+
+	@Nullable
+	@Override
+	public Object getColumn(@Nonnull Object persistentInstance, @Nonnull Klass klass, @Nonnull Column column)
+	{
+		if (column.getTable() != klass.getMapping().getTable())
+		{
+			Klass superClass = klass.getSuperClass().orElseThrow();
+			return this.getColumn(this.getSuperClass(persistentInstance, klass), superClass, column);
+		}
+
+		if (column.getPropertyMapping().isPresent())
+		{
+			return this.getDataTypeProperty(
+				persistentInstance,
+				klass,
+				column.getPropertyMapping().orElseThrow().getProperty()
 			);
 		}
 
-		return mutationOccurred;
+		Attribute attribute = ReladomoDataStore.getAttribute(this.getRelatedFinder(klass), column);
+		if (!attribute.isAttributeNull(persistentInstance))
+		{
+			return ReladomoDataStore.convertStoredValue(column.getType(), attribute.valueOf(persistentInstance));
+		}
+		if (column.isOptional())
+		{
+			return null;
+		}
+		throw new IllegalStateException("Found null for required column: '%s'".formatted(column));
+	}
+
+	@Override
+	public boolean setColumn(
+		@Nonnull Object persistentInstance,
+		@Nonnull Klass klass,
+		@Nonnull Column column,
+		@Nullable Object newValue
+	)
+	{
+		if (column.getTable() != klass.getMapping().getTable())
+		{
+			Klass superClass = klass.getSuperClass().orElseThrow();
+			return this.setColumn(this.getSuperClass(persistentInstance, klass), superClass, column, newValue);
+		}
+
+		if (column.getPropertyMapping().isPresent())
+		{
+			return this.setDataTypeProperty(
+				persistentInstance,
+				klass,
+				column.getPropertyMapping().orElseThrow().getProperty(),
+				newValue
+			);
+		}
+
+		boolean mutationOccurred = this.setStoreOnlyColumn(
+			persistentInstance,
+			this.getRelatedFinder(klass),
+			column,
+			newValue
+		);
+
+		boolean superClassMutationOccurred = klass
+			.getMapping()
+			.getSuperClassJoin()
+			.flatMap((join) -> join.getColumnPairs().detectOptional((columnPair) -> columnPair.source() == column))
+			.map((columnPair) ->
+				this.setColumn(
+					this.getSuperClass(persistentInstance, klass),
+					klass.getSuperClass().orElseThrow(),
+					columnPair.target(),
+					newValue
+				)
+			)
+			.orElse(false);
+
+		return mutationOccurred || superClassMutationOccurred;
+	}
+
+	private boolean setStoreOnlyColumn(
+		@Nonnull Object persistentInstance,
+		@Nonnull RelatedFinder<?> finder,
+		@Nonnull Column column,
+		@Nullable Object newValue
+	)
+	{
+		Attribute attribute = ReladomoDataStore.getAttribute(finder, column);
+		Object oldValue = attribute.isAttributeNull(persistentInstance) ?
+			null :
+			ReladomoDataStore.convertStoredValue(column.getType(), attribute.valueOf(persistentInstance));
+		if (Objects.equals(oldValue, newValue))
+		{
+			return false;
+		}
+
+		if (newValue != null)
+		{
+			ReladomoDataStore.setAttributeValue(persistentInstance, attribute, column.getType(), newValue);
+			return true;
+		}
+
+		if (!column.isOptional())
+		{
+			throw new IllegalStateException("May not set required column to null: '%s'".formatted(column));
+		}
+		attribute.setValueNull(persistentInstance);
+		return true;
+	}
+
+	@Nonnull
+	private static Attribute getAttribute(@Nonnull RelatedFinder<?> finder, @Nonnull Column column)
+	{
+		Attribute attribute = finder.getAttributeByName(column.getAttributeName());
+		if (attribute == null)
+		{
+			String detailMessage =
+				"Domain model and generated code are out of sync. Try rerunning a full clean build. Could not find: " +
+				column;
+			throw new AssertionError(detailMessage);
+		}
+		return attribute;
 	}
 
 	@Override
@@ -1120,11 +1231,23 @@ public class ReladomoDataStore
 	{
 		RelatedFinder<?> finder = this.getRelatedFinder(klass);
 		RelatedFinder<?> subClassFinder = this.getRelatedFinder(subClass);
+		Operation keyOperation = subClass
+			.getMapping()
+			.getSuperClassJoin()
+			.orElseThrow()
+			.getColumnPairs()
+			.injectInto(subClassFinder.all(), (eachOperation, columnPair) ->
+				eachOperation.and(
+					ReladomoDataStore.getAttribute(subClassFinder, columnPair.source()).nonPrimitiveEq(
+						ReladomoDataStore.getAttribute(finder, columnPair.target()).valueOf(persistentInstance)
+					)
+				)
+			);
 		Operation operation = subClass
 			.getDataTypeProperties()
-			.select((property) -> property.isKey() || property.isTemporalRange())
+			.select(DataTypeProperty::isTemporalRange)
 			.collect(DataTypeProperty::getName)
-			.injectInto(subClassFinder.all(), (eachOperation, name) ->
+			.injectInto(keyOperation, (eachOperation, name) ->
 				eachOperation.and(
 					subClassFinder
 						.getAttributeByName(name)
@@ -1262,20 +1385,20 @@ public class ReladomoDataStore
 	}
 
 	@Nonnull
-	public AbstractRelatedFinder getRelatedFinder(@Nonnull Classifier classifier)
+	public AbstractRelatedFinder getRelatedFinder(@Nonnull PackageableElement element)
 	{
-		if (this.memoizedRelatedFinders.containsKey(classifier))
+		if (this.memoizedRelatedFinders.containsKey(element))
 		{
-			return this.memoizedRelatedFinders.get(classifier);
+			return this.memoizedRelatedFinders.get(element);
 		}
 
 		try
 		{
-			String finderName = classifier.getFullyQualifiedName() + "Finder";
+			String finderName = element.getFullyQualifiedName() + "Finder";
 			Class<?> finderClass = Class.forName(finderName);
 			Method getFinderMethod = finderClass.getMethod("getFinderInstance");
 			var result = (AbstractRelatedFinder) getFinderMethod.invoke(null);
-			this.memoizedRelatedFinders.put(classifier, result);
+			this.memoizedRelatedFinders.put(element, result);
 			return result;
 		}
 		catch (@Nonnull ReflectiveOperationException | IllegalArgumentException | SecurityException e)

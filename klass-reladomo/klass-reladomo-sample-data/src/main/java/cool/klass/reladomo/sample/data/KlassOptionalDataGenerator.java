@@ -16,11 +16,16 @@
 
 package cool.klass.reladomo.sample.data;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
 
 import cool.klass.data.store.DataStore;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class KlassOptionalDataGenerator
 	extends AbstractKlassDataGenerator
@@ -56,5 +61,19 @@ public class KlassOptionalDataGenerator
 		}
 
 		this.generate(persistentInstance, klass, dataTypeProperty);
+	}
+
+	@Override
+	protected boolean generatesOptional()
+	{
+		return false;
+	}
+
+	@Nonnull
+	@Override
+	protected Optional<Object> findReferencedInstance(@Nonnull AssociationEnd associationEnd)
+	{
+		ImmutableList<Object> instances = Lists.immutable.withAll(this.dataStore.findAll(associationEnd.getType()));
+		return associationEnd.isToSelf() ? instances.getFirstOptional() : instances.getLastOptional();
 	}
 }

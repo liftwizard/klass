@@ -21,9 +21,9 @@ import com.fasterxml.jackson.annotation.JsonView;
 import com.gs.fw.common.mithra.finder.*;
 import cool.klass.data.store.*;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import io.dropwizard.jersey.jsr310.*;
 
 import org.eclipse.collections.api.factory.Maps;

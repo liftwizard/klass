@@ -21,6 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.mapping.ClassMapping;
+import cool.klass.model.meta.domain.api.mapping.PropertyMapping;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
@@ -28,6 +29,7 @@ import cool.klass.model.meta.domain.api.property.EnumerationProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import cool.klass.model.meta.domain.api.property.Property;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
+import cool.klass.model.meta.domain.api.store.Column;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -201,6 +203,59 @@ public interface Klass
 
 	@Nonnull
 	ClassMapping getMapping();
+
+	@Nonnull
+	default ImmutableList<KeyPart> getKey()
+	{
+		ImmutableList<KeyPart> properties = this.getKeyProperties().collect(KeyPart::of);
+		ImmutableList<Column> propertyColumns = properties.collectWith(KeyPart::getColumn, this);
+		ImmutableList<KeyPart> references = this.getMapping()
+			.getTable()
+			.getKeyColumns()
+			.reject(propertyColumns::contains)
+			.collect(this::getReferenceKeyPart);
+		return properties.newWithAll(references);
+	}
+
+	private KeyPart getReferenceKeyPart(@Nonnull Column column)
+	{
+		return this.getDeclaredAssociationEnds()
+			.select(AssociationEnd::holdsForeignKey)
+			.reject((associationEnd) -> associationEnd.getOwningAssociation().filtersRows())
+			.asLazy()
+			.flatCollect((associationEnd) ->
+				associationEnd
+					.getMapping()
+					.getJoins()
+					.getOnly()
+					.getColumnPairs()
+					.select((columnPair) -> columnPair.source() == column)
+					.flatCollect((columnPair) ->
+						associationEnd
+							.getType()
+							.getKey()
+							.select((keyPart) -> keyPart.getColumn(associationEnd.getType()) == columnPair.target())
+					)
+					.collectWith(KeyPart::through, associationEnd)
+			)
+			.detectOptional((keyPart) -> true)
+			.or(() -> column.getPropertyMapping().map(PropertyMapping::getProperty).map(KeyPart::of))
+			.orElseGet(() -> this.getSuperClassKeyPart(column));
+	}
+
+	private KeyPart getSuperClassKeyPart(@Nonnull Column column)
+	{
+		Klass superClass = this.getSuperClass().orElseThrow(() ->
+			new IllegalStateException("No property or association end of " + this + " has the key column " + column)
+		);
+		Column superClassColumn = this.getMapping()
+			.getSuperClassJoin()
+			.orElseThrow()
+			.getColumnPairs()
+			.detect((columnPair) -> columnPair.source() == column)
+			.target();
+		return superClass.getKey().detect((keyPart) -> keyPart.getColumn(superClass) == superClassColumn);
+	}
 
 	boolean isUser();
 

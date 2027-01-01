@@ -29,12 +29,12 @@ import cool.klass.data.store.DataStore;
 import cool.klass.deserializer.json.JsonKeyReader;
 import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.type.IncomingTypeResolver;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.PrimitiveProperty;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
@@ -53,7 +53,7 @@ public class PersistentCreator
 	 */
 	public Object create(
 		@Nonnull Klass klass,
-		@Nonnull MapIterable<DataTypeProperty, Object> keys,
+		@Nonnull MapIterable<KeyPart, Object> keys,
 		@Nonnull ObjectNode incomingJson
 	)
 	{
@@ -66,67 +66,64 @@ public class PersistentCreator
 		});
 	}
 
-	public MapIterable<DataTypeProperty, Object> resolveKeysForCreate(
-		@Nonnull Klass klass,
-		@Nonnull ObjectNode jsonNode
-	)
+	public MapIterable<KeyPart, Object> resolveKeysForCreate(@Nonnull Klass klass, @Nonnull ObjectNode jsonNode)
 	{
-		MutableMap<DataTypeProperty, Object> keys = MapAdapter.adapt(new LinkedHashMap<>());
+		MutableMap<KeyPart, Object> keys = MapAdapter.adapt(new LinkedHashMap<>());
 
-		for (DataTypeProperty keyProperty : klass.getKeyProperties())
+		for (KeyPart keyPart : klass.getKey())
 		{
-			if (keyProperty.isID() || keyProperty.isAudit())
+			if (keyPart.isID() || keyPart.isAudit())
 			{
 				continue;
 			}
 
-			Object keyValue = JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() ->
-				new NullPointerException("Expected non-null key for property: " + keyProperty)
+			Object keyValue = JsonKeyReader.readKey(keyPart, jsonNode).orElseThrow(() ->
+				new NullPointerException("Expected non-null key for property: " + keyPart)
 			);
-			keys.put(keyProperty, keyValue);
+			keys.put(keyPart, keyValue);
 		}
 
 		return keys.asUnmodifiable();
 	}
 
-	public MapIterable<DataTypeProperty, Object> resolveAllKeysAfterCreate(
+	public MapIterable<KeyPart, Object> resolveAllKeysAfterCreate(
 		@Nonnull Klass klass,
-		@Nonnull MapIterable<DataTypeProperty, Object> resolvedKeys,
+		@Nonnull MapIterable<KeyPart, Object> resolvedKeys,
 		@Nonnull Object persistentInstance
 	)
 	{
-		MutableMap<DataTypeProperty, Object> allKeys = MapAdapter.adapt(new LinkedHashMap<>());
+		MutableMap<KeyPart, Object> allKeys = MapAdapter.adapt(new LinkedHashMap<>());
 
-		for (DataTypeProperty keyProperty : klass.getKeyProperties())
+		for (KeyPart keyPart : klass.getKey())
 		{
-			Object keyValue = this.resolveKeyValue(keyProperty, resolvedKeys, persistentInstance, klass);
-			Objects.requireNonNull(keyValue, () -> "Expected non-null key for property: " + keyProperty);
-			allKeys.put(keyProperty, keyValue);
+			Object keyValue = this.resolveKeyValue(keyPart, resolvedKeys, persistentInstance, klass);
+			Objects.requireNonNull(keyValue, () -> "Expected non-null key for property: " + keyPart);
+			allKeys.put(keyPart, keyValue);
 		}
 
 		return allKeys.asUnmodifiable();
 	}
 
 	private Object resolveKeyValue(
-		@Nonnull DataTypeProperty keyProperty,
-		@Nonnull MapIterable<DataTypeProperty, Object> resolvedKeys,
+		@Nonnull KeyPart keyPart,
+		@Nonnull MapIterable<KeyPart, Object> resolvedKeys,
 		@Nonnull Object persistentInstance,
 		@Nonnull Klass klass
 	)
 	{
-		if (resolvedKeys.containsKey(keyProperty))
+		if (resolvedKeys.containsKey(keyPart))
 		{
-			return resolvedKeys.get(keyProperty);
+			return resolvedKeys.get(keyPart);
 		}
-		if (keyProperty.isCreatedBy())
+		if (keyPart.isCreatedBy())
 		{
-			return this.mutationContext.getUserId().orElseThrow(() -> this.expectAuditProperty(keyProperty));
+			return this.mutationContext.getUserId().orElseThrow(() -> this.expectAuditProperty(keyPart.property()));
 		}
-		if (keyProperty.isID())
+		if (keyPart.isID())
 		{
-			return this.dataStore.getDataTypeProperty(persistentInstance, klass, keyProperty);
+			return this.dataStore.getDataTypeProperty(persistentInstance, klass, keyPart.property());
 		}
-		throw new AssertionError("Unhandled key property: " + keyProperty);
+		throw new AssertionError("Unhandled key property: " + keyPart);
 	}
 
 	@Override
@@ -192,6 +189,11 @@ public class PersistentCreator
 			}
 		});
 
+		klass
+			.getAssociationEnds()
+			.select(AssociationEnd::isCreatedBy)
+			.each((associationEnd) -> this.setAuditReference(persistentInstance, klass, associationEnd));
+
 		createdOnProperty.ifPresent((primitiveProperty) ->
 		{
 			Instant transactionTime = this.mutationContext.getTransactionTime();
@@ -226,50 +228,32 @@ public class PersistentCreator
 			throw new AssertionError();
 		}
 
-		ImmutableMap<DataTypeProperty, Object> keys = this.getKeysFromPersistentInstance(persistentInstance, klass);
+		MapIterable<KeyPart, Object> keys = this.dataStore.getKey(persistentInstance, klass);
 
-		MutableMap<DataTypeProperty, Object> versionKeys = getVersionKeys(associationEnd, keys);
+		MapIterable<KeyPart, Object> versionKeys = PersistentCreator.getVersionKeys(associationEnd, keys);
 
 		this.insertVersion(persistentInstance, klass, associationEnd, versionKeys);
 	}
 
 	@Nonnull
-	private static MutableMap<DataTypeProperty, Object> getVersionKeys(
+	private static MapIterable<KeyPart, Object> getVersionKeys(
 		@Nonnull AssociationEnd associationEnd,
-		ImmutableMap<DataTypeProperty, Object> keys
+		@Nonnull MapIterable<KeyPart, Object> keys
 	)
 	{
-		MutableMap<DataTypeProperty, Object> versionKeys = MapAdapter.adapt(new LinkedHashMap<>());
-		keys.forEachKeyValue((keyProperty, keyValue) ->
+		MutableMap<KeyPart, Object> versionKeys = MapAdapter.adapt(new LinkedHashMap<>());
+		for (KeyPart versionKeyPart : associationEnd.getType().getKey())
 		{
-			DataTypeProperty versionKeyProperty = getVersionKeyProperty(associationEnd, keyProperty);
-			versionKeys.put(versionKeyProperty, keyValue);
-		});
-		return versionKeys;
-	}
-
-	@Nonnull
-	private static DataTypeProperty getVersionKeyProperty(
-		@Nonnull AssociationEnd associationEnd,
-		DataTypeProperty keyProperty
-	)
-	{
-		DataTypeProperty versionKeyProperty = keyProperty
-			.getForeignKeysMatchingThisKey()
-			.get(associationEnd.getOpposite());
-
-		if (versionKeyProperty.getOwningClassifier() == associationEnd.getType())
-		{
-			return versionKeyProperty;
+			KeyPart keyPart = versionKeyPart
+				.findReferencedPart(associationEnd.getOpposite())
+				.orElseThrow(() ->
+					new AssertionError(
+						"Expected version key '%s' to be copied from the versioned object.".formatted(versionKeyPart)
+					)
+				);
+			versionKeys.put(versionKeyPart, keys.get(keyPart));
 		}
-
-		String message =
-			"Expected version key property '%s' to be owned by '%s' but it's owned by '%s' instead.".formatted(
-				versionKeyProperty,
-				associationEnd.getType(),
-				versionKeyProperty.getOwningClassifier()
-			);
-		throw new AssertionError(message);
+		return versionKeys;
 	}
 
 	@Override
@@ -316,7 +300,7 @@ public class PersistentCreator
 		Object persistentInstance,
 		@Nonnull Klass klass,
 		@Nonnull AssociationEnd associationEnd,
-		@Nonnull MapIterable<DataTypeProperty, Object> keys
+		@Nonnull MapIterable<KeyPart, Object> keys
 	)
 	{
 		Klass versionType = associationEnd.getType();

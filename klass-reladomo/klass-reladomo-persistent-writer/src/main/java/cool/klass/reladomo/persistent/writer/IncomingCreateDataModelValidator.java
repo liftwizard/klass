@@ -31,6 +31,7 @@ import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.context.ContextNode;
 import cool.klass.deserializer.json.context.ContextStack;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -39,7 +40,6 @@ import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableMap;
-import org.eclipse.collections.api.map.OrderedMap;
 import org.eclipse.collections.impl.map.mutable.MapAdapter;
 
 public class IncomingCreateDataModelValidator
@@ -225,7 +225,7 @@ public class IncomingCreateDataModelValidator
 		this.contextStack.push(new ContextNode(associationEnd));
 
 		/*
-        MapIterable<DataTypeProperty, Object> keys = this.getKeysFromJsonNode(
+        MapIterable<KeyPart, Object> keys = this.getKeysFromJsonNode(
                 childJsonNode,
                 associationEnd,
                 this.objectNode);
@@ -365,7 +365,7 @@ public class IncomingCreateDataModelValidator
 
 	protected Object findExistingChildPersistentInstance(
 		@Nonnull AssociationEnd associationEnd,
-		MapIterable<DataTypeProperty, Object> keys
+		MapIterable<KeyPart, Object> keys
 	)
 	{
 		/*
@@ -509,55 +509,56 @@ public class IncomingCreateDataModelValidator
 
 	// endregion
 
-	private Optional<MapIterable<DataTypeProperty, Object>> getKeysFromJsonNode(
+	private Optional<MapIterable<KeyPart, Object>> getKeysFromJsonNode(
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull ObjectNode parentJsonNode
 	)
 	{
-		MutableMap<DataTypeProperty, Object> result = MapAdapter.adapt(new LinkedHashMap<>());
+		MutableMap<KeyPart, Object> result = MapAdapter.adapt(new LinkedHashMap<>());
 
-		ImmutableList<DataTypeProperty> keyProperties = associationEnd.getType().getKeyProperties();
-		for (DataTypeProperty keyProperty : keyProperties)
+		ImmutableList<KeyPart> key = associationEnd.getType().getKey();
+		for (KeyPart keyPart : key)
 		{
-			this.getKeyFromJsonNode(keyProperty, jsonNode, associationEnd, parentJsonNode).ifPresent((key) ->
-				result.put(keyProperty, key)
+			this.getKeyFromJsonNode(keyPart, jsonNode, associationEnd, parentJsonNode).ifPresent((value) ->
+				result.put(keyPart, value)
 			);
 		}
-		return Optional.<MapIterable<DataTypeProperty, Object>>of(result.toImmutable()).filter(
-			(keys) -> keys.size() == keyProperties.size()
+		return Optional.<MapIterable<KeyPart, Object>>of(result.toImmutable()).filter(
+			(keys) -> keys.size() == key.size()
 		);
 	}
 
 	private Optional<Object> getKeyFromJsonNode(
-		@Nonnull DataTypeProperty keyProperty,
+		@Nonnull KeyPart keyPart,
 		@Nonnull JsonNode jsonNode,
 		@Nonnull AssociationEnd associationEnd,
 		@Nonnull ObjectNode parentJsonNode
 	)
 	{
-		OrderedMap<AssociationEnd, DataTypeProperty> keysMatchingThisForeignKey =
-			keyProperty.getKeysMatchingThisForeignKey();
+		// The key is a foreign key back to the instance being validated, so its value comes from the url or the parent json
+		return keyPart
+			.findReferencedPart(associationEnd.getOpposite())
+			.map((parentKeyPart) -> this.getParentKey(parentKeyPart, parentJsonNode))
+			.orElseGet(() ->
+				Optional.of(
+					JsonKeyReader.readKey(keyPart, jsonNode).orElseThrow(() ->
+						this.getMissingKeyAssertion(keyPart.property())
+					)
+				)
+			);
+	}
 
-		AssociationEnd opposite = associationEnd.getOpposite();
-
-		DataTypeProperty oppositeForeignKey = keysMatchingThisForeignKey.get(opposite);
-
-		if (oppositeForeignKey != null)
-		{
-			// The key is a foreign key back to the instance being validated, so its value comes from the url or the parent json
-			return Optional.ofNullable(this.mutationContext.getPropertyDataFromUrl().get(oppositeForeignKey))
-				.or(() -> JsonKeyReader.readKey(oppositeForeignKey, parentJsonNode))
-				.or(() ->
-				{
-					this.reportMissingKey(oppositeForeignKey);
-					return Optional.empty();
-				});
-		}
-
-		return Optional.of(
-			JsonKeyReader.readKey(keyProperty, jsonNode).orElseThrow(() -> this.getMissingKeyAssertion(keyProperty))
-		);
+	private Optional<Object> getParentKey(@Nonnull KeyPart parentKeyPart, @Nonnull ObjectNode parentJsonNode)
+	{
+		return this.mutationContext
+			.findKeyFromUrl(parentKeyPart)
+			.or(() -> JsonKeyReader.readKey(parentKeyPart, parentJsonNode))
+			.or(() ->
+			{
+				this.reportMissingKey(parentKeyPart.property());
+				return Optional.empty();
+			});
 	}
 
 	private void reportMissingKey(@Nonnull DataTypeProperty keyProperty)
