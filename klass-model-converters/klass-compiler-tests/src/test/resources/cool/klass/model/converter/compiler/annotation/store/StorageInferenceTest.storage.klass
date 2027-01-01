@@ -68,6 +68,9 @@ table IMAGE_ATTACHMENT systemTemporal
 
 table LABEL systemTemporal
 {
+    CREATED_BY_ID: String maxLength(20);
+    CREATED_ON: Instant;
+    LAST_UPDATED_BY_ID: String maxLength(20);
     NAME: String key maxLength(30);
     SYSTEM_FROM: TemporalInstant;
     SYSTEM_TO: TemporalInstant; // ends a time range
@@ -104,7 +107,9 @@ table NEWS systemTemporal
 table POST systemTemporal
 {
     AUTHOR_USER_ID: String maxLength(20);
+    CREATED_ON: Instant;
     KEY: String key maxLength(10);
+    LAST_UPDATED_BY_ID: String maxLength(20);
     SYSTEM_FROM: TemporalInstant;
     SYSTEM_TO: TemporalInstant; // ends a time range
     TITLE: String maxLength(100);
@@ -137,7 +142,10 @@ table POST_HAS_NEWS systemTemporal
 
 table POST_VERSION systemTemporal
 {
+    CREATED_BY_ID: String maxLength(20);
+    CREATED_ON: Instant;
     KEY: String key maxLength(10);
+    LAST_UPDATED_BY_ID: String maxLength(20);
     NUMBER: Integer;
     SYSTEM_FROM: TemporalInstant;
     SYSTEM_TO: TemporalInstant; // ends a time range
@@ -206,6 +214,7 @@ map class ImageAttachment to IMAGE_ATTACHMENT
 
 map class Label to LABEL
 {
+    createdOn: CREATED_ON;
     name: NAME;
     systemFrom: SYSTEM_FROM;
     systemTo: SYSTEM_TO;
@@ -239,6 +248,7 @@ map class News to NEWS
 
 map class Post to POST
 {
+    createdOn: CREATED_ON;
     key: KEY;
     systemFrom: SYSTEM_FROM;
     systemTo: SYSTEM_TO;
@@ -254,6 +264,7 @@ map class PostComment to POST_COMMENT
 
 map class PostVersion to POST_VERSION
 {
+    createdOn: CREATED_ON;
     number: NUMBER;
     systemFrom: SYSTEM_FROM;
     systemTo: SYSTEM_TO;
@@ -277,6 +288,16 @@ map association CommentHasReplies
 map association CommentVoteHasVersion
 {
     join COMMENT_VOTE.COMMENT_ID == COMMENT_VOTE_VERSION.COMMENT_ID && COMMENT_VOTE.VOTER_USER_ID == COMMENT_VOTE_VERSION.VOTER_USER_ID;
+}
+
+map association LabelHasCreatedBy
+{
+    join LABEL.CREATED_BY_ID == MEMBER.USER_ID;
+}
+
+map association LabelHasLastUpdatedBy
+{
+    join LABEL.LAST_UPDATED_BY_ID == MEMBER.USER_ID;
 }
 
 map association LabelHasVersion
@@ -320,6 +341,11 @@ map association PostHasLabels
     join POST_HAS_LABELS.LABEL_NAME == LABEL.NAME;
 }
 
+map association PostHasLastUpdatedBy
+{
+    join POST.LAST_UPDATED_BY_ID == MEMBER.USER_ID;
+}
+
 map association PostHasNews
 {
     join POST.KEY == POST_HAS_NEWS.NEWS_POST_KEY;
@@ -334,4 +360,14 @@ map association PostHasVersion
 map association PostHasVisibleComments
 {
     join POST.KEY == POST_COMMENT.POST_KEY;
+}
+
+map association PostVersionHasCreatedBy
+{
+    join POST_VERSION.CREATED_BY_ID == MEMBER.USER_ID;
+}
+
+map association PostVersionHasLastUpdatedBy
+{
+    join POST_VERSION.LAST_UPDATED_BY_ID == MEMBER.USER_ID;
 }

@@ -191,30 +191,6 @@
 		},
 		{
 			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "createdById",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "createdBy"
-				},
-				{
-					"keyword": "private"
-				},
-				{
-					"keyword": "userId"
-				},
-				{
-					"keyword": "final"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
 			"name": "createdOn",
 			"optional": false,
 			"minLengthValidation": null,
@@ -228,27 +204,6 @@
 				}
 			],
 			"primitiveType": "Instant",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "lastUpdatedById",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "lastUpdatedBy"
-				},
-				{
-					"keyword": "private"
-				},
-				{
-					"keyword": "userId"
-				}
-			],
-			"primitiveType": "String",
 			"minValidation": null,
 			"maxValidation": null
 		}

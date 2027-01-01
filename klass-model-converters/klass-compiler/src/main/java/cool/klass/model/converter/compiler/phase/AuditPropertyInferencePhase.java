@@ -25,10 +25,8 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
-import cool.klass.model.converter.compiler.state.property.validation.AbstractAntlrPropertyValidation;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 
 // TODO: Only put audit properties onto version types
@@ -66,63 +64,15 @@ public class AuditPropertyInferencePhase
 		{
 			return;
 		}
-		AntlrClass userClass = maybeUserClass.get();
-		ImmutableList<AntlrDataTypeProperty<?>> userIdProperties = userClass
+		int numUserIdProperties = maybeUserClass
+			.get()
 			.getAllDataTypeProperties()
-			.select(AntlrDataTypeProperty::isUserId);
-		if (userIdProperties.size() != 1)
+			.count(AntlrDataTypeProperty::isUserId);
+		if (numUserIdProperties != 1 || allDataTypeProperties.anySatisfy(AntlrDataTypeProperty::isCreatedOn))
 		{
 			return;
 		}
-		AntlrDataTypeProperty<?> userIdProperty = userIdProperties.getOnly();
-		ListIterable<AbstractAntlrPropertyValidation> validations = userIdProperty.getValidations();
 
-		String validationSourceCode = validations.isEmpty() ? "" : validations.makeString(" ", " ", "");
-
-		var sourceCodeText = new StringBuilder();
-		if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isCreatedBy))
-		{
-			sourceCodeText
-				.append("    createdById: String createdBy private userId final")
-				.append(validationSourceCode)
-				.append(";\n");
-		}
-		if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isCreatedOn))
-		{
-			sourceCodeText.append("    createdOn: Instant createdOn final;\n");
-		}
-		if (allDataTypeProperties.noneSatisfy(AntlrDataTypeProperty::isLastUpdatedBy))
-		{
-			sourceCodeText
-				.append("    lastUpdatedById: String lastUpdatedBy private userId")
-				.append(validationSourceCode)
-				.append(";\n");
-		}
-
-		/*
-        if (!this.hasAuditReferenceProperty(AntlrReferenceProperty::isCreatedBy))
-        {
-            String createdBySourceCodeText = ""
-                    + "    createdBy(): " + userClass.getName() + "[1..1] createdBy\n"
-                    + "    {\n"
-                    + "        this.createdById == " + userClass.getName() + "." + userIdProperty.getName() + "\n"
-                    + "    }\n";
-
-            this.runCompilerMacro(createdBySourceCodeText);
-        }
-
-        if (!this.hasAuditReferenceProperty(AntlrReferenceProperty::isLastUpdatedBy))
-        {
-            String lastUpdatedBySourceCodeText = ""
-                    + "    lastUpdatedBy(): " + userClass.getName() + "[1..1] lastUpdatedBy\n"
-                    + "    {\n"
-                    + "        this.lastUpdatedById == " + userClass.getName() + "." + userIdProperty.getName() + "\n"
-                    + "    }\n";
-
-            this.runCompilerMacro(lastUpdatedBySourceCodeText);
-        }
-        */
-
-		this.runCompilerMacro(inPlaceContext, sourceCodeText.toString(), auditedModifier);
+		this.runCompilerMacro(inPlaceContext, "    createdOn: Instant createdOn final;\n", auditedModifier);
 	}
 }

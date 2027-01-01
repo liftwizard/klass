@@ -51,8 +51,6 @@ The modifier `versioned` is shorthand for adding a new version class and an asso
 class QuestionVersion
 	systemTemporal
 {
-	id: Long key;
-
 	// version modifier indicates the property holding the version number
 	number: Integer version;
 }
@@ -61,10 +59,12 @@ association QuestionHasVersion
 {
 	question: Question[1..1];
 	version: QuestionVersion[1..1] owned version;
-
-	relationship this.id == QuestionVersion.id
 }
 ```
+
+The version class has no key property. A version is identified by the question that it belongs to, so its table gets the key columns of the question's table.
+
+Anything that you write out is not added again. If the model already has a class named `QuestionVersion`, only the association is added. If `Question` already has an association end with the `version` modifier, nothing is added.
 
 ### audited
 
@@ -85,46 +85,29 @@ user User
 }
 ```
 
-The modifier `audited` is shorthand for adding three properties and two parameterized properties. If the class is `versioned`, the version class gets the same properties.
+The modifier `audited` is shorthand for adding one property and two associations. If the class is `versioned`, the version class gets the same property and associations.
 
 ```klass
 class Question
 	systemTemporal
 {
 	// ...
-	createdById: String createdBy;
 	createdOn: Instant createdOn;
-	lastUpdatedById: String lastUpdatedBy;
-
-	// A parameterized-property. Gives the User instead of the userId
-	createdBy(): User[1..1] createdBy
-	{
-		this.createdById == User.userId
-	}
-
-	lastUpdatedBy(): User[1..1] lastUpdatedBy
-	{
-		this.lastUpdatedById == User.userId
-	}
 }
 
-class QuestionVersion
-	systemTemporal
+association QuestionHasCreatedBy
 {
-	id: Long key;
-	number: Integer version;
-	createdById: String createdBy;
-	createdOn: Instant createdOn;
-	lastUpdatedById: String lastUpdatedBy;
+	questionCreatedBy: Question[0..*];
+	createdBy: User[1..1] createdBy final;
+}
 
-	createdBy(): User[1..1] createdBy
-	{
-		this.createdById == User.userId
-	}
-
-	lastUpdatedBy(): User[1..1] lastUpdatedBy
-	{
-		this.lastUpdatedById == User.userId
-	}
+association QuestionHasLastUpdatedBy
+{
+	questionLastUpdatedBy: Question[0..*];
+	lastUpdatedBy: User[1..1] lastUpdatedBy;
 }
 ```
+
+The user ids are not properties of the class. They are stored in the columns `CREATED_BY_ID` and `LAST_UPDATED_BY_ID`, and the model refers to them as `this.createdBy.userId` and `this.lastUpdatedBy.userId`.
+
+If the class already has an association end with the `createdBy` or `lastUpdatedBy` modifier, such as `author: User[1..1] createdBy`, then that association is not added again.

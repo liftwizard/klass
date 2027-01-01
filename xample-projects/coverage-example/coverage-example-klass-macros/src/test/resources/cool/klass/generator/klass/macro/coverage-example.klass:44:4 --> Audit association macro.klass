@@ -4,14 +4,10 @@ association PropertiesRequiredHasCreatedBy
 {
     propertiesRequiredCreatedBy: PropertiesRequired[0..*];
     createdBy: User[1..1] createdBy final;
-
-    relationship this.createdById == User.userId
 }
 
 association PropertiesRequiredHasLastUpdatedBy
 {
     propertiesRequiredLastUpdatedBy: PropertiesRequired[0..*];
     lastUpdatedBy: User[1..1] lastUpdatedBy;
-
-    relationship this.lastUpdatedById == User.userId
 }

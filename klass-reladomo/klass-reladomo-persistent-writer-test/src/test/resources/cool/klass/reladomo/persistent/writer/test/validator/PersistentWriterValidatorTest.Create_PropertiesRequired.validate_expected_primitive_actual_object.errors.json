@@ -12,10 +12,8 @@
 	"Error at PropertiesRequired.system. Expected property with type 'PropertiesRequired.system: TemporalRange?' but got '{}' with type 'object'.",
 	"Error at PropertiesRequired.systemFrom. Expected property with type 'PropertiesRequired.systemFrom: TemporalInstant?' but got '{}' with type 'object'.",
 	"Error at PropertiesRequired.systemTo. Expected property with type 'PropertiesRequired.systemTo: TemporalInstant?' but got '{}' with type 'object'.",
-	"Error at PropertiesRequired.createdById. Expected property with type 'PropertiesRequired.createdById: String' but got '{}' with type 'object'.",
+	"Error at PropertiesRequired. No such property 'PropertiesRequired.createdById' but got {}. Expected properties: propertiesRequiredId, requiredString, requiredInteger, requiredLong, requiredDouble, requiredFloat, requiredBoolean, requiredInstant, requiredLocalDate, version.",
 	"Error at PropertiesRequired.createdOn. Expected property with type 'PropertiesRequired.createdOn: Instant' but got '{}' with type 'object'.",
-	"Error at PropertiesRequired.lastUpdatedById. Expected property with type 'PropertiesRequired.lastUpdatedById: String' but got '{}' with type 'object'.",
-	"Error at PropertiesRequired.system. Didn't expect to receive value for temporal range property 'PropertiesRequired.system: TemporalRange?' but value was object: {}.",
-	"Error at PropertiesRequired.createdById. Didn't expect to receive value for audit property 'PropertiesRequired.createdById: String' but value was object: {}.",
-	"Error at PropertiesRequired.lastUpdatedById. Didn't expect to receive value for audit property 'PropertiesRequired.lastUpdatedById: String' but value was object: {}."
+	"Error at PropertiesRequired. No such property 'PropertiesRequired.lastUpdatedById' but got {}. Expected properties: propertiesRequiredId, requiredString, requiredInteger, requiredLong, requiredDouble, requiredFloat, requiredBoolean, requiredInstant, requiredLocalDate, version.",
+	"Error at PropertiesRequired.system. Didn't expect to receive value for temporal range property 'PropertiesRequired.system: TemporalRange?' but value was object: {}."
 ]

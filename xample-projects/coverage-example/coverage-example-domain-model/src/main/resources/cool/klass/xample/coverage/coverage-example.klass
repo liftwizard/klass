@@ -113,21 +113,21 @@ service PropertiesRequiredResource on PropertiesRequired
         {
             multiplicity: one;
             criteria    : this.propertiesRequiredId == propertiesRequiredId;
-            authorize   : this.createdById == user;
+            authorize   : this.createdBy.userId == user;
             projection  : PropertiesRequiredProjection;
         }
         PATCH
         {
             multiplicity: one;
             criteria    : this.propertiesRequiredId == propertiesRequiredId;
-            authorize   : this.createdById == user;
+            authorize   : this.createdBy.userId == user;
             projection  : PropertiesRequiredProjection;
         }
         DELETE
         {
             multiplicity: one;
             criteria    : this.propertiesRequiredId == propertiesRequiredId;
-            authorize   : this.createdById == user;
+            authorize   : this.createdBy.userId == user;
             projection  : PropertiesRequiredProjection;
         }
     /properties-required

@@ -133,14 +133,25 @@
 							{
 								"name": "PropertiesRequired"
 							},
-							"associationEnds": [],
+							"associationEnds": [
+								{
+									"associationEnd":
+									{
+										"owningClass":
+										{
+											"name": "PropertiesRequired"
+										},
+										"name": "createdBy"
+									}
+								}
+							],
 							"dataTypeProperty":
 							{
 								"owningClassifier":
 								{
-									"name": "PropertiesRequired"
+									"name": "User"
 								},
-								"name": "createdById"
+								"name": "userId"
 							}
 						},
 						"targetExpressionValue":
@@ -201,14 +212,25 @@
 							{
 								"name": "PropertiesRequired"
 							},
-							"associationEnds": [],
+							"associationEnds": [
+								{
+									"associationEnd":
+									{
+										"owningClass":
+										{
+											"name": "PropertiesRequired"
+										},
+										"name": "createdBy"
+									}
+								}
+							],
 							"dataTypeProperty":
 							{
 								"owningClassifier":
 								{
-									"name": "PropertiesRequired"
+									"name": "User"
 								},
-								"name": "createdById"
+								"name": "userId"
 							}
 						},
 						"targetExpressionValue":
@@ -269,14 +291,25 @@
 							{
 								"name": "PropertiesRequired"
 							},
-							"associationEnds": [],
+							"associationEnds": [
+								{
+									"associationEnd":
+									{
+										"owningClass":
+										{
+											"name": "PropertiesRequired"
+										},
+										"name": "createdBy"
+									}
+								}
+							],
 							"dataTypeProperty":
 							{
 								"owningClassifier":
 								{
-									"name": "PropertiesRequired"
+									"name": "User"
 								},
-								"name": "createdById"
+								"name": "userId"
 							}
 						},
 						"targetExpressionValue":

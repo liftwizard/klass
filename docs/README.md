@@ -151,7 +151,7 @@ service QuestionResource on Question
 		{
 			multiplicity: one;
 			criteria: this.id == id;
-			authorize: this.createdById == user;
+			authorize: this.createdBy.userId == user;
 		}
 }
 ```

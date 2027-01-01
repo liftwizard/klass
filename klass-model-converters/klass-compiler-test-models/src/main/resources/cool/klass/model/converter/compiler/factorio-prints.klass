@@ -321,12 +321,7 @@ association BlueprintHasAuthoredBy
     blueprintAuthoredBy: Blueprint[0..*];
     // TODO 2023-02-06: This property should be not only final but also readonly.
     // Or it could be a parameterized property.
-    // createdById is used for two relationships, and we expect it to be set only as an audit property
-    // Alternately, we could change the validators and synchronizers to not allow writing to a relationship with an audit property
-    // Then this could become required again
     author: FirebaseUser[0..1] createdBy;
-
-    relationship this.createdById == FirebaseUser.userId
 }
 
 association BlueprintHasImgurImageModMappings

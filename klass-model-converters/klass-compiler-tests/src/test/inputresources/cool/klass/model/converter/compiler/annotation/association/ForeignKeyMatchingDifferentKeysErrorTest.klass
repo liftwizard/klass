@@ -286,22 +286,6 @@ association AuditedSourceHasAuditTarget
     relationship this.createdById == AuditTarget.auditTargetId
 }
 
-class InferredAuditedSource
-    systemTemporal
-    versioned
-    audited
-{
-    id: Long id;
-}
-
-association InferredAuditedSourceHasAuditTarget
-{
-    inferredAuditedSources: InferredAuditedSource[0..*];
-    auditTarget           : AuditTarget[1..1] final;
-
-    relationship this.createdById == AuditTarget.auditTargetId
-}
-
 class VersionedSource
     systemTemporal
     versioned
