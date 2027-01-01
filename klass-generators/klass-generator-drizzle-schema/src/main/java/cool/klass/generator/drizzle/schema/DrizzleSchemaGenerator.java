@@ -23,7 +23,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.generator.perpackage.AbstractPerPackageGenerator;
 import cool.klass.model.meta.domain.api.DomainModel;
-import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.store.Table;
 import org.eclipse.collections.api.factory.SortedSets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.set.sorted.MutableSortedSet;
@@ -67,15 +67,15 @@ public class DrizzleSchemaGenerator
 
 	public static String getSourceCode(DomainModel domainModel, String fullyQualifiedPackage)
 	{
-		ImmutableList<Klass> classes = domainModel
-			.getClasses()
+		ImmutableList<Table> tables = domainModel
+			.getTables()
 			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage));
 
 		MutableSortedSet<String> sqliteCoreImports = SortedSets.mutable.with("sqliteTable");
-		ImmutableList<String> tables = classes.collect((klass) ->
-			DrizzleTableGenerator.getTable(klass, sqliteCoreImports)
+		ImmutableList<String> tableSourceCodes = tables.collect((table) ->
+			DrizzleTableGenerator.getTable(table, sqliteCoreImports)
 		);
-		boolean usesSql = tables.anySatisfyWith(String::contains, "sql`");
+		boolean usesSql = tableSourceCodes.anySatisfyWith(String::contains, "sql`");
 
 		String sqlImport = usesSql ? "import {sql} from \"drizzle-orm\";\n" : "";
 
@@ -89,7 +89,7 @@ public class DrizzleSchemaGenerator
 			sqliteCoreImports.makeString(", ") +
 			"} from \"drizzle-orm/sqlite-core\";\n" +
 			"\n" +
-			tables.makeString("\n")
+			tableSourceCodes.makeString("\n")
 		);
 	}
 }

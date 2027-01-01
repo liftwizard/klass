@@ -245,6 +245,55 @@ export const sharedForeignKeyChild = sqliteTable(
 	],
 );
 
+export const externalTarget = sqliteTable(
+	"external_target",
+	{
+		id: integer("id").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.id],
+			},
+		),
+	],
+);
+
+// Relationship mainTarget: mapped_source (main_target_target_code) -> renamed_target (target_code)
+// Relationship externalTarget: mapped_source (external_target_id) -> external_target (id)
+export const mappedSource = sqliteTable(
+	"mapped_source",
+	{
+		id: integer("id").notNull(),
+		mainTargetTargetCode: text("main_target_target_code"),
+		externalTargetId: integer("external_target_id").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.id],
+			},
+		),
+		index("mapped_source_idx_main_target").on(table.mainTargetTargetCode),
+		index("mapped_source_idx_external_target").on(table.externalTargetId),
+	],
+);
+
+export const mappedTarget = sqliteTable(
+	"renamed_target",
+	{
+		code: text("target_code").notNull(),
+		name: text("name"),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.code],
+			},
+		),
+	],
+);
+
 // Relationship question: question_version (id) -> question (id)
 // Relationship createdBy: question_version (created_by_id) -> account (user_id)
 // Relationship lastUpdatedBy: question_version (last_updated_by_id) -> account (user_id)
@@ -287,5 +336,23 @@ export const questionVersion = sqliteTable(
 		index("question_version_idx_created_by").on(table.createdById, table.systemTo),
 		index("question_version_idx_last_updated_by").on(table.lastUpdatedById, table.systemTo),
 		index("question_version_idx_system_to_from").on(table.systemTo, table.systemFrom),
+	],
+);
+
+// Relationship sources: mapped_source_has_targets (source_id) -> mapped_source (id)
+// Relationship targets: mapped_source_has_targets (target_target_code) -> renamed_target (target_code)
+export const mappedSourceHasTargets = sqliteTable(
+	"mapped_source_has_targets",
+	{
+		sourceId: integer("source_id").notNull(),
+		targetTargetCode: text("target_target_code").notNull(),
+	},
+	(table) => [
+		primaryKey(
+			{
+				columns: [table.sourceId, table.targetTargetCode],
+			},
+		),
+		index("mapped_source_has_targets_idx_targets").on(table.targetTargetCode),
 	],
 );
