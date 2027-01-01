@@ -82,7 +82,7 @@ public class ProjectionPhase
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 		Objects.requireNonNull(projectionParent);
 
-		IdentifierContext nameContext = ctx.identifier();
+		IdentifierContext nameContext = ctx.dataTypePropertyReference().identifier();
 		String name = nameContext.getText();
 		HeaderContext header = ctx.header();
 		String headerQuotedText = header.StringLiteral().getText();
@@ -118,7 +118,7 @@ public class ProjectionPhase
 
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 
-		IdentifierContext nameContext = ctx.identifier();
+		IdentifierContext nameContext = ctx.referencePropertyReference().identifier();
 		String name = nameContext.getText();
 
 		ClassifierReferenceContext classifierReferenceContext = ctx.classifierReference();
@@ -160,7 +160,7 @@ public class ProjectionPhase
 
 		AntlrProjectionParent projectionParent = this.elementStack.peek();
 
-		IdentifierContext nameContext = ctx.identifier();
+		IdentifierContext nameContext = ctx.referencePropertyReference().identifier();
 		String name = nameContext.getText();
 		ProjectionReferenceContext projectionReferenceContext = ctx.projectionReference();
 		String projectionName = projectionReferenceContext.identifier().getText();
@@ -212,11 +212,11 @@ public class ProjectionPhase
 		var projectionParameterizedProperty = new AntlrProjectionParameterizedProperty(
 			ctx,
 			projectionParent.getNumChildren() + 1,
-			ctx.identifier(),
+			ctx.parameterizedPropertyReference().identifier(),
 			projectionParent,
 			classifier,
 			classifier instanceof AntlrClass klass ?
-				klass.getParameterizedPropertyByName(ctx.identifier().getText()) :
+				klass.getParameterizedPropertyByName(ctx.parameterizedPropertyReference().identifier().getText()) :
 				AntlrParameterizedProperty.NOT_FOUND
 		);
 

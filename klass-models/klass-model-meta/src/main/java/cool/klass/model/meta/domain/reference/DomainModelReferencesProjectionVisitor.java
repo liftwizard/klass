@@ -62,7 +62,7 @@ public class DomainModelReferencesProjectionVisitor
 	{
 		var elementWithSourceCode = (ProjectionReferencePropertyWithSourceCode) projectionReferenceProperty;
 		ProjectionReferencePropertyContext elementContext = elementWithSourceCode.getElementContext();
-		IdentifierContext reference = elementContext.identifier();
+		IdentifierContext reference = elementContext.referencePropertyReference().identifier();
 		ReferencePropertyWithSourceCode element = elementWithSourceCode.getProperty();
 
 		this.domainModelReferences.addReferencePropertyReference(reference, element);
@@ -78,7 +78,7 @@ public class DomainModelReferencesProjectionVisitor
 	{
 		var elementWithSourceCode = (ProjectionProjectionReferenceWithSourceCode) projectionProjectionReference;
 		ProjectionProjectionReferenceContext elementContext = elementWithSourceCode.getElementContext();
-		IdentifierContext reference = elementContext.identifier();
+		IdentifierContext reference = elementContext.referencePropertyReference().identifier();
 		ReferencePropertyWithSourceCode element = elementWithSourceCode.getProperty();
 
 		this.domainModelReferences.addReferencePropertyReference(reference, element);
@@ -94,7 +94,7 @@ public class DomainModelReferencesProjectionVisitor
 	{
 		var elementWithSourceCode = (ProjectionDataTypePropertyWithSourceCode) projectionDataTypeProperty;
 		ProjectionPrimitiveMemberContext elementContext = elementWithSourceCode.getElementContext();
-		IdentifierContext reference = elementContext.identifier();
+		IdentifierContext reference = elementContext.dataTypePropertyReference().identifier();
 		DataTypePropertyWithSourceCode element = elementWithSourceCode.getProperty();
 
 		this.domainModelReferences.addDataTypePropertyReference(reference, element);
