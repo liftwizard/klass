@@ -15,9 +15,9 @@ At (FinalAssociationEndWithoutForeignKeyErrorTest.klass:17:30)
 [39m15║ [36m{
 [39m16║     [39mperson[36m: [39mPerson[36m[[34m1[36m..[34m1[36m] [32mfinal[36m;
 [39m17║     [39mpassport[36m: [39mPassport[36m[[34m0[36m..[34m1[36m] [32mfinal[36m;
-[39m  ║ [31m                             ^^^^^
+[39m  ║ [31m              [38;5;8m--------       [31m^^^^^
 [39m19║     [35mrelationship [32mthis[36m.[39mpersonId [35m== [39mPassport[36m.[39mpersonId
-[39m  ║ [31m                                  [38;5;8m-------- --------
+[39m  ║ [31m                                           [38;5;8m--------
 [39m20║ [36m}
 [m
 [36mLocation:  [mFinalAssociationEndWithoutForeignKeyErrorTest.klass:17:30[m

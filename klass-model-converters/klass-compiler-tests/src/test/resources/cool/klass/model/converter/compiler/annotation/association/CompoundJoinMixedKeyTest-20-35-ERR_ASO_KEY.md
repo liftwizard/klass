@@ -26,8 +26,9 @@ At (CompoundJoinMixedKeyTest.klass:20:36)
 [39m17║     [39mmixedSource[36m: [39mSource[36m[[34m0[36m..[34m1[36m][36m;
 [39m  ║ [31m                 [38;5;8m------
 [39m18║     [39mmixedTarget[36m: [39mTarget[36m[[34m0[36m..[34m1[36m] [32mowned[36m;
+[39m  ║ [31m                 [38;5;8m------
 [39m20║     [35mrelationship [32mthis[36m.[39mid [35m== [39mTarget[36m.[39msourceId [35m&& [32mthis[36m.[39mtargetId [35m== [39mTarget[36m.[39mid
-[39m  ║ [31m                      [38;5;8m--    ------ [31m^^^^^^^^         ^^^^^^^^    [38;5;8m------ --
+[39m  ║ [31m                      [38;5;8m--           [31m^^^^^^^^         ^^^^^^^^           [38;5;8m--
 [39m21║ [36m}
 [m
 [36mLocation:  [mCompoundJoinMixedKeyTest.klass:20:36[m

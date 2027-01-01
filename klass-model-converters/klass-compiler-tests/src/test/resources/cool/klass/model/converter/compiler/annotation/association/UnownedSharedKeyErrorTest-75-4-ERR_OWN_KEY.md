@@ -24,7 +24,7 @@ At (UnownedSharedKeyErrorTest.klass:75:5)
 [39m75║     [39mtarget[36m: [39mSharedKeyTarget[36m[[34m0[36m..[34m1[36m][36m;
 [39m  ║ [31m    ^^^^^^  [38;5;8m---------------
 [39m77║     [35mrelationship [32mthis[36m.[39msharedKeySourceId [35m== [39mSharedKeyTarget[36m.[39msharedKeySourceId
-[39m  ║ [31m                      [38;5;8m-----------------    --------------- -----------------
+[39m  ║ [31m                      [38;5;8m-----------------                    -----------------
 [39m78║ [36m}
 [m
 [36mLocation:  [mUnownedSharedKeyErrorTest.klass:75:5[m

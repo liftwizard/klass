@@ -61,7 +61,14 @@ public class AntlrTypeMemberReferencePath
 
 	@Nonnull
 	@Override
-	public ImmutableList<IAntlrElement> getKlassReferences()
+	protected AntlrAssociationEnd getAssociationEnd(@Nonnull AntlrAssociation association)
+	{
+		return association.getTargetEnd();
+	}
+
+	@Nonnull
+	@Override
+	protected ImmutableList<IAntlrElement> getWrittenClassReferences()
 	{
 		return Lists.immutable.with(this.getClassReference());
 	}

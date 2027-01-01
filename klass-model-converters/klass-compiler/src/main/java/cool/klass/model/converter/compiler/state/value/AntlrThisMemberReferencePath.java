@@ -22,8 +22,8 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
+import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
-import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -60,13 +60,16 @@ public class AntlrThisMemberReferencePath
 
 	@Nonnull
 	@Override
-	public ImmutableList<IAntlrElement> getKlassReferences()
+	protected AntlrAssociationEnd getAssociationEnd(@Nonnull AntlrAssociation association)
 	{
-		return Lists.immutable.fromStream(
-			this.getSurroundingElement(AntlrRelationship.class)
-				.map((relationship) -> relationship.getAssociation().getSourceEnd().getTypeReference())
-				.stream()
-		);
+		return association.getSourceEnd();
+	}
+
+	@Nonnull
+	@Override
+	protected ImmutableList<IAntlrElement> getWrittenClassReferences()
+	{
+		return Lists.immutable.empty();
 	}
 
 	@Nonnull
