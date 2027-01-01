@@ -42,6 +42,9 @@ public class AntlrServiceProjectionDispatch
 
 	private AntlrProjectionReference projectionReference;
 
+	@Nonnull
+	private Optional<AntlrArgumentList> argumentList = Optional.empty();
+
 	private ServiceProjectionDispatchBuilder elementBuilder;
 
 	public AntlrServiceProjectionDispatch(
@@ -79,6 +82,11 @@ public class AntlrServiceProjectionDispatch
 			throw new AssertionError();
 		}
 		this.projectionReference = Objects.requireNonNull(projectionReference);
+	}
+
+	public void enterArgumentList(@Nonnull AntlrArgumentList argumentList)
+	{
+		this.argumentList = Optional.of(argumentList);
 	}
 
 	// <editor-fold desc="Report Compiler Errors">
