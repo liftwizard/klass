@@ -104,11 +104,11 @@ public abstract class AntlrProjectionParent
 
 		byName.forEachKeyMultiValues((name, members) ->
 		{
-			MutableList<AntlrProjectionChild> list = Lists.mutable.withAll(members);
-			if (list.size() < 2)
+			if (members.size() < 2)
 			{
 				return;
 			}
+			MutableList<AntlrProjectionChild> list = Lists.mutable.withAll(members);
 			for (var i = 0; i < list.size(); i++)
 			{
 				for (int j = i + 1; j < list.size(); j++)
