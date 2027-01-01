@@ -490,6 +490,31 @@ key                                     , sourceKey                             
 "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                    , "SharedNaturalForeignKeyTwoSelf status 1 ☝", "SharedNaturalForeignKeyTwoSelf value 1 ☝"
 "SharedNaturalForeignKeyTwoSelf key 2 ✌", "SharedNaturalForeignKeyTwoSelf key 1 ☝", null                                       , "SharedNaturalForeignKeyTwoSelf value 2 ✌"
 
+class cool.klass.xample.coverage.StoreOnlyReferenceChild
+systemFrom             , systemTo, parentKey                         , targetKey                         , handWrittenTarget                 , value
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 1 ☝", "StoreOnlyReferenceTarget key 1 ☝", "StoreOnlyReferenceTarget key 1 ☝", "StoreOnlyReferenceChild value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 2 ✌", "StoreOnlyReferenceTarget key 2 ✌", null                              , "StoreOnlyReferenceChild value 2 ✌"
+
+class cool.klass.xample.coverage.StoreOnlyReferenceChildVersion
+systemFrom             , systemTo, parentKey                         , targetKey                         , number
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 1 ☝", "StoreOnlyReferenceTarget key 1 ☝",      1
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 2 ✌", "StoreOnlyReferenceTarget key 2 ✌",      1
+
+class cool.klass.xample.coverage.StoreOnlyReferenceParent
+systemFrom             , systemTo, key                               , value
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 1 ☝", "StoreOnlyReferenceParent value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 2 ✌", "StoreOnlyReferenceParent value 2 ✌"
+
+class cool.klass.xample.coverage.StoreOnlyReferenceParentVersion
+systemFrom             , systemTo, key                               , number
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 1 ☝",      1
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceParent key 2 ✌",      1
+
+class cool.klass.xample.coverage.StoreOnlyReferenceTarget
+systemFrom             , systemTo, key                               , value
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceTarget key 1 ☝", "StoreOnlyReferenceTarget value 1 ☝"
+"1999-12-31 23:59:00.0", null    , "StoreOnlyReferenceTarget key 2 ✌", "StoreOnlyReferenceTarget value 2 ✌"
+
 class cool.klass.xample.coverage.SubclassChildGrandOwner
 key                              , value
 "SubclassChildGrandOwner key 1 ☝", "SubclassChildGrandOwner value 1 ☝"

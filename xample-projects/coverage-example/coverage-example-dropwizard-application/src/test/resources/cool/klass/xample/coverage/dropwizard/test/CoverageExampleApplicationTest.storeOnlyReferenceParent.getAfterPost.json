@@ -1,0 +1,39 @@
+{
+	"key": "parent key 3",
+	"value": "parent value 3",
+	"version":
+	{
+		"number": 1
+	},
+	"children": [
+		{
+			"value": "child value 1",
+			"version":
+			{
+				"number": 1
+			},
+			"target":
+			{
+				"key": "StoreOnlyReferenceTarget key 1 ☝",
+				"value": "StoreOnlyReferenceTarget value 1 ☝"
+			},
+			"optionalTarget":
+			{
+				"key": "StoreOnlyReferenceTarget key 2 ✌"
+			}
+		},
+		{
+			"value": "child value 2",
+			"version":
+			{
+				"number": 1
+			},
+			"target":
+			{
+				"key": "StoreOnlyReferenceTarget key 2 ✌",
+				"value": "StoreOnlyReferenceTarget value 2 ✌"
+			},
+			"optionalTarget": null
+		}
+	]
+}

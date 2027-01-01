@@ -1,0 +1,7 @@
+package cool.klass.xample.coverage
+
+association StoreOnlyReferenceChildHasVersion
+{
+    storeOnlyReferenceChild: StoreOnlyReferenceChild[1..1];
+    version: StoreOnlyReferenceChildVersion[1..1] owned version;
+}

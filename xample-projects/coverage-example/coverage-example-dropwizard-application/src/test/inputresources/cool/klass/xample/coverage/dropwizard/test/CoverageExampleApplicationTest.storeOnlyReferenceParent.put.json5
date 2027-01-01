@@ -1,0 +1,20 @@
+{
+	value: "parent value 3 put",
+	version:
+	{
+		number: 1,
+	},
+	children: [
+		{
+			value: "child value 1 put",
+			version:
+			{
+				number: 1,
+			},
+			target:
+			{
+				key: "StoreOnlyReferenceTarget key 1 ☝",
+			},
+		},
+	],
+}

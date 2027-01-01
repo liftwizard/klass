@@ -1,0 +1,6 @@
+package cool.klass.xample.coverage
+
+class StoreOnlyReferenceChildVersion systemTemporal
+{
+    number: Integer version;
+}

@@ -3942,3 +3942,117 @@ service ManyToManySelfResource on ManyToManySelf
             criteria    : this.key == key;
         }
 }
+class StoreOnlyReferenceParent
+    systemTemporal
+    versioned
+{
+    key: String key;
+    value: String;
+}
+
+class StoreOnlyReferenceTarget
+    systemTemporal
+{
+    key: String key;
+    value: String;
+}
+
+class StoreOnlyReferenceChild
+    systemTemporal
+    versioned
+{
+    value: String;
+}
+
+association StoreOnlyReferenceParentHasChildren
+{
+    parent: StoreOnlyReferenceParent[1..1];
+    children: StoreOnlyReferenceChild[0..*] owned;
+}
+
+association StoreOnlyReferenceChildHasTarget
+{
+    children: StoreOnlyReferenceChild[0..*];
+    target: StoreOnlyReferenceTarget[1..1];
+}
+
+association StoreOnlyReferenceChildHasOptionalTarget
+{
+    childrenWithOptional: StoreOnlyReferenceChild[0..*];
+    optionalTarget: StoreOnlyReferenceTarget[0..1];
+}
+
+table STORE_ONLY_REFERENCE_CHILD
+{
+    HAND_WRITTEN_TARGET: String?;
+}
+
+map association StoreOnlyReferenceChildHasOptionalTarget
+{
+    join STORE_ONLY_REFERENCE_CHILD.HAND_WRITTEN_TARGET == STORE_ONLY_REFERENCE_TARGET.KEY;
+}
+
+projection StoreOnlyReferenceParentProjection on StoreOnlyReferenceParent
+{
+    key     : "StoreOnlyReferenceParent key",
+    value   : "StoreOnlyReferenceParent value",
+    version :
+    {
+        number: "StoreOnlyReferenceParentVersion number",
+    },
+    children:
+    {
+        value         : "StoreOnlyReferenceChild value",
+        version       :
+        {
+            number: "StoreOnlyReferenceChildVersion number",
+        },
+        target        :
+        {
+            key  : "StoreOnlyReferenceTarget key",
+            value: "StoreOnlyReferenceTarget value",
+        },
+        optionalTarget:
+        {
+            key: "StoreOnlyReferenceTarget key",
+        },
+    },
+}
+
+service StoreOnlyReferenceParentResource on StoreOnlyReferenceParent
+{
+    /storeOnlyReferenceParent
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : StoreOnlyReferenceParentProjection;
+        }
+        POST
+        {
+            multiplicity: one;
+            projection  : StoreOnlyReferenceParentProjection;
+        }
+    /storeOnlyReferenceParent/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : StoreOnlyReferenceParentProjection;
+        }
+        PUT
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        PATCH
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+        DELETE
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+        }
+}

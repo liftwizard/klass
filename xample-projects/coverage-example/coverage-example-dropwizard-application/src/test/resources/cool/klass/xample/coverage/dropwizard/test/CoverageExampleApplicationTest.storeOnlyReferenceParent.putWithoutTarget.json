@@ -1,0 +1,3 @@
+[
+	"Error at StoreOnlyReferenceParent.children[0].target. Expected value for required property 'StoreOnlyReferenceChild.target: StoreOnlyReferenceTarget[1..1]' but value was missing."
+]
