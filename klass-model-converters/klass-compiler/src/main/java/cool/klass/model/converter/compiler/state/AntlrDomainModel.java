@@ -21,11 +21,13 @@ import java.util.Optional;
 import java.util.Set;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.parser.AntlrUtils;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -94,6 +96,9 @@ public class AntlrDomainModel
 	private final MutableOrderedMap<InterfaceDeclarationContext, AntlrInterface> interfacesByContext =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
 	private final MutableOrderedMap<ClassDeclarationContext, AntlrClass> classesByContext = OrderedMapAdapter.adapt(
+		new LinkedHashMap<>()
+	);
+	private final MutableOrderedMap<ParserRuleContext, AntlrCriteria> criteriaByContext = OrderedMapAdapter.adapt(
 		new LinkedHashMap<>()
 	);
 	private final MutableOrderedMap<AssociationDeclarationContext, AntlrAssociation> associationsByContext =
@@ -423,6 +428,21 @@ public class AntlrDomainModel
 	public AntlrClass getClassByContext(ClassDeclarationContext context)
 	{
 		return this.classesByContext.get(context);
+	}
+
+	public void enterCriteria(@Nonnull AntlrCriteria criteria)
+	{
+		AntlrCriteria duplicate = this.criteriaByContext.put(criteria.getElementContext(), criteria);
+		if (duplicate != null)
+		{
+			throw new AssertionError();
+		}
+	}
+
+	@Nullable
+	public AntlrCriteria getCriteriaByContext(@Nonnull ParserRuleContext context)
+	{
+		return this.criteriaByContext.get(context);
 	}
 
 	public AntlrAssociation getAssociationByContext(AssociationDeclarationContext context)
