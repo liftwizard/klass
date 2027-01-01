@@ -24,12 +24,14 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
+import cool.klass.model.converter.compiler.state.service.AntlrArgumentList;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceProjectionDispatch;
 import cool.klass.model.converter.compiler.state.service.AntlrVerb;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.meta.domain.api.service.Verb;
+import cool.klass.model.meta.grammar.KlassParser.ArgumentListContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
@@ -49,6 +51,9 @@ public class ServicePhase
 
 	@Nullable
 	private AntlrService service;
+
+	@Nullable
+	private AntlrServiceProjectionDispatch projectionDispatch;
 
 	public ServicePhase(@Nonnull CompilerState compilerState)
 	{
@@ -123,11 +128,31 @@ public class ServicePhase
 		String projectionName = projectionReferenceContext.identifier().getText();
 		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
 
-		var projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service);
-		projectionDispatch.enterProjectionReference(
-			new AntlrProjectionReference(projectionReferenceContext, projectionDispatch, projection)
+		this.projectionDispatch = new AntlrServiceProjectionDispatch(ctx, this.service);
+		this.projectionDispatch.enterProjectionReference(
+			new AntlrProjectionReference(projectionReferenceContext, this.projectionDispatch, projection)
 		);
 
-		this.service.enterServiceProjectionDispatch(projectionDispatch);
+		this.service.enterServiceProjectionDispatch(this.projectionDispatch);
+	}
+
+	@Override
+	public void exitServiceProjectionDispatch(@Nonnull ServiceProjectionDispatchContext ctx)
+	{
+		this.projectionDispatch = null;
+		super.exitServiceProjectionDispatch(ctx);
+	}
+
+	@Override
+	public void enterArgumentList(@Nonnull ArgumentListContext ctx)
+	{
+		super.enterArgumentList(ctx);
+
+		if (this.projectionDispatch == null)
+		{
+			return;
+		}
+
+		this.projectionDispatch.enterArgumentList(new AntlrArgumentList(ctx, this.projectionDispatch));
 	}
 }

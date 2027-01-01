@@ -86,6 +86,9 @@ public class AntlrProjection
 
 	private AntlrClassifierReference classifierReference;
 
+	@Nonnull
+	private Optional<AntlrParameterDeclarationList> parameterDeclarationList = Optional.empty();
+
 	private ProjectionBuilder projectionBuilder;
 
 	public AntlrProjection(
@@ -110,6 +113,11 @@ public class AntlrProjection
 			throw new IllegalStateException();
 		}
 		this.classifierReference = Objects.requireNonNull(classifierReference);
+	}
+
+	public void enterParameterDeclarationList(@Nonnull AntlrParameterDeclarationList parameterDeclarationList)
+	{
+		this.parameterDeclarationList = Optional.of(parameterDeclarationList);
 	}
 
 	@Nonnull
