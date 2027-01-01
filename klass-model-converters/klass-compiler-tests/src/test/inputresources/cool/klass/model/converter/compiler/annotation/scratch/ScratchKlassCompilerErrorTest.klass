@@ -1,6 +1,5 @@
 package scratch
 
-// TODO #2: Macros on the parents and children should not result in duplicate fields
 class SuperClassWithSameMacro
     abstract
     systemTemporal

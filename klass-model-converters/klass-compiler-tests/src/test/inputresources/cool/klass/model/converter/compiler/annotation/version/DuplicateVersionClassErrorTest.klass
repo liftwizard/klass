@@ -23,3 +23,17 @@ association ExampleClassHasVersion
 
     relationship this.id == SecondClassVersion.id
 }
+
+class ThirdClassVersion systemTemporal
+{
+    id: Long key;
+    number: Integer version;
+}
+
+association ExampleClassHasOtherVersion
+{
+    otherExampleClass: ExampleClass[1..1];
+    otherVersion: ThirdClassVersion[1..1] version;
+
+    relationship this.id == ThirdClassVersion.id
+}

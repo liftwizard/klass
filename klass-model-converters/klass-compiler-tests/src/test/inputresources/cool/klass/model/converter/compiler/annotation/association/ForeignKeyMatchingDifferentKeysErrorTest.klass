@@ -309,6 +309,13 @@ class VersionedSource
     versionedSourceId: String key;
 }
 
+class VersionedSourceVersion
+    systemTemporal
+{
+    versionedSourceId: String key;
+    number           : Integer version;
+}
+
 association VersionedSourceVersionHasUser
 {
     versionedSourceVersions: VersionedSourceVersion[0..*];

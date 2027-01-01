@@ -24,6 +24,7 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
@@ -56,10 +57,26 @@ public class VersionAssociationInferencePhase
 		}
 
 		AntlrClass klass = this.compilerState.getCompilerWalk().getKlass();
+		boolean hasVersion = klass
+			.getAllProperties()
+			.selectInstancesOf(AntlrReferenceProperty.class)
+			.asLazy()
+			.anySatisfy(AntlrReferenceProperty::isVersion);
+		if (hasVersion || klass.hasVersionedSuperClass())
+		{
+			return;
+		}
+
+		AntlrClass versionClass = this.compilerState.getDomainModel().getClassByName(klass.getName() + "Version");
 		ImmutableList<AntlrDataTypeProperty<?>> allKeyProperties = klass.getAllKeyProperties();
+		boolean versionHasKeyProperties = allKeyProperties.noneSatisfy((property) ->
+			versionClass.getDataTypePropertyByName(property.getName()).isNotFound()
+		);
 
 		AntlrModifier classifierModifierState = this.compilerState.getCompilerWalk().getClassifierModifier();
-		String klassSourceCode = this.getSourceCode(allKeyProperties);
+		String klassSourceCode = this.getSourceCode(
+			versionHasKeyProperties ? allKeyProperties : Lists.immutable.empty()
+		);
 
 		ImmutableList<ParseTreeListener> compilerPhases = Lists.immutable.with(
 			new CompilationUnitPhase(this.compilerState),

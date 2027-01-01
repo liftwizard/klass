@@ -1,7 +1,32 @@
-table ATTACHMENT
+table ATTACHMENT systemTemporal
 {
     FILE_NAME: String;
     ID: Long key;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table ATTACHMENT_VERSION systemTemporal
+{
+    ID: Long key;
+    NUMBER: Integer;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table CATEGORY systemTemporal
+{
+    NAME: String key maxLength(40);
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table CATEGORY_HISTORY systemTemporal
+{
+    NAME: String key maxLength(40);
+    NUMBER: Integer;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
 }
 
 table COMMENT_VOTE
@@ -32,16 +57,27 @@ table DISCUSSION
     DISCUSSED_POST_KEY: String key maxLength(10);
 }
 
-table IMAGE_ATTACHMENT
+table IMAGE_ATTACHMENT systemTemporal
 {
     ID: Long key;
     POST_COMMENT_ID: Long;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
     WIDTH: Integer;
 }
 
 table LABEL systemTemporal
 {
     NAME: String key maxLength(30);
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table LABEL_VERSION systemTemporal
+{
+    NAME: String key maxLength(30);
+    NUMBER: Integer;
+    REASON: String;
     SYSTEM_FROM: TemporalInstant;
     SYSTEM_TO: TemporalInstant; // ends a time range
 }
@@ -111,6 +147,30 @@ map class Attachment to ATTACHMENT
 {
     fileName: FILE_NAME;
     id: ID;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class AttachmentVersion to ATTACHMENT_VERSION
+{
+    id: ID;
+    number: NUMBER;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class Category to CATEGORY
+{
+    name: NAME;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class CategoryHistory to CATEGORY_HISTORY
+{
+    number: NUMBER;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
 }
 
 map class CommentVote to COMMENT_VOTE
@@ -140,12 +200,22 @@ map class ImageAttachment to IMAGE_ATTACHMENT
 {
     join IMAGE_ATTACHMENT.ID == ATTACHMENT.ID;
     id: ID;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
     width: WIDTH;
 }
 
 map class Label to LABEL
 {
     name: NAME;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class LabelVersion to LABEL_VERSION
+{
+    number: NUMBER;
+    reason: REASON;
     systemFrom: SYSTEM_FROM;
     systemTo: SYSTEM_TO;
 }
@@ -191,6 +261,16 @@ map class PostVersion to POST_VERSION
     systemTo: SYSTEM_TO;
 }
 
+map association AttachmentHasVersion
+{
+    join ATTACHMENT.ID == ATTACHMENT_VERSION.ID;
+}
+
+map association CategoryHasHistory
+{
+    join CATEGORY.NAME == CATEGORY_HISTORY.NAME;
+}
+
 map association CommentHasReplies
 {
     join POST_COMMENT.ID == POST_COMMENT.PARENT_ID;
@@ -199,6 +279,11 @@ map association CommentHasReplies
 map association CommentVoteHasVersion
 {
     join COMMENT_VOTE.COMMENT_ID == COMMENT_VOTE_VERSION.COMMENT_ID && COMMENT_VOTE.VOTER_USER_ID == COMMENT_VOTE_VERSION.VOTER_USER_ID;
+}
+
+map association LabelHasVersion
+{
+    join LABEL.NAME == LABEL_VERSION.NAME;
 }
 
 map association MemberHasCommentVotes
