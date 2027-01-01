@@ -136,11 +136,12 @@ public class AntlrServiceProjectionDispatch
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AntlrProjection projection = this.projectionReference.getReferencedDeclaration();
-		if (!this.isForwardReference(projection))
+		if (!this.projectionReference.isForwardReference())
 		{
 			return;
 		}
+
+		AntlrProjection projection = this.projectionReference.getReferencedDeclaration();
 
 		String message = String.format(
 			"Service group '%s' has a forward reference to projection '%s' on line %d, which is declared later in the source file '%s' on line %d.",

@@ -174,7 +174,7 @@ public class AntlrEnumerationProperty
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference(this.getType()))
+		if (!this.enumerationReference.isForwardReference())
 		{
 			return;
 		}
