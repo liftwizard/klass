@@ -2,6 +2,5 @@ package com.stackoverflow
 
 class AnswerVersion systemTemporal audited
 {
-    id: Long key final;
     number: Integer version;
 }

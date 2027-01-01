@@ -145,7 +145,7 @@ public class VersionClassInferencePhase
 		AntlrClass klass = this.compilerState.getCompilerWalk().getKlass();
 		String propertySourceCode = klass
 			.getAllDataTypeProperties()
-			.select((property) -> property.isKey() || property.isValid() || property.isSystem() || property.isAudit())
+			.select((property) -> property.isValid() || property.isSystem() || property.isAudit())
 			.collect(this::getSourceCode)
 			.collect((each) -> String.format("    %s%n", each))
 			.makeString("");

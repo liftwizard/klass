@@ -4,6 +4,4 @@ association StoreOnlyReferenceParentHasVersion
 {
     storeOnlyReferenceParent: StoreOnlyReferenceParent[1..1];
     version: StoreOnlyReferenceParentVersion[1..1] owned version;
-
-    relationship this.key == StoreOnlyReferenceParentVersion.key
 }

@@ -2,6 +2,5 @@ package ${package}
 
 class DeleteMeExampleTypeVersion systemTemporal audited
 {
-    id: Long key final;
     number: Integer version;
 }

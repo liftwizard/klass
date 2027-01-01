@@ -1,4 +1,5 @@
 [
+	"Error at PropertiesRequired.version. No such property 'PropertiesRequiredVersion.propertiesRequiredId' but got 1. Expected properties: number, propertiesRequired.",
 	"Error at PropertiesRequired.system. Didn't expect to receive value for temporal range property 'PropertiesRequired.system: TemporalRange?' but value was string: \"1999-12-31T23:59:59.999Z\".",
 	"Error at PropertiesRequired.createdById. Didn't expect to receive value for audit property 'PropertiesRequired.createdById: String' but value was string: \"test user 1\".",
 	"Error at PropertiesRequired.lastUpdatedById. Didn't expect to receive value for audit property 'PropertiesRequired.lastUpdatedById: String' but value was string: \"test user 1\".",

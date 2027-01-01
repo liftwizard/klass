@@ -15,7 +15,7 @@
 	"Error at PropertiesOptional.createdById. Expected property with type 'PropertiesOptional.createdById: String' but got '{}' with type 'object'.",
 	"Error at PropertiesOptional.createdOn. Expected property with type 'PropertiesOptional.createdOn: Instant' but got '{}' with type 'object'.",
 	"Error at PropertiesOptional.lastUpdatedById. Expected property with type 'PropertiesOptional.lastUpdatedById: String' but got '{}' with type 'object'.",
-	"Error at PropertiesOptional.version.propertiesOptionalId. Expected property with type 'PropertiesOptionalVersion.propertiesOptionalId: Long' but got '{}' with type 'object'.",
+	"Error at PropertiesOptional.version. No such property 'PropertiesOptionalVersion.propertiesOptionalId' but got {}. Expected properties: number, propertiesOptional.",
 	"Error at PropertiesOptional.version.number. Expected property with type 'PropertiesOptionalVersion.number: Integer' but got '{}' with type 'object'.",
 	"Error at PropertiesOptional.version.system. Expected property with type 'PropertiesOptionalVersion.system: TemporalRange?' but got '{}' with type 'object'.",
 	"Error at PropertiesOptional.version.systemFrom. Expected property with type 'PropertiesOptionalVersion.systemFrom: TemporalInstant?' but got '{}' with type 'object'.",

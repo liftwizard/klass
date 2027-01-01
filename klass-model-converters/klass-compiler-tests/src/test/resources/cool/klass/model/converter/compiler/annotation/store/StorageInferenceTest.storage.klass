@@ -153,7 +153,6 @@ map class Attachment to ATTACHMENT
 
 map class AttachmentVersion to ATTACHMENT_VERSION
 {
-    id: ID;
     number: NUMBER;
     systemFrom: SYSTEM_FROM;
     systemTo: SYSTEM_TO;
@@ -255,7 +254,6 @@ map class PostComment to POST_COMMENT
 
 map class PostVersion to POST_VERSION
 {
-    key: KEY;
     number: NUMBER;
     systemFrom: SYSTEM_FROM;
     systemTo: SYSTEM_TO;

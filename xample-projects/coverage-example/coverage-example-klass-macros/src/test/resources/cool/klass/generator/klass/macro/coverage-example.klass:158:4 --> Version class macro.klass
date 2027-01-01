@@ -2,6 +2,5 @@ package cool.klass.xample.coverage
 
 class PropertiesOptionalVersion systemTemporal audited
 {
-    propertiesOptionalId: Long key final;
     number: Integer version;
 }

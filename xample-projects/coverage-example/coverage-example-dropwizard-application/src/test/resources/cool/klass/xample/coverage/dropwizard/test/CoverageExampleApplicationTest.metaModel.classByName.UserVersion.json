@@ -10,27 +10,6 @@
 	"dataTypeProperties": [
 		{
 			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "userId",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "key"
-				},
-				{
-					"keyword": "userId"
-				},
-				{
-					"keyword": "final"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
 			"name": "number",
 			"optional": false,
 			"minLengthValidation": null,
