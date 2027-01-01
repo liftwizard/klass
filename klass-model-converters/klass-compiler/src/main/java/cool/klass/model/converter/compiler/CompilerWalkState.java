@@ -30,6 +30,7 @@ import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
@@ -58,6 +59,8 @@ import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
+import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
+import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
 import cool.klass.model.meta.grammar.KlassParser.DisplayModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPropertyContext;
@@ -170,6 +173,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrCriteriaOwner criteriaOwner;
+
+	@Nullable
+	private AntlrCriteria criteria;
 
 	public CompilerWalkState(AntlrDomainModel domainModel)
 	{
@@ -353,6 +359,12 @@ public class CompilerWalkState
 		return this.criteriaOwner;
 	}
 
+	@Nullable
+	public AntlrCriteria getCriteria()
+	{
+		return this.criteria;
+	}
+
 	public void assertEmpty()
 	{
 		if (this.packageNameContext != null)
@@ -460,6 +472,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.criteriaOwner != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.criteria != null)
 		{
 			throw new AssertionError();
 		}
@@ -584,6 +600,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.criteriaOwner != other.criteriaOwner)
+		{
+			throw new AssertionError();
+		}
+		if (this.criteria != other.criteria)
 		{
 			throw new AssertionError();
 		}
@@ -922,6 +942,32 @@ public class CompilerWalkState
 		public void exitServiceCriteriaDeclaration(@Nonnull ServiceCriteriaDeclarationContext ctx)
 		{
 			CompilerWalkState.this.criteriaOwner = null;
+		}
+
+		@Override
+		public void enterCriteriaOperator(@Nonnull CriteriaOperatorContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.criteria);
+			CompilerWalkState.this.criteria = CompilerWalkState.this.domainModel.getCriteriaByContext(ctx);
+		}
+
+		@Override
+		public void exitCriteriaOperator(@Nonnull CriteriaOperatorContext ctx)
+		{
+			CompilerWalkState.this.criteria = null;
+		}
+
+		@Override
+		public void enterCriteriaEdgePoint(@Nonnull CriteriaEdgePointContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.criteria);
+			CompilerWalkState.this.criteria = CompilerWalkState.this.domainModel.getCriteriaByContext(ctx);
+		}
+
+		@Override
+		public void exitCriteriaEdgePoint(@Nonnull CriteriaEdgePointContext ctx)
+		{
+			CompilerWalkState.this.criteria = null;
 		}
 
 		@Override

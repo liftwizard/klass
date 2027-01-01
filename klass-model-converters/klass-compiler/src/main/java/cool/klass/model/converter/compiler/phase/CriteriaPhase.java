@@ -486,6 +486,7 @@ public class CriteriaPhase
 	{
 		IAntlrElement owner = this.getOwner();
 		AntlrCriteria criteria = criteriaFactory.apply(owner);
+		this.compilerState.getDomainModel().enterCriteria(criteria);
 		if (owner instanceof AntlrBinaryCriteria binaryCriteria)
 		{
 			if (binaryCriteria.getLeft() == null)
