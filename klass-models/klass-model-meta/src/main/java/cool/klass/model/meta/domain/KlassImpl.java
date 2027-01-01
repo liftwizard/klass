@@ -26,6 +26,7 @@ import cool.klass.model.meta.domain.api.Classifier;
 import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
+import cool.klass.model.meta.domain.api.mapping.ClassMapping;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
@@ -60,6 +61,8 @@ public final class KlassImpl
 
 	private Optional<Klass> superClass;
 	private ImmutableList<Klass> subClasses;
+
+	private ClassMapping mapping;
 
 	private KlassImpl(
 		@Nonnull ClassDeclarationContext elementContext,
@@ -196,6 +199,22 @@ public final class KlassImpl
 			throw new IllegalStateException();
 		}
 		this.subClasses = Objects.requireNonNull(subClasses);
+	}
+
+	public void setMapping(@Nonnull ClassMapping mapping)
+	{
+		if (this.mapping != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.mapping = Objects.requireNonNull(mapping);
+	}
+
+	@Nonnull
+	@Override
+	public ClassMapping getMapping()
+	{
+		return Objects.requireNonNull(this.mapping);
 	}
 
 	public static final class KlassBuilder

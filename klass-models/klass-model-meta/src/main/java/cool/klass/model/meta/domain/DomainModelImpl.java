@@ -41,6 +41,7 @@ import cool.klass.model.meta.domain.api.source.DomainModelWithSourceCode;
 import cool.klass.model.meta.domain.api.source.ElementWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.TopLevelElementWithSourceCode;
+import cool.klass.model.meta.domain.api.store.Table;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.domain.reference.DomainModelDeclarations;
@@ -48,6 +49,7 @@ import cool.klass.model.meta.domain.reference.DomainModelDeclarationsTopLevelEle
 import cool.klass.model.meta.domain.reference.DomainModelReferences;
 import cool.klass.model.meta.domain.reference.DomainModelReferencesTopLevelElementVisitor;
 import cool.klass.model.meta.domain.service.ServiceGroupImpl.ServiceGroupBuilder;
+import cool.klass.model.meta.domain.store.StorageBuilder;
 import org.antlr.v4.runtime.Token;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
@@ -89,6 +91,9 @@ public final class DomainModelImpl
 	private final ImmutableList<ServiceGroup> serviceGroups;
 
 	@Nonnull
+	private final ImmutableList<Table> tables;
+
+	@Nonnull
 	private final Optional<Klass> userClass;
 
 	private final ImmutableMap<String, TopLevelElement> topLevelElementsByName;
@@ -98,6 +103,7 @@ public final class DomainModelImpl
 	private final ImmutableMap<String, Association> associationsByName;
 	private final ImmutableMap<String, Projection> projectionsByName;
 	private final ImmutableMap<String, Classifier> classifiersByName;
+	private final ImmutableMap<String, Table> tablesByName;
 
 	private DomainModelImpl(
 		@Nonnull ImmutableList<SourceCode> sourceCodes,
@@ -110,7 +116,8 @@ public final class DomainModelImpl
 		@Nonnull ImmutableList<Klass> classes,
 		@Nonnull ImmutableList<Association> associations,
 		@Nonnull ImmutableList<Projection> projections,
-		@Nonnull ImmutableList<ServiceGroup> serviceGroups
+		@Nonnull ImmutableList<ServiceGroup> serviceGroups,
+		@Nonnull ImmutableList<Table> tables
 	)
 	{
 		this.sourceCodes = Objects.requireNonNull(sourceCodes);
@@ -124,6 +131,7 @@ public final class DomainModelImpl
 		this.associations = Objects.requireNonNull(associations);
 		this.projections = Objects.requireNonNull(projections);
 		this.serviceGroups = Objects.requireNonNull(serviceGroups);
+		this.tables = Objects.requireNonNull(tables);
 
 		this.userClass = this.classes.detectOptional(Klass::isUser);
 
@@ -134,6 +142,7 @@ public final class DomainModelImpl
 		this.classesByName = this.classes.groupByUniqueKey(NamedElement::getName).toImmutable();
 		this.associationsByName = this.associations.groupByUniqueKey(NamedElement::getName).toImmutable();
 		this.projectionsByName = this.projections.groupByUniqueKey(NamedElement::getName).toImmutable();
+		this.tablesByName = this.tables.groupByUniqueKey(Table::getName).toImmutable();
 	}
 
 	@Override
@@ -343,6 +352,20 @@ public final class DomainModelImpl
 		});
 	}
 
+	@Nonnull
+	@Override
+	public ImmutableList<Table> getTables()
+	{
+		return this.tables;
+	}
+
+	@Nonnull
+	@Override
+	public Optional<Table> findTableByName(String name)
+	{
+		return Optional.ofNullable(this.tablesByName.get(name));
+	}
+
 	public static final class DomainModelBuilder
 	{
 		@Nonnull
@@ -372,6 +395,9 @@ public final class DomainModelImpl
 		@Nonnull
 		private final ImmutableList<ServiceGroupBuilder> serviceGroupBuilders;
 
+		@Nonnull
+		private final StorageBuilder storageBuilder;
+
 		public DomainModelBuilder(
 			@Nonnull ImmutableList<SourceCodeBuilderImpl> sourceCodeBuilders,
 			@Nonnull ImmutableList<TopLevelElementBuilder> topLevelElementBuilders,
@@ -381,7 +407,8 @@ public final class DomainModelImpl
 			@Nonnull ImmutableList<KlassBuilder> classBuilders,
 			@Nonnull ImmutableList<AssociationBuilder> associationBuilders,
 			@Nonnull ImmutableList<ProjectionBuilder> projectionBuilders,
-			@Nonnull ImmutableList<ServiceGroupBuilder> serviceGroupBuilders
+			@Nonnull ImmutableList<ServiceGroupBuilder> serviceGroupBuilders,
+			@Nonnull StorageBuilder storageBuilder
 		)
 		{
 			this.sourceCodeBuilders = Objects.requireNonNull(sourceCodeBuilders);
@@ -393,6 +420,7 @@ public final class DomainModelImpl
 			this.associationBuilders = Objects.requireNonNull(associationBuilders);
 			this.projectionBuilders = Objects.requireNonNull(projectionBuilders);
 			this.serviceGroupBuilders = Objects.requireNonNull(serviceGroupBuilders);
+			this.storageBuilder = Objects.requireNonNull(storageBuilder);
 		}
 
 		@Nonnull
@@ -417,6 +445,8 @@ public final class DomainModelImpl
 			this.classBuilders.each(KlassBuilder::build2);
 			this.interfaceBuilders.each(InterfaceBuilder::build3);
 			this.classBuilders.each(KlassBuilder::build3);
+
+			ImmutableList<Table> tables = this.storageBuilder.build();
 
 			ImmutableList<Projection> projections = this.projectionBuilders
 				.<Projection>collect(ProjectionBuilder::build)
@@ -445,7 +475,8 @@ public final class DomainModelImpl
 				classes,
 				associations,
 				projections,
-				serviceGroups
+				serviceGroups,
+				tables
 			);
 		}
 

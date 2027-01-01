@@ -22,9 +22,11 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.criteria.AndCriteriaImpl.AndCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionAndContext;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.tuple.Pair;
 
 public class AntlrAndCriteria
 	extends AntlrBinaryCriteria
@@ -82,6 +84,20 @@ public class AntlrAndCriteria
 	{
 		this.left.addForeignKeys();
 		this.right.addForeignKeys();
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<Pair<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>>> getJoinedProperties()
+	{
+		return this.left.getJoinedProperties().newWithAll(this.right.getJoinedProperties());
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<AntlrCriteria> getJoinCriteria()
+	{
+		return this.left.getJoinCriteria().newWithAll(this.right.getJoinCriteria());
 	}
 
 	@Override

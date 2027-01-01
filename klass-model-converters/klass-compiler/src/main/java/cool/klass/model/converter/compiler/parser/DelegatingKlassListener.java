@@ -31,18 +31,31 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
+import cool.klass.model.meta.grammar.KlassParser.AssociationMapBlockContext;
+import cool.klass.model.meta.grammar.KlassParser.AssociationMapBodyContext;
+import cool.klass.model.meta.grammar.KlassParser.AssociationMapDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.AssociationReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.BooleanLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.CharacterLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassBodyContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassHeaderContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassMapBlockContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassMapBodyContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassMapDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassOrUserContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassServiceModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnEqualityContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnMaxLengthContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnOptionalMarkerContext;
+import cool.klass.model.meta.grammar.KlassParser.ColumnReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaAllContext;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaEdgePointContext;
@@ -86,6 +99,7 @@ import cool.klass.model.meta.grammar.KlassParser.InterfaceKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceMemberContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.InvalidParameterDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.JoinDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.KeywordValidAsIdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
@@ -132,6 +146,7 @@ import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContex
 import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.PropertyMapContext;
 import cool.klass.model.meta.grammar.KlassParser.QueryParameterListContext;
 import cool.klass.model.meta.grammar.KlassParser.ReferencePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
@@ -150,6 +165,12 @@ import cool.klass.model.meta.grammar.KlassParser.ServiceOrderByDeclarationContex
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
 import cool.klass.model.meta.grammar.KlassParser.StringLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.StringOperatorContext;
+import cool.klass.model.meta.grammar.KlassParser.TableBlockContext;
+import cool.klass.model.meta.grammar.KlassParser.TableBodyContext;
+import cool.klass.model.meta.grammar.KlassParser.TableColumnReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.TableDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.TableModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.TableReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
@@ -606,6 +627,300 @@ public class DelegatingKlassListener
 	public void exitRelationship(RelationshipContext ctx)
 	{
 		this.getDelegate().exitRelationship(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterTableDeclaration(TableDeclarationContext ctx)
+	{
+		this.getDelegate().enterTableDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitTableDeclaration(TableDeclarationContext ctx)
+	{
+		this.getDelegate().exitTableDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterTableModifier(TableModifierContext ctx)
+	{
+		this.getDelegate().enterTableModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitTableModifier(TableModifierContext ctx)
+	{
+		this.getDelegate().exitTableModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterTableBlock(TableBlockContext ctx)
+	{
+		this.getDelegate().enterTableBlock(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitTableBlock(TableBlockContext ctx)
+	{
+		this.getDelegate().exitTableBlock(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterTableBody(TableBodyContext ctx)
+	{
+		this.getDelegate().enterTableBody(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitTableBody(TableBodyContext ctx)
+	{
+		this.getDelegate().exitTableBody(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterColumnDeclaration(ColumnDeclarationContext ctx)
+	{
+		this.getDelegate().enterColumnDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitColumnDeclaration(ColumnDeclarationContext ctx)
+	{
+		this.getDelegate().exitColumnDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterColumnOptionalMarker(ColumnOptionalMarkerContext ctx)
+	{
+		this.getDelegate().enterColumnOptionalMarker(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitColumnOptionalMarker(ColumnOptionalMarkerContext ctx)
+	{
+		this.getDelegate().exitColumnOptionalMarker(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterColumnModifier(ColumnModifierContext ctx)
+	{
+		this.getDelegate().enterColumnModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitColumnModifier(ColumnModifierContext ctx)
+	{
+		this.getDelegate().exitColumnModifier(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterColumnMaxLength(ColumnMaxLengthContext ctx)
+	{
+		this.getDelegate().enterColumnMaxLength(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitColumnMaxLength(ColumnMaxLengthContext ctx)
+	{
+		this.getDelegate().exitColumnMaxLength(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterClassMapDeclaration(ClassMapDeclarationContext ctx)
+	{
+		this.getDelegate().enterClassMapDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitClassMapDeclaration(ClassMapDeclarationContext ctx)
+	{
+		this.getDelegate().exitClassMapDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterClassMapBlock(ClassMapBlockContext ctx)
+	{
+		this.getDelegate().enterClassMapBlock(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitClassMapBlock(ClassMapBlockContext ctx)
+	{
+		this.getDelegate().exitClassMapBlock(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterClassMapBody(ClassMapBodyContext ctx)
+	{
+		this.getDelegate().enterClassMapBody(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitClassMapBody(ClassMapBodyContext ctx)
+	{
+		this.getDelegate().exitClassMapBody(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterPropertyMap(PropertyMapContext ctx)
+	{
+		this.getDelegate().enterPropertyMap(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitPropertyMap(PropertyMapContext ctx)
+	{
+		this.getDelegate().exitPropertyMap(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterAssociationMapDeclaration(AssociationMapDeclarationContext ctx)
+	{
+		this.getDelegate().enterAssociationMapDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitAssociationMapDeclaration(AssociationMapDeclarationContext ctx)
+	{
+		this.getDelegate().exitAssociationMapDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterAssociationMapBlock(AssociationMapBlockContext ctx)
+	{
+		this.getDelegate().enterAssociationMapBlock(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitAssociationMapBlock(AssociationMapBlockContext ctx)
+	{
+		this.getDelegate().exitAssociationMapBlock(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterAssociationMapBody(AssociationMapBodyContext ctx)
+	{
+		this.getDelegate().enterAssociationMapBody(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitAssociationMapBody(AssociationMapBodyContext ctx)
+	{
+		this.getDelegate().exitAssociationMapBody(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterJoinDeclaration(JoinDeclarationContext ctx)
+	{
+		this.getDelegate().enterJoinDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitJoinDeclaration(JoinDeclarationContext ctx)
+	{
+		this.getDelegate().exitJoinDeclaration(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterColumnEquality(ColumnEqualityContext ctx)
+	{
+		this.getDelegate().enterColumnEquality(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitColumnEquality(ColumnEqualityContext ctx)
+	{
+		this.getDelegate().exitColumnEquality(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterTableColumnReference(TableColumnReferenceContext ctx)
+	{
+		this.getDelegate().enterTableColumnReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitTableColumnReference(TableColumnReferenceContext ctx)
+	{
+		this.getDelegate().exitTableColumnReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterAssociationReference(AssociationReferenceContext ctx)
+	{
+		this.getDelegate().enterAssociationReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitAssociationReference(AssociationReferenceContext ctx)
+	{
+		this.getDelegate().exitAssociationReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterTableReference(TableReferenceContext ctx)
+	{
+		this.getDelegate().enterTableReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitTableReference(TableReferenceContext ctx)
+	{
+		this.getDelegate().exitTableReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void enterColumnReference(ColumnReferenceContext ctx)
+	{
+		this.getDelegate().enterColumnReference(ctx);
+	}
+
+	@Override
+	@OverridingMethodsMustInvokeSuper
+	public void exitColumnReference(ColumnReferenceContext ctx)
+	{
+		this.getDelegate().exitColumnReference(ctx);
 	}
 
 	@Override

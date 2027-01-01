@@ -23,6 +23,8 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.criteria.Criteria;
+import cool.klass.model.meta.domain.api.mapping.AssociationEndMapping;
+import cool.klass.model.meta.domain.api.mapping.AssociationMapping;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -125,7 +127,19 @@ public interface AssociationEnd
 	/**
 	 * Returns whether the class that owns this end holds the foreign key for the association.
 	 */
-	boolean holdsForeignKey();
+	default boolean holdsForeignKey()
+	{
+		return this.getMapping().isReferenceHeldByOwner();
+	}
+
+	@Nonnull
+	default AssociationEndMapping getMapping()
+	{
+		AssociationMapping associationMapping = this.getOwningAssociation().getMapping();
+		return this == this.getOwningAssociation().getSourceAssociationEnd() ?
+			associationMapping.getSourceEndMapping() :
+			associationMapping.getTargetEndMapping();
+	}
 
 	@Nonnull
 	default Optional<AssociationEnd> getUnfilteredEndWithSameForeignKey()

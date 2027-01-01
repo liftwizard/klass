@@ -297,6 +297,26 @@ public abstract class AntlrClassifier
 			.distinctBy(AntlrNamedElement::getName);
 	}
 
+	public ImmutableList<AntlrDataTypeProperty<?>> getInheritedFirstDataTypeProperties()
+	{
+		if (this.inheritsFromCycle)
+		{
+			return this.declaredDataTypeProperties.toImmutable();
+		}
+		return this.getDeclaredInterfaces()
+			.flatCollect(AntlrClassifier::getInheritedFirstDataTypeProperties)
+			.toImmutableList()
+			.newWithAll(
+				this.getSuperClass()
+					.map(AntlrClassifier::getInheritedFirstDataTypeProperties)
+					.orElseGet(Lists.immutable::empty)
+			)
+			.newWithAll(this.declaredDataTypeProperties)
+			.toReversed()
+			.distinctBy(AntlrNamedElement::getName)
+			.toReversed();
+	}
+
 	public final ImmutableList<AntlrDataTypeProperty<?>> getAllDataTypeProperties()
 	{
 		MutableSet<String> propertyNames = this.declaredDataTypeProperties.collect(AntlrNamedElement::getName).toSet();

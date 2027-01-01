@@ -19,6 +19,9 @@ topLevelDeclaration
     | associationDeclaration
     | projectionDeclaration
     | serviceGroupDeclaration
+    | tableDeclaration
+    | classMapDeclaration
+    | associationMapDeclaration
     ;
 
 // TODO: Consider splitting separate interfaceModifiers from classifierModifiers
@@ -59,6 +62,31 @@ associationEnd
     | identifier ':' classReference multiplicity (associationEndModifier | displayModifier)* orderByDeclaration? {notifyErrorListeners("Missing semi-colon after association end declaration.");};
 associationEndSignature: identifier ':' classifierReference multiplicity (associationEndModifier | displayModifier)* ';';
 relationship: 'relationship' criteriaExpression;
+
+// store
+tableDeclaration: 'table' identifier tableModifier* tableBlock;
+tableModifier: 'systemTemporal' | 'external';
+tableBlock: '{' tableBody '}';
+tableBody: columnDeclaration*;
+columnDeclaration: identifier ':' (primitiveType | enumerationReference) columnOptionalMarker? columnModifier* columnMaxLength? end=';'?
+    {if ($end == null) notifyErrorListeners("Missing semi-colon after column declaration.");};
+columnOptionalMarker: '?';
+columnModifier: 'key';
+columnMaxLength: maxLengthValidationKeyword integerValidationParameter;
+
+// mapping
+classMapDeclaration: 'map' 'class' classReference 'to' tableReference classMapBlock;
+classMapBlock: '{' classMapBody '}';
+classMapBody: joinDeclaration? propertyMap*;
+propertyMap: dataTypePropertyReference ':' columnReference end=';'?
+    {if ($end == null) notifyErrorListeners("Missing semi-colon after property mapping.");};
+associationMapDeclaration: 'map' 'association' associationReference associationMapBlock;
+associationMapBlock: '{' associationMapBody '}';
+associationMapBody: joinDeclaration*;
+joinDeclaration: 'join' columnEquality ('&&' columnEquality)* end=';'?
+    {if ($end == null) notifyErrorListeners("Missing semi-colon after join.");};
+columnEquality: source=tableColumnReference '==' target=tableColumnReference;
+tableColumnReference: tableReference '.' columnReference;
 
 // projection
 projectionDeclaration: 'projection' identifier (parameterDeclarationList)? 'on' classifierReference projectionBlock;
@@ -164,7 +192,7 @@ classifierModifier: 'systemTemporal' | 'validTemporal' | 'bitemporal' | 'version
       | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
       | 'abstract' | 'extends' | 'implements'
       | 'native'
-      | 'relationship'
+      | 'relationship' | 'table' | 'map' | 'join' | 'external'
       | 'multiplicity' | 'orderBy'
       | aggregateFunction
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
@@ -180,7 +208,7 @@ dataTypePropertyModifier: 'id' | 'key' | 'valid' | 'system' | 'from' | 'to' | 'v
       | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
       | 'abstract' | 'extends' | 'implements'
       | 'native'
-      | 'relationship'
+      | 'relationship' | 'table' | 'map' | 'join' | 'external'
       | 'multiplicity' | 'orderBy'
       | aggregateFunction
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
@@ -201,7 +229,7 @@ associationEndModifier: 'owned' | 'version' | 'createdBy' | 'lastUpdatedBy' | 'f
       | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
       | 'abstract' | 'extends' | 'implements'
       | 'native'
-      | 'relationship'
+      | 'relationship' | 'table' | 'map' | 'join' | 'external'
       | 'multiplicity' | 'orderBy'
       | aggregateFunction
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
@@ -220,7 +248,7 @@ parameterizedPropertyModifier: 'createdBy' | 'lastUpdatedBy'
       | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
       | 'abstract' | 'extends' | 'implements'
       | 'native'
-      | 'relationship'
+      | 'relationship' | 'table' | 'map' | 'join' | 'external'
       | 'multiplicity' | 'orderBy'
       | aggregateFunction
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
@@ -237,7 +265,7 @@ parameterModifier: 'id' | 'version' | 'userId'
       | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
       | 'abstract' | 'extends' | 'implements'
       | 'native'
-      | 'relationship'
+      | 'relationship' | 'table' | 'map' | 'join' | 'external'
       | 'multiplicity' | 'orderBy'
       | aggregateFunction
       | 'criteria' | 'authorize' | 'validate' | 'conflict'
@@ -298,6 +326,9 @@ dataTypePropertyReference: identifier;
 associationEndReference: identifier;
 referencePropertyReference: identifier;
 parameterizedPropertyReference: identifier;
+associationReference: identifier;
+tableReference: identifier;
+columnReference: identifier;
 parameterReference: identifier;
 
 thisMemberReferencePath: 'this' ('.' associationEndReference)* '.' dataTypePropertyReference;
@@ -313,7 +344,7 @@ keywordValidAsIdentifier
     | 'enumeration' | 'interface' | 'class' | 'association' | 'projection' | 'service' | 'user'
     | 'abstract' | 'extends' | 'implements'
     | 'native'
-    | 'relationship'
+    | 'relationship' | 'table' | 'map' | 'join' | 'external'
     | 'multiplicity' | 'orderBy'
     | 'count' | 'exists' | 'notExists' | 'sum' | 'average' | 'min' | 'max'
     | 'criteria' | 'authorize' | 'validate' | 'conflict'

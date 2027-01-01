@@ -25,11 +25,13 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.criteria.AbstractCriteria.AbstractCriteriaBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
 
 public abstract class AntlrCriteria
 	extends AntlrElement
@@ -93,6 +95,18 @@ public abstract class AntlrCriteria
 	public ImmutableList<AntlrCriteria> getFilterCriteria()
 	{
 		return this.filtersRows() ? Lists.immutable.with(this) : Lists.immutable.empty();
+	}
+
+	@Nonnull
+	public ImmutableList<AntlrCriteria> getJoinCriteria()
+	{
+		return Lists.immutable.empty();
+	}
+
+	@Nonnull
+	public ImmutableList<Pair<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>>> getJoinedProperties()
+	{
+		return Lists.immutable.empty();
 	}
 
 	@Nonnull
