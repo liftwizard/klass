@@ -93,7 +93,7 @@ public class AntlrTypeMemberReferencePath
 			this.getSourceCodeBuilder(),
 			this.getKlass().getElementBuilder(),
 			associationEndBuilders,
-			this.getDataTypePropertyReference().getReferencedDeclaration().getElementBuilder()
+			this.getDataTypeProperty().getElementBuilder()
 		);
 		return this.elementBuilder;
 	}
@@ -131,7 +131,10 @@ public class AntlrTypeMemberReferencePath
 			return;
 		}
 
-		if (this.getDataTypePropertyReference().getReferencedDeclaration().isNotFound())
+		this.getComparedReference().ifPresent((associationEnd) ->
+			this.reportComparedReference(compilerAnnotationHolder, associationEnd)
+		);
+		if (this.getComparedReference().isEmpty() && this.getDataTypeProperty().isNotFound())
 		{
 			IdentifierContext identifier = this.getElementContext().dataTypePropertyReference().identifier();
 			currentClass.reportMemberNotFound(compilerAnnotationHolder, "ERR_TYP_MEM", this, identifier);
@@ -142,7 +145,7 @@ public class AntlrTypeMemberReferencePath
 	@Override
 	public ImmutableList<AntlrType> getPossibleTypes()
 	{
-		AntlrType type = this.getDataTypePropertyReference().getReferencedDeclaration().getType();
+		AntlrType type = this.getDataTypeProperty().getType();
 		return type.isError() ? Lists.immutable.empty() : Lists.immutable.with(type);
 	}
 
@@ -151,7 +154,7 @@ public class AntlrTypeMemberReferencePath
 	{
 		AntlrAssociation association = this.getSurroundingElement(AntlrAssociation.class).get();
 		return (
-			this.getAssociationEnds().isEmpty() &&
+			this.isWithinClass() &&
 			this.getKlass() == association.getTargetEnd().getType() &&
 			!this.getKlass().isError()
 		);

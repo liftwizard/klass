@@ -31,7 +31,6 @@ import cool.klass.model.meta.domain.api.source.projection.ProjectionWithSourceCo
 import cool.klass.model.meta.domain.api.source.property.AssociationEndWithSourceCode;
 import cool.klass.model.meta.domain.api.source.property.DataTypePropertyWithSourceCode;
 import cool.klass.model.meta.domain.api.source.property.ReferencePropertyWithSourceCode;
-import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationReferenceContext;
@@ -125,7 +124,7 @@ public class DomainModelReferences
 	}
 
 	public void addAssociationEndReference(
-		@Nonnull AssociationEndReferenceContext reference,
+		@Nonnull ParserRuleContext reference,
 		@Nonnull AssociationEndWithSourceCode element
 	)
 	{

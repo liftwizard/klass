@@ -48,6 +48,7 @@ import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ThisMemberReferencePathContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class DomainModelReferencesExpressionValueVisitor
@@ -73,19 +74,12 @@ public class DomainModelReferencesExpressionValueVisitor
 		List<AssociationEndReferenceContext> associationEndReferenceContexts = elementContext.associationEndReference();
 		ImmutableList<AssociationEnd> associationEnds = typeMemberExpressionValue.getAssociationEnds();
 
-		for (var i = 0; i < associationEndReferenceContexts.size(); i++)
-		{
-			AssociationEndReferenceContext associationEndReference = associationEndReferenceContexts.get(i);
-			AssociationEnd associationEnd = associationEnds.get(i);
-			this.domainModelReferences.addAssociationEndReference(
-				associationEndReference,
-				(AssociationEndWithSourceCode) associationEnd
-			);
-		}
-
-		IdentifierContext propertyReference = elementContext.dataTypePropertyReference().identifier();
-		DataTypePropertyWithSourceCode property = elementWithSourceCode.getProperty();
-		this.domainModelReferences.addDataTypePropertyReference(propertyReference, property);
+		this.visitMember(
+			associationEndReferenceContexts,
+			associationEnds,
+			elementContext.dataTypePropertyReference().identifier(),
+			elementWithSourceCode.getProperty()
+		);
 	}
 
 	@Override
@@ -97,19 +91,37 @@ public class DomainModelReferencesExpressionValueVisitor
 		List<AssociationEndReferenceContext> associationEndReferenceContexts = elementContext.associationEndReference();
 		ImmutableList<AssociationEnd> associationEnds = thisMemberExpressionValue.getAssociationEnds();
 
-		for (var i = 0; i < associationEndReferenceContexts.size(); i++)
-		{
-			AssociationEndReferenceContext associationEndReference = associationEndReferenceContexts.get(i);
-			AssociationEnd associationEnd = associationEnds.get(i);
-			this.domainModelReferences.addAssociationEndReference(
-				associationEndReference,
-				(AssociationEndWithSourceCode) associationEnd
-			);
-		}
+		this.visitMember(
+			associationEndReferenceContexts,
+			associationEnds,
+			elementContext.dataTypePropertyReference().identifier(),
+			elementWithSourceCode.getProperty()
+		);
+	}
 
-		IdentifierContext propertyReference = elementContext.dataTypePropertyReference().identifier();
-		DataTypePropertyWithSourceCode property = elementWithSourceCode.getProperty();
-		this.domainModelReferences.addDataTypePropertyReference(propertyReference, property);
+	private void visitMember(
+		List<AssociationEndReferenceContext> associationEndReferenceContexts,
+		ImmutableList<AssociationEnd> associationEnds,
+		IdentifierContext memberReference,
+		DataTypePropertyWithSourceCode property
+	)
+	{
+		ImmutableList<IdentifierContext> associationEndReferences = Lists.immutable
+			.withAll(associationEndReferenceContexts)
+			.collect(AssociationEndReferenceContext::identifier);
+		boolean isAssociationEndCompared = associationEnds.size() > associationEndReferences.size();
+		(isAssociationEndCompared ? associationEndReferences.newWith(memberReference) : associationEndReferences)
+			.zip(associationEnds)
+			.each((pair) ->
+				this.domainModelReferences.addAssociationEndReference(
+					pair.getOne(),
+					(AssociationEndWithSourceCode) pair.getTwo()
+				)
+			);
+		if (!isAssociationEndCompared)
+		{
+			this.domainModelReferences.addDataTypePropertyReference(memberReference, property);
+		}
 	}
 
 	@Override

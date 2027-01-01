@@ -17,16 +17,24 @@
 package cool.klass.model.converter.compiler.state.value;
 
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
+import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.criteria.OperatorAntlrCriteria;
+import cool.klass.model.converter.compiler.state.operator.AntlrEqualityOperator;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.store.StoredKeyPath;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrNullLiteral;
 import cool.klass.model.meta.domain.value.AbstractMemberReferencePath.AbstractMemberReferencePathBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -40,6 +48,12 @@ public abstract class AntlrMemberReferencePath
 	private final MutableList<AntlrAssociationEndReference> associationEndReferences = Lists.mutable.empty();
 
 	private AntlrDataTypePropertyReference dataTypePropertyReference;
+
+	@Nonnull
+	private Optional<AntlrAssociationEnd> comparedReference = Optional.empty();
+
+	@Nonnull
+	private Optional<StoredKeyPath> comparedKeyPath = Optional.empty();
 
 	protected AntlrMemberReferencePath(
 		@Nonnull ParserRuleContext elementContext,
@@ -57,7 +71,37 @@ public abstract class AntlrMemberReferencePath
 	{
 		return this.associationEndReferences
 			.collect(AntlrAssociationEndReference::getReferencedDeclaration)
-			.toImmutable();
+			.toImmutable()
+			.newWithAll(this.comparedKeyPath.map(StoredKeyPath::associationEnds).orElseGet(Lists.immutable::empty));
+	}
+
+	@Nonnull
+	public AntlrDataTypeProperty<?> getDataTypeProperty()
+	{
+		return this.comparedKeyPath
+			.<AntlrDataTypeProperty<?>>map(StoredKeyPath::property)
+			.orElseGet(this.dataTypePropertyReference::getReferencedDeclaration);
+	}
+
+	@Nonnull
+	public Optional<AntlrAssociationEnd> getComparedReference()
+	{
+		return this.comparedReference;
+	}
+
+	public void enterComparedReference(@Nonnull AntlrAssociationEnd associationEnd)
+	{
+		this.comparedReference = Optional.of(associationEnd);
+	}
+
+	public void setComparedKeyPath(@Nonnull StoredKeyPath comparedKeyPath)
+	{
+		this.comparedKeyPath = Optional.of(comparedKeyPath);
+	}
+
+	protected boolean isWithinClass()
+	{
+		return this.associationEndReferences.isEmpty();
 	}
 
 	@Nonnull
@@ -72,7 +116,7 @@ public abstract class AntlrMemberReferencePath
 	@Override
 	public String getKindAndName()
 	{
-		return String.format("property '%s'", this.dataTypePropertyReference.getReferencedDeclaration());
+		return String.format("property '%s'", this.getDataTypeProperty());
 	}
 
 	@Nonnull
@@ -86,14 +130,14 @@ public abstract class AntlrMemberReferencePath
 	@Override
 	public ImmutableList<IAntlrElement> getReferencedDeclarations()
 	{
-		return Lists.immutable.with(this.dataTypePropertyReference.getReferencedDeclaration());
+		return Lists.immutable.with(this.getDataTypeProperty());
 	}
 
 	@Nonnull
 	@Override
 	public ImmutableList<IAntlrElement> getMismatchedTypeElements(@Nonnull ListIterable<AntlrType> expectedTypes)
 	{
-		return Lists.immutable.with(this.dataTypePropertyReference.getReferencedDeclaration().getDataTypeReference());
+		return Lists.immutable.with(this.getDataTypeProperty().getDataTypeReference());
 	}
 
 	public void enterAssociationEndReference(@Nonnull AntlrAssociationEndReference associationEndReference)
@@ -125,6 +169,85 @@ public abstract class AntlrMemberReferencePath
 	@Nonnull
 	@Override
 	public abstract AbstractMemberReferencePathBuilder<?> build();
+
+	protected void reportComparedReference(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull AntlrAssociationEnd associationEnd
+	)
+	{
+		if (!this.isComparedWithNull())
+		{
+			compilerAnnotationHolder.add(
+				"ERR_REF_CMP",
+				"Association end '%s' can only be compared with null, using one of ['==', '!='].".formatted(
+					associationEnd
+				),
+				this,
+				Lists.immutable.with(this.getSurroundingElement().orElseThrow()),
+				associationEnd.getQualifiedNameElements(),
+				AnnotationSeverity.ERROR
+			);
+			return;
+		}
+		if (associationEnd.getOwningAssociation().hasFilteredRelationship())
+		{
+			compilerAnnotationHolder.add(
+				"ERR_REF_FLT",
+				"Association end '%s' has a filtered relationship, so it can't be compared with null.".formatted(
+					associationEnd
+				),
+				Lists.immutable
+					.<IAntlrElement>with(this)
+					.newWithAll(
+						associationEnd.getOwningAssociation().getRelationship().getCriteria().getFilterCriteria()
+					),
+				associationEnd.getQualifiedNameElements()
+			);
+			return;
+		}
+		if (associationEnd.getOwningClassifier() != this.getReferencedClass())
+		{
+			// TODO: Join to the superclass's table to compare a reference that it holds
+			compilerAnnotationHolder.add(
+				"ERR_REF_INH",
+				"Comparing association end '%s' with null is not supported yet because '%s' inherits it.".formatted(
+					associationEnd,
+					this.getReferencedClass()
+				),
+				Lists.immutable.with(this),
+				associationEnd.getQualifiedNameElements().newWith(this.getReferencedClass())
+			);
+			return;
+		}
+		if (this.comparedKeyPath.isEmpty() && associationEnd.getOwningAssociation().isJoined())
+		{
+			AntlrAssociation association = associationEnd.getOwningAssociation();
+			compilerAnnotationHolder.add(
+				"ERR_REF_COL",
+				"Association end '%s' can't be compared with null because the reference is held by '%s'.".formatted(
+					associationEnd,
+					association.isManyToMany() ? association : associationEnd.getOpposite()
+				),
+				Lists.immutable.with(this),
+				associationEnd
+					.getQualifiedNameElements()
+					.newWithAll(
+						association.isManyToMany() ?
+							Lists.immutable.with(association) :
+							associationEnd.getOpposite().getQualifiedNameElements()
+					)
+			);
+		}
+	}
+
+	private boolean isComparedWithNull()
+	{
+		return (
+			this.getSurroundingElement().orElseThrow() instanceof OperatorAntlrCriteria criteria &&
+			criteria.getOperator() instanceof AntlrEqualityOperator &&
+			criteria.getTargetValue() instanceof AntlrNullLiteral
+		);
+	}
 
 	@Nullable
 	protected AntlrClass reportErrorsAssociationEnds(

@@ -469,9 +469,18 @@ public class CriteriaPhase
 		super.enterDataTypePropertyReference(ctx);
 		if (this.memberReferencePath != null)
 		{
-			AntlrDataTypeProperty<?> dataTypeProperty = this.memberReferencePath
-				.getReferencedClass()
-				.getDataTypePropertyByName(ctx.identifier().getText());
+			AntlrClass referencedClass = this.memberReferencePath.getReferencedClass();
+			String memberName = ctx.identifier().getText();
+			AntlrDataTypeProperty<?> dataTypeProperty = referencedClass.getDataTypePropertyByName(memberName);
+			if (dataTypeProperty.isNotFound() && this.getOwner() instanceof OperatorAntlrCriteria)
+			{
+				AntlrAssociationEnd associationEnd = referencedClass.getAssociationEndByName(memberName);
+				if (!associationEnd.isError())
+				{
+					this.memberReferencePath.enterComparedReference(associationEnd);
+					this.compilerState.getDomainModel().addReferenceComparison(this.memberReferencePath);
+				}
+			}
 			this.compilerState.getDomainModel().addReferencedDataTypeProperty(dataTypeProperty);
 			this.memberReferencePath.enterDataTypePropertyReference(
 				new AntlrDataTypePropertyReference(ctx, this.memberReferencePath, dataTypeProperty)

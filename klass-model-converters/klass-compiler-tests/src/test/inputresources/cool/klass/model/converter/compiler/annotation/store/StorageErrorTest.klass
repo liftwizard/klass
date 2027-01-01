@@ -191,6 +191,49 @@ map association MismatchedJoinTypes
     join JOIN_SOURCE.ID == JOINED_CLASS.TEXT_ID;
 }
 
+class Note
+{
+    id: Long key;
+}
+
+association NoteHasReplies
+{
+    replyTo: Note[0..1];
+    replies: Note[0..*];
+}
+
+association ReferenceIsNullOK
+{
+    referenceIsNullOwner: JoinSource[0..1];
+    referenceIsNullNotes: Note[0..*];
+
+    relationship Note.replyTo == null
+}
+
+association ReferenceHeldByOtherEnd
+{
+    otherEndOwner: JoinSource[0..1];
+    otherEndNotes: Note[0..*];
+
+    relationship Note.replies == null
+}
+
+association ReferenceComparedWithLiteral
+{
+    literalOwner: JoinSource[0..1];
+    literalNotes: Note[0..*];
+
+    relationship Note.replyTo == 1
+}
+
+association FilteredReferenceIsNull
+{
+    filteredOwner: JoinSource[0..1];
+    filteredNotes: Note[0..*];
+
+    relationship Note.referenceIsNullOwner != null
+}
+
 class ReusedColumnParent
 {
     id: Long key;
@@ -321,6 +364,14 @@ association SuperClassHasHolder
 {
     holder: JoinSource[0..1];
     heldNotes: KeyedSuperClass[0..*];
+}
+
+association InheritedReferenceIsNull
+{
+    inheritedOwner: JoinSource[0..1];
+    inheritedNotes: HeldNote[0..*];
+
+    relationship HeldNote.holder == null
 }
 
 class TwoPartKey

@@ -37,6 +37,7 @@ import cool.klass.model.converter.compiler.state.store.AntlrAssociationMap;
 import cool.klass.model.converter.compiler.state.store.AntlrClassMap;
 import cool.klass.model.converter.compiler.state.store.AntlrTable;
 import cool.klass.model.converter.compiler.state.store.StorageResolver;
+import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
 import cool.klass.model.meta.domain.DomainModelImpl.DomainModelBuilder;
@@ -61,6 +62,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.multimap.list.MutableListMultimap;
@@ -88,6 +90,7 @@ public class AntlrDomainModel
 	private StorageResolver storage;
 
 	private final MutableSet<AntlrDataTypeProperty<?>> referencedDataTypeProperties = Sets.mutable.empty();
+	private final MutableList<AntlrMemberReferencePath> referenceComparisons = Lists.mutable.empty();
 
 	private final MutableOrderedMap<CompilationUnitContext, AntlrCompilationUnit> compilationUnitsByContext =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
@@ -737,6 +740,17 @@ public class AntlrDomainModel
 	public void addReferencedDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> dataTypeProperty)
 	{
 		this.referencedDataTypeProperties.add(dataTypeProperty);
+	}
+
+	@Nonnull
+	public ListIterable<AntlrMemberReferencePath> getReferenceComparisons()
+	{
+		return this.referenceComparisons.asUnmodifiable();
+	}
+
+	public void addReferenceComparison(@Nonnull AntlrMemberReferencePath memberReferencePath)
+	{
+		this.referenceComparisons.add(memberReferencePath);
 	}
 
 	private void reportUnreferencedPrivateProperty(
