@@ -233,6 +233,17 @@ public class AntlrClass
 		return superClassProperties.newWithAll(interfaceProperties).distinctBy(AntlrNamedElement::getName);
 	}
 
+	public boolean hasVersionedSuperClass()
+	{
+		if (this.inheritsFromCycle)
+		{
+			return false;
+		}
+		return this.getSuperClass()
+			.map((klass) -> klass.declaredModifiersByName.containsKey("versioned") || klass.hasVersionedSuperClass())
+			.orElse(false);
+	}
+
 	@Override
 	protected ImmutableList<AntlrModifier> getInheritedModifiers()
 	{

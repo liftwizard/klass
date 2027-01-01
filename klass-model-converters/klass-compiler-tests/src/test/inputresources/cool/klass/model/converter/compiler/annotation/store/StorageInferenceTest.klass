@@ -16,8 +16,35 @@ class Post
 
 class Label
     systemTemporal
+    versioned
 {
     name: String key maxLength(30);
+}
+
+class LabelVersion
+    systemTemporal
+{
+    number: Integer version;
+    reason: String;
+}
+
+class Category
+    systemTemporal
+    versioned
+{
+    name: String key maxLength(40);
+}
+
+class CategoryHistory
+    systemTemporal
+{
+    number: Integer version;
+}
+
+association CategoryHasHistory
+{
+    category: Category[1..1];
+    history: CategoryHistory[1..1] version;
 }
 
 class PostComment
@@ -41,6 +68,8 @@ class CommentVote
 
 class Attachment
     abstract
+    systemTemporal
+    versioned
 {
     id: Long id;
     fileName: String;
@@ -48,6 +77,8 @@ class Attachment
 
 class ImageAttachment
     extends Attachment
+    systemTemporal
+    versioned
 {
     width: Integer;
 }

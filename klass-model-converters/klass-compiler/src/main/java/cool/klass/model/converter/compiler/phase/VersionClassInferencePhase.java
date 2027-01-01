@@ -16,19 +16,26 @@
 
 package cool.klass.model.converter.compiler.phase;
 
+import java.util.Objects;
+
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.CompilationUnit;
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.converter.compiler.state.property.validation.AbstractAntlrPropertyValidation;
 import cool.klass.model.meta.grammar.KlassParser;
+import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.CompilationUnitContext;
+import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
+import org.eclipse.collections.impl.utility.ListIterate;
 
 public class VersionClassInferencePhase
 	extends AbstractCompilerPhase
@@ -54,6 +61,10 @@ public class VersionClassInferencePhase
 		{
 			return;
 		}
+		if (this.compilerState.getCompilerWalk().getKlass().hasVersionedSuperClass() || this.isVersionClassDeclared())
+		{
+			return;
+		}
 
 		String klassSourceCode = this.getSourceCode();
 
@@ -72,6 +83,59 @@ public class VersionClassInferencePhase
 			klassSourceCode,
 			KlassParser::compilationUnit,
 			compilerPhases
+		);
+	}
+
+	private boolean isVersionClassDeclared()
+	{
+		String className = this.compilerState.getCompilerWalk().getKlass().getName();
+		String versionClassName = className + "Version";
+		if (this.compilerState.getDomainModel().getClassByName(versionClassName) != AntlrClass.NOT_FOUND)
+		{
+			return true;
+		}
+
+		// Associations don't exist yet, because they can refer to the class that this macro adds
+		return this.compilerState
+			.getCompilerInput()
+			.getCompilationUnits()
+			.collect(CompilationUnit::getParserContext)
+			.selectInstancesOf(CompilationUnitContext.class)
+			.flatCollect(CompilationUnitContext::topLevelDeclaration)
+			.collect(TopLevelDeclarationContext::associationDeclaration)
+			.select(Objects::nonNull)
+			.collect((association) -> association.associationBlock().associationBody().associationEnd())
+			.select((associationEnds) -> associationEnds.size() == 2)
+			.anySatisfy(
+				(associationEnds) ->
+					VersionClassInferencePhase.isOtherVersion(
+						associationEnds.getFirst(),
+						associationEnds.get(1),
+						className,
+						versionClassName
+					) ||
+					VersionClassInferencePhase.isOtherVersion(
+						associationEnds.get(1),
+						associationEnds.getFirst(),
+						className,
+						versionClassName
+					)
+			);
+	}
+
+	private static boolean isOtherVersion(
+		AssociationEndContext versionedEnd,
+		AssociationEndContext versionEnd,
+		String className,
+		String versionClassName
+	)
+	{
+		return (
+			versionedEnd.classReference().getText().equals(className) &&
+			!versionEnd.classReference().getText().equals(versionClassName) &&
+			ListIterate.anySatisfy(versionEnd.associationEndModifier(), (modifier) ->
+				"version".equals(modifier.getText())
+			)
 		);
 	}
 
