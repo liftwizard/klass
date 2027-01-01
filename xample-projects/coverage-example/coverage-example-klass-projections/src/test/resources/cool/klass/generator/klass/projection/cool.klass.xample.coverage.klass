@@ -1254,6 +1254,11 @@ projection StoreOnlyReferenceParentProjection on StoreOnlyReferenceParent
     systemTo: "StoreOnlyReferenceParent systemTo",
     value: "StoreOnlyReferenceParent value",
     children: StoreOnlyReferenceChildProjection,
+    childrenWithoutOptional: {
+        target: {
+            key: "StoreOnlyReferenceTarget key",
+        },
+    },
     version: StoreOnlyReferenceParentVersionProjection,
 }
 

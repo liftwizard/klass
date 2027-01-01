@@ -3,7 +3,7 @@
 	{
 		"multiplicity": "1..1",
 		"projection": "cool.klass.xample.coverage.StoreOnlyReferenceParentProjection",
-		"transactionTimestamp": "2002-08-06T23:59:59Z"
+		"transactionTimestamp": "2002-08-12T23:59:59Z"
 	},
 	"_data":
 	{
@@ -42,6 +42,11 @@
 					"value": "StoreOnlyReferenceTarget value 2 ✌"
 				},
 				"optionalTarget": null
+			}
+		],
+		"childrenWithoutOptional": [
+			{
+				"value": "child value 2"
 			}
 		]
 	}

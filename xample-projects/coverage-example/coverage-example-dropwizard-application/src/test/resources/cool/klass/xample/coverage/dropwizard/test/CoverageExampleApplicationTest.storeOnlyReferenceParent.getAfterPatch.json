@@ -35,5 +35,10 @@
 				"key": "StoreOnlyReferenceTarget key 1 ☝"
 			}
 		}
+	],
+	"childrenWithoutOptional": [
+		{
+			"value": "child value 1 put"
+		}
 	]
 }

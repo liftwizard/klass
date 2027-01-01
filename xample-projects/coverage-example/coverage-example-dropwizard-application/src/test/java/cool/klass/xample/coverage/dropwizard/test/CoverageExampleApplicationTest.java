@@ -350,24 +350,36 @@ class CoverageExampleApplicationTest
 	{
 		var path = "storeOnlyReferenceParent/parent key 3";
 
-		this.assertUrlReturns("storeOnlyReferenceParent.get", "storeOnlyReferenceParent", 6);
+		this.assertUrlReturns("storeOnlyReferenceParent.get", "storeOnlyReferenceParent", 7);
 
-		this.write("storeOnlyReferenceParent.post", "storeOnlyReferenceParent", HttpMethod.POST, Status.CREATED, 10);
-		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPost", path, 6);
+		this.assertUrlReturns(
+			"storeOnlyReferenceChild.getByParent",
+			"storeOnlyReferenceChild/parent/StoreOnlyReferenceParent key 1 ☝",
+			3
+		);
+		this.assertUrlReturns(
+			"storeOnlyReferenceChild.getWithoutOptional",
+			"storeOnlyReferenceChild/withoutOptional",
+			3
+		);
+		this.assertUrlReturns("storeOnlyReferenceChild.getWithOptional", "storeOnlyReferenceChild/withOptional", 3);
+
+		this.write("storeOnlyReferenceParent.post", "storeOnlyReferenceParent", HttpMethod.POST, Status.CREATED, 11);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPost", path, 7);
 
 		this.write("storeOnlyReferenceParent.put", path, HttpMethod.PUT, Status.NO_CONTENT, 6);
-		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPut", path, 6);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPut", path, 7);
 
 		this.write("storeOnlyReferenceParent.putNewChild", path, HttpMethod.PUT, Status.NO_CONTENT, 7);
-		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPutNewChild", path, 6);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPutNewChild", path, 7);
 
 		this.write("storeOnlyReferenceParent.putWithoutTarget", path, HttpMethod.PUT, Status.BAD_REQUEST, 4);
 
 		this.write("storeOnlyReferenceParent.patch", path, HttpMethod.PATCH, Status.NO_CONTENT, 4);
-		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPatch", path, 6);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPatch", path, 7);
 
 		this.delete("storeOnlyReferenceParent.delete", path, 4);
-		this.assertUrlReturns("storeOnlyReferenceParent.getAfterDelete", "storeOnlyReferenceParent", 6);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterDelete", "storeOnlyReferenceParent", 7);
 	}
 
 	private void write(String testName, String path, String method, Status expectedStatus, int expectedDatabaseCount)

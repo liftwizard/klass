@@ -1525,6 +1525,13 @@ fragment StoreOnlyReferenceParentFragment on StoreOnlyReferenceParent
 	{
 		...StoreOnlyReferenceChildFragment
 	}
+	childrenWithoutOptional
+	{
+		target
+		{
+			key
+		}
+	}
 	version
 	{
 		...StoreOnlyReferenceParentVersionFragment
