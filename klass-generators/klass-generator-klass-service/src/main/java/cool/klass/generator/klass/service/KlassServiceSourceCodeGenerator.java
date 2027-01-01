@@ -22,8 +22,8 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.CaseFormat;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
-import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.list.ListIterable;
 
@@ -107,12 +107,13 @@ public final class KlassServiceSourceCodeGenerator
 
 	private static ListIterable<String> getUrlPaths(Klass klass)
 	{
-		return klass.getKeyProperties().collect(KlassServiceSourceCodeGenerator::getUrlPath);
+		return klass.getKey().collect(KlassServiceSourceCodeGenerator::getUrlPath);
 	}
 
-	private static String getUrlPath(DataTypeProperty dataTypeProperty)
+	private static String getUrlPath(KeyPart keyPart)
 	{
-		String name = dataTypeProperty.getName();
+		DataTypeProperty dataTypeProperty = keyPart.property();
+		String name = keyPart.getName();
 		String type = dataTypeProperty.getType().getDataTypeName();
 		String multiplicity = dataTypeProperty.isRequired() ? "1..1" : "0..1";
 		return String.format("/{%s: %s[%s]}", name, type, multiplicity);
@@ -121,8 +122,7 @@ public final class KlassServiceSourceCodeGenerator
 	private static ListIterable<String> getCriteria(Klass klass)
 	{
 		return klass
-			.getKeyProperties()
-			.collect(NamedElement::getName)
-			.collect((name) -> MessageFormat.format("this.{0} == {0}", name));
+			.getKey()
+			.collect((keyPart) -> MessageFormat.format("this.{0} == {1}", keyPart.getPath(), keyPart.getName()));
 	}
 }

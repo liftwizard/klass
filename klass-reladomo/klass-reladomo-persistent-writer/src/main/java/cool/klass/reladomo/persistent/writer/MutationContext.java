@@ -22,6 +22,7 @@ import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import org.eclipse.collections.api.map.ImmutableMap;
 
@@ -52,6 +53,14 @@ public class MutationContext
 		return this.transactionTime;
 	}
 
+	public Optional<Object> findKeyFromUrl(@Nonnull KeyPart keyPart)
+	{
+		return keyPart.getReference().isPresent() ?
+			Optional.empty() :
+			Optional.ofNullable(this.propertyDataFromUrl.get(keyPart.property()));
+	}
+
+	@Nonnull
 	public ImmutableMap<DataTypeProperty, Object> getPropertyDataFromUrl()
 	{
 		return this.propertyDataFromUrl;

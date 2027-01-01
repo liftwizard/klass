@@ -22,9 +22,9 @@ import io.dropwizard.auth.Auth;
 import com.gs.fw.common.mithra.finder.*;
 import cool.klass.data.store.*;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
-import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import javax.validation.constraints.NotNull;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import cool.klass.deserializer.json.*;
@@ -260,14 +260,14 @@ public class QuestionVoteResource
             throw new BadRequestException("Incoming data failed validation.", response);
         }
 
-        MapIterable<DataTypeProperty, Object> resolvedKeys = creator.resolveKeysForCreate(klass, incomingInstance);
+        MapIterable<KeyPart, Object> resolvedKeys = creator.resolveKeysForCreate(klass, incomingInstance);
 
         Projection projection = this.domainModel.getProjectionByName("QuestionVoteProjection");
 
         JsonNode responseJson = this.dataStore.runInTransaction((transaction) ->
         {
             Object persistentInstance = creator.create(klass, resolvedKeys, incomingInstance);
-            MapIterable<DataTypeProperty, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);
+            MapIterable<KeyPart, Object> allKeys = creator.resolveAllKeysAfterCreate(klass, resolvedKeys, persistentInstance);
             QuestionVoteList result = (QuestionVoteList) (List) this.dataStore.findByKeyReturningList(klass, allKeys);
             result.deepFetch(QuestionVoteFinder.createdBy());
 

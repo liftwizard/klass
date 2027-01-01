@@ -21,6 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Association;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.mapping.AssociationEndMapping;
 import cool.klass.model.meta.domain.api.mapping.AssociationMapping;
@@ -72,7 +73,7 @@ public interface AssociationEnd
 
 	default boolean hasRealKeys()
 	{
-		return !this.getType().getKeyProperties().allSatisfy(this::hasForeignKey);
+		return !this.getType().getKey().allSatisfy(this::holdsParentKey);
 	}
 
 	/**
@@ -81,6 +82,11 @@ public interface AssociationEnd
 	default boolean hasForeignKey(@Nonnull DataTypeProperty dataTypeProperty)
 	{
 		return dataTypeProperty.isForeignKeyOf(this.getOpposite());
+	}
+
+	default boolean holdsParentKey(@Nonnull KeyPart keyPart)
+	{
+		return keyPart.findReferencedPart(this.getOpposite()).isPresent();
 	}
 
 	@Override

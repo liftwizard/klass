@@ -60,6 +60,7 @@ import cool.klass.deserializer.json.OperationMode;
 import cool.klass.deserializer.json.RequiredPropertiesValidator;
 import cool.klass.deserializer.json.type.ObjectNodeTypeCheckingValidator;
 import cool.klass.model.meta.domain.api.DomainModel;
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.projection.Projection;
@@ -548,7 +549,7 @@ public class QuestionResourceManual
 		}
 
 		var creator = new PersistentCreator(mutationContext, this.dataStore);
-		MapIterable<DataTypeProperty, Object> keys = creator.resolveKeysForCreate(klass, incomingInstance);
+		MapIterable<KeyPart, Object> keys = creator.resolveKeysForCreate(klass, incomingInstance);
 
 		Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
 

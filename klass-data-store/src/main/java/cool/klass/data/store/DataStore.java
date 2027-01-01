@@ -16,16 +16,22 @@
 
 package cool.klass.data.store;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import cool.klass.model.meta.domain.api.KeyPart;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import cool.klass.model.meta.domain.api.property.ReferenceProperty;
+import cool.klass.model.meta.domain.api.store.Column;
+import org.eclipse.collections.api.map.ImmutableOrderedMap;
 import org.eclipse.collections.api.map.MapIterable;
+import org.eclipse.collections.api.map.MutableOrderedMap;
+import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public interface DataStore
 {
@@ -35,9 +41,9 @@ public interface DataStore
 
 	List<Object> findAll(Klass klass);
 
-	Object findByKey(Klass klass, MapIterable<DataTypeProperty, Object> keys);
+	Object findByKey(Klass klass, MapIterable<KeyPart, Object> keys);
 
-	List<Object> findByKeyReturningList(Klass klass, MapIterable<DataTypeProperty, Object> keys);
+	List<Object> findByKeyReturningList(Klass klass, MapIterable<KeyPart, Object> keys);
 
 	default Object getReferenceProperty(Object persistentInstance, Klass klass, ReferenceProperty referenceProperty)
 	{
@@ -62,10 +68,32 @@ public interface DataStore
 
 	default boolean isToOnePopulated(Object persistentInstance, Klass klass, @Nonnull AssociationEnd associationEnd)
 	{
-		return klass
-			.getDataTypeProperties()
-			.selectWith(DataTypeProperty::isForeignKeyOf, associationEnd)
-			.noneSatisfy((foreignKey) -> this.getDataTypeProperty(persistentInstance, klass, foreignKey) == null);
+		return (
+			!associationEnd.holdsForeignKey() ||
+			associationEnd
+				.getMapping()
+				.getJoins()
+				.getOnly()
+				.getSourceColumns()
+				.noneSatisfy((column) -> this.getColumn(persistentInstance, klass, column) == null)
+		);
+	}
+
+	@Nullable
+	Object getColumn(Object persistentInstance, Klass klass, Column column);
+
+	boolean setColumn(Object persistentInstance, Klass klass, Column column, @Nullable Object newValue);
+
+	@Nonnull
+	default ImmutableOrderedMap<KeyPart, Object> getKey(Object persistentInstance, @Nonnull Klass klass)
+	{
+		MutableOrderedMap<KeyPart, Object> result = OrderedMapAdapter.adapt(new LinkedHashMap<>());
+		klass
+			.getKey()
+			.each((keyPart) ->
+				result.put(keyPart, this.getColumn(persistentInstance, klass, keyPart.getColumn(klass)))
+			);
+		return result.toImmutable();
 	}
 
 	boolean setDataTypeProperty(
@@ -76,7 +104,7 @@ public interface DataStore
 	);
 
 	@Nonnull
-	Object instantiate(Klass klass, MapIterable<DataTypeProperty, Object> keys);
+	Object instantiate(Klass klass, MapIterable<KeyPart, Object> keys);
 
 	void insert(Object persistentInstance, Klass klass);
 
