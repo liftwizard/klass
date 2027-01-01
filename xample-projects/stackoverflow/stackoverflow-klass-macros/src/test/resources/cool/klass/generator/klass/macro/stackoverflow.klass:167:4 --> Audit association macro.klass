@@ -4,8 +4,6 @@ association QuestionVoteHasCreatedBy
 {
     questionVoteCreatedBy: QuestionVote[0..*];
     createdBy: User[1..1] createdBy final;
-
-    relationship this.createdById == User.userId
 }
 
 association QuestionVoteHasLastUpdatedBy

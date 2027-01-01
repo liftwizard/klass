@@ -91,12 +91,6 @@ projection QuestionVoteProjection on QuestionVote
     question: {
         id: "Question id",
     },
-    upVotedQuestion: {
-        id: "Question id",
-    },
-    downVotedQuestion: {
-        id: "Question id",
-    },
     createdBy: {
         userId: "User userId",
     },

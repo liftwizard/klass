@@ -62,24 +62,9 @@ class Question
     systemFrom             : TemporalInstant? system from;
     systemTo               : TemporalInstant? system to;
 
-    // TODO: private properties must not be used in projections
-    // These three properties and two parameterized properties are implied by audited, and are not supposed to actually be declared
-    // They could automatically be part of read projections and not write projections
-    createdById            : String createdBy;
-
+    // This property is implied by audited, and is not supposed to actually be declared
     // createdOn, or createdDate?
     createdOn              : Instant createdOn;
-    lastUpdatedById        : String lastUpdatedBy;
-
-    // createdBy(): User[1..1] createdBy
-    // {
-    //     this.createdById == User.userId
-    // }
-    //
-    // lastUpdatedBy(): User[1..1] lastUpdatedBy
-    // {
-    //     this.lastUpdatedById == User.userId
-    // }
 
     title                  : String;
 
@@ -92,20 +77,20 @@ class Question
     answersWithSubstring(substring: String[1..1]): Answer[0..*]
         orderBy: this.id ascending
     {
-        this.id == Answer.questionId
+        this.id == Answer.question.id
             && Answer.body contains substring
     }
 
     activeAnswers(): Answer[0..*]
     {
-        this.id == Answer.questionId
+        this.id == Answer.question.id
             && Answer.deleted == false
     }
 
     /*
     voteBy(userId: String[1..1] userId): QuestionVote[0..1]
     {
-        this.id == QuestionVote.questionId
+        this.id == QuestionVote.question.id
     }
     */
 
@@ -140,7 +125,6 @@ class Answer
     audited
 {
     id                     : Long id;
-    questionId             : Long private final;
     deleted                : Boolean;
 }
 
@@ -182,8 +166,12 @@ class QuestionVote
     systemTemporal
     audited
 {
-    questionId             : Long key;
-    createdById            : String key createdBy;
+}
+
+table QUESTION_VOTE
+{
+    QUESTION_ID: Long key;
+    CREATED_BY_ID: String key;
 }
 
 association QuestionHasVotes
@@ -197,7 +185,12 @@ association QuestionHasUpVotes
     upVotedQuestion        : Question[0..1];
     upVotes                : QuestionVote[0..*];
 
-    relationship this.id == QuestionVote.questionId && QuestionVote.direction == VoteDirection.UP
+    relationship QuestionVote.direction == VoteDirection.UP
+}
+
+map association QuestionHasUpVotes
+{
+    join QUESTION.ID == QUESTION_VOTE.QUESTION_ID;
 }
 
 association QuestionHasDownVotes
@@ -205,7 +198,12 @@ association QuestionHasDownVotes
     downVotedQuestion      : Question[0..1];
     downVotes              : QuestionVote[0..*];
 
-    relationship this.id == QuestionVote.questionId && QuestionVote.direction == VoteDirection.DOWN
+    relationship QuestionVote.direction == VoteDirection.DOWN
+}
+
+map association QuestionHasDownVotes
+{
+    join QUESTION.ID == QUESTION_VOTE.QUESTION_ID;
 }
 
 projection QuestionVoteWriteProjection on QuestionVote
@@ -219,8 +217,8 @@ service QuestionVoteResource on QuestionVote
         PUT
         {
             multiplicity: one;
-            criteria    : this.questionId == questionId && this.createdById == userId;
-            validate    : this.question.createdById != userId
+            criteria    : this.question.id == questionId && this.createdBy.userId == userId;
+            validate    : this.question.createdBy.userId != userId
                 && (this == null
                 || this.systemFrom > now - (5 * 60 * 1000)
                 || this.systemFrom < this.question.systemFrom);
@@ -229,7 +227,7 @@ service QuestionVoteResource on QuestionVote
         DELETE
         {
             multiplicity: one;
-            criteria    : this.questionId == questionId && this.createdById == userId;
+            criteria    : this.question.id == questionId && this.createdBy.userId == userId;
             validate    : this.systemFrom > now - (5 * 60 * 1000)
                     || this.systemFrom < this.question.systemFrom);
             projection  : QuestionVoteWriteProjection;
@@ -249,21 +247,19 @@ class Tag
 class QuestionTagMapping
     systemTemporal
 {
-    questionId             : Long key private;
-    tagName                : String key private;
 }
 
 association QuestionHasTagMappings
 {
     question               : Question[1..1];
     tags: QuestionTagMapping[0..*] owned
-        orderBy: this.tagName;
+        orderBy: this.tag.name;
 }
 
 association TagHasQuestionMappings
 {
     questions              : QuestionTagMapping[0..*]
-        orderBy: this.questionId;
+        orderBy: this.question.id;
     tag                    : Tag[1..1];
 }
 
@@ -389,7 +385,7 @@ service AnswerResource on Answer
         GET
         {
             multiplicity: many;
-            criteria    : this.questionId == questionId;
+            criteria    : this.question.id == questionId;
             projection  : AnswerProjection;
         }
     /answer
@@ -405,12 +401,12 @@ service QuestionVoteResource on QuestionVote
         PUT
         {
             multiplicity: one;
-            criteria    : this.questionId == questionId && this.createdById == user;
+            criteria    : this.question.id == questionId && this.createdBy.userId == user;
         }
         DELETE
         {
             multiplicity: one;
-            criteria    : this.questionId == questionId && this.createdById == user;
+            criteria    : this.question.id == questionId && this.createdBy.userId == user;
         }
     /vote
         POST
@@ -422,21 +418,21 @@ service QuestionVoteResource on QuestionVote
         GET
         {
             multiplicity: many;
-            criteria    : this.questionId == questionId && this.direction == VoteDirection.UP;
+            criteria    : this.question.id == questionId && this.direction == VoteDirection.UP;
             projection  : QuestionVoteProjection;
         }
     /question/{questionId: Long[1..1]}/downVotes
         GET
         {
             multiplicity: many;
-            criteria    : this.questionId == questionId && this.direction == VoteDirection.DOWN;
+            criteria    : this.question.id == questionId && this.direction == VoteDirection.DOWN;
             projection  : QuestionVoteProjection;
         }
     /question/{questionId: Long[1..1]}/upOrDownVotes
         GET
         {
             multiplicity: many;
-            criteria    : this.questionId == questionId && this.direction in (VoteDirection.UP, VoteDirection.DOWN);
+            criteria    : this.question.id == questionId && this.direction in (VoteDirection.UP, VoteDirection.DOWN);
             projection  : QuestionVoteProjection;
         }
 }
@@ -528,7 +524,7 @@ service QuestionResource on Question
 
             // 'authorize' is like 'validate' but should give 401 Unauthorized or 403 forbidden instead of 400
             // TODO: conditions implemented in code, like `|| native(UserIsModeratorClass)`
-            authorize   : this.createdById == user;
+            authorize   : this.createdBy.userId == user;
         }
     /question/in?{ids: Long[0..*]}
         GET
@@ -570,7 +566,7 @@ service QuestionResource on Question
         {
             //?page=1&pageSize=25
             multiplicity: many;
-            criteria    : this.createdById == userId;
+            criteria    : this.createdBy.userId == userId;
             projection  : QuestionReadProjection;
 
             // Deliberately shallow
