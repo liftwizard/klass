@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrReferencePropertyReference;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
@@ -43,7 +44,7 @@ import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrProjectionReferenceProperty
 	extends AntlrProjectionParent
-	implements AntlrProjectionChild
+	implements AntlrReferencePropertyReferenceOwner
 {
 	@Nonnull
 	private final AntlrProjectionParent antlrProjectionParent;
@@ -51,8 +52,7 @@ public class AntlrProjectionReferenceProperty
 	@Nonnull
 	private final AntlrClassifier classifierState;
 
-	@Nonnull
-	private final AntlrReferenceProperty<?> referenceProperty;
+	private AntlrReferencePropertyReference referencePropertyReference;
 
 	private AntlrProjectionBlock block;
 
@@ -63,14 +63,22 @@ public class AntlrProjectionReferenceProperty
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
-		@Nonnull AntlrClassifier classifierState,
-		@Nonnull AntlrReferenceProperty<?> referenceProperty
+		@Nonnull AntlrClassifier classifierState
 	)
 	{
 		super(elementContext, ordinal, nameContext);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
-		this.referenceProperty = Objects.requireNonNull(referenceProperty);
+	}
+
+	@Override
+	public void enterReferencePropertyReference(@Nonnull AntlrReferencePropertyReference referencePropertyReference)
+	{
+		if (this.referencePropertyReference != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.referencePropertyReference = Objects.requireNonNull(referencePropertyReference);
 	}
 
 	public void enterBlock(@Nonnull AntlrProjectionBlock block)
@@ -86,14 +94,14 @@ public class AntlrProjectionReferenceProperty
 	@Override
 	public AntlrClassifier getClassifier()
 	{
-		return this.referenceProperty.getType();
+		return this.referencePropertyReference.getReferencedDeclaration().getType();
 	}
 
 	@Nonnull
 	@Override
 	public AntlrReferenceProperty<?> getReferencedDeclaration()
 	{
-		return this.referenceProperty;
+		return this.referencePropertyReference.getReferencedDeclaration();
 	}
 
 	@Nonnull
@@ -154,14 +162,14 @@ public class AntlrProjectionReferenceProperty
 	@Override
 	public AbstractAntlrClassifierReference<?, ?, ?> getClassifierReference()
 	{
-		return this.referenceProperty.getTypeReference();
+		return this.referencePropertyReference.getReferencedDeclaration().getTypeReference();
 	}
 
 	@Nonnull
 	@Override
 	public ImmutableList<IAntlrElement> getClassifierPathElements()
 	{
-		return this.getPropertyPathElements(this.referenceProperty)
+		return this.getPropertyPathElements(this.referencePropertyReference.getReferencedDeclaration())
 			.newWith(this)
 			.newWith(this.getClassifierReference());
 	}
@@ -183,7 +191,7 @@ public class AntlrProjectionReferenceProperty
 			this.getNameContext(),
 			this.antlrProjectionParent.getElementBuilder(),
 			this.classifierState.getElementBuilder(),
-			this.referenceProperty.getElementBuilder()
+			this.referencePropertyReference.getReferencedDeclaration().getElementBuilder()
 		);
 
 		ImmutableList<ProjectionChildBuilder> projectionMemberBuilders = this.children
@@ -232,7 +240,7 @@ public class AntlrProjectionReferenceProperty
 			return;
 		}
 
-		if (this.referenceProperty.isNotFound())
+		if (this.referencePropertyReference.getReferencedDeclaration().isNotFound())
 		{
 			if (this.isParameterizedProperty())
 			{
@@ -274,13 +282,16 @@ public class AntlrProjectionReferenceProperty
 			return;
 		}
 
-		if (this.referenceProperty.isAmbiguous())
+		if (this.referencePropertyReference.getReferencedDeclaration().isAmbiguous())
 		{
 			return;
 		}
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
-		this.reportPrivateProperty(compilerAnnotationHolder, this.referenceProperty);
+		this.reportPrivateProperty(
+			compilerAnnotationHolder,
+			this.referencePropertyReference.getReferencedDeclaration()
+		);
 		this.reportForwardReference(compilerAnnotationHolder);
 
 		for (AntlrProjectionChild child : this.children)
@@ -296,13 +307,13 @@ public class AntlrProjectionReferenceProperty
 		this.reportRedundantClassifierQualifier(
 			compilerAnnotationHolder,
 			this.getElementContext().classifierReference(),
-			parentResolvedProperty == this.referenceProperty
+			parentResolvedProperty == this.referencePropertyReference.getReferencedDeclaration()
 		);
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference(this.referenceProperty))
+		if (!this.isForwardReference(this.referencePropertyReference.getReferencedDeclaration()))
 		{
 			return;
 		}
@@ -310,16 +321,16 @@ public class AntlrProjectionReferenceProperty
 		String message = String.format(
 			"Projection '%s' has a forward reference to property '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this.getEnclosingProjection(),
-			this.referenceProperty,
+			this.referencePropertyReference.getReferencedDeclaration(),
 			this.getElementContext().getStart().getLine(),
 			this.getCompilationUnit().get(),
-			this.referenceProperty.getElementContext().getStart().getLine()
+			this.referencePropertyReference.getReferencedDeclaration().getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add(
 			"ERR_FWD_REF",
 			message,
 			Lists.immutable.with(this),
-			this.getPropertyPathElements(this.referenceProperty)
+			this.getPropertyPathElements(this.referencePropertyReference.getReferencedDeclaration())
 		);
 	}
 
