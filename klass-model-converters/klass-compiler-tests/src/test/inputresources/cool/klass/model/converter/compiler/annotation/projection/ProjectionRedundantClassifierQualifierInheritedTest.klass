@@ -123,7 +123,7 @@ projection TargetProjection on Target
     id: "Target ID",
 }
 
-projection InterfaceQualifiedProjection on ClassWithoutSuperClass
+projection ValidInterfaceQualifiedProjection on ClassWithoutSuperClass
 {
     id: "ID",
     InterfaceWithSignature.signatureTarget: TargetProjection,

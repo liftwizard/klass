@@ -169,7 +169,7 @@ public class ProjectionPhase
 		AntlrClassifier classifier =
 			classifierReferenceContext == null ?
 				projectionParent.getClassifier() :
-				this.compilerState.getDomainModel().getClassByName(classifierReferenceContext.getText());
+				this.compilerState.getDomainModel().getClassifierByName(classifierReferenceContext.getText());
 		AntlrReferenceProperty<?> referenceProperty = classifier.getReferencePropertyByName(name);
 
 		AntlrProjection projection = this.compilerState.getDomainModel().getProjectionByName(projectionName);
