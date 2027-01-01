@@ -58,11 +58,6 @@ public class VersionAssociationInferencePhase
 		AntlrClass klass = this.compilerState.getCompilerWalk().getKlass();
 		ImmutableList<AntlrDataTypeProperty<?>> allKeyProperties = klass.getAllKeyProperties();
 
-		if (allKeyProperties.isEmpty())
-		{
-			return;
-		}
-
 		AntlrModifier classifierModifierState = this.compilerState.getCompilerWalk().getClassifierModifier();
 		String klassSourceCode = this.getSourceCode(allKeyProperties);
 
@@ -113,10 +108,7 @@ public class VersionAssociationInferencePhase
 			"    version: " +
 			className +
 			"Version[1..1] owned version;\n" +
-			"\n" +
-			"    relationship " +
-			relationshipKeyClauses +
-			"\n" +
+			(keyProperties.isEmpty() ? "" : "\n    relationship " + relationshipKeyClauses + "\n") +
 			"}\n"
 		);
 	}

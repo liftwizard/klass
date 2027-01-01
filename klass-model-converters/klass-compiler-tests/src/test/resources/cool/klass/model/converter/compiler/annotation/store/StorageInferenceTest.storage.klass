@@ -1,0 +1,254 @@
+table ATTACHMENT
+{
+    FILE_NAME: String;
+    ID: Long key;
+}
+
+table COMMENT_VOTE
+{
+    COMMENT_ID: Long key;
+    DIRECTION: Direction;
+    VOTER_USER_ID: String key maxLength(20);
+}
+
+table COMMENT_VOTE_VERSION systemTemporal
+{
+    COMMENT_ID: Long key;
+    NUMBER: Integer;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+    VOTER_USER_ID: String key maxLength(20);
+}
+
+table DECLARED_TEMPORAL systemTemporal
+{
+    ID: Long key;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table DISCUSSION
+{
+    DISCUSSED_POST_KEY: String key maxLength(10);
+}
+
+table IMAGE_ATTACHMENT
+{
+    ID: Long key;
+    POST_COMMENT_ID: Long;
+    WIDTH: Integer;
+}
+
+table LABEL systemTemporal
+{
+    NAME: String key maxLength(30);
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table MEMBER
+{
+    NAME: String? maxLength(50);
+    USER_ID: String key maxLength(20);
+}
+
+table MODERATED_DISCUSSION
+{
+    DISCUSSED_POST_KEY: String key maxLength(10);
+    MODERATOR_USER_ID: String maxLength(20);
+}
+
+table NEWS systemTemporal
+{
+    HEADLINE: String key;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table POST systemTemporal
+{
+    AUTHOR_USER_ID: String maxLength(20);
+    KEY: String key maxLength(10);
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+    TITLE: String maxLength(100);
+}
+
+table POST_COMMENT
+{
+    BODY: String;
+    HIDDEN: Boolean;
+    ID: Long key;
+    PARENT_ID: Long?;
+    POST_KEY: String? maxLength(10);
+}
+
+table POST_HAS_LABELS systemTemporal
+{
+    LABEL_NAME: String key maxLength(30);
+    POST_KEY: String key maxLength(10);
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table POST_HAS_NEWS systemTemporal
+{
+    LATEST_NEWS_HEADLINE: String key;
+    NEWS_POST_KEY: String key maxLength(10);
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+table POST_VERSION systemTemporal
+{
+    KEY: String key maxLength(10);
+    NUMBER: Integer;
+    SYSTEM_FROM: TemporalInstant;
+    SYSTEM_TO: TemporalInstant; // ends a time range
+}
+
+map class Attachment to ATTACHMENT
+{
+    fileName: FILE_NAME;
+    id: ID;
+}
+
+map class CommentVote to COMMENT_VOTE
+{
+    direction: DIRECTION;
+}
+
+map class CommentVoteVersion to COMMENT_VOTE_VERSION
+{
+    number: NUMBER;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class DeclaredTemporal to DECLARED_TEMPORAL
+{
+    id: ID;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class Discussion to DISCUSSION
+{
+}
+
+map class ImageAttachment to IMAGE_ATTACHMENT
+{
+    join IMAGE_ATTACHMENT.ID == ATTACHMENT.ID;
+    id: ID;
+    width: WIDTH;
+}
+
+map class Label to LABEL
+{
+    name: NAME;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class Member to MEMBER
+{
+    name: NAME;
+    userId: USER_ID;
+}
+
+map class ModeratedDiscussion to MODERATED_DISCUSSION
+{
+    join MODERATED_DISCUSSION.DISCUSSED_POST_KEY == DISCUSSION.DISCUSSED_POST_KEY;
+}
+
+map class News to NEWS
+{
+    headline: HEADLINE;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map class Post to POST
+{
+    key: KEY;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+    title: TITLE;
+}
+
+map class PostComment to POST_COMMENT
+{
+    body: BODY;
+    hidden: HIDDEN;
+    id: ID;
+}
+
+map class PostVersion to POST_VERSION
+{
+    key: KEY;
+    number: NUMBER;
+    systemFrom: SYSTEM_FROM;
+    systemTo: SYSTEM_TO;
+}
+
+map association CommentHasReplies
+{
+    join POST_COMMENT.ID == POST_COMMENT.PARENT_ID;
+}
+
+map association CommentVoteHasVersion
+{
+    join COMMENT_VOTE.COMMENT_ID == COMMENT_VOTE_VERSION.COMMENT_ID && COMMENT_VOTE.VOTER_USER_ID == COMMENT_VOTE_VERSION.VOTER_USER_ID;
+}
+
+map association MemberHasCommentVotes
+{
+    join MEMBER.USER_ID == COMMENT_VOTE.VOTER_USER_ID;
+}
+
+map association MemberHasModeratedDiscussions
+{
+    join MEMBER.USER_ID == MODERATED_DISCUSSION.MODERATOR_USER_ID;
+}
+
+map association MemberHasPosts
+{
+    join MEMBER.USER_ID == POST.AUTHOR_USER_ID;
+}
+
+map association PostCommentHasImage
+{
+    join POST_COMMENT.ID == IMAGE_ATTACHMENT.POST_COMMENT_ID;
+}
+
+map association PostCommentHasVotes
+{
+    join POST_COMMENT.ID == COMMENT_VOTE.COMMENT_ID;
+}
+
+map association PostHasDiscussion
+{
+    join POST.KEY == DISCUSSION.DISCUSSED_POST_KEY;
+}
+
+map association PostHasLabels
+{
+    join POST.KEY == POST_HAS_LABELS.POST_KEY;
+    join POST_HAS_LABELS.LABEL_NAME == LABEL.NAME;
+}
+
+map association PostHasNews
+{
+    join POST.KEY == POST_HAS_NEWS.NEWS_POST_KEY;
+    join POST_HAS_NEWS.LATEST_NEWS_HEADLINE == NEWS.HEADLINE;
+}
+
+map association PostHasVersion
+{
+    join POST.KEY == POST_VERSION.KEY;
+}
+
+map association PostHasVisibleComments
+{
+    join POST.KEY == POST_COMMENT.POST_KEY;
+}

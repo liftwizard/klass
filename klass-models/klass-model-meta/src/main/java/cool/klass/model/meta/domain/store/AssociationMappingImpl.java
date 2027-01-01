@@ -61,7 +61,7 @@ final class AssociationMappingImpl
 	@Override
 	public Optional<Table> getLinkTable()
 	{
-		return this.joins.size() == 1 ? Optional.empty() : Optional.of(this.joins.getFirst().getTarget());
+		return this.association.isManyToMany() ? Optional.of(this.joins.getFirst().getTarget()) : Optional.empty();
 	}
 
 	@Nonnull

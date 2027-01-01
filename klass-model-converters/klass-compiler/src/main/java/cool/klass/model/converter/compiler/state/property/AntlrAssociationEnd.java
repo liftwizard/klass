@@ -30,6 +30,8 @@ import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
+import cool.klass.model.converter.compiler.state.store.StoredColumn;
+import cool.klass.model.converter.compiler.state.store.StoredJoin;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
@@ -227,9 +229,15 @@ public class AntlrAssociationEnd
 			this.isOwned() ||
 			this.opposite.isOwned() ||
 			!this.opposite.isFinalImpliedByForeignKeys() ||
-			!this.getType().getAllKeyProperties().allSatisfy(this.opposite.foreignKeys::containsKey)
+			!this.opposite.getReferenceColumns().containsAllIterable(this.getType().getKeyColumns())
 		)
 		{
+			return;
+		}
+
+		if (this.opposite.foreignKeys.isEmpty())
+		{
+			this.reportUnownedSharedKeyReference(compilerAnnotationHolder);
 			return;
 		}
 
@@ -256,6 +264,23 @@ public class AntlrAssociationEnd
 				.newWithAll(sharedKeys.flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey))
 				.newWithAll(oppositeForeignKeys.flatCollect(this.opposite::getForeignKeyReferences))
 				.newWithAll(oppositeForeignKeys.flatCollect(this.opposite::getKeyReferences))
+		);
+	}
+
+	private void reportUnownedSharedKeyReference(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		String message = String.format(
+			"Association end '%s' must be owned, because '%s' cannot exist without its '%s'. Its whole key is the reference '%s'.",
+			this,
+			this.getType().getName(),
+			this.opposite.getType().getName(),
+			this.opposite
+		);
+		compilerAnnotationHolder.add(
+			"ERR_OWN_KEY",
+			message,
+			Lists.immutable.with(this),
+			this.opposite.getQualifiedNameElements().newWith(this.opposite.classReference)
 		);
 	}
 
@@ -348,10 +373,13 @@ public class AntlrAssociationEnd
 		ImmutableList<AntlrDataTypeProperty<?>> oppositeForeignKeys = this.opposite.foreignKeys
 			.keysView()
 			.toImmutableList();
+		ImmutableList<String> oppositeForeignKeyNames = oppositeForeignKeys.isEmpty() ?
+			this.opposite.getReferenceColumns().collect(StoredColumn::toString) :
+			oppositeForeignKeys.collect(AntlrDataTypeProperty::toString);
 		if (
 			finalModifiers.isEmpty() ||
 			this.foreignKeys.notEmpty() ||
-			oppositeForeignKeys.isEmpty() ||
+			oppositeForeignKeyNames.isEmpty() ||
 			this.getModifiers().anySatisfy((modifier) ->
 				AntlrAssociationEnd.getImpliedModifierKeywords(modifier.getKeyword()).contains("final")
 			)
@@ -363,7 +391,7 @@ public class AntlrAssociationEnd
 		String message = String.format(
 			"Association end '%s' may not be final because it has no foreign keys. The foreign keys %s of association '%s' belong to association end '%s'.",
 			this,
-			oppositeForeignKeys,
+			oppositeForeignKeyNames,
 			this.owningAssociation,
 			this.opposite
 		);
@@ -413,7 +441,7 @@ public class AntlrAssociationEnd
 			return;
 		}
 
-		if (this.foreignKeys.isEmpty())
+		if (!this.holdsReference())
 		{
 			return;
 		}
@@ -681,9 +709,30 @@ public class AntlrAssociationEnd
 		return this.foreignKeys.notEmpty();
 	}
 
+	@Nonnull
+	public ImmutableList<StoredColumn> getReferenceColumns()
+	{
+		ImmutableList<StoredJoin> joins = this.owningAssociation.getJoins();
+		if (joins.size() != 1 || joins.getOnly().isReferenceHeldBySource() != this.isTargetEnd())
+		{
+			return Lists.immutable.empty();
+		}
+		return joins.getOnly().getReferenceColumns();
+	}
+
+	public boolean holdsReference()
+	{
+		return this.hasForeignKeys() || this.getReferenceColumns().notEmpty();
+	}
+
 	public boolean isFinalImpliedByForeignKeys()
 	{
-		return this.hasForeignKeys() && this.foreignKeys.keysView().allSatisfy(AntlrDataTypeProperty::isKey);
+		if (this.hasForeignKeys())
+		{
+			return this.foreignKeys.keysView().allSatisfy(AntlrDataTypeProperty::isKey);
+		}
+		ImmutableList<StoredColumn> referenceColumns = this.getReferenceColumns();
+		return referenceColumns.notEmpty() && referenceColumns.allSatisfy(StoredColumn::isKey);
 	}
 
 	@Nonnull
@@ -772,6 +821,17 @@ public class AntlrAssociationEnd
 	protected String getKindName()
 	{
 		return "association end";
+	}
+
+	@Override
+	public boolean isOwned()
+	{
+		return super.isOwned() && !this.owningAssociation.isManyToMany();
+	}
+
+	public boolean ownsLinks()
+	{
+		return super.isOwned() && this.owningAssociation.isManyToMany();
 	}
 
 	public boolean isSourceEnd()

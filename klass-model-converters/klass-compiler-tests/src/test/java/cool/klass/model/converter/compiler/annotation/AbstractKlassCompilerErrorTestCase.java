@@ -53,7 +53,7 @@ public abstract class AbstractKlassCompilerErrorTestCase
 	private static final Logger LOGGER = LoggerFactory.getLogger(AbstractKlassCompilerErrorTestCase.class);
 
 	@RegisterExtension
-	final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
+	protected final FileMatchExtension fileMatchExtension = new FileMatchExtension(this.getClass());
 
 	@Test
 	public void smokeTest()
@@ -148,6 +148,31 @@ public abstract class AbstractKlassCompilerErrorTestCase
 				this.getClass().getPackage().getName().replace('.', '/')
 			)
 			.isEqualTo(expectedFileNames.toSortedListBy(CompilerAnnotationKey::parseAnnotationFilename));
+	}
+
+	protected String slurpSource()
+	{
+		return FileSlurper.slurp(this.getSourceNames().getOnly(), this.getClass());
+	}
+
+	protected DomainModelWithSourceCode compile(String sourceCodeText)
+	{
+		ParseResult parseResult = ParseResult.createFromText(
+			0,
+			Optional.empty(),
+			this.getTestName() + ".klass",
+			sourceCodeText
+		);
+		CompilationResult compilationResult = parseResult.compile();
+		return compilationResult
+			.domainModelWithSourceCode()
+			.orElseThrow(() -> new AssertionError(compilationResult.compilerAnnotations().makeString("\n")));
+	}
+
+	protected DomainModelWithSourceCode assertCompilationSucceeds()
+	{
+		this.assertCompilationSucceeds(true);
+		return this.compile(this.slurpSource());
 	}
 
 	protected void assertCompilationSucceeds(boolean expectDomainModel)

@@ -35,7 +35,7 @@ public class StoredColumn
 	private final AntlrType type;
 
 	private final boolean isOptional;
-	private final boolean isTemporalTo;
+	private boolean isTemporalTo;
 
 	@Nonnull
 	private final Optional<AntlrColumn> declaration;
@@ -76,7 +76,7 @@ public class StoredColumn
 			declaration.getType(),
 			declaration.getOptionalMarker().isPresent(),
 			declaration.isKey(),
-			table.isSystemTemporal() && "SYSTEM_TO".equals(declaration.getName()),
+			false,
 			Optional.of(declaration),
 			declaration.getMaxLength()
 		);
@@ -108,6 +108,11 @@ public class StoredColumn
 	public boolean isTemporalTo()
 	{
 		return this.isTemporalTo;
+	}
+
+	public void setTemporalTo(boolean isTemporalTo)
+	{
+		this.isTemporalTo = isTemporalTo;
 	}
 
 	@Nonnull
