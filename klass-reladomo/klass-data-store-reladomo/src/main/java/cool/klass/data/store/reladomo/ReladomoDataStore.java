@@ -833,7 +833,9 @@ public class ReladomoDataStore
 			eachKlass = associationEnd.getType();
 		}
 		DataTypeProperty property = thisMemberReferencePath.getProperty();
-		RelatedFinder<?> owningFinder = ReladomoDataStore.getSuperClassFinderWith(finder, eachKlass, property);
+		RelatedFinder<?> owningFinder = property.isKey() ?
+			finder :
+			ReladomoDataStore.getSuperClassFinderWith(finder, eachKlass, property);
 		Attribute<?, ?> attribute = owningFinder.getAttributeByName(property.getName());
 		return switch (orderByMemberReferencePath.getOrderByDirectionDeclaration().getOrderByDirection())
 		{
