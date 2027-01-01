@@ -93,8 +93,7 @@ public class DomainModelReferencesTopLevelElementVisitor
 	{
 		// Don't need to visit association ends. We get those on the Classifier.
 
-		Criteria criteria = association.getCriteria();
-		this.visitCriteria(criteria);
+		association.getCriteria().ifPresent(this::visitCriteria);
 	}
 
 	@Override
