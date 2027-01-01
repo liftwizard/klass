@@ -17,7 +17,7 @@
 package cool.klass.generator.liquibase.schema;
 
 import cool.klass.model.meta.domain.api.DomainModel;
-import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.store.Table;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public final class SchemaGenerator
@@ -29,14 +29,13 @@ public final class SchemaGenerator
 
 	public static String getSourceCode(DomainModel domainModel, String fullyQualifiedPackage)
 	{
-		ImmutableList<Klass> classes = domainModel
-			.getClasses()
+		ImmutableList<Table> tables = domainModel
+			.getTables()
+			.reject(Table::isExternal)
 			.select((each) -> each.getPackageName().equals(fullyQualifiedPackage));
-		ImmutableList<String> tableSourceCodes = classes.collectWithIndex(SchemaGenerator::getTableSourceCode);
-		ImmutableList<String> foreignKeySourceCodes = classes.collectWithIndex(
-			SchemaGenerator::getForeignKeySourceCode
-		);
-		ImmutableList<String> indexSourceCodes = classes.collectWithIndex(SchemaGenerator::getIndexSourceCode);
+		ImmutableList<String> tableSourceCodes = tables.collectWithIndex(SchemaGenerator::getTableSourceCode);
+		ImmutableList<String> foreignKeySourceCodes = tables.collectWithIndex(SchemaGenerator::getForeignKeySourceCode);
+		ImmutableList<String> indexSourceCodes = tables.collectWithIndex(SchemaGenerator::getIndexSourceCode);
 
 		// language=XML
 		return (
@@ -54,18 +53,18 @@ public final class SchemaGenerator
 		);
 	}
 
-	public static String getTableSourceCode(Klass klass, int index)
+	public static String getTableSourceCode(Table table, int index)
 	{
-		return TableGenerator.getTable(klass, index + 1);
+		return TableGenerator.getTable(table, index + 1);
 	}
 
-	public static String getIndexSourceCode(Klass klass, int index)
+	public static String getIndexSourceCode(Table table, int index)
 	{
-		return IndexGenerator.getIndex(klass, index + 1);
+		return IndexGenerator.getIndex(table, index + 1);
 	}
 
-	public static String getForeignKeySourceCode(Klass klass, int index)
+	public static String getForeignKeySourceCode(Table table, int index)
 	{
-		return ForeignKeyGenerator.getForeignKeys(klass, index + 1).orElse("");
+		return ForeignKeyGenerator.getForeignKeys(table, index + 1);
 	}
 }

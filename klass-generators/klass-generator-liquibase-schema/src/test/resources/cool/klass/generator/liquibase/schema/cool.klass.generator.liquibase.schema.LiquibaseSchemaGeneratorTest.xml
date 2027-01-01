@@ -37,6 +37,42 @@
         </createTable>
     </changeSet>
 
+    <changeSet author="Klass" id="initial-table-4-MAPPED_SOURCE">
+        <createTable tableName="MAPPED_SOURCE">
+            <column name="ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="MAPPED_SOURCE_PK" />
+            </column>
+
+            <column name="MAIN_TARGET_TARGET_CODE" type="varchar(64)" />
+
+            <column name="EXTERNAL_TARGET_ID" type="bigint">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-5-RENAMED_TARGET">
+        <createTable tableName="RENAMED_TARGET">
+            <column name="TARGET_CODE" type="varchar(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="RENAMED_TARGET_PK" />
+            </column>
+
+            <column name="NAME" type="varchar(255)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-table-6-MAPPED_SOURCE_HAS_TARGETS">
+        <createTable tableName="MAPPED_SOURCE_HAS_TARGETS">
+            <column name="SOURCE_ID" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="MAPPED_SOURCE_HAS_TARGETS_PK" />
+            </column>
+
+            <column name="TARGET_TARGET_CODE" type="varchar(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="MAPPED_SOURCE_HAS_TARGETS_PK" />
+            </column>
+        </createTable>
+    </changeSet>
+
     <changeSet author="Klass" id="initial-foreign-key-3-SHARED_FOREIGN_KEY_CHILD_FK_SHARED_FOREIGN_KEY_PARENT">
         <addForeignKeyConstraint
                 constraintName="SHARED_FOREIGN_KEY_CHILD_FK_SHARED_FOREIGN_KEY_PARENT"
@@ -47,11 +83,75 @@
         />
     </changeSet>
 
+    <changeSet author="Klass" id="initial-foreign-key-4-MAPPED_SOURCE_FK_MAIN_TARGET">
+        <addForeignKeyConstraint
+                constraintName="MAPPED_SOURCE_FK_MAIN_TARGET"
+                baseTableName="MAPPED_SOURCE"
+                baseColumnNames="MAIN_TARGET_TARGET_CODE"
+                referencedTableName="RENAMED_TARGET"
+                referencedColumnNames="TARGET_CODE"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-4-MAPPED_SOURCE_FK_EXTERNAL_TARGET">
+        <addForeignKeyConstraint
+                constraintName="MAPPED_SOURCE_FK_EXTERNAL_TARGET"
+                baseTableName="MAPPED_SOURCE"
+                baseColumnNames="EXTERNAL_TARGET_ID"
+                referencedTableName="EXTERNAL_TARGET"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-6-MAPPED_SOURCE_HAS_TARGETS_FK_SOURCES">
+        <addForeignKeyConstraint
+                constraintName="MAPPED_SOURCE_HAS_TARGETS_FK_SOURCES"
+                baseTableName="MAPPED_SOURCE_HAS_TARGETS"
+                baseColumnNames="SOURCE_ID"
+                referencedTableName="MAPPED_SOURCE"
+                referencedColumnNames="ID"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-6-MAPPED_SOURCE_HAS_TARGETS_FK_TARGETS">
+        <addForeignKeyConstraint
+                constraintName="MAPPED_SOURCE_HAS_TARGETS_FK_TARGETS"
+                baseTableName="MAPPED_SOURCE_HAS_TARGETS"
+                baseColumnNames="TARGET_TARGET_CODE"
+                referencedTableName="RENAMED_TARGET"
+                referencedColumnNames="TARGET_CODE"
+        />
+    </changeSet>
+
     <changeSet author="Klass" id="initial-indices-3-SHARED_FOREIGN_KEY_CHILD_IDX_SHARED_FOREIGN_KEY_PARENT">
         <createIndex
                 indexName="SHARED_FOREIGN_KEY_CHILD_IDX_SHARED_FOREIGN_KEY_PARENT"
                 tableName="SHARED_FOREIGN_KEY_CHILD">
             <column name="PARENT_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-4-MAPPED_SOURCE_IDX_MAIN_TARGET">
+        <createIndex
+                indexName="MAPPED_SOURCE_IDX_MAIN_TARGET"
+                tableName="MAPPED_SOURCE">
+            <column name="MAIN_TARGET_TARGET_CODE" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-4-MAPPED_SOURCE_IDX_EXTERNAL_TARGET">
+        <createIndex
+                indexName="MAPPED_SOURCE_IDX_EXTERNAL_TARGET"
+                tableName="MAPPED_SOURCE">
+            <column name="EXTERNAL_TARGET_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-6-MAPPED_SOURCE_HAS_TARGETS_IDX_TARGETS">
+        <createIndex
+                indexName="MAPPED_SOURCE_HAS_TARGETS_IDX_TARGETS"
+                tableName="MAPPED_SOURCE_HAS_TARGETS">
+            <column name="TARGET_TARGET_CODE" />
         </createIndex>
     </changeSet>
 
