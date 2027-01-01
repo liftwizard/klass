@@ -56,9 +56,8 @@ class DeleteMeExampleType
 class DeleteMeExampleOwnedType
     systemTemporal
 {
-    id                   : Long id;
-    deleteMeExampleTypeId: Long private;
-    name                 : String maxLength(128);
+    id  : Long id;
+    name: String maxLength(128);
 }
 
 association DeleteMeExampleToOwned
