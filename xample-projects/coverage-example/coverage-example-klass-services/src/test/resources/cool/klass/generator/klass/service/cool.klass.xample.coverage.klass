@@ -2019,3 +2019,39 @@ service ManyToManySelfResource on ManyToManySelf
             projection  : ManyToManySelfProjection;
         }
 }
+
+service StoreOnlyReferenceParentResource on StoreOnlyReferenceParent
+{
+    /storeOnlyReferenceParent/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : StoreOnlyReferenceParentProjection;
+        }
+    /storeOnlyReferenceParent
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : StoreOnlyReferenceParentProjection;
+        }
+}
+
+service StoreOnlyReferenceTargetResource on StoreOnlyReferenceTarget
+{
+    /storeOnlyReferenceTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : StoreOnlyReferenceTargetProjection;
+        }
+    /storeOnlyReferenceTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : StoreOnlyReferenceTargetProjection;
+        }
+}

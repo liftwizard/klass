@@ -1515,6 +1515,53 @@ fragment ManyToManySelfFragment on ManyToManySelf
 	}
 }
 
+fragment StoreOnlyReferenceParentFragment on StoreOnlyReferenceParent
+{
+	key
+	systemFrom
+	systemTo
+	value
+	children
+	{
+		...StoreOnlyReferenceChildFragment
+	}
+	version
+	{
+		...StoreOnlyReferenceParentVersionFragment
+	}
+}
+
+fragment StoreOnlyReferenceTargetFragment on StoreOnlyReferenceTarget
+{
+	key
+	systemFrom
+	systemTo
+	value
+}
+
+fragment StoreOnlyReferenceChildFragment on StoreOnlyReferenceChild
+{
+	systemFrom
+	systemTo
+	value
+	parent
+	{
+		key
+	}
+	target
+	{
+		key
+	}
+	optionalTarget
+	{
+		key
+	}
+	version
+	{
+		...StoreOnlyReferenceChildVersionFragment
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
@@ -1621,5 +1668,34 @@ fragment SyntheticManyToManySourceVersionFragment on SyntheticManyToManySourceVe
 	syntheticManyToManySource
 	{
 		id
+	}
+}
+
+fragment StoreOnlyReferenceParentVersionFragment on StoreOnlyReferenceParentVersion
+{
+	systemFrom
+	systemTo
+	number
+	storeOnlyReferenceParent
+	{
+		key
+	}
+}
+
+fragment StoreOnlyReferenceChildVersionFragment on StoreOnlyReferenceChildVersion
+{
+	systemFrom
+	systemTo
+	number
+	storeOnlyReferenceChild
+	{
+		parent
+		{
+			key
+		}
+		target
+		{
+			key
+		}
 	}
 }

@@ -1,0 +1,7 @@
+{
+	value: "parent value 3 patched",
+	version:
+	{
+		number: 3,
+	},
+}

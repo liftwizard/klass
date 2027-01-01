@@ -1,0 +1,24 @@
+{
+	key: "parent key 3",
+	value: "parent value 3",
+	children: [
+		{
+			value: "child value 1",
+			target:
+			{
+				key: "StoreOnlyReferenceTarget key 1 ☝",
+			},
+			optionalTarget:
+			{
+				key: "StoreOnlyReferenceTarget key 2 ✌",
+			},
+		},
+		{
+			value: "child value 2",
+			target:
+			{
+				key: "StoreOnlyReferenceTarget key 2 ✌",
+			},
+		},
+	],
+}

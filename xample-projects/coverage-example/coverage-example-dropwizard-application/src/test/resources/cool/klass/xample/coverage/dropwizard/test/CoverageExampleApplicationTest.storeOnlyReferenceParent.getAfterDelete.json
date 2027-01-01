@@ -1,0 +1,51 @@
+[
+	{
+		"key": "StoreOnlyReferenceParent key 1 ☝",
+		"value": "StoreOnlyReferenceParent value 1 ☝",
+		"version":
+		{
+			"number": 1
+		},
+		"children": [
+			{
+				"value": "StoreOnlyReferenceChild value 1 ☝",
+				"version":
+				{
+					"number": 1
+				},
+				"target":
+				{
+					"key": "StoreOnlyReferenceTarget key 1 ☝",
+					"value": "StoreOnlyReferenceTarget value 1 ☝"
+				},
+				"optionalTarget":
+				{
+					"key": "StoreOnlyReferenceTarget key 1 ☝"
+				}
+			}
+		]
+	},
+	{
+		"key": "StoreOnlyReferenceParent key 2 ✌",
+		"value": "StoreOnlyReferenceParent value 2 ✌",
+		"version":
+		{
+			"number": 1
+		},
+		"children": [
+			{
+				"value": "StoreOnlyReferenceChild value 2 ✌",
+				"version":
+				{
+					"number": 1
+				},
+				"target":
+				{
+					"key": "StoreOnlyReferenceTarget key 2 ✌",
+					"value": "StoreOnlyReferenceTarget value 2 ✌"
+				},
+				"optionalTarget": null
+			}
+		]
+	}
+]

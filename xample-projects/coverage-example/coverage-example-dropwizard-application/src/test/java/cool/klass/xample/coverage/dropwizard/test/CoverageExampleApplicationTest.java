@@ -258,6 +258,7 @@ class CoverageExampleApplicationTest
 		this.syntheticManyToManyWrites();
 		this.manyToManySelfWrites();
 		this.manyToManyDeletes();
+		this.storeOnlyReferenceWrites();
 	}
 
 	private void naturalManyToManyWrites()
@@ -343,6 +344,30 @@ class CoverageExampleApplicationTest
 
 		this.delete("syntheticManyToManySource.delete", "syntheticManyToManySource/2", 3);
 		this.assertUrlReturns("syntheticManyToManyTarget.getAfterDelete", "syntheticManyToManyTarget", 3);
+	}
+
+	private void storeOnlyReferenceWrites()
+	{
+		var path = "storeOnlyReferenceParent/parent key 3";
+
+		this.assertUrlReturns("storeOnlyReferenceParent.get", "storeOnlyReferenceParent", 6);
+
+		this.write("storeOnlyReferenceParent.post", "storeOnlyReferenceParent", HttpMethod.POST, Status.CREATED, 10);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPost", path, 6);
+
+		this.write("storeOnlyReferenceParent.put", path, HttpMethod.PUT, Status.NO_CONTENT, 6);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPut", path, 6);
+
+		this.write("storeOnlyReferenceParent.putNewChild", path, HttpMethod.PUT, Status.NO_CONTENT, 7);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPutNewChild", path, 6);
+
+		this.write("storeOnlyReferenceParent.putWithoutTarget", path, HttpMethod.PUT, Status.BAD_REQUEST, 4);
+
+		this.write("storeOnlyReferenceParent.patch", path, HttpMethod.PATCH, Status.NO_CONTENT, 4);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterPatch", path, 6);
+
+		this.delete("storeOnlyReferenceParent.delete", path, 4);
+		this.assertUrlReturns("storeOnlyReferenceParent.getAfterDelete", "storeOnlyReferenceParent", 6);
 	}
 
 	private void write(String testName, String path, String method, Status expectedStatus, int expectedDatabaseCount)

@@ -1247,6 +1247,41 @@ projection ManyToManySelfProjection on ManyToManySelf
     },
 }
 
+projection StoreOnlyReferenceParentProjection on StoreOnlyReferenceParent
+{
+    key: "StoreOnlyReferenceParent key",
+    systemFrom: "StoreOnlyReferenceParent systemFrom",
+    systemTo: "StoreOnlyReferenceParent systemTo",
+    value: "StoreOnlyReferenceParent value",
+    children: StoreOnlyReferenceChildProjection,
+    version: StoreOnlyReferenceParentVersionProjection,
+}
+
+projection StoreOnlyReferenceTargetProjection on StoreOnlyReferenceTarget
+{
+    key: "StoreOnlyReferenceTarget key",
+    systemFrom: "StoreOnlyReferenceTarget systemFrom",
+    systemTo: "StoreOnlyReferenceTarget systemTo",
+    value: "StoreOnlyReferenceTarget value",
+}
+
+projection StoreOnlyReferenceChildProjection on StoreOnlyReferenceChild
+{
+    systemFrom: "StoreOnlyReferenceChild systemFrom",
+    systemTo: "StoreOnlyReferenceChild systemTo",
+    value: "StoreOnlyReferenceChild value",
+    parent: {
+        key: "StoreOnlyReferenceParent key",
+    },
+    target: {
+        key: "StoreOnlyReferenceTarget key",
+    },
+    optionalTarget: {
+        key: "StoreOnlyReferenceTarget key",
+    },
+    version: StoreOnlyReferenceChildVersionProjection,
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
@@ -1339,5 +1374,30 @@ projection SyntheticManyToManySourceVersionProjection on SyntheticManyToManySour
     number: "SyntheticManyToManySourceVersion number",
     syntheticManyToManySource: {
         id: "SyntheticManyToManySource id",
+    },
+}
+
+projection StoreOnlyReferenceParentVersionProjection on StoreOnlyReferenceParentVersion
+{
+    systemFrom: "StoreOnlyReferenceParentVersion systemFrom",
+    systemTo: "StoreOnlyReferenceParentVersion systemTo",
+    number: "StoreOnlyReferenceParentVersion number",
+    storeOnlyReferenceParent: {
+        key: "StoreOnlyReferenceParent key",
+    },
+}
+
+projection StoreOnlyReferenceChildVersionProjection on StoreOnlyReferenceChildVersion
+{
+    systemFrom: "StoreOnlyReferenceChildVersion systemFrom",
+    systemTo: "StoreOnlyReferenceChildVersion systemTo",
+    number: "StoreOnlyReferenceChildVersion number",
+    storeOnlyReferenceChild: {
+        parent: {
+            key: "StoreOnlyReferenceParent key",
+        },
+        target: {
+            key: "StoreOnlyReferenceTarget key",
+        },
     },
 }
