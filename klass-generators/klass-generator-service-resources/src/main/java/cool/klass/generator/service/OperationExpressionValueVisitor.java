@@ -27,9 +27,10 @@ import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.Type;
 import cool.klass.model.meta.domain.api.parameter.Parameter;
-import cool.klass.model.meta.domain.api.property.AssociationEnd;
 import cool.klass.model.meta.domain.api.value.ExpressionValueVisitor;
+import cool.klass.model.meta.domain.api.value.MemberReferencePath;
 import cool.klass.model.meta.domain.api.value.ParameterReference;
+import cool.klass.model.meta.domain.api.value.StoredValuePath;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.TypeMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.literal.BooleanLiteralValue;
@@ -42,7 +43,6 @@ import cool.klass.model.meta.domain.api.value.literal.NullLiteral;
 import cool.klass.model.meta.domain.api.value.literal.StringLiteralValue;
 import cool.klass.model.meta.domain.api.value.literal.UserLiteral;
 import cool.klass.model.meta.domain.api.visitor.PrimitiveToJavaTypeVisitor;
-import org.eclipse.collections.api.list.ImmutableList;
 
 public class OperationExpressionValueVisitor
 	implements ExpressionValueVisitor
@@ -59,45 +59,26 @@ public class OperationExpressionValueVisitor
 	@Override
 	public void visitTypeMember(@Nonnull TypeMemberReferencePath typeMemberExpressionValue)
 	{
-		ImmutableList<AssociationEnd> associationEnds = typeMemberExpressionValue.getAssociationEnds();
-
-		String associationEndsString = associationEnds.isEmpty() ?
-			"" :
-			"." +
-			associationEnds
-				.collect(NamedElement::getName)
-				.collect((string) -> string + "()")
-				.makeString(".");
-
-		String attribute = String.format(
-			"%sFinder%s.%s()",
-			typeMemberExpressionValue.getKlass().getName(),
-			associationEndsString,
-			typeMemberExpressionValue.getProperty().getName()
-		);
-		this.stringBuilder.append(attribute);
+		this.appendAttribute(typeMemberExpressionValue.getKlass().getName() + "Finder", typeMemberExpressionValue);
 	}
 
 	@Override
 	public void visitThisMember(@Nonnull ThisMemberReferencePath thisMemberExpressionValue)
 	{
-		ImmutableList<AssociationEnd> associationEnds = thisMemberExpressionValue.getAssociationEnds();
+		this.appendAttribute(this.finderName, thisMemberExpressionValue);
+	}
 
-		String associationEndsString = associationEnds.isEmpty() ?
-			"" :
-			"." +
-			associationEnds
+	private void appendAttribute(@Nonnull String finderName, @Nonnull MemberReferencePath memberReferencePath)
+	{
+		StoredValuePath storedValuePath = memberReferencePath.getStoredValuePath();
+		this.stringBuilder.append(finderName).append(
+			storedValuePath
+				.associationEnds()
 				.collect(NamedElement::getName)
-				.collect((string) -> string + "()")
-				.makeString(".");
-
-		String attribute = String.format(
-			"%s%s.%s()",
-			this.finderName,
-			associationEndsString,
-			thisMemberExpressionValue.getProperty().getName()
+				.newWith(storedValuePath.attributeName())
+				.collect((name) -> "." + name + "()")
+				.makeString("")
 		);
-		this.stringBuilder.append(attribute);
 	}
 
 	@Override
