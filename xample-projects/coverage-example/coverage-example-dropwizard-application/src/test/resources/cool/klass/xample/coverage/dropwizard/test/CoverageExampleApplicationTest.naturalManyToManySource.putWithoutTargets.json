@@ -1,0 +1,3 @@
+[
+	"Error at NaturalManyToManySource.targets. Expected value for many-to-many property 'NaturalManyToManySource.targets: NaturalManyToManyTarget[0..*]' but value was missing."
+]

@@ -1191,6 +1191,62 @@ projection NotNullFilteredTargetProjection on NotNullFilteredTarget
     optionalRank: "NotNullFilteredTarget optionalRank",
 }
 
+projection NaturalManyToManySourceProjection on NaturalManyToManySource
+{
+    key: "NaturalManyToManySource key",
+    value: "NaturalManyToManySource value",
+    targets: {
+        name: "NaturalManyToManyTarget name",
+        parent: {
+            key: "NaturalManyToManyTargetParent key",
+        },
+    },
+}
+
+projection NaturalManyToManyTargetParentProjection on NaturalManyToManyTargetParent
+{
+    key: "NaturalManyToManyTargetParent key",
+    targets: NaturalManyToManyTargetProjection,
+}
+
+projection NaturalManyToManyTargetProjection on NaturalManyToManyTarget
+{
+    name: "NaturalManyToManyTarget name",
+    value: "NaturalManyToManyTarget value",
+    parent: {
+        key: "NaturalManyToManyTargetParent key",
+    },
+}
+
+projection SyntheticManyToManySourceProjection on SyntheticManyToManySource
+{
+    id: "SyntheticManyToManySource id",
+    systemFrom: "SyntheticManyToManySource systemFrom",
+    systemTo: "SyntheticManyToManySource systemTo",
+    value: "SyntheticManyToManySource value",
+    targets: {
+        id: "SyntheticManyToManyTarget id",
+    },
+    version: SyntheticManyToManySourceVersionProjection,
+}
+
+projection SyntheticManyToManyTargetProjection on SyntheticManyToManyTarget
+{
+    id: "SyntheticManyToManyTarget id",
+    systemFrom: "SyntheticManyToManyTarget systemFrom",
+    systemTo: "SyntheticManyToManyTarget systemTo",
+    value: "SyntheticManyToManyTarget value",
+}
+
+projection ManyToManySelfProjection on ManyToManySelf
+{
+    key: "ManyToManySelf key",
+    value: "ManyToManySelf value",
+    reports: {
+        key: "ManyToManySelf key",
+    },
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",
@@ -1273,5 +1329,15 @@ projection VersionedOwnedSourceVersionProjection on VersionedOwnedSourceVersion
     },
     lastUpdatedBy: {
         userId: "User userId",
+    },
+}
+
+projection SyntheticManyToManySourceVersionProjection on SyntheticManyToManySourceVersion
+{
+    systemFrom: "SyntheticManyToManySourceVersion systemFrom",
+    systemTo: "SyntheticManyToManySourceVersion systemTo",
+    number: "SyntheticManyToManySourceVersion number",
+    syntheticManyToManySource: {
+        id: "SyntheticManyToManySource id",
     },
 }

@@ -1,0 +1,12 @@
+{
+	value: "source value 3",
+	targets: [
+		{
+			name: "NaturalManyToManyTarget name 2 ✌",
+			parent:
+			{
+				key: "NaturalManyToManyTargetParent key 2 ✌",
+			},
+		},
+	],
+}
