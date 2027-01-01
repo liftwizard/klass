@@ -1929,3 +1929,39 @@ service NotNullFilteredTargetResource on NotNullFilteredTarget
             projection  : NotNullFilteredTargetProjection;
         }
 }
+
+service OrderByInheritedKeySourceResource on OrderByInheritedKeySource
+{
+    /orderByInheritedKeySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OrderByInheritedKeySourceProjection;
+        }
+    /orderByInheritedKeySource
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : OrderByInheritedKeySourceProjection;
+        }
+}
+
+service AbstractOrderByInheritedKeyTargetResource on AbstractOrderByInheritedKeyTarget
+{
+    /abstractOrderByInheritedKeyTarget/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : AbstractOrderByInheritedKeyTargetProjection;
+        }
+    /abstractOrderByInheritedKeyTarget
+        GET
+        {
+            multiplicity: many;
+            criteria    : all;
+            projection  : AbstractOrderByInheritedKeyTargetProjection;
+        }
+}

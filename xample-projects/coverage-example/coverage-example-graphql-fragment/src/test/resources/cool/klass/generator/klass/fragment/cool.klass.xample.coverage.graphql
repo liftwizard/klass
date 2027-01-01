@@ -1448,6 +1448,33 @@ fragment NotNullFilteredTargetFragment on NotNullFilteredTarget
 	optionalRank
 }
 
+fragment OrderByInheritedKeySourceFragment on OrderByInheritedKeySource
+{
+	key
+	value
+	targets
+	{
+		...OrderByInheritedKeyTargetFragment
+	}
+}
+
+fragment AbstractOrderByInheritedKeyTargetFragment on AbstractOrderByInheritedKeyTarget
+{
+	__typename
+	_klassTypeName
+	key
+	... on OrderByInheritedKeyTarget
+	{
+		value
+	}
+}
+
+fragment OrderByInheritedKeyTargetFragment on OrderByInheritedKeyTarget
+{
+	key
+	value
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom

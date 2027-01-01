@@ -37,6 +37,11 @@ key                                   , value
 "AbstractMultiLevelSuperclass key 1 ☝", "AbstractMultiLevelSuperclass value 1 ☝"
 "AbstractMultiLevelSuperclass key 2 ✌", "AbstractMultiLevelSuperclass value 2 ✌"
 
+class cool.klass.xample.coverage.AbstractOrderByInheritedKeyTarget
+key
+"AbstractOrderByInheritedKeyTarget key 1 ☝"
+"AbstractOrderByInheritedKeyTarget key 2 ✌"
+
 class cool.klass.xample.coverage.AbstractPolymorphicChild
 key                               , ownerKey                  , value
 "AbstractPolymorphicChild key 1 ☝", "PolymorphicOwner key 1 ☝", "AbstractPolymorphicChild value 1 ☝"
@@ -270,6 +275,16 @@ class cool.klass.xample.coverage.OrFilteredTarget
 systemFrom             , systemTo, key                       , sourceKey               , status
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 1 ☝", "FilteredSource key 1 ☝", "OrFilteredTarget status 1 ☝"
 "1999-12-31 23:59:00.0", null    , "OrFilteredTarget key 2 ✌", "FilteredSource key 2 ✌", null
+
+class cool.klass.xample.coverage.OrderByInheritedKeySource
+key                                , value
+"OrderByInheritedKeySource key 1 ☝", "OrderByInheritedKeySource value 1 ☝"
+"OrderByInheritedKeySource key 2 ✌", "OrderByInheritedKeySource value 2 ✌"
+
+class cool.klass.xample.coverage.OrderByInheritedKeyTarget
+key                                        , sourceKey                          , value
+"AbstractOrderByInheritedKeyTarget key 1 ☝", "OrderByInheritedKeySource key 1 ☝", "OrderByInheritedKeyTarget value 1 ☝"
+"AbstractOrderByInheritedKeyTarget key 2 ✌", "OrderByInheritedKeySource key 2 ✌", "OrderByInheritedKeyTarget value 2 ✌"
 
 class cool.klass.xample.coverage.OrderByPathCategory
 key                          , rank

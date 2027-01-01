@@ -1,0 +1,27 @@
+{
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "cool.klass.xample.coverage.OrderByInheritedKeySourceProjection",
+		"transactionTimestamp": "2002-05-06T23:59:59Z"
+	},
+	"_data":
+	{
+		"key": "source key 1",
+		"value": "source value 1",
+		"targets": [
+			{
+				"key": "target key 3",
+				"value": "target value 3"
+			},
+			{
+				"key": "target key 2",
+				"value": "target value 2"
+			},
+			{
+				"key": "target key 1",
+				"value": "target value 1"
+			}
+		]
+	}
+}

@@ -251,6 +251,7 @@ class CoverageExampleApplicationTest
 			1
 		);
 		this.polymorphicOwnerPutMissingTypeInvalidValue();
+		this.ownedPost("orderByInheritedKeySource", "orderByInheritedKeySource/source key 1", 2, 5);
 	}
 
 	/**

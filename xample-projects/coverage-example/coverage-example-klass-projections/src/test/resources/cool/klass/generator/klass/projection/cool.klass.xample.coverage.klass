@@ -1191,6 +1191,25 @@ projection NotNullFilteredTargetProjection on NotNullFilteredTarget
     optionalRank: "NotNullFilteredTarget optionalRank",
 }
 
+projection OrderByInheritedKeySourceProjection on OrderByInheritedKeySource
+{
+    key: "OrderByInheritedKeySource key",
+    value: "OrderByInheritedKeySource value",
+    targets: OrderByInheritedKeyTargetProjection,
+}
+
+projection AbstractOrderByInheritedKeyTargetProjection on AbstractOrderByInheritedKeyTarget
+{
+    key: "AbstractOrderByInheritedKeyTarget key",
+    OrderByInheritedKeyTarget.value: "OrderByInheritedKeyTarget value",
+}
+
+projection OrderByInheritedKeyTargetProjection on OrderByInheritedKeyTarget
+{
+    key: "AbstractOrderByInheritedKeyTarget key",
+    value: "OrderByInheritedKeyTarget value",
+}
+
 projection UserVersionProjection on UserVersion
 {
     systemFrom: "UserVersion systemFrom",

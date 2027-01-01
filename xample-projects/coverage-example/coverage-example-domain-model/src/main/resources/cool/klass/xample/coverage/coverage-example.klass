@@ -3644,3 +3644,60 @@ service OperatorFilteredSourceResource on OperatorFilteredSource
             projection  : OperatorFilteredSourceProjection;
         }
 }
+
+// An association end ordered by a key that its type inherits, so both the type and its superclass store the key.
+class OrderByInheritedKeySource
+{
+    key: String key;
+    value: String;
+}
+
+class AbstractOrderByInheritedKeyTarget
+    abstract
+{
+    key: String key;
+}
+
+class OrderByInheritedKeyTarget
+    extends AbstractOrderByInheritedKeyTarget
+{
+    sourceKey: String private;
+    value: String;
+}
+
+association OrderByInheritedKeySourceHasTargets
+{
+    source: OrderByInheritedKeySource[1..1];
+    targets: OrderByInheritedKeyTarget[0..*] owned
+        orderBy: this.key descending;
+
+    relationship this.key == OrderByInheritedKeyTarget.sourceKey
+}
+
+projection OrderByInheritedKeySourceProjection on OrderByInheritedKeySource
+{
+    key    : "OrderByInheritedKeySource key",
+    value  : "OrderByInheritedKeySource value",
+    targets:
+    {
+        key  : "OrderByInheritedKeyTarget key",
+        value: "OrderByInheritedKeyTarget value",
+    },
+}
+
+service OrderByInheritedKeySourceResource on OrderByInheritedKeySource
+{
+    /orderByInheritedKeySource
+        POST
+        {
+            multiplicity: one;
+            projection  : OrderByInheritedKeySourceProjection;
+        }
+    /orderByInheritedKeySource/{key: String[1..1]}
+        GET
+        {
+            multiplicity: one;
+            criteria    : this.key == key;
+            projection  : OrderByInheritedKeySourceProjection;
+        }
+}
