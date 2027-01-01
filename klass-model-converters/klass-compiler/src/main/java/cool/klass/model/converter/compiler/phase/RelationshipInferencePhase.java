@@ -23,6 +23,7 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.AssociationBodyContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
+import org.eclipse.collections.api.factory.Lists;
 
 public class RelationshipInferencePhase
 	extends AbstractCompilerPhase
@@ -66,6 +67,7 @@ public class RelationshipInferencePhase
 		ParseTreeListener compilerPhase = new RelationshipPhase(this.compilerState);
 
 		this.compilerState.runInPlaceCompilerMacro(
+			Lists.immutable.with(association),
 			association,
 			this,
 			sourceCodeText,

@@ -29,6 +29,7 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndSignatureContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
+import org.eclipse.collections.api.factory.Lists;
 
 /**
  * A phase that, on leaving each association end or association end signature, splices a generated modifier into it for each modifier implied by its modifiers but not written, such as {@code final} for {@code createdBy}.
@@ -97,6 +98,7 @@ public class AssociationEndModifierInferencePhase
 	)
 	{
 		this.compilerState.runInPlaceCompilerMacro(
+			Lists.immutable.with(modifier),
 			modifier,
 			this,
 			impliedKeyword,

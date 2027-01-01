@@ -25,6 +25,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassBodyContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBodyContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
+import org.eclipse.collections.api.factory.Lists;
 
 /**
  * A phase that, on leaving each class or interface body, may splice generated property declarations into that body.
@@ -66,6 +67,7 @@ public abstract class AbstractClassifierPropertyMacroPhase
 		ParseTreeListener compilerPhase = new PropertyPhase(this.compilerState);
 
 		this.compilerState.runInPlaceCompilerMacro(
+			Lists.immutable.with(macroElement),
 			macroElement,
 			this,
 			sourceCodeText,

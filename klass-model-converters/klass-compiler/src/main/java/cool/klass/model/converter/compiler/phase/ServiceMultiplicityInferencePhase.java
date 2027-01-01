@@ -23,6 +23,7 @@ import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.ServiceBodyContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
+import org.eclipse.collections.api.factory.Lists;
 
 public class ServiceMultiplicityInferencePhase
 	extends AbstractCompilerPhase
@@ -63,6 +64,7 @@ public class ServiceMultiplicityInferencePhase
 		ParseTreeListener compilerPhase = new ServiceMultiplicityPhase(this.compilerState);
 
 		this.compilerState.runInPlaceCompilerMacro(
+			Lists.immutable.with(service),
 			service,
 			this,
 			sourceCodeText,

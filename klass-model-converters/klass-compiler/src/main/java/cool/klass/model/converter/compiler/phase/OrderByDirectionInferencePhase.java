@@ -24,6 +24,7 @@ import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferen
 import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.OrderByMemberReferencePathContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
+import org.eclipse.collections.api.factory.Lists;
 
 public class OrderByDirectionInferencePhase
 	extends AbstractCompilerPhase
@@ -63,6 +64,7 @@ public class OrderByDirectionInferencePhase
 		ParseTreeListener compilerPhase = new OrderByDirectionPhase(this.compilerState);
 
 		this.compilerState.runInPlaceCompilerMacro(
+			Lists.immutable.with(orderByMemberReferencePath),
 			orderByMemberReferencePath,
 			this,
 			sourceCodeText,
