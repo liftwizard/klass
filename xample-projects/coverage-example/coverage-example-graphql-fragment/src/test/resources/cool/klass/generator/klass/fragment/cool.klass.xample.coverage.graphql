@@ -1448,6 +1448,73 @@ fragment NotNullFilteredTargetFragment on NotNullFilteredTarget
 	optionalRank
 }
 
+fragment NaturalManyToManySourceFragment on NaturalManyToManySource
+{
+	key
+	value
+	targets
+	{
+		name
+		parent
+		{
+			key
+		}
+	}
+}
+
+fragment NaturalManyToManyTargetParentFragment on NaturalManyToManyTargetParent
+{
+	key
+	targets
+	{
+		...NaturalManyToManyTargetFragment
+	}
+}
+
+fragment NaturalManyToManyTargetFragment on NaturalManyToManyTarget
+{
+	name
+	value
+	parent
+	{
+		key
+	}
+}
+
+fragment SyntheticManyToManySourceFragment on SyntheticManyToManySource
+{
+	id
+	systemFrom
+	systemTo
+	value
+	targets
+	{
+		id
+	}
+	version
+	{
+		...SyntheticManyToManySourceVersionFragment
+	}
+}
+
+fragment SyntheticManyToManyTargetFragment on SyntheticManyToManyTarget
+{
+	id
+	systemFrom
+	systemTo
+	value
+}
+
+fragment ManyToManySelfFragment on ManyToManySelf
+{
+	key
+	value
+	reports
+	{
+		key
+	}
+}
+
 fragment UserVersionFragment on UserVersion
 {
 	systemFrom
@@ -1543,5 +1610,16 @@ fragment VersionedOwnedSourceVersionFragment on VersionedOwnedSourceVersion
 	lastUpdatedBy
 	{
 		userId
+	}
+}
+
+fragment SyntheticManyToManySourceVersionFragment on SyntheticManyToManySourceVersion
+{
+	systemFrom
+	systemTo
+	number
+	syntheticManyToManySource
+	{
+		id
 	}
 }

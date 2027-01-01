@@ -246,10 +246,44 @@ key
 "AbstractInterfaceMember key 3 ☝"
 "AbstractInterfaceMember key 4 ✌"
 
+class cool.klass.xample.coverage.ManagersHaveReports
+managersKey             , reportsKey
+"ManyToManySelf key 1 ☝", "ManyToManySelf key 1 ☝"
+"ManyToManySelf key 1 ☝", "ManyToManySelf key 2 ✌"
+"ManyToManySelf key 2 ✌", "ManyToManySelf key 1 ☝"
+"ManyToManySelf key 2 ✌", "ManyToManySelf key 2 ✌"
+
+class cool.klass.xample.coverage.ManyToManySelf
+key                     , value
+"ManyToManySelf key 1 ☝", "ManyToManySelf value 1 ☝"
+"ManyToManySelf key 2 ✌", "ManyToManySelf value 2 ✌"
+
 class cool.klass.xample.coverage.MultiLevelSubclass
 key                                   , subclassValue
 "AbstractMultiLevelSuperclass key 1 ☝", "MultiLevelSubclass subclassValue 1 ☝"
 "AbstractMultiLevelSuperclass key 2 ✌", "MultiLevelSubclass subclassValue 2 ✌"
+
+class cool.klass.xample.coverage.NaturalManyToMany
+sourceKey                        , targetParentKey                        , targetName
+"NaturalManyToManySource key 1 ☝", "NaturalManyToManyTargetParent key 1 ☝", "NaturalManyToManyTarget name 1 ☝"
+"NaturalManyToManySource key 1 ☝", "NaturalManyToManyTargetParent key 2 ✌", "NaturalManyToManyTarget name 2 ✌"
+"NaturalManyToManySource key 2 ✌", "NaturalManyToManyTargetParent key 1 ☝", "NaturalManyToManyTarget name 1 ☝"
+"NaturalManyToManySource key 2 ✌", "NaturalManyToManyTargetParent key 2 ✌", "NaturalManyToManyTarget name 2 ✌"
+
+class cool.klass.xample.coverage.NaturalManyToManySource
+key                              , value
+"NaturalManyToManySource key 1 ☝", "NaturalManyToManySource value 1 ☝"
+"NaturalManyToManySource key 2 ✌", "NaturalManyToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.NaturalManyToManyTarget
+parentKey                              , name                              , value
+"NaturalManyToManyTargetParent key 1 ☝", "NaturalManyToManyTarget name 1 ☝", "NaturalManyToManyTarget value 1 ☝"
+"NaturalManyToManyTargetParent key 2 ✌", "NaturalManyToManyTarget name 2 ✌", "NaturalManyToManyTarget value 2 ✌"
+
+class cool.klass.xample.coverage.NaturalManyToManyTargetParent
+key
+"NaturalManyToManyTargetParent key 1 ☝"
+"NaturalManyToManyTargetParent key 2 ✌"
 
 class cool.klass.xample.coverage.NotEqualFilteredTarget
 key                             , sourceKey                       , rank
@@ -500,6 +534,28 @@ class cool.klass.xample.coverage.SuperclassProjectionTopSibling
 key
 "AbstractSuperclassProjectionTop key 1 ☝"
 "AbstractSuperclassProjectionTop key 2 ✌"
+
+class cool.klass.xample.coverage.SyntheticManyToMany
+systemFrom             , systemTo, sourceId, targetId
+"1999-12-31 23:59:00.0", null    ,        1,        1
+"1999-12-31 23:59:00.0", null    ,        1,        2
+"1999-12-31 23:59:00.0", null    ,        2,        1
+"1999-12-31 23:59:00.0", null    ,        2,        2
+
+class cool.klass.xample.coverage.SyntheticManyToManySource
+systemFrom             , systemTo, id, value
+"1999-12-31 23:59:00.0", null    ,  1, "SyntheticManyToManySource value 1 ☝"
+"1999-12-31 23:59:00.0", null    ,  2, "SyntheticManyToManySource value 2 ✌"
+
+class cool.klass.xample.coverage.SyntheticManyToManySourceVersion
+systemFrom             , systemTo, id, number
+"1999-12-31 23:59:00.0", null    ,  1,      1
+"1999-12-31 23:59:00.0", null    ,  2,      1
+
+class cool.klass.xample.coverage.SyntheticManyToManyTarget
+systemFrom             , systemTo, id, value
+"1999-12-31 23:59:00.0", null    ,  1, "SyntheticManyToManyTarget value 1 ☝"
+"1999-12-31 23:59:00.0", null    ,  2, "SyntheticManyToManyTarget value 2 ✌"
 
 class cool.klass.xample.coverage.TemporalOwnedNaturalSelfOneToOneNode
 systemFrom             , systemTo, key                                           , sourceKey                                     , value

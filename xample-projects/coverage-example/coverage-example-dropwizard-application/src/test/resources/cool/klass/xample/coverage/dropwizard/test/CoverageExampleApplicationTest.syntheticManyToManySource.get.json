@@ -1,0 +1,38 @@
+[
+	{
+		"id": 1,
+		"value": "SyntheticManyToManySource value 1 ☝",
+		"version":
+		{
+			"number": 1
+		},
+		"targets": [
+			{
+				"id": 2,
+				"value": "SyntheticManyToManyTarget value 2 ✌"
+			},
+			{
+				"id": 1,
+				"value": "SyntheticManyToManyTarget value 1 ☝"
+			}
+		]
+	},
+	{
+		"id": 2,
+		"value": "SyntheticManyToManySource value 2 ✌",
+		"version":
+		{
+			"number": 1
+		},
+		"targets": [
+			{
+				"id": 2,
+				"value": "SyntheticManyToManyTarget value 2 ✌"
+			},
+			{
+				"id": 1,
+				"value": "SyntheticManyToManyTarget value 1 ☝"
+			}
+		]
+	}
+]
