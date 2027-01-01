@@ -24,6 +24,7 @@ import cool.klass.model.meta.domain.api.service.Verb;
 import cool.klass.model.meta.grammar.KlassParser;
 import cool.klass.model.meta.grammar.KlassParser.ServiceBodyContext;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
+import org.eclipse.collections.api.factory.Lists;
 
 public class ServiceCriteriaInferencePhase
 	extends AbstractCompilerPhase
@@ -64,6 +65,7 @@ public class ServiceCriteriaInferencePhase
 		ParseTreeListener compilerPhase = new ServiceCriteriaPhase(this.compilerState);
 
 		this.compilerState.runInPlaceCompilerMacro(
+			Lists.immutable.with(service),
 			service,
 			this,
 			sourceCodeText,

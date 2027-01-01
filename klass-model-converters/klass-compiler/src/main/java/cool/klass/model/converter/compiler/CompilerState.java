@@ -55,26 +55,6 @@ public class CompilerState
 	}
 
 	public void runInPlaceCompilerMacro(
-		@Nonnull AntlrElement macroElement,
-		@Nonnull AbstractCompilerPhase macroExpansionCompilerPhase,
-		@Nonnull String sourceCodeText,
-		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule,
-		ParserRuleContext inPlaceContext,
-		ParseTreeListener... listeners
-	)
-	{
-		this.runInPlaceCompilerMacro(
-			Lists.immutable.with(macroElement),
-			macroElement,
-			macroExpansionCompilerPhase,
-			sourceCodeText,
-			parserRule,
-			inPlaceContext,
-			listeners
-		);
-	}
-
-	public void runInPlaceCompilerMacro(
 		@Nonnull ImmutableList<AntlrElement> macroElements,
 		@Nonnull AntlrElement spliceLocationElement,
 		@Nonnull AbstractCompilerPhase macroExpansionCompilerPhase,
