@@ -25,7 +25,6 @@ import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.Type.TypeGetter;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
@@ -54,7 +53,6 @@ public abstract class ReferencePropertyImpl<T extends ClassifierWithSourceCode>
 
 	protected ReferencePropertyImpl(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -63,7 +61,7 @@ public abstract class ReferencePropertyImpl<T extends ClassifierWithSourceCode>
 		@Nonnull Multiplicity multiplicity
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, type, owningClassifier);
+		super(elementContext, sourceCode, ordinal, nameContext, type, owningClassifier);
 		this.multiplicity = Objects.requireNonNull(multiplicity);
 	}
 
@@ -115,7 +113,6 @@ public abstract class ReferencePropertyImpl<T extends ClassifierWithSourceCode>
 
 		protected ReferencePropertyBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -124,7 +121,7 @@ public abstract class ReferencePropertyImpl<T extends ClassifierWithSourceCode>
 			@Nonnull Multiplicity multiplicity
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, type, owningClassifierBuilder);
+			super(elementContext, sourceCode, ordinal, nameContext, type, owningClassifierBuilder);
 			this.multiplicity = Objects.requireNonNull(multiplicity);
 		}
 

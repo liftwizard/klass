@@ -17,13 +17,11 @@
 package cool.klass.model.meta.domain.order;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.order.OrderByMemberReferencePath;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -50,14 +48,13 @@ public final class OrderByMemberReferencePathImpl
 
 	private OrderByMemberReferencePathImpl(
 		@Nonnull OrderByMemberReferencePathContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull OrderByImpl orderBy,
 		int ordinal,
 		@Nonnull ThisMemberReferencePathImpl thisMemberReferencePath
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.orderBy = Objects.requireNonNull(orderBy);
 		this.ordinal = ordinal;
 		this.thisMemberReferencePath = Objects.requireNonNull(thisMemberReferencePath);
@@ -105,14 +102,13 @@ public final class OrderByMemberReferencePathImpl
 
 		public OrderByMemberReferencePathBuilder(
 			@Nonnull OrderByMemberReferencePathContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull OrderByBuilder orderByBuilder,
 			int ordinal,
 			@Nonnull ThisMemberReferencePathBuilder thisMemberReferencePathBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.orderByBuilder = Objects.requireNonNull(orderByBuilder);
 			this.ordinal = ordinal;
 			this.thisMemberReferencePathBuilder = Objects.requireNonNull(thisMemberReferencePathBuilder);
@@ -129,7 +125,6 @@ public final class OrderByMemberReferencePathImpl
 		{
 			return new OrderByMemberReferencePathImpl(
 				(OrderByMemberReferencePathContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.orderByBuilder.getElement(),
 				this.ordinal,

@@ -16,12 +16,9 @@
 
 package cool.klass.model.meta.domain.property.validation;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.property.validation.MaxPropertyValidation;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -35,13 +32,12 @@ public class MaxPropertyValidationImpl
 {
 	public MaxPropertyValidationImpl(
 		@Nonnull MaxValidationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractDataTypeProperty<?> owningProperty,
 		int number
 	)
 	{
-		super(elementContext, macroElement, sourceCode, owningProperty, number);
+		super(elementContext, sourceCode, owningProperty, number);
 	}
 
 	@Nonnull
@@ -56,13 +52,12 @@ public class MaxPropertyValidationImpl
 	{
 		public MaxPropertyValidationBuilder(
 			@Nonnull MaxValidationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull DataTypePropertyBuilder<?, ?, ?> owningPropertyBuilder,
 			int number
 		)
 		{
-			super(elementContext, macroElement, sourceCode, owningPropertyBuilder, number);
+			super(elementContext, sourceCode, owningPropertyBuilder, number);
 		}
 
 		@Nonnull
@@ -71,7 +66,6 @@ public class MaxPropertyValidationImpl
 		{
 			return new MaxPropertyValidationImpl(
 				(MaxValidationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.owningPropertyBuilder.getElement(),
 				this.number

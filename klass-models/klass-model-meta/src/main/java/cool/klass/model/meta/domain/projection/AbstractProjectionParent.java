@@ -17,13 +17,11 @@
 package cool.klass.model.meta.domain.projection;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractIdentifierElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.projection.ProjectionChild;
 import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -40,13 +38,12 @@ public abstract class AbstractProjectionParent
 
 	protected AbstractProjectionParent(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+		super(elementContext, sourceCode, ordinal, nameContext);
 	}
 
 	@Override
@@ -68,13 +65,12 @@ public abstract class AbstractProjectionParent
 
 		protected AbstractProjectionParentBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+			super(elementContext, sourceCode, ordinal, nameContext);
 		}
 
 		public void setChildBuilders(@Nonnull ImmutableList<ProjectionChildBuilder> projectionChildrenBuilders)

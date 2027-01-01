@@ -17,13 +17,11 @@
 package cool.klass.model.meta.domain.property.validation;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.property.validation.PropertyValidation;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -39,12 +37,11 @@ public abstract class AbstractPropertyValidation
 
 	protected AbstractPropertyValidation(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractDataTypeProperty<?> owningProperty
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
 	}
 
@@ -55,12 +52,11 @@ public abstract class AbstractPropertyValidation
 
 		protected PropertyValidationBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull DataTypePropertyBuilder<?, ?, ?> owningPropertyBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.owningPropertyBuilder = Objects.requireNonNull(owningPropertyBuilder);
 		}
 	}

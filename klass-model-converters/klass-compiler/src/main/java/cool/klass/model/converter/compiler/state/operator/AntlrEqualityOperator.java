@@ -51,7 +51,6 @@ public class AntlrEqualityOperator
 		}
 		this.elementBuilder = new EqualityOperatorBuilder(
 			(EqualityOperatorContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.operatorText
 		);

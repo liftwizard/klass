@@ -16,14 +16,11 @@
 
 package cool.klass.model.meta.domain.property;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -37,7 +34,6 @@ public final class PrimitivePropertyImpl
 {
 	private PrimitivePropertyImpl(
 		@Nonnull PrimitivePropertyContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -46,16 +42,7 @@ public final class PrimitivePropertyImpl
 		boolean isOptional
 	)
 	{
-		super(
-			elementContext,
-			macroElement,
-			sourceCode,
-			ordinal,
-			nameContext,
-			primitiveType,
-			owningClassifier,
-			isOptional
-		);
+		super(elementContext, sourceCode, ordinal, nameContext, primitiveType, owningClassifier, isOptional);
 	}
 
 	@Nonnull
@@ -70,7 +57,6 @@ public final class PrimitivePropertyImpl
 	{
 		public PrimitivePropertyBuilder(
 			@Nonnull PrimitivePropertyContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -79,16 +65,7 @@ public final class PrimitivePropertyImpl
 			boolean isOptional
 		)
 		{
-			super(
-				elementContext,
-				macroElement,
-				sourceCode,
-				ordinal,
-				nameContext,
-				primitiveType,
-				owningClassifierBuilder,
-				isOptional
-			);
+			super(elementContext, sourceCode, ordinal, nameContext, primitiveType, owningClassifierBuilder, isOptional);
 		}
 
 		@Override
@@ -97,7 +74,6 @@ public final class PrimitivePropertyImpl
 		{
 			return new PrimitivePropertyImpl(
 				(PrimitivePropertyContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

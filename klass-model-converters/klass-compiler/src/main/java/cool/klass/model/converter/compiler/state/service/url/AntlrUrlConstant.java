@@ -56,7 +56,6 @@ public class AntlrUrlConstant
 
 		this.elementBuilder = new UrlConstantBuilder(
 			(UrlConstantContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getName()

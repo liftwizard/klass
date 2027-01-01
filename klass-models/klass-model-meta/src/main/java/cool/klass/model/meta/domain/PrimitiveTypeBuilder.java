@@ -17,7 +17,6 @@
 package cool.klass.model.meta.domain;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -33,13 +32,9 @@ public class PrimitiveTypeBuilder
 	@Nonnull
 	private final PrimitiveType primitiveType;
 
-	public PrimitiveTypeBuilder(
-		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<ElementBuilder<?>> macroElement,
-		@Nonnull PrimitiveType primitiveType
-	)
+	public PrimitiveTypeBuilder(@Nonnull ParserRuleContext elementContext, @Nonnull PrimitiveType primitiveType)
 	{
-		super(elementContext, macroElement, null);
+		super(elementContext, null);
 		this.primitiveType = Objects.requireNonNull(primitiveType);
 	}
 

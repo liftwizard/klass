@@ -62,7 +62,6 @@ public class AntlrOrderByDirection
 		}
 		this.elementBuilder = new OrderByDirectionDeclarationBuilder(
 			(OrderByDirectionContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.orderByDirection
 		);

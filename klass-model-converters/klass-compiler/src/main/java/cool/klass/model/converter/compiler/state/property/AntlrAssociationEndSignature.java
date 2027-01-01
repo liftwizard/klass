@@ -91,7 +91,6 @@ public class AntlrAssociationEndSignature
 		// TODO: 🔗 Set association end's opposite
 		this.associationEndSignatureBuilder = new AssociationEndSignatureBuilder(
 			(AssociationEndSignatureContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

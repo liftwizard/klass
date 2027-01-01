@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain.criteria;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.criteria.BinaryCriteria;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -40,13 +38,12 @@ public abstract class AbstractBinaryCriteria
 
 	protected AbstractBinaryCriteria(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractCriteria left,
 		@Nonnull AbstractCriteria right
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.left = Objects.requireNonNull(left);
 		this.right = Objects.requireNonNull(right);
 	}
@@ -76,13 +73,12 @@ public abstract class AbstractBinaryCriteria
 
 		protected AbstractBinaryCriteriaBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull AbstractCriteriaBuilder<?> left,
 			@Nonnull AbstractCriteriaBuilder<?> right
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.left = Objects.requireNonNull(left);
 			this.right = Objects.requireNonNull(right);
 		}

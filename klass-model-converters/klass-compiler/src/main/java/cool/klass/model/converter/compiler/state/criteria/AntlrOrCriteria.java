@@ -52,7 +52,6 @@ public class AntlrOrCriteria
 		}
 		this.elementBuilder = new OrCriteriaBuilder(
 			(CriteriaExpressionOrContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.left.build(),
 			this.right.build()

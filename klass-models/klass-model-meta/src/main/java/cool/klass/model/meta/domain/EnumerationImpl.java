@@ -16,13 +16,10 @@
 
 package cool.klass.model.meta.domain;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.source.EnumerationWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -39,14 +36,13 @@ public final class EnumerationImpl
 
 	private EnumerationImpl(
 		@Nonnull EnumerationDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull String packageName
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+		super(elementContext, sourceCode, ordinal, nameContext, packageName);
 	}
 
 	@Nonnull
@@ -75,14 +71,13 @@ public final class EnumerationImpl
 
 		public EnumerationBuilder(
 			@Nonnull EnumerationDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
 			@Nonnull String packageName
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+			super(elementContext, sourceCode, ordinal, nameContext, packageName);
 		}
 
 		public void setEnumerationLiteralBuilders(
@@ -98,7 +93,6 @@ public final class EnumerationImpl
 		{
 			return new EnumerationImpl(
 				(EnumerationDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

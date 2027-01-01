@@ -86,7 +86,6 @@ public class AntlrThisMemberReferencePath
 
 		this.elementBuilder = new ThisMemberReferencePathBuilder(
 			(ThisMemberReferencePathContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.klass.getElementBuilder(),
 			associationEndBuilders,

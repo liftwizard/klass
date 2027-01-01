@@ -51,7 +51,6 @@ public class AntlrInOperator
 		}
 		this.elementBuilder = new InOperatorBuilder(
 			(InOperatorContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.operatorText
 		);

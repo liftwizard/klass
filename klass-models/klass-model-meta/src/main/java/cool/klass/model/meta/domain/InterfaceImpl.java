@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.InterfaceWithSourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -35,14 +33,13 @@ public final class InterfaceImpl
 {
 	private InterfaceImpl(
 		@Nonnull InterfaceDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull String packageName
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+		super(elementContext, sourceCode, ordinal, nameContext, packageName);
 	}
 
 	@Nonnull
@@ -57,14 +54,13 @@ public final class InterfaceImpl
 	{
 		public InterfaceBuilder(
 			@Nonnull InterfaceDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
 			@Nonnull String packageName
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+			super(elementContext, sourceCode, ordinal, nameContext, packageName);
 		}
 
 		@Override
@@ -73,7 +69,6 @@ public final class InterfaceImpl
 		{
 			return new InterfaceImpl(
 				(InterfaceDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

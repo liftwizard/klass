@@ -16,12 +16,9 @@
 
 package cool.klass.model.meta.domain.property.validation;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.property.validation.MinLengthPropertyValidation;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -35,13 +32,12 @@ public class MinLengthPropertyValidationImpl
 {
 	public MinLengthPropertyValidationImpl(
 		@Nonnull MinLengthValidationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractDataTypeProperty<?> owningProperty,
 		int number
 	)
 	{
-		super(elementContext, macroElement, sourceCode, owningProperty, number);
+		super(elementContext, sourceCode, owningProperty, number);
 	}
 
 	@Nonnull
@@ -56,13 +52,12 @@ public class MinLengthPropertyValidationImpl
 	{
 		public MinLengthPropertyValidationBuilder(
 			@Nonnull MinLengthValidationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull DataTypePropertyBuilder<?, ?, ?> owningPropertyBuilder,
 			int number
 		)
 		{
-			super(elementContext, macroElement, sourceCode, owningPropertyBuilder, number);
+			super(elementContext, sourceCode, owningPropertyBuilder, number);
 		}
 
 		@Nonnull
@@ -71,7 +66,6 @@ public class MinLengthPropertyValidationImpl
 		{
 			return new MinLengthPropertyValidationImpl(
 				(MinLengthValidationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.owningPropertyBuilder.getElement(),
 				this.number

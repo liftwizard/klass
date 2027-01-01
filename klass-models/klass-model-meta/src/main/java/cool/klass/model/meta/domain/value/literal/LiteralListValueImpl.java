@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain.value.literal;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Type;
 import cool.klass.model.meta.domain.api.Type.TypeGetter;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -43,12 +41,11 @@ public final class LiteralListValueImpl
 
 	private LiteralListValueImpl(
 		@Nonnull LiteralListContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull Type type
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.type = Objects.requireNonNull(type);
 	}
 
@@ -92,12 +89,11 @@ public final class LiteralListValueImpl
 
 		public LiteralListValueBuilder(
 			@Nonnull LiteralListContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull TypeGetter typeBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.typeBuilder = Objects.requireNonNull(typeBuilder);
 		}
 
@@ -116,7 +112,6 @@ public final class LiteralListValueImpl
 		{
 			return new LiteralListValueImpl(
 				(LiteralListContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.typeBuilder.getType()
 			);

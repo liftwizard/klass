@@ -17,13 +17,11 @@
 package cool.klass.model.meta.domain.property;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractOrdinalElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.modifier.Modifier;
 import cool.klass.model.meta.domain.api.modifier.ModifierOwner;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -44,13 +42,12 @@ public final class ModifierImpl
 
 	public ModifierImpl(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull ModifierOwner modifierOwner
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal);
+		super(elementContext, sourceCode, ordinal);
 		this.modifierOwner = Objects.requireNonNull(modifierOwner);
 		this.keyword = this.getKeywordToken().getText();
 	}
@@ -92,13 +89,12 @@ public final class ModifierImpl
 
 		public ModifierBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull ElementBuilder<?> surroundingElementBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal);
+			super(elementContext, sourceCode, ordinal);
 			this.surroundingElementBuilder = Objects.requireNonNull(surroundingElementBuilder);
 		}
 
@@ -108,7 +104,6 @@ public final class ModifierImpl
 		{
 			return new ModifierImpl(
 				this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				(ModifierOwner) this.surroundingElementBuilder.getElement()

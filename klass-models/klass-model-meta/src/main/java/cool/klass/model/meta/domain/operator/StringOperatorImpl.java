@@ -16,12 +16,9 @@
 
 package cool.klass.model.meta.domain.operator;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.operator.StringOperator;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -33,12 +30,11 @@ public final class StringOperatorImpl
 {
 	private StringOperatorImpl(
 		@Nonnull StringOperatorContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull String operatorText
 	)
 	{
-		super(elementContext, macroElement, sourceCode, operatorText);
+		super(elementContext, sourceCode, operatorText);
 	}
 
 	@Nonnull
@@ -53,12 +49,11 @@ public final class StringOperatorImpl
 	{
 		public StringOperatorBuilder(
 			@Nonnull StringOperatorContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull String operatorText
 		)
 		{
-			super(elementContext, macroElement, sourceCode, operatorText);
+			super(elementContext, sourceCode, operatorText);
 		}
 
 		@Override
@@ -67,7 +62,6 @@ public final class StringOperatorImpl
 		{
 			return new StringOperatorImpl(
 				(StringOperatorContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.operatorText
 			);

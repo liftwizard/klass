@@ -17,7 +17,6 @@
 package cool.klass.model.meta.domain.service.url;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -51,12 +50,11 @@ public final class UrlImpl
 
 	private UrlImpl(
 		@Nonnull UrlDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull ServiceGroupImpl serviceGroup
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.serviceGroup = Objects.requireNonNull(serviceGroup);
 	}
 
@@ -163,12 +161,11 @@ public final class UrlImpl
 
 		public UrlBuilder(
 			@Nonnull UrlDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull ServiceGroupBuilder serviceGroupBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.serviceGroupBuilder = Objects.requireNonNull(serviceGroupBuilder);
 		}
 
@@ -203,7 +200,6 @@ public final class UrlImpl
 		{
 			return new UrlImpl(
 				(UrlDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.serviceGroupBuilder.getElement()
 			);

@@ -121,7 +121,6 @@ public class OperatorAntlrCriteria
 		// TODO: Refactor to build the parent before the children
 		this.elementBuilder = new OperatorCriteriaBuilder(
 			(CriteriaOperatorContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.operator.build(),
 			this.sourceValue.build(),

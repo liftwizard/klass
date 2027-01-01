@@ -124,7 +124,6 @@ public class AntlrEnumerationLiteral
 
 		this.elementBuilder = new EnumerationLiteralBuilder(
 			this.getElementContext(),
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getNameContext(),

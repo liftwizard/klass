@@ -16,8 +16,6 @@
 
 package cool.klass.model.meta.domain.property;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -25,7 +23,6 @@ import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.EnumerationImpl;
 import cool.klass.model.meta.domain.EnumerationImpl.EnumerationBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
 import cool.klass.model.meta.domain.api.source.property.EnumerationPropertyWithSourceCode;
@@ -38,7 +35,6 @@ public final class EnumerationPropertyImpl
 {
 	private EnumerationPropertyImpl(
 		@Nonnull EnumerationPropertyContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -47,16 +43,7 @@ public final class EnumerationPropertyImpl
 		boolean isOptional
 	)
 	{
-		super(
-			elementContext,
-			macroElement,
-			sourceCode,
-			ordinal,
-			nameContext,
-			enumeration,
-			owningClassifier,
-			isOptional
-		);
+		super(elementContext, sourceCode, ordinal, nameContext, enumeration, owningClassifier, isOptional);
 	}
 
 	@Nonnull
@@ -71,7 +58,6 @@ public final class EnumerationPropertyImpl
 	{
 		public EnumerationPropertyBuilder(
 			@Nonnull EnumerationPropertyContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -82,7 +68,6 @@ public final class EnumerationPropertyImpl
 		{
 			super(
 				elementContext,
-				macroElement,
 				sourceCode,
 				ordinal,
 				nameContext,
@@ -98,7 +83,6 @@ public final class EnumerationPropertyImpl
 		{
 			return new EnumerationPropertyImpl(
 				(EnumerationPropertyContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

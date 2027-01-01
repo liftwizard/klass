@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.api.Classifier;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.NamedElement;
 import cool.klass.model.meta.domain.api.property.AssociationEnd;
@@ -63,7 +62,6 @@ public final class KlassImpl
 
 	private KlassImpl(
 		@Nonnull ClassDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -73,7 +71,7 @@ public final class KlassImpl
 		boolean isTransient
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+		super(elementContext, sourceCode, ordinal, nameContext, packageName);
 		this.isAbstract = isAbstract;
 		this.isUser = isUser;
 		this.isTransient = isTransient;
@@ -213,7 +211,6 @@ public final class KlassImpl
 
 		public KlassBuilder(
 			@Nonnull ClassDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -223,7 +220,7 @@ public final class KlassImpl
 			boolean isTransient
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext, packageName);
+			super(elementContext, sourceCode, ordinal, nameContext, packageName);
 			this.isAbstract = isAbstract;
 			this.isUser = isUser;
 			this.isTransient = isTransient;
@@ -244,7 +241,6 @@ public final class KlassImpl
 		{
 			return new KlassImpl(
 				(ClassDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

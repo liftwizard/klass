@@ -61,7 +61,6 @@ public final class AntlrFloatingPointLiteralValue
 		}
 		this.elementBuilder = new FloatingPointLiteralValueBuilder(
 			(FloatingPointLiteralContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.value
 		);

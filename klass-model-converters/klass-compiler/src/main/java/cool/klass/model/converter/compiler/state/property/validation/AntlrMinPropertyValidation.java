@@ -48,7 +48,6 @@ public class AntlrMinPropertyValidation
 		}
 		this.elementBuilder = new MinPropertyValidationBuilder(
 			(MinValidationContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.owningProperty.getElementBuilder(),
 			this.number

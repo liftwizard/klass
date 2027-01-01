@@ -17,13 +17,11 @@
 package cool.klass.model.meta.domain.value.literal;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.EnumerationLiteral;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -39,12 +37,11 @@ public final class EnumerationLiteralValueImpl
 
 	private EnumerationLiteralValueImpl(
 		@Nonnull TypeMemberReferencePathContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull EnumerationLiteral enumerationLiteral
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.enumerationLiteral = Objects.requireNonNull(enumerationLiteral);
 	}
 
@@ -70,12 +67,11 @@ public final class EnumerationLiteralValueImpl
 
 		public EnumerationLiteralValueBuilder(
 			@Nonnull TypeMemberReferencePathContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull EnumerationLiteralBuilder enumerationLiteralBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.enumerationLiteralBuilder = Objects.requireNonNull(enumerationLiteralBuilder);
 		}
 
@@ -85,7 +81,6 @@ public final class EnumerationLiteralValueImpl
 		{
 			return new EnumerationLiteralValueImpl(
 				(TypeMemberReferencePathContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.enumerationLiteralBuilder.getElement()
 			);

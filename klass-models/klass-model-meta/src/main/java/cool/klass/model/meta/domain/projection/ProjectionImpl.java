@@ -24,7 +24,6 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractClassifier;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.projection.ProjectionParent;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -44,7 +43,6 @@ public final class ProjectionImpl
 
 	private ProjectionImpl(
 		@Nonnull ProjectionDeclarationContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -52,7 +50,7 @@ public final class ProjectionImpl
 		@Nonnull AbstractClassifier classifier
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+		super(elementContext, sourceCode, ordinal, nameContext);
 		this.packageName = Objects.requireNonNull(packageName);
 		this.classifier = Objects.requireNonNull(classifier);
 	}
@@ -96,7 +94,6 @@ public final class ProjectionImpl
 
 		public ProjectionBuilder(
 			@Nonnull ProjectionDeclarationContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -104,7 +101,7 @@ public final class ProjectionImpl
 			@Nonnull ClassifierBuilder<?> classifierBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+			super(elementContext, sourceCode, ordinal, nameContext);
 			this.packageName = Objects.requireNonNull(packageName);
 			this.classifierBuilder = Objects.requireNonNull(classifierBuilder);
 		}
@@ -115,7 +112,6 @@ public final class ProjectionImpl
 		{
 			return new ProjectionImpl(
 				(ProjectionDeclarationContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

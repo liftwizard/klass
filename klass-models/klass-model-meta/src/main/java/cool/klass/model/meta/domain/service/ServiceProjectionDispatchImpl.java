@@ -17,13 +17,11 @@
 package cool.klass.model.meta.domain.service;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.meta.domain.AbstractElement;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
 import cool.klass.model.meta.domain.api.source.service.ServiceProjectionDispatchWithSourceCode;
@@ -40,12 +38,11 @@ public final class ServiceProjectionDispatchImpl
 
 	private ServiceProjectionDispatchImpl(
 		@Nonnull ServiceProjectionDispatchContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull ProjectionImpl projection
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.projection = Objects.requireNonNull(projection);
 	}
 
@@ -71,12 +68,11 @@ public final class ServiceProjectionDispatchImpl
 
 		public ServiceProjectionDispatchBuilder(
 			@Nonnull ServiceProjectionDispatchContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull ProjectionBuilder projectionBuilder
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.projectionBuilder = Objects.requireNonNull(projectionBuilder);
 		}
 
@@ -86,7 +82,6 @@ public final class ServiceProjectionDispatchImpl
 		{
 			return new ServiceProjectionDispatchImpl(
 				(ServiceProjectionDispatchContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.projectionBuilder.getElement()
 			);

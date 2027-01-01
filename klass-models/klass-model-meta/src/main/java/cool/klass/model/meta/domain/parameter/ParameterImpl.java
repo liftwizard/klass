@@ -17,7 +17,6 @@
 package cool.klass.model.meta.domain.parameter;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -25,7 +24,6 @@ import javax.annotation.Nullable;
 import cool.klass.model.meta.domain.AbstractIdentifierElement;
 import cool.klass.model.meta.domain.api.DataType;
 import cool.klass.model.meta.domain.api.DataType.DataTypeGetter;
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.parameter.Parameter;
 import cool.klass.model.meta.domain.api.source.SourceCode;
@@ -45,7 +43,6 @@ public final class ParameterImpl
 
 	private ParameterImpl(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
@@ -53,7 +50,7 @@ public final class ParameterImpl
 		@Nonnull DataType dataType
 	)
 	{
-		super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+		super(elementContext, sourceCode, ordinal, nameContext);
 		this.multiplicity = Objects.requireNonNull(multiplicity);
 		this.dataType = Objects.requireNonNull(dataType);
 	}
@@ -96,7 +93,6 @@ public final class ParameterImpl
 
 		public ParameterBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			int ordinal,
 			@Nonnull IdentifierContext nameContext,
@@ -104,7 +100,7 @@ public final class ParameterImpl
 			@Nonnull Multiplicity multiplicity
 		)
 		{
-			super(elementContext, macroElement, sourceCode, ordinal, nameContext);
+			super(elementContext, sourceCode, ordinal, nameContext);
 			this.dataTypeGetter = Objects.requireNonNull(dataType);
 			this.multiplicity = Objects.requireNonNull(multiplicity);
 		}
@@ -115,7 +111,6 @@ public final class ParameterImpl
 		{
 			return new ParameterImpl(
 				this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.ordinal,
 				this.getNameContext(),

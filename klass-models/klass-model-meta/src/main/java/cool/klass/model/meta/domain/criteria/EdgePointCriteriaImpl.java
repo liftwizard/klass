@@ -17,12 +17,10 @@
 package cool.klass.model.meta.domain.criteria;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.criteria.EdgePointCriteria;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -39,12 +37,11 @@ public final class EdgePointCriteriaImpl
 
 	private EdgePointCriteriaImpl(
 		@Nonnull CriteriaEdgePointContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractMemberReferencePath memberExpressionValue
 	)
 	{
-		super(elementContext, macroElement, sourceCode);
+		super(elementContext, sourceCode);
 		this.memberExpressionValue = Objects.requireNonNull(memberExpressionValue);
 	}
 
@@ -70,12 +67,11 @@ public final class EdgePointCriteriaImpl
 
 		public EdgePointCriteriaBuilder(
 			@Nonnull CriteriaEdgePointContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull AbstractMemberReferencePathBuilder<?> memberExpressionValue
 		)
 		{
-			super(elementContext, macroElement, sourceCode);
+			super(elementContext, sourceCode);
 			this.memberExpressionValue = Objects.requireNonNull(memberExpressionValue);
 		}
 
@@ -85,7 +81,6 @@ public final class EdgePointCriteriaImpl
 		{
 			return new EdgePointCriteriaImpl(
 				(CriteriaEdgePointContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.memberExpressionValue.build()
 			);

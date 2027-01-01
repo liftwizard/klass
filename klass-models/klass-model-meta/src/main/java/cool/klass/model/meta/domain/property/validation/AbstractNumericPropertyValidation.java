@@ -16,12 +16,9 @@
 
 package cool.klass.model.meta.domain.property.validation;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.property.validation.NumericPropertyValidation;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -37,13 +34,12 @@ public abstract class AbstractNumericPropertyValidation
 
 	protected AbstractNumericPropertyValidation(
 		@Nonnull ParserRuleContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractDataTypeProperty<?> owningProperty,
 		int number
 	)
 	{
-		super(elementContext, macroElement, sourceCode, owningProperty);
+		super(elementContext, sourceCode, owningProperty);
 		this.number = number;
 	}
 
@@ -60,13 +56,12 @@ public abstract class AbstractNumericPropertyValidation
 
 		protected NumericPropertyValidationBuilder(
 			@Nonnull ParserRuleContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull DataTypePropertyBuilder<?, ?, ?> propertyBuilder,
 			int number
 		)
 		{
-			super(elementContext, macroElement, sourceCode, propertyBuilder);
+			super(elementContext, sourceCode, propertyBuilder);
 			this.number = number;
 		}
 	}

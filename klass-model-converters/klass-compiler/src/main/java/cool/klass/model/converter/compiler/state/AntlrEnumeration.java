@@ -112,7 +112,6 @@ public class AntlrEnumeration
 
 		this.enumerationBuilder = new EnumerationBuilder(
 			this.getElementContext(),
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.ordinal,
 			this.getElementContext().identifier(),

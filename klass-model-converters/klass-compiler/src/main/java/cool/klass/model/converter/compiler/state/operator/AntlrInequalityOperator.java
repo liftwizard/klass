@@ -51,7 +51,6 @@ public class AntlrInequalityOperator
 		}
 		this.elementBuilder = new InequalityOperatorBuilder(
 			(InequalityOperatorContext) this.elementContext,
-			this.getMacroElementBuilder(),
 			this.getSourceCodeBuilder(),
 			this.operatorText
 		);

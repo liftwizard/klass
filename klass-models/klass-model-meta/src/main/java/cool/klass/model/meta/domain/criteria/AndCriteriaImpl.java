@@ -16,12 +16,9 @@
 
 package cool.klass.model.meta.domain.criteria;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import cool.klass.model.meta.domain.api.Element;
 import cool.klass.model.meta.domain.api.criteria.AndCriteria;
 import cool.klass.model.meta.domain.api.source.SourceCode;
 import cool.klass.model.meta.domain.api.source.SourceCode.SourceCodeBuilder;
@@ -33,13 +30,12 @@ public final class AndCriteriaImpl
 {
 	private AndCriteriaImpl(
 		@Nonnull CriteriaExpressionAndContext elementContext,
-		@Nonnull Optional<Element> macroElement,
 		@Nullable SourceCode sourceCode,
 		@Nonnull AbstractCriteria left,
 		@Nonnull AbstractCriteria right
 	)
 	{
-		super(elementContext, macroElement, sourceCode, left, right);
+		super(elementContext, sourceCode, left, right);
 	}
 
 	@Nonnull
@@ -54,13 +50,12 @@ public final class AndCriteriaImpl
 	{
 		public AndCriteriaBuilder(
 			@Nonnull CriteriaExpressionAndContext elementContext,
-			@Nonnull Optional<ElementBuilder<?>> macroElement,
 			@Nullable SourceCodeBuilder sourceCode,
 			@Nonnull AbstractCriteriaBuilder<?> left,
 			@Nonnull AbstractCriteriaBuilder<?> right
 		)
 		{
-			super(elementContext, macroElement, sourceCode, left, right);
+			super(elementContext, sourceCode, left, right);
 		}
 
 		@Override
@@ -69,7 +64,6 @@ public final class AndCriteriaImpl
 		{
 			return new AndCriteriaImpl(
 				(CriteriaExpressionAndContext) this.elementContext,
-				this.macroElement.map(ElementBuilder::getElement),
 				this.sourceCode.build(),
 				this.left.build(),
 				this.right.build()
