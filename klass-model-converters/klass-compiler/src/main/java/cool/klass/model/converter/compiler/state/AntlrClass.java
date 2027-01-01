@@ -657,13 +657,13 @@ public class AntlrClass
 	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		super.reportForwardReference(compilerAnnotationHolder);
-		if (this.getSuperClass().isEmpty())
+		if (this.superClassReference == null)
 		{
 			return;
 		}
 
-		AntlrClass klass = this.getSuperClass().get();
-		if (this.isForwardReference(klass))
+		AntlrClass klass = this.superClassReference.getReferencedDeclaration();
+		if (this.superClassReference.isForwardReference())
 		{
 			String message = String.format(
 				"Class '%s' has a forward reference to super class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
