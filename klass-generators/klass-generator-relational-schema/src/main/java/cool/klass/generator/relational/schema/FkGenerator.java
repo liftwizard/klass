@@ -21,6 +21,7 @@ import java.util.Optional;
 import cool.klass.model.meta.domain.api.store.ForeignKey;
 import cool.klass.model.meta.domain.api.store.Join;
 import cool.klass.model.meta.domain.api.store.Table;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public final class FkGenerator
 {
@@ -31,11 +32,9 @@ public final class FkGenerator
 
 	public static Optional<String> getFk(Table table)
 	{
-		if (table.getForeignKeys().isEmpty() || table.isTemporal())
-		{
-			return Optional.empty();
-		}
-		return Optional.of(table.getForeignKeys().collect(FkGenerator::getForeignKey).makeString("\n"));
+		return Optional.of(table.getConstrainedForeignKeys())
+			.filter(ImmutableList::notEmpty)
+			.map((foreignKeys) -> foreignKeys.collect(FkGenerator::getForeignKey).makeString("\n"));
 	}
 
 	private static String getForeignKey(ForeignKey foreignKey)
