@@ -34,4 +34,10 @@ public interface MemberReferencePath
 
 	@Nonnull
 	DataTypeProperty getProperty();
+
+	@Nonnull
+	default StoredValuePath getStoredValuePath()
+	{
+		return StoredValuePath.of(this.getKlass(), this.getAssociationEnds(), this.getProperty());
+	}
 }

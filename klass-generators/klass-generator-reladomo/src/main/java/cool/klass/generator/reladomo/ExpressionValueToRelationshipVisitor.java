@@ -21,7 +21,9 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.value.ExpressionValueVisitor;
+import cool.klass.model.meta.domain.api.value.MemberReferencePath;
 import cool.klass.model.meta.domain.api.value.ParameterReference;
+import cool.klass.model.meta.domain.api.value.StoredValuePath;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.TypeMemberReferencePath;
 import cool.klass.model.meta.domain.api.value.literal.BooleanLiteralValue;
@@ -53,13 +55,13 @@ class ExpressionValueToRelationshipVisitor
 		if (this.reverse)
 		{
 			this.stringBuilder.append("this.");
-			this.stringBuilder.append(typeMemberExpressionValue.getProperty().getName());
+			this.stringBuilder.append(ExpressionValueToRelationshipVisitor.getAttributeName(typeMemberExpressionValue));
 		}
 		else
 		{
 			this.stringBuilder.append(typeMemberExpressionValue.getKlass().getName());
 			this.stringBuilder.append('.');
-			this.stringBuilder.append(typeMemberExpressionValue.getProperty().getName());
+			this.stringBuilder.append(ExpressionValueToRelationshipVisitor.getAttributeName(typeMemberExpressionValue));
 		}
 	}
 
@@ -70,13 +72,28 @@ class ExpressionValueToRelationshipVisitor
 		{
 			this.stringBuilder.append(thisMemberExpressionValue.getKlass().getName());
 			this.stringBuilder.append('.');
-			this.stringBuilder.append(thisMemberExpressionValue.getProperty().getName());
+			this.stringBuilder.append(ExpressionValueToRelationshipVisitor.getAttributeName(thisMemberExpressionValue));
 		}
 		else
 		{
 			this.stringBuilder.append("this.");
-			this.stringBuilder.append(thisMemberExpressionValue.getProperty().getName());
+			this.stringBuilder.append(ExpressionValueToRelationshipVisitor.getAttributeName(thisMemberExpressionValue));
 		}
+	}
+
+	private static String getAttributeName(@Nonnull MemberReferencePath memberReferencePath)
+	{
+		StoredValuePath storedValuePath = memberReferencePath.getStoredValuePath();
+		if (storedValuePath.associationEnds().notEmpty())
+		{
+			throw new UnsupportedOperationException(
+				"Expected a value stored by '%s' but got: %s".formatted(
+					memberReferencePath.getKlass().getName(),
+					memberReferencePath
+				)
+			);
+		}
+		return storedValuePath.attributeName();
 	}
 
 	@Override
