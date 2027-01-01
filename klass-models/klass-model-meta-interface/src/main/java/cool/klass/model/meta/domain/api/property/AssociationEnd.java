@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.Association;
 import cool.klass.model.meta.domain.api.Klass;
+import cool.klass.model.meta.domain.api.criteria.Criteria;
 import cool.klass.model.meta.domain.api.value.ThisMemberReferencePath;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -115,7 +116,9 @@ public interface AssociationEnd
 		return (
 			ReferenceProperty.super.isWritable() &&
 			this.getUnfilteredEndWithSameForeignKey().isEmpty() &&
-			(this.holdsForeignKey() || this.isOwned() || !this.getOwningAssociation().getCriteria().filtersRows())
+			(this.holdsForeignKey() ||
+				this.isOwned() ||
+				this.getOwningAssociation().getCriteria().filter(Criteria::filtersRows).isEmpty())
 		);
 	}
 
@@ -127,7 +130,9 @@ public interface AssociationEnd
 	@Nonnull
 	default Optional<AssociationEnd> getUnfilteredEndWithSameForeignKey()
 	{
-		if (!this.holdsForeignKey() || !this.getOwningAssociation().getCriteria().filtersRows())
+		if (
+			!this.holdsForeignKey() || this.getOwningAssociation().getCriteria().filter(Criteria::filtersRows).isEmpty()
+		)
 		{
 			return Optional.empty();
 		}
@@ -139,8 +144,11 @@ public interface AssociationEnd
 			.getAssociationEnds()
 			.detectOptional(
 				(associationEnd) ->
-					!associationEnd.getOwningAssociation().getCriteria().filtersRows() &&
-					foreignKeys.allSatisfyWith(DataTypeProperty::isForeignKeyOf, associationEnd)
+					associationEnd
+						.getOwningAssociation()
+						.getCriteria()
+						.filter((criteria) -> !criteria.filtersRows())
+						.isPresent() && foreignKeys.allSatisfyWith(DataTypeProperty::isForeignKeyOf, associationEnd)
 			);
 	}
 }
