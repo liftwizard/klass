@@ -236,6 +236,11 @@ public abstract class AntlrClassifier
 			);
 	}
 
+	public AntlrParameterizedProperty getParameterizedPropertyByName(@Nonnull String name)
+	{
+		return AntlrParameterizedProperty.NOT_FOUND;
+	}
+
 	public ImmutableList<AntlrParameterizedProperty> getParameterizedPropertiesByName(@Nonnull String name)
 	{
 		return this.getHierarchy()
