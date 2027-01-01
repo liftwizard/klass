@@ -1,0 +1,75 @@
+package example
+
+class Member
+{
+    userId: String key maxLength(20);
+    nickname: String? maxLength(50);
+}
+
+class Post
+{
+    key: String key maxLength(10);
+    title: String maxLength(100);
+}
+
+class Label
+{
+    name: String key maxLength(30);
+}
+
+association MemberHasPosts
+{
+    author: Member[1..1];
+    posts: Post[0..*];
+}
+
+association MemberHasReviews
+{
+    reviewer: Member[0..1];
+    reviewedPosts: Post[0..*];
+}
+
+association PostHasLabels
+{
+    posts: Post[0..*];
+    labels: Label[0..*] owned;
+}
+
+association PostHasTopics
+{
+    topicPosts: Post[0..*];
+    topics: Label[0..*] owned;
+}
+
+table MEMBER_ACCOUNT
+{
+    USER_ID: String key maxLength(20);
+    DISPLAY_NAME: String? maxLength(50);
+}
+
+map class Member to MEMBER_ACCOUNT
+{
+    nickname: DISPLAY_NAME;
+}
+
+table POST
+{
+    CREATED_BY_ID: String maxLength(20);
+}
+
+map association MemberHasPosts
+{
+    join MEMBER_ACCOUNT.USER_ID == POST.CREATED_BY_ID;
+}
+
+table POST_TOPIC external
+{
+    POST: String key maxLength(10);
+    LABEL: String key maxLength(30);
+}
+
+map association PostHasTopics
+{
+    join POST.KEY == POST_TOPIC.POST;
+    join POST_TOPIC.LABEL == LABEL.NAME;
+}

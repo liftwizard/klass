@@ -286,8 +286,7 @@ public interface Classifier
 			.collect(foreignKeysByFunction::get)
 			.collect((shared) ->
 				shared.detectIfNone(
-					(foreignKey) ->
-						!foreignKey.getOne().getOwningAssociation().getCriteria().orElseThrow().filtersRows(),
+					(foreignKey) -> !foreignKey.getOne().getOwningAssociation().filtersRows(),
 					shared::getFirst
 				)
 			);

@@ -10,8 +10,186 @@ class ManyToManyTarget
     id: Long id;
 }
 
-association ManyToMany
+association ManyToManyOK
 {
     sources: ManyToManySource[0..*];
     targets: ManyToManyTarget[0..*] owned;
+}
+
+class Employee
+{
+    id: Long id;
+}
+
+association SelfManyToManyOK
+{
+    managers: Employee[0..*];
+    reports : Employee[0..*] owned;
+}
+
+class Recipe
+{
+    id: Long id;
+}
+
+class Ingredient
+{
+    name: String key;
+}
+
+association IrregularPluralOK
+{
+    recipes             : Recipe[0..*];
+    ingredientCollection: Ingredient[0..*] owned;
+}
+
+class Article
+{
+    id: Long id;
+}
+
+class Topic
+{
+    id: Long id;
+}
+
+association WithRelationship
+{
+    articles: Article[0..*];
+    topics  : Topic[0..*] owned;
+
+    relationship this.id == Topic.id
+}
+
+class Student
+{
+    id: Long id;
+}
+
+class Course
+{
+    id: Long id;
+}
+
+association NeitherEndOwned
+{
+    students: Student[0..*];
+    courses : Course[0..*];
+}
+
+class Author
+{
+    id: Long id;
+}
+
+class Book
+{
+    id: Long id;
+}
+
+association UnownedEndRequired
+{
+    authors: Author[1..*];
+    books  : Book[1..*] owned;
+}
+
+class Actor
+{
+    id: Long id;
+}
+
+class Movie
+{
+    id: Long id;
+}
+
+association InvalidModifier
+{
+    actors: Actor[0..*];
+    movies: Movie[0..*] owned final;
+}
+
+class Event
+    systemTemporal
+{
+    id: Long id;
+}
+
+class Venue
+{
+    id: Long id;
+}
+
+association MixedTemporality
+{
+    events: Event[0..*];
+    venues: Venue[0..*] owned;
+}
+
+class Shift
+    validTemporal
+{
+    id: Long id;
+}
+
+class Worker
+{
+    id: Long id;
+}
+
+association ValidTemporalEnd
+{
+    shifts : Shift[0..*];
+    workers: Worker[0..*] owned;
+}
+
+class Draft
+    transient
+{
+    key: String key;
+}
+
+class Reviewer
+{
+    key: String key;
+}
+
+association TransientEnd
+{
+    drafts   : Draft[0..*];
+    reviewers: Reviewer[0..*] owned;
+}
+
+class Person
+{
+    id: Long id;
+}
+
+class Club
+{
+    id: Long id;
+}
+
+association SameSingularEndNames
+{
+    persons: Person[0..*];
+    person : Club[0..*] owned;
+}
+
+class System
+    systemTemporal
+{
+    from: String key;
+}
+
+class Meter
+    systemTemporal
+{
+    id: Long id;
+}
+
+association LinkColumnMatchesSystemColumn
+{
+    systems: System[0..*];
+    meters : Meter[0..*] owned;
 }

@@ -28,7 +28,9 @@ import com.google.common.base.Converter;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.CriteriaEquivalenceKey;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
+import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
+import cool.klass.model.converter.compiler.state.store.StoredJoin;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
 import cool.klass.model.meta.domain.property.AssociationEndImpl.AssociationEndBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AssociationBlockContext;
@@ -94,6 +96,10 @@ public class AntlrAssociation
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	private AntlrRelationship relationship;
+
+	private ImmutableList<StoredJoin> joins = Lists.immutable.empty();
+
+	private boolean hasMapping;
 
 	private AssociationBuilder associationBuilder;
 
@@ -323,10 +329,13 @@ public class AntlrAssociation
 			return;
 		}
 
-		if (this.relationship == null)
+		if (this.isManyToMany())
 		{
-			String message = String.format("Association '%s' has no relationship", this);
-			compilerAnnotationHolder.add("ERR_ASO_REL", message, this);
+			this.reportManyToManyErrors(compilerAnnotationHolder);
+		}
+		else if (this.relationship == null)
+		{
+			this.reportMissingRelationship(compilerAnnotationHolder);
 		}
 		else
 		{
@@ -334,6 +343,201 @@ public class AntlrAssociation
 			this.reportRequiredEndOfFilteredRelationship(compilerAnnotationHolder, this.getSourceEnd());
 			this.reportRequiredEndOfFilteredRelationship(compilerAnnotationHolder, this.getTargetEnd());
 		}
+	}
+
+	private void reportManyToManyErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.relationship != null)
+		{
+			compilerAnnotationHolder.add(
+				"ERR_MTM_REL",
+				"Many-to-many association '%s' must not declare a relationship.".formatted(this),
+				Lists.immutable.with(this.relationship),
+				Lists.immutable
+					.<IAntlrElement>with(this)
+					.newWithAll(this.getEnds().collect(AntlrAssociationEnd::getMultiplicity))
+			);
+		}
+		this.reportManyToManyOwnershipErrors(compilerAnnotationHolder);
+		this.reportManyToManyMultiplicityErrors(compilerAnnotationHolder);
+		this.reportManyToManyModifierErrors(compilerAnnotationHolder);
+		this.reportManyToManyTemporalityErrors(compilerAnnotationHolder);
+		this.reportManyToManyTransientErrors(compilerAnnotationHolder);
+	}
+
+	private void reportManyToManyOwnershipErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.getSourceEnd().ownsLinks() != this.getTargetEnd().ownsLinks())
+		{
+			return;
+		}
+		ImmutableList<AntlrModifier> ownedModifiers = this.getEnds().flatCollect((associationEnd) ->
+			associationEnd.getModifiers().select(AntlrModifier::isOwned)
+		);
+		compilerAnnotationHolder.add(
+			"ERR_MTM_OWN",
+			"Many-to-many association '%s' must have exactly one owned end but '%s' and '%s' are both %s.".formatted(
+				this,
+				this.getSourceEnd().getName(),
+				this.getTargetEnd().getName(),
+				ownedModifiers.isEmpty() ? "unowned" : "owned"
+			),
+			ownedModifiers.isEmpty() ? this.getEnds() : ownedModifiers,
+			ownedModifiers.isEmpty() ?
+				Lists.immutable.with(this) :
+				Lists.immutable.<IAntlrElement>with(this).newWithAll(this.getEnds())
+		);
+	}
+
+	private void reportManyToManyMultiplicityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.getSourceEnd().ownsLinks() == this.getTargetEnd().ownsLinks())
+		{
+			return;
+		}
+
+		AntlrAssociationEnd unownedEnd = this.getSourceEnd().ownsLinks() ? this.getTargetEnd() : this.getSourceEnd();
+		if (!unownedEnd.getMultiplicity().getMultiplicity().isRequired())
+		{
+			return;
+		}
+
+		compilerAnnotationHolder.add(
+			"ERR_MTM_MUL",
+			"Unowned end '%s' of many-to-many association '%s' must be optional.".formatted(unownedEnd, this),
+			Lists.immutable.with(unownedEnd.getMultiplicity()),
+			unownedEnd.getQualifiedNameElements().newWith(this)
+		);
+	}
+
+	private void reportManyToManyModifierErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.getEnds().each((associationEnd) ->
+		{
+			ImmutableList<AntlrModifier> invalidModifiers = associationEnd
+				.getModifiers()
+				.reject(AntlrModifier::isOwned)
+				.toImmutable();
+			if (invalidModifiers.isEmpty())
+			{
+				return;
+			}
+			compilerAnnotationHolder.add(
+				"ERR_MTM_MOD",
+				"Expected the modifiers of '%s', an end of many-to-many association '%s', to be one of [owned] but found %s.".formatted(
+					associationEnd,
+					this,
+					invalidModifiers
+				),
+				invalidModifiers,
+				associationEnd.getQualifiedNameElements().newWith(this)
+			);
+		});
+	}
+
+	private void reportManyToManyTemporalityErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// TODO: Support many-to-many associations between validTemporal classes
+		ImmutableList<AntlrAssociationEnd> validTemporalEnds = this.getEndsWithDistinctTypes().select(
+			(associationEnd) -> associationEnd.getType().isValidTemporal()
+		);
+		validTemporalEnds.each((associationEnd) ->
+			compilerAnnotationHolder.add(
+				"ERR_MTM_TMP",
+				"Many-to-many associations between validTemporal classes are not supported yet, but association '%s' relates '%s'.".formatted(
+					this,
+					associationEnd.getType()
+				),
+				this.getTemporalModifiers(associationEnd.getType()).newWith(associationEnd.getTypeReference()),
+				Lists.immutable.with(associationEnd.getType(), this)
+			)
+		);
+		if (validTemporalEnds.notEmpty())
+		{
+			return;
+		}
+
+		ImmutableList<AntlrAssociationEnd> systemTemporalEnds = this.getEnds().select((associationEnd) ->
+			associationEnd.getType().isSystemTemporal()
+		);
+		if (systemTemporalEnds.size() != 1)
+		{
+			return;
+		}
+
+		AntlrAssociationEnd systemTemporalEnd = systemTemporalEnds.getOnly();
+		AntlrClass systemTemporalType = systemTemporalEnd.getType();
+		AntlrClass otherType = systemTemporalEnd.getOpposite().getType();
+		compilerAnnotationHolder.add(
+			"ERR_MTM_TMP",
+			"Many-to-many association '%s' must relate two systemTemporal classes or none, but '%s' is systemTemporal and '%s' is not.".formatted(
+				this,
+				systemTemporalType,
+				otherType
+			),
+			this.getTemporalModifiers(systemTemporalType).newWith(otherType),
+			Lists.immutable
+				.<IAntlrElement>with(systemTemporalType, this)
+				.newWithAll(this.getEnds().collect(AntlrAssociationEnd::getTypeReference))
+		);
+	}
+
+	private void reportManyToManyTransientErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.getEndsWithDistinctTypes()
+			.select((associationEnd) -> associationEnd.getType().isTransient())
+			.each((associationEnd) ->
+				compilerAnnotationHolder.add(
+					"ERR_MTM_TRN",
+					"Many-to-many association '%s' must not relate transient class '%s'.".formatted(
+						this,
+						associationEnd.getType()
+					),
+					associationEnd
+						.getType()
+						.getAllModifiers()
+						.select(AntlrModifier::isTransient)
+						.collect((modifier) -> (IAntlrElement) modifier)
+						.toImmutable()
+						.newWith(associationEnd.getTypeReference()),
+					Lists.immutable.with(associationEnd.getType(), this)
+				)
+			);
+	}
+
+	private ImmutableList<IAntlrElement> getTemporalModifiers(@Nonnull AntlrClass type)
+	{
+		return type
+			.getAllModifiers()
+			.select(AntlrModifier::isTemporal)
+			.collect((modifier) -> (IAntlrElement) modifier)
+			.toImmutable();
+	}
+
+	private ImmutableList<AntlrAssociationEnd> getEnds()
+	{
+		return Lists.immutable.with(this.getSourceEnd(), this.getTargetEnd());
+	}
+
+	private ImmutableList<AntlrAssociationEnd> getEndsWithDistinctTypes()
+	{
+		return this.getEnds().distinctBy(AntlrAssociationEnd::getType);
+	}
+
+	private void reportMissingRelationship(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// A class without a key and a broken mapping report their own errors
+		if (
+			this.isJoined() ||
+			this.hasMapping ||
+			!this.getSourceEnd().getType().hasKey() ||
+			!this.getTargetEnd().getType().hasKey()
+		)
+		{
+			return;
+		}
+		String message = String.format("Association '%s' has no relationship", this);
+		compilerAnnotationHolder.add("ERR_ASO_REL", message, this);
 	}
 
 	/**
@@ -439,6 +643,42 @@ public class AntlrAssociation
 		this.relationship = Objects.requireNonNull(relationship);
 	}
 
+	@Nonnull
+	public ImmutableList<StoredJoin> getJoins()
+	{
+		return this.joins;
+	}
+
+	public boolean isJoined()
+	{
+		return this.joins.notEmpty();
+	}
+
+	public boolean isMissingReportedJoin()
+	{
+		return (
+			!this.isJoined() &&
+			(this.hasMapping ||
+				this.relationship == null ||
+				this.relationship.getCriteria().getJoinedProperties().notEmpty())
+		);
+	}
+
+	public void setJoins(@Nonnull ImmutableList<StoredJoin> joins)
+	{
+		this.joins = Objects.requireNonNull(joins);
+	}
+
+	public void setHasMapping()
+	{
+		this.hasMapping = true;
+	}
+
+	public boolean hasMapping()
+	{
+		return this.hasMapping;
+	}
+
 	public AntlrAssociationEnd getSourceEnd()
 	{
 		return this.associationEnds.getFirst();
@@ -451,7 +691,7 @@ public class AntlrAssociation
 
 	public boolean isManyToMany()
 	{
-		return this.getSourceEnd().isToMany() && this.getTargetEnd().isToMany();
+		return this.associationEnds.size() == 2 && this.getSourceEnd().isToMany() && this.getTargetEnd().isToMany();
 	}
 
 	/**
@@ -501,6 +741,34 @@ public class AntlrAssociation
 		return Optional.empty();
 	}
 
+	public boolean hasInferredForeignKeyProperties()
+	{
+		return this.getInferredForeignKeyEnd()
+			.filter((foreignKeyEnd) ->
+				foreignKeyEnd
+					.getOpposite()
+					.getType()
+					.getAllKeyProperties()
+					.noneSatisfy((keyProperty) ->
+						foreignKeyEnd
+							.getType()
+							.getDataTypePropertyByName(
+								AntlrAssociation.getForeignKeyName(foreignKeyEnd.getOpposite().getType(), keyProperty)
+							)
+							.isNotFound()
+					)
+			)
+			.isPresent();
+	}
+
+	private static String getForeignKeyName(AntlrClass referencedType, AntlrDataTypeProperty<?> keyProperty)
+	{
+		return (
+			UPPER_TO_LOWER_CAMEL.convert(referencedType.getName()) +
+			LOWER_CAMEL_TO_UPPER_CAMEL.convert(keyProperty.getName())
+		);
+	}
+
 	// source: this.otherTypeKey == OtherType.key
 	// target: this.key == OtherType.thisTypeKey
 	private Optional<String> getRelationshipTextForForeignKeyEnd(AntlrAssociationEnd foreignKeyEnd)
@@ -517,9 +785,7 @@ public class AntlrAssociation
 		var text = keyProperties
 			.collect((each) ->
 			{
-				var foreignKeyName =
-					UPPER_TO_LOWER_CAMEL.convert(referencedType.getName()) +
-					LOWER_CAMEL_TO_UPPER_CAMEL.convert(each.getName());
+				var foreignKeyName = AntlrAssociation.getForeignKeyName(referencedType, each);
 				return isSourceEnd ?
 					"this.%s == %s.%s".formatted(foreignKeyName, referencedType.getName(), each.getName()) :
 					"this.%s == %s.%s".formatted(each.getName(), foreignKeyType.getName(), foreignKeyName);
