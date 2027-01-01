@@ -240,12 +240,8 @@ public class OperatorAntlrCriteria
 		AntlrThisMemberReferencePath thisMemberReferencePath = this.getThisMemberReferencePath();
 		AntlrTypeMemberReferencePath typeMemberReferencePath = this.getTypeMemberReferencePath();
 
-		AntlrDataTypeProperty<?> thisDataTypeProperty = thisMemberReferencePath
-			.getDataTypePropertyReference()
-			.getReferencedDeclaration();
-		AntlrDataTypeProperty<?> typeDataTypeProperty = typeMemberReferencePath
-			.getDataTypePropertyReference()
-			.getReferencedDeclaration();
+		AntlrDataTypeProperty<?> thisDataTypeProperty = thisMemberReferencePath.getDataTypeProperty();
+		AntlrDataTypeProperty<?> typeDataTypeProperty = typeMemberReferencePath.getDataTypeProperty();
 
 		if (sourceEnd.isToMany() && targetEnd.isToMany())
 		{
@@ -300,8 +296,8 @@ public class OperatorAntlrCriteria
 		}
 		return Lists.immutable.with(
 			Tuples.pair(
-				this.getThisMemberReferencePath().getDataTypePropertyReference().getReferencedDeclaration(),
-				this.getTypeMemberReferencePath().getDataTypePropertyReference().getReferencedDeclaration()
+				this.getThisMemberReferencePath().getDataTypeProperty(),
+				this.getTypeMemberReferencePath().getDataTypeProperty()
 			)
 		);
 	}

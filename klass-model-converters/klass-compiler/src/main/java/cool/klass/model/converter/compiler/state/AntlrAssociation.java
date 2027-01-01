@@ -211,16 +211,15 @@ public class AntlrAssociation
 
 		this.associationBuilder.setAssociationEndBuilders(associationEndBuilders);
 
-		if (this.relationship != null)
-		{
-			this.associationBuilder.setCriteriaBuilder(this.relationship.getCriteria().build());
-		}
-
 		return this.associationBuilder;
 	}
 
 	public void build2()
 	{
+		if (this.relationship != null)
+		{
+			this.associationBuilder.setCriteriaBuilder(this.relationship.getCriteria().build());
+		}
 		this.associationEnds.each(AntlrAssociationEnd::build2);
 	}
 

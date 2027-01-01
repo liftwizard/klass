@@ -17,6 +17,7 @@
 package cool.klass.model.converter.compiler.state.store;
 
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
@@ -43,5 +44,14 @@ public record StoredJoin(
 		return this.isReferenceHeldBySource ?
 			this.columnPairs.collect(Pair::getOne) :
 			this.columnPairs.collect(Pair::getTwo);
+	}
+
+	@Nonnull
+	public Optional<StoredColumn> findReferencedColumn(@Nonnull StoredColumn referenceColumn)
+	{
+		return this.columnPairs
+			.collect((pair) -> this.isReferenceHeldBySource ? pair : pair.swap())
+			.detectOptional((pair) -> pair.getOne() == referenceColumn)
+			.map(Pair::getTwo);
 	}
 }

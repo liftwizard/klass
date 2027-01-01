@@ -176,12 +176,11 @@ public final class AssociationImpl
 				AssociationEndBuilder::build
 			);
 			this.element.setAssociationEnds(associationEnds);
-
-			this.element.setCriteria(this.criteriaBuilder.map(AbstractCriteriaBuilder::build));
 		}
 
 		public void build2()
 		{
+			this.element.setCriteria(this.criteriaBuilder.map(AbstractCriteriaBuilder::build));
 			this.associationEndBuilders.each(AssociationEndBuilder::build2);
 		}
 	}

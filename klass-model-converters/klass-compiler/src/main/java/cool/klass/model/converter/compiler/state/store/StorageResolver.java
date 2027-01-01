@@ -19,6 +19,7 @@ package cool.klass.model.converter.compiler.state.store;
 import java.util.LinkedHashMap;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 
 import javax.annotation.Nonnull;
 
@@ -43,7 +44,6 @@ import cool.klass.model.meta.domain.store.StorageBuilder.ColumnDefinition;
 import cool.klass.model.meta.domain.store.StorageBuilder.JoinDefinition;
 import cool.klass.model.meta.domain.store.StorageBuilder.PropertyMappingDefinition;
 import cool.klass.model.meta.domain.store.StorageBuilder.TableDefinition;
-import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -117,6 +117,14 @@ public class StorageResolver
 			.valuesView()
 			.each((storedClass) -> storedClass.klass().setKeyColumns(this.getOrderedKeyColumns(storedClass.table())));
 
+		this.domainModel.getReferenceComparisons().each((path) ->
+			path
+				.getComparedReference()
+				.filter((associationEnd) -> associationEnd.getOwningClassifier() == path.getReferencedClass())
+				.flatMap(this::findReferencePath)
+				.ifPresent(path::setComparedKeyPath)
+		);
+
 		this.reportUnusedTables();
 		this.reportUnfilledColumns();
 		this.joinsByAssociation.forEachKeyValue(this::reportSingleChild);
@@ -146,6 +154,42 @@ public class StorageResolver
 	{
 		this.joinsByAssociation.put(association, joins);
 		association.setJoins(joins);
+	}
+
+	@Nonnull
+	private Optional<StoredKeyPath> findReferencePath(@Nonnull AntlrAssociationEnd associationEnd)
+	{
+		// An optional reference can share a required column with another reference, which says nothing about whether it exists
+		ImmutableList<StoredColumn> columns = this.getReferenceColumns(associationEnd);
+		return columns
+			.detectOptional(StoredColumn::isOptional)
+			.or(columns::getFirstOptional)
+			.flatMap((column) -> this.findPathThrough(associationEnd, column));
+	}
+
+	private Optional<StoredKeyPath> findPathThrough(AntlrAssociationEnd associationEnd, StoredColumn referenceColumn)
+	{
+		return this.joinsByAssociation
+			.get(associationEnd.getOwningAssociation())
+			.getOnly()
+			.findReferencedColumn(referenceColumn)
+			.flatMap(this::findKeyPath)
+			.map((keyPath) -> keyPath.through(associationEnd));
+	}
+
+	private Optional<StoredKeyPath> findKeyPath(StoredColumn column)
+	{
+		return this.findProperty(column)
+			.map((property) -> new StoredKeyPath(Lists.immutable.empty(), property))
+			.or(() ->
+				this.getReferences(column)
+					.asLazy()
+					.collect(StoredReference::associationEnd)
+					.select((associationEnd) -> this.getReferenceColumns(associationEnd).contains(column))
+					.collect((associationEnd) -> this.findPathThrough(associationEnd, column))
+					.detectOptional(Optional::isPresent)
+					.flatMap(Function.identity())
+			);
 	}
 
 	// </editor-fold>
