@@ -267,7 +267,7 @@ public class ReladomoObjectFileGenerator
 		relationshipType.setRelatedIsDependent(associationEnd.isOwned());
 		relationshipType.setRelatedObject(associationEnd.getType().getName());
 		String relationshipString = this.getRelationshipString(
-			associationEnd.getOwningAssociation().getCriteria(),
+			associationEnd.getOwningAssociation().getCriteria().orElseThrow(),
 			reverse
 		);
 		relationshipType._setValue(relationshipString);
