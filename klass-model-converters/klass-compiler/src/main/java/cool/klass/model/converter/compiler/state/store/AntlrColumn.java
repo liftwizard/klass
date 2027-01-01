@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrNamedElement;
+import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
@@ -164,6 +165,37 @@ public class AntlrColumn
 			"Cannot find enumeration '%s'.".formatted(this.dataTypeReference.getElementContext().getText()),
 			this.dataTypeReference
 		);
+	}
+
+	public void reportModifierErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		if (this.modifiers.size() > 1)
+		{
+			compilerAnnotationHolder.add(
+				"ERR_DUP_MOD",
+				"Duplicate modifier '%s'.".formatted(this.modifiers.getFirst()),
+				this.modifiers
+			);
+		}
+		this.optionalMarker
+			.filter((marker) -> this.isKey())
+			.ifPresent((marker) ->
+				compilerAnnotationHolder.add(
+					"ERR_COL_KEY",
+					"Key column '%s' is optional.".formatted(this),
+					Lists.immutable.with(marker, this.modifiers.getFirst()),
+					Lists.immutable.with(this, this.owningTable)
+				)
+			);
+		if (this.getType() == AntlrPrimitiveType.TEMPORAL_RANGE)
+		{
+			compilerAnnotationHolder.add(
+				"ERR_COL_TYP",
+				"Column '%s' has type '%s', which no column can store.".formatted(this, this.getType().getName()),
+				Lists.immutable.with(this.dataTypeReference),
+				Lists.immutable.with(this, this.owningTable)
+			);
+		}
 	}
 
 	@Override

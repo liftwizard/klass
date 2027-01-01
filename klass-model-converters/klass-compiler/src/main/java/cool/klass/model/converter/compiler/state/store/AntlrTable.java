@@ -20,6 +20,7 @@ import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
 
+import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrCompilationUnit;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -118,5 +119,20 @@ public class AntlrTable
 	public ImmutableList<AntlrStorageKeyword> getModifiers(@Nonnull String keyword)
 	{
 		return this.modifiers.select((modifier) -> modifier.toString().equals(keyword));
+	}
+
+	public void reportModifierErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.modifiers
+			.distinctBy(AntlrStorageKeyword::toString)
+			.collect((modifier) -> this.getModifiers(modifier.toString()))
+			.select((duplicates) -> duplicates.size() > 1)
+			.each((duplicates) ->
+				compilerAnnotationHolder.add(
+					"ERR_DUP_MOD",
+					"Duplicate modifier '%s'.".formatted(duplicates.getFirst()),
+					duplicates
+				)
+			);
 	}
 }
