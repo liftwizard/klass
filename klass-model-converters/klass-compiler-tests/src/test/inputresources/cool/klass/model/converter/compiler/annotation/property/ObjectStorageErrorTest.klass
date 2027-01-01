@@ -171,12 +171,12 @@ user AuditUser
     userId: String key userId minLength(64) maxLength(64);
 }
 
-// The audited macro declares createdById in another compilation unit
 class AuditedDigest
     audited
 {
-    id     : Long id;
-    content: String objectStorage(this.createdById, "sha256");
+    id         : Long id;
+    createdById: String createdBy minLength(64) maxLength(64);
+    content    : String objectStorage(this.createdById, "sha256");
 }
 
 class ShortDigest

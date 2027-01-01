@@ -72,9 +72,15 @@ public class AuditAssociationInferencePhase
 			.anySatisfy(predicate);
 	}
 
-	private boolean hasAuditDataTypeProperty(Predicate<? super AntlrDataTypeProperty> predicate)
+	private boolean needsAuditReference(
+		Predicate<? super AntlrReferenceProperty> referencePredicate,
+		Predicate<? super AntlrDataTypeProperty> dataTypePredicate
+	)
 	{
-		return this.compilerState.getCompilerWalk().getKlass().getAllDataTypeProperties().count(predicate) == 1;
+		return (
+			!this.hasAuditReferenceProperty(referencePredicate) &&
+			this.compilerState.getCompilerWalk().getKlass().getAllDataTypeProperties().count(dataTypePredicate) <= 1
+		);
 	}
 
 	private void addAuditProperties()
@@ -91,12 +97,14 @@ public class AuditAssociationInferencePhase
 			return;
 		}
 
-		boolean needsCreatedBy =
-			!this.hasAuditReferenceProperty(AntlrReferenceProperty::isCreatedBy) &&
-			this.hasAuditDataTypeProperty(AntlrDataTypeProperty::isCreatedBy);
-		boolean needsLastUpdatedBy =
-			!this.hasAuditReferenceProperty(AntlrReferenceProperty::isLastUpdatedBy) &&
-			this.hasAuditDataTypeProperty(AntlrDataTypeProperty::isLastUpdatedBy);
+		boolean needsCreatedBy = this.needsAuditReference(
+			AntlrReferenceProperty::isCreatedBy,
+			AntlrDataTypeProperty::isCreatedBy
+		);
+		boolean needsLastUpdatedBy = this.needsAuditReference(
+			AntlrReferenceProperty::isLastUpdatedBy,
+			AntlrDataTypeProperty::isLastUpdatedBy
+		);
 
 		if (!needsCreatedBy && !needsLastUpdatedBy)
 		{
@@ -166,7 +174,20 @@ public class AuditAssociationInferencePhase
 
 		String finalModifier = isFinal ? " final" : "";
 
-		AntlrDataTypeProperty<?> auditProperty = klass.getAllDataTypeProperties().detect(predicate);
+		String relationshipSourceCode = klass
+			.getAllDataTypeProperties()
+			.detectOptional(predicate)
+			.map(
+				(auditProperty) ->
+					"\n    relationship this." +
+					auditProperty.getName() +
+					" == " +
+					userClass.getName() +
+					"." +
+					userIdPropertyName +
+					"\n"
+			)
+			.orElse("");
 
 		// language=Klass
 		return (
@@ -191,14 +212,7 @@ public class AuditAssociationInferencePhase
 			modifier +
 			finalModifier +
 			";\n" +
-			"\n" +
-			"    relationship this." +
-			auditProperty.getName() +
-			" == " +
-			userClass.getName() +
-			"." +
-			userIdPropertyName +
-			"\n" +
+			relationshipSourceCode +
 			"}\n"
 		);
 	}

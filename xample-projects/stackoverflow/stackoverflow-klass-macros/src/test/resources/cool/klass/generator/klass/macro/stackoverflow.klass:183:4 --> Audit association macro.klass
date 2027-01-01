@@ -12,6 +12,4 @@ association QuestionVoteHasLastUpdatedBy
 {
     questionVoteLastUpdatedBy: QuestionVote[0..*];
     lastUpdatedBy: User[1..1] lastUpdatedBy;
-
-    relationship this.lastUpdatedById == User.userId
 }

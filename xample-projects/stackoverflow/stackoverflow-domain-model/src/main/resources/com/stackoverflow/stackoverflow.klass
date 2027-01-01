@@ -377,13 +377,13 @@ service AnswerResource on Answer
         {
             multiplicity: one;
             criteria    : this.id == id;
-            authorize   : this.createdById == user;
+            authorize   : this.createdBy.userId == user;
         }
         DELETE
         {
             multiplicity: one;
             criteria    : this.id == id;
-            authorize   : this.createdById == user;
+            authorize   : this.createdBy.userId == user;
         }
     /question/{questionId: Long[1..1]}/answers
         GET

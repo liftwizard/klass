@@ -9,6 +9,7 @@ user Member
 class Post
     systemTemporal
     versioned
+    audited
 {
     key: String key maxLength(10);
     title: String maxLength(100);
@@ -17,6 +18,7 @@ class Post
 class Label
     systemTemporal
     versioned
+    audited
 {
     name: String key maxLength(30);
 }
@@ -85,7 +87,7 @@ class ImageAttachment
 
 association MemberHasPosts
 {
-    author: Member[1..1];
+    author: Member[1..1] createdBy;
     posts: Post[0..*];
 }
 

@@ -9,6 +9,8 @@ user User systemTemporal versioned
 class DummyClass systemTemporal versioned audited
 {
     id: Long id;
+    createdById: String createdBy;
+    lastUpdatedById: String lastUpdatedBy;
 }
 
 association CreatedBy

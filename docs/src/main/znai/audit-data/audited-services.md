@@ -24,17 +24,17 @@ She can GET http://.../api/question/1 to get the full body.
 	"body": "example body",
 	"systemFrom": "2017-12-31T23:59:59.000Z",
 	"systemTo": null,
-	"createdById": "Alice",
+	"createdBy": { "userId": "Alice" },
 	"createdOn": "2017-12-31T23:59:59.000Z",
-	"lastUpdatedById": "Alice",
+	"lastUpdatedBy": { "userId": "Alice" },
 	"answers": [],
 	"version": {
 		"number": 1,
 		"systemFrom": "2017-12-31T23:59:59.000Z",
 		"systemTo": null,
-		"createdById": "Alice",
+		"createdBy": { "userId": "Alice" },
 		"createdOn": "2017-12-31T23:59:59.000Z",
-		"lastUpdatedById": "Alice"
+		"lastUpdatedBy": { "userId": "Alice" }
 	}
 }
 ```
@@ -42,7 +42,7 @@ She can GET http://.../api/question/1 to get the full body.
 - `id` was set to 1. The next created question will be 2. The next Answer will be 1. Each type gets its own sequence.
 - `systemFrom` was set to December 31. `systemTo` is null, indicating that there is no phase-out time; that this data is currently active.
 - `createdOn` matches `systemFrom` for now.
-- `createdById` matches `lastUpdatedById` for now.
+- `createdBy` matches `lastUpdatedBy` for now.
 - The audit properties appear duplicated on the version.
 
 ### Update
@@ -70,17 +70,17 @@ He can GET http://.../api/question/1 to get the full body.
 	"body": "edited body",
 	"systemFrom": "2018-01-01T23:59:59.000Z",
 	"systemTo": null,
-	"createdById": "Alice",
+	"createdBy": { "userId": "Alice" },
 	"createdOn": "2017-12-31T23:59:59.000Z",
-	"lastUpdatedById": "Bob",
+	"lastUpdatedBy": { "userId": "Bob" },
 	"answers": [],
 	"version": {
 		"number": 2,
 		"systemFrom": "2018-01-01T23:59:59.000Z",
 		"systemTo": null,
-		"createdById": "Alice",
+		"createdBy": { "userId": "Alice" },
 		"createdOn": "2017-12-31T23:59:59.000Z",
-		"lastUpdatedById": "Bob"
+		"lastUpdatedBy": { "userId": "Bob" }
 	}
 }
 ```
@@ -88,8 +88,8 @@ He can GET http://.../api/question/1 to get the full body.
 - `systemFrom` was set to January 1. `systemTo` is null again.
 - Version 1 (which we'll look at next) had its `systemTo` updated to the same time, January 1.
 - The version number was updated to 2.
-- `lastUpdatedById` was updated to Bob.
-- `createdById` and `createdOn` are unchanged.
+- `lastUpdatedBy` was updated to Bob.
+- `createdBy` and `createdOn` are unchanged.
 
 ### Read by version
 
@@ -118,17 +118,17 @@ Leaving off the version query parameter would give the latest version. But now w
 	"body": "example body",
 	"systemFrom": "2017-12-31T23:59:59.000Z",
 	"systemTo": "2018-01-01T23:59:59.000Z",
-	"createdById": "Alice",
+	"createdBy": { "userId": "Alice" },
 	"createdOn": "2017-12-31T23:59:59.000Z",
-	"lastUpdatedById": "Alice",
+	"lastUpdatedBy": { "userId": "Alice" },
 	"answers": [],
 	"version": {
 		"number": 1,
 		"systemFrom": "2017-12-31T23:59:59.000Z",
 		"systemTo": "2018-01-01T23:59:59.000Z",
-		"createdById": "Alice",
+		"createdBy": { "userId": "Alice" },
 		"createdOn": "2017-12-31T23:59:59.000Z",
-		"lastUpdatedById": "Alice"
+		"lastUpdatedBy": { "userId": "Alice" }
 	}
 }
 ```

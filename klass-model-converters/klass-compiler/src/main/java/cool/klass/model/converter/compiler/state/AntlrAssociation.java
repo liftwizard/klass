@@ -743,6 +743,10 @@ public class AntlrAssociation
 	public boolean hasInferredForeignKeyProperties()
 	{
 		return this.getInferredForeignKeyEnd()
+			.filter(
+				(foreignKeyEnd) ->
+					!foreignKeyEnd.getOpposite().isCreatedBy() && !foreignKeyEnd.getOpposite().isLastUpdatedBy()
+			)
 			.filter((foreignKeyEnd) ->
 				foreignKeyEnd
 					.getOpposite()

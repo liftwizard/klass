@@ -1028,9 +1028,16 @@ public class StorageResolver
 
 	private static String getReferenceColumnName(AntlrAssociationEnd referenceEnd, StoredColumn keyColumn)
 	{
-		return referenceEnd.isVersioned() ?
-			keyColumn.getName() :
-			StorageResolver.toStorageName(referenceEnd.getName()) + "_" + keyColumn.getName();
+		if (referenceEnd.isVersioned())
+		{
+			return keyColumn.getName();
+		}
+		String endName = StorageResolver.toStorageName(referenceEnd.getName());
+		// These are the columns of the properties that audited classes had, so that existing tables stay valid
+		boolean isNamedAfterAuditModifier =
+			(referenceEnd.isCreatedBy() && "CREATED_BY".equals(endName)) ||
+			(referenceEnd.isLastUpdatedBy() && "LAST_UPDATED_BY".equals(endName));
+		return endName + "_" + (isNamedAfterAuditModifier ? "ID" : keyColumn.getName());
 	}
 
 	private void completeVersionJoin(AntlrAssociation association)
