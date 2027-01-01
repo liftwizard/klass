@@ -29,6 +29,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReference;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceOwner;
 import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.ServiceProjectionDispatchBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ArgumentListContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
@@ -36,6 +37,7 @@ import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrServiceProjectionDispatch
 	extends AntlrElement
+	implements AntlrProjectionReferenceOwner
 {
 	@Nonnull
 	private final AntlrService service;
@@ -75,6 +77,7 @@ public class AntlrServiceProjectionDispatch
 		return this.getEntireContext();
 	}
 
+	@Override
 	public void enterProjectionReference(@Nonnull AntlrProjectionReference projectionReference)
 	{
 		if (this.projectionReference != null)
