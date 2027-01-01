@@ -42,16 +42,30 @@ public class AntlrParameterizedProperty
 	public static final AntlrParameterizedProperty AMBIGUOUS = new AntlrParameterizedProperty(
 		new ParameterizedPropertyContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrClass.AMBIGUOUS
-	);
+	)
+	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+	};
 
 	public static final AntlrParameterizedProperty NOT_FOUND = new AntlrParameterizedProperty(
 		new ParameterizedPropertyContext(NOT_FOUND_PARENT, -1),
 		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrClass.NOT_FOUND
-	);
+	)
+	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+	};
 
 	// @Nonnull
 	// private final ImmutableList<AntlrParameterizedPropertyModifier> parameterizedPropertyModifiers;
@@ -68,12 +82,18 @@ public class AntlrParameterizedProperty
 	public AntlrParameterizedProperty(
 		@Nonnull ParameterizedPropertyContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClass owningClass
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.owningClass = Objects.requireNonNull(owningClass);
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

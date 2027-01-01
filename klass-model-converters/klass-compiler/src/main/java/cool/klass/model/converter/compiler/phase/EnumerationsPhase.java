@@ -28,7 +28,6 @@ import cool.klass.model.converter.compiler.state.value.literal.AntlrStringLitera
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPrettyNameContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.RuleContext;
 
 public class EnumerationsPhase
@@ -47,12 +46,10 @@ public class EnumerationsPhase
 	{
 		super.enterEnumerationDeclaration(ctx);
 
-		IdentifierContext identifier = ctx.identifier();
 		this.enumeration = new AntlrEnumeration(
 			ctx,
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
-			this.compilerState.getOrdinal(ctx),
-			identifier
+			this.compilerState.getOrdinal(ctx)
 		);
 	}
 
@@ -76,7 +73,6 @@ public class EnumerationsPhase
 		var enumerationLiteral = new AntlrEnumerationLiteral(
 			ctx,
 			this.enumeration.getNumLiterals() + 1,
-			ctx.identifier(),
 			prettyName,
 			this.enumeration
 		);

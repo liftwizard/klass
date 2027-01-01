@@ -26,7 +26,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 
 public class AssociationPhase
 	extends ReferencePropertyPhase
@@ -47,12 +46,10 @@ public class AssociationPhase
 			throw new IllegalStateException();
 		}
 
-		IdentifierContext identifier = ctx.identifier();
 		this.association = new AntlrAssociation(
 			ctx,
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
-			this.compilerState.getOrdinal(ctx),
-			identifier
+			this.compilerState.getOrdinal(ctx)
 		);
 		this.compilerState.getDomainModel().enterAssociationDeclaration(this.association);
 
@@ -83,7 +80,6 @@ public class AssociationPhase
 		var associationEnd = new AntlrAssociationEnd(
 			ctx,
 			this.association.getNumAssociationEnds() + 1,
-			ctx.identifier(),
 			this.association
 		);
 

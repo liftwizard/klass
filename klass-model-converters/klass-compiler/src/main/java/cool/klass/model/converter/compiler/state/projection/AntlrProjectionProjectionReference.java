@@ -35,6 +35,7 @@ import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty
 import cool.klass.model.converter.compiler.state.value.AntlrReferencePropertyReference;
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionProjectionReferenceImpl.ProjectionProjectionReferenceBuilder;
+import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
 import org.eclipse.collections.api.factory.Lists;
 
@@ -59,7 +60,7 @@ public class AntlrProjectionProjectionReference
 		@Nonnull AntlrProjectionParent antlrProjectionParent
 	)
 	{
-		super(elementContext, ordinal, elementContext.referencePropertyReference().identifier());
+		super(elementContext, ordinal);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 	}
 
@@ -104,6 +105,13 @@ public class AntlrProjectionProjectionReference
 	public AntlrReferencePropertyReference getPropertyReference()
 	{
 		return this.referencePropertyReference;
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().referencePropertyReference().identifier();
 	}
 
 	@Nonnull

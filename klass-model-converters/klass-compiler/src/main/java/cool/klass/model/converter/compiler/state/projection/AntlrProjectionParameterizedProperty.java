@@ -31,6 +31,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrParameterizedPropert
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
+import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 
 // TODO: Support parameterized properties in projections
@@ -51,7 +52,7 @@ public class AntlrProjectionParameterizedProperty
 		@Nonnull AntlrProjectionParent antlrProjectionParent
 	)
 	{
-		super(elementContext, ordinal, elementContext.parameterizedPropertyReference().identifier());
+		super(elementContext, ordinal);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 	}
 
@@ -114,6 +115,13 @@ public class AntlrProjectionParameterizedProperty
 				this.getElementContext().PUNCTUATION_COMMA().getSymbol()
 			)
 		);
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().parameterizedPropertyReference().identifier();
 	}
 
 	@Nonnull

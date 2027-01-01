@@ -41,10 +41,16 @@ public class AntlrEnumeration
 	public static final AntlrEnumeration AMBIGUOUS = new AntlrEnumeration(
 		new EnumerationDeclarationContext(AMBIGUOUS_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
-		-1,
-		new IdentifierContext(AMBIGUOUS_PARENT, -1)
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -57,10 +63,16 @@ public class AntlrEnumeration
 	public static final AntlrEnumeration NOT_FOUND = new AntlrEnumeration(
 		new EnumerationDeclarationContext(NOT_FOUND_PARENT, -1),
 		AntlrCompilationUnit.NOT_FOUND,
-		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -78,11 +90,10 @@ public class AntlrEnumeration
 	public AntlrEnumeration(
 		@Nonnull EnumerationDeclarationContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
+		int ordinal
 	)
 	{
-		super(elementContext, compilationUnitState, ordinal, nameContext);
+		super(elementContext, compilationUnitState, ordinal);
 	}
 
 	public int getNumLiterals()
@@ -125,6 +136,13 @@ public class AntlrEnumeration
 
 		this.enumerationBuilder.setEnumerationLiteralBuilders(enumerationLiteralBuilders);
 		return this.enumerationBuilder;
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

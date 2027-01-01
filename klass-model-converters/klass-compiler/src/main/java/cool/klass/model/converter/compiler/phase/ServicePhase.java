@@ -30,7 +30,6 @@ import cool.klass.model.converter.compiler.state.service.AntlrServiceProjectionD
 import cool.klass.model.converter.compiler.state.service.AntlrVerb;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
 import cool.klass.model.meta.domain.api.service.Verb;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
@@ -60,15 +59,13 @@ public class ServicePhase
 	{
 		super.enterServiceGroupDeclaration(ctx);
 
-		IdentifierContext nameContext = ctx.identifier();
 		String serviceClassName = ctx.classReference().getText();
 		AntlrClass klass = this.compilerState.getDomainModel().getClassByName(serviceClassName);
 
 		this.serviceGroup = new AntlrServiceGroup(
 			ctx,
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
-			this.compilerState.getOrdinal(ctx),
-			nameContext
+			this.compilerState.getOrdinal(ctx)
 		);
 		this.serviceGroup.enterClassReference(new AntlrClassReference(ctx.classReference(), this.serviceGroup, klass));
 	}

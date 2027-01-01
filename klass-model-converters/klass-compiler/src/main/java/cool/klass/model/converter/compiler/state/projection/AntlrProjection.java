@@ -46,11 +46,17 @@ public class AntlrProjection
 	public static final AntlrProjection AMBIGUOUS = new AntlrProjection(
 		new ProjectionDeclarationContext(AMBIGUOUS_PARENT, -1),
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		AntlrCompilationUnit.AMBIGUOUS,
 		"ambiguous"
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -70,11 +76,17 @@ public class AntlrProjection
 	public static final AntlrProjection NOT_FOUND = new AntlrProjection(
 		new ProjectionDeclarationContext(NOT_FOUND_PARENT, -1),
 		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrCompilationUnit.NOT_FOUND,
 		"not found"
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -103,12 +115,11 @@ public class AntlrProjection
 	public AntlrProjection(
 		@Nonnull ProjectionDeclarationContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
 		String packageName
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 		this.packageName = Objects.requireNonNull(packageName);
 	}
@@ -158,6 +169,13 @@ public class AntlrProjection
 			this.getElementContext().getStart(),
 			this.getElementContext().projectionBlock().getStart()
 		);
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

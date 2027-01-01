@@ -85,7 +85,6 @@ public class PropertyPhase
 		var associationEndSignature = new AntlrAssociationEndSignature(
 			ctx,
 			compilerWalk.getNumClassifierMembers(),
-			ctx.identifier(),
 			this.getClassifier()
 		);
 		this.classifierReferenceOwner = associationEndSignature;
@@ -115,7 +114,6 @@ public class PropertyPhase
 		var primitiveProperty = new AntlrPrimitiveProperty(
 			ctx,
 			compilerWalk.getNumClassifierMembers(),
-			ctx.identifier(),
 			this.getClassifier(),
 			isOptional
 		);
@@ -140,7 +138,6 @@ public class PropertyPhase
 		var enumerationProperty = new AntlrEnumerationProperty(
 			ctx,
 			compilerWalk.getNumClassifierMembers(),
-			ctx.identifier(),
 			this.getClassifier(),
 			isOptional
 		);

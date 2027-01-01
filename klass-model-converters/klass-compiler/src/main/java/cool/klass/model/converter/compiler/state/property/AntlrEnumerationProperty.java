@@ -42,11 +42,17 @@ public class AntlrEnumerationProperty
 	public static final AntlrEnumerationProperty NOT_FOUND = new AntlrEnumerationProperty(
 		new EnumerationPropertyContext(NOT_FOUND_PARENT, -1),
 		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
 		AntlrClassifier.NOT_FOUND,
 		false
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Nonnull
 		@Override
 		public AntlrEnumeration getType()
@@ -70,12 +76,11 @@ public class AntlrEnumerationProperty
 	public AntlrEnumerationProperty(
 		@Nonnull EnumerationPropertyContext elementContext,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrClassifier owningClassifier,
 		boolean isOptional
 	)
 	{
-		super(elementContext, ordinal, nameContext, owningClassifier, isOptional);
+		super(elementContext, ordinal, owningClassifier, isOptional);
 	}
 
 	@Nonnull
@@ -207,6 +212,13 @@ public class AntlrEnumerationProperty
 	}
 
 	// </editor-fold>
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
+	}
 
 	@Nonnull
 	@Override

@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.grammar.KlassParser.PackageDeclarationContext;
-import org.antlr.v4.runtime.ParserRuleContext;
+import cool.klass.model.meta.grammar.KlassParser.PackageNameContext;
 
 public class AntlrPackage
 	extends AntlrNamedElement
@@ -33,11 +33,10 @@ public class AntlrPackage
 	public AntlrPackage(
 		@Nonnull PackageDeclarationContext elementContext,
 		int ordinal,
-		@Nonnull ParserRuleContext nameContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState
 	)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 	}
 
@@ -46,6 +45,13 @@ public class AntlrPackage
 	public PackageDeclarationContext getElementContext()
 	{
 		return (PackageDeclarationContext) super.getElementContext();
+	}
+
+	@Nonnull
+	@Override
+	public PackageNameContext getNameContext()
+	{
+		return this.getElementContext().packageName();
 	}
 
 	@Override

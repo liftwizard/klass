@@ -29,7 +29,6 @@ import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
@@ -45,13 +44,9 @@ public abstract class AntlrProjectionParent
 
 	protected AntlrProjectionBlock block;
 
-	protected AntlrProjectionParent(
-		@Nonnull ParserRuleContext elementContext,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
-	)
+	protected AntlrProjectionParent(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
-		super(elementContext, ordinal, nameContext);
+		super(elementContext, ordinal);
 	}
 
 	public void enterBlock(@Nonnull AntlrProjectionBlock block)

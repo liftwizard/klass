@@ -62,10 +62,16 @@ public class AntlrClass
 		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT,
 		false
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -103,10 +109,16 @@ public class AntlrClass
 		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT,
 		false
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public String toString()
 		{
@@ -171,11 +183,10 @@ public class AntlrClass
 		@Nonnull ClassDeclarationContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
 		int ordinal,
-		@Nonnull IdentifierContext nameContext,
 		boolean isUser
 	)
 	{
-		super(elementContext, compilationUnitState, ordinal, nameContext);
+		super(elementContext, compilationUnitState, ordinal);
 		this.isUser = isUser;
 	}
 
@@ -762,6 +773,13 @@ public class AntlrClass
 	public ClassDeclarationContext getElementContext()
 	{
 		return (ClassDeclarationContext) super.getElementContext();
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().classHeader().identifier();
 	}
 
 	@Override

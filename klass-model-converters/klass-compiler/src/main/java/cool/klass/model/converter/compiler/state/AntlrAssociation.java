@@ -58,10 +58,16 @@ public class AntlrAssociation
 	public static final AntlrAssociation AMBIGUOUS = new AntlrAssociation(
 		new AssociationDeclarationContext(AMBIGUOUS_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
-		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public void enterAssociationEnd(@Nonnull AntlrAssociationEnd associationEnd)
 		{
@@ -76,10 +82,16 @@ public class AntlrAssociation
 	public static final AntlrAssociation NOT_FOUND = new AntlrAssociation(
 		new AssociationDeclarationContext(NOT_FOUND_PARENT, -1),
 		AntlrCompilationUnit.NOT_FOUND,
-		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public void enterAssociationEnd(@Nonnull AntlrAssociationEnd associationEnd)
 		{
@@ -101,11 +113,17 @@ public class AntlrAssociation
 	public AntlrAssociation(
 		@Nonnull AssociationDeclarationContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
+		int ordinal
 	)
 	{
-		super(elementContext, compilationUnitState, ordinal, nameContext);
+		super(elementContext, compilationUnitState, ordinal);
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().identifier();
 	}
 
 	@Nonnull

@@ -45,10 +45,16 @@ public class AntlrInterface
 	public static final AntlrInterface AMBIGUOUS = new AntlrInterface(
 		new InterfaceDeclarationContext(AMBIGUOUS_PARENT, -1),
 		AntlrCompilationUnit.AMBIGUOUS,
-		-1,
-		AMBIGUOUS_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return AMBIGUOUS_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 		{
@@ -63,10 +69,16 @@ public class AntlrInterface
 	public static final AntlrInterface NOT_FOUND = new AntlrInterface(
 		new InterfaceDeclarationContext(NOT_FOUND_PARENT, -1),
 		AntlrCompilationUnit.NOT_FOUND,
-		-1,
-		NOT_FOUND_IDENTIFIER_CONTEXT
+		-1
 	)
 	{
+		@Nonnull
+		@Override
+		public IdentifierContext getNameContext()
+		{
+			return NOT_FOUND_IDENTIFIER_CONTEXT;
+		}
+
 		@Override
 		public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 		{
@@ -96,11 +108,10 @@ public class AntlrInterface
 	public AntlrInterface(
 		@Nonnull InterfaceDeclarationContext elementContext,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
-		int ordinal,
-		@Nonnull IdentifierContext nameContext
+		int ordinal
 	)
 	{
-		super(elementContext, compilationUnitState, ordinal, nameContext);
+		super(elementContext, compilationUnitState, ordinal);
 	}
 
 	public InterfaceBuilder build1()
@@ -293,6 +304,13 @@ public class AntlrInterface
 	public InterfaceDeclarationContext getElementContext()
 	{
 		return (InterfaceDeclarationContext) super.getElementContext();
+	}
+
+	@Nonnull
+	@Override
+	public IdentifierContext getNameContext()
+	{
+		return this.getElementContext().interfaceHeader().identifier();
 	}
 
 	@Override
