@@ -38,43 +38,5 @@
 			"display": null
 		}
 	],
-	"criteria":
-	{
-		"__typename": "klass.model.meta.domain.OperatorCriteria",
-		"operator": "==",
-		"sourceExpressionValue":
-		{
-			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-			"klass":
-			{
-				"name": "User"
-			},
-			"associationEnds": [],
-			"dataTypeProperty":
-			{
-				"owningClassifier":
-				{
-					"name": "User"
-				},
-				"name": "userId"
-			}
-		},
-		"targetExpressionValue":
-		{
-			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-			"klass":
-			{
-				"name": "UserVersion"
-			},
-			"associationEnds": [],
-			"dataTypeProperty":
-			{
-				"owningClassifier":
-				{
-					"name": "UserVersion"
-				},
-				"name": "userId"
-			}
-		}
-	}
+	"criteria": null
 }

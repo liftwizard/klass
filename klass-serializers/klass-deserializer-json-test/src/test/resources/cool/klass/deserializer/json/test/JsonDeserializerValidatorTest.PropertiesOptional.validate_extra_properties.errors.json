@@ -1,4 +1,5 @@
 [
+	"Error at PropertiesOptional.version. No such property 'PropertiesOptionalVersion.propertiesOptionalId' but got 1. Expected properties: number, propertiesOptional.",
 	"Error at PropertiesOptional.system. Didn't expect to receive value for temporal range property 'PropertiesOptional.system: TemporalRange?' but value was string: \"1999-12-31T23:59:59.999Z\".",
 	"Error at PropertiesOptional.createdById. Didn't expect to receive value for audit property 'PropertiesOptional.createdById: String' but value was string: \"test user 1\".",
 	"Error at PropertiesOptional.lastUpdatedById. Didn't expect to receive value for audit property 'PropertiesOptional.lastUpdatedById: String' but value was string: \"test user 1\".",
