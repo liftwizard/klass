@@ -263,7 +263,7 @@ public class AntlrProjectionDataTypeProperty
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference(this.dataTypeProperty))
+		if (!this.isForwardReference())
 		{
 			return;
 		}

@@ -194,11 +194,12 @@ public class AntlrServiceGroup
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		AntlrClass klass = this.classReference.getReferencedDeclaration();
-		if (!this.isForwardReference(klass))
+		if (!this.classReference.isForwardReference())
 		{
 			return;
 		}
+
+		AntlrClass klass = this.classReference.getReferencedDeclaration();
 
 		String message = String.format(
 			"Service group '%s' has a forward reference to class '%s' on line %d, which is declared later in the source file '%s' on line %d.",
