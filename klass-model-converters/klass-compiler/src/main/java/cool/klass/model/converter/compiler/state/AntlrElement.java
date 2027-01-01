@@ -114,17 +114,16 @@ public abstract class AntlrElement
 			{
 				throw new AssertionError();
 			}
-			if (childCount != 0)
+			for (ParserRuleContext ancestor = parent; ancestor != null; ancestor = ancestor.getParent())
 			{
-				throw new AssertionError();
-			}
-			if (parent == AMBIGUOUS_PARENT)
-			{
-				return "AMBIGUOUS";
-			}
-			if (parent == NOT_FOUND_PARENT)
-			{
-				return "NOT_FOUND";
+				if (ancestor == AMBIGUOUS_PARENT)
+				{
+					return "AMBIGUOUS";
+				}
+				if (ancestor == NOT_FOUND_PARENT)
+				{
+					return "NOT_FOUND";
+				}
 			}
 
 			throw new AssertionError();

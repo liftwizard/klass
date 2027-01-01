@@ -36,6 +36,8 @@ import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferenceProp
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.InterfaceHeaderContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrInterface
@@ -43,18 +45,11 @@ public class AntlrInterface
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrInterface AMBIGUOUS = new AntlrInterface(
-		new InterfaceDeclarationContext(AMBIGUOUS_PARENT, -1),
+		sentinelContext(AMBIGUOUS_PARENT),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 		{
@@ -67,18 +62,11 @@ public class AntlrInterface
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrInterface NOT_FOUND = new AntlrInterface(
-		new InterfaceDeclarationContext(NOT_FOUND_PARENT, -1),
+		sentinelContext(NOT_FOUND_PARENT),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public void enterDataTypeProperty(@Nonnull AntlrDataTypeProperty<?> antlrDataTypeProperty)
 		{
@@ -304,6 +292,14 @@ public class AntlrInterface
 	public InterfaceDeclarationContext getElementContext()
 	{
 		return (InterfaceDeclarationContext) super.getElementContext();
+	}
+
+	@Nonnull
+	private static InterfaceDeclarationContext sentinelContext(@Nonnull ParserRuleContext sentinelParent)
+	{
+		var sentinelContext = new InterfaceDeclarationContext(sentinelParent, -1);
+		sentinelContext.addChild(withPlaceholderIdentifier(new InterfaceHeaderContext(sentinelContext, -1)));
+		return sentinelContext;
 	}
 
 	@Nonnull

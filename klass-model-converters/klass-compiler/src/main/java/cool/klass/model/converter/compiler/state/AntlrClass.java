@@ -42,9 +42,11 @@ import cool.klass.model.meta.domain.property.ModifierImpl.ModifierBuilder;
 import cool.klass.model.meta.domain.property.ReferencePropertyImpl.ReferencePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ClassBlockContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassHeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -59,19 +61,12 @@ public class AntlrClass
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrClass AMBIGUOUS = new AntlrClass(
-		new ClassDeclarationContext(AMBIGUOUS_PARENT, -1),
+		sentinelContext(AMBIGUOUS_PARENT),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1,
 		false
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -106,19 +101,12 @@ public class AntlrClass
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrClass NOT_FOUND = new AntlrClass(
-		new ClassDeclarationContext(NOT_FOUND_PARENT, -1),
+		sentinelContext(NOT_FOUND_PARENT),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1,
 		false
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -773,6 +761,14 @@ public class AntlrClass
 	public ClassDeclarationContext getElementContext()
 	{
 		return (ClassDeclarationContext) super.getElementContext();
+	}
+
+	@Nonnull
+	private static ClassDeclarationContext sentinelContext(@Nonnull ParserRuleContext sentinelParent)
+	{
+		var sentinelContext = new ClassDeclarationContext(sentinelParent, -1);
+		sentinelContext.addChild(withPlaceholderIdentifier(new ClassHeaderContext(sentinelContext, -1)));
+		return sentinelContext;
 	}
 
 	@Nonnull

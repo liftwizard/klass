@@ -35,4 +35,11 @@ public abstract class AntlrIdentifierElement
 	@Nonnull
 	@Override
 	public abstract IdentifierContext getNameContext();
+
+	@Nonnull
+	protected static <T extends ParserRuleContext> T withPlaceholderIdentifier(@Nonnull T sentinelContext)
+	{
+		sentinelContext.addChild(new IdentifierContext(sentinelContext, -1));
+		return sentinelContext;
+	}
 }

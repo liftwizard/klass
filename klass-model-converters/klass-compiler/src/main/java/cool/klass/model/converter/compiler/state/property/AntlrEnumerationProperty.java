@@ -40,19 +40,12 @@ public class AntlrEnumerationProperty
 {
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrEnumerationProperty NOT_FOUND = new AntlrEnumerationProperty(
-		new EnumerationPropertyContext(NOT_FOUND_PARENT, -1),
+		withPlaceholderIdentifier(new EnumerationPropertyContext(NOT_FOUND_PARENT, -1)),
 		-1,
 		AntlrClassifier.NOT_FOUND,
 		false
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Nonnull
 		@Override
 		public AntlrEnumeration getType()

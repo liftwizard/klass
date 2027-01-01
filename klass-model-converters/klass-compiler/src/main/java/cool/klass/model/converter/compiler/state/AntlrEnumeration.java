@@ -39,18 +39,11 @@ public class AntlrEnumeration
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrEnumeration AMBIGUOUS = new AntlrEnumeration(
-		new EnumerationDeclarationContext(AMBIGUOUS_PARENT, -1),
+		withPlaceholderIdentifier(new EnumerationDeclarationContext(AMBIGUOUS_PARENT, -1)),
 		AntlrCompilationUnit.AMBIGUOUS,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -61,18 +54,11 @@ public class AntlrEnumeration
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrEnumeration NOT_FOUND = new AntlrEnumeration(
-		new EnumerationDeclarationContext(NOT_FOUND_PARENT, -1),
+		withPlaceholderIdentifier(new EnumerationDeclarationContext(NOT_FOUND_PARENT, -1)),
 		AntlrCompilationUnit.NOT_FOUND,
 		-1
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{

@@ -44,19 +44,12 @@ public class AntlrProjection
 {
 	// <editor-fold desc="AMBIGUOUS">
 	public static final AntlrProjection AMBIGUOUS = new AntlrProjection(
-		new ProjectionDeclarationContext(AMBIGUOUS_PARENT, -1),
+		withPlaceholderIdentifier(new ProjectionDeclarationContext(AMBIGUOUS_PARENT, -1)),
 		-1,
 		AntlrCompilationUnit.AMBIGUOUS,
 		"ambiguous"
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{
@@ -74,19 +67,12 @@ public class AntlrProjection
 
 	// <editor-fold desc="NOT_FOUND">
 	public static final AntlrProjection NOT_FOUND = new AntlrProjection(
-		new ProjectionDeclarationContext(NOT_FOUND_PARENT, -1),
+		withPlaceholderIdentifier(new ProjectionDeclarationContext(NOT_FOUND_PARENT, -1)),
 		-1,
 		AntlrCompilationUnit.NOT_FOUND,
 		"not found"
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-
 		@Override
 		public String toString()
 		{

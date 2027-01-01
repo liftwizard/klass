@@ -40,32 +40,16 @@ public class AntlrParameterizedProperty
 	implements AntlrParameterOwner, AntlrCriteriaOwner
 {
 	public static final AntlrParameterizedProperty AMBIGUOUS = new AntlrParameterizedProperty(
-		new ParameterizedPropertyContext(AMBIGUOUS_PARENT, -1),
+		withPlaceholderIdentifier(new ParameterizedPropertyContext(AMBIGUOUS_PARENT, -1)),
 		-1,
 		AntlrClass.AMBIGUOUS
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	public static final AntlrParameterizedProperty NOT_FOUND = new AntlrParameterizedProperty(
-		new ParameterizedPropertyContext(NOT_FOUND_PARENT, -1),
+		withPlaceholderIdentifier(new ParameterizedPropertyContext(NOT_FOUND_PARENT, -1)),
 		-1,
 		AntlrClass.NOT_FOUND
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	// @Nonnull
 	// private final ImmutableList<AntlrParameterizedPropertyModifier> parameterizedPropertyModifiers;

@@ -40,18 +40,11 @@ public class AntlrAssociationEndSignature
 	implements AntlrClassifierReferenceOwner
 {
 	public static final AntlrAssociationEndSignature AMBIGUOUS = new AntlrAssociationEndSignature(
-		new AssociationEndSignatureContext(AMBIGUOUS_PARENT, -1),
+		withPlaceholderIdentifier(new AssociationEndSignatureContext(AMBIGUOUS_PARENT, -1)),
 		-1,
 		AntlrClassifier.AMBIGUOUS
 	)
 	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-
 		@Nonnull
 		@Override
 		public AntlrClassifier getType()

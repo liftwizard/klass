@@ -31,34 +31,18 @@ public class AntlrEnumerationLiteral
 	extends AntlrIdentifierElement
 {
 	public static final AntlrEnumerationLiteral AMBIGUOUS = new AntlrEnumerationLiteral(
-		new EnumerationLiteralContext(AMBIGUOUS_PARENT, -1),
+		withPlaceholderIdentifier(new EnumerationLiteralContext(AMBIGUOUS_PARENT, -1)),
 		-1,
 		Optional.empty(),
 		AntlrEnumeration.AMBIGUOUS
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return AMBIGUOUS_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	public static final AntlrEnumerationLiteral NOT_FOUND = new AntlrEnumerationLiteral(
-		new EnumerationLiteralContext(NOT_FOUND_PARENT, -1),
+		withPlaceholderIdentifier(new EnumerationLiteralContext(NOT_FOUND_PARENT, -1)),
 		-1,
 		Optional.empty(),
 		AntlrEnumeration.NOT_FOUND
-	)
-	{
-		@Nonnull
-		@Override
-		public IdentifierContext getNameContext()
-		{
-			return NOT_FOUND_IDENTIFIER_CONTEXT;
-		}
-	};
+	);
 
 	@Nonnull
 	private final Optional<String> prettyName;
