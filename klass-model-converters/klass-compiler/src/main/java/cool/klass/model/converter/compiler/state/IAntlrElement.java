@@ -36,9 +36,6 @@ public interface IAntlrElement
 	ParserRuleContext getElementContext();
 
 	@Nonnull
-	Optional<AntlrElement> getMacroElement();
-
-	@Nonnull
 	Optional<IAntlrElement> getSurroundingElement();
 
 	default <T extends IAntlrElement> Optional<T> getSurroundingElement(Class<T> elementClass)

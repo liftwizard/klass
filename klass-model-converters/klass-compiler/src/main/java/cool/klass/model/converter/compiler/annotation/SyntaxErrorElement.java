@@ -22,7 +22,6 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
-import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -55,13 +54,6 @@ final class SyntaxErrorElement
 	public ParserRuleContext getElementContext()
 	{
 		return this.offendingContext;
-	}
-
-	@Nonnull
-	@Override
-	public Optional<AntlrElement> getMacroElement()
-	{
-		return Optional.empty();
 	}
 
 	@Nonnull
