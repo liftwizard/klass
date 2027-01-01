@@ -17,6 +17,7 @@
 package cool.klass.model.converter.compiler.state;
 
 import java.util.LinkedHashMap;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -32,6 +33,10 @@ import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
 import cool.klass.model.converter.compiler.state.service.AntlrServiceGroup;
 import cool.klass.model.converter.compiler.state.service.url.AntlrUrl;
+import cool.klass.model.converter.compiler.state.store.AntlrAssociationMap;
+import cool.klass.model.converter.compiler.state.store.AntlrClassMap;
+import cool.klass.model.converter.compiler.state.store.AntlrTable;
+import cool.klass.model.converter.compiler.state.store.StorageResolver;
 import cool.klass.model.meta.domain.AbstractClassifier.ClassifierBuilder;
 import cool.klass.model.meta.domain.AssociationImpl.AssociationBuilder;
 import cool.klass.model.meta.domain.DomainModelImpl.DomainModelBuilder;
@@ -75,6 +80,12 @@ public class AntlrDomainModel
 	private final MutableList<AntlrAssociation> associations = Lists.mutable.empty();
 	private final MutableList<AntlrProjection> projections = Lists.mutable.empty();
 	private final MutableList<AntlrServiceGroup> serviceGroups = Lists.mutable.empty();
+
+	private final MutableList<AntlrTable> tables = Lists.mutable.empty();
+	private final MutableList<AntlrClassMap> classMaps = Lists.mutable.empty();
+	private final MutableList<AntlrAssociationMap> associationMaps = Lists.mutable.empty();
+
+	private StorageResolver storage;
 
 	private final MutableSet<AntlrDataTypeProperty<?>> referencedDataTypeProperties = Sets.mutable.empty();
 
@@ -357,6 +368,74 @@ public class AntlrDomainModel
 		{
 			throw new AssertionError();
 		}
+	}
+
+	public void enterTable(@Nonnull AntlrTable table)
+	{
+		this.tables.add(table);
+	}
+
+	public void enterClassMap(@Nonnull AntlrClassMap classMap)
+	{
+		this.classMaps.add(classMap);
+	}
+
+	public void enterAssociationMap(@Nonnull AntlrAssociationMap associationMap)
+	{
+		this.associationMaps.add(associationMap);
+	}
+
+	@Nonnull
+	public MutableList<AntlrTable> getTables()
+	{
+		return this.tables.asUnmodifiable();
+	}
+
+	@Nonnull
+	public AntlrTable getTableByName(@Nonnull String tableName)
+	{
+		return this.tables.detectIfNone((table) -> table.getName().equals(tableName), () -> AntlrTable.NOT_FOUND);
+	}
+
+	@Nonnull
+	public MutableList<AntlrClassMap> getClassMaps()
+	{
+		return this.classMaps.asUnmodifiable();
+	}
+
+	@Nonnull
+	public MutableList<AntlrAssociationMap> getAssociationMaps()
+	{
+		return this.associationMaps.asUnmodifiable();
+	}
+
+	@Nonnull
+	public MutableList<AntlrClass> getClasses()
+	{
+		return this.klasses.asUnmodifiable();
+	}
+
+	@Nonnull
+	public MutableList<AntlrAssociation> getAssociations()
+	{
+		return this.associations.asUnmodifiable();
+	}
+
+	public void resolveStorage(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		this.storage = new StorageResolver(this, compilerAnnotationHolder);
+		this.storage.resolve();
+	}
+
+	@Nonnull
+	public StorageResolver getStorage()
+	{
+		return Objects.requireNonNull(this.storage);
+	}
+
+	public AntlrAssociation getAssociationByName(String associationName)
+	{
+		return this.associationsByName.getIfAbsentValue(associationName, AntlrAssociation.NOT_FOUND);
 	}
 
 	public AntlrEnumeration getEnumerationByName(String enumerationName)
@@ -733,7 +812,8 @@ public class AntlrDomainModel
 			classBuilders,
 			associationBuilders,
 			projectionBuilders,
-			serviceGroupBuilders
+			serviceGroupBuilders,
+			this.storage.build()
 		);
 	}
 }

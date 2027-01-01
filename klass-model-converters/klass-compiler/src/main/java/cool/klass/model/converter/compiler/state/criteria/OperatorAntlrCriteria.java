@@ -39,9 +39,12 @@ import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferenceP
 import cool.klass.model.converter.compiler.state.value.literal.AbstractAntlrLiteralValue;
 import cool.klass.model.meta.domain.criteria.OperatorCriteriaImpl.OperatorCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.map.OrderedMap;
+import org.eclipse.collections.api.tuple.Pair;
+import org.eclipse.collections.impl.tuple.Tuples;
 
 public class OperatorAntlrCriteria
 	extends AntlrCriteria
@@ -285,6 +288,29 @@ public class OperatorAntlrCriteria
 			foreignKeyPath.getDataTypePropertyReference(),
 			keyPath.getDataTypePropertyReference()
 		);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<Pair<AntlrDataTypeProperty<?>, AntlrDataTypeProperty<?>>> getJoinedProperties()
+	{
+		if (!this.isJoin() || !"==".equals(this.operator.getOperatorText()))
+		{
+			return Lists.immutable.empty();
+		}
+		return Lists.immutable.with(
+			Tuples.pair(
+				this.getThisMemberReferencePath().getDataTypePropertyReference().getReferencedDeclaration(),
+				this.getTypeMemberReferencePath().getDataTypePropertyReference().getReferencedDeclaration()
+			)
+		);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<AntlrCriteria> getJoinCriteria()
+	{
+		return this.isJoin() ? Lists.immutable.with(this) : Lists.immutable.empty();
 	}
 
 	@Override

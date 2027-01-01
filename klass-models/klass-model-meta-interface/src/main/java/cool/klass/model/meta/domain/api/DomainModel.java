@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.model.meta.domain.api.service.ServiceGroup;
+import cool.klass.model.meta.domain.api.store.Table;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public interface DomainModel
@@ -93,4 +94,16 @@ public interface DomainModel
 
 	@Nonnull
 	Projection getProjectionByName(String name);
+
+	@Nonnull
+	ImmutableList<Table> getTables();
+
+	@Nonnull
+	Optional<Table> findTableByName(String name);
+
+	@Nonnull
+	default Table getTableByName(String name)
+	{
+		return this.findTableByName(name).orElseThrow(() -> new IllegalStateException("No Table named '" + name + "'"));
+	}
 }
