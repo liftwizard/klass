@@ -29,7 +29,6 @@ class Enumeration
 
 class EnumerationLiteral implements NamedElement
 {
-    enumerationName               : String key maximumLength(256);
     prettyName                    : String? maximumLength(256);
 }
 
@@ -55,8 +54,6 @@ class Interface
 
 class ClassifierInterfaceMapping
 {
-    classifierName: String key private maximumLength(256);
-    interfaceName: String key private maximumLength(256);
     ordinal: Integer;
 }
 
@@ -76,7 +73,6 @@ association ClassifierInterfaceMappingHasInterface
 class ClassifierModifier
     implements Element
 {
-    classifierName: String key maximumLength(256);
     keyword: String key maximumLength(256);
     ordinal: Integer private;
 }
@@ -91,7 +87,6 @@ association ClassifierHasModifiers
 class Klass
     extends Classifier
 {
-    superClassName: String? private maximumLength(256);
     abstractClass: Boolean;
 }
 
@@ -102,7 +97,6 @@ association ClassHasSuperClass
     superClass                    : Klass[0..1];
 
     // TODO: When this was backwards, I got a confusing error. How can I detect and prevent?
-    relationship this.superClassName == Klass.name
 }
 
 enumeration PrimitiveType
@@ -131,7 +125,6 @@ class DataTypeProperty
     abstract
     implements NamedElement
 {
-    classifierName                : String key maximumLength(256);
     optional                      : Boolean;
 }
 
@@ -144,7 +137,6 @@ class PrimitiveProperty
 class EnumerationProperty
     extends DataTypeProperty
 {
-    enumerationName               : String private maximumLength(256);
 }
 
 association EnumerationPropertyHasEnumeration
@@ -164,8 +156,6 @@ association ClassifierHasDataTypeTypeProperties
 interface NumericPropertyValidation
     implements Element
 {
-    classifierName                : String key maximumLength(256);
-    propertyName                  : String key maximumLength(256);
     number: Integer;
 }
 
@@ -193,43 +183,29 @@ association DataTypePropertyHasMinLengthPropertyValidation
 {
     dataTypeProperty              : DataTypeProperty[1..1];
     minLengthValidation           : MinLengthPropertyValidation[0..1] owned;
-
-    relationship this.classifierName == MinLengthPropertyValidation.classifierName
-            && this.name == MinLengthPropertyValidation.propertyName
 }
 
 association DataTypePropertyHasMaxLengthPropertyValidation
 {
     dataTypeProperty              : DataTypeProperty[1..1];
     maxLengthValidation           : MaxLengthPropertyValidation[0..1] owned;
-
-    relationship this.classifierName == MaxLengthPropertyValidation.classifierName
-            && this.name == MaxLengthPropertyValidation.propertyName
 }
 
 association PrimitivePropertyHasMinPropertyValidation
 {
     primitiveProperty             : PrimitiveProperty[1..1];
     minValidation                 : MinPropertyValidation[0..1] owned;
-
-    relationship this.classifierName == MinPropertyValidation.classifierName
-            && this.name == MinPropertyValidation.propertyName
 }
 
 association PrimitivePropertyHasMaxPropertyValidation
 {
     primitiveProperty             : PrimitiveProperty[1..1];
     maxValidation                 : MaxPropertyValidation[0..1] owned;
-
-    relationship this.classifierName == MaxPropertyValidation.classifierName
-            && this.name == MaxPropertyValidation.propertyName
 }
 
 class PropertyModifier
     implements Element
 {
-    classifierName: String key maximumLength(256);
-    propertyName: String key maximumLength(256);
     keyword: String key maximumLength(256);
     ordinal: Integer private;
 }
@@ -239,9 +215,6 @@ association DataTypePropertyHasModifiers
     dataTypeProperty              : DataTypeProperty[1..1];
     propertyModifiers             : PropertyModifier[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.classifierName == PropertyModifier.classifierName
-            && this.name == PropertyModifier.propertyName
 }
 
 class Parameter
@@ -257,7 +230,6 @@ class Parameter
 class EnumerationParameter
     extends Parameter
 {
-    enumerationName: String private maximumLength(256);
 }
 
 class PrimitiveParameter
@@ -315,17 +287,12 @@ class StringLiteral
 class EnumerationLiteralValue
     extends LiteralValue
 {
-    enumerationName: String private maximumLength(256);
-    enumerationLiteralName: String private maximumLength(256);
 }
 
 association EnumerationLiteralValueHasEnumerationLiteral
 {
     enumerationLiteralValues: EnumerationLiteralValue[0..*];
     enumerationLiteral: EnumerationLiteral[1..1];
-
-    relationship this.enumerationName == EnumerationLiteral.enumerationName
-            && this.enumerationLiteralName == EnumerationLiteral.name
 }
 
 class LiteralList
@@ -335,8 +302,6 @@ class LiteralList
 
 class LiteralListElement
 {
-    literalListId: Long key private;
-    literalId: Long key private;
     ordinal: Integer private;
 }
 
@@ -345,31 +310,23 @@ association LiteralListHasElements
     literalList: LiteralList[1..1];
     elements: LiteralListElement[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.id == LiteralListElement.literalListId
 }
 
 association LiteralListElementHasLiteral
 {
     literalListElement: LiteralListElement[0..1];
     literal: LiteralValue[1..1] owned;
-
-    relationship this.literalId == LiteralValue.id
 }
 
 class ParameterReference
     extends ExpressionValue
 {
-    parameterId: Long private;
 }
 
 class MemberReferencePath
     abstract
     extends ExpressionValue
 {
-    className: String private maximumLength(256);
-    propertyClassName: String private maximumLength(256);
-    propertyName: String private maximumLength(256);
 }
 
 association ParameterReferenceHasParameter
@@ -395,8 +352,6 @@ class BinaryCriteria
     abstract
     extends Criteria
 {
-    leftId        : Long private;
-    rightId       : Long private;
 }
 
 class AndCriteria
@@ -426,15 +381,12 @@ enumeration Operator
 class OperatorCriteria
     extends Criteria
 {
-    sourceExpressionId: Long private;
-    targetExpressionId: Long private;
     operator: Operator maximumLength(256);
 }
 
 class EdgePointCriteria
     extends Criteria
 {
-    memberReferencePathId: Long private;
 }
 
 enumeration AssociationEndDirection
@@ -446,17 +398,15 @@ enumeration AssociationEndDirection
 class Association
     extends PackageableElement
 {
-    criteriaId: Long? private;
-
     source(): AssociationEnd[1..1]
     {
-        this.name == AssociationEnd.associationName
+        this.name == AssociationEnd.owningAssociation.name
             && AssociationEnd.direction == AssociationEndDirection.SOURCE
     }
 
     target(): AssociationEnd[1..1]
     {
-        this.name == AssociationEnd.associationName
+        this.name == AssociationEnd.owningAssociation.name
             && AssociationEnd.direction == AssociationEndDirection.TARGET
     }
 }
@@ -465,8 +415,6 @@ class ReferenceProperty
     abstract
     implements NamedElement
 {
-    owningClassifierName          : String key private maximumLength(256);
-    resultTypeName                : String private maximumLength(256);
     multiplicity                  : Multiplicity maximumLength(256);
 }
 
@@ -475,16 +423,12 @@ association ClassifierHasReferenceProperties
     owningClassifier: Classifier[1..1];
     referenceProperties: ReferenceProperty[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.name == ReferenceProperty.owningClassifierName
 }
 
 association ReferencePropertyHasResultType
 {
     referencePropertiesResultTypeOf: ReferenceProperty[0..*];
     resultType: Classifier[1..1];
-
-    relationship this.resultTypeName == Classifier.name
 }
 
 class AssociationEndSignature
@@ -495,7 +439,6 @@ class AssociationEndSignature
 class AssociationEnd
     extends ReferenceProperty
 {
-    associationName               : String maximumLength(256);
     direction                     : AssociationEndDirection maximumLength(256);
 }
 
@@ -513,15 +456,22 @@ association ClassHasAssociationEnds
     owningClass: Klass[1..1];
     associationEnds: AssociationEnd[0..*]
         orderBy: this.owningAssociation.ordinal ascending;
+}
 
-    relationship this.name == AssociationEnd.owningClassifierName
+table ASSOCIATION_END
+{
+    OWNING_CLASSIFIER_NAME: String key maxLength(256);
+    NAME: String key maxLength(256);
+}
+
+map association ClassHasAssociationEnds
+{
+    join KLASS.NAME == ASSOCIATION_END.OWNING_CLASSIFIER_NAME;
 }
 
 class AssociationEndModifier
     implements Element
 {
-    owningClassName   : String key maximumLength(256);
-    associationEndName: String key maximumLength(256);
     keyword           : String key maximumLength(256);
     ordinal           : Integer private;
 }
@@ -531,33 +481,34 @@ association AssociationEndHasModifiers
     associationEnd: AssociationEnd[1..1];
     associationEndModifiers: AssociationEndModifier[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.owningClassifierName == AssociationEndModifier.owningClassName
-            && this.name == AssociationEndModifier.associationEndName
 }
 
 association AssociationHasCriteria
 {
     association: Association[0..1];
     criteria: Criteria[0..1] owned;
+}
 
-    relationship this.criteriaId == Criteria.id
+table ASSOCIATION
+{
+    CRITERIA_ID: Long?;
+}
+
+map association AssociationHasCriteria
+{
+    join ASSOCIATION.CRITERIA_ID == CRITERIA.ID;
 }
 
 association OperatorCriteriaHasSourceExpressionValue
 {
     operatorCriteriaSourceOf: OperatorCriteria[0..1];
     sourceExpressionValue: ExpressionValue[1..1] owned;
-
-    relationship this.sourceExpressionId == ExpressionValue.id
 }
 
 association OperatorCriteriaHasTargetExpressionValue
 {
     operatorCriteriaTargetOf: OperatorCriteria[0..1];
     targetExpressionValue: ExpressionValue[1..1] owned;
-
-    relationship this.targetExpressionId == ExpressionValue.id
 }
 
 association EdgePointCriteriaHasMemberReferencePath
@@ -576,16 +527,11 @@ association MemberReferencePathHasClass
 {
     memberReferencePaths: MemberReferencePath[0..*];
     klass: Klass[1..1];
-
-    relationship this.className == Klass.name
 }
 
 class MemberReferencePathAssociationEndMapping
 {
     id: Long id;
-    memberReferencePathId: Long private;
-    associationOwningClassName: String private maximumLength(256);
-    associationEndName: String private maximumLength(256);
     ordinal: Integer private;
 }
 
@@ -600,18 +546,12 @@ association MemberReferencePathAssociationEndMappingHasAssociationEnd
 {
     memberReferencePaths: MemberReferencePathAssociationEndMapping[0..*];
     associationEnd: AssociationEnd[1..1];
-
-    relationship this.associationOwningClassName == AssociationEnd.owningClassifierName
-            && this.associationEndName == AssociationEnd.name
 }
 
 association DataTypePropertyHasMemberReferencePaths
 {
     memberReferencePaths: MemberReferencePath[0..*];
     dataTypeProperty: DataTypeProperty[1..1];
-
-    relationship this.propertyClassName == DataTypeProperty.classifierName
-            && this.propertyName == DataTypeProperty.name
 }
 
 class ThisMemberReferencePath
@@ -628,23 +568,17 @@ association BinaryCriteriaHasLeft
 {
     ownerOfLeftCriteria : BinaryCriteria[0..1];
     left                : Criteria[1..1] owned;
-
-    relationship this.leftId == Criteria.id
 }
 
 association BinaryCriteriaHasRight
 {
     ownerOfRightCriteria: BinaryCriteria[0..1];
     right               : Criteria[1..1] owned;
-
-    relationship this.rightId == Criteria.id
 }
 
 class ParameterizedProperty
     implements NamedElement
 {
-    owningClassName               : String key private maximumLength(256);
-    resultTypeName                : String private maximumLength(256);
     multiplicity                  : Multiplicity maximumLength(256);
 }
 
@@ -653,8 +587,6 @@ association ClassHasParameterizedProperties
     owningClass: Klass[1..1];
     parameterizedProperties: ParameterizedProperty[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.name == ParameterizedProperty.owningClassName
 }
 
 enumeration OrderByDirection
@@ -666,9 +598,6 @@ enumeration OrderByDirection
 // TODO: Support orderBy on the other reference properties, association end signatures and parameterized properties, as ReferencePropertyOrderBy
 class AssociationEndOrderBy
 {
-    associationEndClassName: String key private maximumLength(256);
-    associationEndName: String key private maximumLength(256);
-    thisMemberReferencePathId: Long key private;
     orderByDirection: OrderByDirection maximumLength(256);
     ordinal: Integer;
 }
@@ -678,9 +607,6 @@ association AssociationEndHasOrderBy
     associationEnd: AssociationEnd[1..1];
     orderBys: AssociationEndOrderBy[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.owningClassifierName == AssociationEndOrderBy.associationEndClassName
-            && this.name == AssociationEndOrderBy.associationEndName
 }
 
 association AssociationEndOrderByHasMemberReferencePath
@@ -692,18 +618,12 @@ association AssociationEndOrderByHasMemberReferencePath
 // TODO: Support display on the other reference properties, association end signatures and parameterized properties, as ReferencePropertyDisplay
 class AssociationEndDisplay
 {
-    associationEndClassName: String key private maximumLength(256);
-    associationEndName: String key private maximumLength(256);
-    thisMemberReferencePathId: Long private;
 }
 
 association AssociationEndHasDisplay
 {
     associationEnd: AssociationEnd[1..1];
     display: AssociationEndDisplay[0..1] owned;
-
-    relationship this.owningClassifierName == AssociationEndDisplay.associationEndClassName
-            && this.name == AssociationEndDisplay.associationEndName
 }
 
 association AssociationEndDisplayHasMemberReferencePath
@@ -716,15 +636,11 @@ association ParameterizedPropertyHasResultType
 {
     parameterizedPropertiesResultTypeOf: ParameterizedProperty[0..*];
     resultType: Klass[1..1];
-
-    relationship this.resultTypeName == Klass.name
 }
 
 class ParameterizedPropertyOrdering
 {
-    owningClassName               : String private key maximumLength(256);
-    name                          : String key maximumLength(256);
-    ordinal: Integer;
+    ordinal: Integer key;
 }
 
 association ParameterizedPropertyHasOrdering
@@ -732,15 +648,10 @@ association ParameterizedPropertyHasOrdering
     parameterizedProperty: ParameterizedProperty[1..1];
     parameterizedPropertyOrderings: ParameterizedPropertyOrdering[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.owningClassName == ParameterizedPropertyOrdering.owningClassName
-            && this.name == ParameterizedPropertyOrdering.name
 }
 
 class ParameterizedPropertyParameter implements NamedElement
 {
-    classifierName                : String key private maximumLength(256);
-    parameterizedPropertyName     : String key maximumLength(256);
     ordinal: Integer private;
 }
 
@@ -749,9 +660,6 @@ association ParameterizedPropertyHasParameters
     parameterizedProperty         : ParameterizedProperty[1..1];
     parameters                    : ParameterizedPropertyParameter[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.owningClassName == ParameterizedPropertyParameter.classifierName
-            && this.name == ParameterizedPropertyParameter.parameterizedPropertyName
 }
 
 class ProjectionElement
@@ -759,7 +667,6 @@ class ProjectionElement
     implements NamedElement
 {
     id  : Long id;
-    parentId: Long? private;
     // TODO: Write a test that fails if name is a key
     // name isn't key
     name: String maximumLength(256);
@@ -769,8 +676,6 @@ class ProjectionElement
 class RootProjection
     extends ProjectionElement
 {
-    classifierName        : String private maximumLength(256);
-    namedProjectionName   : String private maximumLength(256);
 }
 
 // NamedProjection exists because RootProjection needs to be both a PackageableElement
@@ -787,15 +692,12 @@ association NamedProjectionHasRootProjection
 {
     namedProjection: NamedProjection[0..1];
     rootProjection : RootProjection[1..1] owned;
-
-    relationship this.name == RootProjection.namedProjectionName
 }
 
 class ProjectionChild
     abstract
     extends ProjectionElement
 {
-    qualifyingClassifierName: String? private maximumLength(256);
 }
 
 // TODO: When abstract class extends abstract class, validate that they have compatible inheritance types
@@ -805,8 +707,6 @@ class ProjectionWithReferenceProperty
 {
     // TODO: Overriding a property (to make it required) should not create a new column
     // parentId                      : Long private;
-    referencePropertyClassifierName: String private maximumLength(256);
-    referencePropertyName: String private maximumLength(256);
 }
 
 class ProjectionReferenceProperty
@@ -819,7 +719,6 @@ class ProjectionReferenceProperty
 class ProjectionProjectionReference
     extends ProjectionWithReferenceProperty
 {
-    projectionName                  : String private maximumLength(256);
     // TODO: Overriding a property (to make it required) should not create a new column
     // parentId                      : Long private;
 }
@@ -829,8 +728,6 @@ class ProjectionDataTypeProperty
 {
     // TODO: Overriding a property (to make it required) should not create a new column
     // parentId                      : Long private;
-    propertyClassifierName        : String private maximumLength(256);
-    propertyName: String private maximumLength(256);
     headerText: String maximumLength(8192);
 }
 
@@ -839,34 +736,24 @@ association ProjectionElementHasChildren
     parent                        : ProjectionElement[0..1];
     children                      : ProjectionElement[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.id == ProjectionElement.parentId
 }
 
 association ProjectionWithReferencePropertyHasReferenceProperty
 {
     projectionsWithReferenceProperty: ProjectionWithReferenceProperty[0..*];
     referenceProperty             : ReferenceProperty[1..1];
-
-    relationship this.referencePropertyClassifierName == ReferenceProperty.owningClassifierName
-            && this.referencePropertyName == ReferenceProperty.name
 }
 
 association ProjectionDataTypePropertyHasDataTypeProperty
 {
     projectionDataTypeProperties  : ProjectionDataTypeProperty[0..*];
     dataTypeProperty              : DataTypeProperty[1..1];
-
-    relationship this.propertyClassifierName == DataTypeProperty.classifierName
-            && this.propertyName == DataTypeProperty.name
 }
 
 association ProjectionChildHasQualifyingClassifier
 {
     qualifiedProjectionChildren: ProjectionChild[0..*];
     qualifyingClassifier: Classifier[0..1];
-
-    relationship this.qualifyingClassifierName == Classifier.name
 }
 
 association RootProjectionHasClassifier
@@ -879,28 +766,22 @@ association ProjectionProjectionReferenceHasProjection
 {
     projectionProjectionReferences: ProjectionProjectionReference[0..*];
     projection                    : NamedProjection[1..1];
-
-    relationship this.projectionName == NamedProjection.name
 }
 
 class ServiceGroup
     extends PackageableElement
 {
-    className                     : String private maximumLength(256);
 }
 
 association ServiceGroupHasClass
 {
     serviceGroups                 : ServiceGroup[0..*];
     owningClass                   : Klass[1..1];
-
-    relationship this.className == Klass.name
 }
 
 class Url
     implements Element
 {
-    serviceGroupName              : String key maximumLength(256);
     url                           : String key maximumLength(8192);
     ordinal: Integer;
 }
@@ -914,9 +795,6 @@ enumeration UrlParameterType
 class UrlParameter
     implements Element
 {
-    serviceGroupName              : String key private maximumLength(256);
-    urlString                     : String key private maximumLength(8192);
-    parameterId                   : Long key private;
     type                          : UrlParameterType;
     ordinal: Integer;
 }
@@ -926,9 +804,6 @@ association UrlHasUrlParameters
     url: Url[1..1];
     parameters                    : UrlParameter[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.serviceGroupName == UrlParameter.serviceGroupName
-            && this.url == UrlParameter.urlString
 }
 
 association UrlParameterHasParameter
@@ -942,8 +817,6 @@ association ServiceGroupHasUrls
     serviceGroup                  : ServiceGroup[1..1];
     urls                          : Url[1..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.name == Url.serviceGroupName
 }
 
 enumeration ServiceMultiplicity
@@ -964,14 +837,7 @@ enumeration Verb
 class Service
     implements Element
 {
-    serviceGroupName              : String key maximumLength(256);
-    urlString                     : String key maximumLength(8192);
     verb                          : Verb key maximumLength(256);
-    projectionName                : String? private maximumLength(256);
-    queryCriteriaId               : Long? private;
-    authorizeCriteriaId           : Long? private;
-    validateCriteriaId            : Long? private;
-    conflictCriteriaId            : Long? private;
     serviceMultiplicity           : ServiceMultiplicity maximumLength(256);
     ordinal: Integer;
 }
@@ -981,57 +847,68 @@ association UrlHasServices
     url: Url[1..1];
     services                      : Service[1..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.serviceGroupName == Service.serviceGroupName
-            && this.url == Service.urlString
 }
 
 association ServiceHasProjection
 {
     services: Service[0..*];
     projection                    : NamedProjection[0..1];
-
-    relationship this.projectionName == NamedProjection.name
 }
 
 association ServiceHasQueryCriteria
 {
     queryService                  : Service[0..1];
     queryCriteria                 : Criteria[0..1] owned;
-
-    relationship this.queryCriteriaId == Criteria.id
 }
 
 association ServiceHasAuthorizeCriteria
 {
     authorizeService                  : Service[0..1];
     authorizeCriteria                 : Criteria[0..1] owned;
-
-    relationship this.authorizeCriteriaId == Criteria.id
 }
 
 association ServiceHasValidateCriteria
 {
     validateService                  : Service[0..1];
     validateCriteria                 : Criteria[0..1] owned;
-
-    relationship this.validateCriteriaId == Criteria.id
 }
 
 association ServiceHasConflictCriteria
 {
     conflictService                  : Service[0..1];
     conflictCriteria                 : Criteria[0..1] owned;
+}
 
-    relationship this.conflictCriteriaId == Criteria.id
+table SERVICE
+{
+    QUERY_CRITERIA_ID: Long?;
+    AUTHORIZE_CRITERIA_ID: Long?;
+    VALIDATE_CRITERIA_ID: Long?;
+    CONFLICT_CRITERIA_ID: Long?;
+}
+
+map association ServiceHasQueryCriteria
+{
+    join SERVICE.QUERY_CRITERIA_ID == CRITERIA.ID;
+}
+
+map association ServiceHasAuthorizeCriteria
+{
+    join SERVICE.AUTHORIZE_CRITERIA_ID == CRITERIA.ID;
+}
+
+map association ServiceHasValidateCriteria
+{
+    join SERVICE.VALIDATE_CRITERIA_ID == CRITERIA.ID;
+}
+
+map association ServiceHasConflictCriteria
+{
+    join SERVICE.CONFLICT_CRITERIA_ID == CRITERIA.ID;
 }
 
 class ServiceOrderBy
 {
-    serviceGroupName: String key private maximumLength(256);
-    serviceUrlString: String key private maximumLength(8192);
-    serviceVerb: Verb key private;
-    thisMemberReferencePathId     : Long key private;
     orderByDirection: OrderByDirection;
     ordinal: Integer private;
 }
@@ -1041,10 +918,6 @@ association ServiceHasOrderBy
     service                       : Service[1..1];
     orderBys                      : ServiceOrderBy[0..*] owned
         orderBy: this.ordinal ascending;
-
-    relationship this.serviceGroupName == ServiceOrderBy.serviceGroupName
-            && this.urlString == ServiceOrderBy.serviceUrlString
-            && this.verb == ServiceOrderBy.serviceVerb
 }
 
 association ServiceOrderByHasMemberReferencePath
@@ -1557,7 +1430,9 @@ projection ExpressionValueProjection on ExpressionValue
     StringLiteral.value       : "StringLiteral value",
     EnumerationLiteralValue.enumerationLiteral:
     {
-        enumerationName: "EnumerationLiteral enumerationName",
+        enumeration: {
+            name: "NamedElement name",
+        },
         name: "NamedElement name",
     },
     LiteralList.elements      : LiteralListElementProjection,

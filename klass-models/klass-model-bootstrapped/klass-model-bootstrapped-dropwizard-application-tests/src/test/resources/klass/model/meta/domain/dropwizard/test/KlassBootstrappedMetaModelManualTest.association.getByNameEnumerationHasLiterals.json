@@ -56,43 +56,5 @@
 			"display": null
 		}
 	],
-	"criteria":
-	{
-		"__typename": "klass.model.meta.domain.OperatorCriteria",
-		"operator": "==",
-		"sourceExpressionValue":
-		{
-			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-			"klass":
-			{
-				"name": "Enumeration"
-			},
-			"associationEnds": [],
-			"dataTypeProperty":
-			{
-				"owningClassifier":
-				{
-					"name": "NamedElement"
-				},
-				"name": "name"
-			}
-		},
-		"targetExpressionValue":
-		{
-			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-			"klass":
-			{
-				"name": "EnumerationLiteral"
-			},
-			"associationEnds": [],
-			"dataTypeProperty":
-			{
-				"owningClassifier":
-				{
-					"name": "EnumerationLiteral"
-				},
-				"name": "enumerationName"
-			}
-		}
-	}
+	"criteria": null
 }

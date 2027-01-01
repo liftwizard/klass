@@ -65,11 +65,11 @@
 
     <changeSet author="Klass" id="initial-table-6-CLASSIFIER_INTERFACE_MAPPING">
         <createTable tableName="CLASSIFIER_INTERFACE_MAPPING">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="SUB_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="CLASSIFIER_INTERFACE_MAPPING_PK" />
             </column>
 
-            <column name="INTERFACE_NAME" type="varchar(256)">
+            <column name="SUPER_INTERFACE_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="CLASSIFIER_INTERFACE_MAPPING_PK" />
             </column>
 
@@ -81,7 +81,7 @@
 
     <changeSet author="Klass" id="initial-table-7-CLASSIFIER_MODIFIER">
         <createTable tableName="CLASSIFIER_MODIFIER">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="CLASSIFIER_MODIFIER_PK" />
             </column>
 
@@ -111,7 +111,7 @@
 
     <changeSet author="Klass" id="initial-table-9-DATA_TYPE_PROPERTY">
         <createTable tableName="DATA_TYPE_PROPERTY">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="DATA_TYPE_PROPERTY_PK" />
             </column>
 
@@ -131,11 +131,11 @@
 
     <changeSet author="Klass" id="initial-table-10-PRIMITIVE_PROPERTY">
         <createTable tableName="PRIMITIVE_PROPERTY">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PRIMITIVE_PROPERTY_PK" />
             </column>
 
-            <column name="NAME" type="varchar(256)">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PRIMITIVE_PROPERTY_PK" />
             </column>
 
@@ -147,11 +147,11 @@
 
     <changeSet author="Klass" id="initial-table-11-ENUMERATION_PROPERTY">
         <createTable tableName="ENUMERATION_PROPERTY">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ENUMERATION_PROPERTY_PK" />
             </column>
 
-            <column name="NAME" type="varchar(256)">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ENUMERATION_PROPERTY_PK" />
             </column>
 
@@ -163,11 +163,11 @@
 
     <changeSet author="Klass" id="initial-table-12-MIN_LENGTH_PROPERTY_VALIDATION">
         <createTable tableName="MIN_LENGTH_PROPERTY_VALIDATION">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MIN_LENGTH_PROPERTY_VALIDATION_PK" />
             </column>
 
-            <column name="PROPERTY_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MIN_LENGTH_PROPERTY_VALIDATION_PK" />
             </column>
 
@@ -179,11 +179,11 @@
 
     <changeSet author="Klass" id="initial-table-13-MAX_LENGTH_PROPERTY_VALIDATION">
         <createTable tableName="MAX_LENGTH_PROPERTY_VALIDATION">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MAX_LENGTH_PROPERTY_VALIDATION_PK" />
             </column>
 
-            <column name="PROPERTY_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MAX_LENGTH_PROPERTY_VALIDATION_PK" />
             </column>
 
@@ -195,11 +195,11 @@
 
     <changeSet author="Klass" id="initial-table-14-MIN_PROPERTY_VALIDATION">
         <createTable tableName="MIN_PROPERTY_VALIDATION">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="PRIMITIVE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MIN_PROPERTY_VALIDATION_PK" />
             </column>
 
-            <column name="PROPERTY_NAME" type="varchar(256)">
+            <column name="PRIMITIVE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MIN_PROPERTY_VALIDATION_PK" />
             </column>
 
@@ -211,11 +211,11 @@
 
     <changeSet author="Klass" id="initial-table-15-MAX_PROPERTY_VALIDATION">
         <createTable tableName="MAX_PROPERTY_VALIDATION">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="PRIMITIVE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MAX_PROPERTY_VALIDATION_PK" />
             </column>
 
-            <column name="PROPERTY_NAME" type="varchar(256)">
+            <column name="PRIMITIVE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MAX_PROPERTY_VALIDATION_PK" />
             </column>
 
@@ -227,11 +227,11 @@
 
     <changeSet author="Klass" id="initial-table-16-PROPERTY_MODIFIER">
         <createTable tableName="PROPERTY_MODIFIER">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTY_MODIFIER_PK" />
             </column>
 
-            <column name="PROPERTY_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROPERTY_MODIFIER_PK" />
             </column>
 
@@ -375,7 +375,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ENUMERATION_LITERAL_VALUE_PK" />
             </column>
 
-            <column name="ENUMERATION_NAME" type="varchar(256)">
+            <column name="ENUMERATION_LITERAL_ENUMERATION_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
@@ -427,15 +427,15 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="MEMBER_REFERENCE_PATH_PK" />
             </column>
 
-            <column name="CLASS_NAME" type="varchar(256)">
+            <column name="KLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
-            <column name="PROPERTY_CLASS_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
-            <column name="PROPERTY_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
         </createTable>
@@ -495,11 +495,11 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="OPERATOR_CRITERIA_PK" />
             </column>
 
-            <column name="SOURCE_EXPRESSION_ID" type="bigint">
+            <column name="SOURCE_EXPRESSION_VALUE_ID" type="bigint">
                 <constraints nullable="false" />
             </column>
 
-            <column name="TARGET_EXPRESSION_ID" type="bigint">
+            <column name="TARGET_EXPRESSION_VALUE_ID" type="bigint">
                 <constraints nullable="false" />
             </column>
 
@@ -523,11 +523,11 @@
 
     <changeSet author="Klass" id="initial-table-40-ASSOCIATION">
         <createTable tableName="ASSOCIATION">
+            <column name="CRITERIA_ID" type="bigint" />
+
             <column name="NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_PK" />
             </column>
-
-            <column name="CRITERIA_ID" type="bigint" />
         </createTable>
     </changeSet>
 
@@ -557,11 +557,11 @@
 
     <changeSet author="Klass" id="initial-table-42-ASSOCIATION_END_SIGNATURE">
         <createTable tableName="ASSOCIATION_END_SIGNATURE">
-            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
+            <column name="NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_SIGNATURE_PK" />
             </column>
 
-            <column name="NAME" type="varchar(256)">
+            <column name="OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_SIGNATURE_PK" />
             </column>
         </createTable>
@@ -577,7 +577,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_PK" />
             </column>
 
-            <column name="ASSOCIATION_NAME" type="varchar(256)">
+            <column name="OWNING_ASSOCIATION_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
@@ -589,7 +589,7 @@
 
     <changeSet author="Klass" id="initial-table-44-ASSOCIATION_END_MODIFIER">
         <createTable tableName="ASSOCIATION_END_MODIFIER">
-            <column name="OWNING_CLASS_NAME" type="varchar(256)">
+            <column name="ASSOCIATION_END_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_MODIFIER_PK" />
             </column>
 
@@ -617,7 +617,7 @@
                 <constraints nullable="false" />
             </column>
 
-            <column name="ASSOCIATION_OWNING_CLASS_NAME" type="varchar(256)">
+            <column name="ASSOCIATION_END_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
@@ -673,7 +673,7 @@
 
     <changeSet author="Klass" id="initial-table-49-ASSOCIATION_END_ORDER_BY">
         <createTable tableName="ASSOCIATION_END_ORDER_BY">
-            <column name="ASSOCIATION_END_CLASS_NAME" type="varchar(256)">
+            <column name="ASSOCIATION_END_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_ORDER_BY_PK" />
             </column>
 
@@ -697,7 +697,7 @@
 
     <changeSet author="Klass" id="initial-table-50-ASSOCIATION_END_DISPLAY">
         <createTable tableName="ASSOCIATION_END_DISPLAY">
-            <column name="ASSOCIATION_END_CLASS_NAME" type="varchar(256)">
+            <column name="ASSOCIATION_END_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="ASSOCIATION_END_DISPLAY_PK" />
             </column>
 
@@ -713,23 +713,23 @@
 
     <changeSet author="Klass" id="initial-table-51-PARAMETERIZED_PROPERTY_ORDERING">
         <createTable tableName="PARAMETERIZED_PROPERTY_ORDERING">
-            <column name="OWNING_CLASS_NAME" type="varchar(256)">
+            <column name="PARAMETERIZED_PROPERTY_OWNING_CLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PARAMETERIZED_PROPERTY_ORDERING_PK" />
             </column>
 
-            <column name="NAME" type="varchar(256)">
+            <column name="PARAMETERIZED_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PARAMETERIZED_PROPERTY_ORDERING_PK" />
             </column>
 
             <column name="ORDINAL" type="int">
-                <constraints nullable="false" />
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PARAMETERIZED_PROPERTY_ORDERING_PK" />
             </column>
         </createTable>
     </changeSet>
 
     <changeSet author="Klass" id="initial-table-52-PARAMETERIZED_PROPERTY_PARAMETER">
         <createTable tableName="PARAMETERIZED_PROPERTY_PARAMETER">
-            <column name="CLASSIFIER_NAME" type="varchar(256)">
+            <column name="PARAMETERIZED_PROPERTY_OWNING_CLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PARAMETERIZED_PROPERTY_PARAMETER_PK" />
             </column>
 
@@ -774,10 +774,6 @@
             <column name="CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
-
-            <column name="NAMED_PROJECTION_NAME" type="varchar(256)">
-                <constraints nullable="false" />
-            </column>
         </createTable>
     </changeSet>
 
@@ -785,6 +781,10 @@
         <createTable tableName="NAMED_PROJECTION">
             <column name="NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="NAMED_PROJECTION_PK" />
+            </column>
+
+            <column name="ROOT_PROJECTION_ID" type="bigint">
+                <constraints nullable="false" />
             </column>
         </createTable>
     </changeSet>
@@ -805,7 +805,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_WITH_REFERENCE_PROPERTY_PK" />
             </column>
 
-            <column name="REFERENCE_PROPERTY_CLASSIFIER_NAME" type="varchar(256)">
+            <column name="REFERENCE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
@@ -841,11 +841,11 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="PROJECTION_DATA_TYPE_PROPERTY_PK" />
             </column>
 
-            <column name="PROPERTY_CLASSIFIER_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
-            <column name="PROPERTY_NAME" type="varchar(256)">
+            <column name="DATA_TYPE_PROPERTY_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
 
@@ -861,7 +861,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_GROUP_PK" />
             </column>
 
-            <column name="CLASS_NAME" type="varchar(256)">
+            <column name="OWNING_CLASS_NAME" type="varchar(256)">
                 <constraints nullable="false" />
             </column>
         </createTable>
@@ -885,11 +885,11 @@
 
     <changeSet author="Klass" id="initial-table-63-URL_PARAMETER">
         <createTable tableName="URL_PARAMETER">
-            <column name="SERVICE_GROUP_NAME" type="varchar(256)">
+            <column name="URL_SERVICE_GROUP_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="URL_PARAMETER_PK" />
             </column>
 
-            <column name="URL_STRING" type="varchar(8192)">
+            <column name="URL_URL" type="varchar(8192)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="URL_PARAMETER_PK" />
             </column>
 
@@ -909,11 +909,19 @@
 
     <changeSet author="Klass" id="initial-table-64-SERVICE">
         <createTable tableName="SERVICE">
-            <column name="SERVICE_GROUP_NAME" type="varchar(256)">
+            <column name="QUERY_CRITERIA_ID" type="bigint" />
+
+            <column name="AUTHORIZE_CRITERIA_ID" type="bigint" />
+
+            <column name="VALIDATE_CRITERIA_ID" type="bigint" />
+
+            <column name="CONFLICT_CRITERIA_ID" type="bigint" />
+
+            <column name="URL_SERVICE_GROUP_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_PK" />
             </column>
 
-            <column name="URL_STRING" type="varchar(8192)">
+            <column name="URL_URL" type="varchar(8192)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_PK" />
             </column>
 
@@ -922,14 +930,6 @@
             </column>
 
             <column name="PROJECTION_NAME" type="varchar(256)" />
-
-            <column name="QUERY_CRITERIA_ID" type="bigint" />
-
-            <column name="AUTHORIZE_CRITERIA_ID" type="bigint" />
-
-            <column name="VALIDATE_CRITERIA_ID" type="bigint" />
-
-            <column name="CONFLICT_CRITERIA_ID" type="bigint" />
 
             <column name="SERVICE_MULTIPLICITY" type="varchar(256)">
                 <constraints nullable="false" />
@@ -943,15 +943,15 @@
 
     <changeSet author="Klass" id="initial-table-65-SERVICE_ORDER_BY">
         <createTable tableName="SERVICE_ORDER_BY">
-            <column name="SERVICE_GROUP_NAME" type="varchar(256)">
+            <column name="SERVICE_URL_SERVICE_GROUP_NAME" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_ORDER_BY_PK" />
             </column>
 
-            <column name="SERVICE_URL_STRING" type="varchar(8192)">
+            <column name="SERVICE_URL_URL" type="varchar(8192)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_ORDER_BY_PK" />
             </column>
 
-            <column name="SERVICE_VERB" type="varchar(255)">
+            <column name="SERVICE_VERB" type="varchar(256)">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="SERVICE_ORDER_BY_PK" />
             </column>
 
@@ -983,7 +983,7 @@
         <addForeignKeyConstraint
                 constraintName="CLASSIFIER_INTERFACE_MAPPING_FK_SUB_CLASSIFIER"
                 baseTableName="CLASSIFIER_INTERFACE_MAPPING"
-                baseColumnNames="CLASSIFIER_NAME"
+                baseColumnNames="SUB_CLASSIFIER_NAME"
                 referencedTableName="CLASSIFIER"
                 referencedColumnNames="NAME"
         />
@@ -993,7 +993,7 @@
         <addForeignKeyConstraint
                 constraintName="CLASSIFIER_INTERFACE_MAPPING_FK_SUPER_INTERFACE"
                 baseTableName="CLASSIFIER_INTERFACE_MAPPING"
-                baseColumnNames="INTERFACE_NAME"
+                baseColumnNames="SUPER_INTERFACE_NAME"
                 referencedTableName="INTERFACE"
                 referencedColumnNames="NAME"
         />
@@ -1003,7 +1003,7 @@
         <addForeignKeyConstraint
                 constraintName="CLASSIFIER_MODIFIER_FK_OWNING_CLASSIFIER"
                 baseTableName="CLASSIFIER_MODIFIER"
-                baseColumnNames="CLASSIFIER_NAME"
+                baseColumnNames="OWNING_CLASSIFIER_NAME"
                 referencedTableName="CLASSIFIER"
                 referencedColumnNames="NAME"
         />
@@ -1013,7 +1013,7 @@
         <addForeignKeyConstraint
                 constraintName="DATA_TYPE_PROPERTY_FK_OWNING_CLASSIFIER"
                 baseTableName="DATA_TYPE_PROPERTY"
-                baseColumnNames="CLASSIFIER_NAME"
+                baseColumnNames="OWNING_CLASSIFIER_NAME"
                 referencedTableName="CLASSIFIER"
                 referencedColumnNames="NAME"
         />
@@ -1033,9 +1033,9 @@
         <addForeignKeyConstraint
                 constraintName="MIN_LENGTH_PROPERTY_VALIDATION_FK_DATA_TYPE_PROPERTY"
                 baseTableName="MIN_LENGTH_PROPERTY_VALIDATION"
-                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                baseColumnNames="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME, DATA_TYPE_PROPERTY_NAME"
                 referencedTableName="DATA_TYPE_PROPERTY"
-                referencedColumnNames="CLASSIFIER_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
@@ -1043,9 +1043,9 @@
         <addForeignKeyConstraint
                 constraintName="MAX_LENGTH_PROPERTY_VALIDATION_FK_DATA_TYPE_PROPERTY"
                 baseTableName="MAX_LENGTH_PROPERTY_VALIDATION"
-                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                baseColumnNames="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME, DATA_TYPE_PROPERTY_NAME"
                 referencedTableName="DATA_TYPE_PROPERTY"
-                referencedColumnNames="CLASSIFIER_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
@@ -1053,9 +1053,9 @@
         <addForeignKeyConstraint
                 constraintName="MIN_PROPERTY_VALIDATION_FK_PRIMITIVE_PROPERTY"
                 baseTableName="MIN_PROPERTY_VALIDATION"
-                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                baseColumnNames="PRIMITIVE_PROPERTY_NAME, PRIMITIVE_PROPERTY_OWNING_CLASSIFIER_NAME"
                 referencedTableName="PRIMITIVE_PROPERTY"
-                referencedColumnNames="CLASSIFIER_NAME, NAME"
+                referencedColumnNames="NAME, OWNING_CLASSIFIER_NAME"
         />
     </changeSet>
 
@@ -1063,9 +1063,9 @@
         <addForeignKeyConstraint
                 constraintName="MAX_PROPERTY_VALIDATION_FK_PRIMITIVE_PROPERTY"
                 baseTableName="MAX_PROPERTY_VALIDATION"
-                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                baseColumnNames="PRIMITIVE_PROPERTY_NAME, PRIMITIVE_PROPERTY_OWNING_CLASSIFIER_NAME"
                 referencedTableName="PRIMITIVE_PROPERTY"
-                referencedColumnNames="CLASSIFIER_NAME, NAME"
+                referencedColumnNames="NAME, OWNING_CLASSIFIER_NAME"
         />
     </changeSet>
 
@@ -1073,9 +1073,9 @@
         <addForeignKeyConstraint
                 constraintName="PROPERTY_MODIFIER_FK_DATA_TYPE_PROPERTY"
                 baseTableName="PROPERTY_MODIFIER"
-                baseColumnNames="CLASSIFIER_NAME, PROPERTY_NAME"
+                baseColumnNames="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME, DATA_TYPE_PROPERTY_NAME"
                 referencedTableName="DATA_TYPE_PROPERTY"
-                referencedColumnNames="CLASSIFIER_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
@@ -1093,7 +1093,7 @@
         <addForeignKeyConstraint
                 constraintName="ENUMERATION_LITERAL_VALUE_FK_ENUMERATION_LITERAL"
                 baseTableName="ENUMERATION_LITERAL_VALUE"
-                baseColumnNames="ENUMERATION_NAME, ENUMERATION_LITERAL_NAME"
+                baseColumnNames="ENUMERATION_LITERAL_ENUMERATION_NAME, ENUMERATION_LITERAL_NAME"
                 referencedTableName="ENUMERATION_LITERAL"
                 referencedColumnNames="ENUMERATION_NAME, NAME"
         />
@@ -1133,7 +1133,7 @@
         <addForeignKeyConstraint
                 constraintName="MEMBER_REFERENCE_PATH_FK_KLASS"
                 baseTableName="MEMBER_REFERENCE_PATH"
-                baseColumnNames="CLASS_NAME"
+                baseColumnNames="KLASS_NAME"
                 referencedTableName="KLASS"
                 referencedColumnNames="NAME"
         />
@@ -1143,9 +1143,9 @@
         <addForeignKeyConstraint
                 constraintName="MEMBER_REFERENCE_PATH_FK_DATA_TYPE_PROPERTY"
                 baseTableName="MEMBER_REFERENCE_PATH"
-                baseColumnNames="PROPERTY_CLASS_NAME, PROPERTY_NAME"
+                baseColumnNames="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME, DATA_TYPE_PROPERTY_NAME"
                 referencedTableName="DATA_TYPE_PROPERTY"
-                referencedColumnNames="CLASSIFIER_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
@@ -1173,7 +1173,7 @@
         <addForeignKeyConstraint
                 constraintName="OPERATOR_CRITERIA_FK_SOURCE_EXPRESSION_VALUE"
                 baseTableName="OPERATOR_CRITERIA"
-                baseColumnNames="SOURCE_EXPRESSION_ID"
+                baseColumnNames="SOURCE_EXPRESSION_VALUE_ID"
                 referencedTableName="EXPRESSION_VALUE"
                 referencedColumnNames="ID"
         />
@@ -1183,7 +1183,7 @@
         <addForeignKeyConstraint
                 constraintName="OPERATOR_CRITERIA_FK_TARGET_EXPRESSION_VALUE"
                 baseTableName="OPERATOR_CRITERIA"
-                baseColumnNames="TARGET_EXPRESSION_ID"
+                baseColumnNames="TARGET_EXPRESSION_VALUE_ID"
                 referencedTableName="EXPRESSION_VALUE"
                 referencedColumnNames="ID"
         />
@@ -1243,7 +1243,7 @@
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_FK_OWNING_ASSOCIATION"
                 baseTableName="ASSOCIATION_END"
-                baseColumnNames="ASSOCIATION_NAME"
+                baseColumnNames="OWNING_ASSOCIATION_NAME"
                 referencedTableName="ASSOCIATION"
                 referencedColumnNames="NAME"
         />
@@ -1253,7 +1253,7 @@
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_MODIFIER_FK_ASSOCIATION_END"
                 baseTableName="ASSOCIATION_END_MODIFIER"
-                baseColumnNames="OWNING_CLASS_NAME, ASSOCIATION_END_NAME"
+                baseColumnNames="ASSOCIATION_END_OWNING_CLASSIFIER_NAME, ASSOCIATION_END_NAME"
                 referencedTableName="ASSOCIATION_END"
                 referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
@@ -1273,7 +1273,7 @@
         <addForeignKeyConstraint
                 constraintName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_FK_ASSOCIATION_END"
                 baseTableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING"
-                baseColumnNames="ASSOCIATION_OWNING_CLASS_NAME, ASSOCIATION_END_NAME"
+                baseColumnNames="ASSOCIATION_END_OWNING_CLASSIFIER_NAME, ASSOCIATION_END_NAME"
                 referencedTableName="ASSOCIATION_END"
                 referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
@@ -1303,7 +1303,7 @@
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_ORDER_BY_FK_ASSOCIATION_END"
                 baseTableName="ASSOCIATION_END_ORDER_BY"
-                baseColumnNames="ASSOCIATION_END_CLASS_NAME, ASSOCIATION_END_NAME"
+                baseColumnNames="ASSOCIATION_END_OWNING_CLASSIFIER_NAME, ASSOCIATION_END_NAME"
                 referencedTableName="ASSOCIATION_END"
                 referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
@@ -1323,7 +1323,7 @@
         <addForeignKeyConstraint
                 constraintName="ASSOCIATION_END_DISPLAY_FK_ASSOCIATION_END"
                 baseTableName="ASSOCIATION_END_DISPLAY"
-                baseColumnNames="ASSOCIATION_END_CLASS_NAME, ASSOCIATION_END_NAME"
+                baseColumnNames="ASSOCIATION_END_OWNING_CLASSIFIER_NAME, ASSOCIATION_END_NAME"
                 referencedTableName="ASSOCIATION_END"
                 referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
@@ -1343,7 +1343,7 @@
         <addForeignKeyConstraint
                 constraintName="PARAMETERIZED_PROPERTY_ORDERING_FK_PARAMETERIZED_PROPERTY"
                 baseTableName="PARAMETERIZED_PROPERTY_ORDERING"
-                baseColumnNames="OWNING_CLASS_NAME, NAME"
+                baseColumnNames="PARAMETERIZED_PROPERTY_OWNING_CLASS_NAME, PARAMETERIZED_PROPERTY_NAME"
                 referencedTableName="PARAMETERIZED_PROPERTY"
                 referencedColumnNames="OWNING_CLASS_NAME, NAME"
         />
@@ -1353,7 +1353,7 @@
         <addForeignKeyConstraint
                 constraintName="PARAMETERIZED_PROPERTY_PARAMETER_FK_PARAMETERIZED_PROPERTY"
                 baseTableName="PARAMETERIZED_PROPERTY_PARAMETER"
-                baseColumnNames="CLASSIFIER_NAME, PARAMETERIZED_PROPERTY_NAME"
+                baseColumnNames="PARAMETERIZED_PROPERTY_OWNING_CLASS_NAME, PARAMETERIZED_PROPERTY_NAME"
                 referencedTableName="PARAMETERIZED_PROPERTY"
                 referencedColumnNames="OWNING_CLASS_NAME, NAME"
         />
@@ -1369,13 +1369,13 @@
         />
     </changeSet>
 
-    <changeSet author="Klass" id="initial-foreign-key-54-ROOT_PROJECTION_FK_NAMED_PROJECTION">
+    <changeSet author="Klass" id="initial-foreign-key-55-NAMED_PROJECTION_FK_ROOT_PROJECTION">
         <addForeignKeyConstraint
-                constraintName="ROOT_PROJECTION_FK_NAMED_PROJECTION"
-                baseTableName="ROOT_PROJECTION"
-                baseColumnNames="NAMED_PROJECTION_NAME"
-                referencedTableName="NAMED_PROJECTION"
-                referencedColumnNames="NAME"
+                constraintName="NAMED_PROJECTION_FK_ROOT_PROJECTION"
+                baseTableName="NAMED_PROJECTION"
+                baseColumnNames="ROOT_PROJECTION_ID"
+                referencedTableName="ROOT_PROJECTION"
+                referencedColumnNames="ID"
         />
     </changeSet>
 
@@ -1393,7 +1393,7 @@
         <addForeignKeyConstraint
                 constraintName="PROJECTION_WITH_REFERENCE_PROPERTY_FK_REFERENCE_PROPERTY"
                 baseTableName="PROJECTION_WITH_REFERENCE_PROPERTY"
-                baseColumnNames="REFERENCE_PROPERTY_CLASSIFIER_NAME, REFERENCE_PROPERTY_NAME"
+                baseColumnNames="REFERENCE_PROPERTY_OWNING_CLASSIFIER_NAME, REFERENCE_PROPERTY_NAME"
                 referencedTableName="REFERENCE_PROPERTY"
                 referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
@@ -1413,9 +1413,9 @@
         <addForeignKeyConstraint
                 constraintName="PROJECTION_DATA_TYPE_PROPERTY_FK_DATA_TYPE_PROPERTY"
                 baseTableName="PROJECTION_DATA_TYPE_PROPERTY"
-                baseColumnNames="PROPERTY_CLASSIFIER_NAME, PROPERTY_NAME"
+                baseColumnNames="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME, DATA_TYPE_PROPERTY_NAME"
                 referencedTableName="DATA_TYPE_PROPERTY"
-                referencedColumnNames="CLASSIFIER_NAME, NAME"
+                referencedColumnNames="OWNING_CLASSIFIER_NAME, NAME"
         />
     </changeSet>
 
@@ -1423,7 +1423,7 @@
         <addForeignKeyConstraint
                 constraintName="SERVICE_GROUP_FK_OWNING_CLASS"
                 baseTableName="SERVICE_GROUP"
-                baseColumnNames="CLASS_NAME"
+                baseColumnNames="OWNING_CLASS_NAME"
                 referencedTableName="KLASS"
                 referencedColumnNames="NAME"
         />
@@ -1443,7 +1443,7 @@
         <addForeignKeyConstraint
                 constraintName="URL_PARAMETER_FK_URL"
                 baseTableName="URL_PARAMETER"
-                baseColumnNames="SERVICE_GROUP_NAME, URL_STRING"
+                baseColumnNames="URL_SERVICE_GROUP_NAME, URL_URL"
                 referencedTableName="URL"
                 referencedColumnNames="SERVICE_GROUP_NAME, URL"
         />
@@ -1456,26 +1456,6 @@
                 baseColumnNames="PARAMETER_ID"
                 referencedTableName="PARAMETER"
                 referencedColumnNames="ID"
-        />
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-foreign-key-64-SERVICE_FK_URL">
-        <addForeignKeyConstraint
-                constraintName="SERVICE_FK_URL"
-                baseTableName="SERVICE"
-                baseColumnNames="SERVICE_GROUP_NAME, URL_STRING"
-                referencedTableName="URL"
-                referencedColumnNames="SERVICE_GROUP_NAME, URL"
-        />
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-foreign-key-64-SERVICE_FK_PROJECTION">
-        <addForeignKeyConstraint
-                constraintName="SERVICE_FK_PROJECTION"
-                baseTableName="SERVICE"
-                baseColumnNames="PROJECTION_NAME"
-                referencedTableName="NAMED_PROJECTION"
-                referencedColumnNames="NAME"
         />
     </changeSet>
 
@@ -1519,13 +1499,33 @@
         />
     </changeSet>
 
+    <changeSet author="Klass" id="initial-foreign-key-64-SERVICE_FK_URL">
+        <addForeignKeyConstraint
+                constraintName="SERVICE_FK_URL"
+                baseTableName="SERVICE"
+                baseColumnNames="URL_SERVICE_GROUP_NAME, URL_URL"
+                referencedTableName="URL"
+                referencedColumnNames="SERVICE_GROUP_NAME, URL"
+        />
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-foreign-key-64-SERVICE_FK_PROJECTION">
+        <addForeignKeyConstraint
+                constraintName="SERVICE_FK_PROJECTION"
+                baseTableName="SERVICE"
+                baseColumnNames="PROJECTION_NAME"
+                referencedTableName="NAMED_PROJECTION"
+                referencedColumnNames="NAME"
+        />
+    </changeSet>
+
     <changeSet author="Klass" id="initial-foreign-key-65-SERVICE_ORDER_BY_FK_SERVICE">
         <addForeignKeyConstraint
                 constraintName="SERVICE_ORDER_BY_FK_SERVICE"
                 baseTableName="SERVICE_ORDER_BY"
-                baseColumnNames="SERVICE_GROUP_NAME, SERVICE_URL_STRING, SERVICE_VERB"
+                baseColumnNames="SERVICE_URL_SERVICE_GROUP_NAME, SERVICE_URL_URL, SERVICE_VERB"
                 referencedTableName="SERVICE"
-                referencedColumnNames="SERVICE_GROUP_NAME, URL_STRING, VERB"
+                referencedColumnNames="URL_SERVICE_GROUP_NAME, URL_URL, VERB"
         />
     </changeSet>
 
@@ -1543,7 +1543,7 @@
         <createIndex
                 indexName="CLASSIFIER_INTERFACE_MAPPING_IDX_SUPER_INTERFACE"
                 tableName="CLASSIFIER_INTERFACE_MAPPING">
-            <column name="INTERFACE_NAME" />
+            <column name="SUPER_INTERFACE_NAME" />
         </createIndex>
     </changeSet>
 
@@ -1575,7 +1575,7 @@
         <createIndex
                 indexName="ENUMERATION_LITERAL_VALUE_IDX_ENUMERATION_LITERAL"
                 tableName="ENUMERATION_LITERAL_VALUE">
-            <column name="ENUMERATION_NAME" />
+            <column name="ENUMERATION_LITERAL_ENUMERATION_NAME" />
             <column name="ENUMERATION_LITERAL_NAME" />
         </createIndex>
     </changeSet>
@@ -1600,7 +1600,7 @@
         <createIndex
                 indexName="MEMBER_REFERENCE_PATH_IDX_KLASS"
                 tableName="MEMBER_REFERENCE_PATH">
-            <column name="CLASS_NAME" />
+            <column name="KLASS_NAME" />
         </createIndex>
     </changeSet>
 
@@ -1608,8 +1608,8 @@
         <createIndex
                 indexName="MEMBER_REFERENCE_PATH_IDX_DATA_TYPE_PROPERTY"
                 tableName="MEMBER_REFERENCE_PATH">
-            <column name="PROPERTY_CLASS_NAME" />
-            <column name="PROPERTY_NAME" />
+            <column name="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME" />
+            <column name="DATA_TYPE_PROPERTY_NAME" />
         </createIndex>
     </changeSet>
 
@@ -1633,7 +1633,7 @@
         <createIndex
                 indexName="OPERATOR_CRITERIA_IDX_SOURCE_EXPRESSION_VALUE"
                 tableName="OPERATOR_CRITERIA">
-            <column name="SOURCE_EXPRESSION_ID" />
+            <column name="SOURCE_EXPRESSION_VALUE_ID" />
         </createIndex>
     </changeSet>
 
@@ -1641,7 +1641,7 @@
         <createIndex
                 indexName="OPERATOR_CRITERIA_IDX_TARGET_EXPRESSION_VALUE"
                 tableName="OPERATOR_CRITERIA">
-            <column name="TARGET_EXPRESSION_ID" />
+            <column name="TARGET_EXPRESSION_VALUE_ID" />
         </createIndex>
     </changeSet>
 
@@ -1673,7 +1673,7 @@
         <createIndex
                 indexName="ASSOCIATION_END_IDX_OWNING_ASSOCIATION"
                 tableName="ASSOCIATION_END">
-            <column name="ASSOCIATION_NAME" />
+            <column name="OWNING_ASSOCIATION_NAME" />
         </createIndex>
     </changeSet>
 
@@ -1689,7 +1689,7 @@
         <createIndex
                 indexName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING_IDX_ASSOCIATION_END"
                 tableName="MEMBER_REFERENCE_PATH_ASSOCIATION_END_MAPPING">
-            <column name="ASSOCIATION_OWNING_CLASS_NAME" />
+            <column name="ASSOCIATION_END_OWNING_CLASSIFIER_NAME" />
             <column name="ASSOCIATION_END_NAME" />
         </createIndex>
     </changeSet>
@@ -1734,11 +1734,11 @@
         </createIndex>
     </changeSet>
 
-    <changeSet author="Klass" id="initial-indices-54-ROOT_PROJECTION_IDX_NAMED_PROJECTION">
+    <changeSet author="Klass" id="initial-indices-55-NAMED_PROJECTION_IDX_ROOT_PROJECTION">
         <createIndex
-                indexName="ROOT_PROJECTION_IDX_NAMED_PROJECTION"
-                tableName="ROOT_PROJECTION">
-            <column name="NAMED_PROJECTION_NAME" />
+                indexName="NAMED_PROJECTION_IDX_ROOT_PROJECTION"
+                tableName="NAMED_PROJECTION">
+            <column name="ROOT_PROJECTION_ID" />
         </createIndex>
     </changeSet>
 
@@ -1754,7 +1754,7 @@
         <createIndex
                 indexName="PROJECTION_WITH_REFERENCE_PROPERTY_IDX_REFERENCE_PROPERTY"
                 tableName="PROJECTION_WITH_REFERENCE_PROPERTY">
-            <column name="REFERENCE_PROPERTY_CLASSIFIER_NAME" />
+            <column name="REFERENCE_PROPERTY_OWNING_CLASSIFIER_NAME" />
             <column name="REFERENCE_PROPERTY_NAME" />
         </createIndex>
     </changeSet>
@@ -1771,8 +1771,8 @@
         <createIndex
                 indexName="PROJECTION_DATA_TYPE_PROPERTY_IDX_DATA_TYPE_PROPERTY"
                 tableName="PROJECTION_DATA_TYPE_PROPERTY">
-            <column name="PROPERTY_CLASSIFIER_NAME" />
-            <column name="PROPERTY_NAME" />
+            <column name="DATA_TYPE_PROPERTY_OWNING_CLASSIFIER_NAME" />
+            <column name="DATA_TYPE_PROPERTY_NAME" />
         </createIndex>
     </changeSet>
 
@@ -1780,7 +1780,7 @@
         <createIndex
                 indexName="SERVICE_GROUP_IDX_OWNING_CLASS"
                 tableName="SERVICE_GROUP">
-            <column name="CLASS_NAME" />
+            <column name="OWNING_CLASS_NAME" />
         </createIndex>
     </changeSet>
 
@@ -1789,14 +1789,6 @@
                 indexName="URL_PARAMETER_IDX_PARAMETER"
                 tableName="URL_PARAMETER">
             <column name="PARAMETER_ID" />
-        </createIndex>
-    </changeSet>
-
-    <changeSet author="Klass" id="initial-indices-64-SERVICE_IDX_PROJECTION">
-        <createIndex
-                indexName="SERVICE_IDX_PROJECTION"
-                tableName="SERVICE">
-            <column name="PROJECTION_NAME" />
         </createIndex>
     </changeSet>
 
@@ -1829,6 +1821,14 @@
                 indexName="SERVICE_IDX_CONFLICT_CRITERIA"
                 tableName="SERVICE">
             <column name="CONFLICT_CRITERIA_ID" />
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="Klass" id="initial-indices-64-SERVICE_IDX_PROJECTION">
+        <createIndex
+                indexName="SERVICE_IDX_PROJECTION"
+                tableName="SERVICE">
+            <column name="PROJECTION_NAME" />
         </createIndex>
     </changeSet>
 

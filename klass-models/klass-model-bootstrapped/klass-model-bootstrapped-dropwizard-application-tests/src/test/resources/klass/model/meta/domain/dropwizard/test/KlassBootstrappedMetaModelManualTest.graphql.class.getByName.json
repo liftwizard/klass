@@ -12,25 +12,6 @@
 				{
 					"__typename": "PrimitiveProperty",
 					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
-					"name": "superClassName",
-					"optional": true,
-					"minLengthValidation": null,
-					"maxLengthValidation":
-					{
-						"number": 256
-					},
-					"propertyModifiers": [
-						{
-							"keyword": "private"
-						}
-					],
-					"primitiveType": "STRING",
-					"minValidation": null,
-					"maxValidation": null
-				},
-				{
-					"__typename": "PrimitiveProperty",
-					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "abstractClass",
 					"optional": false,
 					"minLengthValidation": null,

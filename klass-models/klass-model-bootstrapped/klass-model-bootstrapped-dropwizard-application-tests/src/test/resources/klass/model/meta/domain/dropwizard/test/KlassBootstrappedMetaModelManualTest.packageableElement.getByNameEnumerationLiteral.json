@@ -15,27 +15,6 @@
 	"dataTypeProperties": [
 		{
 			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "enumerationName",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation":
-			{
-				"number": 256
-			},
-			"propertyModifiers": [
-				{
-					"keyword": "key"
-				},
-				{
-					"keyword": "final"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
 			"name": "prettyName",
 			"optional": true,
 			"minLengthValidation": null,

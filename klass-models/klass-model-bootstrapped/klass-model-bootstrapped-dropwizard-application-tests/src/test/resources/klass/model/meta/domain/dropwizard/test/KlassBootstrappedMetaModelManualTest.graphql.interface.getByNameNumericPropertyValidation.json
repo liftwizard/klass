@@ -18,50 +18,6 @@
 				{
 					"__typename": "PrimitiveProperty",
 					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
-					"name": "classifierName",
-					"optional": false,
-					"minLengthValidation": null,
-					"maxLengthValidation":
-					{
-						"number": 256
-					},
-					"propertyModifiers": [
-						{
-							"keyword": "key"
-						},
-						{
-							"keyword": "final"
-						}
-					],
-					"primitiveType": "STRING",
-					"minValidation": null,
-					"maxValidation": null
-				},
-				{
-					"__typename": "PrimitiveProperty",
-					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
-					"name": "propertyName",
-					"optional": false,
-					"minLengthValidation": null,
-					"maxLengthValidation":
-					{
-						"number": 256
-					},
-					"propertyModifiers": [
-						{
-							"keyword": "key"
-						},
-						{
-							"keyword": "final"
-						}
-					],
-					"primitiveType": "STRING",
-					"minValidation": null,
-					"maxValidation": null
-				},
-				{
-					"__typename": "PrimitiveProperty",
-					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
 					"name": "number",
 					"optional": false,
 					"minLengthValidation": null,

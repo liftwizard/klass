@@ -9,24 +9,7 @@
 			"packageName": "klass.model.meta.domain",
 			"superInterfaces": [],
 			"classifierModifiers": [],
-			"dataTypeProperties": [
-				{
-					"__typename": "PrimitiveProperty",
-					"_klassTypeName": "klass.model.meta.domain.PrimitiveProperty",
-					"name": "criteriaId",
-					"optional": true,
-					"minLengthValidation": null,
-					"maxLengthValidation": null,
-					"propertyModifiers": [
-						{
-							"keyword": "private"
-						}
-					],
-					"primitiveType": "LONG",
-					"minValidation": null,
-					"maxValidation": null
-				}
-			],
+			"dataTypeProperties": [],
 			"abstractClass": false,
 			"superClass":
 			{
