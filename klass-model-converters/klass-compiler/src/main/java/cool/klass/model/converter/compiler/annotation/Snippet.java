@@ -17,16 +17,15 @@
 package cool.klass.model.converter.compiler.annotation;
 
 import java.util.Objects;
-import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
+import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
-import org.eclipse.collections.api.list.MutableList;
 
 /**
  * The source an annotation points at: the contexts to underline, the surrounding elements to show, and the compilation units they come from.
@@ -60,22 +59,38 @@ record Snippet(
 	}
 
 	/**
-	 * {@return the snippet that points at the macro element which generated this snippet's compilation unit}
+	 * {@return the snippets that point at the macro elements which together generated this snippet's compilation unit, one for each compilation unit that holds some of them}
 	 */
 	@Nonnull
-	Optional<Snippet> getMacroCause()
+	ImmutableList<Snippet> getMacroCauses()
 	{
-		return this.getCompilationUnit()
-			.getSpliceLocationElement()
-			.map((spliceLocationElement) ->
-				new Snippet(
-					new SnippetSource(spliceLocationElement.getCompilationUnit().get()),
-					spliceLocationElement.getElementContext(),
-					Lists.immutable.with(spliceLocationElement.getElementContext()),
-					Lists.immutable.empty(),
-					spliceLocationElement.getSurroundingElements()
-				)
-			);
+		ImmutableList<AntlrElement> macroElements = this.getCompilationUnit().getMacroElements().distinct();
+		return IAntlrElement.getCompilationUnits(macroElements)
+			.collectWith(Snippet::getMacroCause, macroElements)
+			.toImmutable();
+	}
+
+	@Nonnull
+	private static Snippet getMacroCause(
+		@Nonnull CompilationUnit compilationUnit,
+		@Nonnull ImmutableList<AntlrElement> macroElements
+	)
+	{
+		ImmutableList<AntlrElement> underlinedElements = macroElements.selectWith(
+			(macroElement, underlinedCompilationUnit) ->
+				macroElement.getCompilationUnit().orElseThrow() == underlinedCompilationUnit,
+			compilationUnit
+		);
+		ImmutableList<ParserRuleContext> underlinedContexts = underlinedElements.collect(
+			AntlrElement::getElementContext
+		);
+		return new Snippet(
+			new SnippetSource(compilationUnit),
+			underlinedContexts.getFirst(),
+			underlinedContexts,
+			Lists.immutable.empty(),
+			underlinedElements.flatCollect(IAntlrElement::getSurroundingElements)
+		);
 	}
 
 	@Nonnull
@@ -95,16 +110,11 @@ record Snippet(
 	}
 
 	/**
-	 * {@return this snippet's line followed by the lines of its macro causes, innermost first}
+	 * {@return this snippet's line followed by the lines of all its macro causes, innermost first}
 	 */
 	@Nonnull
 	ImmutableList<Integer> getLines()
 	{
-		MutableList<Integer> result = Lists.mutable.empty();
-		for (Optional<Snippet> each = Optional.of(this); each.isPresent(); each = each.get().getMacroCause())
-		{
-			result.add(each.get().getLine());
-		}
-		return result.toImmutable();
+		return Lists.immutable.with(this.getLine()).newWithAll(this.getMacroCauses().flatCollect(Snippet::getLines));
 	}
 }

@@ -26,8 +26,8 @@ import com.google.common.base.Splitter;
 import cool.klass.model.converter.compiler.parser.SyntaxErrorListener;
 import cool.klass.model.converter.compiler.phase.AbstractCompilerPhase;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.token.categorizing.lexer.KlassTokenFactory;
-import cool.klass.model.meta.domain.AbstractElement.ElementBuilder;
 import cool.klass.model.meta.domain.SourceCodeImpl.SourceCodeBuilderImpl;
 import cool.klass.model.meta.grammar.KlassLexer;
 import cool.klass.model.meta.grammar.KlassParser;
@@ -158,19 +158,21 @@ public final class CompilationUnit
 			return split.getLast();
 		}
 
-		String fullPathSourceName = this.spliceLocationElement
-			.flatMap(AntlrElement::getCompilationUnit)
-			.map(CompilationUnit::getFullPathSourceName)
-			.orElseThrow();
+		String macroElementPositions = this.macroElements
+			.distinct()
+			.collect(CompilationUnit::getFullPathPosition)
+			.makeString(", ");
+		return "%s --> %s".formatted(macroElementPositions, this.sourceName);
+	}
 
-		var abstractElement = this.spliceLocationElement.orElseThrow();
-		Token startToken = abstractElement.getElementContext().getStart();
-
-		return "%s:%d:%d --> %s".formatted(
-			fullPathSourceName,
+	@Nonnull
+	private static String getFullPathPosition(@Nonnull AntlrElement macroElement)
+	{
+		Token startToken = macroElement.getElementContext().getStart();
+		return "%s:%d:%d".formatted(
+			macroElement.getCompilationUnit().orElseThrow().getFullPathSourceName(),
 			startToken.getLine(),
-			startToken.getCharPositionInLine(),
-			this.sourceName
+			startToken.getCharPositionInLine()
 		);
 	}
 
@@ -229,7 +231,7 @@ public final class CompilationUnit
 	public static CompilationUnit getMacroCompilationUnit(
 		int ordinal,
 		@Nonnull ImmutableList<AntlrElement> macroElements,
-		@Nonnull AntlrElement spliceLocationElement,
+		@Nonnull Optional<AntlrElement> spliceLocationElement,
 		@Nonnull AbstractCompilerPhase macroExpansionCompilerPhase,
 		@Nonnull String sourceCodeText,
 		@Nonnull Function<? super KlassParser, ? extends ParserRuleContext> parserRule
@@ -240,7 +242,7 @@ public final class CompilationUnit
 		CompilationUnit result = CompilationUnit.parse(
 			ordinal,
 			macroElements,
-			Optional.of(spliceLocationElement),
+			spliceLocationElement,
 			sourceName,
 			sourceCodeText,
 			parserRule,
@@ -264,31 +266,30 @@ public final class CompilationUnit
 	{
 		if (this.sourceCodeBuilder == null)
 		{
-			Optional<SourceCodeBuilderImpl> macroSourceCodeBuilder = this.spliceLocationElement
-				.flatMap(AntlrElement::getCompilationUnit)
-				.map(CompilationUnit::build);
+			ImmutableList<SourceCodeBuilderImpl> macroSourceCodeBuilders = IAntlrElement.getCompilationUnits(
+				this.macroElements
+			)
+				.collect(CompilationUnit::build)
+				.toImmutable();
 
-			this.sourceCodeBuilder = this.getSourceCodeBuilder(macroSourceCodeBuilder);
+			this.sourceCodeBuilder = this.getSourceCodeBuilder(macroSourceCodeBuilders);
 		}
 		return this.sourceCodeBuilder;
 	}
 
 	public void build2()
 	{
-		Optional<ElementBuilder<?>> macroElementBuilder = this.spliceLocationElement.map(
-			AntlrElement::getElementBuilder
-		);
-		this.sourceCodeBuilder.setMacroElement(macroElementBuilder);
+		this.sourceCodeBuilder.setMacroElements(this.macroElements.collect(AntlrElement::getElementBuilder));
 	}
 
-	private SourceCodeBuilderImpl getSourceCodeBuilder(Optional<SourceCodeBuilderImpl> macroSourceCodeBuilder)
+	private SourceCodeBuilderImpl getSourceCodeBuilder(ImmutableList<SourceCodeBuilderImpl> macroSourceCodeBuilders)
 	{
 		return new SourceCodeBuilderImpl(
 			this.sourceName,
 			this.sourceCodeText,
 			this.tokenStream,
 			this.parserContext,
-			macroSourceCodeBuilder
+			macroSourceCodeBuilders
 		);
 	}
 

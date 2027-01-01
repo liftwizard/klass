@@ -64,12 +64,10 @@ public class CompilerState
 		ParseTreeListener... listeners
 	)
 	{
-		Objects.requireNonNull(spliceLocationElement);
-
 		CompilationUnit compilationUnit = CompilationUnit.getMacroCompilationUnit(
 			this.compilerInput.getCompilationUnits().size(),
 			macroElements,
-			spliceLocationElement,
+			Optional.of(spliceLocationElement),
 			macroExpansionCompilerPhase,
 			sourceCodeText,
 			parserRule
@@ -93,7 +91,7 @@ public class CompilerState
 		CompilationUnit compilationUnit = CompilationUnit.getMacroCompilationUnit(
 			this.compilerInput.getCompilationUnits().size(),
 			Lists.immutable.with(macroElement),
-			macroElement,
+			Optional.empty(),
 			macroExpansionCompilerPhase,
 			sourceCodeText,
 			parserRule
