@@ -34,13 +34,16 @@ import cool.klass.model.converter.compiler.state.projection.AntlrProjectionRefer
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceProperty;
 import cool.klass.model.converter.compiler.state.projection.AntlrReferencePropertyReferenceOwner;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
+import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
+import cool.klass.model.converter.compiler.state.value.AntlrParameterizedPropertyReference;
 import cool.klass.model.converter.compiler.state.value.AntlrReferencePropertyReference;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.HeaderContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
@@ -60,6 +63,8 @@ public class ProjectionPhase
 	private AntlrProjectionDataTypeProperty projectionDataTypeProperty;
 
 	private AntlrReferencePropertyReferenceOwner referencePropertyReferenceOwner;
+
+	private AntlrProjectionParameterizedProperty projectionParameterizedProperty;
 
 	public ProjectionPhase(@Nonnull CompilerState compilerState)
 	{
@@ -247,13 +252,25 @@ public class ProjectionPhase
 			projectionParent.getNumChildren() + 1,
 			ctx.parameterizedPropertyReference().identifier(),
 			projectionParent,
-			classifier,
-			classifier.getParameterizedPropertyByName(ctx.parameterizedPropertyReference().identifier().getText())
+			classifier
 		);
 
 		projectionParent.enterAntlrProjectionMember(projectionParameterizedProperty);
 
 		this.elementStack.push(projectionParameterizedProperty);
+		this.projectionParameterizedProperty = projectionParameterizedProperty;
+	}
+
+	@Override
+	public void enterParameterizedPropertyReference(@Nonnull ParameterizedPropertyReferenceContext ctx)
+	{
+		super.enterParameterizedPropertyReference(ctx);
+		AntlrParameterizedProperty parameterizedProperty = this.projectionParameterizedProperty
+			.getDeclaringClassifier()
+			.getParameterizedPropertyByName(ctx.identifier().getText());
+		this.projectionParameterizedProperty.enterParameterizedPropertyReference(
+			new AntlrParameterizedPropertyReference(ctx, this.projectionParameterizedProperty, parameterizedProperty)
+		);
 	}
 
 	@Override

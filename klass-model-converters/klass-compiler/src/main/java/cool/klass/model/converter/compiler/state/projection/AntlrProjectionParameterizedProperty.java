@@ -28,6 +28,7 @@ import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReferenc
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrParameterizedPropertyReference;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
@@ -46,22 +47,30 @@ public class AntlrProjectionParameterizedProperty
 	@Nonnull
 	private final AntlrClassifier classifierState;
 
-	@Nonnull
-	private final AntlrParameterizedProperty parameterizedProperty;
+	private AntlrParameterizedPropertyReference parameterizedPropertyReference;
 
 	public AntlrProjectionParameterizedProperty(
 		@Nonnull ProjectionParameterizedPropertyContext elementContext,
 		int ordinal,
 		@Nonnull IdentifierContext nameContext,
 		@Nonnull AntlrProjectionParent antlrProjectionParent,
-		@Nonnull AntlrClassifier classifierState,
-		@Nonnull AntlrParameterizedProperty parameterizedProperty
+		@Nonnull AntlrClassifier classifierState
 	)
 	{
 		super(elementContext, ordinal, nameContext);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
 		this.classifierState = Objects.requireNonNull(classifierState);
-		this.parameterizedProperty = Objects.requireNonNull(parameterizedProperty);
+	}
+
+	public void enterParameterizedPropertyReference(
+		@Nonnull AntlrParameterizedPropertyReference parameterizedPropertyReference
+	)
+	{
+		if (this.parameterizedPropertyReference != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.parameterizedPropertyReference = Objects.requireNonNull(parameterizedPropertyReference);
 	}
 
 	@Nonnull
@@ -75,7 +84,7 @@ public class AntlrProjectionParameterizedProperty
 	@Override
 	public AntlrParameterizedProperty getReferencedDeclaration()
 	{
-		return this.parameterizedProperty;
+		return this.parameterizedPropertyReference.getReferencedDeclaration();
 	}
 
 	@Override
