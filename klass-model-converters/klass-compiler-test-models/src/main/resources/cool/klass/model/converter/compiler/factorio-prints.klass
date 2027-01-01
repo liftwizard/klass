@@ -100,7 +100,6 @@ enumeration UserRole
 class UserEntitlement
     systemTemporal
 {
-    userId      : String private key maxLength(256);
     userRole    : UserRole key maxLength(64);
 }
 
@@ -108,15 +107,23 @@ association UserHasEntitlements
 {
     firebaseUser: FirebaseUser[1..1];
     entitlements: UserEntitlement[0..*] private;
+}
 
-    relationship this.userId == UserEntitlement.userId
+table USER_ENTITLEMENT
+{
+    FIREBASE_USER_USER_ID: String key maxLength(256);
+    USER_ROLE: UserRole key maxLength(64);
+}
+
+map association UserHasEntitlements
+{
+    join FIREBASE_USER.USER_ID == USER_ENTITLEMENT.FIREBASE_USER_USER_ID;
 }
 
 // TODO: This was called BlueprintData but that clashes with generated code. Validate that for each type T, there is no other type named TData
 class BlueprintString
 {
     sha            : String key minLength(40) maxLength(40);
-    createdById    : String createdBy;
     createdOn      : Instant createdOn;
     blueprintString: String maxLength(33_554_432);
 }
@@ -133,7 +140,6 @@ class FactorioGameVersion
 
 class BlueprintGameData
 {
-    sha: String key private minLength(40) maxLength(40);
     position: String key maxLength(256);
     versionNumber: Long?;
     version1: Long?;
@@ -157,22 +163,16 @@ association BlueprintStringHasCreatedBy
 {
     blueprintStringCreatedBy: BlueprintString[0..*];
     createdBy: FirebaseUser[1..1] createdBy;
-
-    relationship this.createdById == FirebaseUser.userId
 }
 
 association BlueprintStringHasGameData
 {
     blueprintString: BlueprintString[1..1];
     gameDatas  : BlueprintGameData[0..*] owned;
-
-    relationship this.sha == BlueprintGameData.sha
 }
 
 class BlueprintGameDataIcon
 {
-    sha: String key private minLength(40) maxLength(40);
-    position: String key maxLength(256);
     index: Integer key;
     signalName: String maxLength(256);
     signalType: String maxLength(256);
@@ -182,14 +182,10 @@ association BlueprintGameDataHasIcons
 {
     blueprintGameData: BlueprintGameData[1..1];
     icons: BlueprintGameDataIcon[0..*] owned;
-
-    relationship this.sha == BlueprintGameDataIcon.sha && this.position == BlueprintGameDataIcon.position
 }
 
 class BlueprintStringMod
 {
-    blueprintStringSha: String key private minLength(40) maxLength(40);
-    modPackName: String key maxLength(64);
 }
 
 association BlueprintStringModHasBlueprintString
@@ -206,8 +202,6 @@ association BlueprintStringModHasMod
 
 class BlueprintGameDataRecipe
 {
-    sha: String key private minLength(40) maxLength(40);
-    position: String key private maxLength(256);
     recipe: String key maxLength(256);
     count: Integer;
 }
@@ -216,14 +210,10 @@ association BlueprintGameDataHasRecipe
 {
     blueprintGameData: BlueprintGameData[1..1];
     recipes: BlueprintGameDataRecipe[0..*] owned;
-
-    relationship this.sha == BlueprintGameDataRecipe.sha && this.position == BlueprintGameDataRecipe.position
 }
 
 class BlueprintGameDataEntity
 {
-    sha: String key private minLength(40) maxLength(40);
-    position: String key private maxLength(256);
     entity: String key maxLength(256);
     count: Integer;
 }
@@ -232,8 +222,6 @@ association BlueprintGameDataHasEntity
 {
     blueprintGameData: BlueprintGameData[1..1];
     entities: BlueprintGameDataEntity[0..*] owned;
-
-    relationship this.sha == BlueprintGameDataEntity.sha && this.position == BlueprintGameDataEntity.position
 }
 
 class RecipeModMapping
@@ -290,13 +278,6 @@ class Blueprint
     audited
 {
     key                : String id maxLength(256);
-    imgurImageId       : String private maxLength(256);
-    blueprintStringSha : String private minLength(40) maxLength(40);
-
-    // Overridden to make them not private. Should they just be public by default?
-    createdById            : String createdBy;
-    lastUpdatedById        : String lastUpdatedBy;
-
     title              : String maxLength(512);
     descriptionMarkdown: String maxLength(131_072);
 }
@@ -304,7 +285,6 @@ class Blueprint
 class BlueprintVoteSummary
     systemTemporal
 {
-    key                : String id maxLength(256);
     // TODO: Better support for derived properties
     numberOfUpvotes    : Integer;
 }
@@ -313,8 +293,6 @@ association BlueprintHasBlueprintVoteSummary
 {
     blueprint: Blueprint[1..1];
     voteSummary  : BlueprintVoteSummary[0..1] owned;
-
-    relationship this.key == BlueprintVoteSummary.key
 }
 
 association BlueprintHasString
@@ -327,7 +305,6 @@ association BlueprintHasString
 class BlueprintPrivateData
     systemTemporal
 {
-    key                 : String key private maxLength(256);
     firebaseImageUrl    : String? maxLength(512);
     thumbnailData       : String? maxLength(262_144);
     fileName            : String? maxLength(256);
@@ -337,8 +314,6 @@ association BlueprintHasBlueprintPrivateData
 {
     blueprint           : Blueprint[1..1];
     privateData         : BlueprintPrivateData[1..1] owned private;
-
-    relationship this.key == BlueprintPrivateData.key
 }
 
 association BlueprintHasAuthoredBy
@@ -358,8 +333,6 @@ association BlueprintHasImgurImageModMappings
 {
     blueprint: Blueprint[0..1];
     imgurImage: ImgurImage[1..1];
-
-    relationship this.imgurImageId == ImgurImage.imgurId
 }
 
 class Comment
@@ -368,8 +341,6 @@ class Comment
     audited
 {
     id                  : Long id;
-    replyToId           : Long? private;
-    blueprintKey: String private maxLength(256);
     text                : String maxLength(32_768);
     deleted             : Boolean;
 }
@@ -378,9 +349,6 @@ class DisqusComment
     systemTemporal
 {
     id                  : Long id;
-    replyToId           : Long? private;
-    authorName          : String? private;
-    blueprintKey        : String private maxLength(256);
     createdOn           : Instant? createdOn;
     text                : String maxLength(32_768);
     deleted             : Boolean;
@@ -390,8 +358,6 @@ association DisqusCommentHasAuthor
 {
     comments            : DisqusComment[0..*];
     author              : DisqusUser[0..1];
-
-    relationship this.authorName == DisqusUser.username
 }
 
 association BlueprintHasTopLevelComments
@@ -399,8 +365,7 @@ association BlueprintHasTopLevelComments
     blueprint           : Blueprint[0..1];
     comments            : Comment[0..*];
 
-    relationship this.key == Comment.blueprintKey
-            && Comment.replyToId == null
+    relationship Comment.replyTo == null
 }
 
 association BlueprintHasTopLevelDisqusComments
@@ -408,40 +373,61 @@ association BlueprintHasTopLevelDisqusComments
     blueprint           : Blueprint[0..1];
     disqusComments      : DisqusComment[0..*];
 
-    relationship this.key == DisqusComment.blueprintKey
-            && DisqusComment.replyToId == null
+    relationship DisqusComment.replyTo == null
 }
 
 association BlueprintHasCommentsAndReplies
 {
     commentedBlueprint  : Blueprint[1..1];
     commentsAndReplies  : Comment[0..*];
-
-    relationship this.key == Comment.blueprintKey
 }
 
 association BlueprintHasDisqusCommentsAndReplies
 {
     commentedBlueprint: Blueprint[1..1];
     disqusCommentsAndReplies: DisqusComment[0..*];
-
-    relationship this.key == DisqusComment.blueprintKey
 }
 
 association CommentHasReplies
 {
     replyTo             : Comment[0..1];
     replies             : Comment[0..*];
-
-    relationship this.id == Comment.replyToId
 }
 
 association DisqusCommentHasReplies
 {
     replyTo: DisqusComment[0..1];
     replies: DisqusComment[0..*];
+}
 
-    relationship this.id == DisqusComment.replyToId
+table COMMENT
+{
+    BLUEPRINT_KEY: String maxLength(256);
+}
+
+map association BlueprintHasTopLevelComments
+{
+    join BLUEPRINT.KEY == COMMENT.BLUEPRINT_KEY;
+}
+
+map association BlueprintHasCommentsAndReplies
+{
+    join BLUEPRINT.KEY == COMMENT.BLUEPRINT_KEY;
+}
+
+table DISQUS_COMMENT
+{
+    BLUEPRINT_KEY: String maxLength(256);
+}
+
+map association BlueprintHasTopLevelDisqusComments
+{
+    join BLUEPRINT.KEY == DISQUS_COMMENT.BLUEPRINT_KEY;
+}
+
+map association BlueprintHasDisqusCommentsAndReplies
+{
+    join BLUEPRINT.KEY == DISQUS_COMMENT.BLUEPRINT_KEY;
 }
 
 enumeration VoteDirection
@@ -453,8 +439,6 @@ enumeration VoteDirection
 class Vote
     systemTemporal
 {
-    userId : String key private userId maxLength(256);
-    blueprintKey: String private key maxLength(256);
     direction   : VoteDirection;
 }
 
@@ -462,8 +446,6 @@ association FirebaseUserHasFavorites
 {
     votes       : Vote[0..*];
     firebaseUser: FirebaseUser[1..1];
-
-    relationship this.userId == FirebaseUser.userId
 }
 
 association FavoritesHaveBlueprint
@@ -494,31 +476,15 @@ class Tag
     ordinal             : Integer min(1) max(1000);
 }
 
-class BlueprintTag
-    systemTemporal
+association BlueprintHasTags
 {
-    blueprintKey        : String key private maxLength(256);
-    tagCategory         : TagCategory key maxLength(64);
-    tagName             : String key maxLength(64);
-}
-
-association BlueprintHasBlueprintTags
-{
-    blueprint           : Blueprint[1..1];
-    tags                : BlueprintTag[0..*] owned;
-}
-
-association BlueprintTagHasTag
-{
-    blueprintTags       : BlueprintTag[0..*];
-    tag                 : Tag[1..1];
+    blueprints          : Blueprint[0..*];
+    tags                : Tag[0..*] owned;
 }
 
 class CommentVote
     systemTemporal
 {
-    userId              : String key private userId;
-    commentId           : Long private key;
     direction           : VoteDirection;
 }
 
@@ -526,8 +492,6 @@ association FirebaseUserHasCommentVotes
 {
     commentVotes        : CommentVote[0..*];
     user                : FirebaseUser[1..1];
-
-    relationship this.userId == FirebaseUser.userId
 }
 
 association CommentVotesHaveComment
@@ -725,7 +689,7 @@ projection BlueprintProjection on Blueprint
     },
     imgurImage         : ImgurImageProjection,
     descriptionMarkdown: "Blueprint descriptionMarkdown",
-    tags               : BlueprintTagProjection,
+    tags               : TagProjection,
 }
 
 // Same as BlueprintProjection without blueprintString
@@ -758,12 +722,8 @@ projection BlueprintDetailsProjection on Blueprint
     },
     descriptionMarkdown: "Blueprint descriptionMarkdown",
     tags               : {
-        tagCategory: "BlueprintTag category",
-        tagName    : "BlueprintTag name",
-        tag: {
-            category: "Tag category",
-            name: "Tag name",
-        },
+        category: "Tag category",
+        name: "Tag name",
     },
 }
 
@@ -836,15 +796,6 @@ projection TagProjection on Tag
     systemTo: "Tag systemTo",
 }
 
-projection BlueprintTagProjection on BlueprintTag
-{
-    tagCategory: "BlueprintTag category",
-    tagName    : "BlueprintTag name",
-    systemFrom: "BlueprintTag systemFrom",
-    systemTo: "BlueprintTag systemTo",
-    tag: TagProjection,
-}
-
 projection CommentVoteProjection on CommentVote
 {
     direction: "CommentVote direction",
@@ -899,7 +850,7 @@ service BlueprintResource on Blueprint
         {
             multiplicity: one;
             criteria    : this.key == key;
-            authorize   : this.createdById == user;
+            authorize   : this.author.userId == user;
             // TODO: entitlements on user
             // || user == UserEntitlement.userId && UserEntitlement.userRole == UserRole.ADMIN;
         }
@@ -907,7 +858,7 @@ service BlueprintResource on Blueprint
         {
             multiplicity: one;
             criteria    : this.key == key;
-            authorize   : this.createdById == user;
+            authorize   : this.author.userId == user;
             // TODO: entitlements on user
             // || user == UserEntitlement.userId && UserEntitlement.userRole == UserRole.ADMIN;
         }
@@ -915,7 +866,7 @@ service BlueprintResource on Blueprint
         {
             multiplicity: one;
             criteria    : this.key == key;
-            authorize   : this.createdById == user;
+            authorize   : this.author.userId == user;
             // TODO: entitlements on user
             // || user == UserEntitlement.userId && UserEntitlement.userRole == UserRole.ADMIN;
         }
@@ -963,7 +914,7 @@ service BlueprintResource on Blueprint
         {
             multiplicity: one;
             criteria    : this.key == key;
-            authorize   : this.createdById == user;
+            authorize   : this.author.userId == user;
             // TODO: entitlements on user
             // || user == UserEntitlement.userId && UserEntitlement.userRole == UserRole.ADMIN;
             projection  : BlueprintProjection;
@@ -972,7 +923,7 @@ service BlueprintResource on Blueprint
         {
             multiplicity: one;
             criteria    : this.key == key;
-            authorize   : this.createdById == user;
+            authorize   : this.author.userId == user;
             // TODO: entitlements on user
             // || user == UserEntitlement.userId && UserEntitlement.userRole == UserRole.ADMIN;
             projection  : BlueprintProjection;
@@ -1034,7 +985,7 @@ service BlueprintResource on Blueprint
         GET
         {
             multiplicity: many;
-            criteria    : this.tags.tag.name in tags && this.title contains title;
+            criteria    : this.tags.name in tags && this.title contains title;
             projection  : BlueprintSummaryProjection;
             orderBy: this.systemFrom descending;
             // TODO 2022-12-21: Support chained properties in orderBy
@@ -1045,8 +996,8 @@ service BlueprintResource on Blueprint
         {
             multiplicity: many;
             // TODO: Compiler error for cardinality mismatch
-            // criteria    : this.tags.tag.name == tags && this.title contains title;
-            criteria    : this.tags.tag.name in tags && this.title contains title;
+            // criteria    : this.tags.name == tags && this.title contains title;
+            criteria    : this.tags.name in tags && this.title contains title;
             projection  : BlueprintSummaryProjection;
             orderBy: this.systemFrom descending;
         }
@@ -1054,7 +1005,7 @@ service BlueprintResource on Blueprint
         GET
         {
             multiplicity: many;
-            criteria    : this.createdById == authorId;
+            criteria    : this.author.userId == authorId;
             projection  : BlueprintKeyProjection;
             orderBy: this.systemFrom descending;
         }
@@ -1062,7 +1013,7 @@ service BlueprintResource on Blueprint
         GET
         {
             multiplicity: many;
-            criteria    : this.createdById == authorId && (this.version.systemFrom > systemFrom || this.votes.systemFrom > systemFrom);
+            criteria    : this.author.userId == authorId && (this.version.systemFrom > systemFrom || this.votes.systemFrom > systemFrom);
             projection  : BlueprintKeyProjection;
             orderBy: this.systemFrom descending;
         }
@@ -1070,7 +1021,7 @@ service BlueprintResource on Blueprint
         GET
         {
             multiplicity: many;
-            criteria    : this.createdById == authorId && this.version.systemTo > systemTo;
+            criteria    : this.author.userId == authorId && this.version.systemTo > systemTo;
             projection  : BlueprintKeyProjection;
             orderBy: this.systemFrom descending;
         }
@@ -1078,7 +1029,7 @@ service BlueprintResource on Blueprint
         GET
         {
             multiplicity: many;
-            criteria    : this.votes.userId == userId; // TODO && this.votes.direction == VoteDirection.UP;
+            criteria    : this.votes.firebaseUser.userId == userId; // TODO && this.votes.direction == VoteDirection.UP;
             projection  : BlueprintKeyProjection;
             orderBy: this.systemFrom descending;
         }
@@ -1086,7 +1037,7 @@ service BlueprintResource on Blueprint
         GET
         {
             multiplicity: many;
-            criteria    : this.votes.userId == userId && (this.version.systemFrom > systemFrom || this.votes.systemFrom > systemFrom); // TODO && this.votes.direction == VoteDirection.UP;
+            criteria    : this.votes.firebaseUser.userId == userId && (this.version.systemFrom > systemFrom || this.votes.systemFrom > systemFrom); // TODO && this.votes.direction == VoteDirection.UP;
             projection  : BlueprintKeyProjection;
             orderBy: this.systemFrom descending;
         }
@@ -1094,7 +1045,7 @@ service BlueprintResource on Blueprint
         GET
         {
             multiplicity: many;
-            criteria    : this.votes.userId == userId && this.version.systemTo > systemTo; // TODO && this.votes.direction == VoteDirection.UP;
+            criteria    : this.votes.firebaseUser.userId == userId && this.version.systemTo > systemTo; // TODO && this.votes.direction == VoteDirection.UP;
             projection  : BlueprintKeyProjection;
             orderBy: this.systemFrom descending;
         }
