@@ -59,6 +59,13 @@ public class AntlrTypeMemberReferencePath
 		return this.getClassReference().getReferencedDeclaration();
 	}
 
+	@Nonnull
+	@Override
+	public ImmutableList<IAntlrElement> getKlassReferences()
+	{
+		return Lists.immutable.with(this.getClassReference());
+	}
+
 	@Override
 	public void enterClassReference(@Nonnull AntlrClassReference classReference)
 	{

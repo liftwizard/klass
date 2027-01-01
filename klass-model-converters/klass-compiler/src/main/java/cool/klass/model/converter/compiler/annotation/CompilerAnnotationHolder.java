@@ -27,9 +27,10 @@ import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
 import cool.klass.model.converter.compiler.state.AntlrTopLevelElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
+import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrProperty;
-import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
+import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -333,9 +334,17 @@ public class CompilerAnnotationHolder
 	)
 	{
 		// TODO: Find a more object-oriented way to get references and declarations from surrounding elements
-		ImmutableList<IAntlrElement> shownElements = givenElements
-			.newWithAll(CompilerAnnotationHolder.getThisClassReferences(givenElements))
-			.newWithAll(CompilerAnnotationHolder.getTypeClassReferences(givenElements));
+		ImmutableList<IAntlrElement> shownElements = givenElements.newWithAll(
+			givenElements
+				.flatCollect(IAntlrElement::getSurroundingElements)
+				.newWithAll(
+					givenElements
+						.selectInstancesOf(AntlrCriteria.class)
+						.flatCollect(AntlrCriteria::getMemberReferencePaths)
+				)
+				.selectInstancesOf(AntlrMemberReferencePath.class)
+				.flatCollect(AntlrMemberReferencePath::getKlassReferences)
+		);
 		ImmutableList<AntlrReference<?>> references = shownElements
 			.<AntlrReference<?>>collectIf(AntlrReference.class::isInstance, AntlrReference.class::cast)
 			.distinct();
@@ -369,30 +378,6 @@ public class CompilerAnnotationHolder
 			.newWithAll(
 				pairedReferences.collect(AntlrReference::getReferencedDeclaration).select(shownDeclarations::contains)
 			);
-	}
-
-	@Nonnull
-	private static ImmutableList<IAntlrElement> getThisClassReferences(@Nonnull ImmutableList<IAntlrElement> elements)
-	{
-		ImmutableList<ParserRuleContext> underlinedContexts = elements.collect(
-			CompilerAnnotationHolder::getUnderlinedContext
-		);
-		return elements
-			.flatCollect(IAntlrElement::getSurroundingElements)
-			.distinct()
-			.selectInstancesOf(AntlrRelationship.class)
-			.select((relationship) -> underlinedContexts.anySatisfy(relationship::isThisReferencedIn))
-			.collect((relationship) -> relationship.getAssociation().getSourceEnd().getTypeReference());
-	}
-
-	@Nonnull
-	private static ImmutableList<IAntlrElement> getTypeClassReferences(@Nonnull ImmutableList<IAntlrElement> elements)
-	{
-		return elements
-			.flatCollect(IAntlrElement::getSurroundingElements)
-			.distinct()
-			.selectInstancesOf(AntlrTypeMemberReferencePath.class)
-			.collect(AntlrTypeMemberReferencePath::getClassReference);
 	}
 
 	@Nonnull

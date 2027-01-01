@@ -53,6 +53,9 @@ public abstract class AntlrMemberReferencePath
 	public abstract AntlrClass getKlass();
 
 	@Nonnull
+	public abstract ImmutableList<IAntlrElement> getKlassReferences();
+
+	@Nonnull
 	public ImmutableList<AntlrAssociationEnd> getAssociationEnds()
 	{
 		return this.associationEndReferences

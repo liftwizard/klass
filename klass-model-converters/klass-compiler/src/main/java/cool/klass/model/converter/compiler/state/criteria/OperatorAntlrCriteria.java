@@ -39,6 +39,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferenceP
 import cool.klass.model.converter.compiler.state.value.literal.AbstractAntlrLiteralValue;
 import cool.klass.model.meta.domain.criteria.OperatorCriteriaImpl.OperatorCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.map.OrderedMap;
@@ -296,9 +297,11 @@ public class OperatorAntlrCriteria
 
 	@Nonnull
 	@Override
-	public ImmutableList<IAntlrElement> getReferencedDeclarations()
+	public ImmutableList<AntlrMemberReferencePath> getMemberReferencePaths()
 	{
-		return this.sourceValue.getReferencedDeclarations().newWithAll(this.targetValue.getReferencedDeclarations());
+		return Lists.immutable
+			.with(this.sourceValue, this.targetValue)
+			.selectInstancesOf(AntlrMemberReferencePath.class);
 	}
 
 	@Override
