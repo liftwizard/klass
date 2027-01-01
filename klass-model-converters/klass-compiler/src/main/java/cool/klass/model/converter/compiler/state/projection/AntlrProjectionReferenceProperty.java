@@ -310,7 +310,7 @@ public class AntlrProjectionReferenceProperty
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference(this.referencePropertyReference.getReferencedDeclaration()))
+		if (!this.referencePropertyReference.isForwardReference())
 		{
 			return;
 		}

@@ -1118,7 +1118,7 @@ public abstract class AntlrClassifier
 		for (AntlrInterfaceReference interfaceReference : this.interfaceReferences)
 		{
 			AntlrInterface iface = interfaceReference.getReferencedDeclaration();
-			if (this.isForwardReference(iface))
+			if (interfaceReference.isForwardReference())
 			{
 				String message = String.format(
 					"%s '%s' has a forward reference to implemented interface '%s' on line %d, which is declared later in the source file '%s' on line %d.",

@@ -233,7 +233,7 @@ public class AntlrProjection
 
 	protected void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.isForwardReference(this.classifier))
+		if (this.classifierReference.isForwardReference())
 		{
 			String message = String.format(
 				"Projection '%s' has a forward reference to classifier '%s' on line %d, which is declared later in the source file '%s' on line %d.",

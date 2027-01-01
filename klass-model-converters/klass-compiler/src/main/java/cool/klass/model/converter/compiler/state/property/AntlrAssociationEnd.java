@@ -419,7 +419,7 @@ public class AntlrAssociationEnd
 			return;
 		}
 
-		if (this.opposite.getType().isForwardReference(this.getType()))
+		if (this.opposite.classReference.refersToEarlierDeclarationThan(this.classReference))
 		{
 			String message = String.format(
 				"Association '%s' establishes that type '%s' requires type '%s', so it ought to be declared later in the source file. '%s' is declared on line %d and '%s' is declared on line %d in source file '%s'.",
@@ -438,7 +438,7 @@ public class AntlrAssociationEnd
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.owningAssociation.isForwardReference(this.getType()))
+		if (!this.classReference.isForwardReference())
 		{
 			return;
 		}

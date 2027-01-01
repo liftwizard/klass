@@ -308,7 +308,7 @@ public class AntlrProjectionProjectionReference
 	{
 		if (
 			!this.referencePropertyReference.getReferencedDeclaration().isToOneRequired() ||
-			!this.isForwardReference(this.projectionReference.getReferencedDeclaration())
+			!this.projectionReference.isForwardReference()
 		)
 		{
 			return;

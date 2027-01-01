@@ -23,4 +23,24 @@ public interface AntlrReference<T extends IAntlrElement>
 {
 	@Nonnull
 	T getReferencedDeclaration();
+
+	default boolean isForwardReference()
+	{
+		return this.isDeclaredBefore(this, this.getReferencedDeclaration());
+	}
+
+	default boolean refersToEarlierDeclarationThan(@Nonnull AntlrReference<?> other)
+	{
+		return this.isDeclaredBefore(this.getReferencedDeclaration(), other.getReferencedDeclaration());
+	}
+
+	private boolean isDeclaredBefore(IAntlrElement earlier, IAntlrElement later)
+	{
+		return (
+			earlier.getCompilationUnit().isPresent() &&
+			earlier.getCompilationUnit().equals(later.getCompilationUnit()) &&
+			earlier.getElementContext().getStart().getStartIndex() <
+				later.getElementContext().getStart().getStartIndex()
+		);
+	}
 }
