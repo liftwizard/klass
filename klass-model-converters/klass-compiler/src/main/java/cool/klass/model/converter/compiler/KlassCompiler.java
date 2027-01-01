@@ -37,6 +37,7 @@ import cool.klass.model.converter.compiler.phase.CriteriaPhase;
 import cool.klass.model.converter.compiler.phase.DataTypePropertyModifierInferencePhase;
 import cool.klass.model.converter.compiler.phase.DisplayPhase;
 import cool.klass.model.converter.compiler.phase.EnumerationsPhase;
+import cool.klass.model.converter.compiler.phase.ExpressionValuePhase;
 import cool.klass.model.converter.compiler.phase.InheritancePhase;
 import cool.klass.model.converter.compiler.phase.KeyAssociationEndModifierInferencePhase;
 import cool.klass.model.converter.compiler.phase.ObjectStoragePhase;
@@ -101,6 +102,7 @@ public class KlassCompiler
 			OrderByPhase::new,
 			DisplayPhase::new,
 			CriteriaPhase::new,
+			ExpressionValuePhase::new,
 			KeyAssociationEndModifierInferencePhase::new,
 			VariableResolutionPhase::new,
 			OrderByDirectionPhase::new,
