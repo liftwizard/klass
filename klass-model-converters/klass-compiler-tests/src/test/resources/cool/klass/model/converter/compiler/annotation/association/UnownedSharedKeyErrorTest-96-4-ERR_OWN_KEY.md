@@ -28,9 +28,9 @@ At (UnownedSharedKeyErrorTest.klass:96:5)
 [39m 96║     [39mtarget[36m: [39mCompoundSharedKeyTarget[36m[[34m0[36m..[34m1[36m][36m;
 [39m   ║ [31m    ^^^^^^  [38;5;8m-----------------------
 [39m 98║     [35mrelationship [32mthis[36m.[39mfirstId [35m== [39mCompoundSharedKeyTarget[36m.[39msourceFirstId
-[39m   ║ [31m                      [38;5;8m-------    ----------------------- -------------
+[39m   ║ [31m                      [38;5;8m-------                            -------------
 [39m 99║             [35m&& [32mthis[36m.[39msecondId [35m== [39mCompoundSharedKeyTarget[36m.[39msourceSecondId
-[39m   ║ [31m                    [38;5;8m--------    ----------------------- --------------
+[39m   ║ [31m                    [38;5;8m--------                            --------------
 [39m100║ [36m}
 [m
 [36mLocation:  [mUnownedSharedKeyErrorTest.klass:96:5[m

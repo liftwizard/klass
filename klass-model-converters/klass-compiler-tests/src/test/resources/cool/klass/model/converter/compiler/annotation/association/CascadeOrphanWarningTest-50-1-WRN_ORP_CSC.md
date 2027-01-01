@@ -23,9 +23,9 @@ At (CascadeOrphanWarningTest.klass:50:2)
 [39m49║ 	[39mparent[36m: [39mParent[36m[[34m1[36m..[34m1[36m][36m;
 [39m  ║ [33m	        [38;5;8m------
 [39m50║ 	[39mchildren[36m: [39mChild[36m[[34m0[36m..[34m*[36m][36m;
-[39m  ║ [33m	^^^^^^^^
+[39m  ║ [33m	^^^^^^^^  [38;5;8m-----
 [39m +║     [35mrelationship [32mthis[36m.[39mid [35m== [39mChild[36m.[39mparentId
-[39m  ║ [33m                      [38;5;8m++    +++++ ++++++++
+[39m  ║ [33m                      [38;5;8m++          ++++++++
 [39m51║ [36m}
 [m
 [36mLocation:  [mCascadeOrphanWarningTest.klass:50:2[m
