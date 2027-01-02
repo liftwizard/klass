@@ -22,13 +22,9 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.CompilerWalkState;
-import cool.klass.model.converter.compiler.state.AntlrClass;
-import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrInterfaceReference;
-import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.ExtendsDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ImplementsDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
@@ -39,21 +35,6 @@ public class InheritancePhase
 	public InheritancePhase(@Nonnull CompilerState compilerState)
 	{
 		super(compilerState);
-	}
-
-	@Override
-	public void enterExtendsDeclaration(@Nonnull ExtendsDeclarationContext ctx)
-	{
-		super.enterExtendsDeclaration(ctx);
-
-		ClassReferenceContext classReferenceContext = ctx.classReference();
-		IdentifierContext identifier = classReferenceContext.identifier();
-		String className = identifier.getText();
-		AntlrClass superClass = this.compilerState.getDomainModel().getClassByName(className);
-
-		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
-		AntlrClass klass = compilerWalk.getKlass();
-		klass.enterClassReference(new AntlrClassReference(classReferenceContext, klass, superClass));
 	}
 
 	@Override

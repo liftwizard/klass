@@ -47,10 +47,6 @@ public class ParameterizedPropertyPhase
 		{
 			throw new IllegalStateException();
 		}
-		if (this.classReferenceOwner != null)
-		{
-			throw new IllegalStateException();
-		}
 		if (this.multiplicityOwner != null)
 		{
 			throw new IllegalStateException();
@@ -70,10 +66,8 @@ public class ParameterizedPropertyPhase
 
 		thisReference.enterParameterizedProperty(this.parameterizedProperty);
 
-		this.classReferenceOwner = this.parameterizedProperty;
 		this.multiplicityOwner = this.parameterizedProperty;
 
-		this.handleClassReference(ctx.classReference());
 		this.handleMultiplicity(ctx.multiplicity());
 	}
 
@@ -81,7 +75,6 @@ public class ParameterizedPropertyPhase
 	public void exitParameterizedProperty(@Nonnull ParameterizedPropertyContext ctx)
 	{
 		this.parameterizedProperty = null;
-		this.classReferenceOwner = null;
 		this.multiplicityOwner = null;
 
 		super.exitParameterizedProperty(ctx);

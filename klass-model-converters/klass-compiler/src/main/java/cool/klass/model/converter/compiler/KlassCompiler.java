@@ -30,6 +30,7 @@ import cool.klass.model.converter.compiler.phase.AssociationPhase;
 import cool.klass.model.converter.compiler.phase.AuditAssociationInferencePhase;
 import cool.klass.model.converter.compiler.phase.AuditPropertyInferencePhase;
 import cool.klass.model.converter.compiler.phase.CircularInheritancePhase;
+import cool.klass.model.converter.compiler.phase.ClassReferencePhase;
 import cool.klass.model.converter.compiler.phase.ClassTemporalPropertyInferencePhase;
 import cool.klass.model.converter.compiler.phase.ClassifierPhase;
 import cool.klass.model.converter.compiler.phase.CompilationUnitPhase;
@@ -78,6 +79,7 @@ public class KlassCompiler
 			PropertyPhase::new,
 			DataTypePropertyModifierInferencePhase::new,
 			ParameterizedPropertyPhase::new,
+			ClassReferencePhase::new,
 			InheritancePhase::new,
 			CircularInheritancePhase::new,
 			VersionClassInferencePhase::new,
