@@ -34,6 +34,7 @@ import cool.klass.model.meta.domain.order.OrderByImpl.OrderByBuilder;
 import cool.klass.model.meta.domain.property.ParameterizedPropertyImpl.ParameterizedPropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 
 public class AntlrParameterizedProperty
 	extends AntlrClassReferenceProperty
@@ -186,6 +187,14 @@ public class AntlrParameterizedProperty
 	public AntlrClass getOwningClassifier()
 	{
 		return Objects.requireNonNull(this.owningClass);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		super.visit(procedure);
+		// TODO: Nest the criteria too. Nothing reports its errors today, so visiting it adds errors.
+		this.parameterHolder.getParameters().forEachWith(IAntlrElement::visit, procedure);
 	}
 
 	// <editor-fold desc="Report Compiler Errors">

@@ -36,6 +36,7 @@ import cool.klass.model.meta.domain.api.PrimitiveType;
 import cool.klass.model.meta.domain.api.property.AggregateFunction;
 import cool.klass.model.meta.domain.property.AbstractDataTypeProperty.DataTypePropertyBuilder.AggregationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.AggregationContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
@@ -85,6 +86,14 @@ public class AntlrAggregation
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.owningProperty);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.associationEndReference.visit(procedure);
+		this.aggregatedPropertyReference.ifPresent((reference) -> reference.visit(procedure));
 	}
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)

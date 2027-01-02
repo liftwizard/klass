@@ -43,6 +43,7 @@ import org.eclipse.collections.api.LazyIterable;
 import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.bag.Bag;
 import org.eclipse.collections.api.block.function.Function;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
@@ -482,6 +483,20 @@ public abstract class AntlrClassifier
 		{
 			this.interfaceReferencesByName.put(iface.getName(), interfaceReference);
 		}
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.visitInterfaceReferencesAndMembers(procedure);
+	}
+
+	protected void visitInterfaceReferencesAndMembers(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		this.interfaceReferences.forEachWith(IAntlrElement::visit, procedure);
+		this.declaredDataTypeProperties.forEachWith(IAntlrElement::visit, procedure);
+		this.declaredAssociationEndSignatures.forEachWith(IAntlrElement::visit, procedure);
 	}
 
 	// <editor-fold desc="Report Compiler Errors">

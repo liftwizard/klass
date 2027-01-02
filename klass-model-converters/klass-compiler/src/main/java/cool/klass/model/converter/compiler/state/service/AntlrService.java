@@ -41,6 +41,7 @@ import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.Servic
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -110,6 +111,15 @@ public class AntlrService
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.url);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.serviceCriterias.forEachWith(IAntlrElement::visit, procedure);
+		this.serviceProjectionDispatch.ifPresent((projectionDispatch) -> projectionDispatch.visit(procedure));
+		this.orderBy.ifPresent((orderBy) -> orderBy.visit(procedure));
 	}
 
 	@Override

@@ -30,6 +30,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisit
 import cool.klass.model.meta.domain.value.literal.AbstractLiteralValue.AbstractLiteralValueBuilder;
 import cool.klass.model.meta.domain.value.literal.LiteralListValueImpl.LiteralListValueBuilder;
 import cool.klass.model.meta.grammar.KlassParser.LiteralListContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -115,6 +116,13 @@ public class AntlrLiteralListValue
 			AntlrOperator.areCompatible(literal.getPossibleTypes(), expectedTypes)
 		);
 		return Lists.immutable.withAll(mismatchedLiterals.isEmpty() ? this.literals : mismatchedLiterals);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.literals.forEachWith(IAntlrElement::visit, procedure);
 	}
 
 	@Override

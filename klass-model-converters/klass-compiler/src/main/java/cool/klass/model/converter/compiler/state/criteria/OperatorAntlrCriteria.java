@@ -39,6 +39,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferenceP
 import cool.klass.model.converter.compiler.state.value.literal.AbstractAntlrLiteralValue;
 import cool.klass.model.meta.domain.criteria.OperatorCriteriaImpl.OperatorCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaOperatorContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
@@ -301,6 +302,15 @@ public class OperatorAntlrCriteria
 		return Lists.immutable
 			.with(this.sourceValue, this.targetValue)
 			.selectInstancesOf(AntlrMemberReferencePath.class);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.sourceValue.visit(procedure);
+		this.operator.visit(procedure);
+		this.targetValue.visit(procedure);
 	}
 
 	@Override

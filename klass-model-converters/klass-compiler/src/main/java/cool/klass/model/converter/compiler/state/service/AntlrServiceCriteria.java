@@ -29,6 +29,7 @@ import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaKeywordContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrServiceCriteria
@@ -59,6 +60,13 @@ public class AntlrServiceCriteria
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.service);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.antlrCriteria.visit(procedure);
 	}
 
 	@Override

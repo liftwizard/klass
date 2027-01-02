@@ -36,6 +36,7 @@ import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionProjectionReferenceImpl.ProjectionProjectionReferenceBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrProjectionProjectionReference
@@ -84,6 +85,13 @@ public class AntlrProjectionProjectionReference
 			throw new IllegalStateException();
 		}
 		this.projectionReference = Objects.requireNonNull(projectionReference);
+	}
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.projectionReference.visit(procedure);
 	}
 
 	@Nonnull

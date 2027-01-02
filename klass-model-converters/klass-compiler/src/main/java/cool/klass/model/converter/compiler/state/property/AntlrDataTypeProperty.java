@@ -56,6 +56,7 @@ import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -261,6 +262,15 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 
 	@Nonnull
 	public abstract AntlrDataTypeReference<?> getDataTypeReference();
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.getDataTypeReference().visit(procedure);
+		this.objectStorages.forEachWith(IAntlrElement::visit, procedure);
+		this.aggregation.ifPresent((aggregation) -> aggregation.visit(procedure));
+	}
 
 	public void addObjectStorage(@Nonnull AntlrObjectStorage objectStorage)
 	{

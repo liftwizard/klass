@@ -30,6 +30,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -58,6 +59,13 @@ public abstract class AntlrProjectionParent
 	@Override
 	@Nonnull
 	public abstract AbstractProjectionParentBuilder<? extends AbstractProjectionParent> getElementBuilder();
+
+	@Override
+	public void visit(@Nonnull Procedure<? super IAntlrElement> procedure)
+	{
+		procedure.value(this);
+		this.children.forEachWith(IAntlrElement::visit, procedure);
+	}
 
 	public MutableList<AntlrProjectionChild> getChildren()
 	{
