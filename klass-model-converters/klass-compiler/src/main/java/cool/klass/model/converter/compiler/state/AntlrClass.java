@@ -156,7 +156,8 @@ public class AntlrClass
 
 	private final boolean isUser;
 
-	private boolean isAbstract;
+	@Nonnull
+	private Optional<AntlrToken> abstractKeyword = Optional.empty();
 
 	private KlassBuilder klassBuilder;
 
@@ -335,12 +336,18 @@ public class AntlrClass
 
 	public boolean isAbstract()
 	{
-		return this.isAbstract;
+		return this.abstractKeyword.isPresent();
 	}
 
-	public void setAbstract(boolean isAbstract)
+	public void enterAbstractKeyword(@Nonnull AntlrToken abstractKeyword)
 	{
-		this.isAbstract = isAbstract;
+		this.abstractKeyword = Optional.of(abstractKeyword);
+	}
+
+	@Nonnull
+	public Optional<AntlrToken> getAbstractKeyword()
+	{
+		return this.abstractKeyword;
 	}
 
 	@Override
@@ -387,7 +394,7 @@ public class AntlrClass
 			this.ordinal,
 			this.getNameContext(),
 			this.getPackageName(),
-			this.isAbstract,
+			this.isAbstract(),
 			this.isUser,
 			this.isTransient()
 		);
@@ -590,7 +597,7 @@ public class AntlrClass
 			return;
 		}
 
-		if (!this.getSuperClass().get().isAbstract)
+		if (!this.getSuperClass().get().isAbstract())
 		{
 			this.superClassReference.ifPresent((reference) ->
 			{

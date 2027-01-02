@@ -23,12 +23,14 @@ import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.grammar.KlassParser.AbstractDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.InterfaceKeywordContext;
 
 public class ClassifierPhase
 	extends AbstractCompilerPhase
@@ -72,6 +74,13 @@ public class ClassifierPhase
 	}
 
 	@Override
+	public void enterInterfaceKeyword(@Nonnull InterfaceKeywordContext ctx)
+	{
+		super.enterInterfaceKeyword(ctx);
+		this.iface.enterInterfaceKeyword(new AntlrToken(ctx, this.iface));
+	}
+
+	@Override
 	public void enterClassDeclaration(@Nonnull ClassDeclarationContext ctx)
 	{
 		super.enterClassDeclaration(ctx);
@@ -101,7 +110,7 @@ public class ClassifierPhase
 	public void enterAbstractDeclaration(@Nonnull AbstractDeclarationContext ctx)
 	{
 		super.enterAbstractDeclaration(ctx);
-		this.klass.setAbstract(true);
+		this.klass.enterAbstractKeyword(new AntlrToken(ctx, this.klass));
 	}
 
 	@Override
