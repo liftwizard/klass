@@ -665,7 +665,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 				message,
 				aggregation.getElementContext(),
 				owningClass,
-				owningClass.getElementContext().classHeader().abstractDeclaration()
+				owningClass.getElementContext().classHeader().abstractKeyword()
 			);
 		}
 
