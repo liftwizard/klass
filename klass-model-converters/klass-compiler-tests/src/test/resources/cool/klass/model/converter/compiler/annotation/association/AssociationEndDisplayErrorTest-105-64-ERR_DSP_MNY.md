@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_DSP_MNY[m ════════════════════════════════════════
-[31mError: Association end 'Category.parents' is to-many, but a display path may not go through a to-many association end.[m
+[31mError: Association ends [Category.parents] are to-many, but a display path may not go through a to-many association end.[m
 
 At (AssociationEndDisplayErrorTest.klass:105:65)
 

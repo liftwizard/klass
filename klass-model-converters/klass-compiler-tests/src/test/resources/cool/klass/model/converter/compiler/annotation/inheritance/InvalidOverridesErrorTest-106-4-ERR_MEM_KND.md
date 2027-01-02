@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithChainedName' has members named 'chainedName' of different kinds: parameterized property 'SubClassWithChainedName.chainedName' and inherited data type property 'SuperClassWithChainedName.chainedName'.[m
+[31mError: Class 'SubClassWithChainedName' has members named 'chainedName' of different kinds: [parameterized property 'SubClassWithChainedName.chainedName', inherited data type property 'SuperClassWithChainedName.chainedName'].[m
 
 At (InvalidOverridesErrorTest.klass:106:5)
 

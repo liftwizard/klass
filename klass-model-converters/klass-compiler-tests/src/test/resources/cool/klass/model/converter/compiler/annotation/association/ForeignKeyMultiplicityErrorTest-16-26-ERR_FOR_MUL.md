@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_MUL[m ════════════════════════════════════════
-[31mError: Association end 'DummyOwned.ownerDummy' is required, with multiplicity [1..1], but foreign key 'DummyOwned.ownerId' is optional. The two properties must match.[m
+[31mError: Association end 'DummyOwned.ownerDummy' is required, with multiplicity [1..1], but foreign keys [DummyOwned.ownerId] are optional. The properties must match.[m
 
 At (ForeignKeyMultiplicityErrorTest.klass:16:27)
 

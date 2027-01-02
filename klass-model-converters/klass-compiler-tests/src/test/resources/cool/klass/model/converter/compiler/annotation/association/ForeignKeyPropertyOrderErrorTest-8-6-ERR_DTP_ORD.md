@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_DTP_ORD[m ════════════════════════════════════════
-[31mError: The properties of class 'DummyOwned' are not declared in the correct order. Expected '[ownerId, id]' but found '[id, ownerId]'.
+[31mError: The properties of class 'DummyOwned' are not declared in the correct order. Expected [ownerId, id] but found [id, ownerId].
 keys and foreign keys:     [ownerId].
 keys:                      [id].
 [m

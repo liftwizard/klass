@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'DuplicateTopLevelElement' has members named 'duplicateMember' of different kinds: data type property 'DuplicateTopLevelElement.duplicateMember', data type property 'DuplicateTopLevelElement.duplicateMember', parameterized property 'DuplicateTopLevelElement.duplicateMember', association end 'DuplicateTopLevelElement.duplicateMember' and association end 'DuplicateTopLevelElement.duplicateMember'.[m
+[31mError: Class 'DuplicateTopLevelElement' has members named 'duplicateMember' of different kinds: [data type property 'DuplicateTopLevelElement.duplicateMember', data type property 'DuplicateTopLevelElement.duplicateMember', parameterized property 'DuplicateTopLevelElement.duplicateMember', association end 'DuplicateTopLevelElement.duplicateMember', association end 'DuplicateTopLevelElement.duplicateMember'].[m
 
 At (DuplicateNamesErrorTest.klass:17:5)
 

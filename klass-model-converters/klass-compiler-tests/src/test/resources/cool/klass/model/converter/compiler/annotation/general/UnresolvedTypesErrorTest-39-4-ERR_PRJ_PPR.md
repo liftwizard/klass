@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_PRJ_PPR[m ════════════════════════════════════════
-[31mError: Projection 'ProjectionWithUnresolved' includes parameterized property 'ClassWithUnresolved.unresolvedParameterizedProperty'. Projections with parameterized properties are not supported yet.[m
+[31mError: Projection 'ProjectionWithUnresolved' includes parameterized properties [ClassWithUnresolved.unresolvedParameterizedProperty]. Projections with parameterized properties are not supported yet.[m
 
 At (UnresolvedTypesErrorTest.klass:39:5)
 

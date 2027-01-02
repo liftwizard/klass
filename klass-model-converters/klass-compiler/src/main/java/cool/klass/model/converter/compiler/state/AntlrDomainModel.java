@@ -465,10 +465,9 @@ public class AntlrDomainModel
 	{
 		if (this.userClasses.size() > 1)
 		{
-			String userClassNames = this.userClasses.collect(AntlrClass::getName).makeString("'", "', '", "'");
 			compilerAnnotationHolder.add(
 				"ERR_DUP_USR",
-				"Only one 'user' class is allowed. Found %s.".formatted(userClassNames),
+				"Only one 'user' class is allowed. Found %s.".formatted(this.userClasses),
 				this.userClasses
 			);
 		}

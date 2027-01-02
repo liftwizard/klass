@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'DummyClass2VersionHasCreatedBy' and 'DummyClass2VersionHasLastUpdatedBy' join 'DummyClass2Version' and 'User' with the same relationship.[m
+[31mError: Associations [DummyClass2VersionHasCreatedBy, DummyClass2VersionHasLastUpdatedBy] join 'DummyClass2Version' and 'User' with the same relationship.[m
 
 At (Audit association macro)
 

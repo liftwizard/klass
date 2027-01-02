@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
-[31mError: Class 'SubClassInheritingUnrelatedItems' inherits property 'items' from unrelated interfaces 'FirstInterfaceWithItems' and 'SecondInterfaceWithItems'. Expected 'SubClassInheritingUnrelatedItems' to declare it.[m
+[31mError: Class 'SubClassInheritingUnrelatedItems' inherits properties [FirstInterfaceWithItems.items, SecondInterfaceWithItems.items] from unrelated interfaces. Expected 'SubClassInheritingUnrelatedItems' to declare [items].[m
 
 At (ProjectionOnAmbiguousReferencePropertyTest.klass:138:13)
 

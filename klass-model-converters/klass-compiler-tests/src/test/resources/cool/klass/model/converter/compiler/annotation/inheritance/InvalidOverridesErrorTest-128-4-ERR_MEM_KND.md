@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'ClassWithParameterizedProperty' has members named 'interfaceDataTypeProperty' of different kinds: parameterized property 'ClassWithParameterizedProperty.interfaceDataTypeProperty' and inherited data type property 'InterfaceWithDataTypeProperty.interfaceDataTypeProperty'.[m
+[31mError: Class 'ClassWithParameterizedProperty' has members named 'interfaceDataTypeProperty' of different kinds: [parameterized property 'ClassWithParameterizedProperty.interfaceDataTypeProperty', inherited data type property 'InterfaceWithDataTypeProperty.interfaceDataTypeProperty'].[m
 
 At (InvalidOverridesErrorTest.klass:128:5)
 

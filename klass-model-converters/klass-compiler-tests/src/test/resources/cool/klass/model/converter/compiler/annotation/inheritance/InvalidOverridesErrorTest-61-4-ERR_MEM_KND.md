@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithAssociationEnds' has multiple association ends named 'inheritedAssociationEnd': association end 'SubClassWithAssociationEnds.inheritedAssociationEnd' and inherited association end 'SuperClassWithMembers.inheritedAssociationEnd'.[m
+[31mError: Class 'SubClassWithAssociationEnds' has multiple association ends named 'inheritedAssociationEnd': [association end 'SubClassWithAssociationEnds.inheritedAssociationEnd', inherited association end 'SuperClassWithMembers.inheritedAssociationEnd'].[m
 
 At (InvalidOverridesErrorTest.klass:61:5)
 

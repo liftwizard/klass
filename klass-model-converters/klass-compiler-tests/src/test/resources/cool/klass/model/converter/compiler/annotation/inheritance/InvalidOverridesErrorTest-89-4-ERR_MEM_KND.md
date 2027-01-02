@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithParameterizedProperties' has members named 'inheritedDataTypeProperty' of different kinds: parameterized property 'SubClassWithParameterizedProperties.inheritedDataTypeProperty' and inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'.[m
+[31mError: Class 'SubClassWithParameterizedProperties' has members named 'inheritedDataTypeProperty' of different kinds: [parameterized property 'SubClassWithParameterizedProperties.inheritedDataTypeProperty', inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'].[m
 
 At (InvalidOverridesErrorTest.klass:89:5)
 

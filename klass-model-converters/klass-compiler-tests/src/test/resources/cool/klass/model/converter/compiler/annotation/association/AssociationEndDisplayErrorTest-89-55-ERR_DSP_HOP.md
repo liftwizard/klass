@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_DSP_HOP[m ════════════════════════════════════════
-[31mError: Association end 'Grandchild.twoHopChild' may not display a property reached through association end 'Child.validParent' and association end 'Parent.category'.[m
+[31mError: Association end 'Grandchild.twoHopChild' may not display a property reached through association ends [Child.validParent, Parent.category].[m
 
 At (AssociationEndDisplayErrorTest.klass:89:56)
 

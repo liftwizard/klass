@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_AGG_ARG[m ════════════════════════════════════════
-[31mError: Aggregation 'max' needs an ordered type: a number, String, Instant or LocalDate, but property 'Score.grade' has type Grade.[m
+[31mError: Aggregation 'max' needs an ordered type, one of [String, Integer, Long, Double, Float, Instant, LocalDate], but property 'Score.grade' has type Grade.[m
 
 At (InvalidAggregationErrorTest.klass:144:48)
 

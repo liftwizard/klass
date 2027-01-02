@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'CreatedBy' and 'CreatedByDuplicate' join 'DummyClass' and 'User' with the same relationship.[m
+[31mError: Associations [CreatedBy, CreatedByDuplicate] join 'DummyClass' and 'User' with the same relationship.[m
 
 At (DuplicateAuditAssociationEndErrorTest.klass:20:18)
 

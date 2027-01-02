@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'FirstSourceHasTarget' and 'SecondSourceHasTarget' join 'Source' and 'Target' with the same relationship.[m
+[31mError: Associations [FirstSourceHasTarget, SecondSourceHasTarget] join 'Source' and 'Target' with the same relationship.[m
 
 At (DuplicateAcrossFilesErrorTest.klass:24:18)
 

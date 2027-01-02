@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
-[33mWarning: Modifier 'final' on key property 'KeyWithFinal.keyWithFinal' is inferred and can be removed.[m
+[33mWarning: Modifiers [final] on [key] property 'KeyWithFinal.keyWithFinal' are inferred and can be removed.[m
 
 At (IdWithoutKeyPropertyErrorTest.klass:50:28)
 

@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
-[31mError: Interface 'InterfaceWithTwoAmbiguousKeys' inherits property 'firstKey' from unrelated interfaces 'FirstInterfaceWithTwoKeys' and 'SecondInterfaceWithTwoKeys', and property 'secondKey' from unrelated interfaces 'FirstInterfaceWithTwoKeys' and 'SecondInterfaceWithTwoKeys'. Expected 'InterfaceWithTwoAmbiguousKeys' to declare them.[m
+[31mError: Interface 'InterfaceWithTwoAmbiguousKeys' inherits properties [FirstInterfaceWithTwoKeys.firstKey, SecondInterfaceWithTwoKeys.firstKey, FirstInterfaceWithTwoKeys.secondKey, SecondInterfaceWithTwoKeys.secondKey] from unrelated interfaces. Expected 'InterfaceWithTwoAmbiguousKeys' to declare [firstKey, secondKey].[m
 
 At (CriteriaTypeMismatchErrorTest.klass:178:16)
 

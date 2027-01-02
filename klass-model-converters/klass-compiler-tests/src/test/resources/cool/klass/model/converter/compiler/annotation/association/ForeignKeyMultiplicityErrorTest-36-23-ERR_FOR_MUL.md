@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_MUL[m ════════════════════════════════════════
-[33mWarning: Association end 'DummyChild.parent' is optional, with multiplicity [0..1], so foreign key 'DummyChild.parentId' ought to be optional.[m
+[33mWarning: Association end 'DummyChild.parent' is optional, with multiplicity [0..1], so foreign keys [DummyChild.parentId] ought to be optional.[m
 
 At (ForeignKeyMultiplicityErrorTest.klass:36:24)
 

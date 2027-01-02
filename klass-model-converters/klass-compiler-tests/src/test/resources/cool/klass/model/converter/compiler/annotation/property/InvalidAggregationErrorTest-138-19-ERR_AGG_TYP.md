@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_AGG_TYP[m ════════════════════════════════════════
-[31mError: Aggregation 'average' produces a Double, so property 'Scoreboard.averageAsLong' must have type Double, but its type is Long.[m
+[31mError: Aggregation 'average' produces one of the types [Double], but property 'Scoreboard.averageAsLong' has type Long.[m
 
 At (InvalidAggregationErrorTest.klass:138:20)
 

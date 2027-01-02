@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_KEY[m ════════════════════════════════════════
-[31mError: Foreign key 'DifferentClassesSource.targetId' matches different keys: 'FirstTarget.firstTargetId', 'SecondTarget.secondTargetId' and 'ThirdTarget.thirdTargetId'. Give each key its own foreign key property, or declare a class with the shared value as its key and relate 'DifferentClassesSource', 'FirstTarget', 'SecondTarget' and 'ThirdTarget' to it.[m
+[31mError: Foreign key 'DifferentClassesSource.targetId' matches different keys: [FirstTarget.firstTargetId, SecondTarget.secondTargetId, ThirdTarget.thirdTargetId]. Give each key its own foreign key property, or declare a class with the shared value as its key and relate [DifferentClassesSource, FirstTarget, SecondTarget, ThirdTarget] to it.[m
 
 At (ForeignKeyMatchingDifferentKeysErrorTest.klass:228:23)
 

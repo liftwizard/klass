@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'LastUpdatedBy' and 'LastUpdatedByDuplicate' join 'DummyClass' and 'User' with the same relationship.[m
+[31mError: Associations [LastUpdatedBy, LastUpdatedByDuplicate] join 'DummyClass' and 'User' with the same relationship.[m
 
 At (DuplicateAuditAssociationEndErrorTest.klass:28:18)
 

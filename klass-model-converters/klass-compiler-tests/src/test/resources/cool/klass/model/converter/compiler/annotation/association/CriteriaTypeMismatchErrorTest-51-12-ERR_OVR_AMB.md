@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
-[31mError: Class 'SubClass' inherits property 'redeclaredKey' from unrelated interfaces 'InterfaceOfSuperSuperClass' and 'InterfaceOfSubClass'. Expected 'SubClass' to declare it.[m
+[31mError: Class 'SubClass' inherits properties [InterfaceOfSuperSuperClass.redeclaredKey, InterfaceOfSubClass.redeclaredKey] from unrelated interfaces. Expected 'SubClass' to declare [redeclaredKey].[m
 
 At (CriteriaTypeMismatchErrorTest.klass:51:13)
 

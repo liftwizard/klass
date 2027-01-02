@@ -367,8 +367,9 @@ public class AntlrAggregation
 						"Aggregation '%s' needs %s, but property '%s' has type %s.",
 						function.getPrettyName(),
 						function == AggregateFunction.SUM || function == AggregateFunction.AVERAGE ?
-							"a number: Integer, Long, Float or Double" :
-							"an ordered type: a number, String, Instant or LocalDate",
+							"a number, one of " + PrimitiveType.PRIMITIVE_TYPES.select(PrimitiveType::isNumeric) :
+							"an ordered type, one of " +
+								PrimitiveType.PRIMITIVE_TYPES.select(PrimitiveType::isComparable),
 						property,
 						property.getTypeName()
 					);
@@ -399,11 +400,10 @@ public class AntlrAggregation
 		}
 
 		String message = String.format(
-			"Aggregation '%s' produces %s, so property '%s' must have type %s, but its type is %s.",
+			"Aggregation '%s' produces one of the types %s, but property '%s' has type %s.",
 			function.getPrettyName(),
-			expectedTypes.size() == 1 ? "a " + expectedTypes.getOnly().getPrettyName() : "a number",
+			expectedTypes,
 			this.owningProperty,
-			expectedTypes.collect(PrimitiveType::getPrettyName).makeString(" or "),
 			this.owningProperty.getTypeName()
 		);
 		aggregatedProperty

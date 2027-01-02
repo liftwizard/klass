@@ -532,22 +532,14 @@ public abstract class AntlrClassifier
 			return;
 		}
 
-		ImmutableList<String> descriptions = ambiguous.collect((inherited) ->
-			String.format(
-				"property '%s' from unrelated interfaces %s",
-				inherited.getFirst().getName(),
-				inherited.collect((each) -> "'" + each.getOwningClassifier() + "'").makeString(" and ")
-			)
-		);
+		ImmutableList<AntlrProperty> ambiguousProperties = ambiguous.flatCollect((inherited) -> inherited);
 		String message = String.format(
-			"%s '%s' inherits %s. Expected '%s' to declare %s.",
+			"%s '%s' inherits properties %s from unrelated interfaces. Expected '%s' to declare %s.",
 			this.getClassifierKind(),
 			this,
-			descriptions.size() == 1 ?
-				descriptions.getOnly() :
-				descriptions.take(descriptions.size() - 1).makeString(", ") + ", and " + descriptions.getLast(),
+			ambiguousProperties,
 			this,
-			descriptions.size() == 1 ? "it" : "them"
+			ambiguous.collect((inherited) -> inherited.getFirst().getName())
 		);
 		ImmutableList<IAntlrElement> relatedElements = Lists.immutable.<IAntlrElement>withAll(
 			this.getSuperClassifierReferences().select((each) ->
@@ -558,7 +550,6 @@ public abstract class AntlrClassifier
 				)
 			)
 		);
-		ImmutableList<AntlrProperty> ambiguousProperties = ambiguous.flatCollect((inherited) -> inherited);
 		compilerAnnotationHolder.add(
 			"ERR_OVR_AMB",
 			message,
@@ -643,13 +634,12 @@ public abstract class AntlrClassifier
 			boolean isMixOfKinds = members.collect(AntlrProperty::getPropertyKind).distinct().size() > 1;
 			String message = String.format(
 				isMixOfKinds ?
-					"%s '%s' has members named '%s' of different kinds: %s and %s." :
-					"%s '%s' has multiple association ends named '%s': %s and %s.",
+					"%s '%s' has members named '%s' of different kinds: %s." :
+					"%s '%s' has multiple association ends named '%s': %s.",
 				this.getClassifierKind(),
 				this,
 				name,
-				descriptions.take(descriptions.size() - 1).makeString(),
-				descriptions.getLast()
+				descriptions
 			);
 			ImmutableList<AntlrClassifier> inheritedOwners = inherited.collect(AntlrProperty::getOwningClassifier);
 			ImmutableList<IAntlrElement> parentReferences = Lists.immutable.withAll(
@@ -795,8 +785,8 @@ public abstract class AntlrClassifier
 		String message = String.format(
 			"Class '%s' may have id properties or non-id key properties, but not both. Id properties: %s. Non-id key properties: %s.",
 			this,
-			idProperties.collect(AntlrNamedElement::getName).makeString(),
-			nonIdKeyProperties.collect(AntlrNamedElement::getName).makeString()
+			idProperties,
+			nonIdKeyProperties
 		);
 		ImmutableList<AntlrDataTypeProperty<?>> offendingProperties = this.declaredDataTypeProperties
 			.select((property) -> property.isId() || property.isKey())
@@ -933,15 +923,10 @@ public abstract class AntlrClassifier
 			associationEnd.getKeyRelationship()
 		);
 		String message =
-			foreignKeys.size() == 1 ?
-				"Foreign key '%s' is only matched in relationships that have criteria beyond matching keys, so no association end can set it. %s".formatted(
-					foreignKeys.getOnly(),
-					suggestion
-				) :
-				"Foreign keys %s are only matched in relationships that have criteria beyond matching keys, so no association end can set them. %s".formatted(
-					foreignKeys,
-					suggestion
-				);
+			"Foreign keys %s are only matched in relationships that have criteria beyond matching keys, so no association end can set them. %s".formatted(
+				foreignKeys,
+				suggestion
+			);
 		compilerAnnotationHolder.add(
 			"ERR_FOR_FLT",
 			message,
@@ -1072,7 +1057,7 @@ public abstract class AntlrClassifier
 				this.getContext("Other:                     ", otherDataTypeProperties);
 
 			String message = String.format(
-				"The properties of class '%s' are not declared in the correct order. Expected '%s' but found '%s'.%n%s",
+				"The properties of class '%s' are not declared in the correct order. Expected %s but found %s.%n%s",
 				this,
 				orderedDataTypeProperties.collect(AntlrNamedElement::getName),
 				dataTypeProperties.collect(AntlrNamedElement::getName),

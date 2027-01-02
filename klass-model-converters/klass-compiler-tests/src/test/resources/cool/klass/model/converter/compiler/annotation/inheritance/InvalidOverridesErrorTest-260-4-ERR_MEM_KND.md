@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithParameterizedPropertyNamedInBothParents' has members named 'sharedParameterizedProperty' of different kinds: parameterized property 'SubClassWithParameterizedPropertyNamedInBothParents.sharedParameterizedProperty', inherited parameterized property 'SuperClassWithSharedParameterizedProperty.sharedParameterizedProperty' and inherited data type property 'InterfaceWithSharedParameterizedPropertyName.sharedParameterizedProperty'.[m
+[31mError: Class 'SubClassWithParameterizedPropertyNamedInBothParents' has members named 'sharedParameterizedProperty' of different kinds: [parameterized property 'SubClassWithParameterizedPropertyNamedInBothParents.sharedParameterizedProperty', inherited parameterized property 'SuperClassWithSharedParameterizedProperty.sharedParameterizedProperty', inherited data type property 'InterfaceWithSharedParameterizedPropertyName.sharedParameterizedProperty'].[m
 
 At (InvalidOverridesErrorTest.klass:260:5)
 

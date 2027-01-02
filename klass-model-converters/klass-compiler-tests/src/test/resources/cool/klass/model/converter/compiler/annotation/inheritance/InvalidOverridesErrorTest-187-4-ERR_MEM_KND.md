@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassRedeclaringUnrelatedName' has members named 'unrelatedName' of different kinds: data type property 'SubClassRedeclaringUnrelatedName.unrelatedName', inherited association end 'SuperClassWithUnrelatedName.unrelatedName' and inherited data type property 'InterfaceWithUnrelatedName.unrelatedName'.[m
+[31mError: Class 'SubClassRedeclaringUnrelatedName' has members named 'unrelatedName' of different kinds: [data type property 'SubClassRedeclaringUnrelatedName.unrelatedName', inherited association end 'SuperClassWithUnrelatedName.unrelatedName', inherited data type property 'InterfaceWithUnrelatedName.unrelatedName'].[m
 
 At (InvalidOverridesErrorTest.klass:187:5)
 

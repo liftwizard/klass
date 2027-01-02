@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_KEY[m ════════════════════════════════════════
-[31mError: Foreign key 'SameClassSource.targetId' matches different keys: 'CompoundTarget.firstId' and 'CompoundTarget.secondId'. Give each key its own foreign key property.[m
+[31mError: Foreign key 'SameClassSource.targetId' matches different keys: [CompoundTarget.firstId, CompoundTarget.secondId]. Give each key its own foreign key property.[m
 
 At (ForeignKeyMatchingDifferentKeysErrorTest.klass:264:23)
 

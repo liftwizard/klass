@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
-[33mWarning: Modifier 'final' on createdOn property 'DummyClass6.createdOn' is inferred and can be removed.[m
+[33mWarning: Modifiers [final] on [createdOn] property 'DummyClass6.createdOn' are inferred and can be removed.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:59:40)
 

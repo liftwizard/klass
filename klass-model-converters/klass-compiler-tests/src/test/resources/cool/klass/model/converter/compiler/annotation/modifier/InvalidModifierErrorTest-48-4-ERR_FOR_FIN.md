@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_FIN[m ════════════════════════════════════════
-[31mError: Association end 'Answer2.question' is not final but foreign key 'Answer2.question2Id' is final. The two properties must match.[m
+[31mError: Association end 'Answer2.question' is not final but foreign keys [Answer2.question2Id] are final. The properties must match.[m
 
 At (InvalidModifierErrorTest.klass:48:5)
 

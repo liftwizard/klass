@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_PRJ_PPR[m ════════════════════════════════════════
-[31mError: Projection 'CustomerSurveyProjection' includes parameterized property 'Survey.surveyAnswers'. Projections with parameterized properties are not supported yet.[m
+[31mError: Projection 'CustomerSurveyProjection' includes parameterized properties [Survey.surveyAnswers]. Projections with parameterized properties are not supported yet.[m
 
 At (ProjectionParameterizedPropertyErrorTest.klass:77:5)
 

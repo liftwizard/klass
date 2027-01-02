@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
-[33mWarning: Modifier 'key' on id property 'IdWithKey.idWithKey' is inferred and can be removed.[m
+[33mWarning: Modifiers [key] on [id] property 'IdWithKey.idWithKey' are inferred and can be removed.[m
 
 At (IdWithoutKeyPropertyErrorTest.klass:40:24)
 

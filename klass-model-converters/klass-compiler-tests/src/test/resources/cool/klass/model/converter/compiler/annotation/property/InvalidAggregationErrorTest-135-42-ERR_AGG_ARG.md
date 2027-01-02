@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_AGG_ARG[m ════════════════════════════════════════
-[31mError: Aggregation 'sum' needs a number: Integer, Long, Float or Double, but property 'Score.label' has type String.[m
+[31mError: Aggregation 'sum' needs a number, one of [Integer, Long, Double, Float], but property 'Score.label' has type String.[m
 
 At (InvalidAggregationErrorTest.klass:135:43)
 

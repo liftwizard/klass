@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_OVR_AMB[m ════════════════════════════════════════
-[31mError: Interface 'InterfaceWithUnrelatedInterfaces' inherits property 'unrelatedKey' from unrelated interfaces 'FirstUnrelatedInterface' and 'SecondUnrelatedInterface'. Expected 'InterfaceWithUnrelatedInterfaces' to declare it.[m
+[31mError: Interface 'InterfaceWithUnrelatedInterfaces' inherits properties [FirstUnrelatedInterface.unrelatedKey, SecondUnrelatedInterface.unrelatedKey] from unrelated interfaces. Expected 'InterfaceWithUnrelatedInterfaces' to declare [unrelatedKey].[m
 
 At (CriteriaTypeMismatchErrorTest.klass:161:16)
 

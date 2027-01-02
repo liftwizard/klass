@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
-[33mWarning: Modifiers 'userId', 'final', and 'private' on createdBy property 'DummyClass6.createdById' are inferred and can be removed.[m
+[33mWarning: Modifiers [userId, final, private] on [createdBy] property 'DummyClass6.createdById' are inferred and can be removed.[m
 
 At (AuditDataPropertyTypeErrorTest.klass:58:39)
 

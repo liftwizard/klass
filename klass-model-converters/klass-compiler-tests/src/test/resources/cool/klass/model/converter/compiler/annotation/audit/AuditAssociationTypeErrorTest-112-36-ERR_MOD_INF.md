@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
-[33mWarning: Modifier 'final' on createdBy association end 'CreatedByInKey.createdBy' is inferred and can be removed.[m
+[33mWarning: Modifiers [final] on [createdBy] association end 'CreatedByInKey.createdBy' are inferred and can be removed.[m
 
 At (AuditAssociationTypeErrorTest.klass:112:37)
 

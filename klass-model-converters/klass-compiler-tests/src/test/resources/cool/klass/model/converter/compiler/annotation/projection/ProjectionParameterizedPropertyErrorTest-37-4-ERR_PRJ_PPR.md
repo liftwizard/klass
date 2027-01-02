@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_PRJ_PPR[m ════════════════════════════════════════
-[31mError: Projection 'QuestionProjection' includes parameterized property 'Question.answersByAuthor'. Projections with parameterized properties are not supported yet.[m
+[31mError: Projection 'QuestionProjection' includes parameterized properties [Question.answersByAuthor]. Projections with parameterized properties are not supported yet.[m
 
 At (ProjectionParameterizedPropertyErrorTest.klass:37:5)
 

@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithFourKinds' has members named 'fourKinds' of different kinds: parameterized property 'SubClassWithFourKinds.fourKinds', association end 'SubClassWithFourKinds.fourKinds', inherited data type property 'SuperClassWithFourKinds.fourKinds' and inherited association end signature 'InterfaceWithFourKinds.fourKinds'.[m
+[31mError: Class 'SubClassWithFourKinds' has members named 'fourKinds' of different kinds: [parameterized property 'SubClassWithFourKinds.fourKinds', association end 'SubClassWithFourKinds.fourKinds', inherited data type property 'SuperClassWithFourKinds.fourKinds', inherited association end signature 'InterfaceWithFourKinds.fourKinds'].[m
 
 At (InvalidOverridesErrorTest.klass:284:5)
 
