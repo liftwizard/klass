@@ -23,6 +23,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -75,7 +76,7 @@ public class KlassResponseBuilder
 	private Optional<String> criteria = Optional.empty();
 
 	@Nonnull
-	private Optional<String> orderBy = Optional.empty();
+	private Optional<List<KlassResponseOrderBy>> orderBy = Optional.empty();
 
 	public KlassResponseBuilder(
 		@Nullable Object data,
@@ -137,7 +138,7 @@ public class KlassResponseBuilder
 		});
 	}
 
-	public KlassResponseBuilder setOrderBy(@Nonnull String orderBy)
+	public KlassResponseBuilder setOrderBy(@Nonnull List<KlassResponseOrderBy> orderBy)
 	{
 		this.orderBy = Optional.of(orderBy);
 		return this;

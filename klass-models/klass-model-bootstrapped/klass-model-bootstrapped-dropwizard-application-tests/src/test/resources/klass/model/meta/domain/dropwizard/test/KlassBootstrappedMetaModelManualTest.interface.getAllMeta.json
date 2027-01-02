@@ -1,6 +1,12 @@
 {
 	"_metadata":
 	{
+		"orderBy": [
+			{
+				"thisMemberReferencePath": "this.ordinal",
+				"orderByDirection": "ascending"
+			}
+		],
 		"multiplicity": "0..*",
 		"projection": "klass.model.meta.domain.InterfaceProjection",
 		"transactionTimestamp": "9999-12-01T23:59:00Z"
