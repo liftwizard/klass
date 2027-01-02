@@ -124,6 +124,14 @@ public class AntlrAssociationEndSignature
 		this.reportInvalidMultiplicity(compilerAnnotationHolder);
 		this.reportDuplicateDisplays(compilerAnnotationHolder);
 		this.reportDisplay(compilerAnnotationHolder);
+		this.reportTypeNotFound(compilerAnnotationHolder);
+	}
+
+	@Nonnull
+	@Override
+	protected String getTypeKindName()
+	{
+		return "classifier";
 	}
 
 	private void reportDisplay(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
