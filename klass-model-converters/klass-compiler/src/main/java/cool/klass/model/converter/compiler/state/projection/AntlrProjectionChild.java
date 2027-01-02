@@ -34,17 +34,25 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public interface AntlrProjectionChild
-	extends AntlrProjectionElement, AntlrClassifierReferenceOwner, AntlrReference<AntlrProperty>
+	extends AntlrProjectionElement, AntlrClassifierReferenceOwner
 {
 	@Nonnull
 	@Override
 	ProjectionChildBuilder build();
 
 	@Nonnull
-	AntlrClassifier getDeclaringClassifier();
+	AntlrReference<? extends AntlrProperty> getPropertyReference();
 
 	@Nonnull
 	Optional<AntlrClassifierReference> getClassifierQualifier();
+
+	@Nonnull
+	default AntlrClassifier getDeclaringClassifier()
+	{
+		return this.getClassifierQualifier()
+			.map(AntlrClassifierReference::getReferencedDeclaration)
+			.orElseGet(this.getParent()::getClassifier);
+	}
 
 	@Nonnull
 	default AntlrProjection getEnclosingProjection()
@@ -110,16 +118,14 @@ public interface AntlrProjectionChild
 		compilerAnnotationHolder.add(
 			"ERR_PRJ_PPR",
 			message,
-			Lists.immutable.with(this),
+			Lists.immutable.with(this.getPropertyReference()),
 			parameterizedProperties.flatCollect(this::getPropertyPathElements).distinct()
 		);
 	}
 
-	default void reportPrivateProperty(
-		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
-		@Nonnull AntlrProperty property
-	)
+	default void reportPrivateProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
+		AntlrProperty property = this.getPropertyReference().getReferencedDeclaration();
 		if (!property.isPrivate())
 		{
 			return;
@@ -133,7 +139,9 @@ public interface AntlrProjectionChild
 		compilerAnnotationHolder.add(
 			"ERR_PRJ_PRV",
 			message,
-			Lists.immutable.<IAntlrElement>with(this).newWithAll(property.getModifiersByName("private")),
+			Lists.immutable
+				.<IAntlrElement>with(this.getPropertyReference())
+				.newWithAll(property.getModifiersByName("private")),
 			this.getPropertyPathElements(property)
 		);
 	}

@@ -31,6 +31,9 @@ public class AntlrProjectionHeader
 	@Nonnull
 	private final AntlrProjectionDataTypeProperty projectionDataTypeProperty;
 
+	@Nonnull
+	private final String text;
+
 	public AntlrProjectionHeader(
 		@Nonnull HeaderContext elementContext,
 		@Nonnull AntlrProjectionDataTypeProperty projectionDataTypeProperty
@@ -38,6 +41,15 @@ public class AntlrProjectionHeader
 	{
 		super(elementContext);
 		this.projectionDataTypeProperty = Objects.requireNonNull(projectionDataTypeProperty);
+		String quotedText = elementContext.StringLiteral().getText();
+		// TODO: ❓ Unescaping header text?
+		this.text = quotedText.substring(1, quotedText.length() - 1);
+	}
+
+	@Nonnull
+	public String getText()
+	{
+		return this.text;
 	}
 
 	@Nonnull

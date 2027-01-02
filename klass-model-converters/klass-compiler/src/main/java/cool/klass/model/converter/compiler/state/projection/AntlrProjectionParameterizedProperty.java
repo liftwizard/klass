@@ -27,7 +27,7 @@ import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReferenc
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.TokenRange;
-import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrParameterizedPropertyReference;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent;
 import cool.klass.model.meta.domain.projection.AbstractProjectionParent.AbstractProjectionParentBuilder;
@@ -42,11 +42,7 @@ public class AntlrProjectionParameterizedProperty
 	@Nonnull
 	private final AntlrProjectionParent antlrProjectionParent;
 
-	@Nonnull
-	private final AntlrClassifier classifierState;
-
-	@Nonnull
-	private final AntlrParameterizedProperty parameterizedProperty;
+	private AntlrParameterizedPropertyReference parameterizedPropertyReference;
 
 	@Nonnull
 	private Optional<AntlrClassifierReference> classifierQualifier = Optional.empty();
@@ -54,22 +50,46 @@ public class AntlrProjectionParameterizedProperty
 	public AntlrProjectionParameterizedProperty(
 		@Nonnull ProjectionParameterizedPropertyContext elementContext,
 		int ordinal,
-		@Nonnull AntlrProjectionParent antlrProjectionParent,
-		@Nonnull AntlrClassifier classifierState,
-		@Nonnull AntlrParameterizedProperty parameterizedProperty
+		@Nonnull AntlrProjectionParent antlrProjectionParent
 	)
 	{
-		super(elementContext, ordinal, AntlrClassifier.AMBIGUOUS);
+		super(elementContext, ordinal);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
-		this.classifierState = Objects.requireNonNull(classifierState);
-		this.parameterizedProperty = Objects.requireNonNull(parameterizedProperty);
+	}
+
+	@Override
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
+	{
+		if (this.classifierQualifier.isPresent())
+		{
+			throw new IllegalStateException();
+		}
+		this.classifierQualifier = Optional.of(classifierReference);
+	}
+
+	public void enterParameterizedPropertyReference(
+		@Nonnull AntlrParameterizedPropertyReference parameterizedPropertyReference
+	)
+	{
+		if (this.parameterizedPropertyReference != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.parameterizedPropertyReference = Objects.requireNonNull(parameterizedPropertyReference);
 	}
 
 	@Nonnull
 	@Override
-	public AntlrParameterizedProperty getReferencedDeclaration()
+	public AntlrClassifier getClassifier()
 	{
-		return this.parameterizedProperty;
+		return AntlrClassifier.AMBIGUOUS;
+	}
+
+	@Nonnull
+	@Override
+	public AntlrParameterizedPropertyReference getPropertyReference()
+	{
+		return this.parameterizedPropertyReference;
 	}
 
 	@Override
@@ -117,19 +137,6 @@ public class AntlrProjectionParameterizedProperty
 	public AntlrProjectionParent getParent()
 	{
 		return this.antlrProjectionParent;
-	}
-
-	@Nonnull
-	@Override
-	public AntlrClassifier getDeclaringClassifier()
-	{
-		return this.classifierState;
-	}
-
-	@Override
-	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
-	{
-		this.classifierQualifier = Optional.of(classifierReference);
 	}
 
 	@Nonnull

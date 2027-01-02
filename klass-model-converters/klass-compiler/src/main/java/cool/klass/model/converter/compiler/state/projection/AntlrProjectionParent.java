@@ -40,19 +40,22 @@ import org.eclipse.collections.api.set.MutableSet;
 public abstract class AntlrProjectionParent
 	extends AntlrIdentifierElement
 {
-	@Nonnull
-	protected final AntlrClassifier classifier;
-
 	protected final MutableList<AntlrProjectionChild> children = Lists.mutable.empty();
 
-	protected AntlrProjectionParent(
-		@Nonnull ParserRuleContext elementContext,
-		int ordinal,
-		@Nonnull AntlrClassifier classifier
-	)
+	protected AntlrProjectionBlock block;
+
+	protected AntlrProjectionParent(@Nonnull ParserRuleContext elementContext, int ordinal)
 	{
 		super(elementContext, ordinal);
-		this.classifier = Objects.requireNonNull(classifier);
+	}
+
+	public void enterBlock(@Nonnull AntlrProjectionBlock block)
+	{
+		if (this.block != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.block = Objects.requireNonNull(block);
 	}
 
 	@Override
@@ -65,10 +68,7 @@ public abstract class AntlrProjectionParent
 	}
 
 	@Nonnull
-	public AntlrClassifier getClassifier()
-	{
-		return this.classifier;
-	}
+	public abstract AntlrClassifier getClassifier();
 
 	@Nonnull
 	public abstract AntlrProjection getEnclosingProjection();
