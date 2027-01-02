@@ -400,13 +400,10 @@ public class ServiceResourceGenerator
 			.orElseThrow(() -> new AssertionError("GET service missing projection: " + url.getUrlString()));
 		Projection projection = serviceProjectionDispatch.getProjection();
 
-		// A projection on a superclass of the service's class is serialized from the superclass's object, so each result is adapted to it
-		Classifier projectionClassifier = projection.getClassifier();
-		String superClassGetters = getSuperClassGetters(klass, projectionClassifier);
 		String returnStatement =
 			service.getServiceMultiplicity() == ServiceMultiplicity.MANY ?
-				ServiceResourceGenerator.getManyReturnStatement(service, klass, projection, superClassGetters) :
-				ServiceResourceGenerator.getReturnStatement(klass, projection, superClassGetters);
+				ServiceResourceGenerator.getManyReturnStatement(service, klass, projection) :
+				ServiceResourceGenerator.getReturnStatement(klass, projection);
 
 		ReladomoProjectionConverter reladomoProjectionConverter = ReladomoProjectionConverter.withTypeNames();
 		RootReladomoNode projectionReladomoNode = reladomoProjectionConverter.getRootReladomoNode(klass, projection);
@@ -1385,26 +1382,12 @@ public class ServiceResourceGenerator
 		// @formatter:on
 	}
 
-	@Nonnull
-	private static String getSuperClassGetters(@Nonnull Klass klass, @Nonnull Classifier projectionClassifier)
-	{
-		ImmutableList<Klass> superClassChain = klass.getSuperClassChain();
-		return superClassChain
-			.take(superClassChain.indexOf(projectionClassifier) + 1)
-			.collect((each) -> ".get" + each.getName() + "SuperClass()")
-			.makeString("");
-	}
-
 	private static String getManyReturnStatement(
 		@Nonnull Service service,
 		@Nonnull Klass klass,
-		@Nonnull Projection projection,
-		String superClassGetters
+		@Nonnull Projection projection
 	)
 	{
-		String dataSourceCode = superClassGetters.isEmpty() ?
-			"result" :
-			"result.asEcList().collect((each) -> each" + superClassGetters + ")";
 		String setOrderBySourceCode = service
 			.getOrderBy()
 			.map(ServiceResourceGenerator::getSetOrderBySourceCode)
@@ -1412,8 +1395,7 @@ public class ServiceResourceGenerator
 		return ServiceResourceGenerator.getResponseSourceCode(
 			klass,
 			projection,
-			superClassGetters,
-			dataSourceCode,
+			"result",
 			Multiplicity.ZERO_TO_MANY,
 			setOrderBySourceCode
 		);
@@ -1422,17 +1404,14 @@ public class ServiceResourceGenerator
 	private static String getResponseSourceCode(
 		@Nonnull Klass klass,
 		@Nonnull Projection projection,
-		String superClassGetters,
 		String dataSourceCode,
 		@Nonnull Multiplicity multiplicity,
 		String setOrderBySourceCode
 	)
 	{
-		String dataKlassName = superClassGetters.isEmpty() ? klass.getName() : projection.getClassifier().getName();
-
 		// @formatter:off
 		return ""
-				+ "        Klass klass = this.domainModel.getClassByName(\"" + dataKlassName + "\");\n"
+				+ "        Klass klass = this.domainModel.getClassByName(\"" + klass.getName() + "\");\n"
 				+ "        Projection projection = this.domainModel.getProjectionByName(\"" + projection.getName() + "\");\n"
 				+ "\n"
 				+ "        var responseBuilder = new KlassResponseBuilder(\n"
@@ -1481,11 +1460,7 @@ public class ServiceResourceGenerator
 	}
 
 	@Nonnull
-	private static String getReturnStatement(
-		@Nonnull Klass klass,
-		@Nonnull Projection projection,
-		String superClassGetters
-	)
+	private static String getReturnStatement(@Nonnull Klass klass, @Nonnull Projection projection)
 	{
 		// TODO: throw a better error than 500 for getOnly
 
@@ -1498,8 +1473,7 @@ public class ServiceResourceGenerator
 				+ ServiceResourceGenerator.getResponseSourceCode(
 					klass,
 					projection,
-					superClassGetters,
-					"Iterate.getOnly(result)" + superClassGetters,
+					"Iterate.getOnly(result)",
 					Multiplicity.ONE_TO_ONE,
 					"");
 		// @formatter:on

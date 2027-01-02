@@ -7,12 +7,10 @@
 	},
 	"_data": [
 		{
-			"__typename": "cool.klass.xample.coverage.SuperclassProjectionBottom",
 			"key": "AbstractSuperclassProjectionTop key 5 ☝",
 			"value": "AbstractSuperclassProjectionTop value 5 ☝"
 		},
 		{
-			"__typename": "cool.klass.xample.coverage.SuperclassProjectionBottom",
 			"key": "AbstractSuperclassProjectionTop key 6 ✌",
 			"value": "AbstractSuperclassProjectionTop value 6 ✌"
 		}
