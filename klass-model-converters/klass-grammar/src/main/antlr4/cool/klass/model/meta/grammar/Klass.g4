@@ -31,7 +31,7 @@ interfaceBody: interfaceMember*;
 
 // class
 classDeclaration: classHeader classBlock;
-classHeader : classOrUser identifier abstractDeclaration? extendsDeclaration? implementsDeclaration? classServiceModifier* classifierModifier* ;
+classHeader : classOrUser identifier abstractKeyword? extendsDeclaration? implementsDeclaration? classServiceModifier* classifierModifier* ;
 classOrUser: 'class' | 'user';
 classServiceModifier: serviceCategoryModifier ('(' projectionReference ')')?;
 serviceCategoryModifier: 'read' | 'write' | 'create' | 'update' | 'delete';
@@ -39,7 +39,7 @@ classBlock: '{' classBody '}';
 classBody: classMember*;
 
 // inheritance
-abstractDeclaration: 'abstract';
+abstractKeyword: 'abstract';
 extendsDeclaration: 'extends' classReference;
 implementsDeclaration: 'implements' interfaceReference (',' interfaceReference)*;
 

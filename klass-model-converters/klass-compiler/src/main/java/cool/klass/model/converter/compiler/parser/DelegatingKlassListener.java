@@ -19,7 +19,7 @@ package cool.klass.model.converter.compiler.parser;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.meta.grammar.KlassListener;
-import cool.klass.model.meta.grammar.KlassParser.AbstractDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.AbstractKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.AggregateFunctionContext;
 import cool.klass.model.meta.grammar.KlassParser.AggregationContext;
 import cool.klass.model.meta.grammar.KlassParser.ArgumentContext;
@@ -414,16 +414,16 @@ public class DelegatingKlassListener
 
 	@Override
 	@OverridingMethodsMustInvokeSuper
-	public void enterAbstractDeclaration(AbstractDeclarationContext ctx)
+	public void enterAbstractKeyword(AbstractKeywordContext ctx)
 	{
-		this.getDelegate().enterAbstractDeclaration(ctx);
+		this.getDelegate().enterAbstractKeyword(ctx);
 	}
 
 	@Override
 	@OverridingMethodsMustInvokeSuper
-	public void exitAbstractDeclaration(AbstractDeclarationContext ctx)
+	public void exitAbstractKeyword(AbstractKeywordContext ctx)
 	{
-		this.getDelegate().exitAbstractDeclaration(ctx);
+		this.getDelegate().exitAbstractKeyword(ctx);
 	}
 
 	@Override

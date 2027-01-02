@@ -23,7 +23,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.token.categories.KlassToken;
 import cool.klass.model.converter.compiler.token.categories.TokenCategory;
 import cool.klass.model.meta.grammar.KlassBaseListener;
-import cool.klass.model.meta.grammar.KlassParser.AbstractDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.AbstractKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.AggregationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
@@ -152,7 +152,7 @@ public class ParserBasedTokenCategorizer
 	}
 
 	@Override
-	public void enterAbstractDeclaration(AbstractDeclarationContext ctx)
+	public void enterAbstractKeyword(AbstractKeywordContext ctx)
 	{
 		this.put(ctx.KEYWORD_ABSTRACT().getSymbol(), TokenCategory.KEYWORD_ABSTRACT);
 	}

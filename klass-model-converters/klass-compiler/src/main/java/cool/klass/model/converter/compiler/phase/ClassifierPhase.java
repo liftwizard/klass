@@ -25,7 +25,7 @@ import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
-import cool.klass.model.meta.grammar.KlassParser.AbstractDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.AbstractKeywordContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ClassifierModifierContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
@@ -107,9 +107,9 @@ public class ClassifierPhase
 	}
 
 	@Override
-	public void enterAbstractDeclaration(@Nonnull AbstractDeclarationContext ctx)
+	public void enterAbstractKeyword(@Nonnull AbstractKeywordContext ctx)
 	{
-		super.enterAbstractDeclaration(ctx);
+		super.enterAbstractKeyword(ctx);
 		this.klass.enterAbstractKeyword(new AntlrToken(ctx, this.klass));
 	}
 
