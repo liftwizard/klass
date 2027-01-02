@@ -24,6 +24,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.validation.AbstractAntlrNumericPropertyValidation;
 import cool.klass.model.converter.compiler.state.value.AbstractAntlrThisMemberReferencePathOwner;
@@ -40,7 +41,7 @@ public class AntlrObjectStorage
 	private final AntlrDataTypeProperty<?> owningProperty;
 
 	@Nonnull
-	private final AntlrModifierKeyword keyword;
+	private final AntlrToken objectStorageKeyword;
 
 	@Nonnull
 	private final AntlrDigestAlgorithm algorithm;
@@ -48,13 +49,13 @@ public class AntlrObjectStorage
 	public AntlrObjectStorage(
 		@Nonnull ObjectStorageModifierContext elementContext,
 		@Nonnull AntlrDataTypeProperty<?> owningProperty,
-		@Nonnull AntlrModifierKeyword keyword,
+		@Nonnull AntlrToken objectStorageKeyword,
 		@Nonnull AntlrDigestAlgorithm algorithm
 	)
 	{
 		super(elementContext);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
-		this.keyword = Objects.requireNonNull(keyword);
+		this.objectStorageKeyword = Objects.requireNonNull(objectStorageKeyword);
 		this.algorithm = Objects.requireNonNull(algorithm);
 	}
 
@@ -73,9 +74,9 @@ public class AntlrObjectStorage
 	}
 
 	@Nonnull
-	public AntlrModifierKeyword getKeyword()
+	public AntlrToken getObjectStorageKeyword()
 	{
-		return this.keyword;
+		return this.objectStorageKeyword;
 	}
 
 	@Nonnull
@@ -156,7 +157,7 @@ public class AntlrObjectStorage
 		compilerAnnotationHolder.add(
 			"ERR_OBS_CTY",
 			message,
-			Lists.immutable.with(this.owningProperty.getDataTypeReference(), this.keyword)
+			Lists.immutable.with(this.owningProperty.getDataTypeReference(), this.objectStorageKeyword)
 		);
 	}
 
@@ -194,8 +195,8 @@ public class AntlrObjectStorage
 			message,
 			this.thisMemberReferencePath.getDataTypePropertyReference(),
 			Lists.immutable
-				.with(this.keyword)
-				.newWithAll(digest.getObjectStorages().collect((objectStorage) -> objectStorage.keyword)),
+				.with(this.objectStorageKeyword)
+				.newWithAll(digest.getObjectStorages().collect((objectStorage) -> objectStorage.objectStorageKeyword)),
 			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest),
 			AnnotationSeverity.ERROR
 		);
@@ -222,7 +223,7 @@ public class AntlrObjectStorage
 			"ERR_OBS_DTY",
 			message,
 			this.thisMemberReferencePath.getDataTypePropertyReference(),
-			Lists.immutable.with(this.keyword, digest.getDataTypeReference()),
+			Lists.immutable.with(this.objectStorageKeyword, digest.getDataTypeReference()),
 			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest),
 			AnnotationSeverity.ERROR
 		);
@@ -258,7 +259,7 @@ public class AntlrObjectStorage
 			"ERR_OBS_MOD",
 			message,
 			this.thisMemberReferencePath.getDataTypePropertyReference(),
-			Lists.mutable.<IAntlrElement>with(this.keyword).withAll(computedElements),
+			Lists.mutable.<IAntlrElement>with(this.objectStorageKeyword).withAll(computedElements),
 			Lists.immutable.with(this.thisMemberReferencePath.getDataTypePropertyReference(), digest),
 			AnnotationSeverity.ERROR
 		);
@@ -302,7 +303,7 @@ public class AntlrObjectStorage
 				"ERR_OBS_LEN",
 				message,
 				reference,
-				Lists.immutable.with(this.keyword, digest),
+				Lists.immutable.with(this.objectStorageKeyword, digest),
 				Lists.immutable.with(reference),
 				AnnotationSeverity.ERROR
 			);
@@ -312,7 +313,7 @@ public class AntlrObjectStorage
 			"ERR_OBS_LEN",
 			message,
 			reference,
-			Lists.mutable.<IAntlrElement>with(this.keyword).withAll(lengthValidations),
+			Lists.mutable.<IAntlrElement>with(this.objectStorageKeyword).withAll(lengthValidations),
 			Lists.immutable.with(reference, digest),
 			AnnotationSeverity.ERROR
 		);

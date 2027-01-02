@@ -33,6 +33,7 @@ import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.validation.AbstractAntlrPropertyValidation;
@@ -222,7 +223,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	> foreignKeysMatchingThisKey = OrderedMapAdapter.adapt(new LinkedHashMap<>());
 
 	@Nullable
-	private AntlrOptionalMarker optionalMarker;
+	private AntlrToken optionalMarker;
 
 	@Nullable
 	private Optional<AntlrAggregation> aggregation = Optional.empty();
@@ -291,12 +292,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		return this.isOptional;
 	}
 
-	public AntlrOptionalMarker getOptionalMarker()
+	public AntlrToken getOptionalMarker()
 	{
 		return Objects.requireNonNull(this.optionalMarker);
 	}
 
-	public void enterOptionalMarker(@Nonnull AntlrOptionalMarker optionalMarker)
+	public void enterOptionalMarker(@Nonnull AntlrToken optionalMarker)
 	{
 		if (this.optionalMarker != null)
 		{
@@ -606,7 +607,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			compilerAnnotationHolder.add(
 				"ERR_AGG_MOD",
 				message,
-				Lists.immutable.with(objectStorage.getKeyword(), aggregation)
+				Lists.immutable.with(objectStorage.getObjectStorageKeyword(), aggregation)
 			);
 		}
 
@@ -722,10 +723,10 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	{
 		if (this.objectStorages.size() > 1)
 		{
-			ImmutableList<AntlrModifierKeyword> keywords = this.objectStorages
-				.collect(AntlrObjectStorage::getKeyword)
+			ImmutableList<AntlrToken> objectStorageKeywords = this.objectStorages
+				.collect(AntlrObjectStorage::getObjectStorageKeyword)
 				.toImmutable();
-			AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, "objectStorage", keywords);
+			AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, "objectStorage", objectStorageKeywords);
 		}
 
 		if (this.objectStorages.notEmpty() && this.owningClassifier instanceof AntlrInterface owningInterface)
@@ -747,7 +748,7 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 	{
 		String message = String.format("'objectStorage' property '%s' may not be declared on an interface.", this);
 		ImmutableList<ParserRuleContext> offendingContexts = this.objectStorages
-			.<ParserRuleContext>collect((objectStorage) -> objectStorage.getKeyword().getElementContext())
+			.<ParserRuleContext>collect((objectStorage) -> objectStorage.getObjectStorageKeyword().getElementContext())
 			.toImmutable();
 		compilerAnnotationHolder.add(
 			"ERR_OBS_INT",

@@ -21,8 +21,8 @@ import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
-import cool.klass.model.converter.compiler.state.order.AntlrOrderByKeyword;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByMemberReferencePath;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
 import cool.klass.model.meta.grammar.KlassParser.OrderByDeclarationContext;
@@ -98,7 +98,7 @@ public class OrderByPhase
 			return;
 		}
 
-		this.orderBy.enterOrderByKeyword(new AntlrOrderByKeyword(ctx, this.orderBy));
+		this.orderBy.enterOrderByKeyword(new AntlrToken(ctx, this.orderBy));
 	}
 
 	@Override

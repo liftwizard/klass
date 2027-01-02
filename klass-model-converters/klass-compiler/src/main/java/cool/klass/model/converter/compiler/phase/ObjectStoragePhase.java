@@ -20,9 +20,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 
 import cool.klass.model.converter.compiler.CompilerState;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrDigestAlgorithm;
-import cool.klass.model.converter.compiler.state.property.AntlrModifierKeyword;
 import cool.klass.model.converter.compiler.state.property.AntlrObjectStorage;
 import cool.klass.model.meta.grammar.KlassParser.ObjectStorageModifierContext;
 
@@ -41,8 +41,8 @@ public class ObjectStoragePhase
 		super.enterObjectStorageModifier(ctx);
 
 		AntlrDataTypeProperty<?> property = this.compilerState.getCompilerWalk().getDataTypeProperty();
-		var keyword = new AntlrModifierKeyword(ctx.objectStorageKeyword(), property);
+		var objectStorageKeyword = new AntlrToken(ctx.objectStorageKeyword(), property);
 		var algorithm = new AntlrDigestAlgorithm(ctx.digestAlgorithm(), property);
-		property.addObjectStorage(new AntlrObjectStorage(ctx, property, keyword, algorithm));
+		property.addObjectStorage(new AntlrObjectStorage(ctx, property, objectStorageKeyword, algorithm));
 	}
 }
