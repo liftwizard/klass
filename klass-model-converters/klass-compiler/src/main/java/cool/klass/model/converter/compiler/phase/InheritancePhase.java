@@ -16,17 +16,12 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.List;
-
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilerState;
-import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrInterface;
 import cool.klass.model.converter.compiler.state.AntlrInterfaceReference;
-import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.ImplementsDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.InterfaceReferenceContext;
 
 public class InheritancePhase
@@ -38,23 +33,12 @@ public class InheritancePhase
 	}
 
 	@Override
-	public void enterImplementsDeclaration(@Nonnull ImplementsDeclarationContext ctx)
+	public void enterInterfaceReference(@Nonnull InterfaceReferenceContext ctx)
 	{
-		super.enterImplementsDeclaration(ctx);
+		super.enterInterfaceReference(ctx);
 
-		CompilerWalkState compilerWalk = this.compilerState.getCompilerWalk();
-		AntlrClassifier classifier = compilerWalk.getClassifier();
-
-		List<InterfaceReferenceContext> interfaceReferenceContexts = ctx.interfaceReference();
-		for (InterfaceReferenceContext interfaceReferenceContext : interfaceReferenceContexts)
-		{
-			IdentifierContext identifier = interfaceReferenceContext.identifier();
-			String interfaceName = identifier.getText();
-			AntlrInterface iface = this.compilerState.getDomainModel().getInterfaceByName(interfaceName);
-
-			classifier.enterInterfaceReference(
-				new AntlrInterfaceReference(interfaceReferenceContext, classifier, iface)
-			);
-		}
+		AntlrClassifier classifier = this.compilerState.getCompilerWalk().getClassifier();
+		AntlrInterface iface = this.compilerState.getDomainModel().getInterfaceByName(ctx.identifier().getText());
+		classifier.enterInterfaceReference(new AntlrInterfaceReference(ctx, classifier, iface));
 	}
 }
