@@ -1,42 +1,50 @@
-[
+{
+	"_metadata":
 	{
-		"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
-		"status": "SharedNaturalForeignKeyTwoSelf status 1 ☝",
-		"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝",
-		"source": null,
-		"targets": [
-			{
-				"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
-				"status": null,
-				"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌"
-			}
-		],
-		"sourceWhenActive": null,
-		"activeTargets": [
-			{
-				"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
-				"status": null,
-				"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌"
-			}
-		]
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.SharedNaturalForeignKeyTwoSelfProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
-		"status": null,
-		"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌",
-		"source":
+	"_data": [
 		{
 			"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
 			"status": "SharedNaturalForeignKeyTwoSelf status 1 ☝",
-			"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝"
+			"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝",
+			"source": null,
+			"targets": [
+				{
+					"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
+					"status": null,
+					"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌"
+				}
+			],
+			"sourceWhenActive": null,
+			"activeTargets": [
+				{
+					"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
+					"status": null,
+					"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌"
+				}
+			]
 		},
-		"targets": [],
-		"sourceWhenActive":
 		{
-			"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
-			"status": "SharedNaturalForeignKeyTwoSelf status 1 ☝",
-			"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝"
-		},
-		"activeTargets": []
-	}
-]
+			"key": "SharedNaturalForeignKeyTwoSelf key 2 ✌",
+			"status": null,
+			"value": "SharedNaturalForeignKeyTwoSelf value 2 ✌",
+			"source":
+			{
+				"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
+				"status": "SharedNaturalForeignKeyTwoSelf status 1 ☝",
+				"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝"
+			},
+			"targets": [],
+			"sourceWhenActive":
+			{
+				"key": "SharedNaturalForeignKeyTwoSelf key 1 ☝",
+				"status": "SharedNaturalForeignKeyTwoSelf status 1 ☝",
+				"value": "SharedNaturalForeignKeyTwoSelf value 1 ☝"
+			},
+			"activeTargets": []
+		}
+	]
+}

@@ -1,25 +1,33 @@
-[
+{
+	"_metadata":
 	{
-		"key": "TemporalUnownedNaturalSelfOneToManyNode key 1 ☝",
-		"systemFrom": "1999-12-31T23:59:00Z",
-		"systemTo": null,
-		"value": "TemporalUnownedNaturalSelfOneToManyNode value 1 ☝",
-		"targets": [
-			{
-				"key": "TemporalUnownedNaturalSelfOneToManyNode key 2 ✌"
-			}
-		],
-		"source": null
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.TemporalUnownedNaturalSelfOneToManyNodeProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "TemporalUnownedNaturalSelfOneToManyNode key 2 ✌",
-		"systemFrom": "1999-12-31T23:59:00Z",
-		"systemTo": null,
-		"value": "TemporalUnownedNaturalSelfOneToManyNode value 2 ✌",
-		"targets": [],
-		"source":
+	"_data": [
 		{
-			"key": "TemporalUnownedNaturalSelfOneToManyNode key 1 ☝"
+			"key": "TemporalUnownedNaturalSelfOneToManyNode key 1 ☝",
+			"systemFrom": "1999-12-31T23:59:00Z",
+			"systemTo": null,
+			"value": "TemporalUnownedNaturalSelfOneToManyNode value 1 ☝",
+			"targets": [
+				{
+					"key": "TemporalUnownedNaturalSelfOneToManyNode key 2 ✌"
+				}
+			],
+			"source": null
+		},
+		{
+			"key": "TemporalUnownedNaturalSelfOneToManyNode key 2 ✌",
+			"systemFrom": "1999-12-31T23:59:00Z",
+			"systemTo": null,
+			"value": "TemporalUnownedNaturalSelfOneToManyNode value 2 ✌",
+			"targets": [],
+			"source":
+			{
+				"key": "TemporalUnownedNaturalSelfOneToManyNode key 1 ☝"
+			}
 		}
-	}
-]
+	]
+}

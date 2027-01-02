@@ -1,21 +1,29 @@
-[
+{
+	"_metadata":
 	{
-		"key": "UnownedNaturalSelfOneToManyNode key 1 ☝",
-		"value": "UnownedNaturalSelfOneToManyNode value 1 ☝",
-		"targets": [
-			{
-				"key": "UnownedNaturalSelfOneToManyNode key 2 ✌"
-			}
-		],
-		"source": null
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.UnownedNaturalSelfOneToManyNodeProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "UnownedNaturalSelfOneToManyNode key 2 ✌",
-		"value": "UnownedNaturalSelfOneToManyNode value 2 ✌",
-		"targets": [],
-		"source":
+	"_data": [
 		{
-			"key": "UnownedNaturalSelfOneToManyNode key 1 ☝"
+			"key": "UnownedNaturalSelfOneToManyNode key 1 ☝",
+			"value": "UnownedNaturalSelfOneToManyNode value 1 ☝",
+			"targets": [
+				{
+					"key": "UnownedNaturalSelfOneToManyNode key 2 ✌"
+				}
+			],
+			"source": null
+		},
+		{
+			"key": "UnownedNaturalSelfOneToManyNode key 2 ✌",
+			"value": "UnownedNaturalSelfOneToManyNode value 2 ✌",
+			"targets": [],
+			"source":
+			{
+				"key": "UnownedNaturalSelfOneToManyNode key 1 ☝"
+			}
 		}
-	}
-]
+	]
+}

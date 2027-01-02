@@ -24,6 +24,9 @@ import cool.klass.model.meta.domain.api.DomainModel;
 import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
+import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -62,8 +65,7 @@ public class ListedValueResource
     @GET
     @Path("/listedValue/ids")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(ListedValueProjection_JsonView.class)
-    public List<ListedValue> method0()
+    public Response method0()
     {
         // ListedValue
 
@@ -74,7 +76,16 @@ public class ListedValueResource
 
         result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("ListedValue");
+        Projection projection = this.domainModel.getProjectionByName("ListedValueProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -82,8 +93,7 @@ public class ListedValueResource
     @GET
     @Path("/listedValue/names")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(ListedValueProjection_JsonView.class)
-    public List<ListedValue> method1()
+    public Response method1()
     {
         // ListedValue
 
@@ -94,7 +104,16 @@ public class ListedValueResource
 
         result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("ListedValue");
+        Projection projection = this.domainModel.getProjectionByName("ListedValueProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -102,8 +121,7 @@ public class ListedValueResource
     @GET
     @Path("/listedValue/ranks")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(ListedValueProjection_JsonView.class)
-    public List<ListedValue> method2()
+    public Response method2()
     {
         // ListedValue
 
@@ -114,7 +132,16 @@ public class ListedValueResource
 
         result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("ListedValue");
+        Projection projection = this.domainModel.getProjectionByName("ListedValueProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -122,8 +149,7 @@ public class ListedValueResource
     @GET
     @Path("/listedValue/weights")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(ListedValueProjection_JsonView.class)
-    public List<ListedValue> method3()
+    public Response method3()
     {
         // ListedValue
 
@@ -134,7 +160,16 @@ public class ListedValueResource
 
         result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("ListedValue");
+        Projection projection = this.domainModel.getProjectionByName("ListedValueProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -142,8 +177,7 @@ public class ListedValueResource
     @GET
     @Path("/listedValue/ratios")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(ListedValueProjection_JsonView.class)
-    public List<ListedValue> method4()
+    public Response method4()
     {
         // ListedValue
 
@@ -154,6 +188,15 @@ public class ListedValueResource
 
         result.setOrderBy(ListedValueFinder.id().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("ListedValue");
+        Projection projection = this.domainModel.getProjectionByName("ListedValueProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 }

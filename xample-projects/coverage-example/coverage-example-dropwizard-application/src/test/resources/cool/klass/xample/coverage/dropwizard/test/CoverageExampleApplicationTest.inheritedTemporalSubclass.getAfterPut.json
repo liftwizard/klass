@@ -1,17 +1,25 @@
-[
+{
+	"_metadata":
 	{
-		"key": "AbstractInheritedTemporal key 1 ☝",
-		"value": "put value",
-		"subclassValue": "put subclass value"
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.InheritedTemporalSubclassProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "AbstractInheritedTemporal key 2 ✌",
-		"value": "AbstractInheritedTemporal value 2 ✌",
-		"subclassValue": "InheritedTemporalSubclass subclassValue 2 ✌"
-	},
-	{
-		"key": "posted key",
-		"value": "posted value",
-		"subclassValue": "posted subclass value"
-	}
-]
+	"_data": [
+		{
+			"key": "AbstractInheritedTemporal key 1 ☝",
+			"value": "put value",
+			"subclassValue": "put subclass value"
+		},
+		{
+			"key": "AbstractInheritedTemporal key 2 ✌",
+			"value": "AbstractInheritedTemporal value 2 ✌",
+			"subclassValue": "InheritedTemporalSubclass subclassValue 2 ✌"
+		},
+		{
+			"key": "posted key",
+			"value": "posted value",
+			"subclassValue": "posted subclass value"
+		}
+	]
+}

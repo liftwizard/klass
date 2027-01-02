@@ -1,17 +1,37 @@
-[
+{
+	"_metadata":
 	{
-		"id": 1,
-		"systemFrom": "2001-02-07T23:59:59Z",
-		"systemTo": null,
-		"createdOn": "2001-02-07T23:59:59Z",
-		"body": "This is a test answer",
-		"deleted": false,
-		"version":
+		"multiplicity": "0..*",
+		"projection": "com.stackoverflow.AnswerProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data": [
 		{
+			"id": 1,
 			"systemFrom": "2001-02-07T23:59:59Z",
 			"systemTo": null,
 			"createdOn": "2001-02-07T23:59:59Z",
-			"number": 1,
+			"body": "This is a test answer",
+			"deleted": false,
+			"version":
+			{
+				"systemFrom": "2001-02-07T23:59:59Z",
+				"systemTo": null,
+				"createdOn": "2001-02-07T23:59:59Z",
+				"number": 1,
+				"createdBy":
+				{
+					"userId": "test user 1",
+					"systemFrom": "1999-12-31T23:59:59.999Z",
+					"systemTo": null
+				},
+				"lastUpdatedBy":
+				{
+					"userId": "test user 1",
+					"systemFrom": "1999-12-31T23:59:59.999Z",
+					"systemTo": null
+				}
+			},
 			"createdBy":
 			{
 				"userId": "test user 1",
@@ -24,18 +44,6 @@
 				"systemFrom": "1999-12-31T23:59:59.999Z",
 				"systemTo": null
 			}
-		},
-		"createdBy":
-		{
-			"userId": "test user 1",
-			"systemFrom": "1999-12-31T23:59:59.999Z",
-			"systemTo": null
-		},
-		"lastUpdatedBy":
-		{
-			"userId": "test user 1",
-			"systemFrom": "1999-12-31T23:59:59.999Z",
-			"systemTo": null
 		}
-	}
-]
+	]
+}

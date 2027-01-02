@@ -1,26 +1,34 @@
-[
+{
+	"_metadata":
 	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
-		"key": "AbstractInheritedProperties key 2 ✌",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
-		"inheritedOptionalString": null
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.AbstractInheritedPropertiesProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
-		"key": "AbstractInheritedProperties key 3 ☝",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝",
-		"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 3 ☝"
-	},
-	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
-		"key": "AbstractInheritedProperties key 4 ✌",
-		"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
-		"inheritedOptionalString": null
-	},
-	{
-		"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
-		"key": "posted key",
-		"inheritedRequiredString": "posted inherited required",
-		"inheritedOptionalString": "posted inherited optional"
-	}
-]
+	"_data": [
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
+			"key": "AbstractInheritedProperties key 2 ✌",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 2 ✌",
+			"inheritedOptionalString": null
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
+			"key": "AbstractInheritedProperties key 3 ☝",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 3 ☝",
+			"inheritedOptionalString": "AbstractInheritedProperties inheritedOptionalString 3 ☝"
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesSecondSubclass",
+			"key": "AbstractInheritedProperties key 4 ✌",
+			"inheritedRequiredString": "AbstractInheritedProperties inheritedRequiredString 4 ✌",
+			"inheritedOptionalString": null
+		},
+		{
+			"__typename": "cool.klass.xample.coverage.InheritedPropertiesFirstSubclass",
+			"key": "posted key",
+			"inheritedRequiredString": "posted inherited required",
+			"inheritedOptionalString": "posted inherited optional"
+		}
+	]
+}

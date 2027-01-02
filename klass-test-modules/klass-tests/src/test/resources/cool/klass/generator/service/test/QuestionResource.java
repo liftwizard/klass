@@ -31,6 +31,9 @@ import cool.klass.deserializer.json.*;
 import cool.klass.deserializer.json.type.*;
 import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
+import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -232,8 +235,7 @@ public class QuestionResource
     @GET
     @Path("/question/in") // ?{ids}
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(QuestionReadProjection_JsonView.class)
-    public List<Question> method3(@QueryParam("ids") Set<Long> ids)
+    public Response method3(@QueryParam("ids") Set<Long> ids)
     {
         // Question
 
@@ -251,7 +253,16 @@ public class QuestionResource
 
         result.setOrderBy(QuestionFinder.id().ascendingOrderBy());
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("Question");
+        Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -324,8 +335,7 @@ public class QuestionResource
     @GET
     @Path("/user/{userId}/questions")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(QuestionReadProjection_JsonView.class)
-    public List<Question> method5(@PathParam("userId") String userId)
+    public Response method5(@PathParam("userId") String userId)
     {
         // Question
 
@@ -343,6 +353,15 @@ public class QuestionResource
 
         result.setOrderBy(QuestionFinder.createdOn().ascendingOrderBy().and(QuestionFinder.id().ascendingOrderBy()));
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("Question");
+        Projection projection = this.domainModel.getProjectionByName("QuestionReadProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 }

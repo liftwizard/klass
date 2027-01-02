@@ -25,6 +25,9 @@ import cool.klass.model.meta.domain.api.Klass;
 import cool.klass.model.meta.domain.api.Multiplicity;
 import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import io.dropwizard.jersey.jsr310.*;
+import cool.klass.model.meta.domain.api.projection.Projection;
+import cool.klass.serialization.jackson.response.KlassResponseBuilder;
+import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -63,8 +66,7 @@ public class ShelfResource
     @GET
     @Path("/shelvesOrderedByAggregates")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(ShelfNameProjection_JsonView.class)
-    public List<Shelf> method0()
+    public Response method0()
     {
         // Shelf
 
@@ -75,7 +77,16 @@ public class ShelfResource
 
         result.setOrderBy(ShelfFinder.numberOfBooks().descendingOrderBy().and(ShelfFinder.numberOfBooksInteger().descendingOrderBy()).and(ShelfFinder.hasBooks().descendingOrderBy()).and(ShelfFinder.hasNoBooks().ascendingOrderBy()).and(ShelfFinder.totalPages().descendingOrderBy()).and(ShelfFinder.totalWeight().descendingOrderBy()).and(ShelfFinder.averagePages().descendingOrderBy()).and(ShelfFinder.fewestPages().ascendingOrderBy()).and(ShelfFinder.highestRating().descendingOrderBy()).and(ShelfFinder.firstTitle().ascendingOrderBy()).and(ShelfFinder.lastAddedOn().descendingOrderBy()).and(ShelfFinder.firstPublishedOn().ascendingOrderBy()).and(ShelfFinder.id().ascendingOrderBy()).and(ShelfFinder.id().ascendingOrderBy()));
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("Shelf");
+        Projection projection = this.domainModel.getProjectionByName("ShelfNameProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed
@@ -83,8 +94,7 @@ public class ShelfResource
     @GET
     @Path("/shelvesFilteredByAggregates") // ?{minimumBooks}&{minimumBooksInteger}&{minimumWeight}&{minimumRating}&{firstTitle}&{addedSince}&{publishedSince}
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(ShelfNameProjection_JsonView.class)
-    public List<Shelf> method1(
+    public Response method1(
             @QueryParam("minimumBooks") Long minimumBooks,
             @QueryParam("minimumBooksInteger") Integer minimumBooksInteger,
             @QueryParam("minimumWeight") Double minimumWeight,
@@ -113,6 +123,15 @@ public class ShelfResource
 
         result.setOrderBy(ShelfFinder.id().ascendingOrderBy().and(ShelfFinder.id().ascendingOrderBy()));
 
-        return result;
+        Klass klass = this.domainModel.getClassByName("Shelf");
+        Projection projection = this.domainModel.getProjectionByName("ShelfNameProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                result,
+                klass,
+                projection,
+                Multiplicity.ZERO_TO_MANY,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 }

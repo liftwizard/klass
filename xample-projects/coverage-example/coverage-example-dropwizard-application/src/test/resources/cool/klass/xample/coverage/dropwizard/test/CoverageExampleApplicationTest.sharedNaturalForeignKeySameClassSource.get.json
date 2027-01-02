@@ -1,31 +1,39 @@
-[
+{
+	"_metadata":
 	{
-		"key": "SharedNaturalForeignKeySameClassSource key 1 ☝",
-		"targetKey": "SharedNaturalForeignKeyTarget key 1 ☝",
-		"value": "SharedNaturalForeignKeySameClassSource value 1 ☝",
-		"target":
-		{
-			"key": "SharedNaturalForeignKeyTarget key 1 ☝",
-			"status": "SharedNaturalForeignKeyTarget status 1 ☝",
-			"value": "SharedNaturalForeignKeyTarget value 1 ☝"
-		},
-		"activeTarget": null
+		"multiplicity": "0..*",
+		"projection": "cool.klass.xample.coverage.SharedNaturalForeignKeySameClassSourceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	{
-		"key": "SharedNaturalForeignKeySameClassSource key 2 ✌",
-		"targetKey": "SharedNaturalForeignKeyTarget key 2 ✌",
-		"value": "SharedNaturalForeignKeySameClassSource value 2 ✌",
-		"target":
+	"_data": [
 		{
-			"key": "SharedNaturalForeignKeyTarget key 2 ✌",
-			"status": null,
-			"value": "SharedNaturalForeignKeyTarget value 2 ✌"
+			"key": "SharedNaturalForeignKeySameClassSource key 1 ☝",
+			"targetKey": "SharedNaturalForeignKeyTarget key 1 ☝",
+			"value": "SharedNaturalForeignKeySameClassSource value 1 ☝",
+			"target":
+			{
+				"key": "SharedNaturalForeignKeyTarget key 1 ☝",
+				"status": "SharedNaturalForeignKeyTarget status 1 ☝",
+				"value": "SharedNaturalForeignKeyTarget value 1 ☝"
+			},
+			"activeTarget": null
 		},
-		"activeTarget":
 		{
-			"key": "SharedNaturalForeignKeyTarget key 2 ✌",
-			"status": null,
-			"value": "SharedNaturalForeignKeyTarget value 2 ✌"
+			"key": "SharedNaturalForeignKeySameClassSource key 2 ✌",
+			"targetKey": "SharedNaturalForeignKeyTarget key 2 ✌",
+			"value": "SharedNaturalForeignKeySameClassSource value 2 ✌",
+			"target":
+			{
+				"key": "SharedNaturalForeignKeyTarget key 2 ✌",
+				"status": null,
+				"value": "SharedNaturalForeignKeyTarget value 2 ✌"
+			},
+			"activeTarget":
+			{
+				"key": "SharedNaturalForeignKeyTarget key 2 ✌",
+				"status": null,
+				"value": "SharedNaturalForeignKeyTarget value 2 ✌"
+			}
 		}
-	}
-]
+	]
+}
