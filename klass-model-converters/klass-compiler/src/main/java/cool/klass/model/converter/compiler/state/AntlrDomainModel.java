@@ -107,6 +107,9 @@ public class AntlrDomainModel
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
 	private final MutableOrderedMap<ServiceGroupDeclarationContext, AntlrServiceGroup> serviceGroupsByContext =
 		OrderedMapAdapter.adapt(new LinkedHashMap<>());
+	private final MutableOrderedMap<ParserRuleContext, AntlrReference<?>> referencesByContext = OrderedMapAdapter.adapt(
+		new LinkedHashMap<>()
+	);
 
 	private final MutableOrderedMap<String, AntlrEnumeration> enumerationsByName = OrderedMapAdapter.adapt(
 		new LinkedHashMap<>()
@@ -458,6 +461,20 @@ public class AntlrDomainModel
 	public AntlrServiceGroup getServiceGroupByContext(ServiceGroupDeclarationContext context)
 	{
 		return this.serviceGroupsByContext.get(context);
+	}
+
+	public void enterReference(@Nonnull AntlrReference<?> reference)
+	{
+		AntlrReference<?> duplicateReference = this.referencesByContext.put(reference.getElementContext(), reference);
+		if (duplicateReference != null)
+		{
+			throw new AssertionError();
+		}
+	}
+
+	public Optional<AntlrReference<?>> getReferenceByContext(@Nonnull ParserRuleContext context)
+	{
+		return Optional.ofNullable(this.referencesByContext.get(context));
 	}
 
 	// <editor-fold desc="Report Compiler Errors">
