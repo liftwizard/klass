@@ -29,14 +29,16 @@ import cool.klass.model.meta.grammar.KlassParser.VerbContext;
 public class AntlrVerb
 	extends AntlrElement
 {
-	public static final AntlrVerb AMBIGUOUS = new AntlrVerb(new VerbContext(AMBIGUOUS_PARENT, -1), Verb.GET);
+	@Nonnull
+	private final AntlrService service;
 
 	@Nonnull
 	private final Verb verb;
 
-	public AntlrVerb(@Nonnull VerbContext elementContext, @Nonnull Verb verb)
+	public AntlrVerb(@Nonnull VerbContext elementContext, @Nonnull AntlrService service, @Nonnull Verb verb)
 	{
 		super(elementContext);
+		this.service = Objects.requireNonNull(service);
 		this.verb = Objects.requireNonNull(verb);
 	}
 
@@ -44,9 +46,7 @@ public class AntlrVerb
 	@Override
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
-		throw new UnsupportedOperationException(
-			this.getClass().getSimpleName() + ".getSurroundingContext() not implemented yet"
-		);
+		return Optional.of(this.service);
 	}
 
 	@Nonnull

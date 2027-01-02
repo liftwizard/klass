@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.api.PrimitiveType;
@@ -35,6 +36,8 @@ public abstract class AbstractAntlrPropertyValidation
 {
 	@Nonnull
 	protected final AntlrDataTypeProperty<?> owningProperty;
+
+	private AntlrToken validationKeyword;
 
 	protected AbstractAntlrPropertyValidation(
 		@Nonnull ParserRuleContext elementContext,
@@ -50,6 +53,21 @@ public abstract class AbstractAntlrPropertyValidation
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
 		return Optional.of(this.owningProperty);
+	}
+
+	public void enterValidationKeyword(@Nonnull AntlrToken validationKeyword)
+	{
+		if (this.validationKeyword != null)
+		{
+			throw new AssertionError();
+		}
+		this.validationKeyword = Objects.requireNonNull(validationKeyword);
+	}
+
+	@Nonnull
+	public AntlrToken getValidationKeyword()
+	{
+		return Objects.requireNonNull(this.validationKeyword);
 	}
 
 	public abstract PropertyValidationBuilder<?> build();

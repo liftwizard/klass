@@ -105,10 +105,7 @@ public class ServicePhase
 	public void enterServiceDeclaration(@Nonnull ServiceDeclarationContext ctx)
 	{
 		super.enterServiceDeclaration(ctx);
-		VerbContext verb = ctx.verb();
-		var antlrVerb = new AntlrVerb(verb, Verb.valueOf(verb.getText()));
-
-		this.service = new AntlrService(ctx, this.url, antlrVerb);
+		this.service = new AntlrService(ctx, this.url);
 	}
 
 	@Override
@@ -117,6 +114,13 @@ public class ServicePhase
 		this.url.exitServiceDeclaration(this.service);
 		this.service = null;
 		super.exitServiceDeclaration(ctx);
+	}
+
+	@Override
+	public void enterVerb(@Nonnull VerbContext ctx)
+	{
+		super.enterVerb(ctx);
+		this.service.enterVerb(new AntlrVerb(ctx, this.service, Verb.valueOf(ctx.getText())));
 	}
 
 	@Override

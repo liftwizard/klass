@@ -57,8 +57,7 @@ public class AntlrService
 {
 	public static final AntlrService AMBIGUOUS = new AntlrService(
 		new ServiceDeclarationContext(AMBIGUOUS_PARENT, -1),
-		AntlrUrl.AMBIGUOUS,
-		AntlrVerb.AMBIGUOUS
+		AntlrUrl.AMBIGUOUS
 	);
 
 	private static final ImmutableMap<Verb, ImmutableList<String>> ALLOWED_CRITERIA_TYPES = Maps.immutable
@@ -72,8 +71,7 @@ public class AntlrService
 	@Nonnull
 	private final AntlrUrl url;
 
-	@Nonnull
-	private final AntlrVerb verb;
+	private AntlrVerb verb;
 
 	private final MutableList<AntlrServiceCriteria> serviceCriterias = Lists.mutable.empty();
 
@@ -93,14 +91,18 @@ public class AntlrService
 
 	private ServiceBuilder elementBuilder;
 
-	public AntlrService(
-		@Nonnull ServiceDeclarationContext elementContext,
-		@Nonnull AntlrUrl url,
-		@Nonnull AntlrVerb verb
-	)
+	public AntlrService(@Nonnull ServiceDeclarationContext elementContext, @Nonnull AntlrUrl url)
 	{
 		super(elementContext);
 		this.url = Objects.requireNonNull(url);
+	}
+
+	public void enterVerb(@Nonnull AntlrVerb verb)
+	{
+		if (this.verb != null)
+		{
+			throw new AssertionError();
+		}
 		this.verb = Objects.requireNonNull(verb);
 	}
 

@@ -16,26 +16,26 @@
 
 package cool.klass.model.converter.compiler.phase;
 
-import java.util.Optional;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
 import cool.klass.model.converter.compiler.state.AntlrEnumerationLiteral;
-import cool.klass.model.converter.compiler.state.value.literal.AntlrStringLiteralValue;
+import cool.klass.model.converter.compiler.state.AntlrEnumerationPrettyName;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationPrettyNameContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.antlr.v4.runtime.RuleContext;
 
 public class EnumerationsPhase
 	extends AbstractCompilerPhase
 {
 	@Nullable
 	private AntlrEnumeration enumeration;
+
+	@Nullable
+	private AntlrEnumerationLiteral enumerationLiteral;
 
 	public EnumerationsPhase(@Nonnull CompilerState compilerState)
 	{
@@ -69,17 +69,28 @@ public class EnumerationsPhase
 	{
 		super.enterEnumerationLiteral(ctx);
 
-		Optional<EnumerationPrettyNameContext> prettyNameContext = Optional.ofNullable(ctx.enumerationPrettyName());
-
-		Optional<String> prettyName = prettyNameContext.map(RuleContext::getText).map(AntlrStringLiteralValue::unquote);
-
-		var enumerationLiteral = new AntlrEnumerationLiteral(
+		this.enumerationLiteral = new AntlrEnumerationLiteral(
 			ctx,
 			this.enumeration.getNumLiterals() + 1,
 			ctx.identifier(),
-			prettyName,
 			this.enumeration
 		);
-		this.enumeration.enterEnumerationLiteral(enumerationLiteral);
+		this.enumeration.enterEnumerationLiteral(this.enumerationLiteral);
+	}
+
+	@Override
+	public void exitEnumerationLiteral(@Nonnull EnumerationLiteralContext ctx)
+	{
+		this.enumerationLiteral = null;
+		super.exitEnumerationLiteral(ctx);
+	}
+
+	@Override
+	public void enterEnumerationPrettyName(@Nonnull EnumerationPrettyNameContext ctx)
+	{
+		super.enterEnumerationPrettyName(ctx);
+		this.enumerationLiteral.enterEnumerationPrettyName(
+			new AntlrEnumerationPrettyName(ctx, this.enumerationLiteral)
+		);
 	}
 }
