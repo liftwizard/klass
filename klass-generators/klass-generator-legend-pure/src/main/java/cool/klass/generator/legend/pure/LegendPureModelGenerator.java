@@ -41,7 +41,10 @@ final class LegendPureModelGenerator
 	}
 
 	@Nonnull
-	static String getSourceCode(@Nonnull DomainModel domainModel)
+	static String getSourceCode(
+		@Nonnull DomainModel domainModel,
+		@Nonnull ImmutableList<LegendPureAssociationJoins> associationJoins
+	)
 	{
 		ImmutableList<String> enumerations = domainModel
 			.getEnumerations()
@@ -49,9 +52,9 @@ final class LegendPureModelGenerator
 		ImmutableList<String> classifiers = domainModel
 			.getClassifiers()
 			.collect(LegendPureModelGenerator::getClassifierSourceCode);
-		ImmutableList<String> associations = domainModel
-			.getAssociations()
-			.collect(LegendPureModelGenerator::getAssociationSourceCode);
+		ImmutableList<String> associations = associationJoins.collect(
+			LegendPureModelGenerator::getAssociationSourceCode
+		);
 
 		return "###Pure\n" + enumerations.newWithAll(classifiers).newWithAll(associations).makeString("\n");
 	}
@@ -174,8 +177,14 @@ final class LegendPureModelGenerator
 	}
 
 	@Nonnull
-	private static String getAssociationSourceCode(@Nonnull Association association)
+	private static String getAssociationSourceCode(@Nonnull LegendPureAssociationJoins associationJoins)
 	{
+		if (!associationJoins.isSupported())
+		{
+			return "// %s%n".formatted(associationJoins.getUnsupportedMessage());
+		}
+
+		Association association = associationJoins.association();
 		return "Association %s%n{%n%s%s}%n".formatted(
 			LegendPureNames.getElementPath(association),
 			LegendPureModelGenerator.getAssociationEndSourceCode(association.getSourceAssociationEnd()),

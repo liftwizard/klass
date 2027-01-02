@@ -18,6 +18,12 @@ Class cool::klass::generator::legend::pure::model::Document
   body: String[1];
 }
 
+Class <<temporal.processingtemporal>> cool::klass::generator::legend::pure::model::User
+{
+  userId: String[1];
+  email: String[0..1];
+}
+
 Class <<temporal.processingtemporal>> cool::klass::generator::legend::pure::model::Question extends cool::klass::generator::legend::pure::model::Document
 {
   title: String[1];
@@ -32,6 +38,12 @@ Class <<temporal.processingtemporal>> cool::klass::generator::legend::pure::mode
 
 Class <<temporal.processingtemporal>> cool::klass::generator::legend::pure::model::Answer extends cool::klass::generator::legend::pure::model::Document
 {
+  rating: Integer[0..1];
+}
+
+Class cool::klass::generator::legend::pure::model::Draft
+{
+  id: Integer[1];
 }
 
 Class cool::klass::generator::legend::pure::model::Category
@@ -60,6 +72,7 @@ Class cool::klass::generator::legend::pure::model::Credential
 
 Class cool::klass::generator::legend::pure::model::ApiKey extends cool::klass::generator::legend::pure::model::Credential
 {
+  key: String[1];
   note: String[0..1];
 }
 
@@ -69,14 +82,127 @@ Association cool::klass::generator::legend::pure::model::QuestionHasAnswers
   answers: cool::klass::generator::legend::pure::model::Answer[*];
 }
 
+Association cool::klass::generator::legend::pure::model::QuestionHasUnratedAnswers
+{
+  ratedQuestion: cool::klass::generator::legend::pure::model::Question[0..1];
+  unratedAnswers: cool::klass::generator::legend::pure::model::Answer[*];
+}
+
+// The association QuestionHasHighlyRatedOrUnratedAnswers is not generated: the relationship uses 'or'; the relationship compares something other than properties of the two classes; the relationship uses the operator '>'.
+
+// The association QuestionHasEveryAnswerVersion is not generated: the relationship uses 'equalsEdgePoint'.
+
+// The association QuestionHasNullAnswers is not generated: the relationship compares null with the operator '>'.
+
+// The association QuestionHasLowestOrHighestRatedAnswers is not generated: the relationship compares something other than properties of the two classes; the relationship uses the operator 'in'.
+
+// The association QuestionHasDrafts is not generated: the class Draft is transient and has no table.
+
 Association cool::klass::generator::legend::pure::model::CategoryHasChildren
 {
   parent: cool::klass::generator::legend::pure::model::Category[0..1];
   children: cool::klass::generator::legend::pure::model::Category[*];
 }
 
+// The association QuestionHasEveryCategory is not generated: the relationship is 'all'.
+
 Association cool::klass::generator::legend::pure::model::VaultHasCredentials
 {
   vault: cool::klass::generator::legend::pure::model::Vault[1];
   credentials: cool::klass::generator::legend::pure::model::Credential[1..*];
 }
+
+// The association VaultHasApiKeys is not generated: the column of ApiKey.vaultCode is in the table of the superclass Credential.
+
+###Relational
+Database cool::klass::generator::legend::pure::store::TestDatabase
+(
+  Table "USER"
+  (
+    milestoning(processing(PROCESSING_IN = SYSTEM_FROM, PROCESSING_OUT = SYSTEM_TO, INFINITY_DATE = %9999-12-01T23:59:00.0000))
+    USER_ID VARCHAR(255) PRIMARY KEY,
+    SYSTEM_FROM TIMESTAMP,
+    SYSTEM_TO TIMESTAMP PRIMARY KEY,
+    EMAIL VARCHAR(255)
+  )
+
+  Table QUESTION
+  (
+    milestoning(processing(PROCESSING_IN = SYSTEM_FROM, PROCESSING_OUT = SYSTEM_TO, INFINITY_DATE = %9999-12-01T23:59:00.0000))
+    ID BIGINT PRIMARY KEY,
+    SYSTEM_FROM TIMESTAMP,
+    SYSTEM_TO TIMESTAMP PRIMARY KEY,
+    BODY VARCHAR(255),
+    TITLE VARCHAR(255),
+    STATUS VARCHAR(255),
+    SCORE INTEGER,
+    RATING DOUBLE,
+    WEIGHT REAL,
+    DELETED BIT,
+    ASKED_ON DATE,
+    EDITED_AT TIMESTAMP
+  )
+
+  Table ANSWER
+  (
+    milestoning(processing(PROCESSING_IN = SYSTEM_FROM, PROCESSING_OUT = SYSTEM_TO, INFINITY_DATE = %9999-12-01T23:59:00.0000))
+    ID BIGINT PRIMARY KEY,
+    QUESTION_ID BIGINT,
+    SYSTEM_FROM TIMESTAMP,
+    SYSTEM_TO TIMESTAMP PRIMARY KEY,
+    BODY VARCHAR(255),
+    RATING INTEGER
+  )
+
+  Table CATEGORY
+  (
+    NAME VARCHAR(255) PRIMARY KEY,
+    PARENT_NAME VARCHAR(255)
+  )
+
+  Table BOOKING
+  (
+    milestoning(business(BUS_FROM = VALID_FROM, BUS_THRU = VALID_TO, INFINITY_DATE = %9999-12-01T23:59:00.0000))
+    ID BIGINT PRIMARY KEY,
+    VALID_FROM TIMESTAMP,
+    VALID_TO TIMESTAMP PRIMARY KEY
+  )
+
+  Table PRICE
+  (
+    milestoning(business(BUS_FROM = VALID_FROM, BUS_THRU = VALID_TO, INFINITY_DATE = %9999-12-01T23:59:00.0000), processing(PROCESSING_IN = SYSTEM_FROM, PROCESSING_OUT = SYSTEM_TO, INFINITY_DATE = %9999-12-01T23:59:00.0000))
+    ID BIGINT PRIMARY KEY,
+    SYSTEM_FROM TIMESTAMP,
+    SYSTEM_TO TIMESTAMP PRIMARY KEY,
+    VALID_FROM TIMESTAMP,
+    VALID_TO TIMESTAMP PRIMARY KEY
+  )
+
+  Table VAULT
+  (
+    CODE VARCHAR(255) PRIMARY KEY
+  )
+
+  Table CREDENTIAL
+  (
+    SECRET VARCHAR(255) PRIMARY KEY,
+    VAULT_CODE VARCHAR(255),
+    KIND VARCHAR(255),
+    LABEL VARCHAR(255)
+  )
+
+  Table API_KEY
+  (
+    SECRET VARCHAR(255) PRIMARY KEY,
+    "KEY" VARCHAR(255),
+    SCOPE VARCHAR(255),
+    NOTE VARCHAR(255)
+  )
+
+  Join ApiKey_Credential(API_KEY.SECRET = CREDENTIAL.SECRET)
+  Join QuestionHasAnswers(QUESTION.ID = ANSWER.QUESTION_ID)
+  Join QuestionHasUnratedAnswers(QUESTION.ID = ANSWER.QUESTION_ID and ANSWER.RATING is null)
+  Join CategoryHasChildren_parent({target}.NAME = CATEGORY.PARENT_NAME)
+  Join CategoryHasChildren_children(CATEGORY.NAME = {target}.PARENT_NAME)
+  Join VaultHasCredentials(VAULT.CODE = CREDENTIAL.VAULT_CODE)
+)

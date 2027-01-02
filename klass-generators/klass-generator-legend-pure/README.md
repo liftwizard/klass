@@ -33,6 +33,36 @@ The model leaves out:
 
 - Services, projections, and parameterized properties.
 - Derived and aggregate properties.
-- Private properties. A class whose properties are all private is an empty `Class`.
+- Private properties. A private property, typically a foreign key, belongs to the store and not to the model. A class whose properties are all private is an empty `Class`.
+- An association that the store cannot join. A comment that lists every reason takes its place.
 - The `private` modifier on an association end. Legend requires an `Association` to have both of its ends, so a private end is generated like any other.
 - The temporal properties `system`, `systemFrom`, `systemTo`, `valid`, `validFrom`, and `validTo`. Pure supplies the milestoning dates of a temporal class itself.
+
+## Store
+
+The `###Relational` section holds one database, `com::example::store::<applicationName>Database`, over the tables that a Klass application creates.
+
+| Klass                            | Legend                                                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `class`                          | `Table`                                                                                                                 |
+| `extends`                        | A `Join` named `<Subclass>_<Superclass>` on the keys. The subclass table holds the keys and the subclass's own columns. |
+| `association`                    | A `Join` named after the association. A self-association gets one join per end, named `<Association>_<end>`.            |
+| `systemTemporal`                 | `milestoning(processing(...))`                                                                                          |
+| `validTemporal`                  | `milestoning(business(...))`                                                                                            |
+| `bitemporal`                     | Both milestoning clauses                                                                                                |
+| `String`, enumeration properties | A `VARCHAR` column sized by `maxLength`, 255 by default                                                                 |
+| `Integer`, `Long`                | An `INTEGER` or `BIGINT` column                                                                                         |
+| `Double`, `Float`                | A `DOUBLE` or `REAL` column                                                                                             |
+| `Boolean`                        | A `BIT` column                                                                                                          |
+| `Instant`                        | A `TIMESTAMP` column                                                                                                    |
+| `LocalDate`                      | A `DATE` column                                                                                                         |
+
+Table and column names are the `UPPER_SNAKE_CASE` names from the Liquibase schema generator. Names that are reserved words in H2 or PostgreSQL, such as `USER` and `KEY`, are quoted.
+
+The columns of key properties and of `systemTo` and `validTo` are `PRIMARY KEY`. The milestoning infinity date is Reladomo's, `9999-12-01 23:59:00`.
+
+The store leaves out:
+
+- Tables for interfaces and for transient classes.
+- Columns for derived and aggregate properties.
+- The joins of an association whose relationship is more than equalities between columns of the two tables and comparisons of a column to null, joined with `&&`. An association that involves a transient class, or a column that is in the table of a superclass, has no joins either.
