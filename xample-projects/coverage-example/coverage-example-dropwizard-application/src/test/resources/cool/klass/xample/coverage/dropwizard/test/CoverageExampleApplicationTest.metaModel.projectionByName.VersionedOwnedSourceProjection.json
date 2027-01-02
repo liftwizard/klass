@@ -1,98 +1,107 @@
 {
-	"name": "VersionedOwnedSourceProjection",
-	"packageName": "cool.klass.xample.coverage",
-	"rootProjection":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.NamedProjectionProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
 	{
 		"name": "VersionedOwnedSourceProjection",
-		"children": [
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "key",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "key",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "VersionedOwnedSource"
-					},
-					"name": "key"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "value",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "value",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "VersionedOwnedSource"
-					},
-					"name": "value"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "version",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "VersionedOwnedSource"
-					},
-					"name": "version"
-				},
-				"projection":
-				{
-					"name": "VersionedOwnedSourceVersionProjection"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "detail",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "VersionedOwnedSource"
-					},
-					"name": "detail"
-				},
-				"projection":
-				{
-					"name": "VersionedOwnedOneToOneTargetProjection"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "items",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "VersionedOwnedSource"
-					},
-					"name": "items"
-				},
-				"projection":
-				{
-					"name": "VersionedOwnedOneToManyTargetProjection"
-				}
-			}
-		],
-		"classifier":
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
 		{
-			"name": "VersionedOwnedSource"
+			"name": "VersionedOwnedSourceProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "key",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "key",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "VersionedOwnedSource"
+						},
+						"name": "key"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "value",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "value",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "VersionedOwnedSource"
+						},
+						"name": "value"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "version",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "VersionedOwnedSource"
+						},
+						"name": "version"
+					},
+					"projection":
+					{
+						"name": "VersionedOwnedSourceVersionProjection"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "detail",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "VersionedOwnedSource"
+						},
+						"name": "detail"
+					},
+					"projection":
+					{
+						"name": "VersionedOwnedOneToOneTargetProjection"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "items",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "VersionedOwnedSource"
+						},
+						"name": "items"
+					},
+					"projection":
+					{
+						"name": "VersionedOwnedOneToManyTargetProjection"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "VersionedOwnedSource"
+			}
 		}
 	}
 }

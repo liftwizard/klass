@@ -1,99 +1,108 @@
 {
-	"name": "OperatorFilteredSourceHasNotEqualFilteredTargets",
-	"packageName": "cool.klass.xample.coverage",
-	"associationEnds": [
-		{
-			"name": "source",
-			"direction": "source",
-			"multiplicity": "0..1",
-			"resultType":
-			{
-				"name": "OperatorFilteredSource"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display": null
-		},
-		{
-			"name": "notEqualFilteredTargets",
-			"direction": "target",
-			"multiplicity": "0..*",
-			"resultType":
-			{
-				"name": "NotEqualFilteredTarget"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display": null
-		}
-	],
-	"criteria":
+	"_metadata":
 	{
-		"__typename": "klass.model.meta.domain.AndCriteria",
-		"left":
-		{
-			"__typename": "klass.model.meta.domain.OperatorCriteria",
-			"operator": "==",
-			"sourceExpressionValue":
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.AssociationProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"name": "OperatorFilteredSourceHasNotEqualFilteredTargets",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
 			{
-				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-				"klass":
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
 				{
 					"name": "OperatorFilteredSource"
 				},
-				"associationEnds": [],
-				"dataTypeProperty":
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display": null
+			},
+			{
+				"name": "notEqualFilteredTargets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
 				{
-					"owningClassifier":
+					"name": "NotEqualFilteredTarget"
+				},
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display": null
+			}
+		],
+		"criteria":
+		{
+			"__typename": "klass.model.meta.domain.AndCriteria",
+			"left":
+			{
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "==",
+				"sourceExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+					"klass":
 					{
 						"name": "OperatorFilteredSource"
 					},
-					"name": "key"
-				}
-			},
-			"targetExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"klass":
-				{
-					"name": "NotEqualFilteredTarget"
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "OperatorFilteredSource"
+						},
+						"name": "key"
+					}
 				},
-				"associationEnds": [],
-				"dataTypeProperty":
+				"targetExpressionValue":
 				{
-					"owningClassifier":
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
 					{
 						"name": "NotEqualFilteredTarget"
 					},
-					"name": "sourceKey"
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NotEqualFilteredTarget"
+						},
+						"name": "sourceKey"
+					}
 				}
-			}
-		},
-		"right":
-		{
-			"__typename": "klass.model.meta.domain.OperatorCriteria",
-			"operator": "!=",
-			"sourceExpressionValue":
+			},
+			"right":
 			{
-				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-				"klass":
+				"__typename": "klass.model.meta.domain.OperatorCriteria",
+				"operator": "!=",
+				"sourceExpressionValue":
 				{
-					"name": "NotEqualFilteredTarget"
-				},
-				"associationEnds": [],
-				"dataTypeProperty":
-				{
-					"owningClassifier":
+					"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+					"klass":
 					{
 						"name": "NotEqualFilteredTarget"
 					},
-					"name": "rank"
+					"associationEnds": [],
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NotEqualFilteredTarget"
+						},
+						"name": "rank"
+					}
+				},
+				"targetExpressionValue":
+				{
+					"__typename": "klass.model.meta.domain.IntegerLiteral",
+					"value": 1
 				}
-			},
-			"targetExpressionValue":
-			{
-				"__typename": "klass.model.meta.domain.IntegerLiteral",
-				"value": 1
 			}
 		}
 	}

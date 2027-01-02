@@ -1,80 +1,89 @@
 {
-	"name": "AssociationProjection",
-	"packageName": "klass.model.meta.domain",
-	"rootProjection":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.NamedProjectionProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
 	{
 		"name": "AssociationProjection",
-		"children": [
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "name",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "NamedElement name",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "NamedElement"
-					},
-					"name": "name"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "packageName",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "PackageableElement packageName",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "PackageableElement"
-					},
-					"name": "packageName"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "associationEnds",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Association"
-					},
-					"name": "associationEnds"
-				},
-				"projection":
-				{
-					"name": "AssociationEndProjection"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
-				"name": "criteria",
-				"children": [],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "Association"
-					},
-					"name": "criteria"
-				},
-				"projection":
-				{
-					"name": "CriteriaProjection"
-				}
-			}
-		],
-		"classifier":
+		"packageName": "klass.model.meta.domain",
+		"rootProjection":
 		{
-			"name": "Association"
+			"name": "AssociationProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "name",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "NamedElement name",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "NamedElement"
+						},
+						"name": "name"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "packageName",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "PackageableElement packageName",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "PackageableElement"
+						},
+						"name": "packageName"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "associationEnds",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Association"
+						},
+						"name": "associationEnds"
+					},
+					"projection":
+					{
+						"name": "AssociationEndProjection"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionProjectionReference",
+					"name": "criteria",
+					"children": [],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "Association"
+						},
+						"name": "criteria"
+					},
+					"projection":
+					{
+						"name": "CriteriaProjection"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "Association"
+			}
 		}
 	}
 }

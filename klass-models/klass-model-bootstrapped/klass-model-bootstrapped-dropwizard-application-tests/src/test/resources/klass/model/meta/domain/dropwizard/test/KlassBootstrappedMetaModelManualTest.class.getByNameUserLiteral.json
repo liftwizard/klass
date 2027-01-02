@@ -1,14 +1,23 @@
 {
-	"name": "UserLiteral",
-	"packageName": "klass.model.meta.domain",
-	"superInterfaces": [],
-	"classifierModifiers": [],
-	"dataTypeProperties": [],
-	"abstractClass": false,
-	"superClass":
+	"_metadata":
 	{
-		"name": "LiteralValue"
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.KlassProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	"associationEnds": [],
-	"parameterizedProperties": []
+	"_data":
+	{
+		"name": "UserLiteral",
+		"packageName": "klass.model.meta.domain",
+		"abstractClass": false,
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [],
+		"superClass":
+		{
+			"name": "LiteralValue"
+		},
+		"associationEnds": [],
+		"parameterizedProperties": []
+	}
 }

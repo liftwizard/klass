@@ -15,9 +15,7 @@ import javax.ws.rs.core.*;
 import javax.ws.rs.core.Response.Status;
 
 import cool.klass.generator.service.test.superclass.*;
-import com.stackoverflow.json.view.*;
 import com.codahale.metrics.annotation.*;
-import com.fasterxml.jackson.annotation.JsonView;
 import com.gs.fw.common.mithra.finder.*;
 import cool.klass.data.store.*;
 import cool.klass.model.meta.domain.api.DomainModel;
@@ -95,8 +93,7 @@ public class ConcreteSubclassResource
     @GET
     @Path("/concreteSubclass/{key}")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(AbstractSuperclassProjection_JsonView.class)
-    public cool.klass.generator.service.test.superclass.AbstractSuperclass method1(@PathParam("key") String key)
+    public Response method1(@PathParam("key") String key)
     {
         // ConcreteSubclass
 
@@ -111,6 +108,15 @@ public class ConcreteSubclassResource
         {
             throw new ClientErrorException("Url valid, data not found.", Status.GONE);
         }
-        return Iterate.getOnly(result).getAbstractSuperclassSuperClass();
+        Klass klass = this.domainModel.getClassByName("AbstractSuperclass");
+        Projection projection = this.domainModel.getProjectionByName("AbstractSuperclassProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                Iterate.getOnly(result).getAbstractSuperclassSuperClass(),
+                klass,
+                projection,
+                Multiplicity.ONE_TO_ONE,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 }

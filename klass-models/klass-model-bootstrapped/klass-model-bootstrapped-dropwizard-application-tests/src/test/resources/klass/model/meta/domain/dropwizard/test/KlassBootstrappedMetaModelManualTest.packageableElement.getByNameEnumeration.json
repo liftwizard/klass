@@ -1,25 +1,34 @@
 {
-	"__typename": "klass.model.meta.domain.Klass",
-	"name": "Enumeration",
-	"packageName": "klass.model.meta.domain",
-	"superInterfaces": [],
-	"classifierModifiers": [],
-	"dataTypeProperties": [],
-	"abstractClass": false,
-	"superClass":
+	"_metadata":
 	{
-		"name": "PackageableElement"
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.PackageableElementProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	"associationEnds": [
+	"_data":
+	{
+		"__typename": "klass.model.meta.domain.Klass",
+		"name": "Enumeration",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [],
+		"abstractClass": false,
+		"superClass":
 		{
-			"name": "enumerationLiterals"
+			"name": "PackageableElement"
 		},
-		{
-			"name": "enumerationProperties"
-		},
-		{
-			"name": "enumerationParameters"
-		}
-	],
-	"parameterizedProperties": []
+		"associationEnds": [
+			{
+				"name": "enumerationLiterals"
+			},
+			{
+				"name": "enumerationProperties"
+			},
+			{
+				"name": "enumerationParameters"
+			}
+		],
+		"parameterizedProperties": []
+	}
 }

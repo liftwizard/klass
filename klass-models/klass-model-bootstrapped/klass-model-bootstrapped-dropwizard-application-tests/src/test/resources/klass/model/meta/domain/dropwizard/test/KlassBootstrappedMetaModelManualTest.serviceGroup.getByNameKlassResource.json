@@ -1,178 +1,51 @@
 {
-	"name": "KlassResource",
-	"packageName": "klass.model.meta.domain",
-	"owningClass":
+	"_metadata":
 	{
-		"name": "Klass"
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.ServiceGroupProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
 	},
-	"urls": [
+	"_data":
+	{
+		"name": "KlassResource",
+		"packageName": "klass.model.meta.domain",
+		"owningClass":
 		{
-			"url": "/meta/class/{name}",
-			"ordinal": 0,
-			"parameters": [
-				{
-					"type": "path",
-					"ordinal": 0,
-					"parameter":
-					{
-						"__typename": "klass.model.meta.domain.PrimitiveParameter",
-						"name": "name",
-						"multiplicity": "1..1",
-						"primitiveType": "String"
-					}
-				}
-			],
-			"services": [
-				{
-					"verb": "GET",
-					"ordinal": 0,
-					"serviceMultiplicity": "one",
-					"projection":
-					{
-						"name": "KlassProjection"
-					},
-					"queryCriteria":
-					{
-						"__typename": "klass.model.meta.domain.OperatorCriteria",
-						"operator": "==",
-						"sourceExpressionValue":
-						{
-							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"klass":
-							{
-								"name": "Klass"
-							},
-							"associationEnds": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "NamedElement"
-								},
-								"name": "name"
-							}
-						},
-						"targetExpressionValue":
-						{
-							"__typename": "klass.model.meta.domain.ParameterReference",
-							"parameter":
-							{
-								"name": "name"
-							}
-						}
-					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": []
-				},
-				{
-					"verb": "PUT",
-					"ordinal": 1,
-					"serviceMultiplicity": "one",
-					"projection": null,
-					"queryCriteria":
-					{
-						"__typename": "klass.model.meta.domain.OperatorCriteria",
-						"operator": "==",
-						"sourceExpressionValue":
-						{
-							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"klass":
-							{
-								"name": "Klass"
-							},
-							"associationEnds": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "NamedElement"
-								},
-								"name": "name"
-							}
-						},
-						"targetExpressionValue":
-						{
-							"__typename": "klass.model.meta.domain.ParameterReference",
-							"parameter":
-							{
-								"name": "name"
-							}
-						}
-					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": []
-				},
-				{
-					"verb": "DELETE",
-					"ordinal": 2,
-					"serviceMultiplicity": "one",
-					"projection": null,
-					"queryCriteria":
-					{
-						"__typename": "klass.model.meta.domain.OperatorCriteria",
-						"operator": "==",
-						"sourceExpressionValue":
-						{
-							"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-							"klass":
-							{
-								"name": "Klass"
-							},
-							"associationEnds": [],
-							"dataTypeProperty":
-							{
-								"owningClassifier":
-								{
-									"name": "NamedElement"
-								},
-								"name": "name"
-							}
-						},
-						"targetExpressionValue":
-						{
-							"__typename": "klass.model.meta.domain.ParameterReference",
-							"parameter":
-							{
-								"name": "name"
-							}
-						}
-					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": []
-				}
-			]
+			"name": "Klass"
 		},
-		{
-			"url": "/meta/class",
-			"ordinal": 1,
-			"parameters": [],
-			"services": [
-				{
-					"verb": "GET",
-					"ordinal": 0,
-					"serviceMultiplicity": "many",
-					"projection":
+		"urls": [
+			{
+				"url": "/meta/class/{name}",
+				"ordinal": 0,
+				"parameters": [
 					{
-						"name": "KlassProjection"
-					},
-					"queryCriteria":
-					{
-						"__typename": "klass.model.meta.domain.AllCriteria"
-					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": [
+						"type": "path",
+						"ordinal": 0,
+						"parameter":
 						{
-							"orderByDirection": "ascending",
-							"thisMemberReferencePath":
+							"__typename": "klass.model.meta.domain.PrimitiveParameter",
+							"name": "name",
+							"multiplicity": "1..1",
+							"primitiveType": "String"
+						}
+					}
+				],
+				"services": [
+					{
+						"verb": "GET",
+						"ordinal": 0,
+						"serviceMultiplicity": "one",
+						"projection":
+						{
+							"name": "KlassProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
 							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
 								"klass":
 								{
 									"name": "Klass"
@@ -184,41 +57,177 @@
 									{
 										"name": "NamedElement"
 									},
-									"name": "ordinal"
+									"name": "name"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "name"
 								}
 							}
-						}
-					]
-				},
-				{
-					"verb": "PUT",
-					"ordinal": 1,
-					"serviceMultiplicity": "one",
-					"projection": null,
-					"queryCriteria":
-					{
-						"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
 					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": []
-				},
-				{
-					"verb": "DELETE",
-					"ordinal": 2,
-					"serviceMultiplicity": "one",
-					"projection": null,
-					"queryCriteria":
 					{
-						"__typename": "klass.model.meta.domain.AllCriteria"
+						"verb": "PUT",
+						"ordinal": 1,
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "Klass"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "NamedElement"
+									},
+									"name": "name"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "name"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
 					},
-					"authorizeCriteria": null,
-					"validateCriteria": null,
-					"conflictCriteria": null,
-					"orderBys": []
-				}
-			]
-		}
-	]
+					{
+						"verb": "DELETE",
+						"ordinal": 2,
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.OperatorCriteria",
+							"operator": "==",
+							"sourceExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+								"klass":
+								{
+									"name": "Klass"
+								},
+								"associationEnds": [],
+								"dataTypeProperty":
+								{
+									"owningClassifier":
+									{
+										"name": "NamedElement"
+									},
+									"name": "name"
+								}
+							},
+							"targetExpressionValue":
+							{
+								"__typename": "klass.model.meta.domain.ParameterReference",
+								"parameter":
+								{
+									"name": "name"
+								}
+							}
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			},
+			{
+				"url": "/meta/class",
+				"ordinal": 1,
+				"parameters": [],
+				"services": [
+					{
+						"verb": "GET",
+						"ordinal": 0,
+						"serviceMultiplicity": "many",
+						"projection":
+						{
+							"name": "KlassProjection"
+						},
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": [
+							{
+								"orderByDirection": "ascending",
+								"thisMemberReferencePath":
+								{
+									"klass":
+									{
+										"name": "Klass"
+									},
+									"associationEnds": [],
+									"dataTypeProperty":
+									{
+										"owningClassifier":
+										{
+											"name": "NamedElement"
+										},
+										"name": "ordinal"
+									}
+								}
+							}
+						]
+					},
+					{
+						"verb": "PUT",
+						"ordinal": 1,
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					},
+					{
+						"verb": "DELETE",
+						"ordinal": 2,
+						"serviceMultiplicity": "one",
+						"projection": null,
+						"queryCriteria":
+						{
+							"__typename": "klass.model.meta.domain.AllCriteria"
+						},
+						"authorizeCriteria": null,
+						"validateCriteria": null,
+						"conflictCriteria": null,
+						"orderBys": []
+					}
+				]
+			}
+		]
+	}
 }

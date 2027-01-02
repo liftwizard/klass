@@ -15,9 +15,7 @@ import javax.ws.rs.core.*;
 import javax.ws.rs.core.Response.Status;
 
 import com.stackoverflow.*;
-import com.stackoverflow.json.view.*;
 import com.codahale.metrics.annotation.*;
-import com.fasterxml.jackson.annotation.JsonView;
 import io.dropwizard.auth.Auth;
 import com.gs.fw.common.mithra.finder.*;
 import cool.klass.data.store.*;
@@ -72,8 +70,7 @@ public class AnswerResource
     @GET
     @Path("/answer/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    @JsonView(AnswerProjection_JsonView.class)
-    public Answer method0(
+    public Response method0(
             @PathParam("id") Long id)
     {
         // Answer
@@ -90,7 +87,16 @@ public class AnswerResource
         {
             throw new ClientErrorException("Url valid, data not found.", Status.GONE);
         }
-        return Iterate.getOnly(result);
+        Klass klass = this.domainModel.getClassByName("Answer");
+        Projection projection = this.domainModel.getProjectionByName("AnswerProjection");
+
+        var responseBuilder = new KlassResponseBuilder(
+                Iterate.getOnly(result),
+                klass,
+                projection,
+                Multiplicity.ONE_TO_ONE,
+                UtcInfinityTimestamp.getDefaultInfinityInstant());
+        return Response.ok(responseBuilder.build()).build();
     }
 
     @Timed

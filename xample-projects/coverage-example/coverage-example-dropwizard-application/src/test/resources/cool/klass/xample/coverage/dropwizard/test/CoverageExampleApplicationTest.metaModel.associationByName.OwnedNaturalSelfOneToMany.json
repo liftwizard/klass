@@ -1,72 +1,81 @@
 {
-	"name": "OwnedNaturalSelfOneToMany",
-	"packageName": "cool.klass.xample.coverage",
-	"associationEnds": [
-		{
-			"name": "source",
-			"direction": "source",
-			"multiplicity": "0..1",
-			"resultType":
-			{
-				"name": "OwnedNaturalSelfOneToManyNode"
-			},
-			"associationEndModifiers": [],
-			"orderBys": [],
-			"display": null
-		},
-		{
-			"name": "targets",
-			"direction": "target",
-			"multiplicity": "0..*",
-			"resultType":
-			{
-				"name": "OwnedNaturalSelfOneToManyNode"
-			},
-			"associationEndModifiers": [
-				{
-					"keyword": "owned"
-				}
-			],
-			"orderBys": [],
-			"display": null
-		}
-	],
-	"criteria":
+	"_metadata":
 	{
-		"__typename": "klass.model.meta.domain.OperatorCriteria",
-		"operator": "==",
-		"sourceExpressionValue":
-		{
-			"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
-			"klass":
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.AssociationProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"name": "OwnedNaturalSelfOneToMany",
+		"packageName": "cool.klass.xample.coverage",
+		"associationEnds": [
 			{
-				"name": "OwnedNaturalSelfOneToManyNode"
-			},
-			"associationEnds": [],
-			"dataTypeProperty":
-			{
-				"owningClassifier":
+				"name": "source",
+				"direction": "source",
+				"multiplicity": "0..1",
+				"resultType":
 				{
 					"name": "OwnedNaturalSelfOneToManyNode"
 				},
-				"name": "key"
+				"associationEndModifiers": [],
+				"orderBys": [],
+				"display": null
+			},
+			{
+				"name": "targets",
+				"direction": "target",
+				"multiplicity": "0..*",
+				"resultType":
+				{
+					"name": "OwnedNaturalSelfOneToManyNode"
+				},
+				"associationEndModifiers": [
+					{
+						"keyword": "owned"
+					}
+				],
+				"orderBys": [],
+				"display": null
 			}
-		},
-		"targetExpressionValue":
+		],
+		"criteria":
 		{
-			"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
-			"klass":
+			"__typename": "klass.model.meta.domain.OperatorCriteria",
+			"operator": "==",
+			"sourceExpressionValue":
 			{
-				"name": "OwnedNaturalSelfOneToManyNode"
-			},
-			"associationEnds": [],
-			"dataTypeProperty":
-			{
-				"owningClassifier":
+				"__typename": "klass.model.meta.domain.ThisMemberReferencePath",
+				"klass":
 				{
 					"name": "OwnedNaturalSelfOneToManyNode"
 				},
-				"name": "sourceKey"
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "OwnedNaturalSelfOneToManyNode"
+					},
+					"name": "key"
+				}
+			},
+			"targetExpressionValue":
+			{
+				"__typename": "klass.model.meta.domain.TypeMemberReferencePath",
+				"klass":
+				{
+					"name": "OwnedNaturalSelfOneToManyNode"
+				},
+				"associationEnds": [],
+				"dataTypeProperty":
+				{
+					"owningClassifier":
+					{
+						"name": "OwnedNaturalSelfOneToManyNode"
+					},
+					"name": "sourceKey"
+				}
 			}
 		}
 	}

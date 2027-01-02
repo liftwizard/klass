@@ -1,63 +1,72 @@
 {
-	"__typename": "klass.model.meta.domain.Klass",
-	"name": "EnumerationLiteral",
-	"packageName": "klass.model.meta.domain",
-	"superInterfaces": [
-		{
-			"ordinal": 0,
-			"superInterface":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.PackageableElementProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"__typename": "klass.model.meta.domain.Klass",
+		"name": "EnumerationLiteral",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [
 			{
-				"name": "NamedElement"
-			}
-		}
-	],
-	"classifierModifiers": [],
-	"dataTypeProperties": [
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "enumerationName",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation":
-			{
-				"number": 256
-			},
-			"propertyModifiers": [
+				"ordinal": 0,
+				"superInterface":
 				{
-					"keyword": "key"
-				},
-				{
-					"keyword": "final"
+					"name": "NamedElement"
 				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "prettyName",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation":
+			}
+		],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
 			{
-				"number": 256
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "enumerationName",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation":
+				{
+					"number": 256
+				},
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "final"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
 			},
-			"propertyModifiers": [],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		}
-	],
-	"abstractClass": false,
-	"superClass": null,
-	"associationEnds": [
-		{
-			"name": "enumeration"
-		},
-		{
-			"name": "enumerationLiteralValues"
-		}
-	],
-	"parameterizedProperties": []
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "prettyName",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation":
+				{
+					"number": 256
+				},
+				"propertyModifiers": [],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"abstractClass": false,
+		"superClass": null,
+		"associationEnds": [
+			{
+				"name": "enumeration"
+			},
+			{
+				"name": "enumerationLiteralValues"
+			}
+		],
+		"parameterizedProperties": []
+	}
 }

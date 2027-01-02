@@ -1,104 +1,113 @@
 {
-	"name": "UserProjection",
-	"packageName": "cool.klass.xample.coverage",
-	"rootProjection":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.NamedProjectionProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
 	{
 		"name": "UserProjection",
-		"children": [
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "userId",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "User userId",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "User"
-					},
-					"name": "userId"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "systemFrom",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "User systemFrom",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "User"
-					},
-					"name": "systemFrom"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "systemTo",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "User systemTo",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "User"
-					},
-					"name": "systemTo"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "firstName",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "User firstName",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "User"
-					},
-					"name": "firstName"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "lastName",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "User lastName",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "User"
-					},
-					"name": "lastName"
-				}
-			},
-			{
-				"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-				"name": "email",
-				"children": [],
-				"qualifyingClassifier": null,
-				"headerText": "User email",
-				"dataTypeProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "User"
-					},
-					"name": "email"
-				}
-			}
-		],
-		"classifier":
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
 		{
-			"name": "User"
+			"name": "UserProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "userId",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "User userId",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "User"
+						},
+						"name": "userId"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "systemFrom",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "User systemFrom",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "User"
+						},
+						"name": "systemFrom"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "systemTo",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "User systemTo",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "User"
+						},
+						"name": "systemTo"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "firstName",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "User firstName",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "User"
+						},
+						"name": "firstName"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "lastName",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "User lastName",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "User"
+						},
+						"name": "lastName"
+					}
+				},
+				{
+					"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+					"name": "email",
+					"children": [],
+					"qualifyingClassifier": null,
+					"headerText": "User email",
+					"dataTypeProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "User"
+						},
+						"name": "email"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "User"
+			}
 		}
 	}
 }

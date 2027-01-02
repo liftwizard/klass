@@ -1,289 +1,298 @@
 {
-	"name": "ClassWithDerivedProperty",
-	"packageName": "cool.klass.xample.coverage",
-	"superInterfaces": [],
-	"classifierModifiers": [],
-	"dataTypeProperties": [
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "key",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "key"
-				},
-				{
-					"keyword": "final"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "classOwningClassWithDerivedPropertyKey",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "private"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredString",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredInteger",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Integer",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredLong",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Long",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredDouble",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Double",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredFloat",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Float",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredBoolean",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Boolean",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredInstant",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Instant",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedRequiredLocalDate",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "LocalDate",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalString",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalInteger",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Integer",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalLong",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Long",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalDouble",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Double",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalFloat",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Float",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalBoolean",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Boolean",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalInstant",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "Instant",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "derivedOptionalLocalDate",
-			"optional": true,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [
-				{
-					"keyword": "derived"
-				}
-			],
-			"primitiveType": "LocalDate",
-			"minValidation": null,
-			"maxValidation": null
-		}
-	],
-	"abstractClass": false,
-	"superClass": null,
-	"associationEnds": [
-		{
-			"name": "classOwningClassWithDerivedProperty"
-		}
-	],
-	"parameterizedProperties": []
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.KlassProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"name": "ClassWithDerivedProperty",
+		"packageName": "cool.klass.xample.coverage",
+		"abstractClass": false,
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "key",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "final"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "classOwningClassWithDerivedPropertyKey",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "private"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredString",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredInteger",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Integer",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredLong",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredDouble",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Double",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredFloat",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Float",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredBoolean",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Boolean",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredInstant",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Instant",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedRequiredLocalDate",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "LocalDate",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalString",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalInteger",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Integer",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalLong",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Long",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalDouble",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Double",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalFloat",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Float",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalBoolean",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Boolean",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalInstant",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "Instant",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "derivedOptionalLocalDate",
+				"optional": true,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [
+					{
+						"keyword": "derived"
+					}
+				],
+				"primitiveType": "LocalDate",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		],
+		"superClass": null,
+		"associationEnds": [
+			{
+				"name": "classOwningClassWithDerivedProperty"
+			}
+		],
+		"parameterizedProperties": []
+	}
 }

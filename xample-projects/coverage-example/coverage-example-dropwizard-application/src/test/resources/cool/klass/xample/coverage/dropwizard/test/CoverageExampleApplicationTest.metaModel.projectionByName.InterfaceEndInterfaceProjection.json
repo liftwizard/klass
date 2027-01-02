@@ -1,59 +1,68 @@
 {
-	"name": "InterfaceEndInterfaceProjection",
-	"packageName": "cool.klass.xample.coverage",
-	"rootProjection":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.NamedProjectionProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
 	{
 		"name": "InterfaceEndInterfaceProjection",
-		"children": [
-			{
-				"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
-				"name": "target",
-				"children": [
-					{
-						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-						"name": "key",
-						"children": [],
-						"qualifyingClassifier": null,
-						"headerText": "InterfaceEndTarget key",
-						"dataTypeProperty":
-						{
-							"owningClassifier":
-							{
-								"name": "InterfaceEndTarget"
-							},
-							"name": "key"
-						}
-					},
-					{
-						"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
-						"name": "value",
-						"children": [],
-						"qualifyingClassifier": null,
-						"headerText": "InterfaceEndTarget value",
-						"dataTypeProperty":
-						{
-							"owningClassifier":
-							{
-								"name": "InterfaceEndTarget"
-							},
-							"name": "value"
-						}
-					}
-				],
-				"qualifyingClassifier": null,
-				"referenceProperty":
-				{
-					"owningClassifier":
-					{
-						"name": "InterfaceEndInterface"
-					},
-					"name": "target"
-				}
-			}
-		],
-		"classifier":
+		"packageName": "cool.klass.xample.coverage",
+		"rootProjection":
 		{
-			"name": "InterfaceEndInterface"
+			"name": "InterfaceEndInterfaceProjection",
+			"children": [
+				{
+					"__typename": "klass.model.meta.domain.ProjectionReferenceProperty",
+					"name": "target",
+					"children": [
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "key",
+							"children": [],
+							"qualifyingClassifier": null,
+							"headerText": "InterfaceEndTarget key",
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "InterfaceEndTarget"
+								},
+								"name": "key"
+							}
+						},
+						{
+							"__typename": "klass.model.meta.domain.ProjectionDataTypeProperty",
+							"name": "value",
+							"children": [],
+							"qualifyingClassifier": null,
+							"headerText": "InterfaceEndTarget value",
+							"dataTypeProperty":
+							{
+								"owningClassifier":
+								{
+									"name": "InterfaceEndTarget"
+								},
+								"name": "value"
+							}
+						}
+					],
+					"qualifyingClassifier": null,
+					"referenceProperty":
+					{
+						"owningClassifier":
+						{
+							"name": "InterfaceEndInterface"
+						},
+						"name": "target"
+					}
+				}
+			],
+			"classifier":
+			{
+				"name": "InterfaceEndInterface"
+			}
 		}
 	}
 }

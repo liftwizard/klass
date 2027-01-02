@@ -1,18 +1,27 @@
 {
-	"name": "InterfaceEndInterface",
-	"packageName": "cool.klass.xample.coverage",
-	"superInterfaces": [],
-	"classifierModifiers": [],
-	"dataTypeProperties": [],
-	"referenceProperties": [
-		{
-			"__typename": "klass.model.meta.domain.AssociationEndSignature",
-			"name": "target",
-			"multiplicity": "0..1",
-			"resultType":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.InterfaceProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"name": "InterfaceEndInterface",
+		"packageName": "cool.klass.xample.coverage",
+		"superInterfaces": [],
+		"classifierModifiers": [],
+		"dataTypeProperties": [],
+		"referenceProperties": [
 			{
-				"name": "InterfaceEndTarget"
+				"__typename": "klass.model.meta.domain.AssociationEndSignature",
+				"name": "target",
+				"multiplicity": "0..1",
+				"resultType":
+				{
+					"name": "InterfaceEndTarget"
+				}
 			}
-		}
-	]
+		]
+	}
 }

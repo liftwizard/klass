@@ -1,70 +1,79 @@
 {
-	"__typename": "klass.model.meta.domain.Interface",
-	"name": "NumericPropertyValidation",
-	"packageName": "klass.model.meta.domain",
-	"superInterfaces": [
-		{
-			"ordinal": 0,
-			"superInterface":
+	"_metadata":
+	{
+		"multiplicity": "1..1",
+		"projection": "klass.model.meta.domain.PackageableElementProjection",
+		"transactionTimestamp": "9999-12-01T23:59:00Z"
+	},
+	"_data":
+	{
+		"__typename": "klass.model.meta.domain.Interface",
+		"name": "NumericPropertyValidation",
+		"packageName": "klass.model.meta.domain",
+		"superInterfaces": [
 			{
-				"name": "Element"
+				"ordinal": 0,
+				"superInterface":
+				{
+					"name": "Element"
+				}
 			}
-		}
-	],
-	"classifierModifiers": [],
-	"dataTypeProperties": [
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "classifierName",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation":
+		],
+		"classifierModifiers": [],
+		"dataTypeProperties": [
 			{
-				"number": 256
-			},
-			"propertyModifiers": [
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "classifierName",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation":
 				{
-					"keyword": "key"
+					"number": 256
 				},
-				{
-					"keyword": "final"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "propertyName",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation":
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "final"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
 			{
-				"number": 256
-			},
-			"propertyModifiers": [
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "propertyName",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation":
 				{
-					"keyword": "key"
+					"number": 256
 				},
-				{
-					"keyword": "final"
-				}
-			],
-			"primitiveType": "String",
-			"minValidation": null,
-			"maxValidation": null
-		},
-		{
-			"__typename": "klass.model.meta.domain.PrimitiveProperty",
-			"name": "number",
-			"optional": false,
-			"minLengthValidation": null,
-			"maxLengthValidation": null,
-			"propertyModifiers": [],
-			"primitiveType": "Integer",
-			"minValidation": null,
-			"maxValidation": null
-		}
-	]
+				"propertyModifiers": [
+					{
+						"keyword": "key"
+					},
+					{
+						"keyword": "final"
+					}
+				],
+				"primitiveType": "String",
+				"minValidation": null,
+				"maxValidation": null
+			},
+			{
+				"__typename": "klass.model.meta.domain.PrimitiveProperty",
+				"name": "number",
+				"optional": false,
+				"minLengthValidation": null,
+				"maxLengthValidation": null,
+				"propertyModifiers": [],
+				"primitiveType": "Integer",
+				"minValidation": null,
+				"maxValidation": null
+			}
+		]
+	}
 }
