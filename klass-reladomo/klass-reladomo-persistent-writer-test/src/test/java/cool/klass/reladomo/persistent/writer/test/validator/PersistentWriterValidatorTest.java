@@ -1325,7 +1325,7 @@ class PersistentWriterValidatorTest
 			Multiplicity.ONE_TO_ONE,
 			klass,
 			projection,
-			Instant.parse("1999-12-31T23:59:59.999Z"),
+			Optional.empty(),
 			Optional.empty(),
 			Optional.empty()
 		);

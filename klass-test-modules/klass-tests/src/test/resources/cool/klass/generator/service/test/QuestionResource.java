@@ -31,7 +31,6 @@ import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
-import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import cool.klass.model.meta.domain.api.order.OrderByDirection;
 import cool.klass.serialization.jackson.response.KlassResponseOrderBy;
 
@@ -100,8 +99,7 @@ public class QuestionResource
                 Iterate.getOnly(result),
                 klass,
                 projection,
-                Multiplicity.ONE_TO_ONE,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ONE_TO_ONE);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -268,8 +266,7 @@ public class QuestionResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -368,8 +365,7 @@ public class QuestionResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         responseBuilder.setOrderBy(List.of(
                 new KlassResponseOrderBy("this.createdOn", OrderByDirection.ASCENDING)));
         return Response.ok(responseBuilder.build()).build();

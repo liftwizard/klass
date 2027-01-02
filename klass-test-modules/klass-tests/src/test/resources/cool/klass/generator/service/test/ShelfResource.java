@@ -25,7 +25,6 @@ import cool.klass.model.meta.domain.api.property.DataTypeProperty;
 import io.dropwizard.jersey.jsr310.*;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
-import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import cool.klass.model.meta.domain.api.order.OrderByDirection;
 import cool.klass.serialization.jackson.response.KlassResponseOrderBy;
 
@@ -84,8 +83,7 @@ public class ShelfResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         responseBuilder.setOrderBy(List.of(
                 new KlassResponseOrderBy("this.numberOfBooks", OrderByDirection.DESCENDING),
                 new KlassResponseOrderBy("this.numberOfBooksInteger", OrderByDirection.DESCENDING),
@@ -144,8 +142,7 @@ public class ShelfResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         responseBuilder.setOrderBy(List.of(
                 new KlassResponseOrderBy("this.id", OrderByDirection.ASCENDING)));
         return Response.ok(responseBuilder.build()).build();

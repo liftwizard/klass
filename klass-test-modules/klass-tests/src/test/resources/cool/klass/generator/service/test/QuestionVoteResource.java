@@ -31,7 +31,6 @@ import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
-import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -308,8 +307,7 @@ public class QuestionVoteResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -338,8 +336,7 @@ public class QuestionVoteResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -368,8 +365,7 @@ public class QuestionVoteResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 }

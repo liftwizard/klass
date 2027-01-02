@@ -31,7 +31,6 @@ import cool.klass.reladomo.persistent.writer.*;
 import cool.klass.reladomo.tree.deep.fetcher.ReladomoTreeNodeDeepFetcherListener;
 import cool.klass.model.meta.domain.api.projection.Projection;
 import cool.klass.serialization.jackson.response.KlassResponseBuilder;
-import cool.klass.reladomo.utc.infinity.timestamp.UtcInfinityTimestamp;
 
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;
@@ -94,8 +93,7 @@ public class AnswerResource
                 Iterate.getOnly(result),
                 klass,
                 projection,
-                Multiplicity.ONE_TO_ONE,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ONE_TO_ONE);
         return Response.ok(responseBuilder.build()).build();
     }
 
@@ -264,8 +262,7 @@ public class AnswerResource
                 result,
                 klass,
                 projection,
-                Multiplicity.ZERO_TO_MANY,
-                UtcInfinityTimestamp.getDefaultInfinityInstant());
+                Multiplicity.ZERO_TO_MANY);
         return Response.ok(responseBuilder.build()).build();
     }
 
