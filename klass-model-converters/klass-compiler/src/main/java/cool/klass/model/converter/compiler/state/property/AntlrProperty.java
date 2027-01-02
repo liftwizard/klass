@@ -267,16 +267,12 @@ public abstract class AntlrProperty
 		ImmutableList<AntlrModifier> redundantModifiers = writtenModifiers.select((modifier) ->
 			impliedKeywords.contains(modifier.getKeyword())
 		);
-		ImmutableList<String> redundantKeywords = redundantModifiers.collect(AntlrModifier::getKeyword).distinct();
-		boolean singular = redundantKeywords.size() == 1;
 		String message = String.format(
-			"%s %s on %s %s '%s' %s inferred and can be removed.",
-			singular ? "Modifier" : "Modifiers",
-			joinWithAnd(redundantKeywords.collect("'%s'"::formatted)),
-			joinWithAnd(impliedBy.collect(AntlrModifier::getKeyword).distinct()),
+			"Modifiers %s on %s %s '%s' are inferred and can be removed.",
+			redundantModifiers.collect(AntlrModifier::getKeyword).distinct(),
+			impliedBy.collect(AntlrModifier::getKeyword).distinct(),
 			propertyKind,
-			this,
-			singular ? "is" : "are"
+			this
 		);
 		compilerAnnotationHolder.add(
 			"ERR_MOD_INF",
@@ -285,13 +281,6 @@ public abstract class AntlrProperty
 			Lists.immutable.<IAntlrElement>withAll(impliedBy).newWithAll(this.getOwnerReferences()),
 			AnnotationSeverity.WARNING
 		);
-	}
-
-	private static String joinWithAnd(@Nonnull ImmutableList<String> words)
-	{
-		return words.size() <= 2 ?
-			words.makeString(" and ") :
-			words.take(words.size() - 1).makeString(", ") + ", and " + words.getLast();
 	}
 
 	public static String getPropertyKind(@Nonnull AntlrProperty property)

@@ -478,11 +478,9 @@ public class AntlrAssociationEnd
 			this.reportForeignKeyMismatch(
 				compilerAnnotationHolder,
 				"ERR_FOR_MUL",
-				AntlrAssociationEnd.getMismatch(
-					"is required, with multiplicity [" + multiplicity + "],",
-					"optional",
-					optionalForeignKeys
-				),
+				"is required, with multiplicity [" +
+					multiplicity +
+					"], but foreign keys %s are optional. The properties must match.",
 				optionalForeignKeys,
 				Lists.immutable
 					.<IAntlrElement>with(this.getMultiplicity())
@@ -499,7 +497,7 @@ public class AntlrAssociationEnd
 			this.reportForeignKeyMismatch(
 				compilerAnnotationHolder,
 				"ERR_FOR_MUL",
-				"is optional, with multiplicity [" + multiplicity + "], so %s ought to be optional.",
+				"is optional, with multiplicity [" + multiplicity + "], so foreign keys %s ought to be optional.",
 				requiredForeignKeys,
 				Lists.immutable
 					.<IAntlrElement>with(this.getMultiplicity())
@@ -517,11 +515,9 @@ public class AntlrAssociationEnd
 			allForeignKeys.allSatisfy(AntlrProperty::isFinal) ?
 				nonAuditForeignKeys :
 				Lists.immutable.empty();
-		String mismatch = AntlrAssociationEnd.getMismatch(
-			endIsFinal ? "is final" : "is not final",
-			endIsFinal ? "not final" : "final",
-			mismatchedForeignKeys
-		);
+		String mismatch = endIsFinal ?
+			"is final but foreign keys %s are not final. The properties must match." :
+			"is not final but foreign keys %s are final. The properties must match.";
 		ImmutableList<IAntlrElement> offendingElements = endIsFinal ?
 			Lists.immutable.<IAntlrElement>withAll(this.getModifiersByName("final")).newWithAll(mismatchedForeignKeys) :
 			Lists.immutable
@@ -534,24 +530,6 @@ public class AntlrAssociationEnd
 			mismatchedForeignKeys,
 			offendingElements,
 			AnnotationSeverity.ERROR
-		);
-	}
-
-	private static String getMismatch(
-		@Nonnull String endState,
-		@Nonnull String foreignKeyState,
-		@Nonnull ImmutableList<AntlrDataTypeProperty<?>> mismatchedForeignKeys
-	)
-	{
-		boolean onlyOne = mismatchedForeignKeys.size() == 1;
-		return (
-			endState +
-			" but %s " +
-			(onlyOne ? "is " : "are ") +
-			foreignKeyState +
-			". The " +
-			(onlyOne ? "two " : "") +
-			"properties must match."
 		);
 	}
 
@@ -569,14 +547,7 @@ public class AntlrAssociationEnd
 			return;
 		}
 
-		ImmutableList<String> names = mismatchedForeignKeys.collect((foreignKey) ->
-			"%s.%s".formatted(foreignKey.getOwningClassifier(), foreignKey.getName())
-		);
-		String message = String.format(
-			"Association end '%s' " + mismatch,
-			this,
-			names.size() == 1 ? "foreign key '%s'".formatted(names.getOnly()) : "foreign keys %s".formatted(names)
-		);
+		String message = String.format("Association end '%s' " + mismatch, this, mismatchedForeignKeys);
 
 		ImmutableList<AntlrDataTypePropertyReference> references = mismatchedForeignKeys.flatCollect(
 			this::getForeignKeyReferences

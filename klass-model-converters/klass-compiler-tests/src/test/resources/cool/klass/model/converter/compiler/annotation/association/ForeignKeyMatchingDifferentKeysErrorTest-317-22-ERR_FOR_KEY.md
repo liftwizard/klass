@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_KEY[m ════════════════════════════════════════
-[31mError: Foreign key 'VersionedSourceVersion.versionedSourceId' matches different keys: 'User.userId' and 'VersionedSource.versionedSourceId'. Give each key its own foreign key property, or declare a class with the shared value as its key and relate 'VersionedSourceVersion', 'User' and 'VersionedSource' to it.[m
+[31mError: Foreign key 'VersionedSourceVersion.versionedSourceId' matches different keys: [User.userId, VersionedSource.versionedSourceId]. Give each key its own foreign key property, or declare a class with the shared value as its key and relate [VersionedSourceVersion, User, VersionedSource] to it.[m
 
 At (ForeignKeyMatchingDifferentKeysErrorTest.klass:317:23)
 

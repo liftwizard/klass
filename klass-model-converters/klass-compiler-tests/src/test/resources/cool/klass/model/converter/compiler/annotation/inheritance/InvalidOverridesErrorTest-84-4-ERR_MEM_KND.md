@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithParameterizedProperties' has members named 'inheritedAssociationEnd' of different kinds: parameterized property 'SubClassWithParameterizedProperties.inheritedAssociationEnd' and inherited association end 'SuperClassWithMembers.inheritedAssociationEnd'.[m
+[31mError: Class 'SubClassWithParameterizedProperties' has members named 'inheritedAssociationEnd' of different kinds: [parameterized property 'SubClassWithParameterizedProperties.inheritedAssociationEnd', inherited association end 'SuperClassWithMembers.inheritedAssociationEnd'].[m
 
 At (InvalidOverridesErrorTest.klass:84:5)
 

@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_KEY[m ════════════════════════════════════════
-[31mError: Foreign key 'AuditedSource.createdById' matches different keys: 'AuditTarget.auditTargetId' and 'User.userId'. Give each key its own foreign key property, or declare a class with the shared value as its key and relate 'AuditedSource', 'AuditTarget' and 'User' to it.[m
+[31mError: Foreign key 'AuditedSource.createdById' matches different keys: [AuditTarget.auditTargetId, User.userId]. Give each key its own foreign key property, or declare a class with the shared value as its key and relate [AuditedSource, AuditTarget, User] to it.[m
 
 At (ForeignKeyMatchingDifferentKeysErrorTest.klass:286:23)
 

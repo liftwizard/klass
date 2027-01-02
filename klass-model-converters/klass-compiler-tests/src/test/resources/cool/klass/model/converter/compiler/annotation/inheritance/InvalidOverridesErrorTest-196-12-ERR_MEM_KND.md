@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassInheritingUnrelatedNameThreeTimes' has members named 'unrelatedName' of different kinds: inherited association end 'SuperClassWithUnrelatedName.unrelatedName', inherited data type property 'InterfaceWithUnrelatedName.unrelatedName' and inherited data type property 'OtherInterfaceWithUnrelatedName.unrelatedName'.[m
+[31mError: Class 'SubClassInheritingUnrelatedNameThreeTimes' has members named 'unrelatedName' of different kinds: [inherited association end 'SuperClassWithUnrelatedName.unrelatedName', inherited data type property 'InterfaceWithUnrelatedName.unrelatedName', inherited data type property 'OtherInterfaceWithUnrelatedName.unrelatedName'].[m
 
 At (InvalidOverridesErrorTest.klass:196:13)
 

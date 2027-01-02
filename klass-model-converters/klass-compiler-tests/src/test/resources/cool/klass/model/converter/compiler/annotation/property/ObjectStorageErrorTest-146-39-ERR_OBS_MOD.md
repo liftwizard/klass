@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_OBS_MOD[m ════════════════════════════════════════
-[31mError: Expected digest 'DerivedDigest.digest' of 'DerivedDigest.content' to be computed from the content, but it is computed as 'derived'.[m
+[31mError: Expected digest 'DerivedDigest.digest' of 'DerivedDigest.content' to be computed from the content, but it is computed as [derived].[m
 
 At (ObjectStorageErrorTest.klass:146:40)
 

@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_REQ[m ════════════════════════════════════════
-[31mError: Foreign key 'ThreeRequiredSiblingsSource.targetId' cannot be shared by required association ends 'ThreeRequiredSiblingsSource.firstSubTarget', 'ThreeRequiredSiblingsSource.secondSubTarget' and 'ThreeRequiredSiblingsSource.thirdSubTarget'. Each value matches the inherited key 'SuperTarget.id' of a single object, which cannot belong to classes 'FirstSubTarget', 'SecondSubTarget' and 'ThirdSubTarget' at the same time.[m
+[31mError: Foreign key 'ThreeRequiredSiblingsSource.targetId' cannot be shared by required association ends [ThreeRequiredSiblingsSource.firstSubTarget, ThreeRequiredSiblingsSource.secondSubTarget, ThreeRequiredSiblingsSource.thirdSubTarget]. Each value matches the inherited key 'SuperTarget.id' of a single object, which cannot belong to classes [FirstSubTarget, SecondSubTarget, ThirdSubTarget] at the same time.[m
 
 At (ForeignKeyMatchingDifferentKeysErrorTest.klass:361:50)
 

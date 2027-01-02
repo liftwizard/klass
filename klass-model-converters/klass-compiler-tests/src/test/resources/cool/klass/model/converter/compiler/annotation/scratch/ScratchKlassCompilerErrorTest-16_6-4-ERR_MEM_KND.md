@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithSameMacro' has multiple association ends named 'version': association end 'SubClassWithSameMacro.version' and inherited association end 'SuperClassWithSameMacro.version'.[m
+[31mError: Class 'SubClassWithSameMacro' has multiple association ends named 'version': [association end 'SubClassWithSameMacro.version', inherited association end 'SuperClassWithSameMacro.version'].[m
 
 At (Version association macro)
 

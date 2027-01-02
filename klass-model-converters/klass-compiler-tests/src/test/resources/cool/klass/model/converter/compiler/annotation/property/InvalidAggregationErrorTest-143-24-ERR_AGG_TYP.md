@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_AGG_TYP[m ════════════════════════════════════════
-[31mError: Aggregation 'count' produces a number, so property 'Scoreboard.countAsEnumeration' must have type Integer or Long, but its type is Grade.[m
+[31mError: Aggregation 'count' produces one of the types [Integer, Long], but property 'Scoreboard.countAsEnumeration' has type Grade.[m
 
 At (InvalidAggregationErrorTest.klass:143:25)
 

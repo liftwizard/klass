@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_PRJ_PPR[m ════════════════════════════════════════
-[31mError: Projection 'ProjectionWithGoodClass' includes parameterized property 'GoodClass.goodParameterizedProperty2'. Projections with parameterized properties are not supported yet.[m
+[31mError: Projection 'ProjectionWithGoodClass' includes parameterized properties [GoodClass.goodParameterizedProperty2]. Projections with parameterized properties are not supported yet.[m
 
 At (AmbiguousTypesErrorTest.klass:145:5)
 

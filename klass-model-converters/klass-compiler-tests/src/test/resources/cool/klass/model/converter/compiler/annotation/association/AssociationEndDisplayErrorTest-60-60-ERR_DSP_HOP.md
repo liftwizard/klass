@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_DSP_HOP[m ════════════════════════════════════════
-[31mError: Association end 'Child.distantDisplayParent' may not display a property reached through association end 'Parent.category'.[m
+[31mError: Association end 'Child.distantDisplayParent' may not display a property reached through association ends [Parent.category].[m
 
 At (AssociationEndDisplayErrorTest.klass:60:61)
 

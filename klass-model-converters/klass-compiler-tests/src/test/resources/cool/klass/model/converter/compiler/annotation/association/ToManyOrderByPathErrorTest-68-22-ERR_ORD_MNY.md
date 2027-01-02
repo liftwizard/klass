@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ORD_MNY[m ════════════════════════════════════════
-[31mError: Association end 'ToManyPathTarget.tags' is to-many, but an order-by path may only go through to-one association ends.[m
+[31mError: Association ends [ToManyPathTarget.tags] are to-many, but an order-by path may only go through to-one association ends.[m
 
 At (ToManyOrderByPathErrorTest.klass:68:23)
 

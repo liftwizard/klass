@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_FIN[m ════════════════════════════════════════
-[31mError: Association end 'SomeForeignKeyNotFinalSource.someNotFinalTarget' is final but foreign key 'SomeForeignKeyNotFinalSource.compoundTargetSecondId' is not final. The two properties must match.[m
+[31mError: Association end 'SomeForeignKeyNotFinalSource.someNotFinalTarget' is final but foreign keys [SomeForeignKeyNotFinalSource.compoundTargetSecondId] are not final. The properties must match.[m
 
 At (InvalidModifierErrorTest.klass:189:49)
 

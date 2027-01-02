@@ -340,11 +340,9 @@ public class AntlrAssociation
 			sourceType == targetType ?
 				"'%s' to itself".formatted(sourceType) :
 				"'%s' and '%s'".formatted(sourceType, targetType);
-		var associationNames = duplicateAssociations.collect((association) -> "'%s'".formatted(association));
 		String message = String.format(
-			"Associations %s and %s join %s with the same relationship.",
-			associationNames.take(associationNames.size() - 1).makeString(),
-			associationNames.getLast(),
+			"Associations %s join %s with the same relationship.",
+			duplicateAssociations,
 			joinedClasses
 		);
 		compilerAnnotationHolder.add(

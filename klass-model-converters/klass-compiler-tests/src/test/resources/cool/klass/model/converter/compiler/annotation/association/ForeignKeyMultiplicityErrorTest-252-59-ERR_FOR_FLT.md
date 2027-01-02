@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_FOR_FLT[m ════════════════════════════════════════
-[31mError: Foreign key 'DummyFilteredChild.parentId' is only matched in relationships that have criteria beyond matching keys, so no association end can set it. Add an association from 'DummyFilteredChild' to 'DummyFilteredParent' with the relationship 'this.parentId == DummyFilteredParent.id'.[m
+[31mError: Foreign keys [DummyFilteredChild.parentId] are only matched in relationships that have criteria beyond matching keys, so no association end can set them. Add an association from 'DummyFilteredChild' to 'DummyFilteredParent' with the relationship 'this.parentId == DummyFilteredParent.id'.[m
 
 At (ForeignKeyMultiplicityErrorTest.klass:252:60)
 

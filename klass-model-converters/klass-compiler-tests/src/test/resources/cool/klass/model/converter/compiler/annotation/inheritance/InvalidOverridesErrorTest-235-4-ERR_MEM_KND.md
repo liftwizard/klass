@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithAssociationEndNamedInBothParents' has members named 'sharedDataTypeProperty' of different kinds: association end 'SubClassWithAssociationEndNamedInBothParents.sharedDataTypeProperty', inherited data type property 'SuperClassWithSharedDataTypeProperty.sharedDataTypeProperty' and inherited data type property 'InterfaceWithSharedDataTypeProperty.sharedDataTypeProperty'.[m
+[31mError: Class 'SubClassWithAssociationEndNamedInBothParents' has members named 'sharedDataTypeProperty' of different kinds: [association end 'SubClassWithAssociationEndNamedInBothParents.sharedDataTypeProperty', inherited data type property 'SuperClassWithSharedDataTypeProperty.sharedDataTypeProperty', inherited data type property 'InterfaceWithSharedDataTypeProperty.sharedDataTypeProperty'].[m
 
 At (InvalidOverridesErrorTest.klass:235:5)
 

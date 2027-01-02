@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
-[33mWarning: Modifiers 'owned' and 'final' on version and createdBy association end 'ExampleUserVersionedClass.exampleUserVersion' are inferred and can be removed.[m
+[33mWarning: Modifiers [owned, final] on [version, createdBy] association end 'ExampleUserVersionedClass.exampleUserVersion' are inferred and can be removed.[m
 
 At (RedundantVersionModifiersWarningTest.klass:36:50)
 

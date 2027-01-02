@@ -854,21 +854,12 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 			return;
 		}
 
-		MutableList<String> keyNames = keys.collect((key) ->
-			"'%s.%s'".formatted(key.getOwningClassifier(), key.getName())
-		);
-		MutableList<String> keyClassNames = keys.collect((key) -> key.getOwningClassifier().getName()).distinct();
-		MutableList<String> classNames = Lists.mutable
-			.with(this.owningClassifier.getName())
-			.withAll(keyClassNames)
-			.distinct()
-			.collect("'%s'"::formatted);
+		MutableList<AntlrClassifier> keyClasses = keys.collect(AntlrProperty::getOwningClassifier).distinct();
 		String sharedKeyClassFix =
-			keyClassNames.size() == 1 ?
+			keyClasses.size() == 1 ?
 				"" :
-				", or declare a class with the shared value as its key and relate %s and %s to it".formatted(
-					classNames.take(classNames.size() - 1).makeString(),
-					classNames.getLast()
+				", or declare a class with the shared value as its key and relate %s to it".formatted(
+					Lists.mutable.with(this.owningClassifier).withAll(keyClasses).distinct()
 				);
 		MutableList<IAntlrElement> offendingElements = Lists.mutable.empty();
 		this.keysMatchingThisForeignKey.forEachKey((associationEnd) ->
@@ -876,10 +867,9 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		);
 		keys.forEach((key) -> offendingElements.addAllIterable(key.getModifiersByName("key")));
 		String message = String.format(
-			"Foreign key '%s' matches different keys: %s and %s. Give each key its own foreign key property%s.",
+			"Foreign key '%s' matches different keys: %s. Give each key its own foreign key property%s.",
 			this,
-			keyNames.take(keyNames.size() - 1).makeString(),
-			keyNames.getLast(),
+			keys,
 			sharedKeyClassFix
 		);
 		compilerAnnotationHolder.add(
@@ -920,19 +910,13 @@ public abstract class AntlrDataTypeProperty<T extends DataType>
 		}
 
 		AntlrDataTypeProperty<?> key = keys.getOnly();
-		ImmutableList<String> endNames = exclusiveEnds.collect((end) ->
-			"'%s.%s'".formatted(end.getOwningClassifier(), end.getName())
-		);
 		ImmutableList<AntlrClass> types = exclusiveEnds.collect(AntlrAssociationEnd::getType).distinct();
-		ImmutableList<String> typeNames = types.collect((type) -> "'%s'".formatted(type));
 		String message = String.format(
-			"Foreign key '%s' cannot be shared by required association ends %s and %s. Each value matches the inherited key '%s' of a single object, which cannot belong to classes %s and %s at the same time.",
+			"Foreign key '%s' cannot be shared by required association ends %s. Each value matches the inherited key '%s' of a single object, which cannot belong to classes %s at the same time.",
 			this,
-			endNames.take(endNames.size() - 1).makeString(),
-			endNames.getLast(),
+			exclusiveEnds,
 			key,
-			typeNames.take(typeNames.size() - 1).makeString(),
-			typeNames.getLast()
+			types
 		);
 		compilerAnnotationHolder.add(
 			"ERR_FOR_REQ",

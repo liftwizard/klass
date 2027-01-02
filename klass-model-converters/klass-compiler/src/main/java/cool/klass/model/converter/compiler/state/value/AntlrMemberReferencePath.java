@@ -202,16 +202,7 @@ public abstract class AntlrMemberReferencePath
 		ImmutableList<AntlrAssociationEnd> toManyEnds = toManyReferences
 			.collect(AntlrAssociationEndReference::getReferencedDeclaration)
 			.distinct();
-		ImmutableList<String> names = toManyEnds.collect((each) -> String.format("'%s'", each));
-		String message =
-			names.size() == 1 ?
-				String.format("Association end %s is to-many, but %s.", names.getOnly(), expectation) :
-				String.format(
-					"Association ends %s and %s are to-many, but %s.",
-					names.take(names.size() - 1).makeString(),
-					names.getLast(),
-					expectation
-				);
+		String message = String.format("Association ends %s are to-many, but %s.", toManyEnds, expectation);
 		compilerAnnotationHolder.add(
 			annotationCode,
 			message,

@@ -102,9 +102,9 @@ public interface AntlrProjectionChild
 	{
 		ImmutableList<AntlrParameterizedProperty> parameterizedProperties = this.getParameterizedProperties();
 		String message = String.format(
-			"Projection '%s' includes parameterized property %s. Projections with parameterized properties are not supported yet.",
+			"Projection '%s' includes parameterized properties %s. Projections with parameterized properties are not supported yet.",
 			this.getEnclosingProjection(),
-			parameterizedProperties.collect((each) -> "'" + each + "'").makeString(" and ")
+			parameterizedProperties
 		);
 		compilerAnnotationHolder.add(
 			"ERR_PRJ_PPR",

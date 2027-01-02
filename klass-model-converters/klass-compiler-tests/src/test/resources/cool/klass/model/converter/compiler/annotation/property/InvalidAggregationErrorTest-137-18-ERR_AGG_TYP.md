@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_AGG_TYP[m ════════════════════════════════════════
-[31mError: Aggregation 'exists' produces a Boolean, so property 'Scoreboard.existsAsLong' must have type Boolean, but its type is Long.[m
+[31mError: Aggregation 'exists' produces one of the types [Boolean], but property 'Scoreboard.existsAsLong' has type Long.[m
 
 At (InvalidAggregationErrorTest.klass:137:19)
 

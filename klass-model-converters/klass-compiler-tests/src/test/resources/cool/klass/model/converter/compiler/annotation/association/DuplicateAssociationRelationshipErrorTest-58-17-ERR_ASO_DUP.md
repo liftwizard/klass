@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'NodeHasChildren' and 'NodeHasDuplicateChildren' join 'Node' to itself with the same relationship.[m
+[31mError: Associations [NodeHasChildren, NodeHasDuplicateChildren] join 'Node' to itself with the same relationship.[m
 
 At (DuplicateAssociationRelationshipErrorTest.klass:58:18)
 

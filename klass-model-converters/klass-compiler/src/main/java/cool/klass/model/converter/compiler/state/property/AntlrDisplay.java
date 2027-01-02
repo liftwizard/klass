@@ -107,9 +107,9 @@ public class AntlrDisplay
 	)
 	{
 		String message = String.format(
-			"Association end '%s' may not display a property reached through %s.",
+			"Association end '%s' may not display a property reached through association ends %s.",
 			this.associationEnd,
-			associationEnds.collect("association end '%s'"::formatted).makeString(" and ")
+			associationEnds
 		);
 		compilerAnnotationHolder.add(
 			"ERR_DSP_HOP",

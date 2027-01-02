@@ -251,9 +251,7 @@ public class AntlrObjectStorage
 			digest
 				.getAggregation()
 				.map((aggregation) -> "an aggregate")
-				.orElseGet(() ->
-					computedModifiers.collect((modifier) -> "'" + modifier.getKeyword() + "'").makeString()
-				)
+				.orElseGet(computedModifiers::toString)
 		);
 		compilerAnnotationHolder.add(
 			"ERR_OBS_MOD",

@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MOD_INF[m ════════════════════════════════════════
-[33mWarning: Modifier 'userId' on createdBy and lastUpdatedBy property 'DummyClass2.createdById' is inferred and can be removed.[m
+[33mWarning: Modifiers [userId] on [createdBy, lastUpdatedBy] property 'DummyClass2.createdById' are inferred and can be removed.[m
 
 At (DuplicateAuditModifierErrorTest.klass:24:53)
 

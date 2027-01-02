@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'CompoundSourceHasTarget' and 'CompoundSourceHasReorderedTarget' join 'CompoundSource' and 'CompoundTarget' with the same relationship.[m
+[31mError: Associations [CompoundSourceHasTarget, CompoundSourceHasReorderedTarget] join 'CompoundSource' and 'CompoundTarget' with the same relationship.[m
 
 At (DuplicateAssociationRelationshipErrorTest.klass:88:18)
 

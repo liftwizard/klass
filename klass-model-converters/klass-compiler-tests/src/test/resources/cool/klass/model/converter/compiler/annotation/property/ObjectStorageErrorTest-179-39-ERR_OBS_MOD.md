@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_OBS_MOD[m ════════════════════════════════════════
-[31mError: Expected digest 'AuditedDigest.createdById' of 'AuditedDigest.content' to be computed from the content, but it is computed as 'createdBy', 'userId'.[m
+[31mError: Expected digest 'AuditedDigest.createdById' of 'AuditedDigest.content' to be computed from the content, but it is computed as [createdBy, userId].[m
 
 At (ObjectStorageErrorTest.klass:179:40)
 

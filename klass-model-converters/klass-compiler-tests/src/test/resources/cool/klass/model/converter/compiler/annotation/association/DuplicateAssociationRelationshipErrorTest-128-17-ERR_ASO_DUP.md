@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'TripleSourceHasTarget', 'TripleSourceHasReorderedTarget' and 'TripleSourceHasRegroupedTarget' join 'TripleSource' and 'TripleTarget' with the same relationship.[m
+[31mError: Associations [TripleSourceHasTarget, TripleSourceHasReorderedTarget, TripleSourceHasRegroupedTarget] join 'TripleSource' and 'TripleTarget' with the same relationship.[m
 
 At (DuplicateAssociationRelationshipErrorTest.klass:128:18)
 

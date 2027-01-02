@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_ASO_DUP[m ════════════════════════════════════════
-[31mError: Associations 'SourceHasTarget', 'SourceHasDuplicateTarget' and 'SourceHasReversedDuplicateTarget' join 'Source' and 'Target' with the same relationship.[m
+[31mError: Associations [SourceHasTarget, SourceHasDuplicateTarget, SourceHasReversedDuplicateTarget] join 'Source' and 'Target' with the same relationship.[m
 
 At (DuplicateAssociationRelationshipErrorTest.klass:20:18)
 

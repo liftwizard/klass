@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_KEY_IDS[m ════════════════════════════════════════
-[31mError: Class 'ExampleClass' may have id properties or non-id key properties, but not both. Id properties: id. Non-id key properties: key.[m
+[31mError: Class 'ExampleClass' may have id properties or non-id key properties, but not both. Id properties: [ExampleClass.id]. Non-id key properties: [ExampleClass.key].[m
 
 At (IdAndKeyPropertiesErrorTest.klass:5:5)
 

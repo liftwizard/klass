@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_MEM_KND[m ════════════════════════════════════════
-[31mError: Class 'SubClassWithAssociationEnds' has members named 'inheritedDataTypeProperty' of different kinds: association end 'SubClassWithAssociationEnds.inheritedDataTypeProperty' and inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'.[m
+[31mError: Class 'SubClassWithAssociationEnds' has members named 'inheritedDataTypeProperty' of different kinds: [association end 'SubClassWithAssociationEnds.inheritedDataTypeProperty', inherited data type property 'SuperClassWithMembers.inheritedDataTypeProperty'].[m
 
 At (InvalidOverridesErrorTest.klass:53:5)
 

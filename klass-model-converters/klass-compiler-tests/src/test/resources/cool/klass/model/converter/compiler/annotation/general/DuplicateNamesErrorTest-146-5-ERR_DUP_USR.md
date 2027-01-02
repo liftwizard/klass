@@ -1,6 +1,6 @@
 ```ansi
 ════════════════════════════════════════ [35mERR_DUP_USR[m ════════════════════════════════════════
-[31mError: Only one 'user' class is allowed. Found 'User1', 'User2', 'User3'.[m
+[31mError: Only one 'user' class is allowed. Found [User1, User2, User3].[m
 
 At (DuplicateNamesErrorTest.klass:146:6)
 
