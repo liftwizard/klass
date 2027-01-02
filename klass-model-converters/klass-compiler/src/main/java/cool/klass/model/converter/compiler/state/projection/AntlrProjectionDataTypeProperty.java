@@ -17,6 +17,7 @@
 package cool.klass.model.converter.compiler.state.projection;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
@@ -25,6 +26,7 @@ import javax.annotation.Nullable;
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrIdentifierElement;
 import cool.klass.model.converter.compiler.state.AntlrPrimitiveType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
@@ -52,6 +54,9 @@ public class AntlrProjectionDataTypeProperty
 
 	@Nonnull
 	private final AntlrDataTypeProperty<?> dataTypeProperty;
+
+	@Nonnull
+	private Optional<AntlrClassifierReference> classifierQualifier = Optional.empty();
 
 	private AntlrProjectionHeader header;
 
@@ -143,6 +148,19 @@ public class AntlrProjectionDataTypeProperty
 	public ClassifierReferenceContext getClassifierReferenceContext()
 	{
 		return this.getElementContext().classifierReference();
+	}
+
+	@Override
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
+	{
+		this.classifierQualifier = Optional.of(classifierReference);
+	}
+
+	@Nonnull
+	@Override
+	public Optional<AntlrClassifierReference> getClassifierQualifier()
+	{
+		return this.classifierQualifier;
 	}
 
 	@Override

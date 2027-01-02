@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -53,6 +54,9 @@ public class AntlrProjectionReferenceProperty
 
 	@Nonnull
 	private final AntlrReferenceProperty<?> referenceProperty;
+
+	@Nonnull
+	private Optional<AntlrClassifierReference> classifierQualifier = Optional.empty();
 
 	private AntlrProjectionBlock block;
 
@@ -141,6 +145,19 @@ public class AntlrProjectionReferenceProperty
 	public ClassifierReferenceContext getClassifierReferenceContext()
 	{
 		return this.getElementContext().classifierReference();
+	}
+
+	@Override
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
+	{
+		this.classifierQualifier = Optional.of(classifierReference);
+	}
+
+	@Nonnull
+	@Override
+	public Optional<AntlrClassifierReference> getClassifierQualifier()
+	{
+		return this.classifierQualifier;
 	}
 
 	@Nonnull

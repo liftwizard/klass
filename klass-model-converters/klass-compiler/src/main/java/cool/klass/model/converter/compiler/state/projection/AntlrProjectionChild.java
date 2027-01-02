@@ -16,12 +16,16 @@
 
 package cool.klass.model.converter.compiler.state.projection;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReference;
+import cool.klass.model.converter.compiler.state.AntlrClassifierReferenceOwner;
 import cool.klass.model.converter.compiler.state.AntlrReference;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.property.AntlrParameterizedProperty;
@@ -32,7 +36,7 @@ import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public interface AntlrProjectionChild
-	extends AntlrProjectionElement, AntlrReference<AntlrProperty>
+	extends AntlrProjectionElement, AntlrClassifierReferenceOwner, AntlrReference<AntlrProperty>
 {
 	@Nonnull
 	@Override
@@ -43,6 +47,9 @@ public interface AntlrProjectionChild
 
 	@Nullable
 	ClassifierReferenceContext getClassifierReferenceContext();
+
+	@Nonnull
+	Optional<AntlrClassifierReference> getClassifierQualifier();
 
 	@Nonnull
 	default AntlrProjection getEnclosingProjection()
