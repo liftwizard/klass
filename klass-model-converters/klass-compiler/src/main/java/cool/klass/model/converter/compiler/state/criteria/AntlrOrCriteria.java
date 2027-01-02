@@ -82,7 +82,10 @@ public class AntlrOrCriteria
 	@Override
 	public ImmutableList<RelationshipProblem> getRelationshipProblems()
 	{
-		return super.getRelationshipProblems().newWithAll(this.getFiltersOnBothSides());
+		return super
+			.getRelationshipProblems()
+			.newWithAll(this.getFiltersOnBothSides())
+			.newWithAll(this.getJoinsInsideOr());
 	}
 
 	private ImmutableList<RelationshipProblem> getFiltersOnBothSides()
@@ -98,6 +101,19 @@ public class AntlrOrCriteria
 		var description =
 			"filters both classes inside one '||', and every filter inside one '||' has to be on the same class";
 		return Lists.immutable.with(new RelationshipProblem(filters, Lists.immutable.empty(), description));
+	}
+
+	private ImmutableList<RelationshipProblem> getJoinsInsideOr()
+	{
+		ImmutableList<OperatorAntlrCriteria> joins = this.getJoins();
+		if (joins.isEmpty() || this.isInsideOr())
+		{
+			return Lists.immutable.empty();
+		}
+
+		var description =
+			"joins inside '||', which can only combine filters that compare a property with a literal or null";
+		return Lists.immutable.with(new RelationshipProblem(joins, Lists.immutable.empty(), description));
 	}
 
 	@Override

@@ -177,9 +177,7 @@ public class OperatorAntlrCriteria
 
 		if (this.isJoin() && this.isInsideOr())
 		{
-			return this.getRelationshipProblem(
-				"has a join inside '||', which can only combine filters that compare a property with a literal or null"
-			);
+			return Lists.immutable.empty();
 		}
 
 		ImmutableList<RelationshipProblem> sourceProblems = this.sourceValue.getRelationshipProblems(this);
@@ -199,6 +197,15 @@ public class OperatorAntlrCriteria
 			this.sourceValue instanceof AntlrMemberReferencePath ||
 			this.targetValue instanceof AntlrMemberReferencePath;
 		return filtersMember && !this.isJoin() && this.getRelationshipProblems().isEmpty() ?
+			Lists.immutable.with(this) :
+			Lists.immutable.empty();
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<OperatorAntlrCriteria> getJoins()
+	{
+		return this.isJoin() && !(this.operator instanceof AntlrStringOperator) ?
 			Lists.immutable.with(this) :
 			Lists.immutable.empty();
 	}
