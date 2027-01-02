@@ -25,7 +25,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrDataTypeReference<T extends AntlrType>
 	extends AntlrElement
-	implements AntlrReference<T>
+	implements AntlrSelfReportingReference<T>
 {
 	@Nonnull
 	private final IAntlrElement dataTypeReferenceOwner;
@@ -33,15 +33,29 @@ public class AntlrDataTypeReference<T extends AntlrType>
 	@Nonnull
 	private final T dataType;
 
+	@Nonnull
+	private final Optional<String> notFoundAnnotationCode;
+
 	public AntlrDataTypeReference(
 		@Nonnull ParserRuleContext dataTypeReferenceContext,
 		@Nonnull IAntlrElement dataTypeReferenceOwner,
 		@Nonnull T dataType
 	)
 	{
+		this(dataTypeReferenceContext, dataTypeReferenceOwner, dataType, Optional.empty());
+	}
+
+	public AntlrDataTypeReference(
+		@Nonnull ParserRuleContext dataTypeReferenceContext,
+		@Nonnull IAntlrElement dataTypeReferenceOwner,
+		@Nonnull T dataType,
+		@Nonnull Optional<String> notFoundAnnotationCode
+	)
+	{
 		super(dataTypeReferenceContext);
 		this.dataTypeReferenceOwner = Objects.requireNonNull(dataTypeReferenceOwner);
 		this.dataType = Objects.requireNonNull(dataType);
+		this.notFoundAnnotationCode = Objects.requireNonNull(notFoundAnnotationCode);
 	}
 
 	@Nonnull
@@ -56,5 +70,19 @@ public class AntlrDataTypeReference<T extends AntlrType>
 	public T getReferencedDeclaration()
 	{
 		return this.dataType;
+	}
+
+	@Nonnull
+	@Override
+	public String getReferenceKind()
+	{
+		return "enumeration";
+	}
+
+	@Nonnull
+	@Override
+	public String getNotFoundAnnotationCode()
+	{
+		return this.notFoundAnnotationCode.orElseThrow();
 	}
 }

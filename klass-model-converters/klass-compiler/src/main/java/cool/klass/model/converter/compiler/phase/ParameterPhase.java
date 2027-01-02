@@ -16,6 +16,8 @@
 
 package cool.klass.model.converter.compiler.phase;
 
+import java.util.Optional;
+
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -133,7 +135,9 @@ public class ParameterPhase
 	)
 	{
 		this.parameter = parameter;
-		this.parameter.enterDataTypeReference(new AntlrDataTypeReference<>(typeContext, this.parameter, type));
+		this.parameter.enterDataTypeReference(
+			new AntlrDataTypeReference<>(typeContext, this.parameter, type, Optional.of("ERR_ENM_PAR"))
+		);
 		parameterOwner.enterParameterDeclaration(this.parameter);
 	}
 
