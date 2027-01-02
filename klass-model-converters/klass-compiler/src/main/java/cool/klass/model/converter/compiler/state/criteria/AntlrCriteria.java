@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrRelationship.RelationshipProblem;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
@@ -59,6 +60,23 @@ public abstract class AntlrCriteria
 	public abstract AbstractCriteriaBuilder<?> getElementBuilder();
 
 	public abstract void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder);
+
+	@Nonnull
+	public ImmutableList<RelationshipProblem> getRelationshipProblems()
+	{
+		return Lists.immutable.empty();
+	}
+
+	protected final boolean isInsideOr()
+	{
+		return this.criteriaOwner.getSurroundingElement(AntlrOrCriteria.class).isPresent();
+	}
+
+	@Nonnull
+	public ImmutableList<OperatorAntlrCriteria> getMemberFilters()
+	{
+		return Lists.immutable.empty();
+	}
 
 	public abstract void resolveServiceVariables(@Nonnull OrderedMap<String, AntlrParameter> formalParametersByName);
 

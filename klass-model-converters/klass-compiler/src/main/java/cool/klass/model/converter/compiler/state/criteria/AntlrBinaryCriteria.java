@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrRelationship.RelationshipProblem;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
 import cool.klass.model.converter.compiler.state.value.AntlrMemberReferencePath;
@@ -93,10 +94,24 @@ public abstract class AntlrBinaryCriteria
 		this.right.reportErrors(compilerAnnotationHolder);
 	}
 
+	@Nonnull
+	@Override
+	public final ImmutableList<OperatorAntlrCriteria> getMemberFilters()
+	{
+		return this.left.getMemberFilters().newWithAll(this.right.getMemberFilters());
+	}
+
 	@Override
 	public final boolean isMissingJoin()
 	{
 		return this.left.isMissingJoin() && this.right.isMissingJoin();
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<RelationshipProblem> getRelationshipProblems()
+	{
+		return this.left.getRelationshipProblems().newWithAll(this.right.getRelationshipProblems());
 	}
 
 	@Override

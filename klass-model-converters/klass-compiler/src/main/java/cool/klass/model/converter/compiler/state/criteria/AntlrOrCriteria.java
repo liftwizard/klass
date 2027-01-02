@@ -21,9 +21,12 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrRelationship.RelationshipProblem;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.meta.domain.criteria.OrCriteriaImpl.OrCriteriaBuilder;
 import cool.klass.model.meta.grammar.KlassParser.CriteriaExpressionOrContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class AntlrOrCriteria
 	extends AntlrBinaryCriteria
@@ -73,6 +76,28 @@ public class AntlrOrCriteria
 		// Java | Probable bugs | Constant conditions & exceptions
 
 		super.reportErrors(compilerAnnotationHolder);
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<RelationshipProblem> getRelationshipProblems()
+	{
+		return super.getRelationshipProblems().newWithAll(this.getFiltersOnBothSides());
+	}
+
+	private ImmutableList<RelationshipProblem> getFiltersOnBothSides()
+	{
+		ImmutableList<OperatorAntlrCriteria> filters = this.getMemberFilters();
+		boolean filtersThis = filters.anySatisfy((filter) -> filter.getFilteredMember().isThisMember());
+		boolean filtersType = filters.anySatisfy((filter) -> !filter.getFilteredMember().isThisMember());
+		if (!filtersThis || !filtersType || this.isInsideOr())
+		{
+			return Lists.immutable.empty();
+		}
+
+		var description =
+			"filters both classes inside one '||', and every filter inside one '||' has to be on the same class";
+		return Lists.immutable.with(new RelationshipProblem(filters, Lists.immutable.empty(), description));
 	}
 
 	@Override

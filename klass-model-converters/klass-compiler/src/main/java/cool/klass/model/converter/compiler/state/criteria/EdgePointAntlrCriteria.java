@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrRelationship.RelationshipProblem;
 import cool.klass.model.converter.compiler.state.AntlrType;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameter;
@@ -131,6 +132,13 @@ public class EdgePointAntlrCriteria
 	public void resolveTypes()
 	{
 		// Intentionally blank
+	}
+
+	@Nonnull
+	@Override
+	public ImmutableList<RelationshipProblem> getRelationshipProblems()
+	{
+		return this.memberExpressionValue.getRelationshipProblems(this);
 	}
 
 	@Override

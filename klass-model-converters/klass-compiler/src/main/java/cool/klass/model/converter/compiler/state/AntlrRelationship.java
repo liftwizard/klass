@@ -26,6 +26,9 @@ import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteriaOwner;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
+import org.eclipse.collections.api.list.ListIterable;
 
 public class AntlrRelationship
 	extends AntlrElement
@@ -93,8 +96,28 @@ public class AntlrRelationship
 	public void reportErrors(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
 		this.reportInferredRelationship(compilerAnnotationHolder);
-		this.reportMissingJoin(compilerAnnotationHolder);
+		this.reportProblems(compilerAnnotationHolder);
 		this.criteria.reportErrors(compilerAnnotationHolder);
+	}
+
+	private void reportProblems(CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		ImmutableList<RelationshipProblem> problems = this.criteria.getRelationshipProblems();
+		if (problems.isEmpty())
+		{
+			this.reportMissingJoin(compilerAnnotationHolder);
+		}
+
+		for (RelationshipProblem problem : problems)
+		{
+			this.reportUnsupported(
+				compilerAnnotationHolder,
+				"ERR_REL_CRT",
+				problem.elements(),
+				problem.relatedElements(),
+				problem.description()
+			);
+		}
 	}
 
 	private void reportMissingJoin(CompilerAnnotationHolder compilerAnnotationHolder)
@@ -123,6 +146,21 @@ public class AntlrRelationship
 		{
 			String message = "Relationship in association '%s' %s.".formatted(this.association, problem);
 			compilerAnnotationHolder.add(annotationCode, message, element);
+		}
+	}
+
+	private void reportUnsupported(
+		@Nonnull CompilerAnnotationHolder compilerAnnotationHolder,
+		@Nonnull String annotationCode,
+		@Nonnull ListIterable<? extends IAntlrElement> elements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
+		@Nonnull String problem
+	)
+	{
+		if (!this.association.isManyToMany())
+		{
+			String message = "Relationship in association '%s' %s.".formatted(this.association.getName(), problem);
+			compilerAnnotationHolder.add(annotationCode, message, elements, relatedElements);
 		}
 	}
 
@@ -159,4 +197,16 @@ public class AntlrRelationship
 	}
 
 	// </editor-fold>
+
+	public record RelationshipProblem(
+		@Nonnull ListIterable<? extends IAntlrElement> elements,
+		@Nonnull ListIterable<? extends IAntlrElement> relatedElements,
+		@Nonnull String description
+	)
+	{
+		public RelationshipProblem(@Nonnull IAntlrElement element, @Nonnull String description)
+		{
+			this(Lists.immutable.with(element), Lists.immutable.empty(), description);
+		}
+	}
 }
