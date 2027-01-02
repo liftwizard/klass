@@ -39,6 +39,8 @@ import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
 import cool.klass.model.converter.compiler.state.parameter.AntlrParameterOwner;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjection;
 import cool.klass.model.converter.compiler.state.projection.AntlrProjectionParent;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionProjectionReference;
+import cool.klass.model.converter.compiler.state.projection.AntlrProjectionReferenceOwner;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEndSignature;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
@@ -79,11 +81,14 @@ import cool.klass.model.meta.grammar.KlassParser.ParameterizedPropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.PrimitivePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionParameterizedPropertyContext;
+import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
+import cool.klass.model.meta.grammar.KlassParser.ProjectionReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionReferencePropertyContext;
 import cool.klass.model.meta.grammar.KlassParser.RelationshipContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceGroupDeclarationContext;
+import cool.klass.model.meta.grammar.KlassParser.ServiceProjectionDispatchContext;
 import cool.klass.model.meta.grammar.KlassParser.TopLevelDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.UrlDeclarationContext;
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -190,6 +195,9 @@ public class CompilerWalkState
 
 	@Nullable
 	private AntlrClassReferenceOwner classReferenceOwner;
+
+	@Nullable
+	private AntlrProjectionReferenceOwner projectionReferenceOwner;
 
 	public CompilerWalkState(AntlrDomainModel domainModel)
 	{
@@ -391,6 +399,12 @@ public class CompilerWalkState
 		return this.classReferenceOwner;
 	}
 
+	@Nullable
+	public AntlrProjectionReferenceOwner getProjectionReferenceOwner()
+	{
+		return this.projectionReferenceOwner;
+	}
+
 	public void assertEmpty()
 	{
 		if (this.packageNameContext != null)
@@ -510,6 +524,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.classReferenceOwner != null)
+		{
+			throw new AssertionError();
+		}
+		if (this.projectionReferenceOwner != null)
 		{
 			throw new AssertionError();
 		}
@@ -646,6 +664,10 @@ public class CompilerWalkState
 			throw new AssertionError();
 		}
 		if (this.classReferenceOwner != other.classReferenceOwner)
+		{
+			throw new AssertionError();
+		}
+		if (this.projectionReferenceOwner != other.projectionReferenceOwner)
 		{
 			throw new AssertionError();
 		}
@@ -940,6 +962,42 @@ public class CompilerWalkState
 		public void exitProjectionParameterizedProperty(@Nonnull ProjectionParameterizedPropertyContext ctx)
 		{
 			CompilerWalkState.this.projectionParents.pop();
+		}
+
+		@Override
+		public void enterProjectionProjectionReference(@Nonnull ProjectionProjectionReferenceContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.projectionReferenceOwner);
+
+			AntlrProjectionParent projectionParent = CompilerWalkState.this.projectionParents.peek();
+			if (projectionParent == null)
+			{
+				return;
+			}
+			CompilerWalkState.this.projectionReferenceOwner =
+				(AntlrProjectionProjectionReference) projectionParent.getChildByContext(ctx);
+		}
+
+		@Override
+		public void enterServiceProjectionDispatch(@Nonnull ServiceProjectionDispatchContext ctx)
+		{
+			CompilerWalkState.assertNull(CompilerWalkState.this.projectionReferenceOwner);
+
+			if (CompilerWalkState.this.service == null)
+			{
+				return;
+			}
+			CompilerWalkState.this.service
+				.getServiceProjectionDispatch()
+				.ifPresent(
+					(projectionDispatch) -> CompilerWalkState.this.projectionReferenceOwner = projectionDispatch
+				);
+		}
+
+		@Override
+		public void exitProjectionReference(@Nonnull ProjectionReferenceContext ctx)
+		{
+			CompilerWalkState.this.projectionReferenceOwner = null;
 		}
 
 		private void enterProjectionParent(@Nonnull ParserRuleContext ctx)
