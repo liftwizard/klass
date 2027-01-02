@@ -760,6 +760,11 @@ public class AntlrClass
 		return this.getElementContext().classBlock();
 	}
 
+	public AntlrAssociationEnd getDeclaredAssociationEndByName(String name)
+	{
+		return this.declaredAssociationEndsByName.getIfAbsentValue(name, AntlrAssociationEnd.NOT_FOUND);
+	}
+
 	public AntlrAssociationEnd getAssociationEndByName(String name)
 	{
 		return this.getHierarchy()
