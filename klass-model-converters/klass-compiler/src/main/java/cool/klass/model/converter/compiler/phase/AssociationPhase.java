@@ -21,11 +21,14 @@ import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.CompilerState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
+import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassReference;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
 import cool.klass.model.converter.compiler.state.property.AntlrModifier;
 import cool.klass.model.meta.grammar.KlassParser.AssociationDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.AssociationEndModifierContext;
+import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 
 public class AssociationPhase
@@ -71,10 +74,6 @@ public class AssociationPhase
 	@Override
 	public void enterAssociationEnd(@Nonnull AssociationEndContext ctx)
 	{
-		if (this.classReferenceOwner != null)
-		{
-			throw new IllegalStateException();
-		}
 		if (this.multiplicityOwner != null)
 		{
 			throw new IllegalStateException();
@@ -87,11 +86,9 @@ public class AssociationPhase
 			this.association
 		);
 
-		this.classReferenceOwner = associationEnd;
 		this.multiplicityOwner = associationEnd;
 		this.association.enterAssociationEnd(associationEnd);
 
-		this.handleClassReference(ctx.classReference());
 		this.handleMultiplicity(ctx.multiplicity());
 
 		super.enterAssociationEnd(ctx);
@@ -100,9 +97,23 @@ public class AssociationPhase
 	@Override
 	public void exitAssociationEnd(@Nonnull AssociationEndContext ctx)
 	{
-		this.classReferenceOwner = null;
 		this.multiplicityOwner = null;
 		super.exitAssociationEnd(ctx);
+	}
+
+	@Override
+	public void enterClassReference(@Nonnull ClassReferenceContext ctx)
+	{
+		super.enterClassReference(ctx);
+
+		AntlrAssociationEnd associationEnd = this.compilerState.getCompilerWalk().getAssociationEnd();
+		if (associationEnd == null)
+		{
+			return;
+		}
+
+		AntlrClass klass = this.compilerState.getDomainModel().getClassByName(ctx.identifier().getText());
+		associationEnd.enterClassReference(new AntlrClassReference(ctx, associationEnd, klass));
 	}
 
 	@Override
