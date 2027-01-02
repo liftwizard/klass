@@ -46,7 +46,6 @@ public class AntlrProjection
 		new ProjectionDeclarationContext(AMBIGUOUS_PARENT, -1),
 		-1,
 		AntlrCompilationUnit.AMBIGUOUS,
-		AntlrClassifier.AMBIGUOUS,
 		"ambiguous"
 	)
 	{
@@ -62,6 +61,13 @@ public class AntlrProjection
 		{
 			return AntlrProjection.class + ".AMBIGUOUS";
 		}
+
+		@Nonnull
+		@Override
+		public AntlrClassifier getClassifier()
+		{
+			return AntlrClassifier.AMBIGUOUS;
+		}
 	};
 	// </editor-fold>
 
@@ -70,7 +76,6 @@ public class AntlrProjection
 		new ProjectionDeclarationContext(NOT_FOUND_PARENT, -1),
 		-1,
 		AntlrCompilationUnit.NOT_FOUND,
-		AntlrClassifier.NOT_FOUND,
 		"not found"
 	)
 	{
@@ -85,6 +90,13 @@ public class AntlrProjection
 		public String toString()
 		{
 			return AntlrProjection.class + ".NOT_FOUND";
+		}
+
+		@Nonnull
+		@Override
+		public AntlrClassifier getClassifier()
+		{
+			return AntlrClassifier.NOT_FOUND;
 		}
 	};
 
@@ -106,11 +118,10 @@ public class AntlrProjection
 		@Nonnull ProjectionDeclarationContext elementContext,
 		int ordinal,
 		@Nonnull AntlrCompilationUnit compilationUnitState,
-		@Nonnull AntlrClassifier classifier,
 		String packageName
 	)
 	{
-		super(elementContext, ordinal, classifier);
+		super(elementContext, ordinal);
 		this.compilationUnitState = Objects.requireNonNull(compilationUnitState);
 		this.packageName = Objects.requireNonNull(packageName);
 	}
@@ -128,6 +139,13 @@ public class AntlrProjection
 	public void enterParameterDeclarationList(@Nonnull AntlrParameterDeclarationList parameterDeclarationList)
 	{
 		this.parameterDeclarationList = Optional.of(parameterDeclarationList);
+	}
+
+	@Nonnull
+	@Override
+	public AntlrClassifier getClassifier()
+	{
+		return this.classifierReference.getReferencedDeclaration();
 	}
 
 	@Nonnull
@@ -193,7 +211,7 @@ public class AntlrProjection
 			this.ordinal,
 			this.getNameContext(),
 			this.packageName,
-			this.classifier.getElementBuilder()
+			this.getClassifier().getElementBuilder()
 		);
 
 		ImmutableList<ProjectionChildBuilder> children = this.children
@@ -223,14 +241,14 @@ public class AntlrProjection
 		super.reportErrors(compilerAnnotationHolder);
 
 		// TODO: Move not-found and ambiguous error checking from compiler phase here for consistency
-		if (this.classifier.isNotFound())
+		if (this.getClassifier().isNotFound())
 		{
 			String message = "Projection type not found " + this.classifierReference;
 			compilerAnnotationHolder.add("ERR_PRJ_NFD", message, this.classifierReference);
 			return;
 		}
 
-		if (this.classifier.isAmbiguous())
+		if (this.getClassifier().isAmbiguous())
 		{
 			return;
 		}
@@ -251,16 +269,16 @@ public class AntlrProjection
 			String message = String.format(
 				"Projection '%s' has a forward reference to classifier '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 				this,
-				this.classifier,
+				this.getClassifier(),
 				this.classifierReference.getElementContext().getStart().getLine(),
 				this.getCompilationUnit().get(),
-				this.classifier.getElementContext().getStart().getLine()
+				this.getClassifier().getElementContext().getStart().getLine()
 			);
 			compilerAnnotationHolder.add(
 				"ERR_FWD_REF",
 				message,
 				Lists.immutable.with(this.classifierReference),
-				Lists.immutable.with(this.classifier)
+				Lists.immutable.with(this.getClassifier())
 			);
 		}
 	}

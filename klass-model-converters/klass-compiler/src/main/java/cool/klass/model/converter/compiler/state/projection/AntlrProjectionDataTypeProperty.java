@@ -32,6 +32,7 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
+import cool.klass.model.converter.compiler.state.value.AntlrDataTypePropertyReference;
 import cool.klass.model.meta.domain.projection.ProjectionDataTypePropertyImpl.ProjectionDataTypePropertyBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionPrimitiveMemberContext;
@@ -42,16 +43,9 @@ public class AntlrProjectionDataTypeProperty
 	implements AntlrProjectionChild
 {
 	@Nonnull
-	private final String headerText;
-
-	@Nonnull
 	private final AntlrProjectionParent antlrProjectionParent;
 
-	@Nonnull
-	private final AntlrClassifier classifier;
-
-	@Nonnull
-	private final AntlrDataTypeProperty<?> dataTypeProperty;
+	private AntlrDataTypePropertyReference dataTypePropertyReference;
 
 	@Nonnull
 	private Optional<AntlrClassifierReference> classifierQualifier = Optional.empty();
@@ -63,17 +57,30 @@ public class AntlrProjectionDataTypeProperty
 	public AntlrProjectionDataTypeProperty(
 		@Nonnull ProjectionPrimitiveMemberContext elementContext,
 		int ordinal,
-		@Nonnull String headerText,
-		@Nonnull AntlrProjectionParent antlrProjectionParent,
-		@Nonnull AntlrClassifier classifier,
-		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty
+		@Nonnull AntlrProjectionParent antlrProjectionParent
 	)
 	{
 		super(elementContext, ordinal);
 		this.antlrProjectionParent = Objects.requireNonNull(antlrProjectionParent);
-		this.headerText = Objects.requireNonNull(headerText);
-		this.classifier = Objects.requireNonNull(classifier);
-		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
+	}
+
+	@Override
+	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
+	{
+		if (this.classifierQualifier.isPresent())
+		{
+			throw new IllegalStateException();
+		}
+		this.classifierQualifier = Optional.of(classifierReference);
+	}
+
+	public void enterDataTypePropertyReference(@Nonnull AntlrDataTypePropertyReference dataTypePropertyReference)
+	{
+		if (this.dataTypePropertyReference != null)
+		{
+			throw new IllegalStateException();
+		}
+		this.dataTypePropertyReference = Objects.requireNonNull(dataTypePropertyReference);
 	}
 
 	public void enterHeader(@Nonnull AntlrProjectionHeader header)
@@ -87,16 +94,16 @@ public class AntlrProjectionDataTypeProperty
 
 	@Nonnull
 	@Override
-	public AntlrDataTypeProperty<?> getReferencedDeclaration()
+	public AntlrDataTypePropertyReference getPropertyReference()
 	{
-		return this.dataTypeProperty;
+		return this.dataTypePropertyReference;
 	}
 
 	@Nonnull
 	@Override
-	public AntlrClassifier getDeclaringClassifier()
+	public Optional<AntlrClassifierReference> getClassifierQualifier()
 	{
-		return this.classifier;
+		return this.classifierQualifier;
 	}
 
 	@Nonnull
@@ -113,10 +120,10 @@ public class AntlrProjectionDataTypeProperty
 			this.ordinal,
 			this.getNameContext(),
 			this.header.getElementContext(),
-			this.headerText,
+			this.header.getText(),
 			this.antlrProjectionParent.getElementBuilder(),
-			this.classifier.getElementBuilder(),
-			this.dataTypeProperty.getElementBuilder()
+			this.getDeclaringClassifier().getElementBuilder(),
+			this.dataTypePropertyReference.getReferencedDeclaration().getElementBuilder()
 		);
 		return this.projectionDataTypePropertyBuilder;
 	}
@@ -139,19 +146,6 @@ public class AntlrProjectionDataTypeProperty
 	public ProjectionPrimitiveMemberContext getElementContext()
 	{
 		return (ProjectionPrimitiveMemberContext) this.elementContext;
-	}
-
-	@Override
-	public void enterClassifierReference(@Nonnull AntlrClassifierReference classifierReference)
-	{
-		this.classifierQualifier = Optional.of(classifierReference);
-	}
-
-	@Nonnull
-	@Override
-	public Optional<AntlrClassifierReference> getClassifierQualifier()
-	{
-		return this.classifierQualifier;
 	}
 
 	@Override
@@ -184,7 +178,7 @@ public class AntlrProjectionDataTypeProperty
 	@Override
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.headerText.trim().isEmpty())
+		if (this.header.getText().trim().isEmpty())
 		{
 			compilerAnnotationHolder.add("ERR_PRJ_HDR", "Empty header string.", this.header);
 		}
@@ -201,7 +195,7 @@ public class AntlrProjectionDataTypeProperty
 			return;
 		}
 
-		if (this.dataTypeProperty.isNotFound())
+		if (this.dataTypePropertyReference.getReferencedDeclaration().isNotFound())
 		{
 			if (this.isParameterizedProperty())
 			{
@@ -236,7 +230,7 @@ public class AntlrProjectionDataTypeProperty
 		}
 
 		this.reportRedundantClassifierQualifier(compilerAnnotationHolder);
-		this.reportPrivateProperty(compilerAnnotationHolder, this.dataTypeProperty);
+		this.reportPrivateProperty(compilerAnnotationHolder);
 		this.reportTemporalRangeProperty(compilerAnnotationHolder);
 		this.reportForwardReference(compilerAnnotationHolder);
 	}
@@ -247,31 +241,36 @@ public class AntlrProjectionDataTypeProperty
 		AntlrDataTypeProperty<?> parentResolvedProperty = parentClassifier.getDataTypePropertyByName(this.getName());
 		this.reportRedundantClassifierQualifier(
 			compilerAnnotationHolder,
-			parentResolvedProperty == this.dataTypeProperty
+			parentResolvedProperty == this.dataTypePropertyReference.getReferencedDeclaration()
 		);
 	}
 
 	private void reportTemporalRangeProperty(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (this.dataTypeProperty.getType() == AntlrPrimitiveType.TEMPORAL_RANGE)
+		AntlrDataTypeProperty<?> dataTypeProperty = this.dataTypePropertyReference.getReferencedDeclaration();
+		if (dataTypeProperty.getType() == AntlrPrimitiveType.TEMPORAL_RANGE)
 		{
 			String message = String.format(
 				"Projection '%s' includes temporal range property '%s'.",
 				this.getEnclosingProjection(),
-				this.dataTypeProperty
+				dataTypeProperty
 			);
 			compilerAnnotationHolder.add(
 				"ERR_PRJ_TMP",
 				message,
-				Lists.immutable.<IAntlrElement>with(this, this.dataTypeProperty.getDataTypeReference()),
-				this.getPropertyPathElements(this.dataTypeProperty)
+				Lists.immutable.<IAntlrElement>with(
+					this.dataTypePropertyReference,
+					dataTypeProperty.getDataTypeReference()
+				),
+				this.getPropertyPathElements(dataTypeProperty)
 			);
 		}
 	}
 
 	private void reportForwardReference(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		if (!this.isForwardReference())
+		AntlrDataTypeProperty<?> dataTypeProperty = this.dataTypePropertyReference.getReferencedDeclaration();
+		if (!this.dataTypePropertyReference.isForwardReference())
 		{
 			return;
 		}
@@ -279,16 +278,16 @@ public class AntlrProjectionDataTypeProperty
 		String message = String.format(
 			"Projection '%s' has a forward reference to property '%s' on line %d, which is declared later in the source file '%s' on line %d.",
 			this.getEnclosingProjection(),
-			this.dataTypeProperty,
+			dataTypeProperty,
 			this.getElementContext().getStart().getLine(),
 			this.getCompilationUnit().get(),
-			this.dataTypeProperty.getElementContext().getStart().getLine()
+			dataTypeProperty.getElementContext().getStart().getLine()
 		);
 		compilerAnnotationHolder.add(
 			"ERR_FWD_REF",
 			message,
-			Lists.immutable.with(this),
-			this.getPropertyPathElements(this.dataTypeProperty)
+			Lists.immutable.with(this.dataTypePropertyReference),
+			this.getPropertyPathElements(dataTypeProperty)
 		);
 	}
 

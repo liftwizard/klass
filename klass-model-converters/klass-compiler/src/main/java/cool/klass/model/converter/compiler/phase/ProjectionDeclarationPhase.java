@@ -49,7 +49,6 @@ public class ProjectionDeclarationPhase
 			ctx,
 			this.compilerState.getOrdinal(ctx),
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
-			classifier,
 			this.compilerState.getCompilerWalk().getPackageName()
 		);
 		this.projection.enterClassifierReference(
