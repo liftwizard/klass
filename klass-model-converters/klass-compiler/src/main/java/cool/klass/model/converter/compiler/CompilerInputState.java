@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
 import org.eclipse.collections.api.collection.ImmutableCollection;
-import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.MutableList;
 
@@ -29,8 +28,6 @@ public class CompilerInputState
 {
 	@Nonnull
 	private final MutableList<CompilationUnit> compilationUnits;
-
-	private final MutableList<CompilationUnit> inPlaceCompilationUnits = Lists.mutable.empty();
 
 	public CompilerInputState(@Nonnull ImmutableCollection<CompilationUnit> compilationUnits)
 	{
@@ -60,17 +57,11 @@ public class CompilerInputState
 		@Nonnull ImmutableList<ParseTreeListener> listeners
 	)
 	{
-		this.inPlaceCompilationUnits.add(compilationUnit);
 		var parseTreeWalker = new ParseTreeWalker();
 		for (ParseTreeListener listener : listeners)
 		{
 			parseTreeWalker.walk(listener, compilationUnit.getParserContext());
 		}
-	}
-
-	public MutableList<CompilationUnit> getInPlaceCompilationUnits()
-	{
-		return this.inPlaceCompilationUnits.asUnmodifiable();
 	}
 
 	public MutableList<CompilationUnit> getCompilationUnits()

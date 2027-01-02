@@ -21,7 +21,6 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
@@ -35,7 +34,6 @@ import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.converter.compiler.state.property.AntlrReferenceProperty;
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionProjectionReferenceImpl.ProjectionProjectionReferenceBuilder;
-import cool.klass.model.meta.grammar.KlassParser.ClassifierReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionProjectionReferenceContext;
 import org.eclipse.collections.api.factory.Lists;
@@ -114,13 +112,6 @@ public class AntlrProjectionProjectionReference
 	public ProjectionProjectionReferenceContext getElementContext()
 	{
 		return (ProjectionProjectionReferenceContext) super.getElementContext();
-	}
-
-	@Nullable
-	@Override
-	public ClassifierReferenceContext getClassifierReferenceContext()
-	{
-		return this.getElementContext().classifierReference();
 	}
 
 	@Override
@@ -271,7 +262,6 @@ public class AntlrProjectionProjectionReference
 		AntlrReferenceProperty<?> parentResolvedProperty = parentClassifier.getReferencePropertyByName(this.getName());
 		this.reportRedundantClassifierQualifier(
 			compilerAnnotationHolder,
-			this.getElementContext().classifierReference(),
 			parentResolvedProperty == this.referenceProperty
 		);
 	}

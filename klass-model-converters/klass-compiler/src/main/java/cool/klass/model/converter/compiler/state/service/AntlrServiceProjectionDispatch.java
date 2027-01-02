@@ -175,7 +175,7 @@ public class AntlrServiceProjectionDispatch
 				"Service passes arguments to projection '%s'. Projections with parameters are not supported yet.",
 				this.projectionReference.getReferencedDeclaration()
 			);
-			compilerAnnotationHolder.add("ERR_SRV_ARG", message, this, this.getElementContext().argumentList());
+			compilerAnnotationHolder.add("ERR_SRV_ARG", message, this.argumentList.orElseThrow());
 		}
 	}
 

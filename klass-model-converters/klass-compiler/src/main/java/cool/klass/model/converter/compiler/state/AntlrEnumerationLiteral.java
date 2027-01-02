@@ -25,7 +25,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.meta.domain.EnumerationLiteralImpl.EnumerationLiteralBuilder;
 import cool.klass.model.meta.grammar.KlassParser.EnumerationLiteralContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 
 public class AntlrEnumerationLiteral
 	extends AntlrIdentifierElement
@@ -124,9 +123,9 @@ public class AntlrEnumerationLiteral
 	}
 
 	@Nonnull
-	public ParserRuleContext getStoredValueContext()
+	public IAntlrElement getStoredValueElement()
 	{
-		return this.prettyName.isPresent() ? this.getElementContext().enumerationPrettyName() : this.getNameContext();
+		return this.prettyName.map(IAntlrElement.class::cast).orElse(this);
 	}
 
 	@Nonnull
