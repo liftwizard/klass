@@ -25,6 +25,7 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.converter.compiler.state.service.AntlrService;
@@ -48,7 +49,7 @@ public class AntlrOrderBy
 	@Nonnull
 	private final AntlrOrderByOwner orderByOwner;
 
-	private AntlrOrderByKeyword keyword;
+	private AntlrToken orderByKeyword;
 
 	@Nonnull
 	private final MutableList<AntlrOrderByMemberReferencePath> orderByMemberReferencePaths = Lists.mutable.empty();
@@ -85,19 +86,19 @@ public class AntlrOrderBy
 		return this.orderByOwner instanceof AntlrService;
 	}
 
-	public void enterOrderByKeyword(@Nonnull AntlrOrderByKeyword keyword)
+	public void enterOrderByKeyword(@Nonnull AntlrToken orderByKeyword)
 	{
-		if (this.keyword != null)
+		if (this.orderByKeyword != null)
 		{
 			throw new AssertionError();
 		}
-		this.keyword = Objects.requireNonNull(keyword);
+		this.orderByKeyword = Objects.requireNonNull(orderByKeyword);
 	}
 
 	@Nonnull
-	public AntlrOrderByKeyword getKeyword()
+	public AntlrToken getOrderByKeyword()
 	{
-		return Objects.requireNonNull(this.keyword);
+		return Objects.requireNonNull(this.orderByKeyword);
 	}
 
 	@Nonnull

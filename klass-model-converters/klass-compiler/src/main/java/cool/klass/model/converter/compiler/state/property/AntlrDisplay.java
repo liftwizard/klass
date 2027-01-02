@@ -22,6 +22,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AbstractAntlrThisMemberReferencePathOwner;
 import cool.klass.model.meta.domain.value.ThisMemberReferencePathImpl.ThisMemberReferencePathBuilder;
@@ -36,17 +37,17 @@ public class AntlrDisplay
 	private final AntlrReferenceProperty<?> associationEnd;
 
 	@Nonnull
-	private final AntlrModifierKeyword keyword;
+	private final AntlrToken displayKeyword;
 
 	public AntlrDisplay(
 		@Nonnull DisplayModifierContext elementContext,
 		@Nonnull AntlrReferenceProperty<?> associationEnd,
-		@Nonnull AntlrModifierKeyword keyword
+		@Nonnull AntlrToken displayKeyword
 	)
 	{
 		super(elementContext);
 		this.associationEnd = Objects.requireNonNull(associationEnd);
-		this.keyword = Objects.requireNonNull(keyword);
+		this.displayKeyword = Objects.requireNonNull(displayKeyword);
 	}
 
 	@Nonnull
@@ -64,9 +65,9 @@ public class AntlrDisplay
 	}
 
 	@Nonnull
-	public AntlrModifierKeyword getKeyword()
+	public AntlrToken getDisplayKeyword()
 	{
-		return this.keyword;
+		return this.displayKeyword;
 	}
 
 	public void reportErrors(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
@@ -148,7 +149,7 @@ public class AntlrDisplay
 		compilerAnnotationHolder.add(
 			"ERR_DSP_PRV",
 			message,
-			Lists.immutable.<IAntlrElement>with(this.keyword).newWithAll(property.getModifiersByName("private")),
+			Lists.immutable.<IAntlrElement>with(this.displayKeyword).newWithAll(property.getModifiersByName("private")),
 			this.getAssociationEndNames()
 				.newWith(this.thisMemberReferencePath.getDataTypePropertyReference())
 				.newWith(property.getOwningClassifier())

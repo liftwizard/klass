@@ -141,7 +141,7 @@ public class AntlrAssociationEndSignature
 		compilerAnnotationHolder.add(
 			"ERR_DSP_SIG",
 			message,
-			this.displays.collect(AntlrDisplay::getKeyword),
+			this.displays.collect(AntlrDisplay::getDisplayKeyword),
 			Lists.immutable.with(this.getOwningClassifier(), this)
 		);
 	}

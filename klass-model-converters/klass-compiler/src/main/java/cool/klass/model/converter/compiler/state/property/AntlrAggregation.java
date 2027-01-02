@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.AntlrRelationship;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
@@ -48,7 +49,7 @@ public class AntlrAggregation
 	private final AggregateFunction function;
 
 	@Nonnull
-	private final AntlrAggregateFunction functionKeyword;
+	private final AntlrToken functionKeyword;
 
 	@Nonnull
 	private final AntlrAssociationEndReference associationEndReference;
@@ -67,7 +68,7 @@ public class AntlrAggregation
 		super(elementContext);
 		this.owningProperty = Objects.requireNonNull(owningProperty);
 		this.function = Objects.requireNonNull(function);
-		this.functionKeyword = new AntlrAggregateFunction(elementContext.aggregateFunction(), this);
+		this.functionKeyword = new AntlrToken(elementContext.aggregateFunction(), this);
 		this.associationEndReference = Objects.requireNonNull(associationEndReference);
 		this.aggregatedPropertyReference = Objects.requireNonNull(aggregatedPropertyReference);
 	}

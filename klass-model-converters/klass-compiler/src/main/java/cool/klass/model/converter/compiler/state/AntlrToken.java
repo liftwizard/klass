@@ -14,36 +14,34 @@
  * limitations under the License.
  */
 
-package cool.klass.model.converter.compiler.state.property;
+package cool.klass.model.converter.compiler.state;
 
 import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nonnull;
 
-import cool.klass.model.converter.compiler.state.AntlrElement;
-import cool.klass.model.converter.compiler.state.IAntlrElement;
-import cool.klass.model.meta.grammar.KlassParser.OptionalMarkerContext;
+import org.antlr.v4.runtime.ParserRuleContext;
 
-public class AntlrOptionalMarker
+/**
+ * A single keyword, identifier or symbol that an error can underline.
+ */
+public class AntlrToken
 	extends AntlrElement
 {
 	@Nonnull
-	private final AntlrDataTypeProperty<?> dataTypeProperty;
+	private final IAntlrElement owner;
 
-	public AntlrOptionalMarker(
-		@Nonnull OptionalMarkerContext elementContext,
-		@Nonnull AntlrDataTypeProperty<?> dataTypeProperty
-	)
+	public AntlrToken(@Nonnull ParserRuleContext elementContext, @Nonnull IAntlrElement owner)
 	{
 		super(elementContext);
-		this.dataTypeProperty = Objects.requireNonNull(dataTypeProperty);
+		this.owner = Objects.requireNonNull(owner);
 	}
 
 	@Nonnull
 	@Override
 	public Optional<IAntlrElement> getSurroundingElement()
 	{
-		return Optional.of(this.dataTypeProperty);
+		return Optional.of(this.owner);
 	}
 }

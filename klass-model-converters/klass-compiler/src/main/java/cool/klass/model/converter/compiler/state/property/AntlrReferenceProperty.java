@@ -27,6 +27,7 @@ import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReferenc
 import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicity;
 import cool.klass.model.converter.compiler.state.AntlrMultiplicityOwner;
+import cool.klass.model.converter.compiler.state.AntlrToken;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderByOwner;
@@ -259,10 +260,10 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 	{
 		if (this.displays.size() > 1)
 		{
-			ImmutableList<AntlrModifierKeyword> keywords = this.displays
-				.collect(AntlrDisplay::getKeyword)
+			ImmutableList<AntlrToken> displayKeywords = this.displays
+				.collect(AntlrDisplay::getDisplayKeyword)
 				.toImmutable();
-			AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, "display", keywords);
+			AntlrProperty.reportDuplicateModifier(compilerAnnotationHolder, "display", displayKeywords);
 		}
 	}
 
@@ -391,7 +392,7 @@ public abstract class AntlrReferenceProperty<Type extends AntlrClassifier>
 		compilerAnnotationHolder.add(
 			"ERR_REF_ORD",
 			message,
-			Lists.immutable.with(this.orderBy.get().getKeyword(), this.multiplicity),
+			Lists.immutable.with(this.orderBy.get().getOrderByKeyword(), this.multiplicity),
 			this.getOwnerReferences()
 		);
 	}
