@@ -127,8 +127,8 @@ association RequiredAndOptionalSiblingsSourceHasSecondSubTargetOK
 class SiblingSource
     abstract
 {
+    targetId: Long key private;
     id      : Long key;
-    targetId: Long private;
 }
 
 class FirstSubSource

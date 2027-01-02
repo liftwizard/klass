@@ -25,8 +25,10 @@ import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.annotation.AnnotationSeverity;
 import cool.klass.model.converter.compiler.annotation.CompilerAnnotationHolder;
+import cool.klass.model.converter.compiler.state.AbstractAntlrClassifierReference;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
+import cool.klass.model.converter.compiler.state.AntlrClassifier;
 import cool.klass.model.converter.compiler.state.AntlrElement;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.order.AntlrOrderBy;
@@ -39,12 +41,14 @@ import cool.klass.model.meta.grammar.KlassParser.AssociationEndContext;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.eclipse.collections.api.map.MutableOrderedMap;
 import org.eclipse.collections.api.partition.list.PartitionImmutableList;
+import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.impl.map.ordered.mutable.OrderedMapAdapter;
 
 public class AntlrAssociationEnd
@@ -215,6 +219,7 @@ public class AntlrAssociationEnd
 		this.reportForwardReference(compilerAnnotationHolder);
 		this.reportForeignKeyMismatches(compilerAnnotationHolder);
 		this.reportForeignKeysPartlyInKey(compilerAnnotationHolder);
+		this.reportInheritedForeignKeys(compilerAnnotationHolder);
 		this.reportUnownedSharedKey(compilerAnnotationHolder);
 		this.reportFinalImpliedByForeignKeys(compilerAnnotationHolder);
 	}
@@ -613,6 +618,49 @@ public class AntlrAssociationEnd
 			Lists.immutable
 				.<IAntlrElement>withAll(allForeignKeys)
 				.newWithAll(keyForeignKeys.flatCollect(AntlrProperty::getModifiers).select(AntlrModifier::isKey))
+		);
+	}
+
+	private void reportInheritedForeignKeys(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
+	{
+		// TODO: Support an association end whose foreign keys are inherited from a superclass and not part of the key.
+		ImmutableSet<AntlrClassifier> superClassHierarchy = this.owningClass
+			.getSuperClass()
+			.map((superClass) -> superClass.getHierarchy().toImmutableSet())
+			.orElseGet(Sets.immutable::empty);
+		ImmutableList<AntlrDataTypeProperty<?>> inheritedForeignKeys = this.foreignKeys
+			.keysView()
+			.reject(AntlrDataTypeProperty::isKey)
+			.select((foreignKey) -> superClassHierarchy.contains(foreignKey.getOwningClassifier()))
+			.toImmutableList();
+		if (inheritedForeignKeys.isEmpty())
+		{
+			return;
+		}
+
+		String message = String.format(
+			"Association end '%s' has inherited foreign keys %s that are not part of the key. Foreign keys that are not part of the key must be declared in the class of the association end, because inheriting them is not supported yet.",
+			this,
+			inheritedForeignKeys
+		);
+		ImmutableList<AbstractAntlrClassifierReference<?, ?, ?>> superClassifierReferences = inheritedForeignKeys
+			.<AntlrClassifier>collect(AntlrProperty::getOwningClassifier)
+			.distinct()
+			.flatCollect(this.owningClass::getSuperClassifierReferencesTo)
+			.distinct();
+		compilerAnnotationHolder.add(
+			"ERR_FOR_INH",
+			message,
+			inheritedForeignKeys.flatCollect(this::getForeignKeyReferences),
+			Lists.immutable
+				.<IAntlrElement>with(this, this.opposite.classReference, this.owningClass)
+				.newWithAll(inheritedForeignKeys)
+				.newWithAll(superClassifierReferences)
+				.newWithAll(
+					superClassifierReferences
+						.<AntlrClassifier>collect(AbstractAntlrClassifierReference::getReferencedDeclaration)
+						.distinct()
+				)
 		);
 	}
 
