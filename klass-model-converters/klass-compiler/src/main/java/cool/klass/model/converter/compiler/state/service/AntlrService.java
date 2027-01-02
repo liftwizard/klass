@@ -41,7 +41,6 @@ import cool.klass.model.meta.domain.service.ServiceProjectionDispatchImpl.Servic
 import cool.klass.model.meta.domain.service.url.UrlImpl.UrlBuilder;
 import cool.klass.model.meta.grammar.KlassParser.ServiceCriteriaDeclarationContext;
 import cool.klass.model.meta.grammar.KlassParser.ServiceDeclarationContext;
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -278,9 +277,7 @@ public class AntlrService
 
 	private void reportMissingProjection(CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ParserRuleContext verbContext = this.verb.getElementContext();
-
-		compilerAnnotationHolder.add("ERR_GET_PRJ", "GET services require a projection.", this, verbContext);
+		compilerAnnotationHolder.add("ERR_GET_PRJ", "GET services require a projection.", this.verb);
 	}
 
 	// </editor-fold>

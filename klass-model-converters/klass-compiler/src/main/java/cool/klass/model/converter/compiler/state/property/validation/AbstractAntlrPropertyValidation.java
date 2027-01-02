@@ -81,14 +81,11 @@ public abstract class AbstractAntlrPropertyValidation
 		@Nonnull PrimitiveType primitiveType
 	)
 	{
-		ParserRuleContext offendingToken = this.getKeywordToken();
 		String message = String.format(
 			"Invalid validation '%s' for type %s.",
-			offendingToken.getText(),
+			this.validationKeyword,
 			primitiveType.getPrettyName()
 		);
-		compilerAnnotationHolder.add("ERR_VLD_TYP", message, this, offendingToken);
+		compilerAnnotationHolder.add("ERR_VLD_TYP", message, this.validationKeyword);
 	}
-
-	public abstract ParserRuleContext getKeywordToken();
 }

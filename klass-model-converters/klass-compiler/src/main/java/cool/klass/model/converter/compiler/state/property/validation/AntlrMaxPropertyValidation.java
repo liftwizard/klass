@@ -21,7 +21,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.property.validation.MaxPropertyValidationImpl.MaxPropertyValidationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.MaxValidationContext;
-import cool.klass.model.meta.grammar.KlassParser.MaxValidationKeywordContext;
 
 public class AntlrMaxPropertyValidation
 	extends AbstractAntlrNumericPropertyValidation
@@ -65,11 +64,5 @@ public class AntlrMaxPropertyValidation
 	public MaxValidationContext getElementContext()
 	{
 		return (MaxValidationContext) super.getElementContext();
-	}
-
-	@Override
-	public MaxValidationKeywordContext getKeywordToken()
-	{
-		return this.getElementContext().maxValidationKeyword();
 	}
 }

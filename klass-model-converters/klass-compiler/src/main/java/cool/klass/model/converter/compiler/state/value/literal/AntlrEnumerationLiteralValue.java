@@ -16,7 +16,6 @@
 
 package cool.klass.model.converter.compiler.state.value.literal;
 
-import java.util.List;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
@@ -29,9 +28,6 @@ import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.value.AntlrAssociationEndReference;
 import cool.klass.model.converter.compiler.state.value.AntlrExpressionValueVisitor;
 import cool.klass.model.meta.domain.value.literal.EnumerationLiteralValueImpl.EnumerationLiteralValueBuilder;
-import cool.klass.model.meta.grammar.KlassParser.AssociationEndReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.ClassReferenceContext;
-import cool.klass.model.meta.grammar.KlassParser.DataTypePropertyReferenceContext;
 import cool.klass.model.meta.grammar.KlassParser.TypeMemberReferencePathContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -98,34 +94,31 @@ public final class AntlrEnumerationLiteralValue
 		AntlrEnumeration enumeration = this.enumerationReference.getReferencedDeclaration();
 		if (enumeration.isNotFound())
 		{
-			ClassReferenceContext enumerationReference = this.getElementContext().classReference();
-			String message = String.format("Cannot find enumeration '%s'.", enumerationReference.getText());
-			compilerAnnotationHolder.add("ERR_ENM_REF", message, this, enumerationReference);
+			String message = String.format("Cannot find enumeration '%s'.", this.enumerationReference);
+			compilerAnnotationHolder.add("ERR_ENM_REF", message, this.enumerationReference);
 			return;
 		}
 
-		List<AssociationEndReferenceContext> endReferences = this.getElementContext().associationEndReference();
-		if (!endReferences.isEmpty())
+		if (this.associationEndReferences.notEmpty())
 		{
 			String message = String.format(
 				"Enumeration '%s' has no association ends, so its literal must follow it directly, as in '%s.%s'.",
 				enumeration.getName(),
 				enumeration.getName(),
-				this.getElementContext().dataTypePropertyReference().getText()
+				this.enumerationLiteralReference
 			);
-			compilerAnnotationHolder.add("ERR_ENM_END", message, this, Lists.immutable.withAll(endReferences));
+			compilerAnnotationHolder.add("ERR_ENM_END", message, this.associationEndReferences);
 			return;
 		}
 
 		if (this.enumerationLiteralReference.getReferencedDeclaration().isNotFound())
 		{
-			DataTypePropertyReferenceContext memberReference = this.getElementContext().dataTypePropertyReference();
 			String message = String.format(
 				"Cannot find enumeration literal '%s.%s'.",
 				enumeration.getName(),
-				memberReference.getText()
+				this.enumerationLiteralReference
 			);
-			compilerAnnotationHolder.add("ERR_ENM_LIT", message, this, memberReference);
+			compilerAnnotationHolder.add("ERR_ENM_LIT", message, this.enumerationLiteralReference);
 		}
 	}
 

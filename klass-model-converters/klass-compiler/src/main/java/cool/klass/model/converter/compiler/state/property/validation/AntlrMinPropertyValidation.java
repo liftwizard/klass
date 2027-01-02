@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.property.validation.MinPropertyValidationImpl.MinPropertyValidationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.MinValidationContext;
-import cool.klass.model.meta.grammar.KlassParser.MinValidationKeywordContext;
 
 public class AntlrMinPropertyValidation
 	extends AbstractAntlrNumericPropertyValidation
@@ -67,11 +66,5 @@ public class AntlrMinPropertyValidation
 	public MinValidationContext getElementContext()
 	{
 		return (MinValidationContext) super.getElementContext();
-	}
-
-	@Override
-	public MinValidationKeywordContext getKeywordToken()
-	{
-		return this.getElementContext().minValidationKeyword();
 	}
 }

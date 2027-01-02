@@ -33,7 +33,6 @@ import cool.klass.model.converter.compiler.state.TokenRange;
 import cool.klass.model.meta.domain.projection.AbstractProjectionElement.ProjectionChildBuilder;
 import cool.klass.model.meta.domain.projection.ProjectionImpl.ProjectionBuilder;
 import cool.klass.model.meta.grammar.KlassParser.IdentifierContext;
-import cool.klass.model.meta.grammar.KlassParser.ParameterDeclarationListContext;
 import cool.klass.model.meta.grammar.KlassParser.ProjectionDeclarationContext;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -269,15 +268,14 @@ public class AntlrProjection
 	// TODO: Support projections with parameters
 	private void reportParameters(@Nonnull CompilerAnnotationHolder compilerAnnotationHolder)
 	{
-		ParameterDeclarationListContext parameterDeclarationList = this.getElementContext().parameterDeclarationList();
-		if (parameterDeclarationList != null)
+		this.parameterDeclarationList.ifPresent((parameterDeclarationList) ->
 		{
 			String message = String.format(
 				"Projection '%s' has parameters. Projections with parameters are not supported yet.",
 				this
 			);
-			compilerAnnotationHolder.add("ERR_PRJ_PAR", message, this, parameterDeclarationList);
-		}
+			compilerAnnotationHolder.add("ERR_PRJ_PAR", message, parameterDeclarationList);
+		});
 	}
 	// </editor-fold>
 }

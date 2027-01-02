@@ -16,8 +16,6 @@
 
 package cool.klass.model.converter.compiler.annotation;
 
-import java.util.Objects;
-
 import javax.annotation.Nonnull;
 
 import cool.klass.model.converter.compiler.CompilationUnit;
@@ -42,17 +40,6 @@ public class CompilerAnnotationHolder
 {
 	private final MutableList<CompilerAnnotation> compilerAnnotations = Lists.mutable.empty();
 
-	@Nonnull
-	private final ListIterable<CompilationUnit> inPlaceCompilationUnits;
-
-	/**
-	 * @param inPlaceCompilationUnits a live view of the in-place macro compilation units, which grow as the compiler runs
-	 */
-	public CompilerAnnotationHolder(@Nonnull ListIterable<CompilationUnit> inPlaceCompilationUnits)
-	{
-		this.inPlaceCompilationUnits = Objects.requireNonNull(inPlaceCompilationUnits);
-	}
-
 	public void add(@Nonnull String annotationCode, @Nonnull String message, @Nonnull IAntlrElement element)
 	{
 		this.add(annotationCode, message, element, AnnotationSeverity.ERROR);
@@ -65,122 +52,7 @@ public class CompilerAnnotationHolder
 		@Nonnull AnnotationSeverity severity
 	)
 	{
-		this.add(annotationCode, message, element, element.getUnderlinedContext(), severity);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ParserRuleContext offendingContext
-	)
-	{
-		this.add(annotationCode, message, element, offendingContext, AnnotationSeverity.ERROR);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ParserRuleContext offendingContext,
-		@Nonnull AnnotationSeverity severity
-	)
-	{
-		this.add(annotationCode, message, element, Lists.immutable.with(offendingContext), severity);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ImmutableList<ParserRuleContext> offendingContexts
-	)
-	{
-		this.add(annotationCode, message, element, offendingContexts, AnnotationSeverity.ERROR);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
-		@Nonnull AnnotationSeverity severity
-	)
-	{
-		this.add(annotationCode, message, element, element.getSurroundingElements(), offendingContexts, severity);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ImmutableList<IAntlrElement> surroundingElements,
-		@Nonnull ImmutableList<ParserRuleContext> offendingContexts
-	)
-	{
-		this.add(annotationCode, message, element, surroundingElements, offendingContexts, AnnotationSeverity.ERROR);
-	}
-
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ImmutableList<IAntlrElement> surroundingElements,
-		@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
-		@Nonnull AnnotationSeverity severity
-	)
-	{
-		SnippetSource snippetSource = this.getDefaultSnippetSource(element, surroundingElements, offendingContexts);
-		this.add(annotationCode, message, element, surroundingElements, offendingContexts, snippetSource, severity);
-	}
-
-	/**
-	 * Adds an error whose snippet source the caller chose explicitly, because it knows the error spans a root compilation unit and an in-place macro.
-	 */
-	public void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ImmutableList<IAntlrElement> surroundingElements,
-		@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
-		@Nonnull SnippetSource snippetSource
-	)
-	{
-		this.add(
-			annotationCode,
-			message,
-			element,
-			surroundingElements,
-			offendingContexts,
-			snippetSource,
-			AnnotationSeverity.ERROR
-		);
-	}
-
-	private void add(
-		@Nonnull String annotationCode,
-		@Nonnull String message,
-		@Nonnull IAntlrElement element,
-		@Nonnull ImmutableList<IAntlrElement> surroundingElements,
-		@Nonnull ImmutableList<ParserRuleContext> offendingContexts,
-		@Nonnull SnippetSource snippetSource,
-		@Nonnull AnnotationSeverity severity
-	)
-	{
-		if (snippetSource.annotatedCompilationUnit() != element.getCompilationUnit().get())
-		{
-			throw new AssertionError("Expected " + snippetSource + " to annotate the compilation unit of " + element);
-		}
-		Snippet snippet = CompilerAnnotationHolder.createSnippet(
-			snippetSource,
-			offendingContexts.getFirst(),
-			offendingContexts,
-			Lists.immutable.empty(),
-			surroundingElements
-		);
-		this.compilerAnnotations.add(
-			new CompilerAnnotation(annotationCode, message, severity, snippet, Lists.immutable.empty())
-		);
+		this.add(annotationCode, message, Lists.immutable.with(element), severity);
 	}
 
 	/**
@@ -402,46 +274,6 @@ public class CompilerAnnotationHolder
 				snippet,
 				Lists.immutable.empty()
 			)
-		);
-	}
-
-	/**
-	 * {@return a single-file source, unless the element was generated by an in-place macro or the error points at modifiers inferred by one}
-	 * A generic error reporter cannot know statically whether it points into macro code, so this checks whether the element's compilation unit is grafted into the root compilation unit of its surrounding elements, and which compilation units the offending contexts come from.
-	 */
-	@Nonnull
-	private SnippetSource getDefaultSnippetSource(
-		@Nonnull IAntlrElement element,
-		@Nonnull ImmutableList<IAntlrElement> surroundingElements,
-		@Nonnull ImmutableList<ParserRuleContext> offendingContexts
-	)
-	{
-		CompilationUnit compilationUnit = element.getCompilationUnit().get();
-		if (!compilationUnit.isGrafted())
-		{
-			ListIterable<CompilationUnit> graftedCompilationUnits = this.inPlaceCompilationUnits.select((each) ->
-				offendingContexts.anySatisfy(
-					(ctx) -> ctx.getStart().getTokenSource() == each.getTokenStream().getTokenSource()
-				)
-			);
-			return new SnippetSource(compilationUnit, compilationUnit, graftedCompilationUnits.toImmutableList());
-		}
-
-		MutableList<CompilationUnit> compilationUnits = IAntlrElement.getCompilationUnits(surroundingElements);
-		MutableList<CompilationUnit> rootCompilationUnits = compilationUnits.reject(CompilationUnit::isGrafted);
-		if (rootCompilationUnits.size() != 1)
-		{
-			throw new AssertionError(
-				"Expected the surrounding elements of " +
-					element +
-					" to have one root compilation unit, but got " +
-					rootCompilationUnits
-			);
-		}
-		return new SnippetSource(
-			rootCompilationUnits.getOnly(),
-			compilationUnit,
-			Lists.immutable.with(compilationUnit)
 		);
 	}
 

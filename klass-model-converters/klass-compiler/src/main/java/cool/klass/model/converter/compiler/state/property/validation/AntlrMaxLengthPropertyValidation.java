@@ -23,7 +23,6 @@ import javax.annotation.Nonnull;
 import cool.klass.model.converter.compiler.state.property.AntlrDataTypeProperty;
 import cool.klass.model.meta.domain.property.validation.MaxLengthPropertyValidationImpl.MaxLengthPropertyValidationBuilder;
 import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationContext;
-import cool.klass.model.meta.grammar.KlassParser.MaxLengthValidationKeywordContext;
 
 public class AntlrMaxLengthPropertyValidation
 	extends AbstractAntlrNumericPropertyValidation
@@ -67,11 +66,5 @@ public class AntlrMaxLengthPropertyValidation
 	public MaxLengthValidationContext getElementContext()
 	{
 		return (MaxLengthValidationContext) super.getElementContext();
-	}
-
-	@Override
-	public MaxLengthValidationKeywordContext getKeywordToken()
-	{
-		return this.getElementContext().maxLengthValidationKeyword();
 	}
 }
