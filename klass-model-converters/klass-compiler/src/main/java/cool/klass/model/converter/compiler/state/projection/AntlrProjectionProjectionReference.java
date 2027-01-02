@@ -40,7 +40,7 @@ import org.eclipse.collections.api.factory.Lists;
 
 public class AntlrProjectionProjectionReference
 	extends AntlrIdentifierElement
-	implements AntlrProjectionChild
+	implements AntlrProjectionChild, AntlrProjectionReferenceOwner
 {
 	@Nonnull
 	private final AntlrClassifier classifier;
@@ -75,6 +75,7 @@ public class AntlrProjectionProjectionReference
 		this.referenceProperty = Objects.requireNonNull(referenceProperty);
 	}
 
+	@Override
 	public void enterProjectionReference(@Nonnull AntlrProjectionReference projectionReference)
 	{
 		if (this.projectionReference != null)
