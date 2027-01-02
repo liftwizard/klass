@@ -126,6 +126,7 @@ public class AntlrTypeMemberReferencePath
 			return;
 		}
 
+		// TODO: Report this from the class reference, once it is silent inside an association whose end has no class.
 		if (klass.isNotFound())
 		{
 			String message = String.format("Cannot find class or enumeration '%s'.", this.classReference);

@@ -207,8 +207,6 @@ public class AntlrParameterizedProperty
 		{
 			this.orderBy.ifPresent((o) -> o.reportErrors(compilerAnnotationHolder));
 		}
-
-		this.reportTypeNotFound(compilerAnnotationHolder);
 	}
 
 	@Override

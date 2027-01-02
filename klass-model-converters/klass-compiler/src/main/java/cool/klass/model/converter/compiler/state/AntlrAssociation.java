@@ -330,15 +330,7 @@ public class AntlrAssociation
 			);
 		}
 
-		if (this.getSourceEnd().getType().isNotFound() || this.getTargetEnd().getType().isNotFound())
-		{
-			this.getSourceEnd().reportTypeNotFound(compilerAnnotationHolder);
-			this.getTargetEnd().reportTypeNotFound(compilerAnnotationHolder);
-
-			return;
-		}
-
-		if (this.getSourceEnd().getType().isAmbiguous() || this.getTargetEnd().getType().isAmbiguous())
+		if (this.getSourceEnd().getType().isError() || this.getTargetEnd().getType().isError())
 		{
 			return;
 		}

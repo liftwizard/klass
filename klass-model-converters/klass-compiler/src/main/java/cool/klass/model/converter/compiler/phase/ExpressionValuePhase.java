@@ -348,7 +348,9 @@ public class ExpressionValuePhase
 		if (this.memberReferencePath instanceof AntlrTypeMemberReferencePath typeMemberReferencePath)
 		{
 			AntlrClass klass = this.compilerState.getDomainModel().getClassByName(ctx.identifier().getText());
-			typeMemberReferencePath.enterClassReference(new AntlrClassReference(ctx, typeMemberReferencePath, klass));
+			typeMemberReferencePath.enterClassReference(
+				new AntlrClassReference(ctx, typeMemberReferencePath, klass, "ERR_MEM_TYP")
+			);
 		}
 		if (this.enumerationLiteralValue != null)
 		{

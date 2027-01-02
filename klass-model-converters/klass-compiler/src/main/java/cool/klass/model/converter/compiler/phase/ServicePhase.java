@@ -72,7 +72,9 @@ public class ServicePhase
 			this.compilerState.getCompilerWalk().getCompilationUnit(),
 			this.compilerState.getOrdinal(ctx)
 		);
-		this.serviceGroup.enterClassReference(new AntlrClassReference(ctx.classReference(), this.serviceGroup, klass));
+		this.serviceGroup.enterClassReference(
+			new AntlrClassReference(ctx.classReference(), this.serviceGroup, klass, "ERR_SRG_TYP")
+		);
 	}
 
 	@Override
