@@ -9,7 +9,6 @@ class DummyClass systemTemporal versioned audited
 {
     id             : Long id;
     system         : TemporalRange?   system system;
-    range          : TemporalRange? system valid;
     systemFromTo   : TemporalInstant? system from to;
     systemFrom     : TemporalInstant? system from from;
     systemTo       : TemporalInstant? system to;
@@ -35,7 +34,7 @@ association CreatedBy
 association LastUpdatedBy
 {
     dummyClassesLastUpdatedBy: DummyClass[0..*];
-    lastUpdatedBy: User[1..1] createdBy lastUpdatedBy;
+    lastUpdatedBy: User[1..1];
 
     relationship this.lastUpdatedById == User.id
 }
