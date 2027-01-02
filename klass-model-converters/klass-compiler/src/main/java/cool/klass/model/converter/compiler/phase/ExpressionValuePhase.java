@@ -27,8 +27,10 @@ import cool.klass.model.converter.compiler.CompilerWalkState;
 import cool.klass.model.converter.compiler.state.AntlrAssociation;
 import cool.klass.model.converter.compiler.state.AntlrClass;
 import cool.klass.model.converter.compiler.state.AntlrClassReference;
+import cool.klass.model.converter.compiler.state.AntlrDataTypeReference;
 import cool.klass.model.converter.compiler.state.AntlrDomainModel;
 import cool.klass.model.converter.compiler.state.AntlrEnumeration;
+import cool.klass.model.converter.compiler.state.AntlrEnumerationLiteral;
 import cool.klass.model.converter.compiler.state.IAntlrElement;
 import cool.klass.model.converter.compiler.state.criteria.AntlrCriteria;
 import cool.klass.model.converter.compiler.state.property.AntlrAssociationEnd;
@@ -43,6 +45,7 @@ import cool.klass.model.converter.compiler.state.value.AntlrThisMemberReferenceP
 import cool.klass.model.converter.compiler.state.value.AntlrTypeMemberReferencePath;
 import cool.klass.model.converter.compiler.state.value.literal.AbstractAntlrLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrBooleanLiteralValue;
+import cool.klass.model.converter.compiler.state.value.literal.AntlrEnumerationLiteralReference;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrEnumerationLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrFloatingPointLiteralValue;
 import cool.klass.model.converter.compiler.state.value.literal.AntlrIntegerLiteralValue;
@@ -80,6 +83,9 @@ public class ExpressionValuePhase
 
 	@Nullable
 	private AntlrMemberReferencePath memberReferencePath;
+
+	@Nullable
+	private AntlrEnumerationLiteralValue enumerationLiteralValue;
 
 	public ExpressionValuePhase(@Nonnull CompilerState compilerState)
 	{
@@ -315,19 +321,11 @@ public class ExpressionValuePhase
 	public void enterTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
 		super.enterTypeMemberReferencePath(ctx);
-		String className = ctx.classReference().identifier().getText();
 		AntlrDomainModel domainModel = this.compilerState.getDomainModel();
 		if (this.getOwner() instanceof AntlrLiteralListValue || domainModel.isEnumerationLiteral(ctx))
 		{
-			AntlrEnumeration enumeration = domainModel.getEnumerationByName(className);
-			this.enterExpressionValue(
-				new AntlrEnumerationLiteralValue(
-					ctx,
-					enumeration,
-					enumeration.getEnumerationLiteralByName(ctx.dataTypePropertyReference().identifier().getText()),
-					this.getOwner()
-				)
-			);
+			this.enumerationLiteralValue = new AntlrEnumerationLiteralValue(ctx, this.getOwner());
+			this.enterExpressionValue(this.enumerationLiteralValue);
 			return;
 		}
 
@@ -339,6 +337,7 @@ public class ExpressionValuePhase
 	public void exitTypeMemberReferencePath(@Nonnull TypeMemberReferencePathContext ctx)
 	{
 		this.memberReferencePath = null;
+		this.enumerationLiteralValue = null;
 		super.exitTypeMemberReferencePath(ctx);
 	}
 
@@ -350,6 +349,15 @@ public class ExpressionValuePhase
 		{
 			AntlrClass klass = this.compilerState.getDomainModel().getClassByName(ctx.identifier().getText());
 			typeMemberReferencePath.enterClassReference(new AntlrClassReference(ctx, typeMemberReferencePath, klass));
+		}
+		if (this.enumerationLiteralValue != null)
+		{
+			AntlrEnumeration enumeration = this.compilerState
+				.getDomainModel()
+				.getEnumerationByName(ctx.identifier().getText());
+			this.enumerationLiteralValue.enterEnumerationReference(
+				new AntlrDataTypeReference<>(ctx, this.enumerationLiteralValue, enumeration)
+			);
 		}
 	}
 
@@ -367,6 +375,12 @@ public class ExpressionValuePhase
 				new AntlrAssociationEndReference(ctx, this.memberReferencePath, associationEnd)
 			);
 		}
+		if (this.enumerationLiteralValue != null)
+		{
+			this.enumerationLiteralValue.enterAssociationEndReference(
+				new AntlrAssociationEndReference(ctx, this.enumerationLiteralValue, AntlrAssociationEnd.NOT_FOUND)
+			);
+		}
 	}
 
 	@Override
@@ -381,6 +395,16 @@ public class ExpressionValuePhase
 			this.compilerState.getDomainModel().addReferencedDataTypeProperty(dataTypeProperty);
 			this.memberReferencePath.enterDataTypePropertyReference(
 				new AntlrDataTypePropertyReference(ctx, this.memberReferencePath, dataTypeProperty)
+			);
+		}
+		if (this.enumerationLiteralValue != null)
+		{
+			AntlrEnumerationLiteral enumerationLiteral = this.enumerationLiteralValue
+				.getEnumerationReference()
+				.getReferencedDeclaration()
+				.getEnumerationLiteralByName(ctx.identifier().getText());
+			this.enumerationLiteralValue.enterEnumerationLiteralReference(
+				new AntlrEnumerationLiteralReference(ctx, this.enumerationLiteralValue, enumerationLiteral)
 			);
 		}
 	}
